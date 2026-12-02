@@ -305,9 +305,11 @@ input[type=range]{width:100%;accent-color:var(--copper)}
 /* verify */
 .vrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--bg-2);margin-bottom:6px}
 .vrow .st{font:500 11px var(--f-mono);color:var(--muted)}
-.vdot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;font:800 11px var(--f-display)}
-.vrow.ok .vdot{border-color:var(--good);background:rgba(95,211,154,.15);color:var(--good)}
-.vrow.fail .vdot{border-color:var(--bad);background:rgba(255,107,94,.15);color:var(--bad)}
+.vdot{width:22px;height:24px;display:grid;place-items:center;font:800 11px var(--f-display);position:relative;isolation:isolate}
+.vdot::before,.vdot::after{content:"";position:absolute;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.vdot::before{inset:0;z-index:-2;background:var(--line-2)}.vdot::after{inset:2px;z-index:-1;background:var(--bg)}
+.vrow.ok .vdot{color:var(--good)}.vrow.ok .vdot::before{background:var(--good)}.vrow.ok .vdot::after{background:#14261e}
+.vrow.fail .vdot{color:var(--bad)}.vrow.fail .vdot::before{background:var(--bad)}.vrow.fail .vdot::after{background:#2a1616}
 .vrow.ok .st{color:var(--good)} .vrow.fail .st{color:var(--bad)}
 .banner{border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .banner b{font:800 22px/1.1 var(--f-display)}

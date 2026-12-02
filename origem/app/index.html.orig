@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Clickable prototype of the ORIGEM lot passport: sign handovers, check seals, split and merge lots, verify any copy.">
+<meta property="og:title" content="ORIGEM Passport App">
+<meta property="og:description" content="Clickable prototype of the ORIGEM lot passport: sign handovers, check seals, split and merge lots, verify any copy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manupratap.com/origem/app/">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 L27.3 9.5 V22.5 L16 29 L4.7 22.5 V9.5 Z' fill='none' stroke='%230c4fa2' stroke-width='3.4'/%3E%3Ccircle cx='16' cy='16' r='4.6' fill='%230c4fa2'/%3E%3C/svg%3E">
+<title>ORIGEM Passport App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@125,800&display=swap">
+<style>
+/* Layout: an operations app at night. Sidebar + main canvas + live activity rail. Copper for actions and the brand, cobalt for reading, green for signatures. Glass cards over a faint corridor glow. Single dark look by design. */
+:root{
+  --bg:#0a0d12; --bg-2:#10151d; --card:#131923; --card-2:#18202c; --line:#222a37; --line-2:#2f3949;
+  --chalk:#ede7dd; --muted:#8a93a1; --soft:#c6c0b6;
+  --copper:#d8834c; --hi:#f6c48f; --lo:#8a4a24;
+  --cobalt:#4f7cff; --cobalt-hi:#a9c0ff; --brand:#5b8cf0; --brand-deep:#0c4fa2;
+  --good:#5fd39a; --bad:#ff6b5e; --warn:#f2b84b;
+  --declared:#c9b99a; --certified:#4f7cff; --witnessed:#5fd39a;
+  --f-display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);overflow-x:clip;scroll-padding-bottom:190px}
+body{background:var(--bg);color:var(--chalk);font:14.5px/1.5 var(--f-body);min-height:100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(50% 40% at 70% 0%,rgba(216,131,76,.10),transparent 70%),radial-gradient(40% 40% at 10% 100%,rgba(79,124,255,.08),transparent 70%);z-index:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px;border-radius:8px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font:500 11px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(24px,3vw,34px)/1.05 var(--f-display);letter-spacing:-.01em;margin:4px 0 0}
+h3{font:800 17px/1.2 var(--f-display);margin:0}
+
+.app{position:relative;z-index:1;display:grid;grid-template-columns:232px minmax(0,1fr) 300px;min-height:100vh}
+/* sidebar */
+.side{position:sticky;top:0;height:100vh;padding:18px 14px;padding-left:max(14px,env(safe-area-inset-left,0px));border-right:1px solid var(--line);background:rgba(10,13,18,.7);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--brand)}
+.logo svg{width:auto;height:23px;display:block;margin:6px 0 4px}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer;color:var(--soft);font-weight:500;text-align:left;position:relative}
+.nav button svg{width:18px;height:18px;flex:none}
+.nav button:hover{background:var(--card)}
+.nav button[aria-current="page"]{background:var(--card-2);color:var(--chalk)}
+.nav button[aria-current="page"]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--copper)}
+.nav .count{margin-left:auto;font:500 11px var(--f-mono);background:var(--copper);color:#1a0f08;border-radius:99px;padding:1px 7px}
+.side .foot{margin-top:auto;font-size:11.5px;color:var(--muted)}
+/* main */
+.main{min-width:0;padding:16px 24px 110px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+.crumb{font:500 12px var(--f-mono);color:var(--muted)}
+.crumb b{color:var(--chalk);font-weight:500}
+.who{position:relative}
+.who-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);background:var(--card);border-radius:99px;padding:5px 12px 5px 5px;cursor:pointer}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--f-display);color:#0b0e13;flex:none}
+.who-btn .n{font-weight:600;font-size:13px;line-height:1.1;text-align:left}
+.who-btn .r{font:500 10.5px var(--f-mono);color:var(--muted)}
+.menu{position:absolute;right:0;top:calc(100% + 8px);width:300px;background:#121821;border:1px solid var(--line-2);border-radius:14px;padding:8px;z-index:30;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.menu .grp{font:500 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 8px 4px}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:7px 8px;border-radius:9px;cursor:pointer;text-align:left}
+.menu button:hover,.menu button[aria-checked="true"]{background:var(--card-2)}
+.menu .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 0 rgba(216,131,76,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(216,131,76,0)}100%{box-shadow:0 0 0 0 rgba(216,131,76,0)}}
+/* rail */
+.feed{position:sticky;top:0;height:100vh;overflow:auto;border-left:1px solid var(--line);padding:18px 16px;padding-right:max(16px,env(safe-area-inset-right,0px));background:rgba(10,13,18,.6)}
+.feed h3{margin-bottom:12px}
+.fi{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fi .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--card-2)}
+.fi .ic svg{width:15px;height:15px}
+.fi .t{font-size:13px}
+.fi .m{font:500 11px var(--f-mono);color:var(--muted)}
+
+/* cards */
+.card{background:linear-gradient(180deg,rgba(24,32,44,.75),rgba(19,25,35,.75));border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0;backdrop-filter:blur(6px)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.kpi .v{font:800 34px/1 var(--f-display);font-variant-numeric:tabular-nums;margin-top:8px}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 11px var(--f-mono);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;flex:none}
+.lot .pill{max-width:100%;white-space:normal;line-height:1.35;justify-self:start;text-align:left;border-radius:9px;padding:4px 10px}
+.p-transit{background:rgba(246,196,143,.12);color:var(--hi)} .p-transit i{background:var(--hi)}
+.p-flag{background:rgba(255,107,94,.14);color:var(--bad)} .p-flag i{background:var(--bad)}
+.p-port{background:rgba(79,124,255,.15);color:var(--cobalt-hi)} .p-port i{background:var(--cobalt)}
+.p-done{background:rgba(95,211,154,.12);color:var(--good)} .p-done i{background:var(--good)}
+.p-wait{background:rgba(138,147,161,.15);color:var(--soft)} .p-wait i{background:var(--muted)}
+.lvl{display:inline-flex;align-items:center;gap:5px;font:500 10.5px var(--f-mono);padding:2px 7px;border-radius:6px;background:var(--bg-2)}
+.lvl i{width:7px;height:7px;border-radius:50%}
+.draft{display:inline-block;font:500 10px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:5px;background:rgba(246,196,143,.14);color:var(--hi);vertical-align:middle}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--card-2);padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13.5px;transition:transform .15s,background .2s}
+.btn:hover{background:#202a38}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(135deg,var(--hi),var(--copper));color:#1a0f08;border-color:transparent}
+.btn.blue{background:linear-gradient(135deg,var(--cobalt-hi),var(--cobalt));color:#0a1030;border-color:transparent}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn svg{width:16px;height:16px}
+.hold{position:relative;overflow:hidden;min-width:220px;justify-content:center;padding:13px 18px;font-size:14.5px}
+.hold .fillbar{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:rgba(255,255,255,.35);pointer-events:none}
+.hold span{position:relative}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* lots table */
+.lots{display:grid;gap:8px;container-type:inline-size}
+@container (max-width:640px){.lot{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto}.lot .loc{display:none}}
+.lot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);cursor:pointer;transition:border-color .2s,transform .2s;text-align:left;width:100%}
+.lot:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.lot .id{font:500 13px var(--f-mono);color:var(--hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lot .sub{font-size:12px;color:var(--muted)}
+.prog{display:flex;align-items:center;gap:4px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--line-2)}
+.prog i.on{background:linear-gradient(90deg,var(--copper),var(--hi))}
+.prog i.bad{background:var(--bad)}
+.mapcard svg{width:100%;height:auto;display:block}
+
+/* passport */
+.phead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:12px}
+.stats div b{display:block;font:800 26px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.stats div span{font:500 10.5px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ring{width:118px;height:118px}
+.ringwrap{display:flex;align-items:center;gap:16px}
+.legend{display:grid;gap:7px;font-size:12px;color:var(--soft);max-width:230px}
+.legend div{display:grid;grid-template-columns:10px auto 1fr;gap:8px;align-items:baseline}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend b{font:600 12px var(--f-mono);color:var(--chalk)}
+.legend small{color:var(--muted);grid-column:2/4;margin-top:-4px}
+.tagline{font-size:12px;color:var(--muted);margin-top:-10px;line-height:1.35}
+.lot.static{cursor:default}.lot.static:hover{transform:none;border-color:var(--line)}
+.lot.child{margin-left:18px;border-style:dashed}
+.lot .go{font:500 11px var(--f-mono);color:var(--hi)}
+.tour .x{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px;line-height:1}
+.tour.min{width:auto;padding:6px}.tour.min > :not(.open){display:none}.tour .open{display:none}.tour.min .open{display:inline-flex}
+.err{color:var(--bad);font-size:12.5px;margin-top:6px}
+[data-act]:not(button):not(input){cursor:pointer}
+button.kpi{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer;position:relative;transition:border-color .2s,transform .2s}
+button.kpi:hover,button.kpi:focus-visible{border-color:var(--line-2);transform:translateY(-2px)}
+.kpi .more{position:absolute;right:14px;top:14px;font:500 11px var(--f-mono);color:var(--muted);transition:color .2s}
+button.kpi:hover .more{color:var(--hi)}
+.kpi .eyebrow{padding-right:52px}
+.ev[data-act]:hover,.wg[data-act]:hover,.vrow[data-act]:hover{border-color:var(--line-2)}
+.vrow{border:1px solid transparent}
+button.doc{color:inherit;cursor:pointer;transition:border-color .2s}button.doc:hover{border-color:var(--line-2)}
+.fi[data-act]{transition:background .2s;border-radius:8px}.fi[data-act]:hover{background:rgba(255,255,255,.03)}
+#liveMap g[data-act]:hover circle:last-of-type{stroke:#fff;stroke-width:1.5}
+.dwrap{position:fixed;inset:0;z-index:58}.dwrap[hidden]{display:none}
+.dback{position:absolute;inset:0;background:rgba(5,7,10,.55);backdrop-filter:blur(3px)}
+.dpanel{position:absolute;top:0;right:0;bottom:0;width:min(470px,100%);background:#10151d;border-left:1px solid var(--line-2);padding:22px 22px 40px;overflow:auto;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+.dpanel h2{font:800 24px/1.15 var(--f-display);margin:4px 0 2px}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dpanel .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:9px 12px;font-size:13.5px;margin:16px 0 0}.dl dt{color:var(--muted);font-size:12px;padding-top:1px}.dl dd{margin:0}
+.dsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:16px}.dsteps div{display:grid;gap:5px;font:500 10.5px var(--f-mono);color:var(--muted);text-align:center}.dsteps i{height:6px;border-radius:3px;background:var(--line-2)}.dsteps .on i{background:var(--copper)}.dsteps .on{color:var(--chalk)}.dsteps .bad i{background:var(--bad)}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);margin-top:10px}
+.mini .id{font:500 12.5px var(--f-mono);color:var(--hi)}.mini .sub{font-size:12px;color:var(--muted)}
+.mini .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.hist{display:grid;gap:8px;margin-top:12px;font-size:13px}.hist div{position:relative;padding-left:108px}.hist span{position:absolute;left:0;top:2px;font:500 11px var(--f-mono);color:var(--muted)}
+.dact{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.dsec{font:600 11.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 4px}
+.barrow{display:grid;grid-template-columns:120px minmax(0,1fr) 74px;gap:10px;align-items:center;font-size:13px;margin-top:10px}.barrow .b{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.barrow .b i{display:block;height:100%;background:var(--copper)}.barrow b{font:600 12.5px var(--f-mono);text-align:right}
+.rt.fees td:nth-child(2),.rt.fees td:nth-child(3){text-align:right}
+.cands{display:grid;gap:8px;margin-top:10px}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);cursor:pointer;transition:border-color .2s}
+.cand:hover{border-color:var(--line-2)}.cand[aria-pressed="true"]{border-color:var(--copper)}
+.cand .id{font:500 12.5px var(--f-mono);color:var(--hi)}
+.refuse{margin-top:12px;border:1px solid rgba(255,107,94,.45);background:rgba(255,107,94,.08);border-radius:10px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+.okbox{margin-top:12px;border:1px solid rgba(95,211,154,.4);background:rgba(95,211,154,.08);border-radius:10px;padding:10px 12px;font-size:13px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(5,7,10,.72);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.modal[hidden]{display:none}
+.sheet{width:min(780px,100%);background:#10151d;border:1px solid var(--line-2);border-radius:18px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sheet h2{font:800 26px/1.1 var(--f-display);margin:6px 0 4px}
+.sheet h4{font:600 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.rt{width:100%;border-collapse:collapse;font-size:13px}
+.rt td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.rt td:nth-child(2){font-family:var(--f-mono);white-space:nowrap}
+.rt td:last-child{text-align:right;white-space:nowrap}
+.st-ok{color:var(--good)}.st-open{color:var(--bad)}.st-wait{color:var(--muted)}
+.xlog{display:grid;gap:6px;font-size:13px}.xlog div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px}.xlog span{font:500 11.5px var(--f-mono);color:var(--muted)}
+@media (max-width:820px){.rt:not(.fees) td:nth-child(3){display:none}.sheet{padding:16px}.xlog div{grid-template-columns:minmax(0,1fr)}.modal{padding:16px 8px}}
+/* journey stepper (status at a glance) */
+.jr{margin-top:20px}
+.jsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.jstep{display:grid;justify-items:center;align-content:start;text-align:center;gap:5px;position:relative;padding:0 4px;border:0;background:none;color:inherit;font:inherit}
+.jstep::before{content:"";position:absolute;top:20.5px;left:-50%;right:50%;height:3px;background:var(--line-2);z-index:0}
+.jstep:first-child::before{display:none}
+.jstep.done::before,.jstep.cur::before{background:var(--copper)}
+.jn{width:40px;height:44px;display:grid;place-items:center;font:600 13px var(--f-mono);color:var(--muted);position:relative;z-index:1;transition:transform .2s}
+.jn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jn svg path{fill:var(--bg);stroke:var(--line-2);stroke-width:2;stroke-linejoin:round}
+.jn b{position:relative;font:inherit}
+.jstep.done .jn svg path{fill:url(#jcu);stroke:var(--copper)}.jstep.done .jn{color:#1a0e06}
+.jstep.cur .jn svg path{stroke:var(--hi)}.jstep.cur .jn{color:var(--hi);animation:jpulse 1.8s ease-out infinite}
+.jstep.flag .jn svg path{fill:var(--bad);stroke:var(--bad)}.jstep.flag .jn{color:#fff;animation:jpulseb 1.8s ease-out infinite}
+@keyframes jpulse{0%{filter:drop-shadow(0 0 0 rgba(246,196,143,.7))}50%{filter:drop-shadow(0 0 9px rgba(246,196,143,.55))}100%{filter:drop-shadow(0 0 0 rgba(246,196,143,0))}}
+@keyframes jpulseb{0%{filter:drop-shadow(0 0 0 rgba(255,107,94,.7))}50%{filter:drop-shadow(0 0 9px rgba(255,107,94,.6))}100%{filter:drop-shadow(0 0 0 rgba(255,107,94,0))}}
+.jl{font-weight:700;font-size:14px;color:var(--muted)}
+.jstep.done .jl,.jstep.cur .jl,.jstep.flag .jl{color:var(--chalk)}
+.js{font:500 11px/1.35 var(--f-mono);color:var(--muted);max-width:150px}
+button.jstep{cursor:pointer}button.jstep:hover .jn{transform:scale(1.08)}
+.now{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-2);font-size:15px;line-height:1.4}
+.now .nd{width:10px;height:10px;border-radius:50%;flex:none}
+.now b.k{font:600 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.now .tx{flex:1 1 260px;min-width:0}
+.now.wait{background:rgba(246,196,143,.07);border-color:rgba(246,196,143,.35)}.now.wait .nd{background:var(--hi);animation:jpulse 1.8s infinite}.now.wait b.k{color:var(--hi)}
+.now.bad{background:rgba(255,107,94,.08);border-color:rgba(255,107,94,.45)}.now.bad .nd{background:var(--bad);animation:jpulseb 1.8s infinite}.now.bad b.k{color:var(--bad)}
+.now.ok{background:rgba(95,211,154,.07);border-color:rgba(95,211,154,.35)}.now.ok .nd{background:var(--good)}.now.ok b.k{color:var(--good)}
+.now .btns{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){.jn{width:30px;height:30px;font-size:11px}.jstep::before{top:14px}.js{display:none}.jl{font-size:12px}.now{font-size:14px}}
+/* search palette */
+.sbtn{display:flex;align-items:center;gap:10px;flex:1 1 220px;max-width:420px;margin:0 auto 0 8px;border:1px solid var(--line-2);background:var(--card);border-radius:12px;padding:9px 12px;color:var(--muted);cursor:pointer;font:inherit;font-size:13.5px;text-align:left;transition:border-color .2s}
+.sbtn:hover{border-color:var(--copper);color:var(--soft)}
+.sbtn span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+kbd{font:500 11px var(--f-mono);border:1px solid var(--line-2);border-radius:6px;padding:2px 6px;color:var(--muted);background:var(--bg-2)}
+.pal{align-items:flex-start;padding-top:12vh}
+.palbox{width:min(640px,100%);background:var(--card);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.palin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.palin input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--chalk);font:500 16px var(--f-body)}
+#palres{max-height:min(52vh,440px);overflow:auto;padding:6px}
+.pg{font:500 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 10px 4px}
+.pr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer}
+.pr.on{background:var(--card-2);box-shadow:inset 2px 0 0 var(--copper)}
+.pr .pi{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg-2)}
+.pr .pt{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .ps{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .pk{font:500 11px var(--f-mono);color:var(--muted)}
+.pr mark{background:none;color:var(--hi)}
+.palfoot{display:flex;gap:14px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.palempty{padding:26px 16px;text-align:center;color:var(--muted)}
+@media (max-width:640px){.sbtn{order:3;flex-basis:100%;max-width:none;margin:0}.sbtn kbd{display:none}.pal{padding-top:8px}}
+.cb{border:0;background:none;padding:0;font:inherit;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}.cb:hover{color:var(--hi)}
+button.pbtn{font:500 11px var(--f-mono);border:0;cursor:pointer}button.pbtn:hover{filter:brightness(1.25)}
+.corr{margin-top:14px}
+.corr svg{width:100%;height:auto;display:block}
+.tl{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);position:relative;overflow:hidden}
+.ev.justnow{border-color:var(--good);box-shadow:0 0 0 3px rgba(95,211,154,.18);animation:jn 2.4s ease-out 1}
+@keyframes jn{0%{background:rgba(95,211,154,.18)}100%{background:var(--bg-2)}}
+.ev .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--card-2)}
+.ev .ic svg{width:18px;height:18px}
+.ev .t{font-weight:600}
+.ev .d{font:500 11.5px var(--f-mono);color:var(--soft);margin-top:2px;word-break:break-word}
+.ev .m{font-size:12px;color:var(--muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ev .fp{font:500 10.5px var(--f-mono);color:var(--good)}
+.ev.pending{border-style:dashed;border-color:var(--copper)}
+.ev.locked{opacity:.45}
+.ev.flag{border-color:rgba(255,107,94,.6)}
+.ev.masked .fp,.ev.masked .blurline{filter:blur(5px);user-select:none}
+.ev.masked .d{color:var(--muted);display:flex;gap:6px;align-items:center}
+.ev .stamp{position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(-10deg);border:2px solid var(--good);color:var(--good);border-radius:7px;padding:3px 8px;font:800 11px var(--f-display);letter-spacing:.06em;text-transform:uppercase;opacity:0;pointer-events:none}
+.ev .state{font:500 10.5px var(--f-mono);color:var(--muted);text-align:right;white-space:nowrap}
+.wag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.wg{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:var(--bg-2);transition:border-color .3s,background .3s}
+.wg .s{width:12px;height:13px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin:0 auto 4px;background:var(--line-2);transition:background .3s,box-shadow .3s}
+.wg span{font:500 10px var(--f-mono);color:var(--muted)}
+.wg.ok .s{background:var(--good);filter:drop-shadow(0 0 5px rgba(95,211,154,.6))}
+.wg.bad{border-color:var(--bad);background:rgba(255,107,94,.08)}
+.wg.bad .s{background:var(--bad);filter:drop-shadow(0 0 5px rgba(255,107,94,.7))}
+.wg.fix .s{background:var(--warn)}
+.wg.scan{border-color:var(--hi)}
+.docs{display:flex;flex-wrap:wrap;gap:6px}
+.doc{display:inline-flex;align-items:center;gap:6px;font:500 11px var(--f-mono);padding:5px 8px;border-radius:7px;background:var(--card-2);border:1px solid var(--line)}
+.doc svg{width:13px;height:13px}
+.field{display:grid;gap:5px;margin-top:10px}
+.field label{font-size:12px;color:var(--muted)}
+.field input[type=text]{background:var(--bg-2);border:1px solid var(--line-2);border-radius:9px;padding:8px 10px;font:500 13px var(--f-mono)}
+.mask{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:10px;border:1px dashed var(--line-2);border-radius:10px}
+.mask svg{width:16px;height:16px}
+
+/* split */
+.bal{height:46px;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);position:relative;overflow:hidden;display:flex}
+.bal div{height:100%;display:grid;place-items:center;font:800 15px var(--f-display);color:#1a0f08;transition:width .35s cubic-bezier(.3,1.3,.5,1)}
+.bal .a{background:linear-gradient(135deg,var(--hi),var(--copper))}
+.bal .b{background:linear-gradient(135deg,#ffd9b3,#c46a34);border-left:2px solid var(--bg)}
+.bal .over{background:repeating-linear-gradient(-45deg,var(--bad) 0 8px,#b9473e 8px 16px);color:#fff}
+.limit{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--chalk)}
+.slider{display:grid;gap:4px;margin-top:12px}
+.slider label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.slider label b{font:800 18px var(--f-display);color:var(--chalk);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--copper)}
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+
+/* share matrix */
+.mx{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13px}
+.mx th{font:500 10.5px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;text-align:center;padding:0 6px}
+.mx th:first-child{text-align:left}
+.mx td{background:var(--bg-2);padding:9px 8px;text-align:center}
+.mx td:first-child{text-align:left;border-radius:9px 0 0 9px;font-weight:600}
+.mx td:last-child{border-radius:0 9px 9px 0}
+.tg{width:38px;height:22px;border-radius:99px;border:0;background:var(--line-2);position:relative;cursor:pointer;transition:background .25s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--chalk);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.tg[aria-pressed="true"]{background:var(--cobalt)}
+.tg[aria-pressed="true"]::after{transform:translateX(16px)}
+.tick{display:inline-block;width:18px;height:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);text-align:center;background:rgba(95,211,154,.15);color:var(--good);font:800 12px/20px var(--f-display)}
+.no{display:inline-block;width:18px;height:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);text-align:center;background:var(--card-2);color:var(--muted);font:800 12px/20px var(--f-display)}
+.scroll-x{overflow-x:auto}
+
+/* verify */
+.vrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--bg-2);margin-bottom:6px}
+.vrow .st{font:500 11px var(--f-mono);color:var(--muted)}
+.vdot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;font:800 11px var(--f-display)}
+.vrow.ok .vdot{border-color:var(--good);background:rgba(95,211,154,.15);color:var(--good)}
+.vrow.fail .vdot{border-color:var(--bad);background:rgba(255,107,94,.15);color:var(--bad)}
+.vrow.ok .st{color:var(--good)} .vrow.fail .st{color:var(--bad)}
+.banner{border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.banner b{font:800 22px/1.1 var(--f-display)}
+.banner.ok{background:rgba(95,211,154,.10);border:1px solid rgba(95,211,154,.4)}
+.banner.fail{background:rgba(255,107,94,.10);border:1px solid rgba(255,107,94,.4)}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.chk small{display:block;color:var(--muted);font-size:12px}
+
+/* new lot */
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;padding:3px;background:var(--bg-2)}
+.seg button{border:0;background:none;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:600;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--card-2);color:var(--chalk)}
+.bign{font:800 54px/1 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dchip{border:1px dashed var(--line-2);background:none;border-radius:9px;padding:8px 10px;cursor:pointer;font:500 12px var(--f-mono);color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.dchip[aria-pressed="true"]{border-style:solid;border-color:var(--declared);color:var(--chalk);background:rgba(201,185,154,.08)}
+
+/* tour + toast */
+.tour{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:12px;background:rgba(18,24,33,.92);backdrop-filter:blur(14px);border:1px solid var(--line-2);border-radius:16px;padding:10px 10px 10px 16px;width:min(720px,calc(100% - 32px));box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tour .num{font:800 13px var(--f-display);color:var(--hi);white-space:nowrap}
+.tour .tx{flex:1;font-size:13.5px;min-width:0}
+.tour .tx b{font-weight:600}
+.tour .bar{position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--line)}
+.tour .bar i{display:block;height:100%;background:var(--copper);transition:width .4s}
+.tour .who-chip{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--f-body,inherit);color:var(--chalk);margin-right:6px;vertical-align:middle}
+.tour .who-chip .av{width:22px;height:22px;font-size:9px}
+.tour .btn[disabled]{opacity:.55;cursor:wait}
+@media (max-height:780px) and (min-width:821px){.tour{padding:6px 8px 6px 12px;gap:10px}.tour .tx{font-size:12.5px;line-height:1.35}.tour .btn{padding:7px 12px}}
+.spot{position:relative;outline:2px solid var(--copper);outline-offset:4px;border-radius:12px;animation:spot 1.4s ease-in-out infinite}
+@keyframes spot{0%,100%{box-shadow:0 0 0 0 rgba(216,131,76,.45)}50%{box-shadow:0 0 0 10px rgba(216,131,76,0)}}
+.flash{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(5,7,10,.55);backdrop-filter:blur(3px)}
+.flash[hidden]{display:none}
+.flash .card{display:flex;align-items:center;gap:16px;padding:22px 26px;max-width:min(520px,calc(100% - 32px))}
+.flash .av{width:56px;height:56px;font-size:18px;flex:none}
+.flash .k{font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.flash .n{font:800 26px/1.1 var(--f-display);margin:4px 0}
+.flash .w{color:var(--soft);font-size:13.5px}
+.toast{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));z-index:50;display:grid;gap:8px;width:min(340px,calc(100% - 32px))}
+.toast div{background:#18202c;border:1px solid var(--line-2);border-left:3px solid var(--good);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.toast div.bad{border-left-color:var(--bad)}
+.toast div.info{border-left-color:var(--cobalt)}
+.toast div.undo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;position:relative;overflow:hidden;padding-bottom:14px}
+.toast .um{min-width:0}
+.toast .ubtn{border:1px solid var(--hi);background:rgba(246,196,143,.12);color:var(--hi);border-radius:8px;padding:5px 12px;font:600 12.5px var(--f-body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.toast .ubtn:hover{background:rgba(246,196,143,.22)}
+.toast .uk{grid-column:1/-1;font:500 10.5px var(--f-mono);color:var(--muted)}
+.toast .ubar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--hi);transform-origin:left}
+
+@media (max-width:1440px){ .app{grid-template-columns:210px minmax(0,1fr)} .feed{display:none} }
+@media (max-width:820px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-left,0px));border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .side .foot,.side .eyebrow,.tagline{display:none}
+  .logo svg{width:auto;height:18px;margin:0}
+  .nav{display:flex;gap:2px}
+  .nav button{white-space:nowrap;padding:7px 9px}
+  .nav button[aria-current="page"]::before{display:none}
+  .main{padding:14px max(16px,env(safe-area-inset-left,0px)) 140px max(16px,env(safe-area-inset-right,0px))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.phead{grid-template-columns:minmax(0,1fr)}
+  .ringwrap{justify-content:flex-start}
+  .lot{grid-template-columns:minmax(0,1fr);gap:8px}
+  .lot .pill{justify-self:start}
+  .lot .hide-s{display:none}
+  .wag{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pcol{order:-1}
+  .tour{flex-wrap:wrap}
+  .tour .tx{flex-basis:100%;order:-1}
+  .menu{position:fixed;left:16px;right:16px;width:auto;top:60px}
+}
+#splash{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at 50% 45%,#121a28,var(--bg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;cursor:pointer;transition:opacity .45s}
+#splash canvas{width:min(760px,92vw);display:block}
+#splash .sfp{font:500 13px var(--f-mono);color:var(--muted);min-height:20px;text-align:center}
+#splash .sfp b{color:var(--good);font-weight:500}
+#splash .skip{position:absolute;bottom:22px;font:500 11px var(--f-mono);color:#5d6573;letter-spacing:.08em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="splash" role="img" aria-label="ORIGEM"><canvas id="splashMark"></canvas><div class="sfp" id="splashFp"></div><div class="skip">Click to skip</div></div>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><svg class="lgo" viewBox="11 6 216 36" role="img" aria-label="ORIGEM"><path d="M27.5 9.45 L39.88 16.6 V30.9 L27.5 38.05 L15.12 30.9 V16.6 Z" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="27.5" cy="23.75" r="4.6" fill="currentColor"/><text x="60" y="33.5" textLength="165" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font:800 29px Archivo,'Arial Black',sans-serif;font-stretch:125%">ORIGEM</text></svg></div>
+    <div class="tagline">A non-tradable token for each lot of copper or cobalt: one signed record from mine to ship.</div>
+    <div class="eyebrow">Workspace</div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="foot">Sample data · Lobito corridor pilot<br>Run by an independent ORIGEM JV<br><a href="/origem/" style="color:var(--hi);text-decoration:none">← ORIGEM website</a></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div class="crumb" id="crumb"></div>
+      <button class="sbtn" id="sbtn" type="button" data-act="search" aria-label="Search lots, seals, documents and people"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M16.5 16.5L21 21"/></svg><span>Search lots, seals, documents, people</span><kbd id="skbd">Ctrl K</kbd></button>
+      <div class="who">
+        <button class="who-btn" id="whoBtn" type="button" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="menu" id="menu" hidden></div>
+      </div>
+    </div>
+    <div id="view"></div>
+  </main>
+  <aside class="feed" aria-label="Activity">
+    <h3>Live activity</h3>
+    <div id="feed"></div>
+  </aside>
+</div>
+<div class="tour" id="tour" role="region" aria-label="Demo tour">
+  <div class="num" id="tourNum"></div>
+  <div class="tx" id="tourTx"></div>
+  <button class="btn" type="button" data-act="tour-back">Back</button>
+  <button class="btn pri" type="button" data-act="tour-next" id="tourNext">Next</button>
+  <button class="x" type="button" data-act="tour-min" aria-label="Hide tour">×</button>
+  <button class="btn open" type="button" data-act="tour-min">Show tour</button>
+  <div class="bar"><i id="tourBar"></i></div>
+</div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Audit report"><div class="sheet" id="sheet"></div></div>
+<div class="modal pal" id="pal" hidden><div class="palbox" role="dialog" aria-modal="true" aria-label="Search"><div class="palin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a93a1" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M16.5 16.5L21 21"/></svg><input id="palq" type="text" placeholder="Lot, seal, wagon, document, B/L or person" autocomplete="off" spellcheck="false" aria-controls="palres"><kbd>Esc</kbd></div><div id="palres" role="listbox"></div><div class="palfoot"><span>↑ ↓ move · Enter open</span><span>Try: <b style="color:var(--soft)">SL-55107</b>, <b style="color:var(--soft)">wagon 7</b>, <b style="color:var(--soft)">assay</b>, <b style="color:var(--soft)">bank</b></span></div></div></div>
+<div class="dwrap" id="drawer" hidden><div class="dback" data-act="d-close"></div><aside class="dpanel" id="dpanel" role="dialog" aria-modal="true" aria-label="Details"></aside></div>
+<div class="flash" id="flash" hidden aria-live="polite"></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* =====================================================================
+   DEMO DATA: all sample. PRICE comes from the team's draft model (V3).
+   ===================================================================== */
+const PRICE = { perTonne: 7.0, source: "Team model V3 · anchor price · draft" };
+const LOT_ID = "ORG-CO-2027-000418";
+
+const ROLES = {
+  miner:     { name: "Kando Minerals", title: "Miner · exporter", group: "Pays", av: "KM", col: "#c9b99a", views: ["lots", "passport", "new", "share"] },
+  inspector: { name: "Accredited inspector", title: "Inspector · Kolwezi", group: "Signs", av: "IN", col: "#4f7cff", views: ["lots", "passport"] },
+  drc:       { name: "DRC rail operator", title: "Rail · Kolwezi to border", group: "Signs", av: "DR", col: "#5fd39a", views: ["lots", "passport"] },
+  ao:        { name: "Angola rail operator", title: "Rail · border to Lobito", group: "Signs", av: "AR", col: "#5fd39a", views: ["lots", "passport"] },
+  port:      { name: "Lobito mineral terminal", title: "Port terminal", group: "Signs", av: "LT", col: "#5fd39a", views: ["lots", "passport", "split"] },
+  buyer:     { name: "EU battery-materials buyer", title: "Reader · with consent", group: "Reads free", av: "EB", col: "#a9c0ff", views: ["passport", "verify"] },
+  bank:      { name: "Trade-finance bank", title: "Reader · phase 2 lender", group: "Reads free", av: "BK", col: "#a9c0ff", views: ["passport", "verify"] },
+  auth:      { name: "DRC export authority", title: "Reader · quota and royalty", group: "Reads free", av: "EA", col: "#a9c0ff", views: ["passport", "verify"] }
+};
+const VIEWS = {
+  lots: ["Lots", "grid"], passport: ["Lot passport", "doc"], new: ["Open a lot", "plus"], share: ["Sharing", "share"],
+  split: ["Split and merge", "split"], verify: ["Verify", "shield"]
+};
+const LVLC = { declared: "#c9b99a", certified: "#4f7cff", witnessed: "#5fd39a" };
+const ICON = {
+  grid: "M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z",
+  doc: "M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6",
+  plus: "M12 5v14 M5 12h14",
+  search: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M16.5 16.5L21 21",
+  share: "M18 8a3 3 0 1 0 0-6a3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6a3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4",
+  split: "M12 3v6 M12 9l-6 6v6 M12 9l6 6v6",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5l4.5-5",
+  open: "M6 3h8l4 4v14H6z M14 3v4h4 M9 13h6 M12 10v6",
+  check: "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z M15.5 15.5L21 21 M7.5 10.5l2 2l4-4",
+  link: "M9 15l6-6 M7 11l-2 2a3.5 3.5 0 0 0 5 5l2-2 M17 13l2-2a3.5 3.5 0 0 0-5-5l-2 2",
+  rail: "M6 4h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M4 11h16 M8 17l-3 4 M16 17l3 4",
+  port: "M12 3v15 M8 7h8 M5 13a7 7 0 0 0 14 0 M3 13h4 M17 13h4",
+  eye: "M2 12s4-7 10-7s10 7 10 7s-4 7-10 7S2 12 2 12z M12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4z",
+  lock: "M7 11V8a5 5 0 0 1 10 0v3 M5 11h14v10H5z",
+  warn: "M12 3l10 18H2z M12 10v5 M12 18h.01",
+  sig: "M3 17c3 0 4-8 7-8s1 8 4 8s3-4 5-4 M3 21h18",
+  file: "M6 3h8l4 4v14H6z M14 3v4h4",
+  tick: "M5 12.5l4.5 4.5L19 7"
+};
+const ic = (n, c = "currentColor", s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="${ICON[n]}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* lot 000418 events (the live one) */
+const EVENTS = [
+  { id: "open", t: "Lot opened", by: "miner", ic: "open", lvl: "declared", place: "Kolwezi plant", time: "02 Mar 2027 · 08:10", d: "Co(OH)₂ · 500 t declared · export licence EL-2291 attached", sig: 1, part: "origin", status: "done" },
+  { id: "check", t: "Weighed, sampled and sealed", by: "inspector", ic: "check", lvl: "certified", place: "Kolwezi loading terminal", time: "03 Mar · 14:20", d: "500.0 t · Co 32.1 % · moisture 38 % · seals SL-55101 to SL-55112", sig: 1, part: "quality", status: "done" },
+  { id: "state", t: "State papers linked", by: "state", ic: "link", lvl: "certified", place: "Kolwezi", time: "04 Mar · 11:05", d: "CEEC-27-08812 · OCC-27-3310 · customs EX1-27-11904 · ARECOMS Q-27-0418", sig: 4, part: "state", status: "done" },
+  { id: "load", t: "Loaded on DRC rail", by: "drc", ic: "rail", lvl: "witnessed", place: "Kolwezi railhead", time: "04 Mar · 16:40", d: "12 wagons · 12 / 12 seals intact", sig: 1, part: "custody", status: "done" },
+  { id: "border", t: "Border handover", by: "ao", ic: "rail", lvl: "witnessed", place: "Dilolo–Luau", time: "", d: "DRC rail releases · Angola rail receives · seals checked", sig: 2, part: "custody", status: "pending" },
+  { id: "port", t: "Received at Lobito", by: "port", ic: "port", lvl: "witnessed", place: "Lobito mineral terminal", time: "", d: "Seals checked on arrival · bill of lading LOB-27-0912", sig: 1, part: "custody", status: "locked" },
+  { id: "recheck", t: "Wagon 7 re-weighed", by: "inspector", ic: "check", lvl: "certified", place: "Lobito", time: "", d: "40.9 t · 0.8 t short of 41.7 t at loading · loss logged · new seal SL-55190", sig: 1, part: "quality", status: "hidden" }
+];
+const MERGE_ID = "ORG-CO-2027-000512";
+const CANDS = [
+  { id: "ORG-CU-2027-000233", prod: "Copper cathode", t: 1250, where: "At Lobito", why: "Different product. Copper and cobalt can't share one passport." },
+  { id: "ORG-CO-2027-000431", prod: "Cobalt hydroxide", t: 320, where: "At Kolwezi", why: "Not at Lobito yet. Only lots in the same place can be merged." },
+  { id: "ORG-CO-2027-000377", prod: "Cobalt hydroxide", t: 180, where: "At Lobito · all signed", why: "" }
+];
+const WHO = { miner: "Kando Minerals", inspector: "Accredited inspector", state: "CEEC · OCC · customs · ARECOMS", drc: "DRC rail operator", ao: "Angola rail operator", port: "Lobito terminal" };
+
+const LOTS = [
+  { id: LOT_ID, prod: "Cobalt hydroxide", t: 500, w: 12, live: true },
+  { id: "ORG-CU-2027-000233", prod: "Copper cathode", t: 1250, w: 30, stage: 5, status: ["p-port", "At Lobito"], at: .96, where: "Lobito mineral terminal", next: "Load on the vessel", wait: "port" },
+  { id: "ORG-CO-2027-000377", prod: "Cobalt hydroxide", t: 180, w: 5, stage: 5, status: ["p-port", "At Lobito"], at: .76, where: "Lobito mineral terminal", next: "Ready to merge or load", wait: null },
+  { id: "ORG-CO-2027-000431", prod: "Cobalt hydroxide", t: 320, w: 8, stage: 2, status: ["p-wait", "Awaiting state papers"], at: .04, where: "Kolwezi", next: "Link state papers (CEEC, OCC, customs, ARECOMS)", wait: "DRC state agencies" },
+  { id: "ORG-CU-2027-000240", prod: "Copper cathode", t: 900, w: 22, stage: 6, status: ["p-done", "Delivered · closed"], at: 1, where: "Delivered to the buyer", next: "Closed. Record kept for audit.", wait: null }
+];
+
+/* ===================================================================== */
+const S = {
+  role: "miner", view: "lots",
+  scanned: false, scanIdx: -1, exception: false, resolved: false, loss: 0,
+  split: null, splitA: 300, splitB: 200, mPick: null, merged: null,
+  pledge: null, pledgeMsg: "", reminded: {}, booked: {},
+  share: { buyer: true, bank: false, auth: true },
+  verify: null, altered: false,
+  bl: "LOB-27-0912",
+  newLot: { prod: "co", t: 320, docs: { lic: true, title: true, quota: false } }, created: [],
+  feed: []
+};
+const $ = s => document.querySelector(s);
+const anim = typeof gsap !== "undefined" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmt = n => n.toLocaleString("en-GB");
+const ev = id => EVENTS.find(e => e.id === id);
+function fp(str) { let out = ""; for (let lane = 0; lane < 2; lane++) { let h = 0x811c9dc5 ^ (lane * 0x9e3779b1); for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995) >>> 0; out += (h >>> 0).toString(16).padStart(8, "0"); } return out.slice(0, 12); }
+function chain(alterWeight) { let prev = "genesis"; return EVENTS.filter(e => e.status === "done").map(e => { const d = alterWeight && e.id === "check" ? e.d.replace("500.0 t", "520.0 t") : e.d; prev = fp(prev + "|" + e.id + "|" + d + "|" + e.by); return { id: e.id, h: prev }; }); }
+const SIGNED = () => chain(false);
+const sigCount = () => EVENTS.filter(e => e.status === "done").reduce((a, e) => a + e.sig, 0);
+function lotState() {
+  if (S.split) return ["p-done", "Split into 2 lots"];
+  if (S.exception && !S.resolved) return ["p-flag", "Flagged · wagon 7"];
+  if (ev("port").status === "done") return ["p-port", "At Lobito"];
+  if (ev("border").status === "done") return ["p-transit", "In transit · Angola"];
+  return ["p-transit", "In transit · at border"];
+}
+const lotProgress = () => (ev("port").status === "done" ? .92 : ev("border").status === "done" ? .62 : .48);
+
+/* ---------- ORIGEM logo, hash-printed (same engine as the website) ---------- */
+const HM = (function () {
+  const reduce = !anim;
+const HEX = "0123456789abcdef";
+const PALETTES = {
+  brand: [[0, [70, 120, 225]], [.5, [140, 180, 255]], [1, [70, 120, 225]]],
+  copper: [[0, [176, 98, 52]], [.35, [226, 145, 88]], [.55, [250, 206, 156]], [.75, [226, 145, 88]], [1, [184, 102, 54]]],
+  cobalt: [[0, [96, 132, 240]], [.4, [128, 166, 255]], [.6, [222, 232, 255]], [.8, [128, 166, 255]], [1, [96, 132, 240]]]
+};
+const palAt = (pal, t) => { for (let i = 1; i < pal.length; i++) if (t <= pal[i][0]) { const [a, ca] = pal[i - 1], [b, cb] = pal[i], k = (t - a) / (b - a); return ca.map((v, j) => Math.round(v + (cb[j] - v) * k)); } return pal[pal.length - 1][1]; };
+
+/* the ORIGEM logo drawn into a mask: hex nut mark + extended wordmark (same geometry as the SVG logo) */
+function drawLogoMask(mc, W, H, stacked, cs) {
+  const th = Math.max(1, (cs * 1.15) / 1);
+  function mark(cx, cy, R, lw, rd) {
+    mc.lineWidth = lw; mc.lineJoin = "miter"; mc.beginPath();
+    for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; mc[i ? "lineTo" : "moveTo"](cx + R * Math.cos(a), cy + R * Math.sin(a)); }
+    mc.closePath(); mc.stroke(); mc.beginPath(); mc.arc(cx, cy, rd, 0, Math.PI * 2); mc.fill();
+  }
+  function word(x, base, capH, width) {
+    const setF = fs => { mc.font = `800 ${fs}px Archivo, "Arial Black", sans-serif`; if ("fontStretch" in mc) mc.fontStretch = "expanded"; };
+    setF(100); const asc = mc.measureText("ORIGEM").actualBoundingBoxAscent || 72; const fs = capH * 100 / asc; setF(fs);
+    const ch = "ORIGEM".split(""), ws = ch.map(c => mc.measureText(c).width), gap = (width - ws.reduce((a, b) => a + b, 0)) / (ch.length - 1);
+    mc.textAlign = "left"; mc.textBaseline = "alphabetic"; let cx = x; ch.forEach((c, i) => { mc.fillText(c, cx, base); cx += ws[i] + gap; });
+  }
+  if (!stacked) {
+    const s = Math.min(W * .97 / 212, H * .9 / 32), ox = (W - 212 * s) / 2 - 13 * s, oy = (H - 32 * s) / 2 - 7.8 * s;
+    const lw = Math.max(3.2 * s, th * 1.6), rd = Math.max(4.6 * s, th * 1.5);
+    mark(ox + 27.5 * s, oy + 23.75 * s, 14.3 * s, lw, rd);
+    word(ox + 60 * s, oy + 33.5 * s, 20.5 * s, 165 * s);
+    return [ox + 10 * s, oy + 5 * s, ox + 45 * s, oy + 42 * s];
+  }
+  const s = Math.min(W * .94 / 165, H * .92 / 64), ox = (W - 165 * s) / 2, oy = (H - 64 * s) / 2;
+  const R = 15.5 * s, cx = W / 2, cy = oy + R + 1.6 * s, lw = Math.max(3.4 * s, th * 1.6), rd = Math.max(5 * s, th * 1.6);
+  mark(cx, cy, R, lw, rd);
+  word(ox, oy + 64 * s, 20.5 * s, 165 * s);
+  return [cx - R - lw, oy - lw, cx + R + lw, cy + R + lw];
+}
+function hashMark(cv, text, opt) {
+  const pal = PALETTES[opt.pal || "copper"], ratio = opt.ratio || .3;
+  const ctx = cv.getContext("2d");
+  let W, H, cs, cells = [], scanX = -1, introT0 = 0, done = false, hover = null, dirty = true, visible = true, lastSweep = 0;
+  const seed = fp(text + "|origem");
+  function build() {
+    const dpr = Math.min(2, devicePixelRatio || 1), cw = cv.clientWidth || cv.parentNode.clientWidth;
+    const nar = (opt.narrow || opt.logo) && cw < 640, lines = (nar && opt.narrow ? opt.narrow.text : text).split("\n"), rr = nar ? (opt.narrow || opt.logo).ratio : ratio;
+    W = Math.round(cw * dpr); H = Math.round(cw * rr * dpr); cv.width = W; cv.height = H; cv.style.height = (cw * rr) + "px";
+    cs = Math.max((opt.logo ? 4 : 5) * dpr, Math.round(W / Math.min(opt.cols || 150, cw / (opt.logo ? 4.4 : 6.2))));
+    const m = document.createElement("canvas"); m.width = W; m.height = H; const mc = m.getContext("2d");
+    mc.fillStyle = mc.strokeStyle = "#fff"; let mb = null;
+    if (opt.logo) mb = drawLogoMask(mc, W, H, nar, cs);
+    else {
+    let fs = H * .86 / lines.length; mc.font = `800 ${fs}px "Bricolage Grotesque", "Arial Black", sans-serif`;
+    const tw = Math.max(...lines.map(l => mc.measureText(l).width)); if (tw > W * .98) { fs *= W * .98 / tw; mc.font = `800 ${fs}px "Bricolage Grotesque", "Arial Black", sans-serif`; }
+    mc.textAlign = opt.align === "left" ? "left" : "center"; mc.textBaseline = "alphabetic";
+    lines.forEach((l, i) => mc.fillText(l, opt.align === "left" ? 0 : W / 2, H * (i + .82) / lines.length));
+    }
+    const img = mc.getImageData(0, 0, W, H).data;
+    cells = []; let k = 0;
+    for (let y = cs / 2; y < H; y += cs) for (let x = cs / 2; x < W; x += cs) {
+      const a = img[((Math.round(y) * W) + Math.round(x)) * 4 + 3];
+      if (a > 110) { const inM = mb && x >= mb[0] && x <= mb[2] && y >= mb[1] && y <= mb[3]; cells.push({ x, y, ch: seed[(k++) % seed.length], cur: HEX[(Math.random() * 16) | 0], set: false, bad: 0, d: Math.random() * .12, p: inM ? PALETTES.brand : pal, t: inM ? (y - mb[1]) / (mb[3] - mb[1]) : x / W }); }
+    }
+    ctx.font = `700 ${Math.round(cs * .95)}px "JetBrains Mono", ui-monospace, monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    dirty = true;
+  }
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = `700 ${Math.round(cs * .95)}px "JetBrains Mono", ui-monospace, monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (const c of cells) {
+      if (!c.set || c.bad > 0) { if (Math.random() < .35) c.cur = HEX[(Math.random() * 16) | 0]; }
+      let col;
+      if (c.bad > 0) col = `rgba(255,107,94,${.55 + .45 * c.bad})`;
+      else if (c.set) { const rgb = palAt(c.p, c.t); const glow = scanX >= 0 ? Math.max(0, 1 - Math.abs(c.x - scanX) / (cs * 6)) : 0; col = `rgb(${Math.min(255, rgb[0] + glow * 90)},${Math.min(255, rgb[1] + glow * 90)},${Math.min(255, rgb[2] + glow * 90)})`; }
+      else col = "rgba(143,151,164,.28)";
+      ctx.fillStyle = col; ctx.fillText(c.set && c.bad <= 0 ? c.ch : c.cur, c.x, c.y);
+    }
+    if (scanX >= 0 && scanX <= W) { const g = ctx.createLinearGradient(scanX - cs * 4, 0, scanX + cs, 0); g.addColorStop(0, "rgba(95,211,154,0)"); g.addColorStop(.85, "rgba(95,211,154,.18)"); g.addColorStop(1, "rgba(95,211,154,.9)"); ctx.fillStyle = g; ctx.fillRect(scanX - cs * 4, 0, cs * 5, H); }
+  }
+  function frame(now) {
+    if (!cv.isConnected) return; requestAnimationFrame(frame); if (!visible) return;
+    const t = now / 1000;
+    if (!done) {
+      if (!introT0) introT0 = t + (opt.delay || 0);
+      const p = (t - introT0) / (opt.dur || 1.8);
+      if (p >= 0) { scanX = p * W * 1.08; for (const c of cells) if (!c.set && c.x < scanX - c.d * W * .2) c.set = true; }
+      if (p > 1.15) { done = true; scanX = -1; cells.forEach(c => c.set = true); lastSweep = t; opt.onSigned && opt.onSigned(); }
+      draw(now); return;
+    }
+    let active = false;
+    if (hover) for (const c of cells) { const dd = Math.hypot(c.x - hover.x, c.y - hover.y); if (dd < cs * 7) { c.bad = 1; active = true; } }
+    for (const c of cells) if (c.bad > 0) { c.bad -= .022 + c.d * .1; active = true; if (c.bad <= 0) c.bad = 0; }
+    if (t - lastSweep > 7) { lastSweep = t; scanX = 0; }
+    if (scanX >= 0) { scanX += W / 75; active = true; if (scanX > W * 1.05) scanX = -1; }
+    if (active || dirty) { draw(now); dirty = active; }
+  }
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
+  cv.addEventListener("pointerdown", e => { if (done) { hover = pos(e); opt.onTamper && opt.onTamper(); if (e.pointerType !== "mouse") setTimeout(() => { hover = null; opt.onRestore && setTimeout(opt.onRestore, 700); }, 450); } });
+  cv.addEventListener("pointermove", e => { if (done) { hover = pos(e); opt.onTamper && opt.onTamper(); } });
+  cv.addEventListener("pointerleave", () => { hover = null; opt.onRestore && setTimeout(opt.onRestore, 700); });
+  new IntersectionObserver(es => es.forEach(en => visible = en.isIntersecting)).observe(cv);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (done) cells.forEach(c => c.set = true); dirty = true; if (reduce) draw(0); }, 150); });
+  const fl = document.fonts ? Promise.all([document.fonts.ready, opt.logo ? document.fonts.load('800 expanded 40px Archivo').catch(() => 0) : 0]) : Promise.resolve();
+  fl.then(() => {
+    build();
+    if (reduce) { cells.forEach(c => c.set = true); done = true; draw(0); opt.onSigned && opt.onSigned(); return; }
+    requestAnimationFrame(frame);
+  });
+}
+  return hashMark;
+})();
+(function splash() {
+  const sp = $("#splash"); let seen = false;
+  try { seen = sessionStorage.getItem("origem-splash") === "1"; sessionStorage.setItem("origem-splash", "1"); } catch (e) {}
+  if (!anim || seen) { sp.remove(); return; }
+  let gone = false;
+  const close = () => { if (gone) return; gone = true; sp.style.opacity = 0; setTimeout(() => sp.remove(), 480); };
+  sp.addEventListener("click", close);
+  const f = $("#splashFp"), h = fp("ORIGEM|ORG-CO-2027-000418");
+  f.textContent = "verifying the record…";
+  HM($("#splashMark"), "ORIGEM", { pal: "copper", ratio: .2, cols: 150, logo: { ratio: .5 }, delay: .1, dur: 1.1,
+    onSigned: () => { f.innerHTML = `#${h} &nbsp;<b>✓ record verified</b>`; setTimeout(close, 750); } });
+  setTimeout(close, 4500);
+})();
+
+/* ---------- shell ---------- */
+function renderNav() {
+  const r = ROLES[S.role];
+  $("#nav").innerHTML = r.views.filter(v => v !== "split" || S.view === "split" || myAction() === "split" || myAction() === "merge" || S.split).map(v => {
+    const pending = v === "passport" && myAction() ? `<span class="count">1</span>` : "";
+    return `<button type="button" data-act="view" data-v="${v}" ${S.view === v ? 'aria-current="page"' : ""}>${ic(VIEWS[v][1])}${VIEWS[v][0]}${pending}</button>`;
+  }).join("");
+  $("#whoBtn").innerHTML = `<span class="av" style="background:${r.col}">${r.av}</span><span><span class="n">${r.name}</span><br><span class="r">${r.title}</span></span>`;
+  const home = ROLES[S.role].views[0];
+  $("#crumb").innerHTML = `${S.view === home ? "ORIGEM" : `<button class="cb" type="button" data-act="view" data-v="${home}" title="Back to ${VIEWS[home][0]}">ORIGEM</button>`} / <b>${VIEWS[S.view][0]}</b>${S.view === "split" || S.view === "verify" ? ` / <button class="cb" type="button" data-act="view" data-v="passport" title="Open the lot passport">${LOT_ID}</button>` : S.view === "passport" ? ` / ${LOT_ID}` : ""}`;
+  const groups = ["Pays", "Signs", "Reads free"];
+  $("#menu").innerHTML = groups.map(g => `<div class="grp">${g}</div>` + Object.entries(ROLES).filter(([, x]) => x.group === g).map(([k, x]) => `<button type="button" role="menuitemradio" aria-checked="${k === S.role}" data-act="role" data-r="${k}"><span class="av" style="background:${x.col};width:26px;height:26px;font-size:10px">${x.av}</span><span><span style="font-weight:600;font-size:13px">${x.name}</span><br><span class="r" style="font:500 10.5px var(--f-mono);color:var(--muted)">${x.title}</span></span>${actionFor(k) ? '<span class="dot" title="Action waiting"></span>' : ""}</button>`).join("")).join("");
+}
+function actionFor(role) {
+  const b = ev("border"), p = ev("port"), rc = ev("recheck");
+  if (role === "ao" && b.status === "pending") return "border";
+  if (role === "port" && b.status === "done" && p.status === "pending") return "port";
+  if (role === "inspector" && rc.status === "pending") return "recheck";
+  if (role === "port" && p.status === "done" && (!S.exception || S.resolved) && !S.split) return "split";
+  if (role === "port" && S.split && !S.merged) return "merge";
+  return null;
+}
+const myAction = () => actionFor(S.role);
+function go(view, role) {
+  if (role) S.role = role;
+  const views = ROLES[S.role].views;
+  S.view = views.includes(view) ? view : views[0];
+  $("#menu").hidden = true; $("#whoBtn").setAttribute("aria-expanded", "false");
+  render();
+}
+let LAST = { view: null, role: null }, FRESH = true, CORRX = 30;
+function render() {
+  FRESH = S.view !== LAST.view || S.role !== LAST.role; LAST = { view: S.view, role: S.role };
+  renderNav();
+  const v = $("#view");
+  v.innerHTML = ({ lots: vLots, passport: vPassport, new: vNew, share: vShare, split: vSplit, verify: vVerify })[S.view]();
+  after[S.view] && after[S.view]();
+  refreshDrawer();
+  if (anim && FRESH) gsap.from("#view [data-in]", { y: 14, opacity: 0, duration: .5, stagger: .045, ease: "power3.out", clearProps: "all" });
+  renderTour();
+}
+const after = {};
+
+/* ---------- toast + feed ---------- */
+function toast(msg, kind = "") {
+  const d = document.createElement("div"); d.className = kind; d.innerHTML = msg; $("#toast").prepend(d); LAST_TOAST = d;
+  if (anim) gsap.from(d, { x: 40, opacity: 0, duration: .4, ease: "back.out(2)" });
+  setTimeout(() => { if (d.dataset.keep) return; if (anim) gsap.to(d, { opacity: 0, x: 30, duration: .3, onComplete: () => d.remove() }); else d.remove(); }, 3600);
+}
+function feed(icn, col, t, m, push = true) {
+  S.feed.unshift({ icn, col, t, m });
+  const f = $("#feed");
+  const d = document.createElement("div"); d.className = "fi";
+  const mm = /^(\d{6})/.exec(m); if (mm) { d.dataset.act = "lot"; d.dataset.id = mm[1]; d.tabIndex = 0; d.setAttribute("role", "button"); }
+  d.innerHTML = `<div class="ic">${ic(icn, col, 15)}</div><div><div class="t">${t}</div><div class="m">${m}</div></div>`;
+  f.prepend(d);
+  if (anim && push) gsap.from(d, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, duration: .45, ease: "power2.out" });
+}
+[["sig", "#5fd39a", "DRC rail loaded 12 wagons", "000418 · 04 Mar 16:40"], ["link", "#4f7cff", "4 state papers linked", "000418 · 04 Mar 11:05"], ["port", "#5fd39a", "Lobito received copper cathode", "000233 · 05 Mar 09:12"], ["check", "#4f7cff", "Inspector certified 320 t", "000431 · 05 Mar 10:30"], ["eye", "#a9c0ff", "EU buyer opened a passport", "000240 · 05 Mar 11:02"]]
+  .reverse().forEach(a => feed(...a, false));
+
+
+/* ---------- journey stepper: where the lot is, what it waits for ---------- */
+const JSTEPS = [
+  { k: "Open", ev: "open", sub: "Kando Minerals · Kolwezi" },
+  { k: "Check", ev: "check", sub: "Inspector · weighed and sealed" },
+  { k: "Link", ev: "state", sub: "CEEC · OCC · customs · ARECOMS" },
+  { k: "Rail", ev: "border", sub: "DRC rail → Angola rail" },
+  { k: "Port", ev: "port", sub: "Lobito terminal" },
+  { k: "Read", ev: null, sub: "Buyers and bank" }
+];
+function journeyHtml() {
+  const live = LOTS.find(l => l.live) || { live: true };
+  const stage = lotStage(live), info = lotInfo(live);
+  const exc = S.exception && !S.resolved, flagI = exc ? (ev("port").status === "done" ? 4 : 3) : -1;
+  const steps = JSTEPS.map((j, i) => {
+    const st = i < stage ? "done" : i === stage ? "cur" : "todo";
+    const cls = `jstep ${st}${i === flagI ? " flag" : ""}`;
+    const n = i === flagI ? "!" : st === "done" ? "✓" : i + 1;
+    const e = j.ev && ev(j.ev);
+    const sub = i === flagI ? "Wagon 7 seal exception" : st === "cur" ? `Now · ${info.wait ? "waiting on " + waitName(info.wait) : "in progress"}` : j.sub;
+    const inner = `<span class="jn"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 L37.3 12 V32 L20 42 L2.7 32 V12 Z"/></svg><b>${n}</b></span><span class="jl">${j.k}</span><span class="js">${sub}</span>`;
+    return e && e.status !== "hidden" && st !== "todo" ? `<button class="${cls}" type="button" data-act="ev" data-id="${j.ev}" aria-label="${j.k}: ${st === "done" ? "signed" : "current step"}">${inner}</button>` : `<div class="${cls}">${inner}</div>`;
+  }).join("");
+  const mine = myAction();
+  const tone = exc ? "bad" : S.split ? "ok" : "wait";
+  const txt = S.split ? `${info.next}.` : exc ? `Wagon 7 seal was found damaged. ${info.next} · waiting on <b>${waitName(info.wait)}</b> at ${info.where}.` : `${info.next} · waiting on <b>${waitName(info.wait)}</b> · ${info.where}.`;
+  const btns = [
+    mine ? `<button class="btn pri sm" type="button" data-act="now-go">Your turn · do it now</button>` : "",
+    exc ? `<button class="btn sm" type="button" data-act="seal" data-i="6">See wagon 7</button>` : "",
+    !mine && S.role === "miner" && info.wait && !S.reminded[LOT_ID] ? `<button class="btn sm" type="button" data-act="remind" data-id="${LOT_ID}">Remind ${waitName(info.wait)}</button>` : ""
+  ].join("");
+  return `<div class="jr" aria-label="Where the lot is on its 6-step journey"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="jcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c48f"/><stop offset="1" stop-color="#d8834c"/></linearGradient></defs></svg><div class="jsteps">${steps}</div>
+    <div class="now ${tone}" role="status"><i class="nd"></i><b class="k">${exc ? "Attention" : S.split ? "Done" : "Now"}</b><span class="tx">${txt}</span>${btns ? `<span class="btns">${btns}</span>` : ""}</div></div>`;
+}
+
+/* ---------- search palette (Ctrl/Cmd K or /) ---------- */
+let PAL = { items: [], on: 0 };
+try { if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $("#skbd").textContent = "⌘ K"; } catch (_) {}
+const isReader = () => ["buyer", "bank", "auth"].includes(S.role);
+const passportOk = () => !isReader() || !!S.share[S.role];
+function palIndex() {
+  const out = [], R = ROLES[S.role];
+  const lots = [...allLotsList(), ...kidsList()];
+  lots.forEach(l => {
+    if (isReader() && !(l.live || l.parent === LOT_ID) ) return;
+    if (isReader() && !passportOk()) return;
+    const st = lotStatus(l);
+    out.push({ g: "Lots", ic: "grid", t: l.id, s: `${l.prod} · ${fmt(l.t)} t · ${st[1]}`, k: `${l.id} ${l.prod} lot ${st[1]}`, run: () => { if (R.views.includes("lots")) go("lots"); else go("passport"); openDrawer({ k: "lot", id: l.id }); } });
+  });
+  if (passportOk()) {
+    for (let i = 0; i < 12; i++) {
+      const no = "SL-551" + String(i + 1).padStart(2, "0"), w = "W" + String(i + 1).padStart(2, "0");
+      const bad = i === 6 && S.exception;
+      out.push({ g: "Wagons and seals", ic: "seal", t: `${no} · wagon ${w}`, s: `Lot 000418 · ${bad ? (S.resolved ? "re-sealed as SL-55190 after re-check" : "seal damaged · exception open") : "seal intact"}`, k: `${no} seal wagon ${i + 1} ${w} wag ${bad && S.resolved ? "SL-55190" : ""}`, bad: bad && !S.resolved, run: () => { go("passport"); openDrawer({ k: "seal", i }); } });
+    }
+    EVENTS.filter(e => e.status !== "hidden").forEach(e => out.push({ g: "Custody record", ic: "sig", t: e.t, s: `${e.place}${e.time ? " · " + e.time : ""} · ${e.status === "done" ? "signed" : e.status === "pending" ? "waiting to be signed" : "not yet"}`, k: `${e.t} ${e.place} ${e.d} ${e.id}`, run: () => { go("passport"); openDrawer({ k: "ev", id: e.id }); } }));
+    if (canSee("state")) docsList().forEach((d, i) => out.push({ g: "Documents", ic: "doc", t: d.n, s: `${d.no} · ${d.by}`, k: `${d.n} ${d.no} ${d.by} document`, run: () => { go("passport"); openDrawer({ k: "doc", i }); } }));
+  }
+  R.views.forEach(v => out.push({ g: "Go to", ic: VIEWS[v][1], t: VIEWS[v][0], s: v === S.view ? "You are here" : "Page", k: `${VIEWS[v][0]} page go`, run: () => go(v) }));
+  if (passportOk() && (S.role === "miner" || ["buyer", "bank", "auth"].includes(S.role))) out.push({ g: "Go to", ic: "doc", t: "Audit report", s: "Weights, exceptions and signatures in one report", k: "audit report pdf", run: () => { if (!R.views.includes(S.view)) go(R.views[0]); openReport(); } });
+  Object.entries(ROLES).forEach(([r, x]) => { if (r !== S.role) out.push({ g: "Switch person", ic: "user", t: x.name, s: x.title, k: `${x.name} ${x.title} ${r} switch person role`, run: () => { go(S.view, r); toast(`Signed in as <b>${x.name}</b>`, "info"); } }); });
+  return out;
+}
+function palSearch(q) {
+  const all = palIndex();
+  q = q.trim().toLowerCase();
+  if (!q) {
+    const mine = myAction(), sug = [];
+    if (mine) sug.push({ g: "Suggested", ic: "sig", t: "Your turn on lot 000418", s: lotInfo(LOTS.find(l => l.live)).next, run: () => { go("passport"); setTimeout(() => doAct("now-go"), 450); } });
+    const w7 = all.find(x => x.bad); if (w7) sug.push({ ...w7, g: "Suggested" });
+    return [...sug, ...all.filter(x => x.g === "Lots").slice(0, 5), ...all.filter(x => x.g === "Go to")];
+  }
+  const toks = q.replace(/[-·]/g, " ").split(/\s+/).filter(Boolean);
+  const norm = x => (x.t + " " + x.s + " " + x.k).toLowerCase().replace(/[-·]/g, " ");
+  const tn = x => x.t.toLowerCase().replace(/[-·]/g, " ");
+  const score = x => toks.every(t => tn(x).includes(t)) ? 0 : 1;
+  return all.filter(x => { const h = norm(x), hc = h.replace(/\s+/g, ""); return toks.every(t => h.includes(t)) || hc.includes(q.replace(/[\s\-·]/g, "")); }).map((x, i, arr) => [Math.min(...arr.filter(y => y.g === x.g).map(score)), arr.findIndex(y => y.g === x.g), score(x), i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || a[3] - b[3]).map(a => a[4]).slice(0, 40);
+}
+const PIC = { grid: ICON.grid, doc: ICON.doc, seal: "M12 3l7 4v6c0 4-3 7-7 8c-4-1-7-4-7-8V7z", sig: "M4 19c3 0 4-8 7-8s2 6 5 6 3-3 4-4", user: "M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6", plus: ICON.plus, share: ICON.share, split: ICON.split, shield: ICON.shield };
+function hl(t, q) { const w = q.trim(); if (!w) return t; const i = t.toLowerCase().indexOf(w.toLowerCase()); return i < 0 ? t : t.slice(0, i) + "<mark>" + t.slice(i, i + w.length) + "</mark>" + t.slice(i + w.length); }
+function palRender() {
+  const q = $("#palq").value, items = palSearch(q); PAL.items = items; PAL.on = Math.min(PAL.on, Math.max(0, items.length - 1));
+  if (!items.length) { $("#palres").innerHTML = `<div class="palempty">Nothing matches “${q.replace(/</g, "&lt;")}” for ${ROLES[S.role].name}.<br><span style="font-size:12px">Some records are hidden from this person. Try a lot number, a seal like SL-55107, or a document name.</span></div>`; return; }
+  let g = "", h = "";
+  items.forEach((x, i) => {
+    if (x.g !== g) { g = x.g; h += `<div class="pg">${g}</div>`; }
+    h += `<button class="pr${i === PAL.on ? " on" : ""}" type="button" role="option" aria-selected="${i === PAL.on}" data-act="pal-pick" data-pi="${i}"><span class="pi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${x.bad ? "#ff6b5e" : "#d8834c"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${PIC[x.ic] || ICON.doc}"/></svg></span><span style="min-width:0"><div class="pt">${hl(x.t, q)}</div><div class="ps">${x.s}</div></span><span class="pk">${i === PAL.on ? "Enter ↵" : ""}</span></button>`;
+  });
+  $("#palres").innerHTML = h;
+  const on = $("#palres .pr.on"); if (on) on.scrollIntoView({ block: "nearest" });
+}
+function openPal() {
+  closeDrawer(); $("#menu").hidden = true;
+  const P = $("#pal"); P.hidden = false; $("#palq").value = ""; PAL.on = 0; palRender();
+  if (anim) gsap.fromTo(".palbox", { y: -12, opacity: 0, scale: .98 }, { y: 0, opacity: 1, scale: 1, duration: .25, ease: "power3.out" });
+  setTimeout(() => $("#palq").focus(), 30);
+}
+function closePal() { const P = $("#pal"); if (P && !P.hidden) { P.hidden = true; const b = $("#sbtn"); if (b) b.focus({ preventScroll: true }); } }
+function palPick(i) { const x = PAL.items[i]; if (!x) return; $("#pal").hidden = true; x.run(); }
+document.addEventListener("input", e => { if (e.target && e.target.id === "palq") { PAL.on = 0; palRender(); } });
+document.addEventListener("keydown", e => {
+  const open = $("#pal") && !$("#pal").hidden;
+  if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) { e.preventDefault(); open ? closePal() : openPal(); return; }
+  if (!open && e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); openPal(); return; }
+  if (!open) return;
+  if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); closePal(); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); PAL.on = Math.min(PAL.items.length - 1, PAL.on + 1); palRender(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); PAL.on = Math.max(0, PAL.on - 1); palRender(); }
+  else if (e.key === "Enter" && document.activeElement && document.activeElement.id === "palq") { e.preventDefault(); palPick(PAL.on); }
+}, true);
+document.addEventListener("click", e => { const P = $("#pal"); if (P && !P.hidden && e.target === P) closePal(); });
+
+/* ---------- hold to sign ---------- */
+function holdBtn(label, act, cls = "pri") { return `<button class="btn hold ${cls}" type="button" data-hold="${act}"><span class="fillbar"></span><span>${ic("sig", "currentColor", 16)} ${label}</span></button><div class="hint">Hold (or click) to sign with your key</div>`; }
+let holdT = null;
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest("[data-hold]"); if (!b || b.disabled) return;
+  const bar = b.querySelector(".fillbar");
+  if (!anim) { doAct(b.dataset.hold, b); return; }
+  try { b.setPointerCapture(e.pointerId); } catch (_) {}
+  holdT = gsap.to(bar, { scaleX: 1, duration: .9, ease: "power1.in", onComplete: () => { holdT = null; gsap.set(bar, { scaleX: 0 }); doAct(b.dataset.hold, b); } });
+});
+/* a quick click also signs: releasing early finishes the fill fast; only a cancelled gesture (e.g. scrolling on a phone) aborts */
+document.addEventListener("pointerup", () => { if (holdT) holdT.timeScale(6); }, true);
+document.addEventListener("pointercancel", () => { if (holdT) { const tw = holdT; holdT = null; tw.kill(); document.querySelectorAll(".fillbar").forEach(f => anim && gsap.to(f, { scaleX: 0, duration: .25 })); } }, true);
+document.addEventListener("keydown", e => {
+  const b = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-hold]");
+  if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); doAct(b.dataset.hold, b); }
+  if (e.key === "Escape") { $("#menu").hidden = true; closeReport(); closeDrawer(); }
+  const ae = document.activeElement;
+  if (!b && ae && (e.key === "Enter" || e.key === " ") && ae.matches && ae.matches("[data-act]:not(button):not(input)")) { e.preventDefault(); ae.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+});
+
+/* ---------- clicks ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]");
+  if (!t) { if (!e.target.closest(".who")) $("#menu").hidden = true; return; }
+  const a = t.dataset.act;
+  if (a === "view") { if (t.dataset.v === S.view) { window.scrollTo({ top: 0, behavior: anim ? "smooth" : "auto" }); const m = $(".main"); if (m) m.scrollTo({ top: 0, behavior: anim ? "smooth" : "auto" }); } else go(t.dataset.v); }
+  else if (a === "role") { go(S.view, t.dataset.r); toast(`Signed in as <b>${ROLES[S.role].name}</b>`, "info"); }
+  else if (a === "kpi") openDrawer({ k: t.dataset.k });
+  else if (a === "lot") { const l = findLot(t.dataset.id); if (l) openDrawer({ k: "lot", id: l.id }); }
+  else if (a === "ev") openDrawer({ k: "ev", id: t.dataset.id });
+  else if (a === "seal") openDrawer({ k: "seal", i: +t.dataset.i });
+  else if (a === "doc") openDrawer({ k: "doc", i: +t.dataset.i });
+  else if (a === "d-close") closeDrawer();
+  else if (a === "d-open") { closeDrawer(); go("passport"); }
+  else if (a === "d-go") { closeDrawer(); go(t.dataset.v); }
+  else if (a === "d-go-scan") { closeDrawer(); go("passport", "ao"); setTimeout(() => { if (!S.scanned) doAct("scan"); }, anim ? 700 : 0); }
+  else if (a === "tour-next") tourNext();
+  else if (a === "tour-min") $("#tour").classList.toggle("min");
+  else if (a === "tour-back") { if (!BUSY) tourGo(TOUR_I - 1); }
+  else doAct(a, t);
+});
+$("#whoBtn").addEventListener("click", e => { e.stopPropagation(); const m = $("#menu"); m.hidden = !m.hidden; $("#whoBtn").setAttribute("aria-expanded", String(!m.hidden)); if (!m.hidden && anim) gsap.from(m, { y: -6, opacity: 0, duration: .2 }); });
+
+/* =====================================================================
+   VIEW: LOTS
+   ===================================================================== */
+function vLots() {
+  const allLots = [...S.created, ...LOTS];
+  const inTransit = allLots.filter(l => l.live ? !S.split : (l.stage > 0 && l.stage < 6)).length;
+  const tonnes = allLots.reduce((a, l) => a + l.t, 0);
+  const exc = S.exception && !S.resolved ? 1 : 0;
+  const row = (l, child) => {
+    const st = lotStatus(l);
+    const stage = lotStage(l);
+    const bad = l.live && S.exception && !S.resolved;
+    return `<button type="button" data-act="lot" data-id="${l.id}" class="lot${child ? " child" : ""}" data-in>
+      <div><div class="id">${child ? "↳ " + (l.id === MERGE_ID ? "000512 (B + 000377)" : l.id.slice(-8)) : l.id}</div><div class="sub">${l.prod} · ${fmt(l.t)} t${l.w ? ` · ${l.w} wagons` : ""}</div></div>
+      <div class="hide-s"><div class="prog">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i < stage ? (bad && i === stage - 1 ? "bad" : "on") : ""}"></i>`).join("")}</div><div class="sub" style="margin-top:4px">${stage} of 6 steps signed</div></div>
+      <div class="hide-s sub loc">${l.live ? `<span class="go">Live demo lot →</span>` : lotInfo(l).where}</div>
+      <span class="pill ${st[0]}"><i></i>${st[1]}</span>
+    </button>`;
+  };
+  const kids = kidsList();
+  const rows = allLots.map(l => row(l) + (l.live ? kids.map(k => row(k, true)).join("") : "")).join("");
+  return `
+  <div data-in><div class="eyebrow">${ROLES[S.role].name}</div><h1>${S.role === "miner" ? "Your lots on the corridor" : S.role === "inspector" ? "Lots you inspect" : "Lots on your stretch"}</h1></div>
+  <div class="grid g4" style="margin-top:16px">
+    <button type="button" class="card kpi" data-in data-act="kpi" data-k="transit"><span class="more">View →</span><div class="eyebrow">In transit</div><div class="v" data-count="${inTransit}">0</div><div class="s">lots on the corridor</div></button>
+    <button type="button" class="card kpi" data-in data-act="kpi" data-k="tonnes"><span class="more">View →</span><div class="eyebrow">On passports</div><div class="v" data-count="${tonnes}" data-suffix=" t">0</div><div class="s">tonnes, all lots</div></button>
+    <button type="button" class="card kpi" data-in data-act="kpi" data-k="exc"><span class="more">View →</span><div class="eyebrow">Open exceptions</div><div class="v" data-count="${exc}" style="color:${exc ? "var(--bad)" : "var(--good)"}">0</div><div class="s">${exc ? "wagon 7 seal · lot 000418" : "all seals intact"}</div></button>
+    ${S.role === "miner"
+      ? `<button type="button" class="card kpi" data-in data-act="kpi" data-k="fees"><span class="more">View →</span><div class="eyebrow">Passport fees <span class="draft">Draft</span></div><div class="v" data-count="${Math.round(tonnes * PRICE.perTonne)}" data-prefix="€">0</div><div class="s">${fmt(tonnes)} t × €${PRICE.perTonne.toFixed(2)} · readers pay nothing</div></button>`
+      : `<button type="button" class="card kpi" data-in data-act="kpi" data-k="mine"><span class="more">View →</span><div class="eyebrow">Waiting for you</div><div class="v" data-count="${myAction() ? 1 : 0}" style="color:${myAction() ? "var(--hi)" : "var(--good)"}">0</div><div class="s">${myAction() ? "lot 000418 · act now" : "nothing to sign"}</div></button>`}
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card" data-in>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>Lots</h3>${S.role === "miner" ? `<button class="btn pri" type="button" data-act="view" data-v="new">${ic("plus", "currentColor", 16)}Open a lot</button>` : ""}</div>
+      <div class="lots">${rows}</div>
+    </div>
+    <div class="card mapcard" data-in>
+      <div style="display:flex;justify-content:space-between;align-items:center"><h3>Corridor now</h3></div>
+      <svg id="liveMap" viewBox="0 0 400 230" aria-label="Lots positioned along the corridor"></svg>
+      <div class="sub" style="font-size:12px;color:var(--muted)">Schematic. Dots are lots, positioned by their last signed handover. Click a dot for details.</div>
+    </div>
+  </div>`;
+}
+after.lots = () => {
+  countUps();
+  const m = $("#liveMap"); const NS = "http://www.w3.org/2000/svg";
+  const d = "M380 70 C330 80 300 120 250 110 C190 98 150 60 110 100 C80 130 50 150 22 150";
+  m.innerHTML = `<rect x="0" y="0" width="400" height="230" fill="none"/>
+    <path d="M0 0 H40 C34 60 46 120 30 230 H0z" fill="#0e1a2e"/>
+    <line x1="205" y1="10" x2="205" y2="210" stroke="#3a4456" stroke-dasharray="3 5"/>
+    <text x="210" y="24" font-size="10" fill="#5d6573" font-family="JetBrains Mono, monospace">DRC</text><text x="196" y="24" font-size="10" fill="#5d6573" text-anchor="end" font-family="JetBrains Mono, monospace">ANGOLA</text>
+    <path id="lm" d="${d}" fill="none" stroke="#2a3140" stroke-width="5" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#d8834c" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 6"/>
+    <text x="392" y="52" font-size="10" fill="#8a93a1" text-anchor="end" font-family="JetBrains Mono, monospace">KOLWEZI</text>
+    <text x="205" y="200" font-size="10" fill="#8a93a1" text-anchor="middle" font-family="JetBrains Mono, monospace">DILOLO–LUAU</text>
+    <text x="26" y="172" font-size="10" fill="#8a93a1" font-family="JetBrains Mono, monospace">LOBITO</text>`;
+  const path = m.querySelector("#lm"), L = path.getTotalLength();
+  const lots = [...LOTS.filter(l => !l.live && l.at < 1).map(l => ({ at: l.at, col: "#8a93a1", id: l.id.slice(-6), full: l.id })), { at: lotProgress(), col: S.exception && !S.resolved ? "#ff6b5e" : "#f6c48f", id: "000418", full: LOT_ID, live: true }];
+  lots.forEach(l => {
+    const p = path.getPointAtLength(L * l.at);
+    const g = document.createElementNS(NS, "g"); g.setAttribute("transform", `translate(${p.x} ${p.y})`); g.setAttribute("data-act", "lot"); g.setAttribute("data-id", l.full); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", `Lot ${l.id} details`);
+    g.innerHTML = `<circle r="${l.live ? 14 : 0}" fill="${l.col}" opacity=".25" class="pulse"/><circle r="14" fill="transparent"/><circle r="${l.live ? 6 : 4.5}" fill="${l.col}"/><text y="${l.live ? -12 : 18}" font-size="10" text-anchor="middle" fill="${l.col}" font-family="JetBrains Mono, monospace">${l.id}</text>`;
+    m.appendChild(g);
+    if (l.live && anim) gsap.fromTo(g.querySelector(".pulse"), { attr: { r: 6 }, opacity: .5 }, { attr: { r: 20 }, opacity: 0, duration: 1.6, repeat: -1, ease: "power1.out" });
+  });
+};
+function countUps() {
+  document.querySelectorAll("[data-count]").forEach(n => {
+    const to = +n.dataset.count, suf = n.dataset.suffix || "", pre = n.dataset.prefix || "";
+    if (!anim || !FRESH) { n.textContent = pre + fmt(to) + suf; return; }
+    const o = { v: 0 }; gsap.to(o, { v: to, duration: 1.2, ease: "power3.out", onUpdate: () => n.textContent = pre + fmt(Math.round(o.v)) + suf });
+  });
+}
+
+/* =====================================================================
+   VIEW: PASSPORT
+   ===================================================================== */
+function canSee(part) {
+  const r = S.role;
+  if (r === "miner") return true;
+  if (["inspector"].includes(r)) return part !== "origin";
+  if (["drc", "ao", "port"].includes(r)) return part === "custody";
+  if (["buyer", "bank", "auth"].includes(r)) return !!S.share[r];
+  return true;
+}
+function vPassport() {
+  const reader = ["buyer", "bank", "auth"].includes(S.role);
+  if (reader && !S.share[S.role]) return `<div class="card" data-in style="max-width:560px"><div class="eyebrow">${LOT_ID}</div><h1>Not shared with you yet</h1><p style="color:var(--soft)">Kando Minerals decides who can read this passport. Ask the miner to share it, or switch to the miner and turn on sharing.</p><button class="btn pri" type="button" data-act="view-as-miner-share">Go to the miner's sharing settings</button></div>`;
+  const st = lotState(), sig = sigCount();
+  const shown = EVENTS.filter(e => e.status !== "hidden");
+  const signed = chain(false);
+  const done = EVENTS.filter(e => e.status === "done");
+  const lv = { declared: 0, certified: 0, witnessed: 0 }; done.forEach(e => lv[e.lvl] += e.sig);
+  const evHtml = shown.map(e => {
+    const vis = canSee(e.part);
+    const h = signed.find(s => s.id === e.id);
+    const cls = e.status === "pending" ? "pending" : e.status === "locked" ? "locked" : "";
+    const flag = e.id === "border" && S.exception ? " flag" : "";
+    const right = e.status === "done" ? `<div class="state">${e.sig} signature${e.sig > 1 ? "s" : ""}</div>` : e.status === "pending" ? `<span class="pill p-transit"><i></i>waiting</span>` : `<div class="state">locked</div>`;
+    const d = evDesc(e);
+    return `<div class="ev ${cls}${flag}${vis ? "" : " masked"}" id="ev-${e.id}" data-in data-act="ev" data-id="${e.id}" tabindex="0" role="button" aria-label="${e.t}: details">
+      <div class="ic" style="color:${LVLC[e.lvl]}">${ic(e.ic, LVLC[e.lvl])}</div>
+      <div><div class="t">${e.t}</div><div class="d">${vis ? d : `${ic("lock", "#8a93a1", 13)}Hidden from your role`}</div>
+        <div class="m"><span class="lvl"><i style="background:${LVLC[e.lvl]}"></i>${e.lvl}</span><span>${WHO[e.by]}</span><span>${e.place}</span>${e.time ? `<span class="mono">${e.time}</span>` : ""}${h ? `<span class="fp">#${h.h}</span>` : ""}</div></div>
+      ${right}<div class="stamp">Signed</div></div>`;
+  }).join("");
+  const seals = Array.from({ length: 12 }, (_, i) => {
+    let c = ""; if (ev("load").status === "done") c = "ok";
+    if (S.exception && i === 6) c = S.resolved ? "fix" : "bad";
+    return `<div class="wg ${c}" id="wg${i}" data-act="seal" data-i="${i}" tabindex="0" role="button" aria-label="Wagon ${i + 1} seal details"><div class="s"></div><span>W${String(i + 1).padStart(2, "0")}</span></div>`;
+  }).join("");
+  return `
+  <div class="card" data-in>
+    <div class="phead">
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="eyebrow">Lot passport</span><span class="pill p-port" title="Each lot is a non-tradable token. It can be split, merged or pledged, but never copied, edited or sold."><i></i>Non-tradable lot token</span><button class="pill ${st[0]} pbtn" type="button" ${S.exception && !S.resolved ? 'data-act="seal" data-i="6"' : `data-act="lot" data-id="${LOT_ID}"`} title="Details"><i></i>${st[1]}</button>${S.pledge && (S.role === "miner" || S.role === "bank") ? `<span class="pill p-wait"><i></i>Pledged · Trade-finance bank</span>` : ""}${reader ? `<span class="pill p-port"><i></i>Read only · shared by Kando Minerals</span>` : ""}</div>
+        <h1 class="mono" style="font-family:var(--f-mono);font-weight:500;font-size:clamp(18px,2.4vw,26px);color:var(--hi)">${LOT_ID}</h1>
+        <div class="stats">
+          <div><b>500</b><span>tonnes</span></div><div><b>12</b><span>wagons</span></div><div><b>Co(OH)₂</b><span>product</span></div>
+        </div>
+      </div>
+      <div class="ringwrap"><svg class="ring" id="ring" viewBox="0 0 120 120" aria-label="Signatures by trust level"></svg>
+        <div class="legend">
+          <div><i style="background:${LVLC.declared}"></i><span>Declared</span><b>${lv.declared}</b><small>the miner's own word</small></div>
+          <div><i style="background:${LVLC.certified}"></i><span>Certified</span><b>${lv.certified}</b><small>inspector or state checked it</small></div>
+          <div><i style="background:${LVLC.witnessed}"></i><span>Witnessed</span><b>${lv.witnessed}</b><small>both sides of a handover signed</small></div>
+        </div></div>
+    </div>
+    ${journeyHtml()}
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card" data-in><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>Custody record</h3><span class="eyebrow" title="Each entry carries a fingerprint of itself and everything before it. Change one word and every later fingerprint breaks.">#&nbsp;= tamper-proof fingerprint</span></div><div class="tl">${evHtml}</div></div>
+    <div class="grid pcol" style="align-content:start">
+      <div class="card" data-in id="actionCard">${actionPanel()}</div>
+      <div class="card" data-in><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>Wagon seals</h3><span class="eyebrow">SL-55101 to 112</span></div><div class="wag">${seals}</div></div>
+      <div class="card" data-in><h3 style="margin-bottom:10px">Documents on this passport</h3>${canSee("state") ? `<div class="docs">${docsList().map((x, i) => `<button class="doc" type="button" data-act="doc" data-i="${i}">${ic("file", "#8a93a1", 13)}${x.n}</button>`).join("")}</div>` : `<div class="mask">${ic("lock", "#8a93a1", 16)}Documents are not shared with your role.</div>`}</div>
+      ${S.role === "miner" ? `<div class="card" data-in><div style="display:flex;justify-content:space-between;align-items:center"><h3>Passport fee</h3><span class="draft">Draft price</span></div><div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="bign" style="font-size:40px" data-count="${500 * PRICE.perTonne}" data-prefix="€">€0</span><span style="color:var(--muted)">500 t × €${PRICE.perTonne.toFixed(2)}</span></div><div class="hint">${PRICE.source}. Readers pay nothing.</div></div>` : ""}
+    </div>
+  </div>`;
+}
+function actionPanel() {
+  const a = myAction();
+  const reader = ["buyer", "bank", "auth"].includes(S.role);
+  if (a === "border") {
+    return `<div class="eyebrow">Your action · Angola rail</div><h3 style="margin:4px 0 6px">Receive lot 000418 at the border</h3>
+      <p style="margin:0;color:var(--soft);font-size:13.5px">Check the 12 seal numbers against the passport, then sign the handover.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${S.scanned ? "" : `<button class="btn pri" type="button" data-act="scan">${ic("check", "currentColor", 16)}Scan 12 seals</button>`}</div>
+      ${S.scanned ? `<div class="mask" style="border-color:var(--bad);color:var(--chalk);margin:12px 0">${ic("warn", "#ff6b5e", 16)}<span>Wagon 7: seal SL-55107 damaged. It will be logged as an exception with your name and the time.</span></div>${holdBtn("Sign handover · 11 ok, 1 exception", "sign-border")}` : ""}`;
+  }
+  if (a === "port") return `<div class="eyebrow">Your action · Lobito terminal</div><h3 style="margin:4px 0 6px">Receive at Lobito</h3>
+      <div class="field"><label for="bl">Bill of lading</label><input type="text" id="bl" value="${S.bl}"></div>
+      <div class="field"><label>Seal check</label><div class="mono" style="font-size:12.5px">11 intact · wagon 7 held for re-check</div></div><div style="margin-top:12px">${holdBtn("Sign receipt", "sign-port")}</div>`;
+  if (a === "recheck") return `<div class="eyebrow">Your action · inspector</div><h3 style="margin:4px 0 6px">Re-weigh wagon 7</h3>
+      <div class="field"><label for="rw">Measured weight</label><input type="text" id="rw" value="40.9 t"></div>
+      <div class="field"><label for="ns">New seal</label><input type="text" id="ns" value="SL-55190"></div>
+      <div class="hint">Loading weight for wagon 7 was 41.7 t. A shortfall over 0.5 % is signed as a loss on the record, with your name and the time.</div><div class="err" id="rcErr"></div><div style="margin-top:12px">${holdBtn("Sign re-check", "sign-recheck", "blue")}</div>`;
+  if (a === "merge") return `<div class="eyebrow">Your action · Lobito terminal</div><h3 style="margin:4px 0 10px">Merge child lot B with another lot for one shipment</h3><button class="btn pri" type="button" data-act="view" data-v="split">${ic("split", "currentColor", 16)}Go to merge</button>`;
+  if (a === "split") return `<div class="eyebrow">Ready</div><h3 style="margin:4px 0 10px">The lot is clean and at port</h3><button class="btn pri" type="button" data-act="view" data-v="split">${ic("split", "currentColor", 16)}Split for two buyers</button>`;
+  if (reader) return `<div class="eyebrow">You can read this passport</div><h3 style="margin:4px 0 10px">Check that nothing was changed</h3><button class="btn blue" type="button" data-act="view" data-v="verify">${ic("shield", "currentColor", 16)}Verify the record</button>`;
+  if (S.role === "miner") return `<div class="eyebrow">Your lot</div><h3 style="margin:4px 0 6px">${nextWaiting()}</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn" type="button" data-act="view" data-v="share">${ic("share", "currentColor", 16)}Share with buyer or bank</button><button class="btn" type="button" data-act="report">${ic("doc", "currentColor", 16)}Audit report</button></div>`;
+  return `<div class="eyebrow">Nothing for you to sign</div><h3 style="margin:4px 0 6px">${nextWaiting()}</h3><p class="hint">You see only the custody part of lots you carry.</p>`;
+}
+function nextWaiting() {
+  if (S.merged) return `Split into A and B. B was then merged with lot 000377 into ${MERGE_ID.slice(-6)}.`;
+  if (S.split) return "Split into two child lots. Both passports point back to this one.";
+  if (ev("border").status === "pending") return "Waiting for Angola rail to sign the border handover";
+  if (ev("port").status === "pending") return "Waiting for Lobito terminal to sign receipt";
+  if (ev("recheck").status === "pending") return "Flagged until the inspector re-checks wagon 7";
+  return "All handovers signed";
+}
+after.passport = () => {
+  countUps2();
+  drawRing(); drawCorr();
+};
+function countUps2() {
+  document.querySelectorAll("[data-count]").forEach(n => {
+    const to = +n.dataset.count, pre = n.dataset.prefix || "";
+    if (!anim || !FRESH) { n.textContent = pre + fmt(to); return; }
+    const o = { v: 0 }; gsap.to(o, { v: to, duration: 1.2, ease: "power3.out", onUpdate: () => n.textContent = pre + fmt(Math.round(o.v)) });
+  });
+}
+function drawRing() {
+  const r = $("#ring"); if (!r) return;
+  const done = EVENTS.filter(e => e.status === "done"); const lv = { declared: 0, certified: 0, witnessed: 0 }; done.forEach(e => lv[e.lvl] += e.sig);
+  const tot = Object.values(lv).reduce((a, b) => a + b, 0) || 1, C = 6 * 46, HX = "M60 14 L99.84 37 L99.84 83 L60 106 L20.16 83 L20.16 37 Z";
+  let off = 0, html = `<path d="${HX}" fill="none" stroke="#222a37" stroke-width="12" stroke-linejoin="round"/>`;
+  Object.entries(lv).forEach(([k, v]) => { const len = v / tot * C; html += `<path class="arc" d="${HX}" fill="none" stroke="${LVLC[k]}" stroke-width="12" stroke-linejoin="round" stroke-dasharray="${Math.max(0, len - 3)} ${C}" stroke-dashoffset="${-off}" data-len="${len}"/>`; off += len; });
+  html += `<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#ede7dd" font-family="Bricolage Grotesque, sans-serif">${tot}</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="#8a93a1" font-family="JetBrains Mono, monospace">SIGNED</text>`;
+  r.innerHTML = html;
+  if (anim && FRESH) r.querySelectorAll(".arc").forEach((a, i) => gsap.from(a, { attr: { "stroke-dasharray": `0 ${C}` }, duration: 1, delay: .2 + i * .15, ease: "power3.out" }));
+}
+function drawCorr() {
+  const s = $("#corr"); if (!s) return;
+  const p = lotProgress(), x = 30 + p * 740;
+  const stops = [[30, "Kolwezi"], [400, "Border"], [770, "Lobito"]];
+  s.innerHTML = `<line x1="30" y1="30" x2="770" y2="30" stroke="#2a3140" stroke-width="6" stroke-linecap="round"/>
+    <line id="corrFill" x1="30" y1="30" x2="${x}" y2="30" stroke="url(#cg)" stroke-width="6" stroke-linecap="round"/>
+    <defs><linearGradient id="cg"><stop offset="0" stop-color="#8a4a24"/><stop offset="1" stop-color="#f6c48f"/></linearGradient></defs>
+    ${stops.map(([sx, l]) => `<circle cx="${sx}" cy="30" r="6" fill="#0a0d12" stroke="#5d6573" stroke-width="2"/><text x="${sx}" y="60" font-size="12" text-anchor="${sx === 30 ? "start" : sx === 770 ? "end" : "middle"}" fill="#8a93a1" font-family="JetBrains Mono, monospace">${l}</text>`).join("")}
+    <g id="corrTrain" transform="translate(${x} 30)"><rect x="-14" y="-9" width="28" height="18" rx="4" fill="${S.exception && !S.resolved ? "#ff6b5e" : "#f6c48f"}"/><rect x="-9" y="-4" width="18" height="8" rx="2" fill="#3a1c0a"/></g>`;
+  const from = FRESH ? 30 : CORRX; CORRX = x;
+  if (anim && from !== x) { gsap.from("#corrFill", { attr: { x2: from }, duration: 1.1, ease: "power3.out" }); gsap.from("#corrTrain", { attr: { transform: `translate(${from} 30)` }, duration: 1.1, ease: "power3.out" }); }
+}
+
+/* =====================================================================
+   VIEW: NEW LOT (miner)
+   ===================================================================== */
+function vNew() {
+  const n = S.newLot, wag = Math.max(1, Math.round(n.t / 41.7));
+  const docs = [["lic", "Export licence"], ["title", "Mining title"], ["quota", n.prod === "co" ? "ARECOMS quota allocation" : "Sales contract summary"]];
+  return `<div data-in><div class="eyebrow">Kando Minerals</div><h1>Open a lot passport</h1></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" data-in>
+      <div class="eyebrow" style="margin-bottom:8px">1 · Product</div>
+      <div class="seg" role="group"><button type="button" data-act="np" data-p="co" aria-pressed="${n.prod === "co"}">Cobalt hydroxide</button><button type="button" data-act="np" data-p="cu" aria-pressed="${n.prod === "cu"}">Copper cathode</button></div>
+      <div class="eyebrow" style="margin:18px 0 6px">2 · Declared tonnes</div>
+      <div style="display:flex;align-items:baseline;gap:12px"><span class="bign" id="nT">${fmt(n.t)}</span><span style="color:var(--muted)">t · about <b id="nW" style="color:var(--chalk)">${wag}</b> wagons</span></div>
+      <input type="range" id="nTr" min="40" max="1500" step="10" value="${n.t}" aria-label="Declared tonnes">
+      <div class="eyebrow" style="margin:18px 0 8px">3 · Attach your documents <span style="text-transform:none;letter-spacing:0">· tap to add or remove</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${docs.map(([k, l]) => `<button class="dchip" type="button" data-act="nd" data-k="${k}" aria-pressed="${!!n.docs[k]}">${ic(n.docs[k] ? "tick" : "plus", "currentColor", 14)}${l}</button>`).join("")}</div>
+      <div class="hint">Everything you enter is marked <b style="color:var(--declared)">declared</b> until the inspector certifies it.</div>
+    </div>
+    <div class="card" data-in>
+      <div class="eyebrow">Preview</div>
+      <div class="mono" style="color:var(--hi);margin:6px 0 10px">ORG-${n.prod === "co" ? "CO" : "CU"}-2027-${String(502 + S.created.length).padStart(6, "0")}</div>
+      <div class="ev" style="margin-bottom:12px"><div class="ic">${ic("open", LVLC.declared)}</div><div><div class="t">Lot opened</div><div class="d">${n.prod === "co" ? "Co(OH)₂" : "Cu cathode"} · <span id="nPT">${fmt(n.t)}</span> t declared · ${Object.values(n.docs).filter(Boolean).length} documents</div><div class="m"><span class="lvl"><i style="background:${LVLC.declared}"></i>declared</span><span>Kando Minerals</span></div></div><div></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="color:var(--muted)">Passport fee</span><span class="draft">Draft price</span></div>
+      <div style="display:flex;align-items:baseline;gap:10px"><span class="bign" style="font-size:38px" id="nFee">€${fmt(Math.round(n.t * PRICE.perTonne))}</span><span style="color:var(--muted)"><span id="nFT">${fmt(n.t)}</span> t × €${PRICE.perTonne.toFixed(2)}</span></div>
+      <div style="margin-top:16px">${n.docs.lic && n.docs.title ? holdBtn("Open passport", "create") : `<button class="btn" type="button" disabled>Attach export licence and mining title first</button>`}</div>
+      <div class="hint">Next: an accredited inspector weighs, samples and seals the lot.</div>
+    </div>
+  </div>`;
+}
+after.new = () => {
+  const r = $("#nTr"); r.addEventListener("input", () => {
+    S.newLot.t = +r.value; $("#nT").textContent = fmt(S.newLot.t); $("#nW").textContent = Math.max(1, Math.round(S.newLot.t / 41.7));
+    $("#nFee").textContent = "€" + fmt(Math.round(S.newLot.t * PRICE.perTonne)); $("#nPT").textContent = $("#nFT").textContent = fmt(S.newLot.t);
+  });
+};
+
+/* =====================================================================
+   VIEW: SPLIT (port)
+   ===================================================================== */
+function vSplit() {
+  if (S.split) return `<div data-in><div class="eyebrow">Lobito mineral terminal</div><h1>${S.merged ? "Split and merged" : "Lot split"}</h1></div>
+    <div class="kids" data-in>${S.split.map((k, i) => `<div class="card" data-act="lot" data-id="${LOT_ID}-${i ? "B" : "A"}" tabindex="0" role="button"><div class="eyebrow">Child lot ${i ? "B" : "A"}</div><div class="mono" style="color:var(--hi);margin:4px 0">${LOT_ID}-${i ? "B" : "A"}</div><div class="bign" style="font-size:40px">${k} t</div><div class="hint">New child token · points back to ${LOT_ID} · inherits all ${sigCount()} signatures</div></div>`).join("")}</div>
+    <div class="card" data-in style="margin-top:14px"><div class="eyebrow">Mass balance</div><div class="mono" style="margin-top:6px;color:var(--good)">${S.split[0]} + ${S.split[1]} = 500 t ✓ · parent passport closed</div></div>
+    ${mergeCard()}`;
+  if (myAction() !== "split") return `<div class="card" data-in style="max-width:560px"><div class="eyebrow">Split lot</div><h1>Not ready to split</h1><p style="color:var(--soft)">${nextWaiting()}.</p></div>`;
+  return `<div data-in><div class="eyebrow">Lobito mineral terminal</div><h1>Split ${LOT_ID.slice(-6)} for two buyers</h1></div>
+  <div class="card" data-in style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="eyebrow">Parent lot · 500 t</span><span class="mono" id="sum"></span></div>
+    <div class="bal" id="bal"><div class="a" id="ba"></div><div class="b" id="bb"></div><div id="bo"></div><span class="limit" id="lim"></span></div>
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+      <div class="slider"><label for="sa">Child lot A <b id="saO"></b></label><input type="range" id="sa" min="0" max="500" step="10" value="${S.splitA}"></div>
+      <div class="slider"><label for="sb">Child lot B <b id="sbO"></b></label><input type="range" id="sb" min="0" max="500" step="10" value="${S.splitB}"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="btn" type="button" data-act="preset" data-a="300" data-b="200">300 + 200</button><button class="btn" type="button" data-act="preset" data-a="300" data-b="260">Try 300 + 260</button></div>
+    <div style="margin-top:16px" id="splitGo"></div>
+  </div>`;
+}
+function mergeCard() {
+  const B = S.split[1];
+  if (S.merged) return `<div class="card" data-in style="margin-top:14px"><div class="eyebrow">Merged for one shipment</div>
+      <div class="mono" style="color:var(--hi);margin:6px 0">${MERGE_ID}</div><div class="bign" style="font-size:40px">${S.merged.t} t</div>
+      <div class="mono" style="margin-top:6px;color:var(--good)">${B} t (000418-B) + 180 t (000377) = ${S.merged.t} t ✓</div>
+      <div class="hint">The two tokens become one. Both custody records are kept inside it, so a buyer can trace every tonne back to its mine.</div></div>`;
+  const c = CANDS.find(x => x.id === S.mPick);
+  return `<div class="card" data-in style="margin-top:14px"><div class="eyebrow">Merge</div><h3 style="margin:4px 0 2px">Combine child lot B (${B} t cobalt) with another lot</h3>
+    <div class="hint" style="margin:0">Pick a lot to merge with. The record checks product, place and signatures.</div>
+    <div class="cands">${CANDS.map(x => `<button class="cand" type="button" data-act="mpick" data-id="${x.id}" aria-pressed="${S.mPick === x.id}"><div><div class="id">${x.id}</div><div class="sub" style="font-size:12px;color:var(--muted)">${x.prod} · ${fmt(x.t)} t · ${x.where}</div></div><span class="mono" style="font-size:11px;color:var(--muted)">${S.mPick === x.id ? "selected" : "select"}</span></button>`).join("")}</div>
+    ${!c ? "" : c.why ? `<div class="refuse">${ic("warn", "#ff6b5e", 16)}<span><b>Refused.</b> ${c.why}</span></div>` : `<div class="okbox"><span class="mono" style="color:var(--good)">${B} t + ${c.t} t = ${B + c.t} t ✓</span> · same product, both at Lobito, all steps signed. Tonnes in = tonnes out.</div><div style="margin-top:12px">${holdBtn("Sign merge", "sign-merge")}</div>`}
+  </div>`;
+}
+after.split = () => {
+  if (!$("#sa")) return;
+  const upd = () => {
+    const a = +$("#sa").value, b = +$("#sb").value, tot = a + b, over = Math.max(0, tot - 500), scale = Math.max(500, tot);
+    S.splitA = a; S.splitB = b;
+    $("#saO").textContent = a + " t"; $("#sbO").textContent = b + " t";
+    $("#ba").style.width = (a - (over > 0 ? Math.min(a, over) * 0 : 0)) / scale * 100 + "%"; $("#ba").textContent = a ? a + " t" : "";
+    $("#bb").style.width = Math.max(0, b - over) / scale * 100 + "%"; $("#bb").textContent = b - over > 40 ? (b - over) + " t" : "";
+    $("#bo").className = over ? "over" : ""; $("#bo").style.width = over / scale * 100 + "%"; $("#bo").textContent = over ? "+" + over + " t" : "";
+    $("#lim").style.left = (500 / scale * 100) + "%";
+    const ok = tot === 500 && a > 0 && b > 0;
+    $("#sum").innerHTML = `<span style="color:${ok ? "var(--good)" : tot > 500 ? "var(--bad)" : "var(--muted)"}">${a} + ${b} = ${tot} t ${ok ? "✓" : tot > 500 ? "· over by " + over + " t" : "· " + (500 - tot) + " t unassigned"}</span>`;
+    $("#splitGo").innerHTML = ok ? holdBtn("Sign split", "sign-split") : `<button class="btn" type="button" disabled>${tot > 500 ? "Refused · the same tonnes would be counted twice" : "Assign all 500 t to sign"}</button>`;
+    if (tot > 500 && anim) gsap.fromTo("#bal", { x: -6 }, { x: 0, duration: .4, ease: "elastic.out(1,.3)" });
+  };
+  $("#sa").addEventListener("input", upd); $("#sb").addEventListener("input", upd); upd();
+  after._splitUpd = upd;
+};
+
+/* =====================================================================
+   VIEW: SHARE (miner)
+   ===================================================================== */
+const FIELDS = [["Identity", "all"], ["Origin and licences", "origin"], ["Quality and assay", "quality"], ["State papers", "state"], ["Custody trail and seals", "custody"], ["Price and contract", "never"]];
+function vShare() {
+  const R = [["buyer", "EU buyer"], ["bank", "Bank"], ["auth", "Authority"], ["rail", "Rail and port"]];
+  const cell = (r, part) => {
+    if (part === "never") return `<span class="no" title="Never shared">✕</span>`;
+    if (r === "rail") return part === "custody" || part === "all" ? `<span class="tick">✓</span>` : `<span class="no">–</span>`;
+    return S.share[r] ? `<span class="tick">✓</span>` : `<span class="no">–</span>`;
+  };
+  return `<div data-in><div class="eyebrow">Kando Minerals · ${LOT_ID}</div><h1>Who can read this passport</h1></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" data-in>
+      ${R.slice(0, 3).map(([k, l]) => `<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span class="av" style="background:${ROLES[k].col}">${ROLES[k].av}</span><div style="flex:1;min-width:0"><div style="font-weight:600">${ROLES[k].name}</div><div class="hint" style="margin:0">${S.share[k] ? "Can read · free · until 30 Jun 2027" : "No access"}</div></div><button class="tg" type="button" data-act="tg" data-k="${k}" aria-pressed="${S.share[k]}" aria-label="Share with ${l}"></button></div>`).join("")}
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0"><span class="av" style="background:#5fd39a">RP</span><div style="flex:1"><div style="font-weight:600">Rail operators and port</div><div class="hint" style="margin:0">Custody part only, always. They sign it.</div></div>${ic("lock", "#8a93a1", 18)}</div>
+    </div>
+    <div class="card" data-in>
+      <h3 style="margin-bottom:6px">What each reader sees</h3>
+      <div class="scroll-x"><table class="mx"><thead><tr><th>Field</th>${R.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead>
+      <tbody>${FIELDS.map(([f, part]) => `<tr><td>${f}</td>${R.map(([k]) => `<td>${cell(k, part)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn blue" type="button" data-act="view-as" data-r="buyer">${ic("eye", "currentColor", 16)}Preview as EU buyer</button><button class="btn" type="button" data-act="view-as" data-r="bank">Preview as bank</button></div>
+    </div>
+  </div>`;
+}
+
+/* =====================================================================
+   VIEW: VERIFY (readers)
+   ===================================================================== */
+function vVerify() {
+  const r = S.role;
+  if (!S.share[r]) return vPassport();
+  const done = EVENTS.filter(e => e.status === "done");
+  const extra = r === "buyer" ? `
+    <div class="card" data-in><h3 style="margin-bottom:6px">EU battery due diligence <span class="draft" style="margin-left:6px">Illustrative</span></h3>
+      ${[["Origin identified to the mine", "Licence and site from the miner, inspector certificate", true], ["Unbroken chain of custody", S.exception && !S.resolved ? "Open exception on wagon 7" : `${done.filter(e => e.part === "custody").length} handovers signed`, !(S.exception && !S.resolved)], ["Third-party sampling and assay", "Accredited inspector · Co 32.1 %", true], ["Exceptions explained", S.exception ? (S.resolved ? (S.loss ? `Wagon 7: ${S.loss.toFixed(1)} t loss logged, re-sealed` : "Wagon 7 re-weighed and re-sealed") : "Waiting for re-check") : "None", !S.exception || S.resolved], ["No duplicate claims on these seals", "Each seal used once", true]].map(([a, b, ok]) => `<div class="chk"><span class="${ok ? "tick" : "no"}" style="${ok ? "" : "background:rgba(255,107,94,.15);color:var(--bad)"}">${ok ? "✓" : "!"}</span><div>${a}<small>${b}</small></div></div>`).join("")}
+      <div class="hint">Applies to cobalt in batteries sold in the EU from 18 Aug 2027.</div></div>` :
+    r === "bank" ? pledgeCard() : `
+    <div class="card" data-in><h3 style="margin-bottom:6px">Export check</h3>
+      <div class="chk"><span class="tick">✓</span><div>Quota certificate matches<small>ARECOMS Q-27-0418 · 500 t</small></div></div>
+      <div class="chk"><span class="${S.loss ? "no" : "tick"}" style="${S.loss ? "background:rgba(242,184,75,.15);color:var(--warn)" : ""}">${S.loss ? "!" : "✓"}</span><div>${S.loss ? "Exported weight reconciled, with a logged loss" : "Exported weight matches certified weight"}<small>500.0 t at loading · ${S.resolved ? `re-check ${parseFloat(ev("recheck").d)} t on wagon 7${S.loss ? ` · ${S.loss.toFixed(1)} t short` : ""}` : "no re-check yet"}</small></div></div>
+      <div class="chk"><span class="tick">✓</span><div>Customs exit linked<small>EX1-27-11904</small></div></div></div>`;
+  return `<div data-in><div class="eyebrow">${ROLES[r].name} · read only</div><h1>Verify ${LOT_ID.slice(-6)}</h1></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" data-in>
+      <div id="vb"></div>
+      <div id="vlist">${done.map((e, i) => `<div class="vrow" id="vr${i}" data-act="ev" data-id="${e.id}" tabindex="0" role="button"><span class="vdot"></span><div><div style="font-weight:600;font-size:13.5px">${e.t}</div><div class="hint" style="margin:0">${WHO[e.by]} · ${e.sig} signature${e.sig > 1 ? "s" : ""}</div></div><span class="st">not checked</span></div>`).join("")}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center"><button class="btn blue" type="button" data-act="verify" data-alt="0">${ic("shield", "currentColor", 16)}Verify the record</button>
+      <button class="btn" type="button" data-act="verify" data-alt="1">${ic("file", "currentColor", 16)}Check a PDF someone emailed you</button></div>
+      <div class="hint">The emailed PDF has the weight edited to 520 t.</div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn" type="button" data-act="report">${ic("doc", "currentColor", 16)}Open audit report</button><span class="hint" style="margin:0">Weights reconciled, exceptions explained, ready for an auditor.</span></div>
+    </div>
+    <div class="grid" style="align-content:start">${extra}</div>
+  </div>`;
+}
+after.verify = () => { const lv = S.lastVerify; if (lv && lv.role === S.role && q(".vrow")) { const keep = S.altered; S.altered = lv.altered; runVerify(true); S.altered = keep; } };
+function pledgeCard() {
+  const open = S.exception && !S.resolved;
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Pledge this lot</h3><span class="pill p-wait"><i></i>Phase 2 · financing</span></div>`;
+  if (S.pledge) return `<div class="card" data-in id="pledgeCard">${head}
+      <div class="okbox"><b>Pledged to Trade-finance bank</b><div class="mono" style="margin-top:4px;font-size:12.5px">€${fmt(S.pledge.amount)} · until ${S.pledge.until} · #${S.pledge.h}</div>${S.split ? `<div class="hint" style="margin:4px 0 0">Covers 000418 and its child lots.</div>` : ""}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn" type="button" data-act="pledge2">Another lender tries to pledge it</button><button class="btn" type="button" data-act="unpledge">Release pledge</button></div>
+      ${S.pledgeMsg ? `<div class="refuse">${ic("warn", "#ff6b5e", 16)}<span>${S.pledgeMsg}</span></div>` : ""}</div>`;
+  return `<div class="card" data-in id="pledgeCard">${head}
+      <p style="color:var(--soft);font-size:13.5px;margin:8px 0 0">Register the lot token as collateral. A token holds one pledge at a time, so the same cobalt can't secure two loans.</p>
+      <div class="field"><label for="pa">Loan amount (€)</label><input type="text" id="pa" value="1,500,000"></div>
+      <div class="field"><label for="pu">Until</label><input type="text" id="pu" value="30 Jun 2027"></div>
+      <div class="err" id="pErr"></div>
+      <div style="margin-top:12px">${open ? `<button class="btn" type="button" disabled>Can't pledge while the wagon 7 exception is open</button>` : !S.bankVerified ? `<button class="btn" type="button" disabled>Verify the record first</button><div class="hint">The bank only lends against a record it has checked.</div>` : holdBtn("Register pledge", "pledge", "blue")}</div></div>`;
+}
+function reportHtml() {
+  const r = S.role, b = ev("border"), p = ev("port"), rc = ev("recheck");
+  const done = EVENTS.filter(e => e.status === "done"), lv = { declared: 0, certified: 0, witnessed: 0 }; done.forEach(e => lv[e.lvl] += e.sig);
+  const last = chain(false).slice(-1)[0];
+  const st = (k, t) => `<span class="st-${k}">${t}</span>`;
+  const rw = rc.status === "done" ? parseFloat(rc.d) : null;
+  const rows = [
+    ["Declared by the miner", "500 t", "declared", st("ok", "✓ reference")],
+    ["Weighed and sealed at loading", "500.0 t · 12 seals", "certified", st("ok", "✓ matches")],
+    ["Loaded on DRC rail", "12 wagons", "witnessed", st("ok", "✓ 12 / 12 seals")],
+    ["Border handover", b.status === "done" ? "11 / 12 seals" : "–", "witnessed", b.status === "done" ? st(S.resolved ? "ok" : "open", S.resolved ? "✓ exception closed" : "! wagon 7 open") : st("wait", "pending")],
+    ["Received at Lobito", p.status === "done" ? "12 wagons" : "–", "witnessed", p.status === "done" ? st("ok", "✓ " + S.bl) : st("wait", "pending")],
+    ["Wagon 7 re-weighed", rw ? `${rw} t vs 41.7 t` : "–", "certified", rw ? (S.loss ? st("open", `! ${S.loss.toFixed(1)} t short · logged`) : st("ok", `✓ ${(Math.abs(rw - 41.7) / 41.7 * 100).toFixed(1)} % off`)) : st("wait", b.status === "done" ? "waiting" : "–")],
+    ...(S.split ? [["Split into A + B", `${S.split[0]} + ${S.split[1]} t`, "witnessed", st("ok", "✓ = 500 t")]] : []),
+    ...(S.merged ? [["B merged with 000377", `${S.split[1]} + 180 t`, "witnessed", st("ok", `✓ = ${S.merged.t} t`)]] : [])
+  ];
+  const xl = !S.exception ? `<div class="hint" style="margin:0">No exceptions on this lot.</div>` : `<div class="xlog">
+      <div><span>06 Mar · 03:15</span>Angola rail logged seal SL-55107 damaged on wagon 7 at Dilolo–Luau.</div>
+      ${p.status === "done" ? `<div><span>13 Mar · 10:20</span>Lobito terminal received the lot and held wagon 7 for re-check.</div>` : ""}
+      ${rc.status === "done" ? `<div><span>13 Mar · 14:05</span>Inspector re-weighed wagon 7 (${rw} t)${S.loss ? `, ${S.loss.toFixed(1)} t short of loading. The loss is on the record` : ""} and fitted seal ${rc.d.split("new seal ")[1]}. Exception closed.</div>` : `<div><span>now</span><b style="color:var(--bad)">Still open.</b> Waiting for the inspector's re-check.</div>`}</div>`;
+  const docs = ["Export licence EL-2291", "Inspector certificate", "Assay report (Co 32.1 %)", "CEEC-27-08812", "OCC-27-3310", "Customs exit EX1-27-11904", "ARECOMS Q-27-0418", ...(p.status === "done" ? [`Bill of lading ${S.bl}`] : [])];
+  return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div class="eyebrow">Audit report · ${LOT_ID}</div><h2>${S.exception && !S.resolved ? "One open exception" : "Clean record"}</h2>
+      <div class="hint" style="margin:0">Prepared for ${ROLES[r].name} · from the signed record · ${sigCount()} signatures · last fingerprint #${last.h}</div></div>
+      <button class="btn" type="button" data-act="close-report" id="closeReport">Close</button></div>
+    <div style="margin-top:10px"><span class="draft">Assurance service · Enterprise plan · team model V3 · draft</span></div>
+    <h4>1 · Weight reconciliation</h4><div class="scroll-x"><table class="rt"><tbody>${rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td><span class="lvl"><i style="background:${LVLC[x[2]]}"></i>${x[2]}</span></td><td>${x[3]}</td></tr>`).join("")}</tbody></table></div>
+    <h4>2 · Exceptions</h4>${xl}
+    <h4>3 · How far to trust it</h4><div class="legend" style="max-width:none;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div><i style="background:${LVLC.declared}"></i><span>Declared</span><b>${lv.declared}</b></div><div><i style="background:${LVLC.certified}"></i><span>Certified</span><b>${lv.certified}</b></div><div><i style="background:${LVLC.witnessed}"></i><span>Witnessed</span><b>${lv.witnessed}</b></div></div>
+    <h4>4 · Documents linked</h4><div class="docs">${docs.map(x => `<span class="doc">${ic("file", "#8a93a1", 13)}${x}</span>`).join("")}</div>
+    ${r === "bank" || r === "miner" ? `<h4>5 · Pledges</h4><div style="font-size:13px">${S.pledge ? `Pledged to Trade-finance bank · €${fmt(S.pledge.amount)} · until ${S.pledge.until}` : "No pledge registered."}</div>` : ""}
+    <div class="hint" style="margin-top:20px">Price and contract terms are not part of this report. If anyone edits an entry, its fingerprint no longer matches and the report fails.</div>`;
+}
+function openReport() {
+  S.reportSeen = true;
+  $("#sheet").innerHTML = reportHtml(); $("#modal").hidden = false; if (typeof renderTour === "function") renderTour();
+  if (anim) gsap.from("#sheet", { y: 24, opacity: 0, duration: .4, ease: "power3.out" });
+  $("#closeReport").focus();
+}
+function closeReport() { $("#modal").hidden = true; }
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeReport(); });
+/* =====================================================================
+   DETAIL PANELS (every card, lot, event, seal, document and feed item)
+   ===================================================================== */
+const STEPS = ["Open", "Check", "Link", "Rail", "Port", "Read"];
+const SIGNERS = { open: ["Kando Minerals"], check: ["Accredited inspector"], state: ["CEEC", "OCC", "DRC customs", "ARECOMS"], load: ["DRC rail operator"], border: ["DRC rail operator (releases)", "Angola rail operator (receives)"], port: ["Lobito mineral terminal"], recheck: ["Accredited inspector"] };
+const LVL_MEAN = { declared: "The miner's own statement. Nobody else has checked it yet.", certified: "Checked by an accredited inspector or a state agency.", witnessed: "Both sides of a handover signed. Neither can change it alone." };
+const WAGON_T = [41.6, 41.8, 41.5, 41.7, 41.9, 41.6, 41.7, 41.4, 41.8, 41.6, 41.7, 41.7];
+function evDesc(e) {
+  if (e.id === "border" && e.status === "done") return S.exception ? "11 / 12 seals intact · wagon 7 seal damaged · exception logged" : "12 / 12 seals intact";
+  if (e.id === "port" && e.status === "done") return `12 wagons received · bill of lading ${S.bl}${S.exception && !S.resolved ? " · wagon 7 held for re-check" : ""}`;
+  return e.d;
+}
+function docsList() {
+  return [
+    { n: "Export licence", no: "EL-2291", by: "Ministry of Mines, DRC", add: "Kando Minerals · 02 Mar", lvl: "declared" },
+    { n: "Inspector certificate", no: "IC-27-0418", by: "Accredited inspector", add: "Inspector · 03 Mar", lvl: "certified" },
+    { n: "Assay report", no: "AS-27-0418 · Co 32.1 % · moisture 38 %", by: "Inspector's lab", add: "Inspector · 03 Mar", lvl: "certified" },
+    { n: "CEEC certificate", no: "CEEC-27-08812", by: "CEEC", add: "CEEC · 04 Mar", lvl: "certified" },
+    { n: "OCC report", no: "OCC-27-3310", by: "OCC", add: "OCC · 04 Mar", lvl: "certified" },
+    { n: "Customs exit", no: "EX1-27-11904", by: "DRC customs", add: "Customs · 04 Mar", lvl: "certified" },
+    { n: "ARECOMS quota", no: "Q-27-0418 · 500 t", by: "ARECOMS", add: "ARECOMS · 04 Mar", lvl: "certified" },
+    ...(ev("port").status === "done" ? [{ n: "Bill of lading", no: S.bl, by: "Lobito mineral terminal", add: "Lobito terminal · 13 Mar", lvl: "witnessed" }] : [])
+  ];
+}
+function kidsList() {
+  if (!S.split) return [];
+  const k = S.split.map((t, i) => ({ id: `${LOT_ID}-${i ? "B" : "A"}`, prod: "Cobalt hydroxide", t, stage: 6, parent: LOT_ID, status: i && S.merged ? ["p-done", `Merged into ${MERGE_ID.slice(-6)}`] : ["p-port", `Ready for buyer ${i + 1}`], where: "Lobito mineral terminal", next: i && S.merged ? `Merged into ${MERGE_ID}` : `Load for buyer ${i + 1}`, wait: null }));
+  if (S.merged) k.push({ id: MERGE_ID, prod: "Cobalt hydroxide", t: S.merged.t, stage: 6, parent: `${LOT_ID}-B + ORG-CO-2027-000377`, status: ["p-port", "Merged · ready to load"], where: "Lobito mineral terminal", next: "Load on the vessel", wait: null });
+  return k;
+}
+const allLotsList = () => [...S.created, ...LOTS];
+function findLot(id) { const all = [...allLotsList(), ...kidsList()]; return all.find(l => l.id === id) || all.find(l => l.id.endsWith(id)); }
+function lotStage(l) { return l.live ? (S.split ? 6 : ev("port").status === "done" ? 5 : ev("border").status === "done" ? 4 : 3) : l.stage; }
+function lotStatus(l) { return l.live ? lotState() : (S.merged && l.id === "ORG-CO-2027-000377") ? ["p-done", `Merged into ${MERGE_ID.slice(-6)}`] : l.status; }
+function lotInfo(l) {
+  if (l.live) {
+    if (S.split) return { where: "Lobito mineral terminal", wait: null, next: S.merged ? "Done. A is ready for buyer 1, B was merged into 000512" : "Done. Child lots A and B are ready for buyers" };
+    if (ev("border").status === "pending") return { where: "Dilolo–Luau border", wait: "ao", next: "Border handover" };
+    if (ev("port").status === "pending") return { where: "On Angolan rail, heading to Lobito", wait: "port", next: "Receipt at Lobito" };
+    if (ev("recheck").status === "pending") return { where: "Lobito mineral terminal", wait: "inspector", next: "Re-weigh wagon 7" };
+    return { where: "Lobito mineral terminal", wait: "port", next: "Split for buyers" };
+  }
+  if (S.merged && l.id === "ORG-CO-2027-000377") return { where: "Lobito mineral terminal", wait: null, next: `Merged into ${MERGE_ID}` };
+  return { where: l.where, wait: l.wait, next: l.next };
+}
+const waitName = w => !w ? "No one · ready" : ROLES[w] ? ROLES[w].name : w;
+const inTransitLots = () => allLotsList().filter(l => l.live ? !S.split : (l.stage > 0 && l.stage < 6));
+let DR = null;
+function openDrawer(d) {
+  DR = d; $("#dpanel").innerHTML = drawerHtml(d); $("#drawer").hidden = false;
+  if (anim) { gsap.fromTo("#dpanel", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "power3.out" }); gsap.fromTo("#drawer .dback", { opacity: 0 }, { opacity: 1, duration: .25 }); }
+  const c = $("#dclose"); if (c) c.focus();
+}
+function closeDrawer() { DR = null; const d = $("#drawer"); if (d) d.hidden = true; }
+function refreshDrawer() { if (DR && !$("#drawer").hidden) $("#dpanel").innerHTML = drawerHtml(DR); }
+const dHead = (eyebrow, title, sub) => `<div class="dhead"><div><div class="eyebrow">${eyebrow}</div><h2>${title}</h2>${sub ? `<div class="hint" style="margin:0">${sub}</div>` : ""}</div><button class="btn sm" type="button" data-act="d-close" id="dclose">Close</button></div>`;
+const pill = st => `<span class="pill ${st[0]}"><i></i>${st[1]}</span>`;
+function remindBtn(l) {
+  const w = lotInfo(l).wait;
+  if (S.role !== "miner" || !w || lotStage(l) >= 6) return "";
+  return S.reminded[l.id] ? `<button class="btn sm" type="button" disabled>Reminded ✓</button>` : `<button class="btn sm" type="button" data-act="remind" data-id="${l.id}">Remind ${waitName(w)}</button>`;
+}
+function inlineAction() {
+  const a = myAction();
+  if (a === "border") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">Scan the 12 seals, then sign the border handover.</div></div><div class="acts"><button class="btn pri sm" type="button" data-act="d-go-scan">Scan the 12 seals</button></div></div>`;
+  if (a === "port") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">Sign receipt at Lobito · bill of lading ${S.bl}</div></div><div class="acts" style="display:block">${holdBtn("Sign receipt", "sign-port")}</div></div>`;
+  if (a === "recheck") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">Re-weigh wagon 7: measured 40.9 t (0.8 t short), new seal SL-55190.</div></div><div class="acts" style="display:block">${holdBtn("Sign re-check", "sign-recheck", "blue")}</div></div>`;
+  if (a === "split" || a === "merge") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">${a === "split" ? "The lot is clean and at port. Split it for two buyers." : "Merge child lot B with another lot for one shipment."}</div></div><div class="acts"><button class="btn pri sm" type="button" data-act="d-go" data-v="split">${a === "split" ? "Go to split" : "Go to merge"}</button></div></div>`;
+  return "";
+}
+function lotPanel(l) {
+  const info = lotInfo(l), stage = lotStage(l), bad = l.live && S.exception && !S.resolved;
+  const fee = S.role === "miner" && !l.parent ? `<dt>Passport fee</dt><dd>€${fmt(Math.round(l.t * PRICE.perTonne))} <span class="draft">Draft</span></dd>` : "";
+  return dHead(l.parent ? "Child lot token" : "Lot", l.id, `${l.prod} · ${fmt(l.t)} t${l.w ? ` · ${l.w} wagons` : ""}`) +
+    `<div class="pills">${pill(lotStatus(l))}<span class="pill p-port"><i></i>Non-tradable lot token</span></div>
+    <div class="dsteps">${STEPS.map((x, i) => `<div class="${i < stage ? (bad && i === stage - 1 ? "bad" : "on") : ""}"><i></i><span>${x}</span></div>`).join("")}</div>
+    <dl class="dl"><dt>Where now</dt><dd>${info.where}</dd><dt>Next step</dt><dd>${info.next}</dd><dt>Waiting on</dt><dd>${waitName(info.wait)}</dd>${l.parent ? `<dt>Comes from</dt><dd class="mono" style="font-size:12px">${l.parent}</dd>` : ""}${fee}</dl>
+    ${l.live && myAction() ? inlineAction() : ""}
+    <div class="dact">${l.live ? `<button class="btn pri" type="button" data-act="d-open">${ic("doc", "currentColor", 16)}Open full passport</button>` : ""}${remindBtn(l).replace("btn sm", "btn")}${S.role === "miner" && l.stage === 1 && !S.booked[l.id] && !l.live ? `<button class="btn pri" type="button" data-act="book" data-id="${l.id}">Book inspection</button>` : ""}</div>
+    ${!l.live && !l.parent ? `<div class="hint" style="margin-top:14px">Sample lot. Lot 000418 is the one you can sign end to end.</div>` : ""}`;
+}
+function kpiPanel(k) {
+  const all = allLotsList();
+  if (k === "transit") {
+    const L = inTransitLots();
+    return dHead("In transit", `${L.length} lots on the corridor`, "Where each one is and who it's waiting for.") +
+      L.map(l => { const info = lotInfo(l); return `<div class="mini"><div><div class="id">${l.id}</div><div class="sub">${l.prod} · ${fmt(l.t)} t · ${lotStage(l)} of 6 steps · ${info.where}</div><div class="sub">Next: ${info.next} · waiting on <b style="color:var(--chalk)">${waitName(info.wait)}</b></div></div>${pill(lotStatus(l))}<div class="acts"><button class="btn sm" type="button" data-act="lot" data-id="${l.id}">Details</button>${remindBtn(l)}${l.live && myAction() ? `<button class="btn sm pri" type="button" data-act="lot" data-id="${l.id}">Your action</button>` : ""}</div></div>`; }).join("");
+  }
+  if (k === "tonnes") {
+    const tot = all.reduce((a, l) => a + l.t, 0), co = all.filter(l => /Cobalt/.test(l.prod)).reduce((a, l) => a + l.t, 0), cu = tot - co;
+    const grp = [["Not yet inspected", all.filter(l => !l.live && l.stage <= 1)], ["On the way", inTransitLots().filter(l => l.live || l.stage < 5)], ["At Lobito", all.filter(l => (l.live && S.split) || (!l.live && l.stage === 5))], ["Delivered", all.filter(l => !l.live && l.stage >= 6)]];
+    return dHead("On passports", `${fmt(tot)} t`, "Every tonne here has its own signed record.") +
+      `<div class="dsec">By product</div>${[["Cobalt hydroxide", co], ["Copper cathode", cu]].map(([n, v]) => `<div class="barrow"><span>${n}</span><span class="b"><i style="width:${tot ? v / tot * 100 : 0}%"></i></span><b>${fmt(v)} t</b></div>`).join("")}
+      <div class="dsec">By stage</div>${grp.map(([n, ls]) => { const v = ls.reduce((a, l) => a + l.t, 0); return `<div class="barrow"><span>${n}</span><span class="b"><i style="width:${tot ? v / tot * 100 : 0}%;background:var(--cobalt)"></i></span><b>${fmt(v)} t</b></div>`; }).join("")}
+      ${S.role === "miner" ? `<div class="dact"><button class="btn pri" type="button" data-act="d-go" data-v="new">${ic("plus", "currentColor", 16)}Open a lot</button></div>` : ""}`;
+  }
+  if (k === "exc") {
+    const open = S.exception && !S.resolved;
+    const card = `<div class="mini" style="border-color:${open ? "var(--bad)" : "var(--line)"}"><div><div class="id">Lot 000418 · wagon 7 · seal SL-55107</div><div class="sub">Seal damaged · logged by Angola rail at Dilolo–Luau</div></div>${pill(open ? ["p-flag", "Open"] : ["p-done", "Closed"])}
+      <div class="hist" style="grid-column:1/-1"><div><span>06 Mar · 03:15</span>Angola rail logged the damaged seal and signed 11 of 12.</div>${ev("port").status === "done" ? `<div><span>13 Mar · 10:20</span>Lobito terminal held wagon 7 for a re-check.</div>` : `<div><span>next</span>Lobito terminal will hold wagon 7 on arrival.</div>`}${S.resolved ? `<div><span>13 Mar · 14:05</span>Inspector re-weighed it (${parseFloat(ev("recheck").d)} t vs 41.7 t)${S.loss ? `: ${S.loss.toFixed(1)} t missing, logged as a loss` : ""} and fitted a new seal. Closed.</div>` : `<div><span>then</span>The inspector re-weighs wagon 7. Any shortfall goes on the record, then it closes.</div>`}</div>
+      <div class="acts">${open && S.role === "miner" ? (S.reminded.exc ? `<button class="btn sm" type="button" disabled>Inspector asked ✓</button>` : `<button class="btn sm pri" type="button" data-act="ask-inspector">Ask the inspector to re-check</button>`) : ""}${open && myAction() === "recheck" ? "" : ""}<button class="btn sm" type="button" data-act="ev" data-id="border">See the handover entry</button></div></div>`;
+    return dHead("Exceptions", open ? "1 open exception" : "No open exceptions", open ? "Problems logged on the record, with who logged them and when." : "Every seal is intact or has been re-checked.") +
+      (S.exception ? card : `<div class="hint" style="margin-top:14px">Nothing has been logged on your lots this month.</div>`) + (open && myAction() === "recheck" ? inlineAction() : "");
+  }
+  if (k === "fees") {
+    const rows = all.map(l => [l.id, l.t, Math.round(l.t * PRICE.perTonne)]), tot = rows.reduce((a, r) => a + r[2], 0);
+    return dHead("Passport fees", `€${fmt(tot)}`, `${PRICE.source}`) +
+      `<div class="pills"><span class="draft">Draft price · €${PRICE.perTonne.toFixed(2)} per tonne</span></div>
+      <div class="scroll-x" style="margin-top:12px"><table class="rt fees"><tbody>${rows.map(r => `<tr><td class="mono" style="font-size:12px">${r[0]}</td><td>${fmt(r[1])} t</td><td>€${fmt(r[2])}</td></tr>`).join("")}<tr><td><b>Total</b></td><td></td><td><b>€${fmt(tot)}</b></td></tr></tbody></table></div>
+      <div class="hint" style="margin-top:12px">The miner pays once, when the lot is opened. Child lots from a split or merge are not charged again. Buyers, banks and authorities read for free.</div>`;
+  }
+  if (k === "mine") {
+    const a = myAction();
+    return dHead("Waiting for you", a ? "1 task" : "Nothing to sign", ROLES[S.role].name) + (a ? inlineAction() : `<div class="hint" style="margin-top:14px">${nextWaiting()}.</div>`) +
+      `<div class="dact"><button class="btn" type="button" data-act="d-open">Open lot 000418</button></div>`;
+  }
+  return "";
+}
+function evPanel(id) {
+  const e = ev(id), vis = canSee(e.part), C = chain(false), idx = C.findIndex(c => c.id === id), h = idx >= 0 ? C[idx].h : null, prev = idx > 0 ? C[idx - 1].h : "start of the record";
+  const status = e.status === "done" ? pill(["p-done", "Signed"]) : e.status === "pending" ? pill(["p-transit", "Waiting"]) : pill(["p-wait", "Not yet"]);
+  const mine = e.status === "pending" && ((id === "border" && myAction() === "border") || (id === "port" && myAction() === "port") || (id === "recheck" && myAction() === "recheck"));
+  return dHead("Custody record · lot 000418", e.t, `${e.place}${e.time ? " · " + e.time : ""}`) +
+    `<div class="pills">${status}<span class="pill"><i style="background:${LVLC[e.lvl]}"></i>${e.lvl}</span></div>
+    <dl class="dl"><dt>What it says</dt><dd>${vis ? evDesc(e) : `${ic("lock", "#8a93a1", 13)} Hidden from your role. Rail and port see only the custody part; the miner decides what readers see.`}</dd>
+      <dt>${e.status === "done" ? "Signed by" : "Needs"}</dt><dd>${SIGNERS[id].join("<br>")}</dd>
+      <dt>Trust level</dt><dd>${LVL_MEAN[e.lvl]}</dd>
+      ${h ? `<dt>Fingerprint</dt><dd class="mono" style="font-size:12px;color:var(--good)">#${h}<div class="hint" style="margin:2px 0 0;font-family:inherit">Built from this entry and #${prev}. Change one character and this and every later fingerprint break.</div></dd>` : ""}</dl>
+    ${mine ? inlineAction() : ""}
+    <div class="dact"><button class="btn" type="button" data-act="d-close">Back</button></div>`;
+}
+function sealPanel(i) {
+  const n = String(i + 1).padStart(2, "0"), seal = `SL-551${n}`, b = ev("border").status === "done", p = ev("port").status === "done", r = ev("recheck").status === "done", w7 = i === 6;
+  const st = w7 && S.exception ? (S.resolved ? ["p-done", "Re-sealed"] : ["p-flag", "Seal damaged"]) : ["p-done", "Intact"];
+  return dHead(`Wagon ${n}`, seal, `Loaded weight ${WAGON_T[i].toFixed(1)} t`) +
+    `<div class="pills">${pill(st)}</div>
+    <div class="dsec">Seal history</div><div class="hist">
+      <div><span>03 Mar · 14:20</span>Sealed at Kolwezi loading terminal by the accredited inspector.</div>
+      <div><span>04 Mar · 16:40</span>Checked intact by DRC rail at Kolwezi railhead.</div>
+      ${b ? `<div><span>06 Mar · 03:15</span>${w7 && S.exception ? `<b style="color:var(--bad)">Found damaged</b> by Angola rail at Dilolo–Luau. Logged as an exception.` : "Checked intact by Angola rail at Dilolo–Luau."}</div>` : `<div><span>next</span>Angola rail checks it at the border.</div>`}
+      ${p ? `<div><span>13 Mar · 10:20</span>${w7 && S.exception ? "Held at Lobito for a re-check." : "Checked intact on arrival at Lobito."}</div>` : ""}
+      ${w7 && r ? `<div><span>13 Mar · 14:05</span>Re-weighed at ${parseFloat(ev("recheck").d)} t and re-sealed with ${ev("recheck").d.split("new seal ")[1]}.</div>` : ""}
+    </div>
+    <div class="hint" style="margin-top:14px">Each seal number can be used once. If someone reuses ${seal} on another lot, the record refuses it.</div>`;
+}
+function docPanel(i) {
+  const d = docsList()[i]; if (!d) return "";
+  return dHead("Document on lot 000418", d.n, d.no) +
+    `<div class="pills"><span class="pill"><i style="background:${LVLC[d.lvl]}"></i>${d.lvl}</span></div>
+    <dl class="dl"><dt>Issued by</dt><dd>${d.by}</dd><dt>Added by</dt><dd>${d.add}</dd><dt>File fingerprint</dt><dd class="mono" style="font-size:12px;color:var(--good)">#${fp(d.n + d.no)}</dd><dt>Who can see it</dt><dd>The miner, the inspector and state agencies, plus readers the miner shares with. Not rail or port.</dd></dl>
+    <div class="hint" style="margin-top:14px">The file stays with whoever issued it. The lot token keeps its fingerprint, so an edited copy is caught.</div>`;
+}
+function drawerHtml(d) {
+  if (d.k === "lot") { const l = findLot(d.id); return l ? lotPanel(l) : ""; }
+  if (d.k === "ev") return evPanel(d.id);
+  if (d.k === "seal") return sealPanel(d.i);
+  if (d.k === "doc") return docPanel(d.i);
+  return kpiPanel(d.k);
+}
+function runVerify(instant) {
+  const quiet = !!instant, A = anim && !quiet;
+  if (!quiet) S.lastVerify = { role: S.role, altered: S.altered };
+  const good = chain(false), test = chain(S.altered);
+  const rows = [...document.querySelectorAll(".vrow")];
+  rows.forEach(r => { r.className = "vrow"; r.querySelector(".vdot").textContent = ""; r.querySelector(".st").textContent = "not checked"; });
+  $("#vb").innerHTML = "";
+  let failAt = -1;
+  const step = i => {
+    if (i >= rows.length) {
+      const ok = failAt < 0;
+      if (ok && S.role === "bank" && !quiet) { S.bankVerified = true; const pc = q("#pledgeCard"); if (pc) { pc.outerHTML = pledgeCard(); } renderTour(); }
+      $("#vb").innerHTML = ok ? `<div class="banner ok">${ic("shield", "#5fd39a", 34)}<div><b>Record intact</b><div class="hint" style="margin:0">${sigCount()} signatures valid · ${rows.length} events · nobody can edit a signed entry</div></div></div>`
+        : `<div class="banner fail">${ic("warn", "#ff6b5e", 34)}<div><b>This copy was changed</b><div class="hint" style="margin:0">The weight on event 2 says 520 t. The inspector signed 500 t.</div></div></div>`;
+      if (quiet) return;
+      if (anim) gsap.from("#vb .banner", { scale: .9, opacity: 0, duration: .5, ease: "back.out(2)" });
+      toast(ok ? "Verified · record intact" : "Mismatch found in the PDF copy", ok ? "" : "bad");
+      return;
+    }
+    const r = rows[i], bad = failAt >= 0 || test[i].h !== good[i].h;
+    if (bad && failAt < 0) failAt = i;
+    r.classList.add(bad ? "fail" : "ok"); r.querySelector(".vdot").textContent = bad ? "✕" : "✓";
+    r.querySelector(".st").textContent = bad ? (i === failAt ? "fingerprint mismatch" : "chain broken") : "#" + good[i].h;
+    if (A) { gsap.from(r, { x: -8, duration: .3, ease: "back.out(3)" }); setTimeout(() => step(i + 1), 260); } else step(i + 1);
+  };
+  step(0);
+}
+
+/* =====================================================================
+   ACTIONS
+   ===================================================================== */
+function stampEvent(id) {
+  const row = document.querySelector(`#ev-${id}`); if (!row) return;
+  setTimeout(() => {
+    row.scrollIntoView({ block: "center", behavior: anim ? "smooth" : "auto" });
+    row.classList.add("justnow");
+    const el = row.querySelector(".stamp"); if (!el || !anim) return;
+    gsap.fromTo(el, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: .45, delay: .35, ease: "back.out(3)" });
+    gsap.to(el, { opacity: 0, duration: .5, delay: 2.8 });
+  }, anim ? 550 : 0);
+}
+
+/* ---------- undo: every action that changes the record can be undone for 10 seconds ---------- */
+var LAST_TOAST = null, UNDO = null;
+const UNDO_SECS = 10;
+const UNDOABLE = { "sign-border": "border handover", "sign-port": "receipt at Lobito", "sign-recheck": "wagon 7 re-check", "sign-split": "split", "sign-merge": "merge", "create": "new lot", "tg": "sharing change", "pledge": "pledge", "unpledge": "pledge release", "remind": "reminder", "book": "inspection booking", "ask-inspector": "re-check request" };
+const snapState = () => JSON.stringify({ S, E: EVENTS, L: LOTS });
+function restoreState(js) {
+  const o = JSON.parse(js), role = S.role, view = S.view;
+  Object.keys(S).forEach(k => delete S[k]); Object.assign(S, o.S);
+  EVENTS.forEach((e, i) => { Object.keys(e).forEach(k => delete e[k]); Object.assign(e, o.E[i]); });
+  LOTS.forEach((l, i) => { Object.keys(l).forEach(k => delete l[k]); Object.assign(l, o.L[i]); });
+  const items = S.feed.slice(); S.feed = []; $("#feed").innerHTML = ""; items.reverse().forEach(x => feed(x.icn, x.col, x.t, x.m, false));
+  S.role = role; S.view = ROLES[role].views.includes(view) ? view : ROLES[role].views[0];
+}
+function offerUndo(a, before) {
+  clearUndo();
+  if (!(LAST_TOAST && LAST_TOAST.isConnected)) toast(S.feed[0] ? S.feed[0].t : "Done");
+  const d = LAST_TOAST && LAST_TOAST.isConnected ? LAST_TOAST : null; if (!d) return;
+  const sig = /^sign-|^create$|^pledge$|^unpledge$/.test(a);
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  d.dataset.keep = "1"; d.classList.add("undo");
+  d.innerHTML = `<span class="um">${d.innerHTML}</span><button class="ubtn" type="button" data-act="undo">↶ Undo</button><span class="uk">${sig ? `Signature seals in <b class="us">${UNDO_SECS}</b> s · ` : ""}${mac ? "⌘" : "Ctrl"} Z</span><span class="ubar"></span>`;
+  const bar = d.querySelector(".ubar"), us = d.querySelector(".us");
+  let left = UNDO_SECS;
+  const iv = setInterval(() => { left--; if (us) us.textContent = Math.max(0, left); }, 1000);
+  if (anim) gsap.fromTo(bar, { scaleX: 1 }, { scaleX: 0, duration: UNDO_SECS, ease: "none" }); else bar.style.transform = "scaleX(0)";
+  const to = setTimeout(() => { clearUndo(); if (sig) feed("lock", "#5d6573", "Signature sealed", `${UNDOABLE[a]} · can no longer be undone`); }, UNDO_SECS * 1000);
+  UNDO = { a, before, d, iv, to };
+}
+function clearUndo() {
+  if (!UNDO) return;
+  const { d, iv, to } = UNDO; clearInterval(iv); clearTimeout(to); UNDO = null;
+  if (d && d.isConnected) { if (anim) gsap.to(d, { opacity: 0, x: 30, duration: .3, onComplete: () => d.remove() }); else d.remove(); }
+}
+function doUndo() {
+  if (!UNDO) return;
+  const { a, before } = UNDO; clearUndo();
+  restoreState(before); closeDrawer(); render();
+  toast(`Undone · ${UNDOABLE[a]} reversed.${/^sign-|^create$|^pledge$|^unpledge$/.test(a) ? " Nothing was sealed." : ""}`, "info");
+}
+document.addEventListener("keydown", e => {
+  if ((e.key === "z" || e.key === "Z") && (e.metaKey || e.ctrlKey) && !e.shiftKey && UNDO && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); doUndo(); }
+});
+function doAct(a, t) {
+  if (a === "undo") return doUndo();
+  if (!UNDOABLE[a]) return doAct0(a, t);
+  const before = snapState(); LAST_TOAST = null;
+  doAct0(a, t);
+  if (snapState() !== before) offerUndo(a, before);
+}
+function doAct0(a, t) {
+  if (a === "scan") {
+    const wg = [...document.querySelectorAll(".wg")];
+    let i = 0;
+    const tick = () => {
+      if (i > 0) wg[i - 1].classList.remove("scan");
+      if (i >= wg.length) { S.scanned = true; S.exception = true; $("#actionCard").innerHTML = actionPanel(); if (anim) gsap.from("#actionCard > *", { y: 10, opacity: 0, stagger: .05 }); toast("Wagon 7 seal damaged · logged as exception", "bad"); return; }
+      const w = wg[i]; w.classList.add("scan"); w.classList.remove("ok", "bad");
+      setTimeout(() => { w.classList.add(i === 6 ? "bad" : "ok"); if (anim) gsap.fromTo(w, { scale: 1.12 }, { scale: 1, duration: .3 }); i++; tick(); }, anim ? 130 : 0);
+    };
+    tick();
+  }
+  else if (a === "sign-border") {
+    const e = ev("border"); e.status = "done"; e.time = "06 Mar · 03:15"; ev("port").status = "pending"; ev("recheck").status = "pending";
+    feed("sig", "#5fd39a", "Angola rail signed border handover", "000418 · 11 ok · 1 exception");
+    feed("warn", "#ff6b5e", "Exception: wagon 7 seal damaged", "000418 · logged by Angola rail");
+    toast("Handover signed · 2 signatures added"); render(); stampEvent("border");
+  }
+  else if (a === "sign-port") {
+    const bl = ($("#bl") && $("#bl").value.trim()) || S.bl; S.bl = bl;
+    const e = ev("port"); e.status = "done"; e.time = "13 Mar · 10:20";
+    feed("port", "#5fd39a", "Lobito terminal signed receipt", `000418 · B/L ${bl}`);
+    toast("Receipt signed at Lobito"); render(); stampEvent("port");
+  }
+  else if (a === "sign-recheck") {
+    const w = parseFloat((($("#rw") && $("#rw").value) || "40.9").replace(",", ".")), seal = (($("#ns") && $("#ns").value) || "SL-55190").trim();
+    if (!(w > 0)) { $("#rcErr").textContent = "Enter the measured weight in tonnes, for example 40.9"; return; }
+    const off = Math.abs(w - 41.7) / 41.7 * 100;
+    if (off > 0.5 && w > 41.7) { $("#rcErr").textContent = `${w} t is ${off.toFixed(1)} % over the loading weight. Not signed: check the scale and weigh again.`; toast("Heavier than at loading · weigh again", "bad"); return; }
+    const short = off > 0.5 ? Math.round((41.7 - w) * 10) / 10 : 0; S.loss = short;
+    const e = ev("recheck"); e.status = "done"; e.time = "13 Mar · 14:05"; S.resolved = true;
+    e.d = short ? `${w} t · ${short.toFixed(1)} t short of 41.7 t at loading · loss logged · new seal ${seal}` : `${w} t · within ${off.toFixed(1)} % of loading weight · new seal ${seal}`;
+    feed(short ? "warn" : "check", short ? "#ff6b5e" : "#4f7cff", short ? `Inspector logged ${short.toFixed(1)} t missing from wagon 7` : "Inspector re-weighed wagon 7", short ? `000418 · ${w} t vs 41.7 t · loss on the record` : `000418 · ${w} t · flag cleared`);
+    toast(short ? `Re-check signed · ${short.toFixed(1)} t loss on the record` : "Re-check signed · flag cleared", short ? "bad" : undefined); render(); stampEvent("recheck");
+  }
+  else if (a === "preset") { $("#sa").value = t.dataset.a; $("#sb").value = t.dataset.b; after._splitUpd(); }
+  else if (a === "sign-split") {
+    S.split = [S.splitA, S.splitB];
+    feed("split", "#f6c48f", "Lobito split 000418 into A and B", `${S.splitA} t + ${S.splitB} t = 500 t`);
+    toast("Split signed · two child passports opened");
+    if (anim) { gsap.to("#ba", { x: -30, rotate: -3, duration: .4 }); gsap.to("#bb", { x: 30, rotate: 3, duration: .4, onComplete: render }); } else render();
+  }
+  else if (a === "np") { S.newLot.prod = t.dataset.p; render(); }
+  else if (a === "nd") { const k = t.dataset.k, on = S.newLot.docs[k] = !S.newLot.docs[k]; render(); toast(`${t.textContent.trim()} ${on ? "attached" : "removed"}`, on ? "" : "info"); }
+  else if (a === "create") {
+    const n = S.newLot, id = `ORG-${n.prod === "co" ? "CO" : "CU"}-2027-${String(502 + S.created.length).padStart(6, "0")}`;
+    S.created.unshift({ id, prod: n.prod === "co" ? "Cobalt hydroxide" : "Copper cathode", t: n.t, w: Math.max(1, Math.round(n.t / 41.7)), stage: 1, status: ["p-wait", "Awaiting inspection"], at: 0, where: "Kando Minerals plant, Kolwezi", next: "Weigh, sample and seal", wait: "inspector" });
+    feed("open", "#c9b99a", "Kando Minerals opened a lot", `${id.slice(-6)} · ${fmt(n.t)} t declared`);
+    toast(`Passport <b>${id}</b> opened`); go("lots");
+  }
+  else if (a === "tg") { const k = t.dataset.k; S.share[k] = !S.share[k]; feed("share", "#a9c0ff", `${S.share[k] ? "Shared with" : "Stopped sharing with"} ${ROLES[k].name}`, "000418 · by Kando Minerals"); render(); }
+  else if (a === "view-as") { go("passport", t.dataset.r); toast(`Previewing as <b>${ROLES[t.dataset.r].name}</b>`, "info"); }
+  else if (a === "view-as-miner-share") go("share", "miner");
+  else if (a === "verify") { S.altered = t.dataset.alt === "1"; runVerify(); }
+  else if (a === "report") { closeDrawer(); openReport(); }
+  else if (a === "search") openPal();
+  else if (a === "pal-pick") palPick(+t.dataset.pi);
+  else if (a === "now-go") { closeDrawer(); const c = $("#actionCard"); if (c) { c.scrollIntoView({ behavior: anim ? "smooth" : "auto", block: "center" }); if (anim) gsap.fromTo(c, { boxShadow: "0 0 0 0 rgba(246,196,143,.0)" }, { boxShadow: "0 0 0 3px rgba(246,196,143,.8)", duration: .35, yoyo: true, repeat: 3, clearProps: "boxShadow" }); const f = c.querySelector("[data-hold],[data-act='scan'],.btn.pri"); if (f) setTimeout(() => f.focus({ preventScroll: true }), 500); } }
+  else if (a === "ask-inspector") {
+    S.reminded.exc = true;
+    feed("check", "#4f7cff", "Kando Minerals asked for a re-check", "000418 · wagon 7 · accredited inspector");
+    toast("Re-check requested from the <b>inspector</b>"); render();
+  }
+  else if (a === "remind") {
+    const l = findLot(t.dataset.id), who = waitName(lotInfo(l).wait);
+    S.reminded[l.id] = true;
+    feed("sig", "#a9c0ff", `Kando Minerals reminded ${who}`, `${l.id.slice(-6)} · ${lotInfo(l).next}`);
+    toast(`Reminder sent to <b>${who}</b>`); render();
+  }
+  else if (a === "book") {
+    const l = findLot(t.dataset.id); S.booked[l.id] = true;
+    l.next = "Inspection booked · 02 Dec · 08:00"; l.status = ["p-wait", "Inspection booked"];
+    feed("check", "#4f7cff", "Inspection booked", `${l.id.slice(-6)} · 02 Dec 08:00 · accredited inspector`);
+    toast(`Inspection booked for <b>${l.id.slice(-6)}</b>`); render();
+  }
+  else if (a === "close-report") closeReport();
+  else if (a === "mpick") { S.mPick = t.dataset.id; render(); }
+  else if (a === "sign-merge") {
+    S.merged = { t: S.split[1] + 180 };
+    feed("split", "#f6c48f", `Lobito merged 000418-B with 000377`, `${S.split[1]} t + 180 t = ${S.merged.t} t · lot ${MERGE_ID.slice(-6)}`);
+    toast(`Merge signed · lot <b>${MERGE_ID}</b> opened`); render();
+  }
+  else if (a === "pledge") {
+    const amt = parseInt(($("#pa").value || "").replace(/[^0-9]/g, ""), 10), until = ($("#pu").value || "").trim() || "30 Jun 2027";
+    if (!(amt > 0)) { $("#pErr").textContent = "Enter the loan amount in euros, for example 1,500,000"; return; }
+    S.pledge = { amount: amt, until, h: fp(LOT_ID + "|pledge|" + amt + "|" + until) }; S.pledgeMsg = "";
+    feed("lock", "#a9c0ff", "Trade-finance bank registered a pledge", `000418 · €${fmt(amt)} · until ${until}`);
+    toast("Pledge registered · the lot is now collateral"); render();
+  }
+  else if (a === "pledge2") {
+    S.pledgeMsg = `<b>Refused.</b> Lot 000418 is already pledged to Trade-finance bank until ${S.pledge.until}. A second lender can't take the same cobalt as collateral.`;
+    feed("warn", "#ff6b5e", "Second pledge refused", "000418 · already pledged");
+    toast("Second pledge refused", "bad"); render();
+  }
+  else if (a === "unpledge") {
+    S.pledge = null; S.pledgeMsg = "";
+    feed("lock", "#a9c0ff", "Trade-finance bank released its pledge", "000418 · loan repaid");
+    toast("Pledge released"); render();
+  }
+}
+
+/* =====================================================================
+   DEMO TOUR (for presenting)
+   ===================================================================== */
+const q = sel => document.querySelector(sel);
+const sleep = ms => new Promise(r => setTimeout(r, anim ? ms : 30));
+async function autoHold(act) {
+  const b = q(`[data-hold="${act}"]`);
+  if (b) { b.scrollIntoView({ block: "center", behavior: anim ? "smooth" : "auto" }); await sleep(450); if (anim) { gsap.to(b.querySelector(".fillbar"), { scaleX: 1, duration: .7, ease: "power1.in" }); await sleep(750); } }
+  doAct(act, b);
+}
+async function autoClick(act, data) {
+  const sel = `[data-act="${act}"]` + Object.entries(data).map(([k, v]) => `[data-${k}="${v}"]`).join("");
+  const b = q(sel);
+  if (b) { b.scrollIntoView({ block: "center", behavior: anim ? "smooth" : "auto" }); b.classList.add("spot"); await sleep(500); }
+  doAct(act, b || { dataset: data });
+}
+const WHERE = { miner: "Kolwezi · pays for the passport", inspector: "Accredited inspector · certifies weight and quality", drc: "Rail · Kolwezi to the border", ao: "Rail · Dilolo–Luau border to Lobito", port: "Lobito port terminal", buyer: "Reads for free · needs proof of origin", bank: "Reads for free · lends against the cargo", auth: "Reads for free · checks quota and royalty" };
+const TOUR = [
+  { role: "miner", view: "lots", tx: "The miner's dashboard: every lot on the corridor. Click any number, lot or map dot for details. Lot 000418 is waiting at the border.", target: () => q(`.lot[data-id="${LOT_ID}"]`) },
+  { role: "miner", view: "passport", tx: "This is the <b>lot passport</b>. Inspector, state and DRC rail have already signed. The hexagon ring shows how far to trust each signature.", target: () => q(".ringwrap") },
+  { role: "ao", view: "passport", tx: "At the border: scan the 12 seals and sign the handover. Wagon 7's seal is broken, so it gets logged.", need: () => ev("border").status === "done",
+    target: () => q('[data-hold="sign-border"]') || q('[data-act="scan"]'),
+    auto: async () => { if (!S.scanned) { await autoClick("scan", {}); await sleep(2300); } await autoHold("sign-border"); } },
+  { role: "port", view: "passport", tx: "The lot reaches Lobito. Sign receipt. Wagon 7 is held for a re-check.", need: () => ev("port").status === "done",
+    target: () => q('[data-hold="sign-port"]'), auto: () => autoHold("sign-port") },
+  { role: "inspector", view: "passport", tx: "Re-weigh wagon 7 and fit a new seal. It is 0.8 t short, so the loss goes on the record and the warning closes.", need: () => S.resolved,
+    target: () => q('[data-hold="sign-recheck"]'), auto: () => autoHold("sign-recheck") },
+  { role: "port", view: "split", tx: "Split the lot for two buyers. 300 + 260 is refused (more than 500 t). 300 + 200 goes through.", need: () => !!S.split,
+    target: () => q('[data-hold="sign-split"]') || q('[data-act="preset"][data-b="260"]'),
+    auto: async () => { await autoClick("preset", { a: 300, b: 260 }); await sleep(1600); await autoClick("preset", { a: 300, b: 200 }); await sleep(700); await autoHold("sign-split"); } },
+  { role: "port", view: "split", tx: "Merge child lot B with another lot for one ship. The copper lot is refused. Lot 000377 matches.", need: () => !!S.merged,
+    target: () => q('[data-hold="sign-merge"]') || q('[data-act="mpick"][data-id="ORG-CU-2027-000233"]'),
+    auto: async () => { await autoClick("mpick", { id: "ORG-CU-2027-000233" }); await sleep(1800); await autoClick("mpick", { id: "ORG-CO-2027-000377" }); await sleep(800); await autoHold("sign-merge"); } },
+  { role: "miner", view: "share", tx: "The miner decides who can read the passport. Turn on the bank. Price and contract are never shared.", need: () => S.share.bank,
+    target: () => q('[data-act="tg"][data-k="bank"]'), auto: () => autoClick("tg", { k: "bank" }) },
+  { role: "bank", view: "verify", tx: "The bank checks the record, then registers a pledge on the lot token. A second lender tries the same cobalt and is refused.", need: () => !!S.pledge && !!S.pledgeMsg,
+    target: () => !S.bankVerified ? q('[data-alt="0"]') : (q('[data-hold="pledge"]') || q('[data-act="pledge2"]')),
+    auto: async () => { if (!S.bankVerified) { await autoClick("verify", { alt: "0" }); await sleep(2700); } if (!S.pledge) { await autoHold("pledge"); await sleep(1300); } await autoClick("pledge2", {}); } },
+  { role: "buyer", view: "verify", tx: "The buyer checks the record (intact), then an emailed PDF (caught), then opens the audit report.", need: () => !!S.reportSeen,
+    target: () => q("#vb .banner") ? q('[data-act="report"]') : q('[data-alt="0"]'),
+    auto: async () => { await autoClick("verify", { alt: "0" }); await sleep(2600); await autoClick("verify", { alt: "1" }); await sleep(2800); await autoClick("report", {}); } }
+];
+let TOUR_I = 0, BUSY = false;
+function flashRole(r) {
+  const x = ROLES[r], el = $("#flash");
+  el.innerHTML = `<div class="card"><span class="av" style="background:${x.col}">${x.av}</span><div><div class="k">You are now</div><div class="n">${x.name}</div><div class="w">${WHERE[r]}</div></div></div>`;
+  el.hidden = false;
+  if (anim) { gsap.fromTo(el.firstChild, { y: 16, scale: .96, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: .35, ease: "back.out(2)" }); gsap.to(el, { opacity: 0, delay: 1.3, duration: .35, onComplete: () => { el.hidden = true; el.style.opacity = ""; } }); }
+  else setTimeout(() => { el.hidden = true; }, 1200);
+}
+function tourGo(i) {
+  const prevRole = S.role;
+  TOUR_I = clamp(i, 0, TOUR.length - 1); const st = TOUR[TOUR_I];
+  go(st.view, st.role);
+  window.scrollTo({ top: 0 });
+  if (st.role !== prevRole) flashRole(st.role);
+  const t = st.target && st.target(); if (t) setTimeout(() => t.scrollIntoView({ block: "center", behavior: anim ? "smooth" : "auto" }), anim ? 1500 : 0);
+}
+async function tourNext() {
+  if (BUSY) return;
+  const st = TOUR[TOUR_I];
+  const onStep = st.role === S.role && st.view === S.view;
+  if (!onStep) return tourGo(TOUR_I);
+  if (st.need && !st.need() && st.auto) {
+    BUSY = true; renderTour();
+    try { await st.auto(); } finally { BUSY = false; }
+    await sleep(500); renderTour(); return;
+  }
+  if (TOUR_I === TOUR.length - 1) return location.reload();
+  tourGo(TOUR_I + 1);
+}
+function renderTour() {
+  const st = TOUR[TOUR_I];
+  const onStep = st.role === S.role && st.view === S.view;
+  const done = !st.need || st.need();
+  const x = ROLES[st.role];
+  $("#tourNum").textContent = `Step ${TOUR_I + 1} of ${TOUR.length}`;
+  $("#tourTx").innerHTML = onStep
+    ? `<span class="who-chip"><span class="av" style="background:${x.col}">${x.av}</span>${x.name}</span>${st.tx}${st.need ? (done ? ` <span style="color:var(--good)">Done ✓</span>` : ` <span style="color:var(--muted)">Do it yourself, or press Show me.</span>`) : ""}`
+    : `You left the tour. Press <b>Back to tour</b> to return to step ${TOUR_I + 1}.`;
+  $("#tourBar").style.width = ((TOUR_I + (done && onStep ? 1 : .5)) / TOUR.length * 100) + "%";
+  const nb = $("#tourNext");
+  nb.disabled = BUSY;
+  nb.textContent = BUSY ? "Playing…" : !onStep ? "Back to tour" : !done ? "Show me ▸" : TOUR_I === TOUR.length - 1 ? "Restart demo" : "Next step →";
+  document.querySelectorAll(".spot").forEach(e => e.classList.remove("spot"));
+  if (onStep && !BUSY && (!st.need || !done)) { const t = st.target && st.target(); if (t) t.classList.add("spot"); }
+  if (onStep && !BUSY && st.need && done) nb.classList.add("spot");
+}
+
+render();
+</script>
+
+</html>
