@@ -475,7 +475,7 @@ const EVENTS = [
   { id: "load", t: "Loaded on DRC rail", by: "drc", ic: "rail", lvl: "witnessed", place: "Kolwezi railhead", time: "04 Mar · 16:40", d: "12 wagons · 12 / 12 seals intact", sig: 1, part: "custody", status: "done" },
   { id: "border", t: "Border handover", by: "ao", ic: "rail", lvl: "witnessed", place: "Dilolo–Luau", time: "", d: "DRC rail releases · Angola rail receives · seals checked", sig: 2, part: "custody", status: "pending" },
   { id: "port", t: "Received at Lobito", by: "port", ic: "port", lvl: "witnessed", place: "Lobito mineral terminal", time: "", d: "Seals checked on arrival · bill of lading LOB-27-0912", sig: 1, part: "custody", status: "locked" },
-  { id: "recheck", t: "Wagon 7 re-weighed", by: "inspector", ic: "check", lvl: "certified", place: "Lobito", time: "", d: "41.6 t · within 0.3 % of loading weight · new seal SL-55190", sig: 1, part: "quality", status: "hidden" }
+  { id: "recheck", t: "Wagon 7 re-weighed", by: "inspector", ic: "check", lvl: "certified", place: "Lobito", time: "", d: "40.9 t · 0.8 t short of 41.7 t at loading · loss logged · new seal SL-55190", sig: 1, part: "quality", status: "hidden" }
 ];
 const MERGE_ID = "ORG-CO-2027-000512";
 const CANDS = [
@@ -496,7 +496,7 @@ const LOTS = [
 /* ===================================================================== */
 const S = {
   role: "miner", view: "lots",
-  scanned: false, scanIdx: -1, exception: false, resolved: false,
+  scanned: false, scanIdx: -1, exception: false, resolved: false, loss: 0,
   split: null, splitA: 300, splitB: 200, mPick: null, merged: null,
   pledge: null, pledgeMsg: "", reminded: {}, booked: {},
   share: { buyer: true, bank: false, auth: true },
@@ -1018,9 +1018,9 @@ function actionPanel() {
       <div class="field"><label for="bl">Bill of lading</label><input type="text" id="bl" value="${S.bl}"></div>
       <div class="field"><label>Seal check</label><div class="mono" style="font-size:12.5px">11 intact · wagon 7 held for re-check</div></div><div style="margin-top:12px">${holdBtn("Sign receipt", "sign-port")}</div>`;
   if (a === "recheck") return `<div class="eyebrow">Your action · inspector</div><h3 style="margin:4px 0 6px">Re-weigh wagon 7</h3>
-      <div class="field"><label for="rw">Measured weight</label><input type="text" id="rw" value="41.6 t"></div>
+      <div class="field"><label for="rw">Measured weight</label><input type="text" id="rw" value="40.9 t"></div>
       <div class="field"><label for="ns">New seal</label><input type="text" id="ns" value="SL-55190"></div>
-      <div class="hint">Loading weight for wagon 7 was 41.7 t. More than 0.5 % off keeps the flag open.</div><div class="err" id="rcErr"></div><div style="margin-top:12px">${holdBtn("Sign re-check", "sign-recheck", "blue")}</div>`;
+      <div class="hint">Loading weight for wagon 7 was 41.7 t. A shortfall over 0.5 % is signed as a loss on the record, with your name and the time.</div><div class="err" id="rcErr"></div><div style="margin-top:12px">${holdBtn("Sign re-check", "sign-recheck", "blue")}</div>`;
   if (a === "merge") return `<div class="eyebrow">Your action · Lobito terminal</div><h3 style="margin:4px 0 10px">Merge child lot B with another lot for one shipment</h3><button class="btn pri" type="button" data-act="view" data-v="split">${ic("split", "currentColor", 16)}Go to merge</button>`;
   if (a === "split") return `<div class="eyebrow">Ready</div><h3 style="margin:4px 0 10px">The lot is clean and at port</h3><button class="btn pri" type="button" data-act="view" data-v="split">${ic("split", "currentColor", 16)}Split for two buyers</button>`;
   if (reader) return `<div class="eyebrow">You can read this passport</div><h3 style="margin:4px 0 10px">Check that nothing was changed</h3><button class="btn blue" type="button" data-act="view" data-v="verify">${ic("shield", "currentColor", 16)}Verify the record</button>`;
@@ -1193,12 +1193,12 @@ function vVerify() {
   const done = EVENTS.filter(e => e.status === "done");
   const extra = r === "buyer" ? `
     <div class="card" data-in><h3 style="margin-bottom:6px">EU battery due diligence <span class="draft" style="margin-left:6px">Illustrative</span></h3>
-      ${[["Origin identified to the mine", "Licence and site from the miner, inspector certificate", true], ["Unbroken chain of custody", S.exception && !S.resolved ? "Open exception on wagon 7" : `${done.filter(e => e.part === "custody").length} handovers signed`, !(S.exception && !S.resolved)], ["Third-party sampling and assay", "Accredited inspector · Co 32.1 %", true], ["Exceptions explained", S.exception ? (S.resolved ? "Wagon 7 re-weighed and re-sealed" : "Waiting for re-check") : "None", !S.exception || S.resolved], ["No duplicate claims on these seals", "Each seal used once", true]].map(([a, b, ok]) => `<div class="chk"><span class="${ok ? "tick" : "no"}" style="${ok ? "" : "background:rgba(255,107,94,.15);color:var(--bad)"}">${ok ? "✓" : "!"}</span><div>${a}<small>${b}</small></div></div>`).join("")}
+      ${[["Origin identified to the mine", "Licence and site from the miner, inspector certificate", true], ["Unbroken chain of custody", S.exception && !S.resolved ? "Open exception on wagon 7" : `${done.filter(e => e.part === "custody").length} handovers signed`, !(S.exception && !S.resolved)], ["Third-party sampling and assay", "Accredited inspector · Co 32.1 %", true], ["Exceptions explained", S.exception ? (S.resolved ? (S.loss ? `Wagon 7: ${S.loss.toFixed(1)} t loss logged, re-sealed` : "Wagon 7 re-weighed and re-sealed") : "Waiting for re-check") : "None", !S.exception || S.resolved], ["No duplicate claims on these seals", "Each seal used once", true]].map(([a, b, ok]) => `<div class="chk"><span class="${ok ? "tick" : "no"}" style="${ok ? "" : "background:rgba(255,107,94,.15);color:var(--bad)"}">${ok ? "✓" : "!"}</span><div>${a}<small>${b}</small></div></div>`).join("")}
       <div class="hint">Applies to cobalt in batteries sold in the EU from 18 Aug 2027.</div></div>` :
     r === "bank" ? pledgeCard() : `
     <div class="card" data-in><h3 style="margin-bottom:6px">Export check</h3>
       <div class="chk"><span class="tick">✓</span><div>Quota certificate matches<small>ARECOMS Q-27-0418 · 500 t</small></div></div>
-      <div class="chk"><span class="tick">✓</span><div>Exported weight matches certified weight<small>500.0 t at loading · ${S.resolved ? "re-check 41.6 t on wagon 7" : "no re-check yet"}</small></div></div>
+      <div class="chk"><span class="${S.loss ? "no" : "tick"}" style="${S.loss ? "background:rgba(242,184,75,.15);color:var(--warn)" : ""}">${S.loss ? "!" : "✓"}</span><div>${S.loss ? "Exported weight reconciled, with a logged loss" : "Exported weight matches certified weight"}<small>500.0 t at loading · ${S.resolved ? `re-check ${parseFloat(ev("recheck").d)} t on wagon 7${S.loss ? ` · ${S.loss.toFixed(1)} t short` : ""}` : "no re-check yet"}</small></div></div>
       <div class="chk"><span class="tick">✓</span><div>Customs exit linked<small>EX1-27-11904</small></div></div></div>`;
   return `<div data-in><div class="eyebrow">${ROLES[r].name} · read only</div><h1>Verify ${LOT_ID.slice(-6)}</h1></div>
   <div class="grid g2" style="margin-top:16px">
@@ -1240,14 +1240,14 @@ function reportHtml() {
     ["Loaded on DRC rail", "12 wagons", "witnessed", st("ok", "✓ 12 / 12 seals")],
     ["Border handover", b.status === "done" ? "11 / 12 seals" : "–", "witnessed", b.status === "done" ? st(S.resolved ? "ok" : "open", S.resolved ? "✓ exception closed" : "! wagon 7 open") : st("wait", "pending")],
     ["Received at Lobito", p.status === "done" ? "12 wagons" : "–", "witnessed", p.status === "done" ? st("ok", "✓ " + S.bl) : st("wait", "pending")],
-    ["Wagon 7 re-weighed", rw ? `${rw} t vs 41.7 t` : "–", "certified", rw ? st("ok", `✓ ${(Math.abs(rw - 41.7) / 41.7 * 100).toFixed(1)} % off`) : st("wait", b.status === "done" ? "waiting" : "–")],
+    ["Wagon 7 re-weighed", rw ? `${rw} t vs 41.7 t` : "–", "certified", rw ? (S.loss ? st("open", `! ${S.loss.toFixed(1)} t short · logged`) : st("ok", `✓ ${(Math.abs(rw - 41.7) / 41.7 * 100).toFixed(1)} % off`)) : st("wait", b.status === "done" ? "waiting" : "–")],
     ...(S.split ? [["Split into A + B", `${S.split[0]} + ${S.split[1]} t`, "witnessed", st("ok", "✓ = 500 t")]] : []),
     ...(S.merged ? [["B merged with 000377", `${S.split[1]} + 180 t`, "witnessed", st("ok", `✓ = ${S.merged.t} t`)]] : [])
   ];
   const xl = !S.exception ? `<div class="hint" style="margin:0">No exceptions on this lot.</div>` : `<div class="xlog">
       <div><span>06 Mar · 03:15</span>Angola rail logged seal SL-55107 damaged on wagon 7 at Dilolo–Luau.</div>
       ${p.status === "done" ? `<div><span>13 Mar · 10:20</span>Lobito terminal received the lot and held wagon 7 for re-check.</div>` : ""}
-      ${rc.status === "done" ? `<div><span>13 Mar · 14:05</span>Inspector re-weighed wagon 7 (${rw} t) and fitted seal ${rc.d.split("new seal ")[1]}. Exception closed.</div>` : `<div><span>now</span><b style="color:var(--bad)">Still open.</b> Waiting for the inspector's re-check.</div>`}</div>`;
+      ${rc.status === "done" ? `<div><span>13 Mar · 14:05</span>Inspector re-weighed wagon 7 (${rw} t)${S.loss ? `, ${S.loss.toFixed(1)} t short of loading. The loss is on the record` : ""} and fitted seal ${rc.d.split("new seal ")[1]}. Exception closed.</div>` : `<div><span>now</span><b style="color:var(--bad)">Still open.</b> Waiting for the inspector's re-check.</div>`}</div>`;
   const docs = ["Export licence EL-2291", "Inspector certificate", "Assay report (Co 32.1 %)", "CEEC-27-08812", "OCC-27-3310", "Customs exit EX1-27-11904", "ARECOMS Q-27-0418", ...(p.status === "done" ? [`Bill of lading ${S.bl}`] : [])];
   return `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div class="eyebrow">Audit report · ${LOT_ID}</div><h2>${S.exception && !S.resolved ? "One open exception" : "Clean record"}</h2>
       <div class="hint" style="margin:0">Prepared for ${ROLES[r].name} · from the signed record · ${sigCount()} signatures · last fingerprint #${last.h}</div></div>
@@ -1335,7 +1335,7 @@ function inlineAction() {
   const a = myAction();
   if (a === "border") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">Scan the 12 seals, then sign the border handover.</div></div><div class="acts"><button class="btn pri sm" type="button" data-act="d-go-scan">Scan the 12 seals</button></div></div>`;
   if (a === "port") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">Sign receipt at Lobito · bill of lading ${S.bl}</div></div><div class="acts" style="display:block">${holdBtn("Sign receipt", "sign-port")}</div></div>`;
-  if (a === "recheck") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">Re-weigh wagon 7: measured 41.6 t, new seal SL-55190.</div></div><div class="acts" style="display:block">${holdBtn("Sign re-check", "sign-recheck", "blue")}</div></div>`;
+  if (a === "recheck") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">Re-weigh wagon 7: measured 40.9 t (0.8 t short), new seal SL-55190.</div></div><div class="acts" style="display:block">${holdBtn("Sign re-check", "sign-recheck", "blue")}</div></div>`;
   if (a === "split" || a === "merge") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">${a === "split" ? "The lot is clean and at port. Split it for two buyers." : "Merge child lot B with another lot for one shipment."}</div></div><div class="acts"><button class="btn pri sm" type="button" data-act="d-go" data-v="split">${a === "split" ? "Go to split" : "Go to merge"}</button></div></div>`;
   return "";
 }
@@ -1368,7 +1368,7 @@ function kpiPanel(k) {
   if (k === "exc") {
     const open = S.exception && !S.resolved;
     const card = `<div class="mini" style="border-color:${open ? "var(--bad)" : "var(--line)"}"><div><div class="id">Lot 000418 · wagon 7 · seal SL-55107</div><div class="sub">Seal damaged · logged by Angola rail at Dilolo–Luau</div></div>${pill(open ? ["p-flag", "Open"] : ["p-done", "Closed"])}
-      <div class="hist" style="grid-column:1/-1"><div><span>06 Mar · 03:15</span>Angola rail logged the damaged seal and signed 11 of 12.</div>${ev("port").status === "done" ? `<div><span>13 Mar · 10:20</span>Lobito terminal held wagon 7 for a re-check.</div>` : `<div><span>next</span>Lobito terminal will hold wagon 7 on arrival.</div>`}${S.resolved ? `<div><span>13 Mar · 14:05</span>Inspector re-weighed it (${parseFloat(ev("recheck").d)} t vs 41.7 t) and fitted a new seal. Closed.</div>` : `<div><span>then</span>The inspector re-weighs wagon 7. If the weight matches, it closes.</div>`}</div>
+      <div class="hist" style="grid-column:1/-1"><div><span>06 Mar · 03:15</span>Angola rail logged the damaged seal and signed 11 of 12.</div>${ev("port").status === "done" ? `<div><span>13 Mar · 10:20</span>Lobito terminal held wagon 7 for a re-check.</div>` : `<div><span>next</span>Lobito terminal will hold wagon 7 on arrival.</div>`}${S.resolved ? `<div><span>13 Mar · 14:05</span>Inspector re-weighed it (${parseFloat(ev("recheck").d)} t vs 41.7 t)${S.loss ? `: ${S.loss.toFixed(1)} t missing, logged as a loss` : ""} and fitted a new seal. Closed.</div>` : `<div><span>then</span>The inspector re-weighs wagon 7. Any shortfall goes on the record, then it closes.</div>`}</div>
       <div class="acts">${open && S.role === "miner" ? (S.reminded.exc ? `<button class="btn sm" type="button" disabled>Inspector asked ✓</button>` : `<button class="btn sm pri" type="button" data-act="ask-inspector">Ask the inspector to re-check</button>`) : ""}${open && myAction() === "recheck" ? "" : ""}<button class="btn sm" type="button" data-act="ev" data-id="border">See the handover entry</button></div></div>`;
     return dHead("Exceptions", open ? "1 open exception" : "No open exceptions", open ? "Problems logged on the record, with who logged them and when." : "Every seal is intact or has been re-checked.") +
       (S.exception ? card : `<div class="hint" style="margin-top:14px">Nothing has been logged on your lots this month.</div>`) + (open && myAction() === "recheck" ? inlineAction() : "");
@@ -1544,14 +1544,15 @@ function doAct0(a, t) {
     toast("Receipt signed at Lobito"); render(); stampEvent("port");
   }
   else if (a === "sign-recheck") {
-    const w = parseFloat((($("#rw") && $("#rw").value) || "41.6").replace(",", ".")), seal = (($("#ns") && $("#ns").value) || "SL-55190").trim();
-    if (!(w > 0)) { $("#rcErr").textContent = "Enter the measured weight in tonnes, for example 41.6"; return; }
+    const w = parseFloat((($("#rw") && $("#rw").value) || "40.9").replace(",", ".")), seal = (($("#ns") && $("#ns").value) || "SL-55190").trim();
+    if (!(w > 0)) { $("#rcErr").textContent = "Enter the measured weight in tonnes, for example 40.9"; return; }
     const off = Math.abs(w - 41.7) / 41.7 * 100;
-    if (off > 0.5) { $("#rcErr").textContent = `${w} t is ${off.toFixed(1)} % off the loading weight. Not signed: the flag stays open and the miner is alerted.`; toast("Weight does not match · flag stays open", "bad"); return; }
+    if (off > 0.5 && w > 41.7) { $("#rcErr").textContent = `${w} t is ${off.toFixed(1)} % over the loading weight. Not signed: check the scale and weigh again.`; toast("Heavier than at loading · weigh again", "bad"); return; }
+    const short = off > 0.5 ? Math.round((41.7 - w) * 10) / 10 : 0; S.loss = short;
     const e = ev("recheck"); e.status = "done"; e.time = "13 Mar · 14:05"; S.resolved = true;
-    e.d = `${w} t · within ${off.toFixed(1)} % of loading weight · new seal ${seal}`;
-    feed("check", "#4f7cff", "Inspector re-weighed wagon 7", `000418 · ${w} t · flag cleared`);
-    toast("Re-check signed · flag cleared"); render(); stampEvent("recheck");
+    e.d = short ? `${w} t · ${short.toFixed(1)} t short of 41.7 t at loading · loss logged · new seal ${seal}` : `${w} t · within ${off.toFixed(1)} % of loading weight · new seal ${seal}`;
+    feed(short ? "warn" : "check", short ? "#ff6b5e" : "#4f7cff", short ? `Inspector logged ${short.toFixed(1)} t missing from wagon 7` : "Inspector re-weighed wagon 7", short ? `000418 · ${w} t vs 41.7 t · loss on the record` : `000418 · ${w} t · flag cleared`);
+    toast(short ? `Re-check signed · ${short.toFixed(1)} t loss on the record` : "Re-check signed · flag cleared", short ? "bad" : undefined); render(); stampEvent("recheck");
   }
   else if (a === "preset") { $("#sa").value = t.dataset.a; $("#sb").value = t.dataset.b; after._splitUpd(); }
   else if (a === "sign-split") {
@@ -1644,7 +1645,7 @@ const TOUR = [
     auto: async () => { if (!S.scanned) { await autoClick("scan", {}); await sleep(2300); } await autoHold("sign-border"); } },
   { role: "port", view: "passport", tx: "The lot reaches Lobito. Sign receipt. Wagon 7 is held for a re-check.", need: () => ev("port").status === "done",
     target: () => q('[data-hold="sign-port"]'), auto: () => autoHold("sign-port") },
-  { role: "inspector", view: "passport", tx: "Re-weigh wagon 7 and fit a new seal. The weight matches, so the warning clears.", need: () => S.resolved,
+  { role: "inspector", view: "passport", tx: "Re-weigh wagon 7 and fit a new seal. It is 0.8 t short, so the loss goes on the record and the warning closes.", need: () => S.resolved,
     target: () => q('[data-hold="sign-recheck"]'), auto: () => autoHold("sign-recheck") },
   { role: "port", view: "split", tx: "Split the lot for two buyers. 300 + 260 is refused (more than 500 t). 300 + 200 goes through.", need: () => !!S.split,
     target: () => q('[data-hold="sign-split"]') || q('[data-act="preset"][data-b="260"]'),
