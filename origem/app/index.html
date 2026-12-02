@@ -189,15 +189,18 @@ button.doc{color:inherit;cursor:pointer;transition:border-color .2s}button.doc:h
 .jr{margin-top:20px}
 .jsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .jstep{display:grid;justify-items:center;align-content:start;text-align:center;gap:5px;position:relative;padding:0 4px;border:0;background:none;color:inherit;font:inherit}
-.jstep::before{content:"";position:absolute;top:18px;left:-50%;right:50%;height:3px;background:var(--line-2);z-index:0}
+.jstep::before{content:"";position:absolute;top:20.5px;left:-50%;right:50%;height:3px;background:var(--line-2);z-index:0}
 .jstep:first-child::before{display:none}
 .jstep.done::before,.jstep.cur::before{background:var(--copper)}
-.jn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-2);background:var(--bg);font:600 13px var(--f-mono);color:var(--muted);position:relative;z-index:1;transition:transform .2s}
-.jstep.done .jn{background:var(--copper);border-color:var(--copper);color:#1a0e06}
-.jstep.cur .jn{border-color:var(--hi);color:var(--hi);animation:jpulse 1.8s ease-out infinite}
-.jstep.flag .jn{background:var(--bad);border-color:var(--bad);color:#fff;animation:jpulseb 1.8s ease-out infinite}
-@keyframes jpulse{0%{box-shadow:0 0 0 0 rgba(246,196,143,.45)}100%{box-shadow:0 0 0 12px rgba(246,196,143,0)}}
-@keyframes jpulseb{0%{box-shadow:0 0 0 0 rgba(255,107,94,.5)}100%{box-shadow:0 0 0 12px rgba(255,107,94,0)}}
+.jn{width:40px;height:44px;display:grid;place-items:center;font:600 13px var(--f-mono);color:var(--muted);position:relative;z-index:1;transition:transform .2s}
+.jn svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.jn svg path{fill:var(--bg);stroke:var(--line-2);stroke-width:2;stroke-linejoin:round}
+.jn b{position:relative;font:inherit}
+.jstep.done .jn svg path{fill:url(#jcu);stroke:var(--copper)}.jstep.done .jn{color:#1a0e06}
+.jstep.cur .jn svg path{stroke:var(--hi)}.jstep.cur .jn{color:var(--hi);animation:jpulse 1.8s ease-out infinite}
+.jstep.flag .jn svg path{fill:var(--bad);stroke:var(--bad)}.jstep.flag .jn{color:#fff;animation:jpulseb 1.8s ease-out infinite}
+@keyframes jpulse{0%{filter:drop-shadow(0 0 0 rgba(246,196,143,.7))}50%{filter:drop-shadow(0 0 9px rgba(246,196,143,.55))}100%{filter:drop-shadow(0 0 0 rgba(246,196,143,0))}}
+@keyframes jpulseb{0%{filter:drop-shadow(0 0 0 rgba(255,107,94,.7))}50%{filter:drop-shadow(0 0 9px rgba(255,107,94,.6))}100%{filter:drop-shadow(0 0 0 rgba(255,107,94,0))}}
 .jl{font-weight:700;font-size:14px;color:var(--muted)}
 .jstep.done .jl,.jstep.cur .jl,.jstep.flag .jl{color:var(--chalk)}
 .js{font:500 11px/1.35 var(--f-mono);color:var(--muted);max-width:150px}
@@ -255,11 +258,11 @@ button.pbtn{font:500 11px var(--f-mono);border:0;cursor:pointer}button.pbtn:hove
 .ev .state{font:500 10.5px var(--f-mono);color:var(--muted);text-align:right;white-space:nowrap}
 .wag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .wg{border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;background:var(--bg-2);transition:border-color .3s,background .3s}
-.wg .s{width:12px;height:12px;border-radius:50%;margin:0 auto 4px;background:var(--line-2);transition:background .3s,box-shadow .3s}
+.wg .s{width:12px;height:13px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);margin:0 auto 4px;background:var(--line-2);transition:background .3s,box-shadow .3s}
 .wg span{font:500 10px var(--f-mono);color:var(--muted)}
-.wg.ok .s{background:var(--good);box-shadow:0 0 10px rgba(95,211,154,.5)}
+.wg.ok .s{background:var(--good);filter:drop-shadow(0 0 5px rgba(95,211,154,.6))}
 .wg.bad{border-color:var(--bad);background:rgba(255,107,94,.08)}
-.wg.bad .s{background:var(--bad);box-shadow:0 0 10px rgba(255,107,94,.6)}
+.wg.bad .s{background:var(--bad);filter:drop-shadow(0 0 5px rgba(255,107,94,.7))}
 .wg.fix .s{background:var(--warn)}
 .wg.scan{border-color:var(--hi)}
 .docs{display:flex;flex-wrap:wrap;gap:6px}
@@ -295,8 +298,8 @@ input[type=range]{width:100%;accent-color:var(--copper)}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--chalk);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .tg[aria-pressed="true"]{background:var(--cobalt)}
 .tg[aria-pressed="true"]::after{transform:translateX(16px)}
-.tick{display:inline-block;width:18px;height:18px;border-radius:50%;background:rgba(95,211,154,.15);color:var(--good);font:800 12px/18px var(--f-display)}
-.no{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--card-2);color:var(--muted);font:800 12px/18px var(--f-display)}
+.tick{display:inline-block;width:18px;height:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);text-align:center;background:rgba(95,211,154,.15);color:var(--good);font:800 12px/20px var(--f-display)}
+.no{display:inline-block;width:18px;height:20px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);text-align:center;background:var(--card-2);color:var(--muted);font:800 12px/20px var(--f-display)}
 .scroll-x{overflow-x:auto}
 
 /* verify */
@@ -729,7 +732,7 @@ function journeyHtml() {
     const n = i === flagI ? "!" : st === "done" ? "✓" : i + 1;
     const e = j.ev && ev(j.ev);
     const sub = i === flagI ? "Wagon 7 seal exception" : st === "cur" ? `Now · ${info.wait ? "waiting on " + waitName(info.wait) : "in progress"}` : j.sub;
-    const inner = `<span class="jn">${n}</span><span class="jl">${j.k}</span><span class="js">${sub}</span>`;
+    const inner = `<span class="jn"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2 L37.3 12 V32 L20 42 L2.7 32 V12 Z"/></svg><b>${n}</b></span><span class="jl">${j.k}</span><span class="js">${sub}</span>`;
     return e && e.status !== "hidden" && st !== "todo" ? `<button class="${cls}" type="button" data-act="ev" data-id="${j.ev}" aria-label="${j.k}: ${st === "done" ? "signed" : "current step"}">${inner}</button>` : `<div class="${cls}">${inner}</div>`;
   }).join("");
   const mine = myAction();
@@ -740,7 +743,7 @@ function journeyHtml() {
     exc ? `<button class="btn sm" type="button" data-act="seal" data-i="6">See wagon 7</button>` : "",
     !mine && S.role === "miner" && info.wait && !S.reminded[LOT_ID] ? `<button class="btn sm" type="button" data-act="remind" data-id="${LOT_ID}">Remind ${waitName(info.wait)}</button>` : ""
   ].join("");
-  return `<div class="jr" aria-label="Where the lot is on its 6-step journey"><div class="jsteps">${steps}</div>
+  return `<div class="jr" aria-label="Where the lot is on its 6-step journey"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="jcu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c48f"/><stop offset="1" stop-color="#d8834c"/></linearGradient></defs></svg><div class="jsteps">${steps}</div>
     <div class="now ${tone}" role="status"><i class="nd"></i><b class="k">${exc ? "Attention" : S.split ? "Done" : "Now"}</b><span class="tx">${txt}</span>${btns ? `<span class="btns">${btns}</span>` : ""}</div></div>`;
 }
 
@@ -1049,9 +1052,9 @@ function countUps2() {
 function drawRing() {
   const r = $("#ring"); if (!r) return;
   const done = EVENTS.filter(e => e.status === "done"); const lv = { declared: 0, certified: 0, witnessed: 0 }; done.forEach(e => lv[e.lvl] += e.sig);
-  const tot = Object.values(lv).reduce((a, b) => a + b, 0) || 1, C = 2 * Math.PI * 46;
-  let off = 0, html = `<circle cx="60" cy="60" r="46" fill="none" stroke="#222a37" stroke-width="12"/>`;
-  Object.entries(lv).forEach(([k, v]) => { const len = v / tot * C; html += `<circle class="arc" cx="60" cy="60" r="46" fill="none" stroke="${LVLC[k]}" stroke-width="12" stroke-dasharray="${Math.max(0, len - 3)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)" data-len="${len}"/>`; off += len; });
+  const tot = Object.values(lv).reduce((a, b) => a + b, 0) || 1, C = 6 * 46, HX = "M60 14 L99.84 37 L99.84 83 L60 106 L20.16 83 L20.16 37 Z";
+  let off = 0, html = `<path d="${HX}" fill="none" stroke="#222a37" stroke-width="12" stroke-linejoin="round"/>`;
+  Object.entries(lv).forEach(([k, v]) => { const len = v / tot * C; html += `<path class="arc" d="${HX}" fill="none" stroke="${LVLC[k]}" stroke-width="12" stroke-linejoin="round" stroke-dasharray="${Math.max(0, len - 3)} ${C}" stroke-dashoffset="${-off}" data-len="${len}"/>`; off += len; });
   html += `<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#ede7dd" font-family="Bricolage Grotesque, sans-serif">${tot}</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="#8a93a1" font-family="JetBrains Mono, monospace">SIGNED</text>`;
   r.innerHTML = html;
   if (anim && FRESH) r.querySelectorAll(".arc").forEach((a, i) => gsap.from(a, { attr: { "stroke-dasharray": `0 ${C}` }, duration: 1, delay: .2 + i * .15, ease: "power3.out" }));
@@ -1639,7 +1642,7 @@ async function autoClick(act, data) {
 const WHERE = { miner: "Kolwezi · pays for the passport", inspector: "Accredited inspector · certifies weight and quality", drc: "Rail · Kolwezi to the border", ao: "Rail · Dilolo–Luau border to Lobito", port: "Lobito port terminal", buyer: "Reads for free · needs proof of origin", bank: "Reads for free · lends against the cargo", auth: "Reads for free · checks quota and royalty" };
 const TOUR = [
   { role: "miner", view: "lots", tx: "The miner's dashboard: every lot on the corridor. Click any number, lot or map dot for details. Lot 000418 is waiting at the border.", target: () => q(`.lot[data-id="${LOT_ID}"]`) },
-  { role: "miner", view: "passport", tx: "This is the <b>lot passport</b>. Inspector, state and DRC rail have already signed. The ring shows how far to trust each signature.", target: () => q(".ringwrap") },
+  { role: "miner", view: "passport", tx: "This is the <b>lot passport</b>. Inspector, state and DRC rail have already signed. The hexagon ring shows how far to trust each signature.", target: () => q(".ringwrap") },
   { role: "ao", view: "passport", tx: "At the border: scan the 12 seals and sign the handover. Wagon 7's seal is broken, so it gets logged.", need: () => ev("border").status === "done",
     target: () => q('[data-hold="sign-border"]') || q('[data-act="scan"]'),
     auto: async () => { if (!S.scanned) { await autoClick("scan", {}); await sleep(2300); } await autoHold("sign-border"); } },
