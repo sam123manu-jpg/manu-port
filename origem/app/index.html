@@ -523,7 +523,8 @@ code.fpc{font:500 11.5px var(--f-mono);color:var(--good)}
 #feedEmpty{padding:10px 4px;margin:0}
 
 .dpanel,.modal,#palres,.menu{overscroll-behavior:contain}
-html.locked body{overflow:hidden}
+html.locked,html.locked body{overflow:hidden}
+button,[data-act],.who-btn{touch-action:manipulation}
 /* success sheet, signing state and saved chip */
 .done{text-align:center;padding:6px 4px 2px}
 .done .dk{width:64px;height:64px;margin:4px auto 14px;display:block}
@@ -1410,9 +1411,16 @@ let LOCKY = null;
 function syncLock() {
   const open = ["#menu", "#modal", "#pal", "#drawer"].some(q => { const e = $(q); return e && !e.hidden; });
   const phone = matchMedia("(max-width:820px)").matches, h = document.documentElement, b = document.body;
-  if (open && phone && LOCKY === null) { LOCKY = window.scrollY; h.classList.add("locked"); Object.assign(b.style, { position: "fixed", top: -LOCKY + "px", left: "0", right: "0", width: "100%" }); }
-  else if ((!open || !phone) && LOCKY !== null) { h.classList.remove("locked"); Object.assign(b.style, { position: "", top: "", left: "", right: "", width: "" }); window.scrollTo(0, LOCKY); LOCKY = null; }
+  /* no position:fixed on the body: on iPhone that moves the page and the toolbar, which made the sheet jump. Block page scrolling by touch instead. */
+  if (open && phone && LOCKY === null) { LOCKY = window.scrollY; h.classList.add("locked"); }
+  else if ((!open || !phone) && LOCKY !== null) { h.classList.remove("locked"); LOCKY = null; }
 }
+const SCROLLERS = "#menu, #dpanel, #sheet, #palres";
+document.addEventListener("touchmove", e => {
+  if (LOCKY === null || SW) return;
+  const sc = e.target.closest && e.target.closest(SCROLLERS);
+  if (!sc || sc.scrollHeight <= sc.clientHeight + 1) { if (e.cancelable) e.preventDefault(); }
+}, { passive: false });
 { const mo = new MutationObserver(syncLock); ["#menu", "#modal", "#pal", "#drawer"].forEach(q => { const e = $(q); if (e) mo.observe(e, { attributes: true, attributeFilter: ["hidden"] }); }); }
 /* ---------- hold to sign ---------- */
 function holdBtn(label, act, cls = "pri") { return `<button class="btn hold ${cls}" type="button" data-hold="${act}"><span class="fillbar"></span><span>${ic("sig", "currentColor", 16)} ${label}</span></button><div class="hint">Hold (or click) to sign with your key</div>`; }
@@ -1445,7 +1453,7 @@ document.addEventListener("keydown", e => {
 /* ---------- clicks ---------- */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]");
-  if (!t) { if (!e.target.closest(".who") && !e.target.closest("#menu")) $("#menu").hidden = true; return; }
+  if (!t) { if (!e.target.closest(".who") && !e.target.closest("#menu") && Date.now() - MENU_AT > 450) { $("#menu").hidden = true; $("#whoBtn").setAttribute("aria-expanded", "false"); } return; }
   const a = t.dataset.act;
   if (a === "view") { if (t.dataset.v === S.view) { window.scrollTo({ top: 0, behavior: anim ? "smooth" : "auto" }); const m = $(".main"); if (m) m.scrollTo({ top: 0, behavior: anim ? "smooth" : "auto" }); } else go(t.dataset.v); }
   else if (a === "role") { go(S.view, t.dataset.r); toast(`Now acting as <b>${ROLES[S.role].name}</b>`, "info"); }
@@ -1475,7 +1483,13 @@ document.addEventListener("click", e => {
   else if (a === "tour-back") { if (!BUSY) tourGo(TOUR_I - 1); }
   else doAct(a, t);
 });
-$("#whoBtn").addEventListener("click", e => { e.stopPropagation(); const m = $("#menu"); m.hidden = !m.hidden; $("#whoBtn").setAttribute("aria-expanded", String(!m.hidden)); if (!m.hidden && anim) gsap.from(m, { y: -6, opacity: 0, duration: .2 }); });
+let MENU_AT = 0;
+$("#whoBtn").addEventListener("click", e => {
+  e.stopPropagation(); e.preventDefault();
+  const now = Date.now(); if (now - MENU_AT < 450) return; MENU_AT = now;   /* one tap, one toggle (iPhone can send a second click) */
+  const m = $("#menu"); m.hidden = !m.hidden; $("#whoBtn").setAttribute("aria-expanded", String(!m.hidden));
+  if (!m.hidden && anim && !PHONE()) gsap.from(m, { y: -6, opacity: 0, duration: .2 });
+});
 
 /* =====================================================================
    VIEW: LOTS
