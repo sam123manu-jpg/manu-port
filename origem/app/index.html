@@ -346,7 +346,8 @@ input[type=range]{width:100%;accent-color:var(--copper)}
 .flash .k{font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .flash .n{font:800 26px/1.1 var(--f-display);margin:4px 0}
 .flash .w{color:var(--soft);font-size:13.5px}
-.toast{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));z-index:50;display:grid;gap:8px;width:min(340px,calc(100% - 32px))}
+.toast{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));z-index:50;display:grid;gap:8px;width:min(340px,calc(100% - 32px));pointer-events:none}
+.toast .ubtn{pointer-events:auto}
 .toast div{background:#18202c;border:1px solid var(--line-2);border-left:3px solid var(--good);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .toast div.bad{border-left-color:var(--bad)}
 .toast div.info{border-left-color:var(--cobalt)}
@@ -563,7 +564,8 @@ button,[data-act],.who-btn{touch-action:manipulation}
   input,select,textarea{font-size:16px!important}
   /* top bar: logo, search, person */
   .side{position:fixed;top:0;left:0;right:auto;z-index:41;padding:calc(10px + env(safe-area-inset-top,0px)) 0 0 max(16px,env(safe-area-inset-left,0px));height:auto;pointer-events:none}
-  .side .logo{pointer-events:auto;height:44px;display:flex;align-items:center}
+  .side .logo,.side .nav{pointer-events:auto}
+  .side .logo{height:44px;display:flex;align-items:center}
   .logo svg{height:20px}
   .main{padding:0 max(16px,env(safe-area-inset-left,0px)) calc(112px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
   .top{position:sticky;top:0;z-index:40;flex-wrap:nowrap;justify-content:flex-end;gap:8px;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 14px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px 140px;background:rgba(11,14,19,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
@@ -741,6 +743,9 @@ button,[data-act],.who-btn{touch-action:manipulation}
   .tour{padding-right:56px}
   .tour .x{width:44px;height:44px;position:absolute;top:6px;right:6px}
   .toast div{font-size:15px;padding:12px 14px}
+  /* toasts sit above the tab bar, never over the header buttons */
+  .toast{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  html.hasbar .toast{bottom:calc(200px + env(safe-area-inset-bottom,0px))}
   .toast .ubtn{font-size:15px;min-height:40px;padding:8px 14px}
   .toast .uk{font-size:13px}
   .mfoot small{font-size:14px}
