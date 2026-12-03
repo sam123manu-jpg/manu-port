@@ -1346,7 +1346,8 @@ function go(view, role) {
     const h = document.documentElement; h.dataset.vt = views.indexOf(S.view) >= views.indexOf(prev) ? "fwd" : "back";
     if (CUR_VT) CUR_VT.skipTransition();
     const vt = CUR_VT = document.startViewTransition(() => { render(); window.scrollTo(0, 0); });
-    vt.finished.finally(() => { if (CUR_VT === vt) { CUR_VT = null; delete h.dataset.vt; } });
+    vt.ready.catch(() => {}); vt.updateCallbackDone.catch(() => {});
+    vt.finished.catch(() => {}).finally(() => { if (CUR_VT === vt) { CUR_VT = null; delete h.dataset.vt; } });
     return;
   }
   render();
@@ -2072,14 +2073,43 @@ after.lots = () => {
     <text x="26" y="192" font-size="10" fill="#8a93a1" font-family="JetBrains Mono, monospace">LOBITO</text>`;
   const path = m.querySelector("#lm"), L = path.getTotalLength();
   const lots = [...[...S.created, ...LOTS].filter(l => !l.live && l.at < 1).map(l => ({ at: Math.max(.01, l.at), col: l.mine ? "#c9b99a" : "#8a93a1", id: l.id.slice(-6), full: l.id })), { at: lotProgress(), col: S.exception && !S.resolved ? "#ff6b5e" : "#f6c48f", id: "000418", full: LOT_ID, live: true }];
+  /* lots almost on the same spot share one label, e.g. "000600 +2" */
+  lots.forEach(l => { l.p = path.getPointAtLength(L * l.at); });
+  lots.forEach((l, i) => { if (l.lab !== undefined) return; const near = lots.filter((o, j) => j > i && o.lab === undefined && !o.live && Math.hypot(o.p.x - l.p.x, o.p.y - l.p.y) < 16); near.forEach(o => o.lab = ""); l.lab = l.id + (near.length ? ` +${near.length}` : ""); });
   lots.forEach(l => {
-    const p = path.getPointAtLength(L * l.at);
+    const p = l.p;
     const g = document.createElementNS(NS, "g"); g.setAttribute("transform", `translate(${p.x} ${p.y})`); g.setAttribute("data-act", "lot"); g.setAttribute("data-id", l.full); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", `Lot ${l.id} details`);
-    g.innerHTML = `<circle r="${l.live ? 14 : 0}" fill="${l.col}" opacity=".25" class="pulse"/><circle r="14" fill="transparent"/><circle r="${l.live ? 6 : 4.5}" fill="${l.col}"/><text y="${l.live ? -12 : 18}" font-size="10" text-anchor="middle" fill="${l.col}" font-family="JetBrains Mono, monospace">${l.id}</text>`;
+    g.innerHTML = `<circle r="${l.live ? 14 : 0}" fill="${l.col}" opacity=".25" class="pulse"/><circle r="14" fill="transparent"/><circle r="${l.live ? 6 : 4.5}" fill="${l.col}"/><text y="${l.live ? -12 : 18}" font-size="10" text-anchor="middle" fill="${l.col}" font-family="JetBrains Mono, monospace">${l.lab}</text>`;
+    if (!l.lab) g.querySelector("text").remove();
     m.appendChild(g);
     if (l.live && anim) gsap.fromTo(g.querySelector(".pulse"), { attr: { r: 6 }, opacity: .5 }, { attr: { r: 20 }, opacity: 0, duration: 1.6, repeat: -1, ease: "power1.out" });
   });
+  placeMapLabels(m);
 };
+/* lots that sit close together on the map get their labels moved so no two labels (or a place name) overlap */
+function placeMapLabels(m) {
+  let taken; try { taken = [...m.querySelectorAll(":scope > text")].map(t => t.getBBox()); } catch (e) { return; }
+  const hit = (a, b) => a.x < b.x + b.width + 3 && b.x < a.x + a.width + 3 && a.y < b.y + b.height + 1 && b.y < a.y + a.height + 1;
+  const gs = [...m.querySelectorAll("g[data-act]")].sort((a, b) => (b.querySelector("circle:last-of-type").getAttribute("r") - a.querySelector("circle:last-of-type").getAttribute("r")));
+  gs.forEach(g => {
+    const t = g.querySelector("text"); if (!t) return;
+    const [gx, gy] = g.getAttribute("transform").match(/[-\d.]+/g).map(Number);
+    const live = +g.querySelector("circle:last-of-type").getAttribute("r") > 5;
+    const ys = live ? [-12, 22, -26] : [18, -10, 31, -23, 44];
+    let best = null;
+    for (const y of ys) {
+      t.setAttribute("y", y); t.setAttribute("x", 0); t.setAttribute("text-anchor", "middle");
+      let b = t.getBBox(); b = { x: b.x + gx, y: b.y + gy, width: b.width, height: b.height };
+      const dx = b.x < 2 ? 2 - b.x : b.x + b.width > 398 ? 398 - (b.x + b.width) : 0;
+      if (dx) { t.setAttribute("x", dx); b.x += dx; }
+      if (b.y < 0 || b.y + b.height > 230) continue;
+      if (!taken.some(o => hit(b, o))) { best = b; break; }
+      if (!best) best = { ...b, y0: y, dx };
+    }
+    if (best && best.y0 !== undefined) { t.setAttribute("y", best.y0); t.setAttribute("x", best.dx || 0); }
+    if (best) taken.push(best);
+  });
+}
 function countUps() {
   document.querySelectorAll("[data-count]").forEach(n => {
     const to = +n.dataset.count, suf = n.dataset.suffix || "", pre = n.dataset.prefix || "";
