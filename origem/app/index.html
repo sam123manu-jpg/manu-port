@@ -416,7 +416,12 @@ code.fpc{font:500 11.5px var(--f-mono);color:var(--good)}
 .pc-f.bad{box-shadow:0 0 0 1.5px var(--bad);background:rgba(255,107,94,.1)}
 .pc-f.wide{grid-column:1/-1}
 .pc-v{font:600 max(12px,calc(19.5 * var(--u)))/1.25 var(--f-body);color:var(--chalk);margin-top:calc(5 * var(--u));overflow-wrap:anywhere}
-.pc-lock{display:inline-flex;align-items:center;gap:5px;font:500 max(10px,calc(13 * var(--u))) var(--f-mono);color:var(--muted);font-style:normal}
+.pc-lock{display:inline-flex;align-items:center;gap:6px;font:500 max(10px,calc(12.5 * var(--u))) var(--f-mono);color:#8b93a7;font-style:normal;padding:3px 10px 3px 8px;border-radius:5px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 6px,rgba(0,0,0,.25) 6px 12px);border:1px solid rgba(255,255,255,.1);letter-spacing:.02em}
+.pc-view{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:calc(8 * var(--u)) calc(12 * var(--u));border-radius:10px;border:1px solid color-mix(in srgb,var(--pv) 55%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--pv) 20%,transparent),color-mix(in srgb,var(--pv) 4%,transparent));box-shadow:inset 3px 0 0 var(--pv)}
+.pc-view-av{flex:none;display:grid;place-items:center;width:30px;height:34px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--pv);color:#0b0f1a;font:700 11px var(--f-mono)}
+.pc-view-t{display:flex;flex-direction:column;min-width:0}
+.pc-view-t b{font:600 max(12px,calc(15 * var(--u))) var(--f-body);color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-view-t em{font:500 max(10px,calc(12 * var(--u))) var(--f-mono);color:color-mix(in srgb,var(--pv) 75%,#fff);font-style:normal}
 .pc-seals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 8px;font:500 max(9px,calc(14 * var(--u))) var(--f-mono);color:var(--soft);margin-top:calc(5 * var(--u))}
 .pc-seals .bad{color:var(--bad)}.pc-seals .fix{color:var(--hi)}
 .pc-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
@@ -2689,10 +2694,13 @@ function cardData(id) {
     fp: C[C.length - 1].h, sigs: C.reduce((a, e) => a + (e.sig || 1), 0) };
 }
 function pcardHtml(D) {
-  const lock = `<i class="pc-lock">${ic("lock", "currentColor", 12)}hidden from your role</i>`;
-  const see = p => !D.live || canSee(p);
+  const lock = `<i class="pc-lock">${ic("lock", "currentColor", 12)}Hidden</i>`;
+  const reader = ["buyer", "bank", "auth"].includes(S.role);
+  const see = p => p === "all" || (reader && !D.live) || canSee(p);
   const F = [["Product", D.prod, "all"], ["Net weight", D.net, "quality"], ["Assay", D.assay, "quality"], ["Wagons", String(D.w), "custody"], ["Origin", D.origin, "origin"], ["Export licence", D.lic, "origin"], ["Inspector", D.insp, "quality"], ["Opened", D.opened, "origin"], ["Route", "Kolwezi → Dilolo–Luau → Lobito", "custody"], ["Status", D.status, "custody"]];
-  const fields = F.map(([k, v, p], i) => `<div class="pc-f${i === 9 && D.bad ? " bad" : ""}"><div class="pc-k">${k}</div><div class="pc-v">${see(p) ? v : lock}</div></div>`).join("");
+  const hid = F.filter(([, , p]) => !see(p)).length + (see("custody") ? 0 : 1), R = ROLES[S.role];
+  const view = `<div class="pc-view" style="--pv:${R.col}"><span class="pc-view-av">${R.av}</span><span class="pc-view-t"><b>Viewing as ${R.name}</b><em>${hid ? `${hid} of 11 fields hidden from this party` : S.role === "miner" ? "Full passport · you own this lot" : "Full passport · shared with you by Kando Minerals"}</em></span></div>`;
+  const fields = view + F.map(([k, v, p], i) => `<div class="pc-f${i === 9 && D.bad ? " bad" : ""}"><div class="pc-k">${k}</div><div class="pc-v">${see(p) ? v : lock}</div></div>`).join("");
   const seals = D.seals.length ? `<div class="pc-seals">${D.seals.map((x, i) => `<span class="${i === D.badSeal ? (D.bad ? "bad" : "fix") : ""}">${x}</span>`).join("")}</div>` : `<div class="pc-v" style="color:var(--muted)">Fitted by the inspector at loading</div>`;
   const stamps = D.stamps.map((t, i) => `<button type="button" class="pc-st${t.done ? " on" : ""}${t.flag ? " flag" : ""}" style="--c:${t.flag ? "var(--bad)" : t.c};--r:${[-7, 5, -4, 8, -6, 4][i]}deg" ${t.ev ? `data-act="ev" data-id="${t.ev}"` : D.live ? `data-act="lot" data-id="${D.id}"` : `data-act="lot" data-id="${D.id}"`} aria-label="Step ${i + 1}, ${t.n}: ${t.done ? "signed" : t.d}">
       <span class="s1">Step ${i + 1}</span><span class="s2">${t.n}</span><span class="s3">${t.who}</span><span class="s4">${t.d}</span><span class="s5">${t.flag ? "exception logged" : t.fp}</span></button>`).join("");
