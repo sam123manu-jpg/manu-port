@@ -519,6 +519,50 @@ code.fpc{font:500 11.5px var(--f-mono);color:var(--good)}
 #splash .sfp{font:500 13px var(--f-mono);color:var(--muted);min-height:20px;text-align:center}
 #splash .sfp b{color:var(--good);font-weight:500}
 #splash .skip{position:absolute;bottom:22px;font:500 11px var(--f-mono);color:#5d6573;letter-spacing:.08em;text-transform:uppercase}
+.fi[hidden]{display:none!important}
+#feedEmpty{padding:10px 4px;margin:0}
+
+/* ---------- phone pass: readable sizes, bigger targets, calmer layout ---------- */
+.dpanel,.modal,#palres{overscroll-behavior:contain}
+html.locked body{overflow:hidden}
+@media (max-width:820px){
+  body{font-size:15.5px}
+  .menu{box-shadow:0 0 0 100vmax rgba(5,7,10,.62),0 20px 60px rgba(0,0,0,.5);padding:6px 8px 10px}
+  .menu .grp{font-size:11.5px;padding:12px 8px 4px}
+  .menu button{padding:10px 8px;min-height:52px}
+  .menu .r,.menu small{font:500 13px/1.35 var(--f-body,inherit)!important;letter-spacing:0!important}
+  .menu .mhint{font-size:13.5px}
+  .eyebrow{font-size:12px}
+  .hint,.sub,.s,.mhint,.dl dt,.dl dd{font-size:13.5px;line-height:1.45}
+  .pill,button.pbtn{font-size:12px}
+  button.pbtn{padding:7px 11px}
+  .draft{font-size:11px}
+  .nav button{font-size:12px}
+  .nav .count{font-size:11px}
+  .more{font-size:12.5px}
+  .ev{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px 12px 12px 10px}
+  .ev .ic{width:32px;height:32px}
+  .ev > .ic{grid-column:1;grid-row:1}
+  .ev > :not(.ic):not(.state):not(.stamp){grid-column:2;grid-row:1;min-width:0}
+  .ev > .state{grid-column:2;grid-row:1;justify-self:end;align-self:start;font-size:11.5px;margin-top:3px}
+  .ev .t{padding-right:92px}
+  .ev .d{font:500 13px/1.45 var(--f-mono)}
+  .ev .m{font-size:13px}
+  .ev .fp,.ev .lvl{font-size:12px}
+  .ev .stamp{font-size:12px}
+  .doc{font-size:12.5px;padding:9px 11px;min-height:40px}
+  .dchip{font-size:13px;padding:10px 12px;min-height:42px}
+  .tg{width:48px;height:28px}
+  .tg::after{width:22px!important;height:22px!important}
+  .tg[aria-pressed="true"]::after{transform:translateX(20px)}
+  .jl{font-size:12.5px}
+  .wg span{font-size:11.5px}
+  table th,table td{font-size:12.5px}
+  .vrow .st{font-size:12px}
+  .notice .x,.notice .na button.x{width:40px;height:40px}
+  .dpanel{padding:18px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+  .dpanel h2{font-size:22px}
+}
 /* success sheet, signing state and saved chip */
 .done{text-align:center;padding:6px 4px 2px}
 .done .dk{width:64px;height:64px;margin:4px auto 14px;display:block}
@@ -886,7 +930,7 @@ function render() {
   const v = $("#view");
   v.innerHTML = ({ lots: vLots, passport: vPassport, new: vNew, share: vShare, split: vSplit, verify: vVerify })[S.view]();
   after[S.view] && after[S.view]();
-  refreshDrawer();
+  refreshFeed(); refreshDrawer();
   if (anim && FRESH) gsap.from("#view [data-in]", { y: 14, opacity: 0, duration: .5, stagger: .045, ease: "power3.out", clearProps: "all" });
   renderTour(); renderNotice();
   save();
@@ -899,6 +943,24 @@ function toast(msg, kind = "") {
   if (anim) gsap.from(d, { x: 40, opacity: 0, duration: .4, ease: "back.out(2)" });
   setTimeout(() => { if (d.dataset.keep) return; if (anim) gsap.to(d, { opacity: 0, x: 30, duration: .3, onComplete: () => d.remove() }); else d.remove(); }, 3600);
 }
+/* each person sees only the activity they are allowed to see */
+const FAMILY_418 = /^(000418|000512)/;
+function feedVisible(it, r = S.role) {
+  if (r === "miner") return true;
+  const priv = /pledge|Shared with|Stopped sharing|reminded|EU buyer|bank/i.test(it.t + " " + it.m) || it.icn === "lock" || it.icn === "share";
+  if (["inspector", "drc", "ao", "port"].includes(r)) return !priv || (/reminded/.test(it.t) && it.t.includes(ROLES[r].name));
+  if (!S.share[r] || !FAMILY_418.test(it.m)) return false;
+  if (/pledge/i.test(it.t)) return r === "bank";
+  return !priv;
+}
+function feedEmpty() {
+  const f = $("#feed"); if (!f) return;
+  let e = $("#feedEmpty"); const any = [...f.querySelectorAll(".fi")].some(x => !x.hidden);
+  if (any) { if (e) e.remove(); return; }
+  if (!e) { e = document.createElement("div"); e.id = "feedEmpty"; e.className = "hint"; f.append(e); }
+  e.textContent = ["buyer", "bank", "auth"].includes(S.role) && !S.share[S.role] ? "Nothing shared with you yet. Activity appears here once Kando Minerals shares a passport." : "No activity you can see yet.";
+}
+function refreshFeed() { document.querySelectorAll("#feed .fi").forEach(d => { if (d._it) d.hidden = !feedVisible(d._it); }); feedEmpty(); }
 function feed(icn, col, t, m, push = true) {
   S.feed.unshift({ icn, col, t, m }); if (S.feed.length > 40) S.feed.length = 40;
   const fd = $("#feed"); while (fd && fd.children.length >= 40) fd.lastElementChild.remove();
@@ -907,7 +969,8 @@ function feed(icn, col, t, m, push = true) {
   const d = document.createElement("div"); d.className = "fi";
   const mm = /^(\d{6})/.exec(m); if (mm) { d.dataset.act = "lot"; d.dataset.id = mm[1]; d.tabIndex = 0; d.setAttribute("role", "button"); }
   d.innerHTML = `<div class="ic">${ic(icn, col, 15)}</div><div><div class="t">${t}</div><div class="m">${m}</div></div>`;
-  f.prepend(d);
+  d._it = { icn, t, m }; d.hidden = !feedVisible(d._it);
+  f.prepend(d); feedEmpty();
   if (anim && push) gsap.from(d, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, duration: .45, ease: "power2.out" });
 }
 [["sig", "#5fd39a", "DRC rail loaded 12 wagons", "000418 · 04 Nov 16:40"], ["link", "#4f7cff", "4 state papers linked", "000418 · 04 Nov 11:05"], ["port", "#5fd39a", "Lobito received copper cathode", "000233 · 05 Nov 09:12"], ["check", "#4f7cff", "Inspector certified 320 t", "000431 · 05 Nov 10:30"], ["eye", "#a9c0ff", "EU buyer opened a passport", "000240 · 05 Nov 11:02"]]
@@ -1027,6 +1090,16 @@ document.addEventListener("keydown", e => {
 }, true);
 document.addEventListener("click", e => { const P = $("#pal"); if (P && !P.hidden && e.target === P) closePal(); });
 
+
+/* ---------- on phones, a sheet that is open holds the page still behind it ---------- */
+let LOCKY = null;
+function syncLock() {
+  const open = ["#menu", "#modal", "#pal", "#drawer"].some(q => { const e = $(q); return e && !e.hidden; });
+  const phone = matchMedia("(max-width:820px)").matches, h = document.documentElement, b = document.body;
+  if (open && phone && LOCKY === null) { LOCKY = window.scrollY; h.classList.add("locked"); Object.assign(b.style, { position: "fixed", top: -LOCKY + "px", left: "0", right: "0", width: "100%" }); }
+  else if ((!open || !phone) && LOCKY !== null) { h.classList.remove("locked"); Object.assign(b.style, { position: "", top: "", left: "", right: "", width: "" }); window.scrollTo(0, LOCKY); LOCKY = null; }
+}
+{ const mo = new MutationObserver(syncLock); ["#menu", "#modal", "#pal", "#drawer"].forEach(q => { const e = $(q); if (e) mo.observe(e, { attributes: true, attributeFilter: ["hidden"] }); }); }
 /* ---------- hold to sign ---------- */
 function holdBtn(label, act, cls = "pri") { return `<button class="btn hold ${cls}" type="button" data-hold="${act}"><span class="fillbar"></span><span>${ic("sig", "currentColor", 16)} ${label}</span></button><div class="hint">Hold (or click) to sign with your key</div>`; }
 let holdT = null;
@@ -1126,7 +1199,7 @@ function vLots() {
     <div class="card mapcard" data-in>
       <div style="display:flex;justify-content:space-between;align-items:center"><h3>Corridor now</h3></div>
       <svg id="liveMap" viewBox="0 0 400 230" aria-label="Lots positioned along the corridor"></svg>
-      <div class="sub" style="font-size:12px;color:var(--muted)">Schematic. Dots are lots, positioned by their last signed handover. Click a dot for details.</div>
+      <div class="sub" style="color:var(--muted)">Schematic. Dots are lots, positioned by their last signed handover. Tap a dot for details.</div>
     </div>
   </div>`;
 }
@@ -1142,7 +1215,7 @@ after.lots = () => {
     <path d="${d}" fill="none" stroke="#d8834c" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 6"/>
     <text x="392" y="52" font-size="10" fill="#8a93a1" text-anchor="end" font-family="JetBrains Mono, monospace">KOLWEZI</text>
     <text x="205" y="200" font-size="10" fill="#8a93a1" text-anchor="middle" font-family="JetBrains Mono, monospace">DILOLO–LUAU</text>
-    <text x="26" y="172" font-size="10" fill="#8a93a1" font-family="JetBrains Mono, monospace">LOBITO</text>`;
+    <text x="26" y="192" font-size="10" fill="#8a93a1" font-family="JetBrains Mono, monospace">LOBITO</text>`;
   const path = m.querySelector("#lm"), L = path.getTotalLength();
   const lots = [...[...S.created, ...LOTS].filter(l => !l.live && l.at < 1).map(l => ({ at: Math.max(.01, l.at), col: l.mine ? "#c9b99a" : "#8a93a1", id: l.id.slice(-6), full: l.id })), { at: lotProgress(), col: S.exception && !S.resolved ? "#ff6b5e" : "#f6c48f", id: "000418", full: LOT_ID, live: true }];
   lots.forEach(l => {
@@ -1699,7 +1772,10 @@ function inlineAction() {
   if (a === "split" || a === "merge") return `<div class="mini"><div><div class="id">Your action · lot 000418</div><div class="sub">${a === "split" ? "The lot is clean and at port. Split it for two buyers." : "Merge child lot B with another lot for one shipment."}</div></div><div class="acts"><button class="btn pri sm" type="button" data-act="d-go" data-v="split">${a === "split" ? "Go to split" : "Go to merge"}</button></div></div>`;
   return "";
 }
+const readerMayOpen = id => { if (!["buyer", "bank", "auth"].includes(S.role)) return true; if (!S.share[S.role]) return false; const l = id === LOT_ID ? { live: true } : findLot(id); return !!l && (l.live || l.parent === LOT_ID || id === MERGE_ID); };
+const notShared = id => dHead("Lot", id, "") + `<div class="mask" style="margin-top:8px">${ic("lock", "#8a93a1", 16)}<span>Kando Minerals has not shared this lot with ${ROLES[S.role].name}. Readers only see passports the exporter shares with them.</span></div><div class="dact"><button class="btn" type="button" data-act="d-close">Back</button></div>`;
 function lotPanel(l) {
+  if (!readerMayOpen(l.id)) return notShared(l.id);
   const info = lotInfo(l), stage = lotStage(l), bad = l.live && S.exception && !S.resolved;
   const fee = S.role === "miner" && !l.parent ? `<dt>Passport fee</dt><dd>€${fmt(Math.round(l.t * PRICE.perTonne))} <span class="draft">Draft</span></dd>` : "";
   return dHead(l.parent ? "Child lot token" : "Lot", l.id, `${l.prod} · ${fmt(l.t)} t${l.w ? ` · ${l.w} wagons` : ""}`) +
@@ -2073,7 +2149,7 @@ function doAct0(a, t) {
   }
   else if (a === "close-report") closeReport();
   else if (a === "lot-sign") { const l = findLot(t.dataset.id); if (l) { signLot(l); render(); } }
-  else if (a === "pcard") openCard(t.dataset.id);
+  else if (a === "pcard") { if (readerMayOpen(t.dataset.id)) openCard(t.dataset.id); else toast("Not shared with you", "bad"); }
   else if (a === "export") exportLot(t.dataset.id);
   else if (a === "pc-verify") pcVerify(t.closest(".pc"));
   else if (a === "mpick") { S.mPick = t.dataset.id; render(); }
