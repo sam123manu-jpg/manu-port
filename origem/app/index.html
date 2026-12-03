@@ -383,7 +383,7 @@ code.fpc{font:500 11.5px var(--f-mono);color:var(--good)}
 /* passport card (the data page from the film) */
 .pcslot{margin-bottom:14px}
 .pcwrap{container-type:inline-size;perspective:1600px}
-.pc{--u:calc(100cqw / 1440);--mx:50%;--my:30%;position:relative;overflow:hidden;border-radius:calc(26 * var(--u));border:1.5px solid rgba(216,131,76,.75);box-shadow:0 0 0 1px #8a4a24 inset,0 30px 80px rgba(0,0,0,.55);background:linear-gradient(115deg,rgba(138,74,36,.30),rgba(138,74,36,.05) 45%,rgba(24,30,42,0) 70%),linear-gradient(160deg,#181e2a,#121721 55%,#0e1219);
+.pc{--u:calc(100cqw / 1440);--mx:50%;--my:30%;position:relative;overflow:hidden;border-radius:calc(26 * var(--u));border:1.5px solid color-mix(in srgb,var(--pv,#d8834c) 75%,transparent);box-shadow:0 0 0 1px #8a4a24 inset,0 0 0 4px color-mix(in srgb,var(--pv,#d8834c) 16%,transparent),0 30px 80px rgba(0,0,0,.55);background:radial-gradient(55% 60% at 100% 0%,color-mix(in srgb,var(--pv,#d8834c) 22%,transparent),transparent 70%),linear-gradient(115deg,rgba(138,74,36,.30),rgba(138,74,36,.05) 45%,rgba(24,30,42,0) 70%),linear-gradient(160deg,#181e2a,#121721 55%,#0e1219);transition:border-color .5s,box-shadow .5s;
   display:grid;grid-template-columns:calc(334 * var(--u)) minmax(0,1fr) calc(400 * var(--u));grid-template-areas:"head head head" "img fld stp" "seal fld stp" "mrz mrz mrz";gap:calc(22 * var(--u)) calc(34 * var(--u));padding:calc(40 * var(--u)) calc(44 * var(--u)) calc(38 * var(--u));transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
 .pc-g{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pc-g path{fill:none;stroke-width:1;opacity:.24;stroke-dasharray:3200;vector-effect:non-scaling-stroke}
@@ -1104,7 +1104,7 @@ button.trk-st{cursor:pointer}
 <div class="app">
   <aside class="side">
     <div class="logo"><svg class="lgo" viewBox="11 6 216 36" role="img" aria-label="ORIGEM"><path d="M27.5 9.45 L39.88 16.6 V30.9 L27.5 38.05 L15.12 30.9 V16.6 Z" fill="none" stroke="currentColor" stroke-width="3.2"/><circle cx="27.5" cy="23.75" r="4.6" fill="currentColor"/><text x="60" y="33.5" textLength="165" lengthAdjust="spacingAndGlyphs" fill="currentColor" style="font:800 29px Archivo,'Arial Black',sans-serif;font-stretch:125%">ORIGEM</text></svg></div>
-    <div class="tagline">A non-tradable token for each lot of copper or cobalt: one signed record from mine to ship.</div>
+    <div class="tagline">A non-tradable token for each lot of copper or cobalt: one signed record from mine gate to buyer.</div>
     <div class="eyebrow">Workspace</div>
     <nav class="nav" id="nav" aria-label="Sections"></nav>
     <div class="foot"><button class="fbtn" type="button" data-act="tour-start"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Guided demo</button><button class="fbtn" type="button" data-act="reset-ask"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3 M4.5 4.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Reset sample data</button><div style="margin-top:10px">Illustrative data · Lobito corridor pilot<br>Saved in this browser only<br><a href="/origem/" style="color:var(--hi);text-decoration:none">← ORIGEM website</a></div></div>
@@ -1150,7 +1150,7 @@ button.trk-st{cursor:pointer}
 /* =====================================================================
    DEMO DATA: all sample. PRICE comes from the team's draft model (V3).
    ===================================================================== */
-const PRICE = { perTonne: 7.0, source: "Team model V3 · anchor price · draft" };
+const PRICE = { perTonne: 7.0, source: "Anchor price from the business case (independents pay €7 to €9 a tonne) · draft" };
 const LOT_ID = "ORG-CO-2027-000418";
 
 const ROLES = {
@@ -1805,7 +1805,7 @@ function pPassport() {
   }).join("");
   const sealsSec = `<section class="m-card" id="m-seals" data-in><div class="m-ch"><h2>Wagon seals</h2><span class="m-ey">SL-55101 to 112</span></div><div class="wag">${seals}</div><p class="m-foot">Tap a wagon for its seal history.</p></section>`;
   const docs = canSee("state")
-    ? `<div class="m-list in">${docsList().map((x, i) => `<button type="button" class="m-row" data-act="doc" data-i="${i}"><span class="m-fic">${ic("file", LVLC[x.lvl], 20)}</span><span class="m-rb"><span class="m-ft">${x.n}</span><span class="m-fm">${x.no}</span></span>${CHEV}</button>`).join("")}</div>`
+    ? `<div class="m-list in">${docsList().map((x, i) => [x, i]).filter(([x]) => !x.part || canSee(x.part)).map(([x, i]) => `<button type="button" class="m-row" data-act="doc" data-i="${i}"><span class="m-fic">${ic("file", LVLC[x.lvl], 20)}</span><span class="m-rb"><span class="m-ft">${x.n}</span><span class="m-fm">${x.no}</span></span>${CHEV}</button>`).join("")}</div>`
     : `<div class="mask">${ic("lock", "#8a93a1", 16)}Documents are not shared with your role.</div>`;
   const fee = S.role === "miner" ? `<section class="m-card" data-in><div class="m-ch"><h2>Passport fee</h2><span class="draft">Draft price</span></div><div class="m-fee"><span class="bign" data-count="${500 * PRICE.perTonne}" data-prefix="€">€0</span><span>500 t × €${PRICE.perTonne.toFixed(2)}</span></div><p class="m-foot">${PRICE.source}. Paid by the exporter of record at activation, before loading. Signers and readers pay nothing.</p></section>` : "";
   const action = `<section class="m-card m-action${top ? " hot" : ""}" id="actionCard" data-in>${actionPanel()}</section>`;
@@ -2092,7 +2092,7 @@ const PARTY = {
   ao: ["The border handover · arrival at Lobito", "The custody trail and the seals", "Price, contract, quality and origin papers"],
   port: ["Receipt at Lobito · splits and merges", "The custody trail and the seals", "Price, contract, quality and origin papers"],
   buyer: ["Nothing to sign. Reads for free", "What Kando Minerals shares with it", "Price and contract, always"],
-  bank: ["Pledges on the lot token", "What Kando Minerals shares with it", "Price and contract, always"],
+  bank: ["Pledges on the lot token, as a future financing option", "What Kando Minerals shares with it", "Price and contract, always"],
   auth: ["Nothing to sign. Reads for free", "Quota, exports and customs, once shared", "Price and contract, always"]
 };
 function partyCard(r) {
@@ -2370,7 +2370,7 @@ function vPassport() {
     <div class="grid pcol" style="align-content:start">
       <div class="card" data-in id="actionCard">${actionPanel()}</div>
       <div class="card" data-in><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>Wagon seals</h3><span class="eyebrow">SL-55101 to 112</span></div><div class="wag">${seals}</div></div>
-      <div class="card" data-in><h3 style="margin-bottom:10px">Documents on this passport</h3>${canSee("state") ? `<div class="docs">${docsList().map((x, i) => `<button class="doc" type="button" data-act="doc" data-i="${i}">${ic("file", "#8a93a1", 13)}${x.n}</button>`).join("")}</div>` : `<div class="mask">${ic("lock", "#8a93a1", 16)}Documents are not shared with your role.</div>`}</div>
+      <div class="card" data-in><h3 style="margin-bottom:10px">Documents on this passport</h3>${canSee("state") ? `<div class="docs">${docsList().map((x, i) => [x, i]).filter(([x]) => !x.part || canSee(x.part)).map(([x, i]) => `<button class="doc" type="button" data-act="doc" data-i="${i}">${ic("file", "#8a93a1", 13)}${x.n}</button>`).join("")}</div>` : `<div class="mask">${ic("lock", "#8a93a1", 16)}Documents are not shared with your role.</div>`}</div>
       ${S.role === "miner" ? `<div class="card" data-in><div style="display:flex;justify-content:space-between;align-items:center"><h3>Passport fee</h3><span class="draft">Draft price</span></div><div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="bign" style="font-size:40px" data-count="${500 * PRICE.perTonne}" data-prefix="€">€0</span><span style="color:var(--muted)">500 t × €${PRICE.perTonne.toFixed(2)}</span></div><div class="hint">${PRICE.source}. Paid by the exporter of record at activation, before loading. Signers and readers pay nothing.</div></div>` : ""}
     </div>
   </div>`;
@@ -2395,7 +2395,7 @@ function actionPanel() {
   if (a === "split") return `<div class="eyebrow">Ready</div><h3 style="margin:4px 0 10px">The lot is clean and at port</h3><button class="btn pri" type="button" data-act="view" data-v="split">${ic("split", "currentColor", 16)}Split for two buyers</button>`;
   if (reader) return `<div class="eyebrow">You can read this passport</div><h3 style="margin:4px 0 10px">Check that nothing was changed</h3><button class="btn blue" type="button" data-act="view" data-v="verify">${ic("shield", "currentColor", 16)}Verify the record</button>`;
   if (S.role === "miner") return `<div class="eyebrow">Your lot</div><h3 style="margin:4px 0 6px">${nextWaiting()}</h3><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn" type="button" data-act="view" data-v="share">${ic("share", "currentColor", 16)}Share with buyer or bank</button><button class="btn" type="button" data-act="report">${ic("doc", "currentColor", 16)}Audit report</button><button class="btn" type="button" data-act="export" data-id="${LOT_ID}">${ic("file", "currentColor", 16)}Download record</button></div>`;
-  return `<div class="eyebrow">Nothing for you to sign</div><h3 style="margin:4px 0 6px">${nextWaiting()}</h3><p class="hint">You see only the custody part of lots you carry.</p>`;
+  return `<div class="eyebrow">Nothing for you to sign</div><h3 style="margin:4px 0 6px">${nextWaiting()}</h3><p class="hint">${S.role === "inspector" ? "You see custody, quality and seals. The miner's origin papers stay hidden." : "You see only the custody part of lots you carry."}</p>`;
 }
 function nextWaiting() {
   if (S.merged) return `Split into A and B. B was then merged with lot 000377 into ${MERGE_ID.slice(-6)}.`;
@@ -2573,7 +2573,7 @@ function verifyExtra(r) {
   const done = EVENTS.filter(e => e.status === "done");
   return r === "buyer" ? `
     <div class="card" data-in><h3 style="margin-bottom:6px">EU battery due diligence <span class="draft" style="margin-left:6px">Illustrative</span></h3>
-      ${[["Origin identified to the mine", "Licence and site from the miner, inspector certificate", true], ["Unbroken chain of custody", S.exception && !S.resolved ? "Open exception on wagon 7" : `${done.filter(e => e.part === "custody").length} handovers signed`, !(S.exception && !S.resolved)], ["Third-party sampling and assay", "Accredited inspector · Co 32.1 %", true], ["Exceptions explained", S.exception ? (S.resolved ? (S.loss ? `Wagon 7: ${S.loss.toFixed(1)} t loss logged, re-sealed` : "Wagon 7 re-weighed and re-sealed") : "Waiting for re-check") : "None", !S.exception || S.resolved], ["No duplicate claims on these seals", "Each seal used once", true]].map(([a, b, ok]) => `<div class="chk"><span class="${ok ? "tick" : "no"}" style="${ok ? "" : "background:rgba(255,107,94,.15);color:var(--bad)"}">${ok ? "✓" : "!"}</span><div>${a}<small>${b}</small></div></div>`).join("")}
+      ${[["Origin identified to the mine", "Licence and site from the miner, inspector certificate", true], ["Unbroken chain of custody", S.exception && !S.resolved ? "Open exception on wagon 7" : `${done.filter(e => e.part === "custody").length} of 3 rail and port handovers signed so far`, !(S.exception && !S.resolved)], ["Third-party sampling and assay", "Accredited inspector · Co 32.1 %", true], ["Exceptions explained", S.exception ? (S.resolved ? (S.loss ? `Wagon 7: ${S.loss.toFixed(1)} t loss logged, re-sealed` : "Wagon 7 re-weighed and re-sealed") : "Waiting for re-check") : "None", !S.exception || S.resolved], ["No duplicate claims on these seals", "Each seal used once", true]].map(([a, b, ok]) => `<div class="chk"><span class="${ok ? "tick" : "no"}" style="${ok ? "" : "background:rgba(255,107,94,.15);color:var(--bad)"}">${ok ? "✓" : "!"}</span><div>${a}<small>${b}</small></div></div>`).join("")}
       <div class="hint">Applies to cobalt in batteries sold in the EU from 18 Aug 2027.</div></div>` :
     r === "bank" ? pledgeCard() : `
     <div class="card" data-in><h3 style="margin-bottom:6px">Export check</h3>
@@ -2706,8 +2706,8 @@ function pcardHtml(D) {
       <span class="s1">Step ${i + 1}</span><span class="s2">${t.n}</span><span class="s3">${t.who}</span><span class="s4">${t.d}</span><span class="s5">${t.flag ? "exception logged" : t.fp}</span></button>`).join("");
   const mrz = [pad44(`LP<COD<${D.id.replace(/-/g, "")}<<${D.img.split(" · ")[0].replace(/ /g, "<")}<<<<`), pad44(`${D.fp.toUpperCase()}<KOLWEZI<LOBITO<<${D.t}T<${D.w}W<EL2291<`)];
   const hx = hexPath(32, 27);
-  return `<div class="pcwrap"><div class="pc${D.cu ? " cu" : ""}" data-pc="${D.id}">
-    <svg class="pc-g" viewBox="0 0 1440 830" preserveAspectRatio="none" aria-hidden="true">${GUILL.map((d, k) => `<path d="${d}" stroke="${k % 2 ? "#4f7cff" : "#d8834c"}"/>`).join("")}</svg>
+  return `<div class="pcwrap" style="--pv:${R.col}"><div class="pc${D.cu ? " cu" : ""}" data-pc="${D.id}">
+    <svg class="pc-g" viewBox="0 0 1440 830" preserveAspectRatio="none" aria-hidden="true">${GUILL.map((d, k) => `<path d="${d}" style="stroke:${k % 2 ? "var(--pv,#4f7cff)" : "#d8834c"}"/>`).join("")}</svg>
     <div class="pc-mp t" aria-hidden="true">${`ORIGEM · LOT PASSPORT · #${D.fp} · SIGNED · `.repeat(10)}</div><div class="pc-mp b" aria-hidden="true">${`${D.id} · KOLWEZI → LOBITO · #${D.fp} · `.repeat(10)}</div>
     <div class="pc-head"><div class="pc-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="${hx}" fill="none" stroke="#5b8cf0" stroke-width="7"/><circle cx="32" cy="32" r="9.5" fill="#d8834c"/></svg><div><div class="pc-word">ORIGEM</div><div class="pc-sub">Lot passport · Lobito corridor</div></div></div>
       <div class="pc-no"><div class="pc-k">Lot number</div><div class="pc-id">${D.id}</div></div></div>
@@ -2798,7 +2798,7 @@ function evDesc(e) {
 }
 function docsList() {
   return [
-    { n: "Export licence", no: "EL-2291", by: "Ministry of Mines, DRC", add: "Kando Minerals · 02 Nov", lvl: "declared" },
+    { n: "Export licence", no: "EL-2291", by: "Ministry of Mines, DRC", add: "Kando Minerals · 02 Nov", lvl: "declared", part: "origin" },
     { n: "Inspector certificate", no: "IC-27-0418", by: "Accredited inspector", add: "Inspector · 03 Nov", lvl: "certified" },
     { n: "Assay report", no: "AS-27-0418 · Co 32.1 % · moisture 38 %", by: "Inspector's lab", add: "Inspector · 03 Nov", lvl: "certified" },
     { n: "CEEC certificate", no: "CEEC-27-08812", by: "CEEC", add: "CEEC · 04 Nov", lvl: "certified" },
