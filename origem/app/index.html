@@ -522,47 +522,8 @@ code.fpc{font:500 11.5px var(--f-mono);color:var(--good)}
 .fi[hidden]{display:none!important}
 #feedEmpty{padding:10px 4px;margin:0}
 
-/* ---------- phone pass: readable sizes, bigger targets, calmer layout ---------- */
-.dpanel,.modal,#palres{overscroll-behavior:contain}
+.dpanel,.modal,#palres,.menu{overscroll-behavior:contain}
 html.locked body{overflow:hidden}
-@media (max-width:820px){
-  body{font-size:15.5px}
-  .menu{box-shadow:0 0 0 100vmax rgba(5,7,10,.62),0 20px 60px rgba(0,0,0,.5);padding:6px 8px 10px}
-  .menu .grp{font-size:11.5px;padding:12px 8px 4px}
-  .menu button{padding:10px 8px;min-height:52px}
-  .menu .r,.menu small{font:500 13px/1.35 var(--f-body,inherit)!important;letter-spacing:0!important}
-  .menu .mhint{font-size:13.5px}
-  .eyebrow{font-size:12px}
-  .hint,.sub,.s,.mhint,.dl dt,.dl dd{font-size:13.5px;line-height:1.45}
-  .pill,button.pbtn{font-size:12px}
-  button.pbtn{padding:7px 11px}
-  .draft{font-size:11px}
-  .nav button{font-size:12px}
-  .nav .count{font-size:11px}
-  .more{font-size:12.5px}
-  .ev{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px 12px 12px 10px}
-  .ev .ic{width:32px;height:32px}
-  .ev > .ic{grid-column:1;grid-row:1}
-  .ev > :not(.ic):not(.state):not(.stamp){grid-column:2;grid-row:1;min-width:0}
-  .ev > .state{grid-column:2;grid-row:1;justify-self:end;align-self:start;font-size:11.5px;margin-top:3px}
-  .ev .t{padding-right:92px}
-  .ev .d{font:500 13px/1.45 var(--f-mono)}
-  .ev .m{font-size:13px}
-  .ev .fp,.ev .lvl{font-size:12px}
-  .ev .stamp{font-size:12px}
-  .doc{font-size:12.5px;padding:9px 11px;min-height:40px}
-  .dchip{font-size:13px;padding:10px 12px;min-height:42px}
-  .tg{width:48px;height:28px}
-  .tg::after{width:22px!important;height:22px!important}
-  .tg[aria-pressed="true"]::after{transform:translateX(20px)}
-  .jl{font-size:12.5px}
-  .wg span{font-size:11.5px}
-  table th,table td{font-size:12.5px}
-  .vrow .st{font-size:12px}
-  .notice .x,.notice .na button.x{width:40px;height:40px}
-  .dpanel{padding:18px 16px calc(32px + env(safe-area-inset-bottom,0px))}
-  .dpanel h2{font-size:22px}
-}
 /* success sheet, signing state and saved chip */
 .done{text-align:center;padding:6px 4px 2px}
 .done .dk{width:64px;height:64px;margin:4px auto 14px;display:block}
@@ -584,7 +545,290 @@ html.locked body{overflow:hidden}
 .saved i{width:7px;height:7px;border-radius:50%;background:var(--good)}
 .saved.ing i{background:var(--hi)}
 .saved.off i{background:var(--bad)}
-@media (max-width:760px){.saved{display:none}.done .dk{width:46px;height:46px;margin:0 auto 8px}.done h2{font-size:20px}.done .dsub{font-size:14px}.done dl{gap:6px 12px;padding:12px;margin-top:14px}.done dt{font-size:12px}.done dd{font-size:13px}.done .dnext{font-size:13px;padding:10px 12px}.done .dbtns{margin-top:14px}.done .dbtns .btn{flex:1 1 100%;justify-content:center}}
+
+/* =====================================================================
+   PHONE DESIGN (820 px and below). Designed for the phone first:
+   16 px body, 14 px+ secondary text, 13 px+ mono, no spaced capitals,
+   44 px+ targets, bottom sheets, one sticky main action.
+   ===================================================================== */
+#actbar{display:none}
+.sheet-grab{display:none}
+.nt-s{display:none}
+.mxm{display:none}
+.pal-x{display:none}
+@media (max-width:820px){
+  html{font-size:16px;-webkit-tap-highlight-color:transparent}
+  body{font-size:16px;line-height:1.5}
+  input,select,textarea{font-size:16px!important}
+  /* top bar: logo, search, person */
+  .side{position:fixed;top:0;left:0;right:auto;z-index:41;padding:calc(10px + env(safe-area-inset-top,0px)) 0 0 max(16px,env(safe-area-inset-left,0px));height:auto;pointer-events:none}
+  .side .logo{pointer-events:auto;height:44px;display:flex;align-items:center}
+  .logo svg{height:20px}
+  .main{padding:0 max(16px,env(safe-area-inset-left,0px)) calc(112px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
+  .top{position:sticky;top:0;z-index:40;flex-wrap:nowrap;justify-content:flex-end;gap:8px;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 14px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px 140px;background:rgba(11,14,19,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .sbtn{order:0;flex:0 0 44px;width:44px;height:44px;max-width:none;margin:0;padding:0;justify-content:center;border-radius:12px}
+  .sbtn span,.sbtn kbd{display:none}
+  .sbtn svg{width:20px;height:20px}
+  .who{margin-left:0;min-width:0}
+  .who-btn{height:44px;padding:4px 14px 4px 4px;max-width:min(230px,calc(100vw - 210px))}
+  .who-btn .av{width:36px;height:36px;font-size:13px;flex:none}
+  .who-btn .n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .who-btn > span:last-child{min-width:0}
+  .who-btn br,.who-btn .r{display:none}
+  /* short demo note */
+  .notice{padding:12px 48px 12px 14px;font-size:15px;line-height:1.45;margin:0 0 16px;border-radius:14px}
+  .nt-l{display:none}.nt-s{display:inline}
+  .notice .na{top:4px;right:4px}
+  .notice .x{width:44px;height:44px;font-size:22px}
+  /* type */
+  .eyebrow{font:600 14px/1.35 var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
+  h1{font-size:28px;line-height:1.15;letter-spacing:-.01em}
+  h2{font-size:22px;line-height:1.2}
+  h3{font-size:19px;line-height:1.25}
+  .hint,.sub,.s,.mhint,.legend,.err,.mask,.refuse,.okbox,.hist,.xlog,.chk,.chk small,.field label,.slider label,.tagline{font-size:15px;line-height:1.45}
+  .chk small{font-size:14px}
+  .pill,button.pbtn{font:500 13px var(--f-mono);padding:6px 11px}
+  button.pbtn{min-height:36px}
+  .draft{font:600 12px/1 var(--f-mono);letter-spacing:.02em;text-transform:none;padding:5px 8px}
+  .lvl{font-size:13px}
+  .tag{font-size:12px;padding:4px 7px}
+  kbd{display:none}
+  .card{padding:18px 16px;border-radius:18px}
+  .btn{min-height:48px;padding:12px 18px;font-size:16px;border-radius:12px}
+  .btn.sm{min-height:44px;padding:10px 14px;font-size:15px}
+  .hold{width:100%;min-height:56px;font-size:17px}
+  .hold + .hint{text-align:center}
+  /* tab bar */
+  .nav{padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+  .nav button{min-height:58px;font-size:13px;gap:4px;font-weight:600}
+  .nav button svg{width:24px;height:24px}
+  .nav .count{font-size:12px;min-width:20px;height:20px;line-height:20px;top:4px;padding:0 6px}
+  /* lots */
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:16px 14px;min-height:132px}
+  .kpi .more{display:none}
+  .kpi .v{font-size:34px}
+  .kpi .s{font-size:14px}
+  .lot{padding:16px;gap:6px;min-height:64px}
+  .lot .id{font:600 16px var(--f-mono)}
+  .lot .sub{font-size:15px}
+  .lot .go{font-size:13px}
+  .mapcard svg text{font-size:13px}
+  /* passport page */
+  .stats div span{font-size:13px}
+  .legend b{font-size:14px}
+  .jn{width:36px;height:36px;font-size:14px}
+  .jl{font-size:13px}
+  .now{font-size:16px;padding:14px 16px}
+  .now b.k{font-size:13px;letter-spacing:0}
+  .mini{padding:14px}
+  .mini .id{font-size:14px}
+  .ev{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px}
+  .ev .ic{width:36px;height:36px}
+  .ev > :first-child{grid-column:1;grid-row:1}
+  .ev > :nth-child(2){grid-column:2;grid-row:1;min-width:0}
+  .ev > :nth-child(n+3):not(.stamp){grid-column:2;grid-row:1;justify-self:end;align-self:start;font-size:13px;margin-top:2px;width:auto;max-width:96px}
+  .ev > :nth-child(n+3):not(.stamp):empty{display:none}
+  .ev .t{font-size:17px;padding-right:104px;line-height:1.3}
+  .ev .d{font:500 14px/1.5 var(--f-mono);margin-top:4px}
+  .ev .m{font-size:14px;gap:6px 12px;margin-top:8px}
+  .ev .fp{font-size:13px}
+  .ev .stamp{font-size:13px}
+  .wag{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .wg{min-height:60px}
+  .wg span{font-size:13px}
+  .doc{font:500 14px var(--f-mono);padding:10px 12px;min-height:44px;border-radius:10px}
+  .dsec{font:600 14px var(--f-body);letter-spacing:0;text-transform:none}
+  .vrow{padding:14px 12px}
+  .vrow .st{font-size:13px}
+  .vdot{width:28px;height:30px;font-size:13px}
+  /* new lot */
+  .seg{display:grid;grid-template-columns:1fr 1fr}
+  .seg button{min-height:46px;font-size:15px}
+  .dchip{font:500 15px var(--f-body);padding:12px 14px;min-height:48px;border-radius:12px}
+  input[type=range]{height:44px}
+  .newsign{display:none}
+  /* sharing */
+  .scroll-x:has(.mx){display:none}
+  .mxm{display:grid;gap:10px;margin-top:6px}
+  .mxm .mr{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg-2)}
+  .mxm .mr h4{font:600 16px var(--f-body);margin:0 0 8px}
+  .mxm .mr div{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:6px 0;border-top:1px solid var(--line)}
+  .mxm .mr div:first-of-type{border-top:0}
+  .mxm .ok{color:var(--good);font-weight:600}.mxm .nope{color:var(--muted)}.mxm .never{color:var(--bad)}
+  .tg{width:52px;height:32px;flex:none}
+  .tg::after{width:26px!important;height:26px!important}
+  .tg[aria-pressed="true"]::after{transform:translateX(20px)}
+  .mx th{font-size:13px}
+  /* split, report */
+  .barrow{grid-template-columns:minmax(0,1fr) auto;font-size:15px}
+  .barrow > :nth-child(2){grid-column:1/-1;grid-row:2}
+  .cand .id{font-size:14px}
+  .rt{font-size:15px}
+  .rt:not(.fees) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .rt:not(.fees) td{display:block;border:0!important;padding:0!important}
+  .rt:not(.fees) td:nth-child(1){font-weight:600;color:var(--chalk)}
+  .rt:not(.fees) td:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--soft);font-size:14px}
+  .rt:not(.fees) td:nth-child(3){display:none!important}
+  .rt:not(.fees) td:nth-child(4){grid-column:2;grid-row:1;text-align:right;font-size:14px}
+  .rt th,.rt td{padding:10px 6px}
+  .sheet h4{font:600 15px var(--f-body);letter-spacing:0;text-transform:none}
+  .field input[type=text]{font:500 16px var(--f-mono);min-height:48px}
+  /* bottom sheets: person switcher, panels, pop-ups, search */
+  .sheet-grab{display:block;position:sticky;top:0;z-index:2;height:28px;margin:-4px -4px 0;cursor:grab;touch-action:none;background:inherit}
+  .sheet-grab::before{content:"";position:absolute;left:50%;top:10px;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:rgba(255,255,255,.28)}
+  .menu{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:calc(92dvh - env(safe-area-inset-top,0px));overflow:auto;padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;border-width:1px 0 0;z-index:70;box-shadow:0 0 0 100vmax rgba(5,7,10,.66);animation:sheetup .28s cubic-bezier(.2,.9,.3,1)}
+  .menu .mhint{font-size:15px;color:var(--soft);padding:2px 4px 6px}
+  .menu .grp{font:600 14px var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted);padding:16px 4px 6px}
+  .menu button{min-height:64px;padding:10px 8px;gap:14px;border-radius:14px}
+  .menu button .av{width:40px!important;height:40px!important;font-size:14px!important;flex:none}
+  .menu button span span:first-child{font-size:17px!important}
+  .menu .r,.menu small{font:400 15px/1.35 var(--f-body)!important;letter-spacing:0!important;color:var(--muted)!important;text-transform:none!important}
+  .menu .mfoot{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+  .menu .mfoot button span{font-size:16px}
+  .dwrap .dback{background:rgba(5,7,10,.66)}
+  .dpanel{top:auto;left:0;right:0;bottom:0;width:100%;max-height:calc(94dvh - env(safe-area-inset-top,0px));border-left:0;border-top:1px solid var(--line-2);border-radius:22px 22px 0 0;padding:0 18px calc(28px + env(safe-area-inset-bottom,0px));animation:sheetup .3s cubic-bezier(.2,.9,.3,1)}
+  .dpanel h2{font-size:24px}
+  .dhead{padding-top:4px}
+  .dhead .btn.sm{min-width:44px}
+  .dl{grid-template-columns:minmax(0,1fr);gap:2px;font-size:16px}
+  .dl dt{font-size:14px;color:var(--muted);margin-top:12px}
+  .dl dd{font-size:16px}
+  .dl dd.mono{font-size:15px}
+  .hist{font-size:15px}
+  .dact{flex-direction:column;align-items:stretch;gap:10px}
+  .dact .btn{width:100%;justify-content:center}
+  .modal{align-items:flex-end;padding:0}
+  .sheet{width:100%;max-height:calc(94dvh - env(safe-area-inset-top,0px));overflow:auto;border-radius:22px 22px 0 0;padding:0 18px calc(24px + env(safe-area-inset-bottom,0px));border-width:1px 0 0;animation:sheetup .3s cubic-bezier(.2,.9,.3,1)}
+  .sheet.wide,.sheet.narrow{width:100%}
+  .pal{padding:0;align-items:stretch}
+  .palbox{width:100%;height:100dvh;border-radius:0;border:0;display:flex;flex-direction:column}
+  .palin{padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
+  .palin input{font-size:17px!important;min-height:44px}
+  #palres{flex:1;max-height:none!important;overflow:auto}
+  .pr{min-height:60px;padding:10px 16px}
+  .pr .ps{font-size:14px}
+  .pr .pk{display:none}
+  .pg{font:600 14px var(--f-body);letter-spacing:0;text-transform:none;padding:14px 16px 6px}
+  .palfoot{display:none}
+  .pal-x{display:inline-flex}
+  /* success sheet */
+  .done .dk{width:52px;height:52px;margin:6px auto 10px}
+  .done h2{font-size:23px}
+  .done .dsub{font-size:16px}
+  .done dl{grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 16px}
+  .done dt{font-size:14px;margin-top:8px}.done dt:first-child{margin-top:0}
+  .done dd{font-size:16px}
+  .done .dnext{font-size:15px;padding:12px 14px}
+  .done .dbtns{flex-direction:column;align-items:stretch;gap:10px}
+  .done .dbtns .btn{width:100%;justify-content:center}
+  .done .dsaved{font:500 13px var(--f-body);letter-spacing:0;text-transform:none}
+  .saved{display:none}
+  /* sticky main action */
+  #actbar{display:block;position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:44;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px;background:linear-gradient(180deg,rgba(11,14,19,0),rgba(11,14,19,.92) 30%);pointer-events:none}
+  #actbar[hidden]{display:none}
+  #actbar > *{pointer-events:auto}
+  #actbar .ab-k{font-size:14px;color:var(--soft);margin:0 2px 6px;text-shadow:0 1px 6px #000}
+  #actbar .btn{width:100%;justify-content:center;min-height:54px;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  #actbar .hint{display:none}
+  html.hasbar .main{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))}
+  /* guided demo, toasts */
+  .tour{transform:none;width:auto;max-width:none;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:14px;border-radius:18px;gap:10px}
+  .tour .tx{font-size:16px;line-height:1.45}
+  .tour .num{font-size:14px}
+  .tour .btn{min-height:46px;font-size:15px;padding:10px 16px}
+  .tour{padding-right:56px}
+  .tour .x{width:44px;height:44px;position:absolute;top:6px;right:6px}
+  .toast div{font-size:15px;padding:12px 14px}
+  .toast .ubtn{font-size:15px;min-height:40px;padding:8px 14px}
+  .toast .uk{font-size:13px}
+  .mfoot small{font-size:14px}
+  /* passport card, phone portrait */
+  .pc-k{font:600 12.5px var(--f-body)!important;letter-spacing:0!important;text-transform:none!important}
+  .pc-v{font-size:16px!important}
+  .pc-lock{font-size:13px!important}
+  .pc-seals{grid-template-columns:repeat(3,minmax(0,1fr))!important;font-size:13.5px!important;gap:4px 8px!important}
+  .pc-chips span{font-size:13px!important;padding:5px 10px!important}
+  .pc-st{min-height:104px!important}
+  .pc-st .s1{font-size:11px!important;letter-spacing:.06em!important}
+  .pc-st .s2{font-size:19px!important}
+  .pc-st .s3{font-size:13px!important}
+  .pc-st .s4,.pc-st .s5{font-size:12px!important}
+  .pc-cap{font-size:13.5px!important}
+  .pc-mp{font-size:8px!important}
+  .pc-sub{font:500 12.5px var(--f-body)!important;letter-spacing:.02em!important;text-transform:none!important}
+  .pc-img span{font-size:12.5px!important}
+  .dsteps span{font-size:13px}
+  .legend small,.legend span{font-size:14px}
+  small{font-size:14px}
+  .dl dd.mono{font-size:14px!important}
+  .kpi-list .sub,.dpanel .sub,.dpanel .sub b{font-size:15px}
+  .chk .tick{font-size:13px}
+  .draft{font-size:13px}
+  .nav .count{font-size:13px}
+  .av{font-size:13px}
+  .tg{width:56px;height:34px;padding:0;margin:5px 0}
+  .tg::after{width:28px!important;height:28px!important}
+  .tg[aria-pressed="true"]::after{transform:translateX(22px)}
+  .pbtn{min-height:44px}
+}
+@media (max-width:380px){
+  .who-btn{max-width:calc(100vw - 196px)}
+  .wag{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.mtitle,.yt,.mclose{display:none}
+.cur{margin-left:auto;color:var(--hi);font-weight:700}
+.menu .dot + .yt + .cur,.menu .dot ~ .cur{margin-left:8px}
+.nw{white-space:nowrap}
+@media (max-width:820px){
+  /* review pass */
+  .top{background:rgba(11,14,19,.97);padding-left:72px}
+  .who-btn{max-width:calc(100vw - 140px);height:auto;min-height:48px;padding:5px 16px 5px 5px}
+  .who-btn br{display:none}.who-btn .r{display:block;font:400 13px var(--f-body);color:var(--muted);letter-spacing:0}
+  .who-btn .n{font-size:15px;line-height:1.2}
+  .who-btn .r{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .logo svg{height:30px;width:30px}
+  #actbar{background:#0f141b;border-top:1px solid var(--line-2);box-shadow:0 -10px 28px rgba(0,0,0,.5);padding:10px max(16px,env(safe-area-inset-left,0px)) 12px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+  #actbar.away{transform:translateY(130%);opacity:0;pointer-events:none}
+  #actbar{transition:transform .25s ease,opacity .2s}
+  #actbar .ab-k{text-shadow:none;margin-bottom:8px}
+  html.hasbar .main{padding-bottom:calc(240px + env(safe-area-inset-bottom,0px))}
+  .nowgo{display:none}
+  .done{display:flex;flex-direction:column}
+  .done > svg{order:0}.done > .eyebrow{order:1}.done > h2{order:2}.done > .dsub{order:3}.done > .dnext{order:4}.done > .dbtns{order:5}.done > dl{order:6}.done > .dsaved{order:7}
+  .dhead{position:relative;padding-right:52px;padding-top:8px}
+  .dhead h2{font-size:clamp(21px,6vw,24px)}
+  #dclose,#closeReport{position:absolute;top:2px;right:0;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:0;justify-content:center}
+  #dclose::after,#closeReport::after{content:"×";font-size:26px;line-height:1;color:var(--chalk)}
+  .sheet > div:nth-child(2):has(#closeReport){position:relative;padding-right:52px;padding-top:8px}
+  .btn:focus:not(:focus-visible){outline:none;box-shadow:none}
+  .vrow{grid-template-columns:30px minmax(0,1fr)!important;align-items:start}
+  .vrow > div{min-width:0}
+  .vrow .st{grid-column:2;justify-self:start;margin-top:4px;padding:3px 9px;border-radius:99px;background:var(--card-2)}
+  .vrow > div > div:first-child{font-size:16px!important}
+  .who-btn > span:last-child{text-align:left;display:block}
+  .menu .mclose{width:44px!important;flex:none;justify-content:center}
+  .mtitle b{white-space:nowrap}
+  .mtitle{display:flex;align-items:center;justify-content:space-between;padding:0 0 4px 4px}
+  .mtitle b{font:800 20px var(--f-display)}
+  .mclose{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--card-2);color:var(--chalk);font-size:24px;line-height:1;min-height:44px!important;padding:0!important}
+  .menu .dot{display:none}
+  .menu .yt{display:inline-block;margin-left:auto;font:600 12.5px var(--f-body);color:#1a1208;background:var(--hi);border-radius:99px;padding:4px 9px;white-space:nowrap}
+  .menu button[aria-checked="true"]{background:rgba(246,196,143,.1);box-shadow:inset 0 0 0 1px rgba(246,196,143,.35)}
+  .cur{font-size:20px}
+  .lotsbox{background:none;border:0;padding:0;box-shadow:none}
+  .ringwrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px}
+  .ringwrap .legend{width:100%}
+  .ev .d{font:500 15px/1.5 var(--f-body)}
+  .btn{text-align:left}
+  .card .btn:not(.sm):not(.hold):not(.pri){width:100%;justify-content:flex-start}
+  .kpi .eyebrow{min-height:40px}
+}
+@media (max-width:400px){
+  .seg{grid-template-columns:1fr}
+}
+@keyframes sheetup{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -623,8 +867,9 @@ html.locked body{overflow:hidden}
   <button class="x" type="button" data-act="tour-exit" aria-label="Close the guided demo" title="Close the guided demo">×</button>
   <div class="bar"><i id="tourBar"></i></div>
 </div>
+<div id="actbar" hidden></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Audit report"><div class="sheet" id="sheet"></div></div>
-<div class="modal pal" id="pal" hidden><div class="palbox" role="dialog" aria-modal="true" aria-label="Search"><div class="palin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a93a1" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M16.5 16.5L21 21"/></svg><input id="palq" type="text" placeholder="Lot, seal, wagon, document, B/L or person" autocomplete="off" spellcheck="false" aria-controls="palres"><kbd>Esc</kbd></div><div id="palres" role="listbox"></div><div class="palfoot"><span>↑ ↓ move · Enter open</span><span>Try: <b style="color:var(--soft)">SL-55107</b>, <b style="color:var(--soft)">wagon 7</b>, <b style="color:var(--soft)">assay</b>, <b style="color:var(--soft)">bank</b></span></div></div></div>
+<div class="modal pal" id="pal" hidden><div class="palbox" role="dialog" aria-modal="true" aria-label="Search"><div class="palin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a93a1" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14z M16.5 16.5L21 21"/></svg><input id="palq" type="text" placeholder="Lot, seal, wagon, document, B/L or person" autocomplete="off" spellcheck="false" aria-controls="palres"><kbd>Esc</kbd><button class="btn sm pal-x" type="button" data-act="pal-close">Cancel</button></div><div id="palres" role="listbox"></div><div class="palfoot"><span>↑ ↓ move · Enter open</span><span>Try: <b style="color:var(--soft)">SL-55107</b>, <b style="color:var(--soft)">wagon 7</b>, <b style="color:var(--soft)">assay</b>, <b style="color:var(--soft)">bank</b></span></div></div></div>
 <div class="dwrap" id="drawer" hidden><div class="dback" data-act="d-close"></div><aside class="dpanel" id="dpanel" role="dialog" aria-modal="true" aria-label="Details"></aside></div>
 <div class="flash" id="flash" hidden aria-live="polite"></div>
 <div class="toast" id="toast" aria-live="polite"></div>
@@ -872,9 +1117,9 @@ function renderNav() {
   const home = ROLES[S.role].views[0];
   $("#crumb").innerHTML = `${S.view === home ? "ORIGEM" : `<button class="cb" type="button" data-act="view" data-v="${home}" title="Back to ${VIEWS[home][0]}">ORIGEM</button>`} / <b>${VIEWS[S.view][0]}</b>${S.view === "split" || S.view === "verify" ? ` / <button class="cb" type="button" data-act="view" data-v="passport" title="Open the lot passport">${LOT_ID}</button>` : S.view === "passport" ? ` / ${LOT_ID}` : ""}`;
   const groups = ["Pays", "Signs", "Reads free"];
-  $("#menu").innerHTML = groups.map(g => `<div class="grp">${g}</div>` + Object.entries(ROLES).filter(([, x]) => x.group === g).map(([k, x]) => `<button type="button" role="menuitemradio" aria-checked="${k === S.role}" data-act="role" data-r="${k}"><span class="av" style="background:${x.col};width:26px;height:26px;font-size:10px">${x.av}</span><span><span style="font-weight:600;font-size:13px">${x.name}</span><br><span class="r" style="font:500 10.5px var(--f-mono);color:var(--muted)">${x.title}</span></span>${actionFor(k) || myQueue(k).length ? '<span class="dot" title="Action waiting"></span>' : ""}</button>`).join("")).join("") +
+  $("#menu").innerHTML = groups.map(g => `<div class="grp">${g}</div>` + Object.entries(ROLES).filter(([, x]) => x.group === g).map(([k, x]) => `<button type="button" role="menuitemradio" aria-checked="${k === S.role}" data-act="role" data-r="${k}"><span class="av" style="background:${x.col};width:26px;height:26px;font-size:10px">${x.av}</span><span><span style="font-weight:600;font-size:13px">${x.name}</span><br><span class="r" style="font:500 10.5px var(--f-mono);color:var(--muted)">${x.title}</span></span>${actionFor(k) || myQueue(k).length ? '<span class="dot" title="Action waiting"></span><span class="yt">Your turn</span>' : ""}${k === S.role ? '<span class="cur" aria-hidden="true">✓</span>' : ""}</button>`).join("")).join("") +
     `<div class="mfoot"><button type="button" data-act="tour-start">${ic("play", "var(--hi)", 16)}<span>Guided demo<br><small>10 steps on fresh sample data</small></span></button><button type="button" data-act="reset-ask">${ic("reset", "var(--muted)", 16)}<span>Reset sample data<br><small>Clears what you did in this browser</small></span></button></div>`;
-  $("#menu").insertAdjacentHTML("afterbegin", `<div class="mhint">Switch person to act as each party on the corridor. No login needed.</div>`);
+  $("#menu").insertAdjacentHTML("afterbegin", `<div class="mtitle"><b>Switch person</b><button class="mclose" type="button" data-act="menu-close" aria-label="Close">×</button></div><div class="mhint">Switch person to act as each party on the corridor. No login needed.</div>`);
 }
 function actionFor(role) {
   const b = ev("border"), p = ev("port"), rc = ev("recheck");
@@ -914,7 +1159,7 @@ function renderNotice() {
   const n = $("#notice"); if (!n) return;
   if (!S.notice || TOURING) { n.hidden = true; return; }
   n.hidden = false;
-  n.innerHTML = `<span class="ni">${ic("eye", "var(--hi)", 16)}</span><span class="nt"><b>Illustrative prototype.</b> Companies, lots and numbers are made up, and links to inspectors, rail, port and state systems are simulated. Switch person at the top right to act as each party. What you do is saved in this browser only.</span><span class="na"><button class="btn sm" type="button" data-act="tour-start">${ic("play", "currentColor", 14)}Guided demo</button><button class="x" type="button" data-act="notice-x" aria-label="Hide this note">×</button></span>`;
+  n.innerHTML = `<span class="ni">${ic("eye", "var(--hi)", 16)}</span><span class="nt"><span class="nt-s"><b>Demo with made-up data.</b> Switch person at the top right to act as each party. Saved on this device only.</span><span class="nt-l"><b>Illustrative prototype.</b> Companies, lots and numbers are made up, and links to inspectors, rail, port and state systems are simulated. Switch person at the top right to act as each party. What you do is saved in this browser only.</span></span><span class="na"><button class="btn sm" type="button" data-act="tour-start">${ic("play", "currentColor", 14)}Guided demo</button><button class="x" type="button" data-act="notice-x" aria-label="Hide this note">×</button></span>`;
 }
 function go(view, role) {
   if (role) S.role = role;
@@ -930,7 +1175,7 @@ function render() {
   const v = $("#view");
   v.innerHTML = ({ lots: vLots, passport: vPassport, new: vNew, share: vShare, split: vSplit, verify: vVerify })[S.view]();
   after[S.view] && after[S.view]();
-  refreshFeed(); refreshDrawer();
+  refreshFeed(); refreshDrawer(); renderActBar();
   if (anim && FRESH) gsap.from("#view [data-in]", { y: 14, opacity: 0, duration: .5, stagger: .045, ease: "power3.out", clearProps: "all" });
   renderTour(); renderNotice();
   save();
@@ -1003,7 +1248,7 @@ function journeyHtml() {
   const tone = exc ? "bad" : S.split ? "ok" : "wait";
   const txt = S.split ? `${info.next}.` : exc ? `Wagon 7 seal was found damaged. ${info.next} · waiting on <b>${waitName(info.wait)}</b> at ${info.where}.` : `${info.next} · waiting on <b>${waitName(info.wait)}</b> · ${info.where}.`;
   const btns = [
-    mine ? `<button class="btn pri sm" type="button" data-act="now-go">Your turn · do it now</button>` : "",
+    mine ? `<button class="btn pri sm nowgo" type="button" data-act="now-go">Your turn · do it now</button>` : "",
     exc ? `<button class="btn sm" type="button" data-act="seal" data-i="6">See wagon 7</button>` : "",
     !mine && S.role === "miner" && info.wait && !S.reminded[LOT_ID] ? `<button class="btn sm" type="button" data-act="remind" data-id="${LOT_ID}">Remind ${waitName(info.wait)}</button>` : ""
   ].join("");
@@ -1091,6 +1336,75 @@ document.addEventListener("keydown", e => {
 document.addEventListener("click", e => { const P = $("#pal"); if (P && !P.hidden && e.target === P) closePal(); });
 
 
+
+/* ---------- phone: bottom sheets with a grab handle, swipe down to close, one sticky main action ---------- */
+const PHONE = () => matchMedia("(max-width:820px)").matches;
+const GRAB = '<div class="sheet-grab" aria-hidden="true"></div>';
+{ const mo = new MutationObserver(() => ["#menu", "#dpanel", "#sheet"].forEach(q => { const e = $(q); if (e && e.firstElementChild && !e.firstElementChild.classList.contains("sheet-grab")) e.insertAdjacentHTML("afterbegin", GRAB); }));
+  ["#menu", "#dpanel", "#sheet"].forEach(q => { const e = $(q); if (e) mo.observe(e, { childList: true }); }); }
+const SHEETS = [["#menu", () => { $("#menu").hidden = true; $("#whoBtn").setAttribute("aria-expanded", "false"); }], ["#dpanel", () => closeDrawer()], ["#sheet", () => closeReport()]];
+let SW = null;
+document.addEventListener("touchstart", e => {
+  if (!PHONE()) return;
+  for (const [q, close] of SHEETS) { const el = $(q); if (!el || !el.contains(e.target) || el.closest("[hidden]")) continue;
+    const onGrab = !!e.target.closest(".sheet-grab");
+    if (onGrab || el.scrollTop <= 0) SW = { el, close, y0: e.touches[0].clientY, dy: 0, onGrab };
+    return; }
+}, { passive: true });
+document.addEventListener("touchmove", e => {
+  if (!SW) return; const dy = e.touches[0].clientY - SW.y0;
+  if (dy <= 0 && !SW.onGrab) { SW = null; return; }
+  if (SW.el.scrollTop > 0 && !SW.onGrab) { SW = null; return; }
+  SW.dy = Math.max(0, dy); SW.el.style.transition = "none"; SW.el.style.transform = `translateY(${SW.dy}px)`;
+  if (e.cancelable && SW.dy > 4) e.preventDefault();
+}, { passive: false });
+document.addEventListener("touchend", () => {
+  if (!SW) return; const { el, close, dy } = SW; SW = null;
+  el.style.transition = "transform .22s ease"; 
+  if (dy > 110) { el.style.transform = "translateY(100%)"; setTimeout(() => { close(); el.style.transform = ""; el.style.transition = ""; }, 200); }
+  else { el.style.transform = ""; setTimeout(() => { el.style.transition = ""; }, 240); }
+});
+let ACT_IO = null;
+function watchActionCard() {
+  if (ACT_IO) ACT_IO.disconnect(); const c = $("#actionCard"), bar = $("#actbar"); if (!bar) return; bar.classList.remove("away");
+  if (!c || !("IntersectionObserver" in window)) return;
+  ACT_IO = new IntersectionObserver(es => es.forEach(e => bar.classList.toggle("away", e.isIntersecting)), { rootMargin: "0px 0px -180px 0px" }); ACT_IO.observe(c);
+}
+function renderActBar() {
+  const bar = $("#actbar"); if (!bar) return;
+  let html = "";
+  if (!TOURING && PHONE()) {
+    const a = myAction(), q = myQueue();
+    if (S.view === "new" && S.role === "miner") {
+      const n = S.newLot, ok = n.docs.lic && n.docs.title;
+      html = `<div class="ab-k">${fmt(n.t)} t of ${n.prod === "co" ? "cobalt hydroxide" : "copper cathode"} · fee €${fmt(Math.round(n.t * PRICE.perTonne))} (draft)</div>` + (ok ? holdBtn("Sign and open passport", "create") : `<button class="btn" type="button" disabled>Add the ${[!n.docs.lic && "export licence", !n.docs.title && "mining title"].filter(Boolean).join(" and ")} first</button>`);
+    } else if (a && (S.view === "passport" || S.view === "lots") && a !== "split" && a !== "merge") {
+      const lab = { border: "Scan seals and sign the handover", port: "Sign receipt at Lobito", recheck: "Re-weigh wagon 7" }[a];
+      html = `<div class="ab-k">Your turn on lot 000418</div><button class="btn pri" type="button" data-act="bar-go">${lab} ${ic("arrow", "currentColor", 18)}</button>`;
+    } else if ((a === "split" || a === "merge") && S.view !== "split") {
+      html = `<div class="ab-k">Your turn on lot 000418</div><button class="btn pri" type="button" data-act="view" data-v="split">${a === "split" ? "Split the lot for two buyers" : "Merge child lot B"} ${ic("arrow", "currentColor", 18)}</button>`;
+    } else if (q.length && S.view !== "new") {
+      const st = pipeNext(q[0]);
+      html = `<div class="ab-k">Your turn on lot ${q[0].id.slice(-6)}${q.length > 1 ? ` · ${q.length - 1} more waiting` : ""}</div><button class="btn pri" type="button" data-act="lot" data-id="${q[0].id}">${st.btn} ${ic("arrow", "currentColor", 18)}</button>`;
+    }
+  }
+  bar.hidden = !html; bar.innerHTML = html; if (html) watchActionCard();
+  document.documentElement.classList.toggle("hasbar", !!html);
+}
+/* the top bar blurs its background, which would trap a fixed sheet inside it: on phones the switcher lives on the body */
+function placeMenu() { const m = $("#menu"), w = $(".who"); if (!m || !w) return; const t = PHONE() ? document.body : w; if (m.parentElement !== t) t.appendChild(m);
+  const lg = $(".lgo"); if (lg) lg.setAttribute("viewBox", PHONE() ? "11 6 34 36" : "11 6 216 36"); }
+const IDRX = /(ORG-[A-Z]{2}-\d{4}-\d{6}(?:-[AB])?|SL-\d{5}|EL-\d{4}|LOB-\d{2}-\d{4})/;
+function noBreakIds(root) {
+  if (!root || !PHONE()) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => IDRX.test(n.textContent) && !n.parentElement.closest(".nw, svg, input, textarea, .pc-mp, .pc-mrz, script") ? 1 : 2 });
+  const list = []; while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(n => { const parts = n.textContent.split(new RegExp(IDRX.source, "g")); if (parts.length < 2) return; const f = document.createDocumentFragment(); parts.forEach((t, i) => { if (!t) return; if (IDRX.test(t) && i % 2) { const sp = document.createElement("span"); sp.className = "nw"; sp.textContent = t; f.append(sp); } else f.append(t); }); n.replaceWith(f); });
+}
+{ let q = false; const mo = new MutationObserver(() => { if (q) return; q = true; requestAnimationFrame(() => { q = false; ["#view", "#dpanel", "#sheet", "#actbar"].forEach(x => noBreakIds($(x))); }); });
+  ["#view", "#dpanel", "#sheet", "#actbar"].forEach(x => { const e = $(x); if (e) mo.observe(e, { childList: true, subtree: true }); }); }
+placeMenu();
+addEventListener("resize", () => { placeMenu(); renderActBar(); });
 /* ---------- on phones, a sheet that is open holds the page still behind it ---------- */
 let LOCKY = null;
 function syncLock() {
@@ -1131,7 +1445,7 @@ document.addEventListener("keydown", e => {
 /* ---------- clicks ---------- */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]");
-  if (!t) { if (!e.target.closest(".who")) $("#menu").hidden = true; return; }
+  if (!t) { if (!e.target.closest(".who") && !e.target.closest("#menu")) $("#menu").hidden = true; return; }
   const a = t.dataset.act;
   if (a === "view") { if (t.dataset.v === S.view) { window.scrollTo({ top: 0, behavior: anim ? "smooth" : "auto" }); const m = $(".main"); if (m) m.scrollTo({ top: 0, behavior: anim ? "smooth" : "auto" }); } else go(t.dataset.v); }
   else if (a === "role") { go(S.view, t.dataset.r); toast(`Now acting as <b>${ROLES[S.role].name}</b>`, "info"); }
@@ -1152,6 +1466,9 @@ document.addEventListener("click", e => {
   else if (a === "notice-x") { S.notice = false; renderNotice(); save(); }
   else if (a === "try-edit" || a === "try-seal") tryRefused(a, t);
   else if (a === "done-close") closeReport();
+  else if (a === "pal-close") closePal();
+  else if (a === "menu-close") { $("#menu").hidden = true; $("#whoBtn").setAttribute("aria-expanded", "false"); }
+  else if (a === "bar-go") { if (S.view !== "passport") { go("passport"); setTimeout(() => doAct("now-go"), anim ? 450 : 0); } else doAct("now-go"); }
   else if (a === "done-undo") { closeReport(); doAct("undo"); }
   else if (a === "done-card") { closeReport(); openCard(t.dataset.id); }
   else if (a === "done-go") { closeReport(); go(t.dataset.v, t.dataset.r); toast(`Now acting as <b>${ROLES[S.role].name}</b>`, "info"); if (t.dataset.id) { const l = findLot(t.dataset.id); if (l) setTimeout(() => openDrawer({ k: "lot", id: l.id }), anim ? 350 : 0); } }
@@ -1192,7 +1509,7 @@ function vLots() {
       : (() => { const n = (myAction() ? 1 : 0) + myQueue().length; return `<button type="button" class="card kpi" data-in data-act="kpi" data-k="mine"><span class="more">View →</span><div class="eyebrow">Waiting for you</div><div class="v" data-count="${n}" style="color:${n ? "var(--hi)" : "var(--good)"}">0</div><div class="s">${n ? (n === 1 ? (myAction() ? "lot 000418" : "lot " + myQueue()[0].id.slice(-6)) + " · act now" : n + " lots · act now") : "nothing to sign"}</div></button>`; })()}
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card" data-in>
+    <div class="card lotsbox" data-in>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h3>Lots</h3>${S.role === "miner" ? `<button class="btn pri" type="button" data-act="view" data-v="new">${ic("plus", "currentColor", 16)}Open a lot</button>` : ""}</div>
       <div class="lots">${rows}</div>
     </div>
@@ -1400,7 +1717,7 @@ function vNew() {
       <div style="display:flex;align-items:baseline;gap:10px"><span class="bign" style="font-size:38px" id="nFee">€${fmt(Math.round(n.t * PRICE.perTonne))}</span><span style="color:var(--muted)"><span id="nFT">${fmt(n.t)}</span> t × €${PRICE.perTonne.toFixed(2)}</span></div>
       <div class="eyebrow" style="margin:18px 0 8px">4 · Review and sign</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-bottom:10px">${[["Product", true], ["Tonnes", n.t > 0], ["Export licence", n.docs.lic], ["Mining title", n.docs.title]].map(([l, ok]) => `<span style="color:${ok ? "var(--soft)" : "var(--bad)"}">${ic(ok ? "tick" : "warn", ok ? "var(--good)" : "#ff6b5e", 13)} ${l}${ok ? "" : " missing"}</span>`).join("")}</div>
-      <div>${n.docs.lic && n.docs.title ? holdBtn("Sign and open passport", "create") : `<button class="btn" type="button" disabled>Add the ${[!n.docs.lic && "export licence", !n.docs.title && "mining title"].filter(Boolean).join(" and ")} to open the passport</button>`}</div>
+      <div class="newsign">${n.docs.lic && n.docs.title ? holdBtn("Sign and open passport", "create") : `<button class="btn" type="button" disabled>Add the ${[!n.docs.lic && "export licence", !n.docs.title && "mining title"].filter(Boolean).join(" and ")} to open the passport</button>`}</div>
       <div class="hint">Next: an accredited inspector weighs, samples and seals the lot. Switch to the inspector to sign it yourself.</div>
     </div>
   </div>`;
@@ -1420,7 +1737,7 @@ function vSplit() {
     <div class="kids" data-in>${S.split.map((k, i) => `<div class="card" data-act="lot" data-id="${LOT_ID}-${i ? "B" : "A"}" tabindex="0" role="button"><div class="eyebrow">Child lot ${i ? "B" : "A"}</div><div class="mono" style="color:var(--hi);margin:4px 0">${LOT_ID}-${i ? "B" : "A"}</div><div class="bign" style="font-size:40px">${k} t</div><div class="hint">New child token · points back to ${LOT_ID} · inherits all ${sigCount()} signatures</div></div>`).join("")}</div>
     <div class="card" data-in style="margin-top:14px"><div class="eyebrow">Mass balance</div><div class="mono" style="margin-top:6px;color:var(--good)">${S.split[0]} + ${S.split[1]} = 500 t ✓ · parent passport closed</div></div>
     ${mergeCard()}`;
-  if (myAction() !== "split") return `<div class="card" data-in style="max-width:560px"><div class="eyebrow">Split lot</div><h1>Not ready to split</h1><p style="color:var(--soft)">${nextWaiting()}.</p></div>`;
+  if (myAction() !== "split") return `<div class="card" data-in style="max-width:560px"><div class="eyebrow">Split lot</div><h1>Not ready to split</h1><p style="color:var(--soft)">${nextWaiting()}.</p><button class="btn" type="button" data-act="view" data-v="passport">${ic("doc", "currentColor", 16)}View the passport</button></div>`;
   return `<div data-in><div class="eyebrow">Lobito mineral terminal</div><h1>Split ${LOT_ID.slice(-6)} for two buyers</h1></div>
   <div class="card" data-in style="margin-top:16px">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="eyebrow">Parent lot · 500 t</span><span class="mono" id="sum"></span></div>
@@ -1486,6 +1803,7 @@ function vShare() {
       <h3 style="margin-bottom:6px">What each reader sees</h3>
       <div class="scroll-x"><table class="mx"><thead><tr><th>Field</th>${R.map(([, l]) => `<th>${l}</th>`).join("")}</tr></thead>
       <tbody>${FIELDS.map(([f, part]) => `<tr><td>${f}</td>${R.map(([k]) => `<td>${cell(k, part)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <div class="mxm">${R.map(([k, l]) => `<div class="mr"><h4>${k === "rail" ? "Rail operators and port" : ROLES[k].name}</h4>${FIELDS.map(([f, part]) => { const on = part === "never" ? null : k === "rail" ? part === "custody" : !!S.share[k]; return `<div><span>${f}</span>${on === null ? `<span class="never">Never</span>` : on ? `<span class="ok">Can see</span>` : `<span class="nope">Hidden</span>`}</div>`; }).join("")}</div>`).join("")}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn blue" type="button" data-act="view-as" data-r="buyer">${ic("eye", "currentColor", 16)}Preview as EU buyer</button><button class="btn" type="button" data-act="view-as" data-r="bank">Preview as bank</button></div>
     </div>
   </div>`;
@@ -1572,8 +1890,8 @@ function openReport() {
   S.reportSeen = true;
   $("#sheet").className = "sheet"; $("#modal").setAttribute("aria-label", "Audit report");
   $("#sheet").innerHTML = reportHtml(); $("#modal").hidden = false; if (typeof renderTour === "function") renderTour();
-  if (anim) gsap.from("#sheet", { y: 24, opacity: 0, duration: .4, ease: "power3.out" });
-  $("#closeReport").focus();
+  if (anim && !PHONE()) gsap.from("#sheet", { y: 24, opacity: 0, duration: .4, ease: "power3.out" });
+  if (!PHONE()) $("#closeReport").focus();
 }
 function closeReport() { $("#modal").hidden = true; }
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeReport(); });
@@ -1689,7 +2007,7 @@ function openCard(id) {
   $("#sheet").className = "sheet wide";
   $("#sheet").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px"><div><div class="eyebrow">Lot passport card</div><div class="hint" style="margin:0">Live from the signed record. Tap a stamp for its entry, or the seal to verify.</div></div><button class="btn" type="button" data-act="close-report" id="closeReport">Close</button></div>${pcardHtml(cardData(id))}<div class="dact" style="justify-content:flex-end"><button class="btn" type="button" data-act="export" data-id="${id}">${ic("file", "currentColor", 16)}Download record (JSON)</button></div>`;
   $("#modal").setAttribute("aria-label", "Lot passport card"); $("#modal").hidden = false;
-  pcMount($("#sheet")); $("#closeReport").focus({ preventScroll: true });
+  pcMount($("#sheet")); if (!PHONE()) $("#closeReport").focus({ preventScroll: true });
 }
 function exportLot(id) {
   const D = cardData(id), lot = id === LOT_ID ? null : findLot(id);
@@ -1752,8 +2070,8 @@ const inTransitLots = () => allLotsList().filter(l => l.live ? !S.split : (l.sta
 let DR = null;
 function openDrawer(d) {
   closeReport(); DR = d; $("#dpanel").innerHTML = drawerHtml(d); $("#drawer").hidden = false;
-  if (anim) { gsap.fromTo("#dpanel", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "power3.out" }); gsap.fromTo("#drawer .dback", { opacity: 0 }, { opacity: 1, duration: .25 }); }
-  const c = $("#dclose"); if (c) c.focus();
+  if (anim && !PHONE()) { gsap.fromTo("#dpanel", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: .35, ease: "power3.out" }); gsap.fromTo("#drawer .dback", { opacity: 0 }, { opacity: 1, duration: .25 }); }
+  const c = $("#dclose"); if (c && !PHONE()) c.focus();
 }
 function closeDrawer() { DR = null; const d = $("#drawer"); if (d) d.hidden = true; }
 function refreshDrawer() { if (DR && !$("#drawer").hidden) $("#dpanel").innerHTML = drawerHtml(DR); }
@@ -1972,7 +2290,7 @@ function askReset() {
   $("#sheet").innerHTML = `<div class="eyebrow">Reset</div><h2>Start again from the sample data?</h2>
     <p style="color:var(--soft);margin:8px 0 0">This clears the lots you opened and every signature, share and pledge made in this browser. Nobody else is affected, because nothing is stored on a server.</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:18px"><button class="btn" type="button" data-act="close-report" id="closeReport">Cancel</button><button class="btn pri" type="button" data-act="reset-go">${ic("reset", "currentColor", 16)}Reset sample data</button></div>`;
-  $("#sheet").className = "sheet narrow"; $("#modal").setAttribute("aria-label", "Reset sample data"); $("#modal").hidden = false; $("#closeReport").focus();
+  $("#sheet").className = "sheet narrow"; $("#modal").setAttribute("aria-label", "Reset sample data"); $("#modal").hidden = false; if (!PHONE()) $("#closeReport").focus();
 }
 function resetData(quiet) {
   clearUndo(); EPOCH++; closeDrawer(); closeReport();
@@ -2065,7 +2383,7 @@ function showDone(d) {
     <div class="dbtns">${d.btns.map(b => `<button class="btn${b.pri ? " pri" : ""}" type="button" data-act="${b.act}" ${b.data || ""}>${b.label}</button>`).join("")}<button class="btn" type="button" data-act="done-undo" title="Undo for ${UNDO_SECS} seconds">Undo</button></div>
     <div class="dsaved">${ic("tick", "var(--good)", 12)} Saved in this browser · ${nowStamp()}</div></div>`;
   $("#modal").setAttribute("aria-label", d.k); $("#modal").hidden = false;
-  const f = $("#sheet .btn.pri") || $("#sheet .btn"); if (f) f.focus({ preventScroll: true });
+  const f = $("#sheet .btn.pri") || $("#sheet .btn"); if (f && !PHONE()) f.focus({ preventScroll: true });
   if (anim) { gsap.from("#sheet .dkh", { strokeDasharray: 180, strokeDashoffset: 180, duration: .6, ease: "power2.out" }); gsap.from("#sheet .dkt", { strokeDasharray: 40, strokeDashoffset: 40, duration: .4, delay: .35, ease: "power2.out" }); gsap.from("#sheet .done > :not(svg)", { y: 8, opacity: 0, stagger: .04, duration: .35, delay: .1 }); }
 }
 function doAct0(a, t) {
@@ -2273,6 +2591,7 @@ function renderTour() {
   $("#tourTx").innerHTML = onStep
     ? `<span class="who-chip"><span class="av" style="background:${x.col}">${x.av}</span>${x.name}</span>${st.tx}${st.need ? (done ? ` <span style="color:var(--good)">Done ✓</span>` : ` <span style="color:var(--muted)">Do it yourself, or press Show me.</span>`) : ""}`
     : `You left the tour. Press <b>Back to tour</b> to return to step ${TOUR_I + 1}.`;
+  if (PHONE()) $("#tourTx").innerHTML = $("#tourTx").innerHTML.replace(/\bClick/g, "Tap").replace(/\bclick/g, "tap");
   $("#tourBar").style.width = ((TOUR_I + (done && onStep ? 1 : .5)) / TOUR.length * 100) + "%";
   const nb = $("#tourNext");
   nb.disabled = BUSY;
