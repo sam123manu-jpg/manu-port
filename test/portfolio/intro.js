@@ -7,6 +7,8 @@
 const BASE = '/test/portfolio/';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = `
+html.pi-calm #app>:not(#scene){opacity:0!important;pointer-events:none!important;transition:opacity .35s}
+html.pi-calm #scene{pointer-events:none}
 .pi-btn{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:40;font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff;
   background:#0071e3;border:0;border-radius:999px;padding:14px 22px 14px 18px;min-height:48px;display:flex;align-items:center;gap:10px;cursor:pointer;
   box-shadow:0 10px 30px rgba(0,60,140,.35),inset 0 1px 0 rgba(255,255,255,.35);opacity:0;transition:opacity .6s,scale .2s;overflow:hidden;isolation:isolate}
@@ -280,9 +282,22 @@ function grabCity() {
   try { x.drawImage(cv, 0, 0); } catch (e) { return null; } return c;
 }
 function size() { const r = small ? Math.min(devicePixelRatio || 1, 2) * .5 : Math.min(devicePixelRatio || 1, 1.5); glc.width = Math.round(innerWidth * r); glc.height = Math.round(innerHeight * r); brc.width = Math.round(innerWidth * Math.min(devicePixelRatio || 1, 2)); brc.height = Math.round(innerHeight * Math.min(devicePixelRatio || 1, 2)); }
+// Wherever the visitor is in the city (title, a chapter, a building, exploring), first clear the page
+// and glide the live camera to the whole-city overview: the same five islands left to right that the
+// film opens on. So the brush always starts from one framing, whatever angle the click came from.
+let back = null;
+const q = id => document.getElementById(id);
 function start() {
   if (busy || mode !== 'site') return; busy = true; mode = 'in';
-  fetchFilm(); Snd.setOn(true); sndBtn(true);
+  fetchFilm(); Snd.setOn(true); sndBtn(true); btn.classList.remove('on');
+  const title = q('title'), modeB = q('btn-mode'), reset = q('btn-reset');
+  const exploring = !!modeB && /story/i.test(modeB.textContent);
+  back = title && !title.hidden ? 'title' : exploring ? null : 'story';
+  document.documentElement.classList.add('pi-calm');
+  if (modeB && !exploring) modeB.click(); else if (reset) reset.click();
+  setTimeout(begin, modeB || reset ? (reduce ? 400 : 1350) : 350);
+}
+function begin() {
   const city = grabCity(); size();
   ov.classList.add('on'); ov.removeAttribute('aria-hidden'); document.documentElement.style.overflow = 'hidden';
   btn.classList.remove('on');
@@ -314,10 +329,15 @@ async function enterFilm() {
   scroller.classList.add('on'); hud.classList.add('on'); mode = 'film'; busy = false; cur = -1; sm = 0; scrub();
   hint.classList.add('on'); scroller.focus({ preventScroll: true });
 }
+function restore() {
+  document.documentElement.classList.remove('pi-calm');
+  if (back === 'title') q('btn-home')?.click(); else if (back === 'story') q('btn-mode')?.click();
+  back = null;
+}
 function leave() {
   if (busy) return; stop(); Snd.setOn(false); hint.classList.remove('on'); hud.classList.remove('on'); scroller.classList.remove('on');
   ov.style.transition = 'opacity .5s'; ov.style.opacity = '0';
-  setTimeout(() => { ov.classList.remove('on'); ov.style.opacity = ''; ov.style.transition = ''; ov.setAttribute('aria-hidden', 'true'); film.classList.remove('on'); document.documentElement.style.overflow = ''; mode = 'site'; btn.classList.add('on'); btn.focus(); }, 500);
+  setTimeout(() => { ov.classList.remove('on'); ov.style.opacity = ''; ov.style.transition = ''; ov.setAttribute('aria-hidden', 'true'); film.classList.remove('on'); document.documentElement.style.overflow = ''; mode = 'site'; restore(); btn.classList.add('on'); btn.focus(); }, 500);
 }
 btn.addEventListener('click', start);
 
