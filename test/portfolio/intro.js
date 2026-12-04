@@ -283,8 +283,20 @@ function grabCity() {
 }
 function size() { const r = small ? Math.min(devicePixelRatio || 1, 2) * .5 : Math.min(devicePixelRatio || 1, 1.5); glc.width = Math.round(innerWidth * r); glc.height = Math.round(innerHeight * r); brc.width = Math.round(innerWidth * Math.min(devicePixelRatio || 1, 2)); brc.height = Math.round(innerHeight * Math.min(devicePixelRatio || 1, 2)); }
 // Wherever the visitor is in the city (title, a chapter, a building, exploring), first clear the page
-// and glide the live camera to the whole-city overview: the same five islands left to right that the
-// film opens on. So the brush always starts from one framing, whatever angle the click came from.
+// and fly the live camera to the film's first shot: low over the sea, the five islands in a row. The
+// brush then paints the film over the very same view, whatever angle the click came from.
+// SHOT: the film's frame-0 camera in the city's world units (fitted against film0.jpg at 16:9, fov 32).
+const SHOT = { pos: [8, 88, 617], target: [8, 10, 0], fov: 32 };
+function shotFor() {
+  const W = innerWidth, H = innerHeight, A = W / H, FA = 16 / 9, t16 = Math.tan(SHOT.fov * Math.PI / 360);
+  const pos = SHOT.pos.slice(), target = SHOT.target.slice(); let fov = SHOT.fov;
+  if (H > W) { // portrait: the film is shown whole across the width, centred 34% down the spare space
+    const th = t16 * FA, tv = th / A; fov = 2 * Math.atan(tv) * 180 / Math.PI;
+    const vh = W / FA, dy = H / 2 - ((H - vh) * .34 + vh / 2), dist = Math.hypot(pos[0] - target[0], pos[1] - target[1], pos[2] - target[2]);
+    target[1] -= dist * dy * 2 * tv / H; // tilt the aim down so the shot sits where the film is drawn, above centre
+  } else if (A > FA) fov = 2 * Math.atan(t16 * FA / A) * 180 / Math.PI; // wider than 16:9: the film is cropped top and bottom
+  return { pos, target, fov };
+}
 let back = null;
 const q = id => document.getElementById(id);
 function start() {
@@ -294,8 +306,12 @@ function start() {
   const exploring = !!modeB && /story/i.test(modeB.textContent);
   back = title && !title.hidden ? 'title' : exploring ? null : 'story';
   document.documentElement.classList.add('pi-calm');
-  if (modeB && !exploring) modeB.click(); else if (reset) reset.click();
-  setTimeout(begin, modeB || reset ? (reduce ? 400 : 1350) : 350);
+  if (modeB && !exploring) modeB.click(); // closes any card or chapter and frees the camera
+  const cam = window.__piCam;
+  if (cam) {
+    let went = false; const go = () => { if (!went) { went = true; setTimeout(begin, 120); } };
+    const s = shotFor(); cam.fly(s.pos, s.target, s.fov, reduce ? .3 : 1.7, go); setTimeout(go, 2600);
+  } else { if (exploring && reset) reset.click(); setTimeout(begin, modeB || reset ? (reduce ? 400 : 1350) : 350); }
 }
 function begin() {
   const city = grabCity(); size();
@@ -316,7 +332,7 @@ function tick() {
   if (t >= 2.2 && !sfxDone.hit) { sfxDone.hit = 1; if (ac) settleHit(ac.currentTime); }
   paintMask(t); up(2, texMask, mask, true);
   const settle = Math.min(1, Math.max(0, (t - 2.2) / .6)), hand = Math.min(1, Math.max(0, (t - 2.8) / .75));
-  gl.uniform1f(U.uSettle, settle); gl.uniform1f(U.uHand, hand); gl.uniform1f(U.uZoom, 1 + .06 * ease(Math.min(1, t / 3.5))); gl.uniform1f(U.uT, t);
+  gl.uniform1f(U.uSettle, settle); gl.uniform1f(U.uHand, hand); gl.uniform1f(U.uZoom, 1); // the live view already matches the film's framing: no push-in gl.uniform1f(U.uT, t);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); drawBrush(t); glc.style.opacity = String(Math.min(1, t / .35));
   if (t < dur) { raf = requestAnimationFrame(tick); return; }
   film.classList.add('on'); enterFilm();
@@ -330,8 +346,8 @@ async function enterFilm() {
   hint.classList.add('on'); scroller.focus({ preventScroll: true });
 }
 function restore() {
-  document.documentElement.classList.remove('pi-calm');
-  if (back === 'title') q('btn-home')?.click(); else if (back === 'story') q('btn-mode')?.click();
+  document.documentElement.classList.remove('pi-calm'); window.__piCam?.restore();
+  if (back === 'title') q('btn-home')?.click(); else if (back === 'story') q('btn-mode')?.click(); else q('btn-reset')?.click();
   back = null;
 }
 function leave() {
