@@ -55,6 +55,11 @@ html.pi-lock,html.pi-lock body{overscroll-behavior:none}
 .pi-load i{display:block;width:200px;height:3px;background:#ddd5c6;margin:10px auto 0;overflow:hidden}
 .pi-load i::after{content:"";display:block;height:100%;width:var(--p,0%);background:#241a33}
 @media (max-width:600px){.pi-hud{flex-direction:column;align-items:stretch}.pi-chips{justify-content:flex-start}}
+.pi-hold{display:none;gap:8px}
+.pi-hold button{flex:1;font:600 15px Inter,system-ui,sans-serif;border:0;border-radius:14px;padding:14px 12px;min-height:52px;background:#241a33;color:#f3efe6;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .1s,background .1s}
+.pi-hold button.on{background:#3b2a8f;transform:scale(.97)}
+@media (pointer:coarse){.pi-hold{display:flex}.pi-hint{white-space:nowrap;font-size:24px;padding:10px 20px}}
 @media (orientation:portrait){.pi-film video{object-fit:contain;object-position:50% 34%}}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -69,6 +74,7 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
   <div class="pi-scroll"><div class="pi-track"></div>
     <div class="pi-hud"><div class="pi-bar"></div>
       <div class="pi-cap"><b class="pi-ct">The islands rise</b><span class="pi-cs">Scroll to play.</span><span class="pi-tip">Turn your phone sideways for the full picture.</span></div>
+      <div class="pi-hold"><button type="button" data-d="-1" aria-label="Hold to go back">◀ Hold to go back</button><button type="button" data-d="1" aria-label="Hold to walk forward">Hold to walk ▶</button></div>
       <div class="pi-chips"><button class="pi-snd" type="button" aria-pressed="true">Sound on</button><button class="pi-play" type="button">Autoplay</button><button class="pi-top" type="button">Restart</button><button class="pi-back" type="button">Back to site</button></div>
     </div>
   </div>
@@ -351,6 +357,7 @@ async function enterFilm() {
   video.currentTime = 0; scroller.scrollTop = 0;
   setTimeout(() => { glc.style.display = 'none'; brc.getContext('2d').clearRect(0, 0, brc.width, brc.height); }, 120);
   scroller.classList.add('on'); hud.classList.add('on'); mode = 'film'; busy = false; cur = -1; sm = 0; scrub();
+  if (innerHeight > innerWidth) { const vh = innerWidth * 9 / 16; hint.style.top = Math.round((innerHeight - vh) * .34 + vh + 44) + 'px'; } else hint.style.top = '';
   hint.classList.add('on'); scroller.focus({ preventScroll: true });
 }
 function restore() {
@@ -401,6 +408,17 @@ $('.pi-back').addEventListener('click', leave);
 const sb = $('.pi-snd'); function sndBtn(v) { sb.textContent = v ? 'Sound on' : 'Sound off'; sb.setAttribute('aria-pressed', String(v)); }
 sb.addEventListener('click', () => { Snd.setOn(!Snd.on); sndBtn(Snd.on); });
 ['wheel', 'touchstart'].forEach(e => scroller.addEventListener(e, () => { if (playing) stop(); }, { passive: true }));
+if (matchMedia('(pointer:coarse)').matches) hint.querySelector('span').textContent = 'Swipe up, or hold to walk';
+// Phones: hold a button to walk forward or back, at the film's own speed.
+let hdir = 0, hraf = 0, hlast = 0;
+function holdStep(t) { if (!hdir) return; const max = scroller.scrollHeight - scroller.clientHeight, dt = hlast ? Math.min(.1, (t - hlast) / 1000) : 0; hlast = t;
+  scroller.scrollTop = Math.max(0, Math.min(max, scroller.scrollTop + hdir * max / (N / FPS) * dt)); hraf = requestAnimationFrame(holdStep); }
+document.querySelectorAll('.pi-hold button').forEach(b => {
+  const go = e => { e.preventDefault(); if (playing) stop(); try { b.setPointerCapture(e.pointerId); } catch (_) { /* synthetic or already released */ } b.classList.add('on'); hdir = +b.dataset.d; hlast = 0; cancelAnimationFrame(hraf); hraf = requestAnimationFrame(holdStep); };
+  const end = () => { if (!b.classList.contains('on')) return; b.classList.remove('on'); hdir = 0; cancelAnimationFrame(hraf); };
+  b.addEventListener('pointerdown', go); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(e => b.addEventListener(e, end));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
 // While the intro is up, a sideways trackpad swipe must not become the browser's Back (which left the
 // film for the site): swallow sideways wheel, and send it down the road instead.
 addEventListener('wheel', e => {
