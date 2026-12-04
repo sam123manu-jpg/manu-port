@@ -30,7 +30,8 @@ html.pi-calm #scene{pointer-events:none}
 .pi-film{position:fixed;inset:0;background:#f3efe6;opacity:0;transition:opacity .25s}
 .pi-film.on{opacity:1}
 .pi-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#f3efe6}
-.pi-scroll{position:fixed;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;visibility:hidden}
+html.pi-lock,html.pi-lock body{overscroll-behavior:none}
+.pi-scroll{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;visibility:hidden}
 .pi-scroll.on{visibility:visible}
 .pi-track{height:6800vh}
 .pi-hud{position:fixed;left:0;right:0;bottom:0;padding:14px max(5vw,16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-right,0px));
@@ -305,7 +306,7 @@ function start() {
   const title = q('title'), modeB = q('btn-mode'), reset = q('btn-reset');
   const exploring = !!modeB && /story/i.test(modeB.textContent);
   back = title && !title.hidden ? 'title' : exploring ? null : 'story';
-  document.documentElement.classList.add('pi-calm');
+  document.documentElement.classList.add('pi-calm', 'pi-lock');
   if (modeB && !exploring) modeB.click(); // closes any card or chapter and frees the camera
   const cam = window.__piCam;
   if (cam) {
@@ -346,7 +347,7 @@ async function enterFilm() {
   hint.classList.add('on'); scroller.focus({ preventScroll: true });
 }
 function restore() {
-  document.documentElement.classList.remove('pi-calm'); window.__piCam?.restore();
+  document.documentElement.classList.remove('pi-calm', 'pi-lock'); window.__piCam?.restore();
   if (back === 'title') q('btn-home')?.click(); else if (back === 'story') q('btn-mode')?.click(); else q('btn-reset')?.click();
   back = null;
 }
@@ -393,6 +394,13 @@ $('.pi-back').addEventListener('click', leave);
 const sb = $('.pi-snd'); function sndBtn(v) { sb.textContent = v ? 'Sound on' : 'Sound off'; sb.setAttribute('aria-pressed', String(v)); }
 sb.addEventListener('click', () => { Snd.setOn(!Snd.on); sndBtn(Snd.on); });
 ['wheel', 'touchstart'].forEach(e => scroller.addEventListener(e, () => { if (playing) stop(); }, { passive: true }));
+// While the intro is up, a sideways trackpad swipe must not become the browser's Back (which left the
+// film for the site): swallow sideways wheel, and send it down the road instead.
+addEventListener('wheel', e => {
+  if (mode === 'site') return;
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); if (mode === 'film') scroller.scrollTop += e.deltaX; }
+  else if (mode !== 'film') e.preventDefault(); // during the brush nothing underneath should move
+}, { passive: false, capture: true });
 addEventListener('keydown', e => { if (mode !== 'film') return; if (e.key === 'Escape') leave(); else if (playing && e.key !== 'Tab') stop(); });
 addEventListener('resize', () => { if (mode === 'film') scrub(); });
 })();
