@@ -3109,7 +3109,7 @@ function resetData(quiet) {
   loadObj(JSON.parse(PRISTINE), true); S.role = "miner"; S.view = "lots";
   try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
   PC_SEEN = {}; CORRX = 30; render(); window.scrollTo({ top: 0 });
-  if (!quiet) toast("Sample data restored. You're back at the start.", "info");
+  if (!quiet) { toast("Sample data restored. You're back at the start.", "info"); setTimeout(showWelcome, anim ? 450 : 0); }
 }
 function offerUndo(a, before) {
   clearUndo();
