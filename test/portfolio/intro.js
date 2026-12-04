@@ -1,6 +1,6 @@
 // /test/portfolio: "Click here for something cool".
-// A brush paints the live city into the film's gouache look in three strokes, the painting settles,
-// hands off to the film's first frame, and the scroll-driven film starts. Back to site reverses it.
+// A brush paints the film's first frame over the live city in three strokes, so the new view arrives
+// under the brush; the painting settles, and the scroll-driven film starts. Back to site reverses it.
 // Plain script, no build step. Needs the WebGL canvas to keep its last frame (patched in the page head).
 (() => {
 'use strict';
@@ -37,7 +37,7 @@ const css = `
 .pi-cap{flex:1}
 .pi-cap b{display:block;font:600 clamp(30px,4.6vw,48px)/1.05 Caveat,cursive;letter-spacing:-.01em}
 .pi-cap span{display:block;color:#5b5468;font-size:14px;max-width:46ch}
-.pi-hint{position:fixed;left:50%;top:44%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:6px;color:#241a33;font:600 clamp(26px,3.4vw,40px)/1 Caveat,cursive;background:rgba(243,239,230,.82);border-radius:999px;padding:14px 26px;pointer-events:none;opacity:0;transition:opacity .5s}
+.pi-hint{position:fixed;left:50%;top:70%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:6px;color:#241a33;font:600 clamp(26px,3.4vw,40px)/1 Caveat,cursive;background:rgba(243,239,230,.82);border-radius:999px;padding:14px 26px;pointer-events:none;opacity:0;transition:opacity .5s}
 .pi-hint.on{opacity:1}
 .pi-hint svg{width:22px;height:22px;animation:pi-bob 1.4s ease-in-out infinite}
 @keyframes pi-bob{50%{transform:translateY(6px)}}
@@ -204,14 +204,14 @@ void main(){vec2 uv=v;vec2 cu=(uv-.5)/uZoom+.5;
  vec3 city=texture2D(uCity,cu).rgb;vec2 gp=gl_FragCoord.xy;
  float m=texture2D(uMask,uv).r;float grainN=n2(gp*.55)*.6+n2(gp*.13+7.)*.4;
  float fill=smoothstep(uSettle*1.15-.15,uSettle*1.15,grainN*.5+.25*n2(gp*.02));m=max(m,uSettle>0.?1.-fill:0.);
- vec3 paint=grade(kuw(cu));
- float streak=n2(vec2(dot(gp,vec2(.7,.7))*.012,dot(gp,vec2(-.7,.7))*.16));paint*=.92+.14*streak;
- float edge=smoothstep(.08,.45,m)*(1.-smoothstep(.45,.9,m));paint*=1.-.42*edge;
- vec3 col=mix(city,paint,smoothstep(.05,.6,m));
- float paper=n2(gp*.9)*.5+n2(gp*.21)*.5;col*=1.-.07*uSettle*paper;col+=vec3(.025,.018,0)*uSettle;
  vec2 fu=vec2((uv.x-uFitO.x)/uFitS.x,((1.-uv.y)-uFitO.y)/uFitS.y);vec3 fl=texture2D(uFilm,vec2(fu.x,1.-fu.y)).rgb;
  if(fu.x<0.||fu.x>1.||fu.y<0.||fu.y>1.)fl=vec3(.953,.937,.902);
- float dis=smoothstep(uHand*1.5-.5,uHand*1.5,n2(gp*.0035+3.)*.75+n2(gp*.02)*.25);col=mix(col,fl,1.-dis);
+ // each stroke carries the film's first frame in, so the new view arrives under the brush and nothing changes after it
+ float wet=1.-uHand;
+ float streak=n2(vec2(dot(gp,vec2(.7,.7))*.012,dot(gp,vec2(-.7,.7))*.16));vec3 paint=fl*(1.+(.14*streak-.08)*wet);
+ float edge=smoothstep(.08,.45,m)*(1.-smoothstep(.45,.9,m));paint*=1.-.42*edge;
+ vec3 col=mix(city,paint,smoothstep(.05,.6,m));
+ float paper=n2(gp*.9)*.5+n2(gp*.21)*.5;col*=1.-.06*uSettle*wet*paper;
  gl_FragColor=vec4(col,1.);}`;
 function initGL() {
   gl = glc.getContext('webgl', { premultipliedAlpha: false, antialias: false }); if (!gl) return false;
@@ -292,7 +292,8 @@ function start() {
   glc.style.opacity = '0'; glc.style.display = brc.style.display = 'block';
   gl.viewport(0, 0, glc.width, glc.height); gl.uniform2f(U.uRes, glc.width, glc.height); { const W = innerWidth, H = innerHeight, por = H > W, sc = por ? Math.min(W / 1280, H / 720) : Math.max(W / 1280, H / 720), dw = 1280 * sc, dh = 720 * sc; gl.uniform2f(U.uFitO, (W - dw) / 2 / W, (H - dh) * (por ? .34 : .5) / H); gl.uniform2f(U.uFitS, dw / W, dh / H); } gl.uniform1f(U.uRad, small ? 2.0 : 3.0);
   gl.uniform1f(U.uPortrait, innerHeight > innerWidth ? 1 : 0);
-  t0 = performance.now(); sfxDone = {}; raf = requestAnimationFrame(tick);
+  const go = () => { t0 = performance.now(); sfxDone = {}; raf = requestAnimationFrame(tick); };
+  if (film0.complete && film0.naturalWidth) go(); else film0.decode().then(() => { up(1, texFilm, film0, true); go(); }, go);
 }
 function tick() {
   const t = (performance.now() - t0) / 1000; const ac = Snd.ac;
