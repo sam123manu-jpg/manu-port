@@ -340,7 +340,14 @@ function tick() {
 }
 async function enterFilm() {
   if (!filmURL) { load.classList.add('on'); await fetchFilm(); load.classList.remove('on'); }
-  if (video.src !== filmURL) { video.src = filmURL; await new Promise(r => { video.onloadeddata = r; video.onerror = r; }); }
+  if (video.src !== filmURL) {
+    // iPhone Safari never fires loadeddata for a paused video it has not played: take whichever
+    // readiness event comes first (or a timeout), then play-and-pause once so seeking draws frames.
+    video.src = filmURL; video.load();
+    await new Promise(r => { ['loadedmetadata', 'loadeddata', 'canplay', 'error'].forEach(e => video.addEventListener(e, r, { once: true })); setTimeout(r, 4000); });
+    try { await video.play(); } catch (e) { /* muted inline play is allowed; if not, seeking still works on most browsers */ }
+    video.pause();
+  }
   video.currentTime = 0; scroller.scrollTop = 0;
   setTimeout(() => { glc.style.display = 'none'; brc.getContext('2d').clearRect(0, 0, brc.width, brc.height); }, 120);
   scroller.classList.add('on'); hud.classList.add('on'); mode = 'film'; busy = false; cur = -1; sm = 0; scrub();
