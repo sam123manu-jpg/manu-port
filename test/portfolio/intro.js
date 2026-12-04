@@ -37,6 +37,11 @@ const css = `
 .pi-cap{flex:1}
 .pi-cap b{display:block;font:600 clamp(30px,4.6vw,48px)/1.05 Caveat,cursive;letter-spacing:-.01em}
 .pi-cap span{display:block;color:#5b5468;font-size:14px;max-width:46ch}
+.pi-hint{position:fixed;left:50%;top:44%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:6px;color:#241a33;font:600 clamp(26px,3.4vw,40px)/1 Caveat,cursive;background:rgba(243,239,230,.82);border-radius:999px;padding:14px 26px;pointer-events:none;opacity:0;transition:opacity .5s}
+.pi-hint.on{opacity:1}
+.pi-hint svg{width:22px;height:22px;animation:pi-bob 1.4s ease-in-out infinite}
+@keyframes pi-bob{50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.pi-hint svg{animation:none}}
 .pi-bar{position:absolute;left:0;top:0;height:3px;background:#3b2a8f;width:0}
 .pi-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .pi-chips button{font:600 14px Inter,system-ui,sans-serif;border:1.5px solid #241a33;background:#f3efe6;color:#241a33;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
@@ -57,10 +62,11 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
   <div class="pi-film"><video muted playsinline preload="auto" aria-label="Painted film of Manu's career, scrubbed by scroll"></video></div>
   <canvas class="pi-gl"></canvas><canvas class="pi-brush"></canvas>
   <div class="pi-load"><span>Loading the film…</span><i></i></div>
+  <div class="pi-hint" aria-hidden="true"><span>Scroll to walk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
   <div class="pi-scroll"><div class="pi-track"></div>
     <div class="pi-hud"><div class="pi-bar"></div>
       <div class="pi-cap"><b class="pi-ct">The islands rise</b><span class="pi-cs">Scroll to play.</span><span class="pi-tip">Turn your phone sideways for the full picture.</span></div>
-      <div class="pi-chips"><button class="pi-snd" type="button" aria-pressed="true">Sound on</button><button class="pi-play" type="button">Pause</button><button class="pi-top" type="button">Restart</button><button class="pi-back" type="button">Back to site</button></div>
+      <div class="pi-chips"><button class="pi-snd" type="button" aria-pressed="true">Sound on</button><button class="pi-play" type="button">Autoplay</button><button class="pi-top" type="button">Restart</button><button class="pi-back" type="button">Back to site</button></div>
     </div>
   </div>
 </div>`);
@@ -304,11 +310,11 @@ async function enterFilm() {
   if (video.src !== filmURL) { video.src = filmURL; await new Promise(r => { video.onloadeddata = r; video.onerror = r; }); }
   video.currentTime = 0; scroller.scrollTop = 0;
   setTimeout(() => { glc.style.display = 'none'; brc.getContext('2d').clearRect(0, 0, brc.width, brc.height); }, 120);
-  scroller.classList.add('on'); hud.classList.add('on'); mode = 'film'; busy = false; cur = -1; scrub();
-  if (!reduce) play(); scroller.focus({ preventScroll: true });
+  scroller.classList.add('on'); hud.classList.add('on'); mode = 'film'; busy = false; cur = -1; sm = 0; scrub();
+  hint.classList.add('on'); scroller.focus({ preventScroll: true });
 }
 function leave() {
-  if (busy) return; stop(); Snd.setOn(false); hud.classList.remove('on'); scroller.classList.remove('on');
+  if (busy) return; stop(); Snd.setOn(false); hint.classList.remove('on'); hud.classList.remove('on'); scroller.classList.remove('on');
   ov.style.transition = 'opacity .5s'; ov.style.opacity = '0';
   setTimeout(() => { ov.classList.remove('on'); ov.style.opacity = ''; ov.style.transition = ''; ov.setAttribute('aria-hidden', 'true'); film.classList.remove('on'); document.documentElement.style.overflow = ''; mode = 'site'; btn.classList.add('on'); btn.focus(); }, 500);
 }
@@ -326,18 +332,21 @@ const CH = [
   { from: 1112, t: 'Skills find their place', s: 'Each paper bird drops its skills into the strip, then pins itself beside its line on the board. The road behind him lights up gold.' },
   { from: 1292, t: 'The skill sky', s: 'He looks up. Every skill from the portfolio is a star, and the constellations light one by one: Tools, AI, Product, Engineering. The faint stars are what he is learning next.' },
 ];
-const ct = $('.pi-ct'), cs = $('.pi-cs'), bar = $('.pi-bar'); let chap = -1, cur = -1, want = 0;
+const ct = $('.pi-ct'), cs = $('.pi-cs'), bar = $('.pi-bar'), hint = $('.pi-hint'); let chap = -1, cur = -1, want = 0, tgt = 0, sm = 0, graf = 0;
 function frameAt() { const max = scroller.scrollHeight - scroller.clientHeight; const p = max > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / max)) : 0; return [Math.min(N - 1, Math.round(p * (N - 1))), p]; }
 function scrub() {
   const [i, p] = frameAt(); bar.style.width = (p * 100).toFixed(2) + '%';
   let k = 0; CH.forEach((h, j) => { if (i >= h.from) k = j; }); if (k !== chap) { chap = k; ct.textContent = CH[k].t; cs.textContent = CH[k].s; }
-  Snd.frame(i, k); want = i; seek();
+  if (i > 3) hint.classList.remove('on');
+  Snd.frame(i, k); tgt = i; if (!graf) graf = requestAnimationFrame(glide);
 }
+// ease the shown frame toward the scroll position, so a flick of the wheel walks through the frames instead of jumping
+function glide() { const d = tgt - sm; sm = Math.abs(d) < .6 || reduce ? tgt : sm + d * .22; want = Math.round(sm); seek(); graf = sm !== tgt ? requestAnimationFrame(glide) : 0; }
 function seek() { if (video.seeking || want === cur || !video.duration) return; cur = want; video.currentTime = Math.min(video.duration - .001, (want + .5) / FPS); }
 video.addEventListener('seeked', seek);
 scroller.addEventListener('scroll', () => requestAnimationFrame(scrub), { passive: true });
 let playing = false, praf = 0, plast = 0; const pb = $('.pi-play');
-function stop() { playing = false; cancelAnimationFrame(praf); pb.textContent = 'Play'; }
+function stop() { playing = false; cancelAnimationFrame(praf); pb.textContent = 'Autoplay'; }
 function step(t) { if (!playing) return; const max = scroller.scrollHeight - scroller.clientHeight; const dt = plast ? (t - plast) / 1000 : 0; plast = t;
   const ny = Math.min(max, scroller.scrollTop + max / 120 * dt); scroller.scrollTop = ny; if (ny >= max) return stop(); praf = requestAnimationFrame(step); }
 function play() { const max = scroller.scrollHeight - scroller.clientHeight; if (scroller.scrollTop >= max - 2) scroller.scrollTop = 0; playing = true; plast = 0; pb.textContent = 'Pause'; praf = requestAnimationFrame(step); }
