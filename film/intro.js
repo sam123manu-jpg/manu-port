@@ -26,6 +26,22 @@ html.pi-calm #scene{pointer-events:none}
 .pi-btn.pi-in::before{opacity:.55;animation:pi-drift 9s ease-in-out infinite alternate}
 @keyframes pi-drift{from{translate:-5% 2%}to{translate:5% -2%}}
 @media (prefers-reduced-motion:reduce){.pi-btn.pi-in::before{animation:none}}
+/* 5 Dec audit (Manu: push together, safe on phone + laptop). One job, one button: */
+/* the card's View CV repeats the header's View CV, island 05's Arcade repeats the header's Make the call */
+.title-actions [data-act=cv],.era-arcade{display:none!important}
+/* "or explore freely" repeats the header's Explore freely, which shows above 860 px (phones hide it on the title screen, so they keep the link) */
+@media (min-width:861px){.title-explore{display:none!important}}
+/* bigger tap areas on touch screens: an invisible 44 px hit zone, the drawn size stays the same */
+@media (pointer:coarse){
+  #topbar :is(.ghost,.primary):not(#btn-ai){position:relative}
+  #topbar :is(.ghost,.primary)::before{content:"";position:absolute;inset:-5px -2px}
+  .era::before{content:"";position:absolute;inset:-5px;border-radius:50%}
+  .era-main::before{inset:-9px}
+  .title-flyby,.title-explore{position:relative}
+  .title-flyby::before,.title-explore::before{content:"";position:absolute;inset:-12px -4px}
+}
+/* the chapter card on portrait phones: about 4 in 10 of the screen instead of half, so the island shows above it */
+@media (max-width:860px) and (orientation:portrait){.story-col{max-height:42vh;max-height:42svh}}
 .pi-btn span{text-shadow:0 1px 2px rgba(0,0,0,.25)}
 @media (max-width:600px){.pi-btn{top:calc(62px + env(safe-area-inset-top,0px));font-size:14px;padding:12px 18px 12px 14px}}
 /* 5 Dec: phones, one line under the logo so it never covers island 05 */
