@@ -70,7 +70,7 @@ function loadPortrait() {
   }).catch(() => {});
 }
 // which film is loaded: the 2773-frame v9 runs about 92 s, v8 about 49 s
-function pickFilm() { const v9 = video.duration > 70; XI = v9 ? 5 : 3; TITLES = v9 ? T9 : T8; FROM = v9 ? 2683 : 1470;
+function pickFilm() { const v9 = video.duration > 70; XI = v9 ? 5 : 3; TITLES = v9 ? T9 : T8; FROM = v9 ? (video.duration < 85 ? 2280 : 2683) : 1470;   /* the 78 s cut rests on the sky from frame 2280 */
   PORT = video.videoHeight > video.videoWidth; if (PORT) { loadPortrait(); if (PD) { TITLES = PD.titles; FROM = PD.from; } } }
 const fits = () => PORT ? !!PD && innerHeight > innerWidth : innerWidth > innerHeight && innerWidth >= 900;
 
