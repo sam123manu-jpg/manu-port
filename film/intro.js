@@ -118,6 +118,9 @@ if (POR) film0.addEventListener('error', () => { landscape(); film0.src = BASE +
 
 // ---------- the button: appears when the city is ready ----------
 (function waitCity(n) {
+  // phones: the city's "Tap an island to open it" note shows under the header for a few seconds; wait for it to go
+  if (window.__cityReady && innerWidth <= 720) { const since = performance.now() - (waitCity.at ||= performance.now());
+    if (since < 12000 && (since < 2500 || document.querySelector('.tap-note:not([hidden])'))) { setTimeout(() => waitCity(n + 1), 250); return; } }
   if (window.__cityReady || n > 120) { btn.hidden = false; requestAnimationFrame(() => btn.classList.add('on')); setTimeout(fetchFilm, 2500); return; }
   setTimeout(() => waitCity(n + 1), 250);
 })(0);
