@@ -134,7 +134,12 @@ function paintFocus() {
   f.globalCompositeOperation = 'source-over'; f.strokeStyle = KC[con]; f.lineWidth = 2 * k; f.shadowColor = KC[con]; f.shadowBlur = 10 * k; f.globalAlpha = .85; f.beginPath();
   (PORT && SEGP ? SEGP : SEG)[con].forEach(([a, b]) => { const A = P(a), B = P(b); f.moveTo(A.x, A.y); f.lineTo(B.x, B.y); }); f.stroke(); f.globalAlpha = 1; f.shadowBlur = 0;
   f.font = `600 ${Math.max(16, 23 * k)}px Caveat, cursive`; f.textAlign = 'center'; f.lineWidth = 4; f.strokeStyle = 'rgba(20,16,48,.85)'; f.fillStyle = '#fff3d6';
-  GROUP[con].forEach(i => { const p = P(i); f.strokeText(S[i][0], p.x, p.y + 30 * k); f.fillText(S[i][0], p.x, p.y + 30 * k); });
+  // names sit under their star; on a crowded or narrow screen a name that would hit another, or the edge, tries above, then beside
+  const fs = Math.max(16, 23 * k), boxes = [], hits = b => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+  GROUP[con].forEach(i => { const p = P(i), w = f.measureText(S[i][0]).width, h = fs * .9;
+    const tries = [[p.x, p.y + 30 * k], [p.x, p.y - 22 * k], [p.x + w / 2 + 16 * k, p.y + fs * .3], [p.x - w / 2 - 16 * k, p.y + fs * .3]];
+    let best = null; for (const [x0, y] of tries) { const x = Math.max(8 + w / 2, Math.min(W - 8 - w / 2, x0)), b = [x - w / 2, y - h, x + w / 2, y + 4]; if (!hits(b)) { best = [x, y, b]; break; } if (!best) best = [x, y, b]; }
+    boxes.push(best[2]); f.strokeText(S[i][0], best[0], best[1]); f.fillText(S[i][0], best[0], best[1]); });
 }
 let lastDraw = 0;
 function draw(now) {
