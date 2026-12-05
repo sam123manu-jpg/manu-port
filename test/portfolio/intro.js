@@ -47,7 +47,8 @@ html.pi-lock,html.pi-lock body{overscroll-behavior:none}
 .pi-hint svg{width:22px;height:22px;animation:pi-bob 1.4s ease-in-out infinite}
 @keyframes pi-bob{50%{transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.pi-hint svg{animation:none}}
-.pi-bar{position:absolute;left:0;top:0;height:3px;background:#3b2a8f;width:0}
+/* film progress: a thin line along the top edge of the screen (it used to sit on the chapter caption, now removed) */
+.pi-bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;background:#3b2a8f;width:0;z-index:7}
 .pi-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .pi-chips button{font:600 14px Inter,system-ui,sans-serif;border:1.5px solid #241a33;background:#f3efe6;color:#241a33;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
 .pi-chips button:hover{background:#241a33;color:#f3efe6}
