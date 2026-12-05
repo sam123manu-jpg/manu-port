@@ -322,7 +322,9 @@ function size() { const r = small ? Math.min(devicePixelRatio || 1, 2) * .5 : Ma
 // SHOT: the film's frame-0 camera in the city's world units (fitted against film0.jpg at 16:9, fov 32).
 const SHOT = { pos: [8, 88, 617], target: [8, 10, 0], fov: 32 };
 // SHOT_P: the portrait film's frame-0 camera (vertical fov at 9:16), from the film render. null = use SHOT's maths.
-const SHOT_P = null;
+// The film renders portrait from the same camera with a taller lens (71.87 deg vs 45 deg vertical in its own units), so
+// in the city's fitted units it is SHOT's position with the vertical tangent scaled by the same ratio.
+const SHOT_P = { pos: SHOT.pos, target: SHOT.target, fov: 53.29 };
 function shotFor() {
   const W = innerWidth, H = innerHeight, A = W / H, FA = 16 / 9, t16 = Math.tan(SHOT.fov * Math.PI / 360);
   const pos = SHOT.pos.slice(), target = SHOT.target.slice(); let fov = SHOT.fov;

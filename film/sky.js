@@ -64,8 +64,9 @@ const XY = i => PORT ? (PD.pos[i] || [-9, -9]) : [S[i][XI], S[i][XI + 1]];
 const P = i => { const q = XY(i); return { x: R.x + q[0] * R.w, y: R.y + q[1] * R.h }; };
 function loadPortrait() {
   if (PDP) return; PDP = fetch(BASE + 'stars-p.json').then(r => r.ok ? r.json() : null).then(j => {
-    if (!j || !j.stars) return; const pos = S.map(q => j.stars[q[0]] || null);
-    PD = { from: j.from || 2683, pos, titles: j.titles || [] };
+    if (!j || !j.stars) return; const AKA = { 'LLM evals': 'Evals', 'AI agents & MCP': 'Agents · MCP', Experimentation: 'Experiments' };  // the renderer's short names
+    const pos = S.map(q => j.stars[q[0]] || j.stars[AKA[q[0]]] || null);
+    PD = { from: j.from || (video.duration < 85 ? 2280 : 2683), pos, titles: j.titles || [] };
     SEGP = GROUP.map(ids => chain(ids.filter(i => pos[i]), i => [pos[i][0], pos[i][1] * 16 / 9])); check();
   }).catch(() => {});
 }
