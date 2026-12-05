@@ -16,6 +16,9 @@ let TITLES = T8, XI = 3;
 const FPS = 30; let FROM = 1470;  // v8: the sky is fully lit from about frame 1470; v9: its final hold starts at 2683
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = `
+.pi-film .sk-hd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;pointer-events:none}
+.pi-film .sk-hd.on{opacity:1}
+@media (orientation:portrait){html:not(.pi-por) .pi-film .sk-hd{object-fit:contain;object-position:50% 34%}}
 .sk-layer{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .5s}
 .sk-layer.on{opacity:1}
 .sk-fx,.sk-focus{position:absolute;inset:0;width:100%;height:100%}
@@ -168,7 +171,12 @@ function setOn(v) {
   else { close(); focusGroup(-1); hover = -1; showTip(-1); hint.classList.remove('on'); film.style.transform = ''; layer.style.transform = ''; }
 }
 // on only while the film is open and resting on its last frames
-function check() { if (video.duration) pickFilm(); setOn(ov.classList.contains('on') && scroller.classList.contains('on') && !video.seeking && video.currentTime * FPS >= FROM && fits()); }
+// the film's last frame, rendered at twice the resolution: laid over the video once it rests on the final sky, so the stars stay sharp
+let hd = null, hdOk = false;
+function hdCheck() { if (PORT || !(video.duration > 70)) { if (hd) hd.classList.remove('on'); return; } const f = video.currentTime * FPS;
+  if (!hd && f >= FROM - 400) { hd = new Image(); hd.className = 'sk-hd'; hd.alt = ''; hd.decoding = 'async'; hd.onload = () => { hdOk = true; check(); }; hd.src = '/test/portfolio/sky-hd.jpg'; film.appendChild(hd); }
+  if (hd) hd.classList.toggle('on', hdOk && !video.seeking && f >= FROM && ov.classList.contains('on')); }
+function check() { if (video.duration) { pickFilm(); hdCheck(); } setOn(ov.classList.contains('on') && scroller.classList.contains('on') && !video.seeking && video.currentTime * FPS >= FROM && fits()); }
 (function wait(n) {
   ov = document.querySelector('.pi-ov'); video = ov && ov.querySelector('.pi-film video'); scroller = ov && ov.querySelector('.pi-scroll'); film = ov && ov.querySelector('.pi-film');
   if (!video || !scroller) { if (n < 200) setTimeout(() => wait(n + 1), 100); return; }
