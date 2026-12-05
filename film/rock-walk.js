@@ -434,7 +434,7 @@ function boot(n) {
     flash = Math.max(0, flash - dt / 0.12);
     // lights fade out from 66.8 s so the painted sky (and the stars you can touch) read; a soft bass glow stays at the edges
     const k = on ? 1 - Math.min(1, Math.max(0, (t - SKY) / 3)) : 0;
-    fx.style.setProperty('--k', k.toFixed(3)); fx.style.setProperty('--pulse', glow.toFixed(3));
+    fx.style.setProperty('--k', k.toFixed(3)); fx.style.setProperty('--night', Math.min(1, Math.max(0, (t - 55) / 10)).toFixed(3)); fx.style.setProperty('--pulse', glow.toFixed(3));
     fx.style.setProperty('--flash', (flash * 0.55 * k).toFixed(3)); fx.style.setProperty('--edge', on ? ((0.35 + 0.65 * (1 - k)) * (1 - Math.min(1, Math.max(0, (t - DUR) / (SONG_LEN - DUR))))).toFixed(3) : '0'); // the edge glow fades with the outro
     if (!reduce) {
       const time = ms / 1000;

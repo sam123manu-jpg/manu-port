@@ -21,11 +21,11 @@
 /* concert lights over the pre-rendered film: a night tint, beams from the bottom, a strobe on chorus lines */
 .rw-fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 0.8s; }
 .rw-fx.on { opacity: 1; }
-.rw-tint { position: absolute; inset: 0; background: linear-gradient(180deg, #2a1660 0%, #4b2a8f 55%, #6a3aa0 100%); mix-blend-mode: multiply; opacity: calc(0.45 * var(--k, 0)); }
+.rw-tint { position: absolute; inset: 0; background: linear-gradient(180deg, #2a1660 0%, #4b2a8f 55%, #6a3aa0 100%); mix-blend-mode: multiply; opacity: calc((0.14 + 0.31 * var(--night, 1)) * var(--k, 0)); } /* light by day so the painted walk keeps its colour, full night from ~55 s */
 .rw-beam { position: absolute; bottom: -6vh; width: 16vw; height: 130vh; margin-left: -8vw; transform-origin: 50% 100%; mix-blend-mode: screen;
   background: linear-gradient(0deg, var(--c) 0%, color-mix(in srgb, var(--c) 40%, transparent) 30%, transparent 85%);
-  clip-path: polygon(47% 100%, 53% 100%, 100% 0, 0 0); filter: blur(14px); opacity: calc(var(--k, 0) * (0.14 + 0.36 * var(--pulse, 0))); }
-.rw-edge { position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(var(--edge, 0) * (0.25 + 0.6 * var(--pulse, 0)));
+  clip-path: polygon(47% 100%, 53% 100%, 100% 0, 0 0); filter: blur(14px); opacity: calc(var(--k, 0) * (0.05 + 0.09 * var(--night, 1) + (0.16 + 0.2 * var(--night, 1)) * var(--pulse, 0))); }
+.rw-edge { position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(var(--edge, 0) * (0.4 + 0.6 * var(--night, 1)) * (0.25 + 0.6 * var(--pulse, 0)));
   background: radial-gradient(40% 32% at 0% 100%, rgba(255, 45, 117, 0.75), transparent 70%), radial-gradient(40% 32% at 100% 100%, rgba(45, 200, 255, 0.7), transparent 70%); }
 .rw-flash { position: absolute; inset: 0; background: #fff; mix-blend-mode: screen; opacity: var(--flash, 0); }
 
