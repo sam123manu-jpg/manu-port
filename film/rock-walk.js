@@ -1,14 +1,14 @@
-// Walk film "Rock on": Forty-Eight Lights, cut to the 78 s walk film, locked to it (song time = film time).
+// Walk film "Rock on": Forty-Eight Lights, a take written for the 78 s walk film (no cuts), locked to it (song time = film time).
 // Concert lights go over the pre-rendered film as a layer; the lyrics bar is the homepage's Rock on bar.
 // Plain script, no build step; like sky.js it only reads intro.js's DOM (.pi-ov, .pi-scroll, .pi-hud, .pi-chips, .pi-snd).
 (() => {
 'use strict';
 const BASE = '/film/rock/';
-const SONG = BASE + 'forty-eight-lights-walk-76-outro.mp3', LYRICS = BASE + 'forty-eight-lights-walk-76.json';
+const SONG = BASE + 'forty-eight-lights-walk-v4.mp3', LYRICS = BASE + 'forty-eight-lights-walk-v4.json';
 const DUR = 78.0;              // the film: 2340 frames at 30 fps; the song is locked to it this far
-const SONG_LEN = 99.29;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
+const SONG_LEN = 98.03;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
 const SKY = 66.8;              // from here the lights fade so the real skill sky reads
-const BEAT = 60 / (80.25 * 1.03);
+const BEAT = 60 / (83.5 * 1.035); // this take: 83.5 bpm, played 3.5% faster to meet the film
 const COLOURS = ['#ff2d75', '#2dc8ff', '#ffc62d', '#a23cff', '#2dffaa'];
 const PLACES = { manipal: 'Manipal', 'vision-lab': 'Vision Lab', 'learning-tower': 'Learning Tower', gmng: 'GMNG', 'xy-ads': 'XY Ads', library: 'The Library',
   'lisbon-mba': 'Lisbon + MIT', sovena: 'Sovena', 'mr-neo': 'MR Neo', 'lara-hotel': 'Lará', 'hobby-park': 'Hobby Park', 'post-office': 'Post Office', 'your-plot': 'The empty plot' };
@@ -63,7 +63,7 @@ function boot(n) {
   now.hidden = next.hidden = true;
   const row = document.createElement('div'); row.className = 'rl-line'; row.append(place, now);
   const words = document.createElement('div'); words.className = 'rl-words'; words.append(row, next);
-  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = '0:00 / 1:39';
+  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = '0:00 / 1:38';
   const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'rl-play';
   const stopB = document.createElement('button'); stopB.type = 'button'; stopB.className = 'rl-x'; stopB.textContent = '✕'; stopB.setAttribute('aria-label', 'Stop the song');
   const ctrl = document.createElement('div'); ctrl.className = 'rl-ctrl'; ctrl.append(clock, toggle, stopB);
@@ -174,10 +174,10 @@ function boot(n) {
     // where each line sits: top-left x, y and the widest it may be, as fractions of the 16:9 film frame
     // (clear sky picked from the film's frames, then checked line by line on a contact sheet)
     const SPOTS = {
-      0.1: [.09, .06, .34], 4.62: [.06, .06, .34], 7.3: [.04, .06, .45], 12.31: [.13, .08, .45], 16.71: [.12, .06, .38], 20.09: [.19, .06, .60],
-      23.06: [.45, .06, .51], 26.08: [.39, .06, .34], 28.69: [.17, .11, .39], 31.68: [.50, .19, .46], 34.85: [.45, .07, .38], 40.35: [.38, .06, .59],
-      43.69: [.45, .06, .50], 49.06: [.42, .06, .54], 51.98: [.47, .06, .47], 54.99: [.03, .06, .44], 57.61: [.03, .06, .40], 60.57: [.03, .06, .38],
-      63.44: [.03, .06, .53],
+      5.55: [.06, .06, .34], 11.57: [.13, .08, .45], 17.22: [.12, .06, .38], 19.69: [.19, .06, .60], 22.38: [.45, .06, .51], 25.22: [.39, .06, .34],
+      27.81: [.17, .11, .39], 30.78: [.50, .19, .46], 33.55: [.45, .07, .38], 36.43: [.04, .06, .40], 39.69: [.38, .06, .59], 41.87: [.38, .06, .59],
+      44.71: [.45, .06, .50], 47.5: [.42, .06, .54], 50.51: [.42, .06, .54], 52.97: [.04, .06, .40], 55.92: [.03, .06, .44], 58.49: [.03, .06, .40],
+      61.24: [.03, .06, .38], 64.04: [.03, .06, .53],
     };
     const STAR_SPOT = [.12, .1, .76];
     // the last line is sung as the stars become touchable: it is written small in the clear sky low on the left, under
@@ -207,7 +207,7 @@ function boot(n) {
       }).catch(() => {});
     }
     function layout(i, line, next) {
-      const f = frame(), coda = line.t >= DUR - 3, night = line.t >= NIGHT && !coda, n = line.text.trim().split(/\s+/).length;
+      const f = frame(), coda = !next && line.t >= NIGHT, night = line.t >= NIGHT && !coda, n = line.text.trim().split(/\s+/).length;
       let spot = night ? STAR_SPOT : coda ? CODA_SPOT : SPOTS[line.t] || [.1, .06, .5], area = { x: f.x, y: f.y, w: f.w, h: f.h };
       let px = f.h * (night ? 0.062 : 0.042);
       let ink = 'light';
