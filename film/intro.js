@@ -20,6 +20,12 @@ html.pi-calm #scene{pointer-events:none}
   background:radial-gradient(40% 60% at 18% 70%,#f4a070 0 60%,transparent 62%),radial-gradient(35% 55% at 55% 30%,#ffd27a 0 58%,transparent 60%),radial-gradient(40% 60% at 88% 72%,#3f9fae 0 58%,transparent 60%),#0071e3;
   filter:url(#pi-wet)}
 .pi-btn:hover::before{opacity:.55}
+/* 5 Dec (Manu, option C): the button lives in the title card, under Start the journey, and wears its painted look all the time */
+.pi-btn.pi-in{position:relative;left:auto;top:auto;translate:none;z-index:auto;margin:14px 0 4px;display:inline-flex;font-size:15px;min-height:48px;padding:12px 20px 12px 16px;gap:10px;box-shadow:0 8px 24px rgba(0,60,140,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.pi-btn.pi-in svg{width:20px;height:20px}
+.pi-btn.pi-in::before{opacity:.55;animation:pi-drift 9s ease-in-out infinite alternate}
+@keyframes pi-drift{from{translate:-5% 2%}to{translate:5% -2%}}
+@media (prefers-reduced-motion:reduce){.pi-btn.pi-in::before{animation:none}}
 .pi-btn span{text-shadow:0 1px 2px rgba(0,0,0,.25)}
 @media (max-width:600px){.pi-btn{top:calc(62px + env(safe-area-inset-top,0px));font-size:14px;padding:12px 18px 12px 14px}}
 /* 5 Dec: phones, one line under the logo so it never covers island 05 */
@@ -123,11 +129,14 @@ function fetchFilm() {
 const film0 = new Image(); film0.src = BASE + (POR ? 'film0-p.jpg' : 'film0.jpg');
 if (POR) film0.addEventListener('error', () => { landscape(); film0.src = BASE + 'film0.jpg'; }, { once: true });
 
+// ---------- the button: sits in the title card, right under Start the journey / View CV ----------
+// The card's markup comes from the city's own script, so keep re-seating the button if the card is redrawn.
+function seat() { const row = document.querySelector('#title .title-actions'); if (!row) return false;
+  if (btn.parentElement !== row.parentElement || btn.previousElementSibling !== row) row.after(btn); btn.classList.add('pi-in'); return true; }
+(function watchTitle(n) { const t = document.getElementById('title'); if (t && seat()) { new MutationObserver(seat).observe(t, { childList: true, subtree: true }); return; } if (n < 200) setTimeout(() => watchTitle(n + 1), 250); })(0);
 // ---------- the button: appears when the city is ready ----------
 (function waitCity(n) {
-  // phones: the city's "Tap an island to open it" note shows under the header for a few seconds; wait for it to go
-  if (window.__cityReady && innerWidth <= 720) { const since = performance.now() - (waitCity.at ||= performance.now());
-    if (since < 12000 && (since < 2500 || document.querySelector('.tap-note:not([hidden])'))) { setTimeout(() => waitCity(n + 1), 250); return; } }
+  // (the phone wait for the 'Tap an island' note went with the move into the title card: they no longer meet)
   if (window.__cityReady || n > 120) { btn.hidden = false; requestAnimationFrame(() => btn.classList.add('on')); setTimeout(fetchFilm, 2500); return; }
   setTimeout(() => waitCity(n + 1), 250);
 })(0);
