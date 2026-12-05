@@ -1,10 +1,10 @@
-// /test/portfolio: "Click here for something cool".
+// manupratap.com (files in /film/): "Click here for something cool".
 // A brush paints the film's first frame over the live city in three strokes, so the new view arrives
 // under the brush; the painting settles, and the scroll-driven film starts. Back to site reverses it.
 // Plain script, no build step. Needs the WebGL canvas to keep its last frame (patched in the page head).
 (() => {
 'use strict';
-const BASE = '/test/portfolio/';
+const BASE = '/film/';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = `
 html.pi-calm #app>:not(#scene){opacity:0!important;pointer-events:none!important;transition:opacity .35s}
@@ -329,6 +329,8 @@ const q = id => document.getElementById(id);
 function start() {
   if (busy || mode !== 'site') return; busy = true; mode = 'in';
   fetchFilm(); Snd.setOn(true); sndBtn(true); btn.classList.remove('on');
+  // the homepage's own Rock on (Make the Call) stops so the film's sound and its walk song don't play over it
+  { const hr = q('btn-rock'); if (hr && hr.getAttribute('aria-pressed') === 'true') hr.click(); }
   const title = q('title'), modeB = q('btn-mode'), reset = q('btn-reset');
   const exploring = !!modeB && /story/i.test(modeB.textContent);
   back = title && !title.hidden ? 'title' : exploring ? null : 'story';

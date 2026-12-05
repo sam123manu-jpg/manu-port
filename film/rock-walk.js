@@ -1,9 +1,9 @@
-// /test/portfolio "Rock on": Forty-Eight Lights, cut to the 92.4 s walk film, locked to it (song time = film time).
+// Walk film "Rock on": Forty-Eight Lights, cut to the 92.4 s walk film, locked to it (song time = film time).
 // Concert lights go over the pre-rendered film as a layer; the lyrics bar is the homepage's Rock on bar.
 // Plain script, no build step; like sky.js it only reads intro.js's DOM (.pi-ov, .pi-scroll, .pi-hud, .pi-chips, .pi-snd).
 (() => {
 'use strict';
-const BASE = '/test/portfolio/rock/';
+const BASE = '/film/rock/';
 const SONG = BASE + 'forty-eight-lights-walk-92-outro.mp3', LYRICS = BASE + 'forty-eight-lights-walk.json';
 const DUR = 92.4;              // the film: 2773 frames at 30 fps; the song is locked to it this far
 const SONG_LEN = 109.96;       // then its own outro plays on over the night sky (the film holds its last frame) and fades

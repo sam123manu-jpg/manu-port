@@ -1,4 +1,4 @@
-// /test/portfolio: the skill sky you can touch.
+// manupratap.com walk film: the skill sky you can touch.
 // When the film reaches its last frame, a light layer lines up with the painted stars (to ~2 px):
 // hover a star to light it and read its name, click it for where Manu used it, click a group title
 // to light that constellation. The frame and the layer drift together with the mouse, so they never
@@ -58,7 +58,7 @@ let video, scroller, film, ov, layer, fx, g, hit, tip, card, hint;
 let R = { x: 0, y: 0, w: 1, h: 1, s: 1 }, dpr = 1, on = false, hover = -1, sel = -1, con = -1, raf = 0, t0 = 0, hinted = false;
 let tx = 0, ty = 0, cx = 0, cy = 0;
 // portrait film: positions per star from stars-p.json ([x, y] or null when a star is not in the frame)
-const BASE = (document.currentScript && document.currentScript.src.replace(/[^/]*$/, '')) || '/test/portfolio/';
+const BASE = (document.currentScript && document.currentScript.src.replace(/[^/]*$/, '')) || '/film/';
 let PORT = false, PD = null, PDP = null, SEGP = null;
 const XY = i => PORT ? (PD.pos[i] || [-9, -9]) : [S[i][XI], S[i][XI + 1]];
 const P = i => { const q = XY(i); return { x: R.x + q[0] * R.w, y: R.y + q[1] * R.h }; };
@@ -174,7 +174,7 @@ function setOn(v) {
 // the film's last frame, rendered at twice the resolution: laid over the video once it rests on the final sky, so the stars stay sharp
 let hd = null, hdOk = false;
 function hdCheck() { if (PORT || !(video.duration > 70)) { if (hd) hd.classList.remove('on'); return; } const f = video.currentTime * FPS;
-  if (!hd && f >= FROM - 400) { hd = new Image(); hd.className = 'sk-hd'; hd.alt = ''; hd.decoding = 'async'; hd.onload = () => { hdOk = true; check(); }; hd.src = '/test/portfolio/sky-hd.jpg'; film.appendChild(hd); }
+  if (!hd && f >= FROM - 400) { hd = new Image(); hd.className = 'sk-hd'; hd.alt = ''; hd.decoding = 'async'; hd.onload = () => { hdOk = true; check(); }; hd.src = BASE + 'sky-hd.jpg'; film.appendChild(hd); }
   if (hd) hd.classList.toggle('on', hdOk && !video.seeking && f >= FROM && ov.classList.contains('on')); }
 function check() { if (video.duration) { pickFilm(); hdCheck(); } setOn(ov.classList.contains('on') && scroller.classList.contains('on') && !video.seeking && video.currentTime * FPS >= FROM && fits()); }
 (function wait(n) {
