@@ -353,7 +353,8 @@ function boot(n) {
       if (old) { const u = (now - old.leaving) / (old.night ? 900 : 450); if (u >= 1) old = null; else paint(old, (1 - u) * sky, (old.night ? 40 : 16) * ease(u)); }
       const keep = cur && cur.coda ? 1 - clamp((t - (SONG_LEN - 7)) / 5) : sky; // the last line fades with the outro instead
       // short landscape phones: the low-left sky sits under the film's buttons there, so the bar writes the line instead
-      const inBar = !!(cur && cur.coda && !f0().portrait && H < 520);
+      const ff = cur && cur.coda ? f0() : null; // upright phones with the portrait film (cover): the moon and the board fill the low sky, so the bar too
+      const inBar = !!(ff && (ff.portrait ? ff.fit === 'cover' : H < 520));
       document.documentElement.classList.toggle('rw-coda', inBar && keep > 0);
       if (cur && keep > 0 && !inBar) paint(cur, keep, 0);
       if (sparks.length) { // gold sparks shaken off by the birds
