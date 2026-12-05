@@ -4,8 +4,9 @@
 (() => {
 'use strict';
 const BASE = '/test/portfolio/rock/';
-const SONG = BASE + 'forty-eight-lights-walk-92.mp3', LYRICS = BASE + 'forty-eight-lights-walk.json';
-const DUR = 92.4;              // the film: 2773 frames at 30 fps; the song cut is the same length
+const SONG = BASE + 'forty-eight-lights-walk-92-outro.mp3', LYRICS = BASE + 'forty-eight-lights-walk.json';
+const DUR = 92.4;              // the film: 2773 frames at 30 fps; the song is locked to it this far
+const SONG_LEN = 109.96;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
 const SKY = 77;                // from here the lights fade so the real skill sky reads
 const BEAT = 60 / (80.25 * 1.03);
 const COLOURS = ['#ff2d75', '#2dc8ff', '#ffc62d', '#a23cff', '#2dffaa'];
@@ -62,11 +63,11 @@ function boot(n) {
   now.hidden = next.hidden = true;
   const row = document.createElement('div'); row.className = 'rl-line'; row.append(place, now);
   const words = document.createElement('div'); words.className = 'rl-words'; words.append(row, next);
-  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = '0:00 / 1:32';
+  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = '0:00 / 1:49';
   const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'rl-play';
   const stopB = document.createElement('button'); stopB.type = 'button'; stopB.className = 'rl-x'; stopB.textContent = '✕'; stopB.setAttribute('aria-label', 'Stop the song');
   const ctrl = document.createElement('div'); ctrl.className = 'rl-ctrl'; ctrl.append(clock, toggle, stopB);
-  const scrub = document.createElement('input'); scrub.type = 'range'; scrub.className = 'rl-scrub'; scrub.min = '0'; scrub.max = String(DUR); scrub.step = '0.1'; scrub.value = '0';
+  const scrub = document.createElement('input'); scrub.type = 'range'; scrub.className = 'rl-scrub'; scrub.min = '0'; scrub.max = String(SONG_LEN); scrub.step = '0.1'; scrub.value = '0';
   scrub.setAttribute('aria-label', 'Song and film position');
   box.append(scrub, chip, words, ctrl); ov.appendChild(box);
 
@@ -85,12 +86,16 @@ function boot(n) {
   // film position <-> time
   const maxTop = () => Math.max(1, scroller.scrollHeight - scroller.clientHeight);
   const filmT = () => Math.min(DUR, Math.max(0, scroller.scrollTop / maxTop() * DUR));
-  function setFilm(t) { const top = Math.round(t / DUR * maxTop()); expect = top; if (Math.abs(scroller.scrollTop - top) >= 1) scroller.scrollTop = top; }
+  function setFilm(t) { t = Math.min(DUR, t); const top = Math.round(t / DUR * maxTop()); expect = top; if (Math.abs(scroller.scrollTop - top) >= 1) scroller.scrollTop = top; }
   const play = () => { if (ctx && ctx.resume) ctx.resume(); const p = audio.play(); if (p && p.catch) p.catch(() => {}); };
 
   function setPlaying(v) {
     want = v; following = false; showPlaying();
-    if (v) { if (filmT() >= DUR - 0.3) setFilm(0); audio.currentTime = filmT(); play(); } else audio.pause();
+    if (!v) { audio.pause(); return; }
+    const atEnd = filmT() >= DUR - 0.3, cur = audio.currentTime || 0;
+    if (atEnd && cur >= DUR - 0.3 && cur < SONG_LEN - 0.5) { play(); return; } // paused in the outro: carry on from there
+    if (atEnd) setFilm(0);
+    audio.currentTime = filmT(); play();
   }
   function set(v) {
     if (v === on) return;
@@ -136,7 +141,8 @@ function boot(n) {
   new MutationObserver(() => { if (on && !hud.classList.contains('on')) set(false); }).observe(hud, { attributes: true, attributeFilter: ['class'] });
   // Escape: an open sky card closes first (sky.js swallows that one), otherwise Rock on stops before the film does
   addEventListener('keydown', e => { if (on && e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); set(false); } }, true);
-  audio.addEventListener('ended', () => { want = false; following = false; showPlaying(); });
+  // the outro has faded out: Rock on bows out by itself (button back to normal, bar slides away)
+  audio.addEventListener('ended', () => { want = false; following = false; showPlaying(); if (on) set(false); });
 
   function lyric(t) {
     if (!lines.length) return;
@@ -389,8 +395,8 @@ function boot(n) {
   }
   function draw(t) {
     if (!scrubbing) scrub.value = String(t);
-    scrub.style.setProperty('--v', `${(Math.min(1, t / DUR) * 100).toFixed(2)}%`);
-    clock.textContent = `${mmss(t)} / ${mmss(DUR)}`;
+    scrub.style.setProperty('--v', `${(Math.min(1, t / SONG_LEN) * 100).toFixed(2)}%`);
+    clock.textContent = `${mmss(t)} / ${mmss(SONG_LEN)}`;
   }
 
   let last = 0;
@@ -400,8 +406,13 @@ function boot(n) {
     const playing = !audio.paused;
     // the song drives the film while it plays; after the user moved the film, it follows them and pauses when they stop
     if (want && playing) setFilm(audio.currentTime);
-    else if (following && playing && performance.now() - lastMove > 300) { audio.pause(); following = false; }
-    const t = playing ? audio.currentTime : filmT();
+    else if (following && playing && performance.now() - lastMove > 300) {
+      // the film stopped moving: the song pauses with it, except at the film's end, where its outro plays on
+      if (audio.currentTime >= DUR - 0.15) { want = true; showPlaying(); } else audio.pause();
+      following = false;
+    }
+    const outro = audio.currentTime > DUR && filmT() >= DUR - 0.3;
+    const t = playing || outro ? audio.currentTime : filmT();
     lyric(t); draw(t); inFilm.draw(t, ms); if (flock.length) flyTick(ms); else inFilm.setBirds([]);
     // bass from the song
     if (analyser && playing) {
@@ -415,7 +426,7 @@ function boot(n) {
     // lights fade out from 77 s so the painted sky (and the stars you can touch) read; a soft bass glow stays at the edges
     const k = on ? 1 - Math.min(1, Math.max(0, (t - SKY) / 3)) : 0;
     fx.style.setProperty('--k', k.toFixed(3)); fx.style.setProperty('--pulse', glow.toFixed(3));
-    fx.style.setProperty('--flash', (flash * 0.55 * k).toFixed(3)); fx.style.setProperty('--edge', on ? (0.35 + 0.65 * (1 - k)).toFixed(3) : '0');
+    fx.style.setProperty('--flash', (flash * 0.55 * k).toFixed(3)); fx.style.setProperty('--edge', on ? ((0.35 + 0.65 * (1 - k)) * (1 - Math.min(1, Math.max(0, (t - DUR) / (SONG_LEN - DUR))))).toFixed(3) : '0'); // the edge glow fades with the outro
     if (!reduce) {
       const time = ms / 1000;
       beams.forEach((b, i) => {
