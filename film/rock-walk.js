@@ -1,13 +1,13 @@
-// Walk film "Rock on": Forty-Eight Lights, cut to the 92.4 s walk film, locked to it (song time = film time).
+// Walk film "Rock on": Forty-Eight Lights, cut to the 78 s walk film, locked to it (song time = film time).
 // Concert lights go over the pre-rendered film as a layer; the lyrics bar is the homepage's Rock on bar.
 // Plain script, no build step; like sky.js it only reads intro.js's DOM (.pi-ov, .pi-scroll, .pi-hud, .pi-chips, .pi-snd).
 (() => {
 'use strict';
 const BASE = '/film/rock/';
-const SONG = BASE + 'forty-eight-lights-walk-92-outro.mp3', LYRICS = BASE + 'forty-eight-lights-walk.json';
-const DUR = 92.4;              // the film: 2773 frames at 30 fps; the song is locked to it this far
-const SONG_LEN = 109.96;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
-const SKY = 77;                // from here the lights fade so the real skill sky reads
+const SONG = BASE + 'forty-eight-lights-walk-76-outro.mp3', LYRICS = BASE + 'forty-eight-lights-walk-76.json';
+const DUR = 78.0;              // the film: 2340 frames at 30 fps; the song is locked to it this far
+const SONG_LEN = 99.29;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
+const SKY = 66.8;              // from here the lights fade so the real skill sky reads
 const BEAT = 60 / (80.25 * 1.03);
 const COLOURS = ['#ff2d75', '#2dc8ff', '#ffc62d', '#a23cff', '#2dffaa'];
 const PLACES = { manipal: 'Manipal', 'vision-lab': 'Vision Lab', 'learning-tower': 'Learning Tower', gmng: 'GMNG', 'xy-ads': 'XY Ads', library: 'The Library',
@@ -63,7 +63,7 @@ function boot(n) {
   now.hidden = next.hidden = true;
   const row = document.createElement('div'); row.className = 'rl-line'; row.append(place, now);
   const words = document.createElement('div'); words.className = 'rl-words'; words.append(row, next);
-  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = '0:00 / 1:49';
+  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = '0:00 / 1:39';
   const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'rl-play';
   const stopB = document.createElement('button'); stopB.type = 'button'; stopB.className = 'rl-x'; stopB.textContent = '✕'; stopB.setAttribute('aria-label', 'Stop the song');
   const ctrl = document.createElement('div'); ctrl.className = 'rl-ctrl'; ctrl.append(clock, toggle, stopB);
@@ -167,17 +167,17 @@ function boot(n) {
     fx.after(cv);
     const g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1;
     // Caveat (SIL Open Font License), self-hosted under its own name so the film's other Caveat text is left as it is
-    const FONT = '"RW Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive', NIGHT = 76.5;
+    const FONT = '"RW Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive', NIGHT = 66.5;
     let fontReady = false, fontP = null;
     const loadFont = () => fontP || (fontP = (window.FontFace ? new FontFace('RW Caveat', `url(${BASE}caveat-700-latin.woff2)`, { weight: '700' }).load()
       .then(ff => { document.fonts.add(ff); fontReady = true; }) : Promise.reject()).catch(() => {}));
     // where each line sits: top-left x, y and the widest it may be, as fractions of the 16:9 film frame
     // (clear sky picked from the film's frames, then checked line by line on a contact sheet)
     const SPOTS = {
-      0.1: [.09, .06, .34], 6.07: [.06, .06, .34], 8.75: [.04, .06, .45], 13.76: [.13, .08, .45], 18.17: [.12, .06, .38], 21.54: [.19, .06, .60],
-      24.51: [.45, .06, .51], 27.29: [.52, .08, .44], 30.44: [.39, .06, .34], 33.04: [.04, .06, .60], 35.83: [.32, .06, .59], 39.27: [.20, .06, .34],
-      41.76: [.17, .11, .39], 44.75: [.50, .19, .46], 47.7: [.45, .06, .50], 50.81: [.45, .07, .38], 53.85: [.45, .06, .50], 56.28: [.38, .06, .59],
-      59.21: [.42, .06, .54], 62.15: [.47, .06, .47], 65.16: [.03, .06, .44], 67.78: [.03, .32, .53], 70.73: [.03, .06, .40], 73.6: [.03, .06, .53],
+      0.1: [.09, .06, .34], 4.62: [.06, .06, .34], 7.3: [.04, .06, .45], 12.31: [.13, .08, .45], 16.71: [.12, .06, .38], 20.09: [.19, .06, .60],
+      23.06: [.45, .06, .51], 26.08: [.39, .06, .34], 28.69: [.17, .11, .39], 31.68: [.50, .19, .46], 34.85: [.45, .07, .38], 40.35: [.38, .06, .59],
+      43.69: [.45, .06, .50], 49.06: [.42, .06, .54], 51.98: [.47, .06, .47], 54.99: [.03, .06, .44], 57.61: [.03, .06, .40], 60.57: [.03, .06, .38],
+      63.44: [.03, .06, .53],
     };
     const STAR_SPOT = [.12, .1, .76];
     // portrait phones: one spot for every line until a portrait table exists (same [x, y, w] fractions of the visible frame)
@@ -344,7 +344,7 @@ function boot(n) {
         const f = frame(), b = birdTrack.get(Math.round(t * 30)) || [];
         birds = b.map(([, x, y, s]) => ({ x: f.x + x * f.w, y: f.y + y * f.h, s: s * f.w }));
       }
-      const now = performance.now(), sky = 1 - clamp((t - 88.4) / 0.9); // gone before the stars you can touch light up (89.4 s)
+      const now = performance.now(), sky = 1 - clamp((t - 75.1) / 0.9); // gone before the stars you can touch light up (76.0 s, frame 2280)
       const paint = (c, fade, lift) => (c.night ? drawNight(c, t, fade, lift, ms) : drawVerse(c, t, fade, lift));
       if (old) { const u = (now - old.leaving) / (old.night ? 900 : 450); if (u >= 1) old = null; else paint(old, (1 - u) * sky, (old.night ? 40 : 16) * ease(u)); }
       if (cur && sky > 0) paint(cur, sky, 0);
@@ -423,7 +423,7 @@ function boot(n) {
     const chorus = shown >= 0 && lines[shown] && lines[shown].focus === 'chorus';
     const glow = Math.min(1, chorus ? pulse * 1.8 : pulse);
     flash = Math.max(0, flash - dt / 0.12);
-    // lights fade out from 77 s so the painted sky (and the stars you can touch) read; a soft bass glow stays at the edges
+    // lights fade out from 66.8 s so the painted sky (and the stars you can touch) read; a soft bass glow stays at the edges
     const k = on ? 1 - Math.min(1, Math.max(0, (t - SKY) / 3)) : 0;
     fx.style.setProperty('--k', k.toFixed(3)); fx.style.setProperty('--pulse', glow.toFixed(3));
     fx.style.setProperty('--flash', (flash * 0.55 * k).toFixed(3)); fx.style.setProperty('--edge', on ? ((0.35 + 0.65 * (1 - k)) * (1 - Math.min(1, Math.max(0, (t - DUR) / (SONG_LEN - DUR))))).toFixed(3) : '0'); // the edge glow fades with the outro
