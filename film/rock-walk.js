@@ -180,6 +180,9 @@ function boot(n) {
       63.44: [.03, .06, .53],
     };
     const STAR_SPOT = [.12, .1, .76];
+    // the last line is sung as the stars become touchable: it is written small in the clear sky low on the left, under
+    // the AI constellation and beside the moon, and stays through the outro (the layer never takes a tap)
+    const CODA_SPOT = [.05, .80, .34];
     // portrait phones: one spot for every line until a portrait table exists (same [x, y, w] fractions of the visible frame)
     const PORTRAIT = null;
     let cur = null, old = null, curArgs = null, birds = [], sparks = [], birdTrack = null;
@@ -204,8 +207,8 @@ function boot(n) {
       }).catch(() => {});
     }
     function layout(i, line, next) {
-      const f = frame(), night = line.t >= NIGHT, n = line.text.trim().split(/\s+/).length;
-      let spot = night ? STAR_SPOT : SPOTS[line.t] || [.1, .06, .5], area = { x: f.x, y: f.y, w: f.w, h: f.h };
+      const f = frame(), coda = line.t >= DUR - 3, night = line.t >= NIGHT && !coda, n = line.text.trim().split(/\s+/).length;
+      let spot = night ? STAR_SPOT : coda ? CODA_SPOT : SPOTS[line.t] || [.1, .06, .5], area = { x: f.x, y: f.y, w: f.w, h: f.h };
       let px = f.h * (night ? 0.062 : 0.042);
       let ink = 'light';
       if (f.portrait && f.fit === 'contain' && !night && H - (f.y + f.h) > 150) {
@@ -215,7 +218,7 @@ function boot(n) {
         px = Math.min(30, W * 0.075);
       } else if (f.portrait || f.vw < f.w * 0.8) { // the sides of the frame are cut off: centre the line in the top of what you can see
         area = { x: f.vx, y: f.vy, w: f.vw, h: f.vh };
-        spot = PORTRAIT ? PORTRAIT[line.t] || [.06, .05, .88] : [.06, .05, .88];
+        spot = coda ? [.06, .78, .88] : PORTRAIT ? PORTRAIT[line.t] || [.06, .05, .88] : [.06, .05, .88];
         px = Math.min(f.vw * (night ? 0.075 : 0.062), f.vh * 0.06);
       }
       px = Math.round(Math.max(night ? 22 : 18, Math.min(night ? 72 : 52, px)));
@@ -236,8 +239,9 @@ function boot(n) {
       const end = next ? next.t : DUR, times = line.w && line.w.length === words.length ? line.w : words.map((_, k) => line.t + (k / words.length) * (end - line.t) * 0.75);
       words.forEach((w, k) => { w.at = times[k]; });
       const box = { x: Math.min(...words.map(w => w.x)), y: top, r: Math.max(...words.map(w => w.x + w.ww)), b: top + L.rows.length * lh + px * 0.3 };
-      return { t0: line.t, end, words, px, night, box, ink, drift: -drift, leaving: 0 };
+      return { t0: line.t, end, words, px, night, coda, box, ink, drift: coda ? 0 : -drift, leaving: 0 };
     }
+    const f0 = () => frame();
     function wrap(text, px, maxW) {
       g.font = `700 ${px}px ${FONT}`;
       const sp = g.measureText(' ').width, rows = [[]]; let wNow = 0;
@@ -347,7 +351,11 @@ function boot(n) {
       const now = performance.now(), sky = 1 - clamp((t - 75.1) / 0.9); // gone before the stars you can touch light up (76.0 s, frame 2280)
       const paint = (c, fade, lift) => (c.night ? drawNight(c, t, fade, lift, ms) : drawVerse(c, t, fade, lift));
       if (old) { const u = (now - old.leaving) / (old.night ? 900 : 450); if (u >= 1) old = null; else paint(old, (1 - u) * sky, (old.night ? 40 : 16) * ease(u)); }
-      if (cur && sky > 0) paint(cur, sky, 0);
+      const keep = cur && cur.coda ? 1 - clamp((t - (SONG_LEN - 7)) / 5) : sky; // the last line fades with the outro instead
+      // short landscape phones: the low-left sky sits under the film's buttons there, so the bar writes the line instead
+      const inBar = !!(cur && cur.coda && !f0().portrait && H < 520);
+      document.documentElement.classList.toggle('rw-coda', inBar && keep > 0);
+      if (cur && keep > 0 && !inBar) paint(cur, keep, 0);
       if (sparks.length) { // gold sparks shaken off by the birds
         g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#ffd27a';
         sparks = sparks.filter(s => { const a = (now - s.t) / 700; if (a >= 1) return false;
@@ -355,7 +363,7 @@ function boot(n) {
         g.restore();
       }
     }
-    function clear() { cur = old = null; curArgs = null; birds = []; sparks = []; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); }
+    function clear() { document.documentElement.classList.remove('rw-coda'); cur = old = null; curArgs = null; birds = []; sparks = []; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); }
     return { setLine, draw, clear, useBirds, setBirds(b) { if (!birdTrack) birds = b; }, box: () => (cur ? { ...cur.box, px: cur.px, night: cur.night } : null), hasTrack: () => !!birdTrack };
   })();
   // ---------- paper birds fly through the line in the air: one per line, three on a chorus line ----------
