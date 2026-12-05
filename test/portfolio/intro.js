@@ -64,10 +64,10 @@ html.pi-lock,html.pi-lock body{overscroll-behavior:none}
 @media (pointer:coarse){.pi-hold{display:flex}.pi-hint{white-space:nowrap;font-size:24px;padding:10px 20px}}
 @media (orientation:portrait){html:not(.pi-por) .pi-film video{object-fit:contain;object-position:50% 34%}}
 /* portrait phones with the 9:16 film: no "turn sideways" tip, a lighter caption over the full-screen picture */
-html.pi-por .pi-cap .pi-tip{display:none}
-html.pi-por .pi-hud{padding-top:56px;background:linear-gradient(to top,rgba(243,239,230,.94) 0,rgba(243,239,230,.8) 60%,rgba(243,239,230,0))}
-html.pi-por .pi-cap span.pi-cs{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-html.pi-por .pi-cap.open span.pi-cs{display:block}
+/* (5 Dec, Manu) no chapter title or narration over the picture: the film tells it. Chips stay. */
+.pi-cap{visibility:hidden}
+@media (max-width:600px){.pi-cap{display:none}}
+html.pi-por .pi-hud{padding-top:28px;background:linear-gradient(to top,rgba(243,239,230,.85),rgba(243,239,230,0))}
 html.pi-por .pi-hint{top:46%}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -424,8 +424,6 @@ function play() { const max = scroller.scrollHeight - scroller.clientHeight; if 
 pb.addEventListener('click', () => (playing ? stop() : play()));
 $('.pi-top').addEventListener('click', () => { stop(); scroller.scrollTop = 0; });
 $('.pi-back').addEventListener('click', leave);
-// portrait film: the chapter text shows two lines over the picture; tap it to read the rest
-cs.addEventListener('click', () => { if (POR) cs.parentElement.classList.toggle('open'); });
 const sb = $('.pi-snd'); function sndBtn(v) { sb.textContent = v ? 'Sound on' : 'Sound off'; sb.setAttribute('aria-pressed', String(v)); }
 sb.addEventListener('click', () => { Snd.setOn(!Snd.on); sndBtn(Snd.on); });
 ['wheel', 'touchstart'].forEach(e => scroller.addEventListener(e, () => { if (playing) stop(); }, { passive: true }));
