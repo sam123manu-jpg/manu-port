@@ -68,7 +68,13 @@ html.pi-lock,html.pi-lock body{overscroll-behavior:none}
 /* (5 Dec, Manu) no chapter title or narration over the picture: the film tells it. Chips stay. */
 .pi-cap{visibility:hidden}
 @media (max-width:600px){.pi-cap{display:none}}
-html.pi-por .pi-hud{padding-top:28px;background:linear-gradient(to top,rgba(243,239,230,.85),rgba(243,239,230,0))}
+html.pi-por .pi-hud{padding-top:28px}
+/* no cream wash over the film: the chips and hold buttons carry their own backgrounds */
+.pi-ov .pi-hud{background:none}
+/* phones: the chips stay on one row (Back to site reads "Back") */
+@media (max-width:600px){.pi-ov .pi-hud{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .pi-chips{flex-wrap:nowrap;gap:5px}.pi-chips button{font-size:13px;padding:8px 10px;white-space:nowrap;flex:0 1 auto}}
+@media (max-width:380px){.pi-chips{gap:4px}.pi-chips button{font-size:12.5px;padding:8px 7px}.pi-chips .rw-btn{padding-inline:10px}}
 html.pi-por .pi-hint{top:46%}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -430,6 +436,7 @@ function play() { const max = scroller.scrollHeight - scroller.clientHeight; if 
 pb.addEventListener('click', () => (playing ? stop() : play()));
 $('.pi-top').addEventListener('click', () => { stop(); scroller.scrollTop = 0; });
 $('.pi-back').addEventListener('click', leave);
+{ const bk = $('.pi-back'), mq = matchMedia('(max-width:600px)'), fit = () => { bk.textContent = mq.matches ? '← Back' : 'Back to site'; }; bk.setAttribute('aria-label', 'Back to site'); fit(); mq.addEventListener?.('change', fit); }
 const sb = $('.pi-snd'); function sndBtn(v) { sb.textContent = v ? 'Sound on' : 'Sound off'; sb.setAttribute('aria-pressed', String(v)); }
 sb.addEventListener('click', () => { Snd.setOn(!Snd.on); sndBtn(Snd.on); });
 ['wheel', 'touchstart'].forEach(e => scroller.addEventListener(e, () => { if (playing) stop(); }, { passive: true }));
