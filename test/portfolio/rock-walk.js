@@ -49,7 +49,7 @@ function boot(n) {
     } catch (e) { ctx = null; analyser = null; }
   }
   let lines = [];
-  fetch(LYRICS).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.lines) lines = j.lines; }).catch(() => {});
+  fetch(LYRICS).then(r => (r.ok ? r.json() : null)).then(j => { if (j && j.lines) lines = j.lines; if (j && j.birds) inFilm.useBirds(j.birds); }).catch(() => {});
 
   // ---------- the lyrics bar (same parts as the homepage's) ----------
   const box = document.createElement('div'); box.className = 'rw-lyrics'; box.hidden = true;
@@ -58,7 +58,7 @@ function boot(n) {
   chip.innerHTML = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rl-title"><small>Original song · written for this walk</small><b>Forty-Eight Lights</b></span>';
   chip.querySelector('.rl-title').title = CREDIT; chip.setAttribute('aria-label', 'Stop the song');
   const place = document.createElement('span'); place.className = 'rl-place'; place.hidden = true;
-  const now = document.createElement('p'); now.className = 'rl-now'; const next = document.createElement('p'); next.className = 'rl-next';
+  const now = document.createElement('p'); now.className = 'rl-now'; now.setAttribute('aria-live', 'polite'); const next = document.createElement('p'); next.className = 'rl-next';
   now.hidden = next.hidden = true;
   const row = document.createElement('div'); row.className = 'rl-line'; row.append(place, now);
   const words = document.createElement('div'); words.className = 'rl-words'; words.append(row, next);
@@ -106,7 +106,7 @@ function boot(n) {
     } else {
       want = false; audio.pause(); showPlaying();
       document.documentElement.classList.remove('rw-bar'); fx.classList.remove('on');
-      flock.splice(0).forEach(b => b.el.remove());
+      flock.splice(0).forEach(b => b.el.remove()); inFilm.clear();
       if (sndWasOn && snd && snd.getAttribute('aria-pressed') !== 'true' && hud.classList.contains('on')) snd.click();
       sndWasOn = null;
       setTimeout(() => { if (!on) { box.hidden = true; cancelAnimationFrame(raf); raf = 0; } }, 500);
@@ -143,82 +143,249 @@ function boot(n) {
     let i = -1; while (i + 1 < lines.length && lines[i + 1].t <= t) i++;
     if (i !== shown) {
       shown = i;
-      setLine(i >= 0 ? lines[i].text : ''); next.textContent = (lines[i + 1] && lines[i + 1].text) || '';
+      now.textContent = i >= 0 ? lines[i].text : ''; inFilm.setLine(i, i >= 0 ? lines[i] : null, lines[i + 1]); next.textContent = (lines[i + 1] && lines[i + 1].text) || '';
       now.hidden = !now.textContent; next.hidden = !next.textContent;
-      now.classList.remove('in'); void now.offsetWidth; now.classList.add('in');
       const f = i >= 0 ? lines[i].focus : null, name = f && PLACES[f];
       place.hidden = !name; if (name && place.textContent !== '📍 ' + name) { place.textContent = '📍 ' + name; place.classList.remove('in'); void place.offsetWidth; place.classList.add('in'); }
       if (f === 'chorus' && !reduce && !audio.paused) flash = 1;
       if (i >= 0 && !reduce && !audio.paused && !scrubbing) setTimeout(() => fly(f === "chorus" ? 3 : 1), 300);
     }
-    if (i >= 0) {
-      const end = lines[i + 1] ? lines[i + 1].t : DUR;
-      const p = Math.min(1, Math.max(0, (t - lines[i].t) / Math.max(0.5, (end - lines[i].t) * 0.85)));
-      now.style.setProperty('--p', `${(p * 100).toFixed(1)}%`);
-      sing(p);
+  }
+
+  // ---------- lyrics inside the film ----------
+  // Verses are lettered by hand in a clear patch of sky beside the walker, word by word as they are sung (upcoming words
+  // wait faintly). The night chorus (76.9 s on) gathers out of stars. Paper birds fly through each line; letters they
+  // pass lift and glow gold. Drawn on one canvas over the video, under the film's buttons, the bar and the sky's stars.
+  const inFilm = (() => {
+    const cv = document.createElement('canvas'); cv.className = 'rw-sing'; cv.setAttribute('aria-hidden', 'true');
+    fx.after(cv);
+    const g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1;
+    // Caveat (SIL Open Font License), self-hosted under its own name so the film's other Caveat text is left as it is
+    const FONT = '"RW Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive', NIGHT = 76.5;
+    let fontReady = false, fontP = null;
+    const loadFont = () => fontP || (fontP = (window.FontFace ? new FontFace('RW Caveat', `url(${BASE}caveat-700-latin.woff2)`, { weight: '700' }).load()
+      .then(ff => { document.fonts.add(ff); fontReady = true; }) : Promise.reject()).catch(() => {}));
+    // where each line sits: top-left x, y and the widest it may be, as fractions of the 16:9 film frame
+    // (clear sky picked from the film's frames, then checked line by line on a contact sheet)
+    const SPOTS = {
+      0.1: [.09, .06, .34], 6.07: [.06, .06, .34], 8.75: [.04, .06, .45], 13.76: [.13, .08, .45], 18.17: [.12, .06, .38], 21.54: [.19, .06, .60],
+      24.51: [.45, .06, .51], 27.29: [.52, .08, .44], 30.44: [.39, .06, .34], 33.04: [.04, .06, .60], 35.83: [.32, .06, .59], 39.27: [.20, .06, .34],
+      41.76: [.17, .11, .39], 44.75: [.50, .19, .46], 47.7: [.45, .06, .50], 50.81: [.45, .07, .38], 53.85: [.45, .06, .50], 56.28: [.38, .06, .59],
+      59.21: [.42, .06, .54], 62.15: [.47, .06, .47], 65.16: [.03, .06, .44], 67.78: [.03, .32, .53], 70.73: [.03, .06, .40], 73.6: [.03, .06, .53],
+    };
+    const STAR_SPOT = [.12, .1, .76];
+    // portrait phones: one spot for every line until a portrait table exists (same [x, y, w] fractions of the visible frame)
+    const PORTRAIT = null;
+    let cur = null, old = null, curArgs = null, birds = [], sparks = [], birdTrack = null;
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); if (cur) relayout(); }
+    addEventListener('resize', size); size();
+    // where the film is drawn on screen (cover, or contain on portrait phones), and the part of it you can see
+    function frame() {
+      const v = film.querySelector('video'), vw = (v && v.videoWidth) || 1280, vh = (v && v.videoHeight) || 720;
+      const cs = v ? getComputedStyle(v) : null, fit = cs ? cs.objectFit : 'cover';
+      const s = fit === 'contain' ? Math.min(W / vw, H / vh) : Math.max(W / vw, H / vh), w = vw * s, h = vh * s;
+      const pos = cs ? cs.objectPosition.split(' ') : [], py = pos[1] && /%$/.test(pos[1]) ? parseFloat(pos[1]) / 100 : 0.5;
+      const f = { x: (W - w) / 2, y: (H - h) * py, w, h };
+      f.vx = Math.max(0, f.x); f.vy = Math.max(0, f.y); f.vw = Math.min(W, f.x + w) - f.vx; f.vh = Math.min(H, f.y + h) - f.vy;
+      f.portrait = W < H || document.documentElement.classList.contains('pi-por'); f.fit = fit;
+      return f;
     }
-  }
-  // ---------- paper birds fly through the words: each new line, one folded bird (three on a chorus) crosses it ----------
-  // The line is split into letters; a letter lifts, tilts and glows as a bird passes over it, then settles back.
-  let chars = [], sungN = -1;
-  function setLine(text) {
-    now.textContent = ''; chars = []; sungN = -1;
-    if (reduce) { now.textContent = text; now.classList.remove('split'); return; }
-    now.classList.add('split');
-    text.split(/(\s+)/).forEach(w => {
-      if (!w) return;
-      if (/^\s+$/.test(w)) { now.append(w); return; }
-      const word = document.createElement('span'); word.className = 'rw-w';
-      for (const ch of w) { const c = document.createElement('span'); c.className = 'rw-c'; c.textContent = ch; word.append(c); chars.push(c); }
-      now.append(word);
-    });
-  }
-  function sing(p) {
-    if (!chars.length) return;
-    const n = Math.round(p * chars.length); if (n === sungN) return;
-    chars.forEach((c, k) => c.classList.toggle('sung', k < n)); sungN = n;
-  }
+    // the film thread's frame-by-frame bird positions, when the lyrics file points at them
+    function useBirds(file) {
+      fetch(BASE + file).then(r => (r.ok ? r.text() : '')).then(txt => {
+        const m = new Map(); txt.split('\n').forEach(s => { try { const o = JSON.parse(s); if (o && o.b) m.set(o.f, o.b); } catch (e) {} });
+        if (m.size) birdTrack = m;
+      }).catch(() => {});
+    }
+    function layout(i, line, next) {
+      const f = frame(), night = line.t >= NIGHT, n = line.text.trim().split(/\s+/).length;
+      let spot = night ? STAR_SPOT : SPOTS[line.t] || [.1, .06, .5], area = { x: f.x, y: f.y, w: f.w, h: f.h };
+      let px = f.h * (night ? 0.062 : 0.042);
+      let ink = 'light';
+      if (f.portrait && f.fit === 'contain' && !night && H - (f.y + f.h) > 150) {
+        // portrait phone with the landscape film: the film is a strip across the screen, so the verse is written
+        // underneath it in ink on the paper, like a caption under a photo (the night lines still form in its sky)
+        area = { x: 0, y: f.y + f.h, w: W, h: H - (f.y + f.h) }; spot = [.07, .07, .86]; ink = 'dark';
+        px = Math.min(30, W * 0.075);
+      } else if (f.portrait || f.vw < f.w * 0.8) { // the sides of the frame are cut off: centre the line in the top of what you can see
+        area = { x: f.vx, y: f.vy, w: f.vw, h: f.vh };
+        spot = PORTRAIT ? PORTRAIT[line.t] || [.06, .05, .88] : [.06, .05, .88];
+        px = Math.min(f.vw * (night ? 0.075 : 0.062), f.vh * 0.06);
+      }
+      px = Math.round(Math.max(night ? 22 : 18, Math.min(night ? 72 : 52, px)));
+      const maxW = area.w * spot[2], text = line.text.replace(/[,.;:]+$/, '').replace(/\.\.\.$/, '…');
+      let L; for (;;) { L = wrap(text, px, maxW); if (L.rows.length <= (ink === 'dark' ? 3 : 2) || px <= 18) break; px -= 2; }
+      const lh = px * 1.02, words = [], drift = f.portrait ? 0 : 0.022 * f.w, m = Math.max(14, W * 0.02);
+      const blockW = Math.max(...L.rows.map(r => r.reduce((a, b) => a + b.ww, 0) + L.sp * (r.length - 1)));
+      const centred = f.portrait || night;
+      // keep the whole line (and its drift) inside what you can see, never under the screen edge
+      let left = area.x + area.w * spot[0]; if (centred) left += (maxW - blockW) / 2;
+      left = Math.min(Math.max(left, f.vx + m + drift), f.vx + f.vw - m - blockW);
+      const top = Math.max(f.vy + m * 0.6, area.y + area.h * spot[1]);
+      L.rows.forEach((r, ri) => {
+        const rw = r.reduce((a, b) => a + b.ww, 0) + L.sp * (r.length - 1);
+        let x = centred ? left + (blockW - rw) / 2 : left;
+        r.forEach(o => { words.push({ ...o, x, y: top + px * 0.95 + ri * lh, tilt: (((i * 7 + words.length * 13) % 9) - 4) * 0.008 }); x += o.ww + L.sp; });
+      });
+      const end = next ? next.t : DUR, times = line.w && line.w.length === words.length ? line.w : words.map((_, k) => line.t + (k / words.length) * (end - line.t) * 0.75);
+      words.forEach((w, k) => { w.at = times[k]; });
+      const box = { x: Math.min(...words.map(w => w.x)), y: top, r: Math.max(...words.map(w => w.x + w.ww)), b: top + L.rows.length * lh + px * 0.3 };
+      return { t0: line.t, end, words, px, night, box, ink, drift: -drift, leaving: 0 };
+    }
+    function wrap(text, px, maxW) {
+      g.font = `700 ${px}px ${FONT}`;
+      const sp = g.measureText(' ').width, rows = [[]]; let wNow = 0;
+      text.split(/\s+/).forEach(w => {
+        const ww = g.measureText(w).width; if (wNow && wNow + sp + ww > maxW) { rows.push([]); wNow = 0; }
+        const letters = []; let dx = 0; for (const ch of w) { const cw = g.measureText(ch).width; letters.push({ ch, dx, cw }); dx += cw; }
+        rows[rows.length - 1].push({ w, ww, letters }); wNow += (wNow ? sp : 0) + ww;
+      });
+      return { rows, sp };
+    }
+    function relayout() { if (curArgs) { const keep = cur; cur = layout(...curArgs); if (keep && keep.stars && cur.night && !reduce) makeStars(cur); } }
+    function setLine(i, line, next) {
+      if (cur) { cur.leaving = performance.now(); old = cur; }
+      cur = null; curArgs = null; sparks = []; if (!line) return;
+      curArgs = [i, line, next]; cur = layout(i, line, next);
+      if (cur.night && !reduce) makeStars(cur);
+      if (!fontReady) loadFont().then(() => { if (fontReady && curArgs && curArgs[1] === line) relayout(); });
+    }
+    // sample the line's letters into dots; each starts as a star somewhere in the sky and flies home
+    function makeStars(c) {
+      const pad = c.px, x0 = c.box.x - pad, y0 = c.box.y - pad * 0.3, w = Math.ceil(c.box.r - c.box.x + 2 * pad), h = Math.ceil(c.box.b - c.box.y + pad);
+      const o = document.createElement('canvas'); o.width = w; o.height = h; const oc = o.getContext('2d');
+      oc.font = `700 ${c.px}px ${FONT}`; oc.fillStyle = '#fff'; c.words.forEach(wd => oc.fillText(wd.w, wd.x - x0, wd.y - y0));
+      const d = oc.getImageData(0, 0, w, h).data; let pts = [];
+      const step = Math.max(2, Math.round(c.px / 22));
+      for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 140) pts.push([x0 + x, y0 + y]);
+      const cap = W < 700 ? 1400 : 2200; if (pts.length > cap) { const k = pts.length / cap; pts = pts.filter((_, j) => Math.floor(j / k) !== Math.floor((j - 1) / k)); }
+      const f = frame();
+      c.stars = pts.map(([x, y]) => {
+        const wi = c.words.findIndex(wd => x >= wd.x - 2 && x <= wd.x + wd.ww + 2 && Math.abs(y - (wd.y - c.px * 0.35)) < c.px);
+        return { x, y, sx: f.vx + Math.random() * f.vw, sy: f.vy + Math.random() * f.vh * 0.6, delay: Math.random() * 0.6, tw: Math.random() * 6, r: 0.7 + Math.random() * 1.1, up: 30 + Math.random() * 90, wi };
+      });
+    }
+    const clamp = u => Math.min(1, Math.max(0, u)), ease = u => 1 - Math.pow(1 - clamp(u), 3);
+    // how much a letter at (x, y) is lifted by a passing bird
+    function liftAt(x, y, px) {
+      let k = 0;
+      for (const b of birds) { const r = Math.max(px * 0.9, b.s * 1.5), d = Math.hypot(x - b.x, (y - b.y) * 1.3); if (d < r) k = Math.max(k, 1 - d / r); }
+      return k;
+    }
+    function drawWord(w, c, alpha, dx, dy, sung) {
+      const k = birds.length ? Math.max(...w.letters.map(l => liftAt(w.x + dx + l.dx + l.cw / 2, w.y + dy - c.px * 0.35, c.px))) : 0;
+      g.lineJoin = 'round'; g.lineWidth = Math.max(3, c.px * 0.13);
+      const ink = c.ink === 'dark' ? (txt, x, y) => { g.globalAlpha = alpha; g.shadowBlur = 0; g.fillStyle = '#2a1f3d'; g.fillText(txt, x, y); } : (txt, x, y) => {
+        g.globalAlpha = alpha * (sung ? 0.75 : 0.5); g.shadowColor = 'rgba(20, 8, 44, 0.85)'; g.shadowBlur = c.px * 0.35; g.shadowOffsetY = 2;
+        g.strokeStyle = 'rgba(34, 16, 64, 0.62)'; g.strokeText(txt, x, y);
+        g.globalAlpha = alpha; g.shadowOffsetY = 0; g.shadowColor = sung ? 'rgba(255, 214, 150, 0.55)' : 'rgba(0, 0, 0, 0)'; g.shadowBlur = sung ? c.px * 0.3 : 0;
+        g.fillStyle = '#fffaf0'; g.fillText(txt, x, y);
+      };
+      if (k < 0.02) { g.save(); g.translate(w.x + dx, w.y + dy); g.rotate(w.tilt); ink(w.w, 0, 0); g.restore(); return; }
+      w.letters.forEach(l => { // a bird is near: letter by letter, so each can lift, tilt and catch the gold
+        const kk = liftAt(w.x + dx + l.dx + l.cw / 2, w.y + dy - c.px * 0.35, c.px);
+        g.save(); g.translate(w.x + dx + l.dx + l.cw / 2, w.y + dy - c.px * 0.45 * kk); g.rotate(w.tilt - 0.25 * kk); g.scale(1 + 0.22 * kk, 1 + 0.22 * kk);
+        if (kk > 0.05) { g.globalAlpha = alpha; g.lineWidth = Math.max(3, c.px * 0.13); g.strokeStyle = 'rgba(34, 16, 64, 0.62)'; g.strokeText(l.ch, -l.cw / 2, 0);
+          g.shadowColor = 'rgba(255, 200, 90, 0.95)'; g.shadowBlur = c.px * 0.5 * kk; g.fillStyle = kk > 0.4 ? '#ffe3a1' : '#fff3d6'; g.fillText(l.ch, -l.cw / 2, 0);
+          if (kk > 0.6 && sparks.length < 60 && Math.random() < 0.25) sparks.push({ x: w.x + dx + l.dx + l.cw / 2, y: w.y + dy - c.px * 0.8, vx: (Math.random() - 0.5) * 60, vy: -40 - Math.random() * 60, t: performance.now() });
+        } else ink(l.ch, -l.cw / 2, 0);
+        g.restore();
+      });
+    }
+    function drawVerse(c, t, fade, lift) {
+      const u = clamp((t - c.t0) / Math.max(1, c.end - c.t0)), dx = c.drift * u;
+      g.font = `700 ${c.px}px ${FONT}`;
+      c.words.forEach(w => {
+        const s = reduce ? (t >= w.at ? 1 : 0) : clamp((t - w.at) / 0.32), e = ease(s);
+        const intro = reduce ? 1 : ease((t - c.t0 + 0.05) / 0.35);  // the whole line fades in faintly first
+        if (e < 1) drawWord(w, c, fade * 0.35 * intro, dx, -lift, false);
+        if (e <= 0) return;
+        g.save(); g.beginPath(); g.rect(w.x + dx - c.px * 0.3, w.y - lift - c.px * 1.3, (w.ww + c.px * 0.6) * e, c.px * 2); g.clip(); // the brush runs across the word
+        drawWord(w, c, fade * Math.min(1, e * 1.3), dx, -lift + (1 - e) * 4, true); g.restore();
+      });
+    }
+    function drawNight(c, t, fade, lift, ms) {
+      const u = t - c.t0;
+      // a soft patch of deeper night behind the line, so it reads over the skill constellations painted in the film
+      const hx = (c.box.x + c.box.r) / 2, hy = (c.box.y + c.box.b) / 2 - lift, rx = (c.box.r - c.box.x) / 2 + c.px * 1.2, ry = (c.box.b - c.box.y) / 2 + c.px * 0.8;
+      g.save(); g.globalAlpha = fade * 0.7 * clamp(u / 0.8); g.translate(hx, hy); g.scale(rx / ry, 1);
+      const hg = g.createRadialGradient(0, 0, 0, 0, 0, ry); hg.addColorStop(0, 'rgba(14, 10, 40, 0.85)'); hg.addColorStop(0.6, 'rgba(14, 10, 40, 0.55)'); hg.addColorStop(1, 'rgba(14, 10, 40, 0)');
+      g.fillStyle = hg; g.beginPath(); g.arc(0, 0, ry, 0, 6.283); g.fill(); g.restore();
+      if (c.stars) {
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (const p of c.stars) {
+          const k = ease((u - p.delay) / 1.4), x = p.sx + (p.x - p.sx) * k, y = p.sy + (p.y - p.sy) * k - lift * p.up / 30;
+          const sung = p.wi >= 0 && t >= c.words[p.wi].at, tw = 0.65 + 0.35 * Math.sin(ms / 240 + p.tw);
+          g.globalAlpha = fade * (0.3 + 0.7 * k) * tw * (sung || k < 0.98 ? 1 : 0.55);
+          g.fillStyle = k > 0.97 ? (sung ? '#fff1cc' : '#d9e6ff') : '#cfe0ff';
+          g.beginPath(); g.arc(x, y, p.r * (sung && k > 0.97 ? 1.15 : 1) * (1 + (1 - k) * 0.5), 0, 6.283); g.fill();
+        }
+        g.restore();
+      }
+      // as each word is sung the lettering glows up behind its stars
+      g.save(); g.font = `700 ${c.px}px ${FONT}`;
+      c.words.forEach(w => {
+        const s = clamp((t - w.at) / 0.5) * (c.stars ? clamp((u - 1.1) / 0.5) : 1), base = c.stars ? 0 : 0.35 * clamp(u / 0.4);
+        const a = fade * Math.max(base, s * (c.stars ? 0.8 : 1)); if (a <= 0.01) return;
+        g.globalAlpha = a; g.shadowColor = '#ffcf70'; g.shadowBlur = c.px * 0.45; g.fillStyle = '#fff6e0'; g.fillText(w.w, w.x, w.y - lift);
+      });
+      g.restore();
+    }
+    function draw(t, ms) {
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      if (!on) return;
+      if (birdTrack && !reduce) { // birds from the film itself
+        const f = frame(), b = birdTrack.get(Math.round(t * 30)) || [];
+        birds = b.map(([, x, y, s]) => ({ x: f.x + x * f.w, y: f.y + y * f.h, s: s * f.w }));
+      }
+      const now = performance.now(), sky = 1 - clamp((t - 88.4) / 0.9); // gone before the stars you can touch light up (89.4 s)
+      const paint = (c, fade, lift) => (c.night ? drawNight(c, t, fade, lift, ms) : drawVerse(c, t, fade, lift));
+      if (old) { const u = (now - old.leaving) / (old.night ? 900 : 450); if (u >= 1) old = null; else paint(old, (1 - u) * sky, (old.night ? 40 : 16) * ease(u)); }
+      if (cur && sky > 0) paint(cur, sky, 0);
+      if (sparks.length) { // gold sparks shaken off by the birds
+        g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#ffd27a';
+        sparks = sparks.filter(s => { const a = (now - s.t) / 700; if (a >= 1) return false;
+          g.globalAlpha = (1 - a) * sky; g.beginPath(); g.arc(s.x + s.vx * a, s.y + s.vy * a + 30 * a * a, 1.6 * (1 - a) + 0.4, 0, 6.283); g.fill(); return true; });
+        g.restore();
+      }
+    }
+    function clear() { cur = old = null; curArgs = null; birds = []; sparks = []; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); }
+    return { setLine, draw, clear, useBirds, setBirds(b) { if (!birdTrack) birds = b; }, box: () => (cur ? { ...cur.box, px: cur.px, night: cur.night } : null), hasTrack: () => !!birdTrack };
+  })();
+  // ---------- paper birds fly through the line in the air: one per line, three on a chorus line ----------
+  // (until the film's own birds.jsonl exists; then the letters answer the painted birds instead)
   const BIRD = '<svg viewBox="0 0 40 28" aria-hidden="true"><path class="b-body" d="M2 17 L17 14 L30 16 L38 9 L33 18 L19 20 Z"/>'
     + '<path class="b-wing b-far" d="M14 15 L20 2 L24 15 Z"/><path class="b-wing" d="M15 16 L13 27 L25 17 Z"/></svg>';
   const flock = [];
   function fly(n) {
-    if (!chars.length || box.hidden) return;
-    const br = box.getBoundingClientRect(), a = chars[0].getBoundingClientRect(), z = chars[chars.length - 1].getBoundingClientRect();
+    const bx = inFilm.box(); if (!bx || box.hidden || inFilm.hasTrack()) return;
     const rtl = shown % 2 === 1; // alternate direction line by line
     for (let k = 0; k < n; k++) {
       const el = document.createElement('div'); el.className = 'rw-bird'; el.innerHTML = BIRD;
       el.style.setProperty('--tint', ['#fff7e8', '#ffd1e3', '#c9f1ff'][k % 3]);
       if (rtl) el.classList.add('rtl');
-      box.append(el);
-      const x0 = (rtl ? z.right + 70 : a.left - 70) - br.left, x1 = (rtl ? a.left - 90 : z.right + 90) - br.left;
-      const yMid = (a.top + z.bottom) / 2 - br.top;
-      flock.push({ el, x0, x1, yMid, t0: performance.now() + k * 260, dur: Math.max(1300, Math.abs(x1 - x0) / 0.42), seed: Math.random() * 6, k });
+      fx.after(el);
+      const x0 = rtl ? bx.r + 70 : bx.x - 70, x1 = rtl ? bx.x - 90 : bx.r + 90, rows = Math.max(1, Math.round((bx.b - bx.y) / bx.px));
+      const yMid = bx.y + bx.px * (0.55 + (k % rows));
+      flock.push({ el, x0, x1, yMid, t0: performance.now() + k * 260, dur: Math.max(1500, Math.abs(x1 - x0) / 0.42), seed: Math.random() * 6, k });
     }
   }
   function flyTick(ms) {
-    const br = box.getBoundingClientRect(), lift = new Map();
+    const pos = [];
     for (let j = flock.length - 1; j >= 0; j--) {
       const b = flock[j], u = (ms - b.t0) / b.dur;
       if (u < 0) { b.el.style.opacity = '0'; continue; }
       if (u >= 1) { b.el.remove(); flock.splice(j, 1); continue; }
-      const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; // ease in and out of the line
+      const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
       const x = b.x0 + (b.x1 - b.x0) * (0.15 * u + 0.85 * e);
-      // swoop: dip into the words in the middle, climb out of the bar at the end
-      const y = b.yMid - 6 + 9 * Math.sin(u * Math.PI * 2 + b.seed) * (1 - u) - 70 * Math.pow(Math.max(0, u - 0.7) / 0.3, 2) - b.k * 6;
+      // swoop: dip through the words in the middle, climb away at the end
+      const y = b.yMid - 6 + 10 * Math.sin(u * Math.PI * 2 + b.seed) * (1 - u) - 80 * Math.pow(Math.max(0, u - 0.7) / 0.3, 2) - b.k * 6;
       const tilt = -10 * Math.cos(u * Math.PI * 2 + b.seed) - 40 * Math.max(0, u - 0.7);
       b.el.style.opacity = String(Math.min(1, u * 8, (1 - u) * 6));
       b.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
-      chars.forEach(c => {
-        const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - br.left - x), dy = Math.abs(r.top + r.height / 2 - br.top - y);
-        if (dy > 34) return;
-        const kk = Math.max(0, 1 - d / 46) * (1 - dy / 34); if (kk > (lift.get(c) || 0)) lift.set(c, kk);
-      });
+      pos.push({ x, y, s: 30 });
     }
-    chars.forEach(c => {
-      const kk = lift.get(c) || 0;
-      if (kk > 0.01) { c.style.transform = `translateY(${(-9 * kk).toFixed(1)}px) rotate(${(-14 * kk).toFixed(1)}deg) scale(${(1 + 0.25 * kk).toFixed(2)})`; c.classList.add('lift'); }
-      else if (c.classList.contains('lift')) { c.style.transform = ''; c.classList.remove('lift'); }
-    });
+    inFilm.setBirds(pos);
   }
   function draw(t) {
     if (!scrubbing) scrub.value = String(t);
@@ -235,7 +402,7 @@ function boot(n) {
     if (want && playing) setFilm(audio.currentTime);
     else if (following && playing && performance.now() - lastMove > 300) { audio.pause(); following = false; }
     const t = playing ? audio.currentTime : filmT();
-    lyric(t); draw(t); if (flock.length) flyTick(ms);
+    lyric(t); draw(t); inFilm.draw(t, ms); if (flock.length) flyTick(ms); else inFilm.setBirds([]);
     // bass from the song
     if (analyser && playing) {
       analyser.getByteFrequencyData(bins);

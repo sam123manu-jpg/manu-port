@@ -111,7 +111,7 @@ html.rw-bar .rw-lyrics { transform: none; }
 .rw-lyrics .rw-c { display: inline-block; transition: transform 0.45s cubic-bezier(.2, 1.6, .4, 1), color 0.25s, text-shadow 0.3s; will-change: transform; }
 .rw-lyrics .rw-c.sung { color: #fff; }
 .rw-lyrics .rw-c.lift { transition: transform 0.08s linear, color 0.1s; color: #ffe9b8; text-shadow: 0 0 10px rgba(255, 210, 122, 0.9), 0 0 2px #fff; }
-.rw-bird { position: absolute; left: 0; top: 0; width: 44px; height: 31px; margin: -16px 0 0 -22px; pointer-events: none; z-index: 2; opacity: 0;
+.rw-bird { position: fixed; left: 0; top: 0; width: 44px; height: 31px; margin: -16px 0 0 -22px; pointer-events: none; z-index: 2; opacity: 0;
   filter: drop-shadow(0 0 8px rgba(255, 210, 122, 0.85)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
 .rw-bird svg { width: 100%; height: 100%; overflow: visible; }
 .rw-bird.rtl svg { transform: scaleX(-1); }
@@ -120,3 +120,14 @@ html.rw-bar .rw-lyrics { transform: none; }
 .rw-bird .b-far { fill: #e8d9bd; animation-delay: -0.16s; }
 @keyframes rw-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.55); } }
 @media (max-width: 860px) { .rw-lyrics .rw-w { white-space: normal; } }
+
+/* the film's own progress line (.pi-bar) used to sit on the chapter caption, which is gone now; while Rock on
+   is up, the scrub line on the lyrics bar already shows where you are, so the film's line steps aside */
+html.rw-bar .pi-hud .pi-bar { display: none; }
+
+/* lyrics inside the film: a canvas over the video, under the film's buttons, the lyrics bar and the sky's stars */
+.rw-sing { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* the words now live in the film: the bar keeps play/pause, the scrub line, time, credit, the place and ✕;
+   the current line stays in it for screen readers only */
+.rw-lyrics .rl-now { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.rw-lyrics .rl-next { display: none !important; }
