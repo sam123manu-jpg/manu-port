@@ -500,4 +500,8 @@ body.gl-on #gl { visibility: visible; }
   function go() { if (document.hidden) document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); start(); } }); else start(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
-</script><script>document.getElementById("reset3d").addEventListener("click",()=>{const c=window.__cv;c&&c.resetView&&c.resetView()});</script></body></html>
+</script><script>document.getElementById("reset3d").addEventListener("click",()=>{const c=window.__cv;c&&c.resetView&&c.resetView()});</script><script>/* 5 Dec: on phones the 3D help box fades after 7 s or the first touch, so it never sits over the CV */
+(function(){var l=document.getElementById('legend');if(!l||!matchMedia('(max-width:720px)').matches)return;var done=false;
+function hide(){if(done)return;done=true;l.style.transition='opacity .5s';l.style.opacity='0';setTimeout(function(){l.style.visibility='hidden'},520)}
+(function arm(){if(l.hidden)return setTimeout(arm,300);setTimeout(hide,7000);setTimeout(function(){addEventListener('touchstart',hide,{once:true,passive:true})},400)})();})();</script>
+</body></html>

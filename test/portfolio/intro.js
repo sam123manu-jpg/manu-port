@@ -22,6 +22,8 @@ html.pi-calm #scene{pointer-events:none}
 .pi-btn:hover::before{opacity:.55}
 .pi-btn span{text-shadow:0 1px 2px rgba(0,0,0,.25)}
 @media (max-width:600px){.pi-btn{top:calc(62px + env(safe-area-inset-top,0px));font-size:14px;padding:12px 18px 12px 14px}}
+/* 5 Dec: phones, one line under the logo so it never covers island 05 */
+@media (max-width:720px){.pi-btn{left:8px;translate:none;top:calc(56px + env(safe-area-inset-top,0px));white-space:nowrap;font-size:14px;min-height:40px;padding:8px 16px 8px 12px;gap:8px}.pi-btn svg{width:18px;height:18px}}
 .pi-cap .pi-tip{display:none;color:#5b5468;font-size:12px;margin-top:4px}
 @media (orientation:portrait) and (max-width:700px){.pi-cap .pi-tip{display:block}}
 .pi-ov{position:fixed;inset:0;z-index:2147483000;display:none;background:transparent}
