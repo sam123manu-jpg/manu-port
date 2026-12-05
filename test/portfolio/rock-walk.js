@@ -106,6 +106,7 @@ function boot(n) {
     } else {
       want = false; audio.pause(); showPlaying();
       document.documentElement.classList.remove('rw-bar'); fx.classList.remove('on');
+      flock.splice(0).forEach(b => b.el.remove());
       if (sndWasOn && snd && snd.getAttribute('aria-pressed') !== 'true' && hud.classList.contains('on')) snd.click();
       sndWasOn = null;
       setTimeout(() => { if (!on) { box.hidden = true; cancelAnimationFrame(raf); raf = 0; } }, 500);
@@ -142,18 +143,82 @@ function boot(n) {
     let i = -1; while (i + 1 < lines.length && lines[i + 1].t <= t) i++;
     if (i !== shown) {
       shown = i;
-      now.textContent = i >= 0 ? lines[i].text : ''; next.textContent = (lines[i + 1] && lines[i + 1].text) || '';
+      setLine(i >= 0 ? lines[i].text : ''); next.textContent = (lines[i + 1] && lines[i + 1].text) || '';
       now.hidden = !now.textContent; next.hidden = !next.textContent;
       now.classList.remove('in'); void now.offsetWidth; now.classList.add('in');
       const f = i >= 0 ? lines[i].focus : null, name = f && PLACES[f];
       place.hidden = !name; if (name && place.textContent !== '📍 ' + name) { place.textContent = '📍 ' + name; place.classList.remove('in'); void place.offsetWidth; place.classList.add('in'); }
       if (f === 'chorus' && !reduce && !audio.paused) flash = 1;
+      if (i >= 0 && !reduce && !audio.paused && !scrubbing) setTimeout(() => fly(f === "chorus" ? 3 : 1), 300);
     }
     if (i >= 0) {
       const end = lines[i + 1] ? lines[i + 1].t : DUR;
       const p = Math.min(1, Math.max(0, (t - lines[i].t) / Math.max(0.5, (end - lines[i].t) * 0.85)));
       now.style.setProperty('--p', `${(p * 100).toFixed(1)}%`);
+      sing(p);
     }
+  }
+  // ---------- paper birds fly through the words: each new line, one folded bird (three on a chorus) crosses it ----------
+  // The line is split into letters; a letter lifts, tilts and glows as a bird passes over it, then settles back.
+  let chars = [], sungN = -1;
+  function setLine(text) {
+    now.textContent = ''; chars = []; sungN = -1;
+    if (reduce) { now.textContent = text; now.classList.remove('split'); return; }
+    now.classList.add('split');
+    text.split(/(\s+)/).forEach(w => {
+      if (!w) return;
+      if (/^\s+$/.test(w)) { now.append(w); return; }
+      const word = document.createElement('span'); word.className = 'rw-w';
+      for (const ch of w) { const c = document.createElement('span'); c.className = 'rw-c'; c.textContent = ch; word.append(c); chars.push(c); }
+      now.append(word);
+    });
+  }
+  function sing(p) {
+    if (!chars.length) return;
+    const n = Math.round(p * chars.length); if (n === sungN) return;
+    chars.forEach((c, k) => c.classList.toggle('sung', k < n)); sungN = n;
+  }
+  const BIRD = '<svg viewBox="0 0 40 28" aria-hidden="true"><path class="b-body" d="M2 17 L17 14 L30 16 L38 9 L33 18 L19 20 Z"/>'
+    + '<path class="b-wing b-far" d="M14 15 L20 2 L24 15 Z"/><path class="b-wing" d="M15 16 L13 27 L25 17 Z"/></svg>';
+  const flock = [];
+  function fly(n) {
+    if (!chars.length || box.hidden) return;
+    const br = box.getBoundingClientRect(), a = chars[0].getBoundingClientRect(), z = chars[chars.length - 1].getBoundingClientRect();
+    const rtl = shown % 2 === 1; // alternate direction line by line
+    for (let k = 0; k < n; k++) {
+      const el = document.createElement('div'); el.className = 'rw-bird'; el.innerHTML = BIRD;
+      el.style.setProperty('--tint', ['#fff7e8', '#ffd1e3', '#c9f1ff'][k % 3]);
+      if (rtl) el.classList.add('rtl');
+      box.append(el);
+      const x0 = (rtl ? z.right + 70 : a.left - 70) - br.left, x1 = (rtl ? a.left - 90 : z.right + 90) - br.left;
+      const yMid = (a.top + z.bottom) / 2 - br.top;
+      flock.push({ el, x0, x1, yMid, t0: performance.now() + k * 260, dur: Math.max(1300, Math.abs(x1 - x0) / 0.42), seed: Math.random() * 6, k });
+    }
+  }
+  function flyTick(ms) {
+    const br = box.getBoundingClientRect(), lift = new Map();
+    for (let j = flock.length - 1; j >= 0; j--) {
+      const b = flock[j], u = (ms - b.t0) / b.dur;
+      if (u < 0) { b.el.style.opacity = '0'; continue; }
+      if (u >= 1) { b.el.remove(); flock.splice(j, 1); continue; }
+      const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; // ease in and out of the line
+      const x = b.x0 + (b.x1 - b.x0) * (0.15 * u + 0.85 * e);
+      // swoop: dip into the words in the middle, climb out of the bar at the end
+      const y = b.yMid - 6 + 9 * Math.sin(u * Math.PI * 2 + b.seed) * (1 - u) - 70 * Math.pow(Math.max(0, u - 0.7) / 0.3, 2) - b.k * 6;
+      const tilt = -10 * Math.cos(u * Math.PI * 2 + b.seed) - 40 * Math.max(0, u - 0.7);
+      b.el.style.opacity = String(Math.min(1, u * 8, (1 - u) * 6));
+      b.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`;
+      chars.forEach(c => {
+        const r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - br.left - x), dy = Math.abs(r.top + r.height / 2 - br.top - y);
+        if (dy > 34) return;
+        const kk = Math.max(0, 1 - d / 46) * (1 - dy / 34); if (kk > (lift.get(c) || 0)) lift.set(c, kk);
+      });
+    }
+    chars.forEach(c => {
+      const kk = lift.get(c) || 0;
+      if (kk > 0.01) { c.style.transform = `translateY(${(-9 * kk).toFixed(1)}px) rotate(${(-14 * kk).toFixed(1)}deg) scale(${(1 + 0.25 * kk).toFixed(2)})`; c.classList.add('lift'); }
+      else if (c.classList.contains('lift')) { c.style.transform = ''; c.classList.remove('lift'); }
+    });
   }
   function draw(t) {
     if (!scrubbing) scrub.value = String(t);
@@ -170,7 +235,7 @@ function boot(n) {
     if (want && playing) setFilm(audio.currentTime);
     else if (following && playing && performance.now() - lastMove > 300) { audio.pause(); following = false; }
     const t = playing ? audio.currentTime : filmT();
-    lyric(t); draw(t);
+    lyric(t); draw(t); if (flock.length) flyTick(ms);
     // bass from the song
     if (analyser && playing) {
       analyser.getByteFrequencyData(bins);

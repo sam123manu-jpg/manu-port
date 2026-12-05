@@ -104,3 +104,19 @@ html.rw-bar .rw-lyrics { transform: none; }
   .rw-lyrics, .pi-hud, .rw-fx { transition: none; }
   .rw-beam, .rw-flash { display: none; }
 }
+
+/* paper birds flying through the lyric line: letters are split so each can lift as a bird passes */
+.rw-lyrics .rl-now.split { background: none; color: rgba(255, 255, 255, 0.42); overflow: visible; }
+.rw-lyrics .rw-w { display: inline-block; white-space: nowrap; }
+.rw-lyrics .rw-c { display: inline-block; transition: transform 0.45s cubic-bezier(.2, 1.6, .4, 1), color 0.25s, text-shadow 0.3s; will-change: transform; }
+.rw-lyrics .rw-c.sung { color: #fff; }
+.rw-lyrics .rw-c.lift { transition: transform 0.08s linear, color 0.1s; color: #ffe9b8; text-shadow: 0 0 10px rgba(255, 210, 122, 0.9), 0 0 2px #fff; }
+.rw-bird { position: absolute; left: 0; top: 0; width: 44px; height: 31px; margin: -16px 0 0 -22px; pointer-events: none; z-index: 2; opacity: 0;
+  filter: drop-shadow(0 0 8px rgba(255, 210, 122, 0.85)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+.rw-bird svg { width: 100%; height: 100%; overflow: visible; }
+.rw-bird.rtl svg { transform: scaleX(-1); }
+.rw-bird .b-body { fill: var(--tint, #fff7e8); }
+.rw-bird .b-wing { fill: var(--tint, #fff7e8); transform-origin: 19px 15px; animation: rw-flap 0.32s ease-in-out infinite alternate; }
+.rw-bird .b-far { fill: #e8d9bd; animation-delay: -0.16s; }
+@keyframes rw-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.55); } }
+@media (max-width: 860px) { .rw-lyrics .rw-w { white-space: normal; } }
