@@ -62,7 +62,13 @@ html.pi-lock,html.pi-lock body{overscroll-behavior:none}
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .1s,background .1s}
 .pi-hold button.on{background:#3b2a8f;transform:scale(.97)}
 @media (pointer:coarse){.pi-hold{display:flex}.pi-hint{white-space:nowrap;font-size:24px;padding:10px 20px}}
-@media (orientation:portrait){.pi-film video{object-fit:contain;object-position:50% 34%}}
+@media (orientation:portrait){html:not(.pi-por) .pi-film video{object-fit:contain;object-position:50% 34%}}
+/* portrait phones with the 9:16 film: no "turn sideways" tip, a lighter caption over the full-screen picture */
+html.pi-por .pi-cap .pi-tip{display:none}
+html.pi-por .pi-hud{padding-top:56px;background:linear-gradient(to top,rgba(243,239,230,.94) 0,rgba(243,239,230,.8) 60%,rgba(243,239,230,0))}
+html.pi-por .pi-cap span.pi-cs{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.pi-por .pi-cap.open span.pi-cs{display:block}
+html.pi-por .pi-hint{top:46%}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600&display=swap'; document.head.appendChild(font);
@@ -87,11 +93,18 @@ const btn = $('.pi-btn'), ov = $('.pi-ov'), glc = $('.pi-gl'), brc = $('.pi-brus
 // ---------- the film: fetched whole once the button is up, so scrubbing never waits on the network ----------
 const N = 2773, FPS = 30;
 const small = Math.min(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 900 || (navigator.connection && navigator.connection.saveData);
-const SRC = BASE + (small ? 'film-480.mp4' : 'film-720.mp4');
+// Phones held upright get the 9:16 portrait film (same frames, same cues). Its poster decides: if film0-p.jpg
+// is missing, POR drops to false before the film is fetched and the landscape film is used as before.
+let POR = matchMedia('(orientation:portrait) and (max-width:700px)').matches && !(navigator.connection && navigator.connection.saveData);
+const smallP = Math.min(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 600;
+let SRC = BASE + (POR ? (smallP ? 'film-p-480.mp4' : 'film-p-720.mp4') : small ? 'film-480.mp4' : 'film-720.mp4');
+const landscape = () => { POR = false; SRC = BASE + (small ? 'film-480.mp4' : 'film-720.mp4'); document.documentElement.classList.remove('pi-por'); };
+if (POR) document.documentElement.classList.add('pi-por');
 let filmURL = null, filmP = null, loadPct = 0;
 function fetchFilm() {
   if (filmP) return filmP;
   filmP = fetch(SRC, { priority: 'low' }).then(async r => {
+    if (!r.ok && POR) { landscape(); r = await fetch(SRC, { priority: 'low' }); }
     if (!r.ok || !r.body) throw new Error('film ' + r.status);
     const total = +r.headers.get('content-length') || 0, reader = r.body.getReader(), parts = []; let got = 0;
     for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; if (total) { loadPct = got / total; load.querySelector('i').style.setProperty('--p', (loadPct * 100).toFixed(0) + '%'); } }
@@ -99,7 +112,8 @@ function fetchFilm() {
   }).catch(() => (filmURL = SRC));
   return filmP;
 }
-const film0 = new Image(); film0.src = BASE + 'film0.jpg';
+const film0 = new Image(); film0.src = BASE + (POR ? 'film0-p.jpg' : 'film0.jpg');
+if (POR) film0.addEventListener('error', () => { landscape(); film0.src = BASE + 'film0.jpg'; }, { once: true });
 
 // ---------- the button: appears when the city is ready ----------
 (function waitCity(n) {
@@ -296,9 +310,12 @@ function size() { const r = small ? Math.min(devicePixelRatio || 1, 2) * .5 : Ma
 // brush then paints the film over the very same view, whatever angle the click came from.
 // SHOT: the film's frame-0 camera in the city's world units (fitted against film0.jpg at 16:9, fov 32).
 const SHOT = { pos: [8, 88, 617], target: [8, 10, 0], fov: 32 };
+// SHOT_P: the portrait film's frame-0 camera (vertical fov at 9:16), from the film render. null = use SHOT's maths.
+const SHOT_P = null;
 function shotFor() {
   const W = innerWidth, H = innerHeight, A = W / H, FA = 16 / 9, t16 = Math.tan(SHOT.fov * Math.PI / 360);
   const pos = SHOT.pos.slice(), target = SHOT.target.slice(); let fov = SHOT.fov;
+  if (POR && SHOT_P) return { pos: SHOT_P.pos.slice(), target: SHOT_P.target.slice(), fov: 2 * Math.atan(Math.tan(SHOT_P.fov * Math.PI / 360) * Math.min(1, (9 / 16) / A)) * 180 / Math.PI };
   if (H > W) { // portrait: the film is shown whole across the width, centred 34% down the spare space
     const th = t16 * FA, tv = th / A; fov = 2 * Math.atan(tv) * 180 / Math.PI;
     const vh = W / FA, dy = H / 2 - ((H - vh) * .34 + vh / 2), dist = Math.hypot(pos[0] - target[0], pos[1] - target[1], pos[2] - target[2]);
@@ -330,8 +347,8 @@ function begin() {
   up(0, texCity, city, true); if (film0.complete && film0.naturalWidth) up(1, texFilm, film0, true); else film0.onload = () => up(1, texFilm, film0, true);
   mask = document.createElement('canvas'); mask.width = 480; mask.height = Math.round(480 * innerHeight / innerWidth); mx = mask.getContext('2d'); mx.fillStyle = '#000'; mx.fillRect(0, 0, mask.width, mask.height); mx.lineCap = 'round'; drawnTo = [0, 0, 0];
   glc.style.opacity = '0'; glc.style.display = brc.style.display = 'block';
-  gl.viewport(0, 0, glc.width, glc.height); gl.uniform2f(U.uRes, glc.width, glc.height); { const W = innerWidth, H = innerHeight, por = H > W, sc = por ? Math.min(W / 1280, H / 720) : Math.max(W / 1280, H / 720), dw = 1280 * sc, dh = 720 * sc; gl.uniform2f(U.uFitO, (W - dw) / 2 / W, (H - dh) * (por ? .34 : .5) / H); gl.uniform2f(U.uFitS, dw / W, dh / H); } gl.uniform1f(U.uRad, small ? 2.0 : 3.0);
-  gl.uniform1f(U.uPortrait, innerHeight > innerWidth ? 1 : 0);
+  gl.viewport(0, 0, glc.width, glc.height); gl.uniform2f(U.uRes, glc.width, glc.height); { const W = innerWidth, H = innerHeight, fw = POR ? 720 : 1280, fh = POR ? 1280 : 720, por = H > W && !POR, sc = por ? Math.min(W / fw, H / fh) : Math.max(W / fw, H / fh), dw = fw * sc, dh = fh * sc; gl.uniform2f(U.uFitO, (W - dw) / 2 / W, (H - dh) * (por ? .34 : .5) / H); gl.uniform2f(U.uFitS, dw / W, dh / H); } gl.uniform1f(U.uRad, small ? 2.0 : 3.0);
+  gl.uniform1f(U.uPortrait, innerHeight > innerWidth && !POR ? 1 : 0);
   const go = () => { t0 = performance.now(); sfxDone = {}; raf = requestAnimationFrame(tick); };
   if (film0.complete && film0.naturalWidth) go(); else film0.decode().then(() => { up(1, texFilm, film0, true); go(); }, go);
 }
@@ -359,7 +376,7 @@ async function enterFilm() {
   video.currentTime = 0; scroller.scrollTop = 0;
   setTimeout(() => { glc.style.display = 'none'; brc.getContext('2d').clearRect(0, 0, brc.width, brc.height); }, 120);
   scroller.classList.add('on'); hud.classList.add('on'); mode = 'film'; busy = false; cur = -1; sm = 0; scrub();
-  if (innerHeight > innerWidth) { const vh = innerWidth * 9 / 16; hint.style.top = Math.round((innerHeight - vh) * .34 + vh + 44) + 'px'; } else hint.style.top = '';
+  if (innerHeight > innerWidth && !POR) { const vh = innerWidth * 9 / 16; hint.style.top = Math.round((innerHeight - vh) * .34 + vh + 44) + 'px'; } else hint.style.top = '';
   hint.classList.add('on'); scroller.focus({ preventScroll: true });
 }
 function restore() {
@@ -407,6 +424,8 @@ function play() { const max = scroller.scrollHeight - scroller.clientHeight; if 
 pb.addEventListener('click', () => (playing ? stop() : play()));
 $('.pi-top').addEventListener('click', () => { stop(); scroller.scrollTop = 0; });
 $('.pi-back').addEventListener('click', leave);
+// portrait film: the chapter text shows two lines over the picture; tap it to read the rest
+cs.addEventListener('click', () => { if (POR) cs.parentElement.classList.toggle('open'); });
 const sb = $('.pi-snd'); function sndBtn(v) { sb.textContent = v ? 'Sound on' : 'Sound off'; sb.setAttribute('aria-pressed', String(v)); }
 sb.addEventListener('click', () => { Snd.setOn(!Snd.on); sndBtn(Snd.on); });
 ['wheel', 'touchstart'].forEach(e => scroller.addEventListener(e, () => { if (playing) stop(); }, { passive: true }));

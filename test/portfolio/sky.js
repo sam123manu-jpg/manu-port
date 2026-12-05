@@ -2,7 +2,8 @@
 // When the film reaches its last frame, a light layer lines up with the painted stars (to ~2 px):
 // hover a star to light it and read its name, click it for where Manu used it, click a group title
 // to light that constellation. The frame and the layer drift together with the mouse, so they never
-// come apart. Laptop / landscape only for now. Plain script, no build step; it only reads intro.js's DOM.
+// come apart. Laptops in landscape, and phones held upright once the 9:16 portrait film is loaded (its star
+// positions come from stars-p.json, exported by the renderer). Plain script, no build step; it only reads intro.js's DOM.
 (() => {
 'use strict';
 // [name, group 0-3 (4 = learning next), colour, x, y (49 s film v8), x, y (2773-frame film v9), where it was used]
@@ -38,16 +39,37 @@ const css = `
 .sk-card button:focus-visible{outline:2px solid #3b2a8f;outline-offset:2px}
 .sk-hint{position:fixed;right:28px;top:22px;z-index:5;font:600 26px/1 Caveat,cursive;color:#ffe3b0;text-shadow:0 0 8px #1a1840;pointer-events:none;opacity:0;transition:opacity .6s;white-space:nowrap}
 .sk-hint.on{opacity:.95}
+/* portrait phones: the card is a sheet that slides up from the bottom; swipe it down or tap x to close */
+.sk-card.sheet{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:46vh;overflow-y:auto;border-radius:18px 18px 0 0;
+  padding:22px 22px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:opacity .2s,transform .28s cubic-bezier(.2,.8,.2,1)}
+.sk-card.sheet.on{transform:none}
+.sk-card.sheet::before{inset:auto;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border:0;border-radius:3px;background:#d8c8a8}
+.sk-card.sheet .x{top:10px;right:10px}
+html.pi-por.sk-on .pi-cap,html.pi-por.sk-on .pi-hold,html.pi-por.sk-on .pi-hint{display:none}
+html.pi-por.sk-on .pi-hud{background:none;padding-top:8px}
+.sk-hint.por{right:auto;left:50%;top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));translate:-50% 0}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
 let video, scroller, film, ov, layer, fx, g, hit, tip, card, hint;
 let R = { x: 0, y: 0, w: 1, h: 1, s: 1 }, dpr = 1, on = false, hover = -1, sel = -1, con = -1, raf = 0, t0 = 0, hinted = false;
 let tx = 0, ty = 0, cx = 0, cy = 0;
-const P = i => ({ x: R.x + S[i][XI] * R.w, y: R.y + S[i][XI + 1] * R.h });
+// portrait film: positions per star from stars-p.json ([x, y] or null when a star is not in the frame)
+const BASE = (document.currentScript && document.currentScript.src.replace(/[^/]*$/, '')) || '/test/portfolio/';
+let PORT = false, PD = null, PDP = null, SEGP = null;
+const XY = i => PORT ? (PD.pos[i] || [-9, -9]) : [S[i][XI], S[i][XI + 1]];
+const P = i => { const q = XY(i); return { x: R.x + q[0] * R.w, y: R.y + q[1] * R.h }; };
+function loadPortrait() {
+  if (PDP) return; PDP = fetch(BASE + 'stars-p.json').then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.stars) return; const pos = S.map(q => j.stars[q[0]] || null);
+    PD = { from: j.from || 2683, pos, titles: j.titles || [] };
+    SEGP = GROUP.map(ids => chain(ids.filter(i => pos[i]), i => [pos[i][0], pos[i][1] * 16 / 9])); check();
+  }).catch(() => {});
+}
 // which film is loaded: the 2773-frame v9 runs about 92 s, v8 about 49 s
-function pickFilm() { const v9 = video.duration > 70; XI = v9 ? 5 : 3; TITLES = v9 ? T9 : T8; FROM = v9 ? 2683 : 1470; }
-const fits = () => innerWidth > innerHeight && innerWidth >= 900;
+function pickFilm() { const v9 = video.duration > 70; XI = v9 ? 5 : 3; TITLES = v9 ? T9 : T8; FROM = v9 ? 2683 : 1470;
+  PORT = video.videoHeight > video.videoWidth; if (PORT) { loadPortrait(); if (PD) { TITLES = PD.titles; FROM = PD.from; } } }
+const fits = () => PORT ? !!PD && innerHeight > innerWidth : innerWidth > innerHeight && innerWidth >= 900;
 
 function build() {
   layer = document.createElement('div'); layer.className = 'sk-layer';
@@ -57,7 +79,11 @@ function build() {
   card = document.createElement('div'); card.className = 'sk-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite');
   card.innerHTML = '<button class="x" type="button" aria-label="Close">×</button><h2></h2><div class="k"><span class="d"></span><span class="n"></span></div><p></p><button class="a" type="button">Show the whole constellation</button>';
   ov.appendChild(card);
-  hint = document.createElement('div'); hint.className = 'sk-hint'; hint.textContent = 'Point at a star'; ov.appendChild(hint);
+  hint = document.createElement('div'); hint.className = 'sk-hint'; hint.textContent = matchMedia('(pointer:coarse)').matches ? 'Tap a star' : 'Point at a star'; ov.appendChild(hint);
+  // swipe the sheet down to close it
+  let sy = null; card.addEventListener('touchstart', e => { sy = card.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  card.addEventListener('touchmove', e => { if (sy == null || !card.classList.contains('sheet')) return; const d = e.touches[0].clientY - sy; card.style.transform = d > 0 ? `translateY(${d}px)` : ''; }, { passive: true });
+  card.addEventListener('touchend', e => { if (sy == null) return; const d = e.changedTouches[0].clientY - sy; sy = null; card.style.transform = ''; if (d > 70 && card.classList.contains('sheet')) close(); });
   card.querySelector('.x').addEventListener('click', close);
   card.querySelector('.a').addEventListener('click', () => { const c = S[sel][1]; close(); focusGroup(c); });
   hit.addEventListener('pointerover', e => { const i = e.target.dataset.i; if (i != null && e.pointerType === 'mouse') { hover = +i; showTip(hover); } });
@@ -78,7 +104,7 @@ function build() {
 function layout() {
   pickFilm();
   const W = innerWidth, H = innerHeight, vw = video.videoWidth || 1280, vh = video.videoHeight || 720, s = Math.max(W / vw, H / vh);
-  R = { w: vw * s, h: vh * s, x: (W - vw * s) / 2, y: (H - vh * s) / 2, s: vh * s / 720 };
+  R = { w: vw * s, h: vh * s, x: (W - vw * s) / 2, y: (H - vh * s) / 2, s: (PORT ? vw : vh) * s / 720 };  // screen px per px of a 720-line film (portrait: 720 wide)
   focusFor = -2; dpr = Math.min(devicePixelRatio || 1, 1.5); fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr);
   hit.innerHTML = S.map((q, i) => { const p = P(i); return `<button class="sk-st" type="button" data-i="${i}" style="left:${p.x}px;top:${p.y}px" aria-label="${q[0]}"></button>`; }).join('') +
     TITLES.map(([x, y, c]) => `<button class="sk-ct" type="button" data-c="${c}" style="left:${R.x + x * R.w}px;top:${R.y + y * R.h}px;font-size:${Math.max(22, 44 * R.s)}px">${KN[c]}</button>`).join('');
@@ -92,8 +118,8 @@ function sprite(col) { if (SPR[col]) return SPR[col]; const c = document.createE
   q.addColorStop(0, 'rgba(255,250,235,1)'); q.addColorStop(.25, col + '96'); q.addColorStop(1, col + '00'); x.fillStyle = q; x.fillRect(0, 0, 128, 128); return SPR[col] = c; }
 function glow(x, y, r, col, a) { g.globalAlpha = Math.max(0, Math.min(1, a)); g.drawImage(sprite(col), x - r, y - r, 2 * r, 2 * r); g.globalAlpha = 1; }
 const GROUP = [0, 1, 2, 3].map(c => S.map((q, i) => q[1] === c ? i : -1).filter(i => i >= 0));
-function chain(ids) { const seg = [], used = [ids[0]]; while (used.length < ids.length) { let b = null; used.forEach(a => ids.forEach(c => { if (used.includes(c)) return; const d = (S[a][3] - S[c][3]) ** 2 + ((S[a][4] - S[c][4]) * .5625) ** 2; if (!b || d < b[2]) b = [a, c, d]; })); seg.push(b); used.push(b[1]); } return seg; }
-const SEG = GROUP.map(chain);
+function chain(ids, at = i => [S[i][3], S[i][4] * .5625]) { const seg = [], used = [ids[0]]; if (!ids.length) return seg; while (used.length < ids.length) { let b = null; used.forEach(a => ids.forEach(c => { if (used.includes(c)) return; const A = at(a), C = at(c), d = (A[0] - C[0]) ** 2 + (A[1] - C[1]) ** 2; if (!b || d < b[2]) b = [a, c, d]; })); seg.push(b); used.push(b[1]); } return seg; }
+const SEG = GROUP.map(ids => chain(ids));
 // the lit constellation (dimmed sky, gold lines, names) is painted once when chosen, then reused every frame
 let focusC = null, focusFor = -2;
 function paintFocus() {
@@ -102,7 +128,7 @@ function paintFocus() {
   f.fillStyle = 'rgba(18,14,44,.5)'; f.fillRect(0, 0, W, H); f.globalCompositeOperation = 'destination-out';
   GROUP[con].forEach(i => { const p = P(i), r = 70 * k, q = f.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); q.addColorStop(0, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); f.fillStyle = q; f.fillRect(p.x - r, p.y - r, 2 * r, 2 * r); });
   f.globalCompositeOperation = 'source-over'; f.strokeStyle = KC[con]; f.lineWidth = 2 * k; f.shadowColor = KC[con]; f.shadowBlur = 10 * k; f.globalAlpha = .85; f.beginPath();
-  SEG[con].forEach(([a, b]) => { const A = P(a), B = P(b); f.moveTo(A.x, A.y); f.lineTo(B.x, B.y); }); f.stroke(); f.globalAlpha = 1; f.shadowBlur = 0;
+  (PORT && SEGP ? SEGP : SEG)[con].forEach(([a, b]) => { const A = P(a), B = P(b); f.moveTo(A.x, A.y); f.lineTo(B.x, B.y); }); f.stroke(); f.globalAlpha = 1; f.shadowBlur = 0;
   f.font = `600 ${Math.max(16, 23 * k)}px Caveat, cursive`; f.textAlign = 'center'; f.lineWidth = 4; f.strokeStyle = 'rgba(20,16,48,.85)'; f.fillStyle = '#fff3d6';
   GROUP[con].forEach(i => { const p = P(i); f.strokeText(S[i][0], p.x, p.y + 30 * k); f.fillText(S[i][0], p.x, p.y + 30 * k); });
 }
@@ -128,6 +154,7 @@ function open(i) {
   sel = i; con = -1; hint.classList.remove('on'); const q = S[i];
   card.querySelector('h2').textContent = q[0]; card.querySelector('.n').textContent = KN[q[1]]; card.querySelector('.d').style.background = GC[i]; card.querySelector('p').textContent = q[7];
   card.querySelector('.a').hidden = q[1] === 4;
+  card.classList.toggle('sheet', PORT); if (PORT) { card.scrollTop = 0; card.classList.add('on'); return; }
   const p = P(i), lr = layer.getBoundingClientRect(); let x = p.x + lr.left + 40, y = p.y + lr.top - 40;
   if (x + 310 > innerWidth) x = p.x + lr.left - 340; y = Math.max(12, Math.min(innerHeight - 240, y));
   card.style.left = x + 'px'; card.style.top = y + 'px'; card.classList.add('on');
@@ -136,6 +163,7 @@ function close() { card.classList.remove('on'); sel = -1; }
 function focusGroup(c) { con = c; if (c >= 0) hint.classList.remove('on'); }
 function setOn(v) {
   if (v === on) return; on = v; layer.classList.toggle('on', v);
+  document.documentElement.classList.toggle('sk-on', v); hint.classList.toggle('por', PORT);
   if (v) { layout(); t0 = performance.now(); if (!raf) raf = requestAnimationFrame(draw); if (!hinted) { hinted = true; hint.classList.add('on'); setTimeout(() => hint.classList.remove('on'), 6000); } }
   else { close(); focusGroup(-1); hover = -1; showTip(-1); hint.classList.remove('on'); film.style.transform = ''; layer.style.transform = ''; }
 }
