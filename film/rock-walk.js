@@ -242,6 +242,7 @@ function boot(n) {
       return { t0: line.t, end, words, px, night, coda, box, ink, drift: coda ? 0 : -drift, leaving: 0 };
     }
     const f0 = () => frame();
+    const OUT = c => (reduce ? 0 : c.night ? 420 : 240); // how long a line takes to leave (ms)
     function wrap(text, px, maxW) {
       g.font = `700 ${px}px ${FONT}`;
       const sp = g.measureText(' ').width, rows = [[]]; let wNow = 0;
@@ -252,11 +253,13 @@ function boot(n) {
       });
       return { rows, sp };
     }
-    function relayout() { if (curArgs) { const keep = cur; cur = layout(...curArgs); if (keep && keep.stars && cur.night && !reduce) makeStars(cur); } }
+    function relayout() { if (curArgs) { const keep = cur; cur = layout(...curArgs); if (keep) cur.born = keep.born; if (keep && keep.stars && cur.night && !reduce) makeStars(cur); } }
     function setLine(i, line, next) {
-      if (cur) { cur.leaving = performance.now(); old = cur; }
+      const was = cur; if (cur) { cur.leaving = performance.now(); old = cur; }
       cur = null; curArgs = null; sparks = []; if (!line) return;
       curArgs = [i, line, next]; cur = layout(i, line, next);
+      // the new line waits until the old one has gone, so two lines never sit on top of each other
+      cur.born = performance.now() + (was ? OUT(was) : 0);
       if (cur.night && !reduce) makeStars(cur);
       if (!fontReady) loadFont().then(() => { if (fontReady && curArgs && curArgs[1] === line) relayout(); });
     }
@@ -350,13 +353,14 @@ function boot(n) {
       }
       const now = performance.now(), sky = 1 - clamp((t - 75.1) / 0.9); // gone before the stars you can touch light up (76.0 s, frame 2280)
       const paint = (c, fade, lift) => (c.night ? drawNight(c, t, fade, lift, ms) : drawVerse(c, t, fade, lift));
-      if (old) { const u = (now - old.leaving) / (old.night ? 900 : 450); if (u >= 1) old = null; else paint(old, (1 - u) * sky, (old.night ? 40 : 16) * ease(u)); }
+      if (old) { const u = (now - old.leaving) / OUT(old); if (u >= 1) old = null; else paint(old, (1 - u) * sky, (old.night ? 30 : 12) * ease(u)); }
+      const inA = cur ? clamp((now - (cur.born || 0)) / 220) : 1; // fade the new line in once the old one is gone
       const keep = cur && cur.coda ? 1 - clamp((t - (SONG_LEN - 7)) / 5) : sky; // the last line fades with the outro instead
       // short landscape phones: the low-left sky sits under the film's buttons there, so the bar writes the line instead
       const ff = cur && cur.coda ? f0() : null; // upright phones with the portrait film (cover): the moon and the board fill the low sky, so the bar too
       const inBar = !!(ff && (ff.portrait ? ff.fit === 'cover' : H < 520));
       document.documentElement.classList.toggle('rw-coda', inBar && keep > 0);
-      if (cur && keep > 0 && !inBar) paint(cur, keep, 0);
+      if (cur && keep > 0 && !inBar && inA > 0) paint(cur, keep * inA, 0);
       if (sparks.length) { // gold sparks shaken off by the birds
         g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = '#ffd27a';
         sparks = sparks.filter(s => { const a = (now - s.t) / 700; if (a >= 1) return false;
