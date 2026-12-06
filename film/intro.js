@@ -108,6 +108,13 @@ html.pi-por .pi-hud{padding-top:28px}
   .pi-chips{flex-wrap:nowrap;gap:5px}.pi-chips button{font-size:13px;padding:8px 10px;white-space:nowrap;flex:0 1 auto}}
 @media (max-width:380px){.pi-chips{gap:4px}.pi-chips button{font-size:12.5px;padding:8px 7px}.pi-chips .rw-btn{padding-inline:10px}}
 html.pi-por .pi-hint{top:46%}
+/* phones held sideways: one slim row at the bottom edge (hold buttons left, chips right), so the film keeps its middle */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:500px){.pi-ov .pi-hud{padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));gap:8px;align-items:center}
+  .pi-cap{display:none}.pi-hold{flex:0 0 auto;gap:6px}.pi-hold button{flex:0 0 auto;min-height:44px;padding:8px 14px;font-size:14px;white-space:nowrap;border-radius:12px}
+  .pi-chips{flex:1;flex-wrap:nowrap;gap:5px;justify-content:flex-end}.pi-chips button{min-height:44px;padding:8px 11px;font-size:13px;white-space:nowrap}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:760px){.pi-hold button{padding:8px 10px;font-size:13px}.pi-chips{gap:4px}.pi-chips button{padding:8px 8px;font-size:12.5px}}
+/* tablets held upright: chapter, hold buttons and chips stack in full-width rows instead of squeezing into one */
+@media (pointer:coarse) and (orientation:portrait) and (min-width:601px){.pi-ov .pi-hud{flex-direction:column;align-items:stretch;gap:10px}.pi-hold button{white-space:nowrap}.pi-chips{justify-content:flex-start}}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600&display=swap'; document.head.appendChild(font);
@@ -499,7 +506,7 @@ function play() { const max = scroller.scrollHeight - scroller.clientHeight; if 
 pb.addEventListener('click', () => (playing ? stop() : play()));
 $('.pi-top').addEventListener('click', () => { stop(); scroller.scrollTop = 0; });
 $('.pi-back').addEventListener('click', leave);
-{ const bk = $('.pi-back'), mq = matchMedia('(max-width:600px)'), fit = () => { bk.textContent = mq.matches ? '← Back' : 'Back to site'; }; bk.setAttribute('aria-label', 'Back to site'); fit(); mq.addEventListener?.('change', fit); }
+{ const bk = $('.pi-back'), mq = matchMedia('(max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:500px)'), fit = () => { bk.textContent = mq.matches ? '← Back' : 'Back to site'; }; bk.setAttribute('aria-label', 'Back to site'); fit(); mq.addEventListener?.('change', fit); }
 const sb = $('.pi-snd'); function sndBtn(v) { sb.textContent = v ? 'Sound on' : 'Sound off'; sb.setAttribute('aria-pressed', String(v)); }
 sb.addEventListener('click', () => { Snd.setOn(!Snd.on); sndBtn(Snd.on); });
 ['wheel', 'touchstart'].forEach(e => scroller.addEventListener(e, () => { if (playing) stop(); }, { passive: true }));
