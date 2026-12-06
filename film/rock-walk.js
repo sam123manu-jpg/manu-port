@@ -7,11 +7,12 @@ const BASE = '/film/rock/';
 // a company's 'Next stop' film (intro.js sets window.__piFilm) is INS s longer: its song has an 8 s bridge from the outro at
 // 66.43 s (a beat before "Night falls"), and every lyric from there on is 8 s later, so the song stays locked to the film.
 const PF = window.__piFilm || {}, INS = (PF.ins || 0) / 30, NSAT = PF.at || 1e9, NSF = PF.ins || 0;
-const SONG = BASE + (INS ? `forty-eight-lights-walk-v4-${PF.for}.mp3` : 'forty-eight-lights-walk-v4.mp3'), LYRICS = BASE + (INS ? `forty-eight-lights-walk-v4-${PF.for}.json` : 'forty-eight-lights-walk-v4.json');
+// the walk itself sings take v5 (new lyrics); a company film keeps its v4 bridge take until that is made again from v5
+const SONG = BASE + (INS ? `forty-eight-lights-walk-v4-${PF.for}.mp3` : 'forty-eight-lights-walk-v5.mp3'), LYRICS = BASE + (INS ? `forty-eight-lights-walk-v4-${PF.for}.json` : 'forty-eight-lights-walk-v5.json');
 const DUR = 78.0 + INS;              // the film: 2340 frames at 30 fps; the song is locked to it this far
-const SONG_LEN = 98.03 + INS;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
+const SONG_LEN = INS ? 98.03 + INS : 96.32;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
 const SKY = 66.8 + INS;              // from here the lights fade so the real skill sky reads
-const BEAT = 60 / (83.5 * 1.035); // this take: 83.5 bpm, played 3.5% faster to meet the film
+const BEAT = INS ? 60 / (83.5 * 1.035) : 60 / (86.0 * 1.0384); // v4: 83.5 bpm played 3.5% faster; v5: 86 bpm played 3.8% faster
 const COLOURS = ['#ff2d75', '#2dc8ff', '#ffc62d', '#a23cff', '#2dffaa'];
 const PLACES = { manipal: 'Manipal', 'vision-lab': 'Vision Lab', 'learning-tower': 'Learning Tower', gmng: 'GMNG', 'xy-ads': 'XY Ads', library: 'The Library',
   'lisbon-mba': 'Lisbon + MIT', sovena: 'Sovena', 'mr-neo': 'MR Neo', 'lara-hotel': 'Lará', 'hobby-park': 'Hobby Park', 'post-office': 'Post Office', 'your-plot': 'The empty plot' };
@@ -66,7 +67,7 @@ function boot(n) {
   now.hidden = next.hidden = true;
   const row = document.createElement('div'); row.className = 'rl-line'; row.append(place, now);
   const words = document.createElement('div'); words.className = 'rl-words'; words.append(row, next);
-  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = '0:00 / 1:38';
+  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = INS ? '0:00 / 1:38' : '0:00 / 1:36';
   const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'rl-play';
   const stopB = document.createElement('button'); stopB.type = 'button'; stopB.className = 'rl-x'; stopB.textContent = '✕'; stopB.setAttribute('aria-label', 'Stop the song');
   const ctrl = document.createElement('div'); ctrl.className = 'rl-ctrl'; ctrl.append(clock, toggle, stopB);
@@ -181,6 +182,11 @@ function boot(n) {
       27.81: [.17, .11, .39], 30.78: [.50, .19, .46], 33.55: [.45, .07, .38], 36.43: [.04, .06, .40], 39.69: [.38, .06, .59], 41.87: [.38, .06, .59],
       44.71: [.45, .06, .50], 47.5: [.42, .06, .54], 50.51: [.42, .06, .54], 52.97: [.04, .06, .40], 55.92: [.03, .06, .44], 58.49: [.03, .06, .40],
       61.24: [.03, .06, .38], 64.04: [.03, .06, .53],
+      // v5 (the walk's own take): the same place as the v4 line it replaces, except the teas line, which sits right of the plane
+      5.43: [.06, .06, .34], 11.21: [.13, .08, .45], 16.1: [.12, .06, .38], 18.7: [.19, .06, .60], 21.6: [.45, .06, .51], 24.36: [.39, .06, .34],
+      27.21: [.17, .11, .39], 29.93: [.50, .19, .46], 32.97: [.45, .07, .38], 35.77: [.04, .06, .40], 37.79: [.52, .06, .45], 40.99: [.38, .06, .59],
+      43.72: [.45, .06, .50], 46.32: [.42, .06, .54], 49.28: [.42, .06, .54], 51.23: [.04, .06, .40], 54.14: [.03, .06, .44], 57.05: [.03, .06, .40],
+      59.46: [.03, .06, .38], 62.48: [.03, .06, .53],
     };
     const STAR_SPOT = [.12, .1, .76];
     // the last line is sung as the stars become touchable: it is written small in the clear sky low on the left, under
