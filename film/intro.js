@@ -416,6 +416,12 @@ async function enterFilm() {
   video.currentTime = 0; scroller.scrollTop = 0;
   setTimeout(() => { glc.style.display = 'none'; brc.getContext('2d').clearRect(0, 0, brc.width, brc.height); }, 120);
   scroller.classList.add('on'); hud.classList.add('on'); mode = 'film'; busy = false; cur = -1; sm = 0; scrub();
+  // iPhone Safari can put a scroller back where it was once it turns visible again: hold it at the start for a
+  // moment, until the visitor moves the film themselves
+  { const until = performance.now() + 800; let moved = false; const mine = () => { moved = true; };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(e => scroller.addEventListener(e, mine, { once: true, passive: true }));
+    const hold = () => { if (moved || playing || hdir || mode !== 'film') return; if (scroller.scrollTop > 0) scroller.scrollTop = 0; if (performance.now() < until) requestAnimationFrame(hold); };
+    requestAnimationFrame(hold); }
   if (innerHeight > innerWidth && !POR) { const vh = innerWidth * 9 / 16; hint.style.top = Math.round((innerHeight - vh) * .34 + vh + 44) + 'px'; } else hint.style.top = '';
   hint.classList.add('on'); scroller.focus({ preventScroll: true });
 }
@@ -427,7 +433,15 @@ function restore() {
 function leave() {
   if (busy) return; stop(); Snd.setOn(false); hint.classList.remove('on'); hud.classList.remove('on'); scroller.classList.remove('on');
   ov.style.transition = 'opacity .5s'; ov.style.opacity = '0';
-  setTimeout(() => { ov.classList.remove('on'); ov.style.opacity = ''; ov.style.transition = ''; ov.setAttribute('aria-hidden', 'true'); film.classList.remove('on'); document.documentElement.style.overflow = ''; mode = 'site'; restore(); btn.classList.add('on'); btn.focus(); }, 500);
+  setTimeout(() => { ov.classList.remove('on'); ov.style.opacity = ''; ov.style.transition = ''; ov.setAttribute('aria-hidden', 'true'); film.classList.remove('on'); document.documentElement.style.overflow = ''; mode = 'site'; rewind(); restore(); btn.classList.add('on'); btn.focus(); }, 500);
+}
+// 6 Dec (Manu: a reopened film sometimes started on its last frame): every close rewinds the film to frame 0
+// and takes down the sky's sharp last-frame still, so nothing from the last visit can show on the next open
+function rewind() {
+  stop(); hdir = 0; cancelAnimationFrame(hraf); cancelAnimationFrame(graf); graf = 0;
+  cur = -1; want = 0; tgt = 0; sm = 0; scroller.scrollTop = 0;
+  try { video.currentTime = 0; } catch (e) { /* no film loaded yet */ }
+  document.querySelector('.sk-hd')?.classList.remove('on'); document.documentElement.classList.remove('sk-on');
 }
 btn.addEventListener('click', start);
 
