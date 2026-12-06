@@ -18,7 +18,7 @@ body{background:var(--ink);color:var(--paper);font:400 26px/1.35 Inter,system-ui
 a{color:inherit}
 .scene{position:relative;height:calc(var(--n,1) * 100vh)}
 .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
-.cv{position:relative;width:1600px;height:900px;flex:none;transform:scale(var(--k))}
+.cv{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform:scale(var(--k))}
 .ab{position:absolute}
 .cv p,.cv h1,.cv h2,.cv h3{margin:0}
 .yel{background:var(--y);color:#131316}
@@ -178,6 +178,129 @@ svg.i{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 .links a{text-decoration:none;font:600 24px/1 Inter,sans-serif;padding:18px 24px;border-radius:999px;background:#131316;color:var(--y)}
 .links a.o{background:transparent;color:#131316;box-shadow:inset 0 0 0 2px #131316}
 
+
+/* ---------- phone layout: html.m (narrow or portrait screens) ---------- */
+.mlist{display:none}
+html.m body{font-size:17px}
+html.m .scene{height:auto!important}
+html.m .pin{position:static;height:auto;display:block;overflow:visible}
+html.m .cv{position:static;width:auto;height:auto;margin:0;transform:none;padding:56px 22px 44px}
+html.m .ab{position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important}
+html.m .node,html.m .prio{left:auto!important;top:auto!important}
+html.m .eb{font-size:12px;letter-spacing:2px;display:block;margin-bottom:12px!important}
+html.m .mono{font-size:12px;letter-spacing:1.5px}
+html.m .foot{display:block;margin-top:28px!important;font-size:10px;line-height:1.5}
+html.m .h{font-size:42px!important;letter-spacing:-1px!important;margin-bottom:22px!important}
+html.m .lbl{font-size:22px}
+html.m .cap{font-size:15px}
+html.m .tile{padding:16px;border-radius:16px}
+html.m svg.i{width:28px;height:28px}
+html.m .pill-r,html.m .pill-y{font-size:11px;padding:6px 10px}
+/* hook */
+html.m .yel .mono{display:block;margin:0 0 20px!important}
+html.m .flaps{gap:6px;margin:8px 0 28px}
+html.m .flap{width:calc((100vw - 74px) / 6);height:72px;border-radius:10px}
+html.m .roll b{height:72px;font-size:50px;line-height:72px}
+html.m .hinge{top:35px;height:2px}
+html.m .lineA{font-size:26px;margin-bottom:18px}
+html.m .lineA small{font-size:11px;margin-bottom:8px}
+html.m .lineB{font-size:34px;letter-spacing:-.5px}
+html.m .hint{display:none}
+/* diagnosis */
+html.m .node{width:auto;height:auto;margin-bottom:10px;gap:4px;position:relative!important}
+html.m .node .tag{position:absolute!important;right:14px;top:14px}
+html.m .conn{display:none}
+html.m .stmt{font-size:28px;margin-top:20px}
+/* vision */
+html.m .rail{display:none}
+html.m .stack{width:auto;height:auto;display:flex;flex-direction:column-reverse;gap:12px;opacity:1!important;transform:none!important}
+html.m .card{position:relative;inset:auto;grid-template-columns:1fr;gap:14px;padding:20px;border-radius:18px;transform:none!important;opacity:1!important;filter:none!important}
+html.m .card .when{font-size:12px}
+html.m .card h3{font-size:26px;margin-top:10px}
+html.m .card p{font-size:15px;margin-top:8px}
+html.m .bub,html.m .okrow{font-size:14px;padding:10px 12px}
+html.m .okrow svg.i{width:22px;height:22px}
+html.m .code{font-size:12px;padding:10px 12px}
+html.m .code .hl{margin:0 -12px;padding:0 9px}
+html.m .firstu{width:auto;flex-wrap:wrap;gap:10px;margin-top:16px}
+html.m .firstu span:last-child{font-size:16px!important}
+/* quality */
+html.m #qa{opacity:1!important}
+html.m .grid{grid-template-columns:repeat(20,1fr);gap:3px;width:100%}
+html.m .sq{width:auto;height:auto;aspect-ratio:1;border-radius:3px;transform:none!important}
+html.m .count{margin-top:18px;opacity:1!important;transform:none!important}
+html.m .count .big{font-size:72px;letter-spacing:-2px;margin:6px 0 2px}
+html.m .count p:last-child{font-size:17px!important}
+html.m .bins{gap:10px;margin-top:16px;opacity:1!important}
+html.m .bin{flex:1;width:auto;height:auto;padding:14px;border-radius:14px}
+html.m .bin .n{font-size:40px}
+html.m .qcap{width:auto;font-size:19px;margin-top:14px}
+html.m .loopg{display:none}
+html.m .mlist{display:flex;flex-direction:column;gap:8px;margin-top:26px}
+html.m .mrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+html.m .mrow .c{width:40px;height:40px;border-radius:50%;border:3px solid var(--y);display:grid;place-items:center;color:var(--y);flex:none}
+html.m .mrow .c svg.i{width:20px;height:20px}
+html.m .mrow b{display:block;font:700 18px/1.2 var(--disp)}
+html.m .mrow span{font-size:14px;color:var(--mute)}
+html.m .mnote{font:700 18px/1.3 var(--disp);margin-top:6px}
+html.m .guards{width:auto;margin-top:22px;gap:8px}
+html.m .gchip{font-size:15px;padding:12px 14px;gap:12px;border-radius:14px}
+html.m .gchip svg.i{width:24px;height:24px}
+/* priorities */
+html.m .prio{width:auto;height:auto;margin-bottom:10px;position:relative!important;gap:4px}
+html.m .num{font-size:64px;letter-spacing:-2px}
+html.m .prio svg.i{position:absolute;right:16px;top:16px;width:30px;height:30px}
+html.m .prio .pill-r{position:static!important;align-self:flex-start;margin-top:10px}
+html.m .locks{width:auto;flex-wrap:wrap;gap:8px;margin-top:14px}
+html.m .locks .mono{width:100%!important}
+html.m .lock{flex:1 1 40%;font-size:14px;padding:10px 12px;gap:8px}
+html.m .lock svg.i{width:20px;height:20px}
+/* demo */
+html.m .full{display:inline-block;margin:0 0 14px;font-size:15px;padding:10px 14px}
+html.m .frame{width:100%;height:620px;border-radius:14px}
+html.m .frame iframe{width:100%;height:620px}
+/* measure */
+html.m .ns{width:auto;transform:none!important;text-align:left}
+html.m .ns .kt{justify-content:flex-start;font-size:44px;letter-spacing:-1.5px}
+html.m .ns .sub{font-size:16px;margin-top:10px}
+html.m .ns svg.i{width:44px;height:44px;margin-bottom:6px}
+html.m .kpi{display:inline-flex;vertical-align:top;width:calc(50% - 10px);height:auto;margin:12px 0 0;padding:14px;gap:6px}
+html.m .kpi:nth-of-type(odd){margin-right:8px}
+html.m .viz{height:auto;min-height:56px}
+html.m .bars{height:auto;gap:4px}
+html.m .bars i{width:12px;max-height:56px}
+html.m .viz svg{width:auto;height:56px}
+html.m .kpi .lbl{font-size:20px}
+html.m .kpi .cap{font-size:13px}
+html.m .tgt{font-size:11px}
+html.m .zero{font-size:40px!important}
+html.m .strip{width:auto;flex-wrap:wrap;gap:10px;font-size:15px;margin-top:16px}
+html.m .strip .gap{display:none}
+html.m .chip2{font-size:11px;white-space:normal}
+/* execution */
+html.m .trk{display:none}
+html.m .route{width:auto;height:auto;flex-direction:column;gap:18px}
+html.m .stg{flex:none!important;padding:0 0 0 18px;border-left:3px solid var(--y)}
+html.m .stg .word{font-size:40px;letter-spacing:-1px;transform:none!important;opacity:1!important}
+html.m .stg .dot{display:none}
+html.m .stg .det{position:static;width:auto;opacity:1!important;transform:none!important;margin-top:6px}
+html.m .stg .det p{font-size:16px;margin-top:4px}
+html.m .gates{width:auto;margin-top:30px}
+html.m .gates h3{font-size:20px;margin-bottom:12px}
+html.m .grow{gap:8px}
+html.m .gate{flex:1;width:auto}
+html.m .gbox{width:auto;height:64px;border-radius:12px}
+html.m .gbox svg.i{width:30px;height:30px}
+html.m .gate p{font-size:13px;margin-top:8px}
+html.m .how{width:auto;margin-top:26px;gap:8px}
+html.m .hrow{padding:10px 12px}
+html.m .hrow b{font-size:17px}
+html.m .hrow span{font-size:14px}
+/* close */
+html.m .end{font-size:64px;letter-spacing:-2.5px;line-height:1;margin-top:20px!important}
+html.m .links{margin-top:32px;gap:10px}
+html.m .links a{font-size:15px;padding:12px 16px}
+
 /* chrome */
 .prog{position:fixed;left:0;top:0;height:4px;background:var(--y);width:0;z-index:20;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .nav{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
@@ -282,6 +405,7 @@ svg.i{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.8;stro
 <div class="orb ab" id="orb"></div>
 <p class="qcenter ab">Nothing ships unless the golden set <span class="y">holds or improves.</span></p>
 </div>
+<div class="mlist" id="mlist"></div>
 <div class="guards ab">
 <p class="mono rv" data-r="3.25 3.55">Guardrails</p>
 <div class="gchip rv" data-r="3.3 3.6"><i data-i="eye"></i>Evidence in every answer</div>
@@ -419,7 +543,8 @@ scenes.forEach(S=>{
     if(el.dataset.r){[a,b]=el.dataset.r.split(' ').map(Number);}
     else{const k=+el.dataset.b;a=k+.28;b=k+.82;
       const p=el.parentElement;if(el.classList.contains('w')&&p.classList.contains('kt')){const i=[...p.children].indexOf(el);a+=i*.07;b=Math.min(k+1,b+i*.05);}}
-    S.items.push({el,a,b,last:-1});
+    const pp=el.parentElement;const si=(el.classList.contains('w')&&pp&&pp.classList.contains('kt'))?[...pp.children].indexOf(el):0;
+    S.items.push({el,a,b,si,last:-1});
   });
 });
 const nav=document.getElementById('nav');
@@ -427,8 +552,10 @@ nav.innerHTML=scenes.map((S,i)=>'<button aria-label="'+S.el.dataset.label+'" tit
 const navb=[...nav.children];navb.forEach((b,i)=>b.onclick=()=>go(scenes[i].top));
 
 let anchors=[];
+let M=false;
 function layout(){
   VH=innerHeight;
+  M=innerWidth<900||innerWidth/innerHeight<1.15;document.documentElement.classList.toggle('m',M);
   document.documentElement.style.setProperty('--k',Math.min(innerWidth/1600,innerHeight/900));
   scenes.forEach(S=>S.top=S.el.offsetTop);
   anchors=[];scenes.forEach(S=>{for(let k=0;k<S.n;k++)anchors.push(S.top+k*VH);});
@@ -438,7 +565,7 @@ function setT(it,t){if(Math.abs(it.last-t)<.002)return;it.last=t;it.el.style.set
 
 const custom={
   hook(u){
-    rolls.forEach((r,i)=>{const t=clamp((u-1.05-i*.05)/.5);const idx=RM?(t>0.5?3:0):Math.min(3,Math.floor(t*4));r.style.transform='translateY('+(-idx*268)+'px)';});
+    rolls.forEach((r,i)=>{const t=clamp((u-1.05-i*.05)/.5);const idx=RM?(t>0.5?3:0):Math.min(3,Math.floor(t*4));r.style.transform='translateY('+(-idx*r.parentElement.offsetHeight)+'px)';});
     const a=1-clamp((u-1.08)/.25);const A=document.getElementById('lineA');A.style.opacity=a;A.style.transform='translateY('+(-(1-a)*30)+'px)';
     document.getElementById('hint').style.opacity=1-clamp((u-1.02)/.15);
   },
@@ -483,9 +610,29 @@ const custom={
   }
 };
 
+
+/* phone: each element animates as it scrolls into view; no pinning */
+const mlist=document.getElementById('mlist');
+mlist.innerHTML=QN.map(q=>'<div class="mrow"><span class="c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[q[0]]+'</svg></span><div><b>'+q[1]+'</b><span>'+q[2]+'</span></div></div>').join('')+'<p class="mnote">Nothing ships unless the golden set <span class="y">holds or improves.</span></p>';
+let rolled=false;
+function mframe(Y){
+  scenes.forEach(S=>S.items.forEach(it=>{
+    const r=it.el.getBoundingClientRect();if(r.height===0&&r.width===0)return;
+    const t=RM?1:ease(clamp((VH*.97-r.top-it.si*VH*.025)/(VH*.28)));setT(it,t);
+  }));
+  const st=document.querySelector('#diagnosis .stmt').getBoundingClientRect();
+  document.getElementById('diagnosis').style.setProperty('--d',ease(clamp((VH*.85-st.top)/(VH*.3))).toFixed(3));
+  const g=grid.getBoundingClientRect();const f=clamp((VH*.92-g.top)/(VH*.45));const lit=Math.round(ease(f)*200);let right=0;
+  order.forEach((o,j)=>{const on=j<lit;if(o.s.classList.contains('on')!==on)o.s.classList.toggle('on',on);if(on&&!o.s.classList.contains('bad'))right++;});
+  cnum.textContent=right;
+  const fr=document.getElementById('proto');if(!fr.src&&fr.getBoundingClientRect().top<VH*2.5)fr.src='prototype.html?v=5#s1';
+  if(!rolled){rolled=true;rolls.forEach((r,i)=>{[1,2,3].forEach(k=>setTimeout(()=>{r.style.transform='translateY('+(-k*r.parentElement.offsetHeight)+'px)';},600+i*110+k*130));});}
+  const max=document.documentElement.scrollHeight-VH;document.getElementById('prog').style.width=(max>0?Y/max*100:0)+'%';
+}
 let ticking=false;
 function frame(){
   ticking=false;const Y=scrollY;
+  if(M){mframe(Y);return;}
   scenes.forEach((S,i)=>{
     const u=(Y-S.top)/VH+1;
     if(u<-.5||u>S.n+1.5)return;
