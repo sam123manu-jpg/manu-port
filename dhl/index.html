@@ -83,6 +83,9 @@ h1 .gold{color:var(--y)}
 .cap .sw{position:absolute;left:0;right:0;top:0}
 .cap .sw .wd{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);transition:opacity .5s var(--ease),transform .6s var(--ease),filter .5s;transition-delay:calc(var(--i)*.035s)}
 .cap .sw.on .wd{opacity:1;transform:none;filter:none}
+.cap .sw.out{opacity:0;transition:opacity .22s ease}
+.cap .sw.out .wd{transition:none}
+.cap .sw .wd{transition-delay:calc(.18s + var(--i)*.035s)}
 .steps{position:absolute;right:clamp(18px,4vw,56px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:2}
 .steps i{width:6px;height:6px;border-radius:50%;background:#fff3;transition:background .3s,transform .3s}
 .steps i.on{background:var(--y);transform:scale(1.6)}
@@ -390,10 +393,10 @@ const capEl=$('.cap'),stepEls=[...document.querySelectorAll('.steps i')];let cap
 function words(s){return s.split(' ').map((w,i)=>`<span class="wd" style="--i:${i}">${w}</span>`).join(' ')}
 function setCap(i){
   if(i===capI)return;capI=i;const c=CAPS[i];
-  ['k','t','s'].forEach(f=>{const host=capEl.querySelector('.'+f);const old=host.querySelector('.sw');
+  ['k','t','s'].forEach(f=>{const host=capEl.querySelector('.'+f);
+    host.querySelectorAll('.sw').forEach(o=>{if(o.classList.contains('out')){o.remove();return}o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.remove(),260)});
     const el=document.createElement('div');el.className='sw';el.innerHTML=words(c[f]);host.appendChild(el);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
-    if(old){old.classList.remove('on');setTimeout(()=>old.remove(),600)}});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(el.isConnected)el.classList.add('on')}));});
   stepEls.forEach((e,j)=>e.classList.toggle('on',j===i));
 }
 setCap(0);
