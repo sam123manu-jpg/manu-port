@@ -7,12 +7,12 @@ const BASE = '/film/rock/';
 // a company's 'Next stop' film (intro.js sets window.__piFilm) is INS s longer: its song has an 8 s bridge from the outro at
 // 66.43 s (a beat before "Night falls"), and every lyric from there on is 8 s later, so the song stays locked to the film.
 const PF = window.__piFilm || {}, INS = (PF.ins || 0) / 30, NSAT = PF.at || 1e9, NSF = PF.ins || 0;
-// the walk itself sings take v5 (new lyrics); a company film keeps its v4 bridge take until that is made again from v5
-const SONG = BASE + (INS ? `forty-eight-lights-walk-v4-${PF.for}.mp3` : 'forty-eight-lights-walk-v5.mp3'), LYRICS = BASE + (INS ? `forty-eight-lights-walk-v4-${PF.for}.json` : 'forty-eight-lights-walk-v5.json');
+// the walk sings take v5; a company film sings the same take with its 8 s bridge (one outro bar looped 3x, at the beat before 'Night falls')
+const SONG = BASE + (INS ? `forty-eight-lights-walk-v5-${PF.for}.mp3` : 'forty-eight-lights-walk-v5.mp3'), LYRICS = BASE + (INS ? `forty-eight-lights-walk-v5-${PF.for}.json` : 'forty-eight-lights-walk-v5.json');
 const DUR = 78.0 + INS;              // the film: 2340 frames at 30 fps; the song is locked to it this far
-const SONG_LEN = INS ? 98.03 + INS : 96.32;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
+const SONG_LEN = 96.32 + INS;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
 const SKY = 66.8 + INS;              // from here the lights fade so the real skill sky reads
-const BEAT = INS ? 60 / (83.5 * 1.035) : 60 / (86.0 * 1.0384); // v4: 83.5 bpm played 3.5% faster; v5: 86 bpm played 3.8% faster
+const BEAT = 60 / (86.0 * 1.0384); // v5: 86 bpm played 3.8% faster
 const COLOURS = ['#ff2d75', '#2dc8ff', '#ffc62d', '#a23cff', '#2dffaa'];
 const PLACES = { manipal: 'Manipal', 'vision-lab': 'Vision Lab', 'learning-tower': 'Learning Tower', gmng: 'GMNG', 'xy-ads': 'XY Ads', library: 'The Library',
   'lisbon-mba': 'Lisbon + MIT', sovena: 'Sovena', 'mr-neo': 'MR Neo', 'lara-hotel': 'Lará', 'hobby-park': 'Hobby Park', 'post-office': 'Post Office', 'your-plot': 'The empty plot' };
@@ -67,7 +67,7 @@ function boot(n) {
   now.hidden = next.hidden = true;
   const row = document.createElement('div'); row.className = 'rl-line'; row.append(place, now);
   const words = document.createElement('div'); words.className = 'rl-words'; words.append(row, next);
-  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = INS ? '0:00 / 1:38' : '0:00 / 1:36';
+  const clock = document.createElement('span'); clock.className = 'rl-time'; clock.textContent = INS ? '0:00 / 1:44' : '0:00 / 1:36';
   const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'rl-play';
   const stopB = document.createElement('button'); stopB.type = 'button'; stopB.className = 'rl-x'; stopB.textContent = '✕'; stopB.setAttribute('aria-label', 'Stop the song');
   const ctrl = document.createElement('div'); ctrl.className = 'rl-ctrl'; ctrl.append(clock, toggle, stopB);
