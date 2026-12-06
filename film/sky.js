@@ -13,7 +13,9 @@ const KN = ['Tools', 'AI', 'Product', 'Technical', 'Learning next'];
 const KC = ['#ffd27a', '#ffb7a0', '#ffd9a8', '#b9c8ff', '#c9d2ff'];
 const T8 = [[.502, .064, 0], [.207, .424, 1], [.5, .403, 2], [.793, .43, 3]], T9 = [[.502, .031, 0], [.207, .4, 1], [.502, .372, 2], [.797, .4, 3]];
 let TITLES = T8, XI = 3;
-const FPS = 30; let FROM = 1470;  // v8: the sky is fully lit from about frame 1470; v9: its final hold starts at 2683
+const FPS = 30; let FROM = 1470;
+const PF = window.__piFilm || {}, INS = PF.ins || 0;   // a company's 'Next stop' film is INS frames longer (inserted before the sky)
+const baseDur = () => video.duration - INS / FPS;  // v8: the sky is fully lit from about frame 1470; v9: its final hold starts at 2683
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = `
 .pi-film .sk-hd{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;pointer-events:none}
@@ -66,12 +68,12 @@ function loadPortrait() {
   if (PDP) return; PDP = fetch(BASE + 'stars-p.json').then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !j.stars) return; const AKA = { 'LLM evals': 'Evals', 'AI agents & MCP': 'Agents · MCP', Experimentation: 'Experiments' };  // the renderer's short names
     const pos = S.map(q => j.stars[q[0]] || j.stars[AKA[q[0]]] || null);
-    PD = { from: j.from || (video.duration < 85 ? 2280 : 2683), pos, titles: j.titles || [] };
+    PD = { from: (j.from || (baseDur() < 85 ? 2280 : 2683)) + INS, pos, titles: j.titles || [] };
     SEGP = GROUP.map(ids => chain(ids.filter(i => pos[i]), i => [pos[i][0], pos[i][1] * 16 / 9])); check();
   }).catch(() => {});
 }
 // which film is loaded: the 2773-frame v9 runs about 92 s, v8 about 49 s
-function pickFilm() { const v9 = video.duration > 70; XI = v9 ? 5 : 3; TITLES = v9 ? T9 : T8; FROM = v9 ? (video.duration < 85 ? 2280 : 2683) : 1470;   /* the 78 s cut rests on the sky from frame 2280 */
+function pickFilm() { const v9 = baseDur() > 70; XI = v9 ? 5 : 3; TITLES = v9 ? T9 : T8; FROM = (v9 ? (baseDur() < 85 ? 2280 : 2683) : 1470) + INS;   /* the 78 s cut rests on the sky from frame 2280 */
   PORT = video.videoHeight > video.videoWidth; if (PORT) { loadPortrait(); if (PD) { TITLES = PD.titles; FROM = PD.from; } } }
 const fits = () => PORT ? !!PD && innerHeight > innerWidth : innerWidth > innerHeight && innerWidth >= 900;
 
@@ -179,8 +181,8 @@ function setOn(v) {
 // on only while the film is open and resting on its last frames
 // the film's last frame, rendered at twice the resolution: laid over the video once it rests on the final sky, so the stars stay sharp
 let hd = null, hdOk = false;
-function hdCheck() { if (PORT || !(video.duration > 70)) { if (hd) hd.classList.remove('on'); return; } const f = video.currentTime * FPS;
-  if (!hd && f >= FROM - 400) { hd = new Image(); hd.className = 'sk-hd'; hd.alt = ''; hd.decoding = 'async'; hd.onload = () => { hdOk = true; check(); }; hd.src = BASE + 'sky-hd.jpg'; film.appendChild(hd); }
+function hdCheck() { if (PORT || !(baseDur() > 70)) { if (hd) hd.classList.remove('on'); return; } const f = video.currentTime * FPS;
+  if (!hd && f >= FROM - 400) { hd = new Image(); hd.className = 'sk-hd'; hd.alt = ''; hd.decoding = 'async'; hd.onload = () => { hdOk = true; check(); }; hd.src = BASE + (PF.for ? 'for/' + PF.for + '/' : '') + 'sky-hd.jpg'; film.appendChild(hd); }
   if (hd) hd.classList.toggle('on', hdOk && !video.seeking && f >= FROM && ov.classList.contains('on')); }
 function check() { if (video.duration) { pickFilm(); hdCheck(); } setOn(ov.classList.contains('on') && scroller.classList.contains('on') && !video.seeking && video.currentTime * FPS >= FROM && fits()); }
 (function wait(n) {

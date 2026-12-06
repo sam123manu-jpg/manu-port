@@ -4,10 +4,13 @@
 (() => {
 'use strict';
 const BASE = '/film/rock/';
-const SONG = BASE + 'forty-eight-lights-walk-v4.mp3', LYRICS = BASE + 'forty-eight-lights-walk-v4.json';
-const DUR = 78.0;              // the film: 2340 frames at 30 fps; the song is locked to it this far
-const SONG_LEN = 98.03;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
-const SKY = 66.8;              // from here the lights fade so the real skill sky reads
+// a company's 'Next stop' film (intro.js sets window.__piFilm) is INS s longer: its song has an 8 s bridge from the outro at
+// 66.43 s (a beat before "Night falls"), and every lyric from there on is 8 s later, so the song stays locked to the film.
+const PF = window.__piFilm || {}, INS = (PF.ins || 0) / 30, NSAT = PF.at || 1e9, NSF = PF.ins || 0;
+const SONG = BASE + (INS ? `forty-eight-lights-walk-v4-${PF.for}.mp3` : 'forty-eight-lights-walk-v4.mp3'), LYRICS = BASE + (INS ? `forty-eight-lights-walk-v4-${PF.for}.json` : 'forty-eight-lights-walk-v4.json');
+const DUR = 78.0 + INS;              // the film: 2340 frames at 30 fps; the song is locked to it this far
+const SONG_LEN = 98.03 + INS;       // then its own outro plays on over the night sky (the film holds its last frame) and fades
+const SKY = 66.8 + INS;              // from here the lights fade so the real skill sky reads
 const BEAT = 60 / (83.5 * 1.035); // this take: 83.5 bpm, played 3.5% faster to meet the film
 const COLOURS = ['#ff2d75', '#2dc8ff', '#ffc62d', '#a23cff', '#2dffaa'];
 const PLACES = { manipal: 'Manipal', 'vision-lab': 'Vision Lab', 'learning-tower': 'Learning Tower', gmng: 'GMNG', 'xy-ads': 'XY Ads', library: 'The Library',
@@ -167,7 +170,7 @@ function boot(n) {
     fx.after(cv);
     const g = cv.getContext('2d'); let W = 0, H = 0, dpr = 1;
     // Caveat (SIL Open Font License), self-hosted under its own name so the film's other Caveat text is left as it is
-    const FONT = '"RW Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive', NIGHT = 66.5;
+    const FONT = '"RW Caveat", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive', NIGHT = 66.5 + INS;
     let fontReady = false, fontP = null;
     const loadFont = () => fontP || (fontP = (window.FontFace ? new FontFace('RW Caveat', `url(${BASE}caveat-700-latin.woff2)`, { weight: '700' }).load()
       .then(ff => { document.fonts.add(ff); fontReady = true; }) : Promise.reject()).catch(() => {}));
@@ -348,10 +351,10 @@ function boot(n) {
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
       if (!on) return;
       if (birdTrack && !reduce) { // birds from the film itself
-        const f = frame(), b = birdTrack.get(Math.round(t * 30)) || [];
+        const f = frame(), fv = Math.round(t * 30), b = (fv < NSAT ? birdTrack.get(fv) : fv >= NSAT + NSF ? birdTrack.get(fv - NSF) : null) || [];
         birds = b.map(([, x, y, s]) => ({ x: f.x + x * f.w, y: f.y + y * f.h, s: s * f.w }));
       }
-      const now = performance.now(), sky = 1 - clamp((t - 75.1) / 0.9); // gone before the stars you can touch light up (76.0 s, frame 2280)
+      const now = performance.now(), sky = 1 - clamp((t - 75.1 - INS) / 0.9); // gone before the stars you can touch light up (76.0 s, frame 2280)
       const paint = (c, fade, lift) => (c.night ? drawNight(c, t, fade, lift, ms) : drawVerse(c, t, fade, lift));
       if (old) { const u = (now - old.leaving) / OUT(old); if (u >= 1) old = null; else paint(old, (1 - u) * sky, (old.night ? 30 : 12) * ease(u)); }
       const inA = cur ? clamp((now - (cur.born || 0)) / 220) : 1; // fade the new line in once the old one is gone

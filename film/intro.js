@@ -5,6 +5,15 @@
 (() => {
 'use strict';
 const BASE = '/film/';
+// Per-company endings ("Next stop"): manupratap.com/<slug>/ opens /?for=<slug>. The film then carries an 8 s ending made for
+// that company (its own videos in /film/for/<slug>/, inserted after frame AT of the normal film). Everyone else gets the normal film.
+const NS = { almedia: { word: 'Almedia', at: 1886, ins: 240 } };
+const FOR = (() => { try { const q = (new URLSearchParams(location.search).get('for') || '').toLowerCase(); if (NS[q]) { sessionStorage.setItem('pi-for', q); return q; }
+  const k = sessionStorage.getItem('pi-for'); return NS[k] ? k : null; } catch (e) { return null; } })();
+const NSV = FOR ? NS[FOR] : null, INS = NSV ? NSV.ins : 0, NSAT = NSV ? NSV.at : 1e9;
+const fm = f => (f >= NSAT ? f + INS : f);   // a frame of the normal film -> the same moment in this one
+window.__piFilm = { for: FOR, word: NSV && NSV.word, at: NSAT, ins: INS };      // read by sky.js and rock-walk.js (loaded after this file)
+const VBASE = BASE + (FOR ? 'for/' + FOR + '/' : '');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = `
 html.pi-calm #app>:not(#scene){opacity:0!important;pointer-events:none!important;transition:opacity .35s}
@@ -118,17 +127,18 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
 </div>`);
 const $ = s => document.querySelector(s);
 const btn = $('.pi-btn'), ov = $('.pi-ov'), glc = $('.pi-gl'), brc = $('.pi-brush'), film = $('.pi-film'), video = $('.pi-film video'), scroller = $('.pi-scroll'), hud = $('.pi-hud'), load = $('.pi-load');
+if (NSV) { const sp = btn.querySelector('span'); if (sp) sp.textContent = 'See my next stop: ' + NSV.word; btn.setAttribute('aria-label', 'Play the walk through my career, ending at ' + NSV.word); }
 
 // ---------- the film: fetched whole once the button is up, so scrubbing never waits on the network ----------
-const N = 2340, FPS = 30;
+const N = 2340 + INS, FPS = 30;
 const small = Math.min(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 900 || (navigator.connection && navigator.connection.saveData);
 // Phones held upright get the 9:16 portrait film (same frames, same cues). Its poster decides: if film0-p.jpg
 // is missing, POR drops to false before the film is fetched and the landscape film is used as before.
 let POR = matchMedia('(orientation:portrait) and (max-width:700px)').matches && !(navigator.connection && navigator.connection.saveData);
 const big = !small && innerWidth * Math.min(devicePixelRatio || 1, 2) >= 1600 && !(navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));   // big screens get the 1080p film
 const smallP = Math.min(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 600;
-let SRC = BASE + (POR ? (smallP ? 'film-p-480.mp4' : 'film-p-720.mp4') : small ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4');
-const landscape = () => { POR = false; SRC = BASE + (small ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4'); document.documentElement.classList.remove('pi-por'); };
+let SRC = VBASE + (POR ? (smallP ? 'film-p-480.mp4' : 'film-p-720.mp4') : small ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4');
+const landscape = () => { POR = false; SRC = VBASE + (small ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4'); document.documentElement.classList.remove('pi-por'); };
 if (POR) document.documentElement.classList.add('pi-por');
 let filmURL = null, filmP = null, loadPct = 0;
 function fetchFilm() {
@@ -161,6 +171,13 @@ btn.addEventListener('pointerenter', fetchFilm, { once: true });
 // ---------- sound: the film's generated score (same engine as the film page) ----------
 // ---------- sound: generated music + effects, synced to the frame being shown ----------
 const AE = {"N":2340,"ev":[[1,"whoosh",0],[92,"swell",0],[203,"rumble",0],[205,"rumble",1],[208,"rumble",2],[208,"rumble",3],[210,"rumble",4],[220,"boom",0],[221,"boom",1],[224,"boom",2],[226,"boom",3],[228,"boom",4],[252,"chime",0],[264,"chime",1],[276,"chime",2],[288,"chime",3],[299,"chime",4],[311,"chime",5],[323,"chime",6],[335,"chime",7],[347,"chime",8],[359,"chime",9],[371,"chime",10],[429,"step",0],[509,"step",1],[562,"step",0],[597,"step",1],[603,"paper",0],[609,"step",0],[651,"step",1],[663,"kick",0],[685,"step",0],[691,"paper",0],[698,"step",1],[710,"step",0],[723,"step",1],[731,"step",0],[778,"step",1],[804,"step",0],[809,"paper",0],[817,"step",1],[862,"step",0],[892,"step",1],[897,"paper",0],[905,"step",0],[946,"step",1],[980,"step",0],[993,"step",1],[1006,"step",0],[1018,"step",1],[1045,"step",0],[1095,"step",1],[1109,"step",0],[1122,"step",1],[1161,"step",0],[1197,"step",1],[1204,"paper",0],[1210,"step",0],[1223,"step",1],[1273,"step",0],[1298,"step",1],[1301,"paper",0],[1310,"step",0],[1323,"step",1],[1335,"step",0],[1345,"step",1],[1375,"step",0],[1416,"step",1],[1425,"paper",0],[1429,"step",0],[1446,"step",1],[1500,"step",0],[1517,"step",1],[1530,"step",0],[1571,"step",1],[1605,"step",0],[1618,"step",1],[1630,"step",0],[1643,"step",1],[1652,"step",0],[1662,"step",1],[1674,"step",0],[1688,"step",1],[1748,"pen",0],[1767,"clack",0],[1771,"clack",1],[1774,"clack",2],[1776,"clack",3],[1779,"clack",4],[1783,"clack",5],[1784,"clack",6],[1787,"clack",7],[1791,"clack",8],[1794,"clack",9],[1796,"clack",10],[1799,"clack",11],[1834,"pop",0],[1838,"pop",1],[1842,"clack",0],[1842,"pop",2],[1842,"pop",3],[1846,"clack",1],[1846,"pop",4],[1846,"pop",5],[1847,"pop",6],[1849,"clack",2],[1850,"pop",7],[1852,"clack",3],[1853,"pop",8],[1853,"pop",9],[1857,"clack",4],[1857,"pop",10],[1858,"pop",11],[1858,"pop",12],[1860,"clack",5],[1861,"pop",13],[1861,"pop",14],[1864,"clack",6],[1868,"clack",7],[1895,"swell",0],[2056,"chime",0],[2079,"chime",1],[2085,"chime",2],[2091,"chime",3],[2116,"chime",1],[2149,"chime",2],[2184,"chime",3],[2217,"chime",4],[2246,"chime",5]],"layers":{"water":[18,112],"plane":[1311,1459],"walk":[495,2075]},"chapters":[0,108,198,297,441,495,2075]};
+if (INS) {   // the company ending: shift every cue after the insert, then add the build's own sounds (frames of its 8 s, from 0)
+  AE.N += INS; AE.ev = AE.ev.map(([f, ty, k]) => [fm(f), ty, k]); for (const k in AE.layers) AE.layers[k] = AE.layers[k].map(fm);
+  const B = [[4, 'step', 0], [13, 'step', 1], [22, 'step', 0], [31, 'step', 1], [40, 'step', 0], [49, 'step', 1], [26, 'swell', 0]];
+  for (let i = 0; i < 6; i++) B.push([64 + 18 * i, 'clack', i], ...(i ? [[64 + 18 * i, 'chime', i]] : []));
+  B.push([182, 'boom', 1]); for (let i = 0; i < 6; i++) B.push([200 + 3 * i, 'pop', i]); B.push([228, 'chime', 5]);
+  B.forEach(([j, ty, k]) => AE.ev.push([NSAT + j, ty, k])); AE.ev.sort((a, b) => a[0] - b[0]);
+}
 const Snd = (() => {
   let ac = null, master, music, sfx, verb, water, waterG, plane, planeG, planeO, on = false, last = -1, timer = 0, nextT = 0, step8 = 0, chap = 0;
   const NB = () => { const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
@@ -457,6 +474,8 @@ const CH = [
   { from: 1821, t: 'Skills find their place', s: 'Each paper bird drops its skills into the strip, then lands on the board and unfolds into its own line of the CV.' },
   { from: 1876, t: 'The skill sky', s: 'Night falls and he looks up at the Skills island, which has hung in the sky since the last city. One skill lifts off on a thread of light and becomes a star, then the rest rise like lanterns, and the constellations light one by one: Tools, AI, Product, Technical. The faint stars are what he is learning next.' },
 ];
+if (INS) { const at = CH.findIndex(h => h.from >= 1876); CH.forEach(h => { if (h.from >= 1876) h.from += INS; });
+  CH.splice(at, 0, { from: 1876, t: 'Next stop: ' + NSV.word, s: 'The road runs on past the board to an empty plot. His skills turn up as the crew, each stop of the career pours one floor, and the ' + NSV.word + ' tower goes up.' }); }
 const ct = $('.pi-ct'), cs = $('.pi-cs'), bar = $('.pi-bar'), hint = $('.pi-hint'); let chap = -1, cur = -1, want = 0, tgt = 0, sm = 0, graf = 0;
 function frameAt() { const max = scroller.scrollHeight - scroller.clientHeight; const p = max > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / max)) : 0; return [Math.min(N - 1, Math.round(p * (N - 1))), p]; }
 function scrub() {
