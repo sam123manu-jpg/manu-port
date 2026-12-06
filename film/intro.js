@@ -95,6 +95,7 @@ html.pi-lock,html.pi-lock body{overscroll-behavior:none}
 .pi-hold button.on{background:#3b2a8f;transform:scale(.97)}
 @media (pointer:coarse){.pi-hold{display:flex}.pi-hint{white-space:nowrap;font-size:24px;padding:10px 20px}}
 @media (orientation:portrait){html:not(.pi-por) .pi-film video{object-fit:contain;object-position:50% 34%}}
+@media (orientation:landscape){.pi-film video{transition:object-position .7s ease}.pi-film video.ns-up{object-position:50% 0%}}
 /* portrait phones with the 9:16 film: no "turn sideways" tip, a lighter caption over the full-screen picture */
 /* (5 Dec, Manu) no chapter title or narration over the picture: the film tells it. Chips stay. */
 .pi-cap{visibility:hidden}
@@ -482,6 +483,7 @@ function scrub() {
   const [i, p] = frameAt(); bar.style.width = (p * 100).toFixed(2) + '%';
   let k = 0; CH.forEach((h, j) => { if (i >= h.from) k = j; }); if (k !== chap) { chap = k; ct.textContent = CH[k].t; cs.textContent = CH[k].s; }
   if (i > 3) hint.classList.remove('on');
+  if (INS) video.classList.toggle('ns-up', i >= NSAT - 30 && i < NSAT + INS + 100);   // short landscape screens crop the film: keep the tower's crown in view while it goes up
   Snd.frame(i, k); tgt = i; if (!graf) graf = requestAnimationFrame(glide);
 }
 // ease the shown frame toward the scroll position, so a flick of the wheel walks through the frames instead of jumping
