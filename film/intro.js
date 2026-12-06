@@ -171,7 +171,7 @@ function seat() { const row = document.querySelector('#title .title-actions'); i
 // ---------- the button: appears when the city is ready ----------
 (function waitCity(n) {
   // (the phone wait for the 'Tap an island' note went with the move into the title card: they no longer meet)
-  if (window.__cityReady || n > 120) { btn.hidden = false; requestAnimationFrame(() => btn.classList.add('on')); setTimeout(fetchFilm, 2500); return; }
+  if (window.__cityReady || n > 120) { btn.hidden = false; requestAnimationFrame(() => btn.classList.add('on')); if (!window.__next) setTimeout(fetchFilm, 2500); return; }   // /test/city/: the film downloads only when asked for
   setTimeout(() => waitCity(n + 1), 250);
 })(0);
 btn.addEventListener('pointerenter', fetchFilm, { once: true });
