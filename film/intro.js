@@ -391,6 +391,9 @@ const q = id => document.getElementById(id);
 function start() {
   if (busy || mode !== 'site') return; busy = true; mode = 'in';
   fetchFilm(); Snd.setOn(true); sndBtn(true); btn.classList.remove('on');
+  // Safari lets a video play later from script only if it was started inside a tap or click: start it here, while this
+  // click is still the user's (it has no film yet, so nothing shows; the promise just fails quietly once the film is set)
+  { video.muted = true; const p = video.play(); if (p && p.catch) p.catch(() => {}); }
   // the homepage's own Rock on (Make the Call) stops so the film's sound and its walk song don't play over it
   { const hr = q('btn-rock'); if (hr && hr.getAttribute('aria-pressed') === 'true') hr.click(); }
   const title = q('title'), modeB = q('btn-mode'), reset = q('btn-reset');
@@ -441,6 +444,8 @@ async function enterFilm() {
   video.currentTime = 0; scroller.scrollTop = 0;
   setTimeout(() => { glc.style.display = 'none'; brc.getContext('2d').clearRect(0, 0, brc.width, brc.height); }, 120);
   scroller.classList.add('on'); hud.classList.add('on'); mode = 'film'; busy = false; cur = -1; sm = 0; scrub();
+  document.documentElement.classList.add('pi-film-on');   // the city under the film stops drawing (main.js), so the GPU is the film's
+  cancelAnimationFrame(fraf); vel = 0; lastTgt = -1; lastPaint = 0; fraf = requestAnimationFrame(flowTick);
   // iPhone Safari can put a scroller back where it was once it turns visible again: hold it at the start for a
   // moment, until the visitor moves the film themselves
   { const until = performance.now() + 800; let moved = false; const mine = () => { moved = true; };
@@ -456,14 +461,14 @@ function restore() {
   back = null;
 }
 function leave() {
-  if (busy) return; stop(); Snd.setOn(false); hint.classList.remove('on'); hud.classList.remove('on'); scroller.classList.remove('on');
+  if (busy) return; stop(); flowStop(); document.documentElement.classList.remove('pi-film-on'); Snd.setOn(false); hint.classList.remove('on'); hud.classList.remove('on'); scroller.classList.remove('on');
   ov.style.transition = 'opacity .5s'; ov.style.opacity = '0';
   setTimeout(() => { ov.classList.remove('on'); ov.style.opacity = ''; ov.style.transition = ''; ov.setAttribute('aria-hidden', 'true'); film.classList.remove('on'); document.documentElement.style.overflow = ''; mode = 'site'; rewind(); restore(); btn.classList.add('on'); btn.focus(); }, 500);
 }
 // 6 Dec (Manu: a reopened film sometimes started on its last frame): every close rewinds the film to frame 0
 // and takes down the sky's sharp last-frame still, so nothing from the last visit can show on the next open
 function rewind() {
-  stop(); hdir = 0; cancelAnimationFrame(hraf); cancelAnimationFrame(graf); graf = 0;
+  stop(); flowStop(); hdir = 0; cancelAnimationFrame(hraf); cancelAnimationFrame(graf); graf = 0;
   cur = -1; want = 0; tgt = 0; sm = 0; scroller.scrollTop = 0;
   try { video.currentTime = 0; } catch (e) { /* no film loaded yet */ }
   document.querySelector('.sk-hd')?.classList.remove('on'); document.documentElement.classList.remove('sk-on');
@@ -491,12 +496,52 @@ function scrub() {
   let k = 0; CH.forEach((h, j) => { if (i >= h.from) k = j; }); if (k !== chap) { chap = k; ct.textContent = CH[k].t; cs.textContent = CH[k].s; }
   if (i > 3) hint.classList.remove('on');
   if (INS) video.classList.toggle('ns-up', i >= NSAT - 30 && i < NSAT + INS + 100);   // short landscape screens crop the film: keep the tower's crown in view while it goes up
-  Snd.frame(i, k); tgt = i; if (!graf) graf = requestAnimationFrame(glide);
+  Snd.frame(i, k); tgt = i; track(); if (!graf && !flowOn) graf = requestAnimationFrame(glide);
 }
 // ease the shown frame toward the scroll position, so a flick of the wheel walks through the frames instead of jumping
-function glide() { const d = tgt - sm; sm = Math.abs(d) < .6 || reduce ? tgt : sm + d * .22; want = Math.round(sm); seek(); graf = sm !== tgt ? requestAnimationFrame(glide) : 0; }
-function seek() { if (video.seeking || want === cur || !video.duration) return; cur = want; video.currentTime = Math.min(video.duration - .001, (want + .5) / FPS); }
-video.addEventListener('seeked', seek);
+function glide() { if (flowOn) { graf = 0; return; } const d = tgt - sm; sm = Math.abs(d) < .6 || reduce ? tgt : sm + d * .22; want = Math.round(sm); seek(); graf = sm !== tgt ? requestAnimationFrame(glide) : 0; }
+function seek() { if (flowOn || video.seeking || want === cur || !video.duration) return; cur = want; video.currentTime = Math.min(video.duration - .001, (want + .5) / FPS); }
+video.addEventListener('seeked', () => { lastSeek = performance.now(); seek(); });
+// 7 Dec (Manu, Safari: the song played on but the picture stayed on one frame). Safari stops painting a paused video
+// after a few hundred seeks in a row, while its clock keeps moving; the song (and Autoplay, and the hold buttons) moved
+// the film forward by seeking every frame, so it froze about 15-20 s in. Now:
+//  1 flow: steady forward motion plays the video at the motion's speed and only corrects drift (no seeks); scrubbing
+//    with the wheel or a swipe still steps frame by frame.
+//  2 a watchdog: if the video is being moved but has not painted for a second, it is reloaded where it was.
+let vel = 0, lastTgt = -1, lastTs = 0, flowOn = false, flowSince = 0, flowNo = false, fraf = 0, lastSeek = 0, lastPaint = 0, lastKick = 0, reviving = false;
+function track() { const now = performance.now(), dt = (now - lastTs) / 1000;
+  if (lastTgt >= 0 && dt > 0) vel = dt > .25 ? 0 : vel + ((tgt - lastTgt) / dt - vel) * Math.min(1, dt * 5);
+  lastTgt = tgt; lastTs = now; }
+function painted() { lastPaint = performance.now(); video.requestVideoFrameCallback(painted); }
+if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(painted);
+function flowStop() { if (!flowOn) return; flowOn = false; video.pause(); video.playbackRate = 1; cur = -1; sm = Math.max(0, video.currentTime * FPS - .5); if (!graf) graf = requestAnimationFrame(glide); }
+function revive() {
+  lastKick = performance.now(); reviving = true; const t = video.currentTime, s = video.src; flowStop();
+  video.src = s; video.load();
+  const done = () => { reviving = false; try { video.currentTime = t; } catch (e) { /* not ready */ } cur = -1; lastPaint = performance.now(); };
+  video.addEventListener('loadeddata', done, { once: true }); setTimeout(() => { if (reviving) done(); }, 3000);
+}
+function flowTick() {
+  if (mode !== 'film') { flowStop(); fraf = 0; return; }
+  const now = performance.now();
+  if (now - lastTs > 180) vel = 0;
+  const fwd = !reduce && !flowNo && !reviving && video.duration && vel > 9 && vel < 80 && tgt < N - 2;
+  flowSince = fwd ? flowSince || now : 0;
+  if (fwd && now - flowSince > 180) {
+    const at = (tgt + .5) / FPS, drift = at - video.currentTime;
+    if (!flowOn) {
+      flowOn = true; cancelAnimationFrame(graf); graf = 0;
+      if (Math.abs(drift) > .08) video.currentTime = at;
+      const p = video.play(); if (p && p.catch) p.catch(() => { flowNo = true; flowStop(); });   // playing not allowed here: keep seeking
+    } else if (Math.abs(drift) > .4 && !video.seeking) video.currentTime = at + .03;
+    const r = Math.min(2.5, Math.max(.25, vel / FPS * (1 + Math.max(-.4, Math.min(.4, drift * .8)))));
+    if (Math.abs(r - video.playbackRate) > .03) video.playbackRate = r;
+    cur = -1; sm = tgt;
+  } else flowStop();
+  // watchdog (browsers with requestVideoFrameCallback): moving, visible, but nothing painted for a second
+  if (lastPaint && !reviving && document.visibilityState === 'visible' && (flowOn || now - lastSeek < 300) && now - lastPaint > 1000 && now - lastKick > 4000) revive();
+  fraf = requestAnimationFrame(flowTick);
+}
 scroller.addEventListener('scroll', () => requestAnimationFrame(scrub), { passive: true });
 let playing = false, praf = 0, plast = 0; const pb = $('.pi-play');
 function stop() { playing = false; cancelAnimationFrame(praf); pb.textContent = 'Autoplay'; }
