@@ -1,0 +1,36 @@
+const z=`
+html.next #btn-ai, html.next #btn-call, html.next #btn-mode, html.next #btn-buildings, html.next #lookin { display: none !important; }
+html.next body:not(.exploring) .era { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+#nx-more { position: relative; display: inline-flex; }
+#nx-more > button { display: inline-flex; align-items: center; gap: 6px; }
+#nx-more > button .dots { font-size: 15px; letter-spacing: 1px; line-height: 1; }
+#nx-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 236px; padding: 6px; border-radius: 18px; z-index: 60;
+  background: rgba(255, 255, 255, .94); color: #1d1d1f; box-shadow: 0 18px 44px rgba(10, 30, 60, .24), inset 0 0 0 1px rgba(0, 0, 0, .05);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); opacity: 0; translate: 0 -6px; visibility: hidden;
+  transition: opacity .18s ease, translate .18s ease, visibility 0s linear .18s; }
+#nx-more.open #nx-menu { opacity: 1; translate: 0 0; visibility: visible; transition: opacity .18s ease, translate .18s ease, visibility 0s; }
+#nx-menu button { all: unset; box-sizing: border-box; display: flex; width: 100%; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px;
+  border-radius: 12px; cursor: pointer; font: 500 15px/1.2 -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; }
+#nx-menu button:hover, #nx-menu button:focus-visible { background: rgba(0, 0, 0, .055); }
+#nx-menu button i { width: 22px; text-align: center; font-style: normal; }
+#nx-menu button small { margin-left: auto; font-size: 12px; opacity: .55; }
+#nx-menu button[aria-pressed="true"] small::after { content: "On"; }
+html.rock #nx-menu { background: rgba(28, 22, 40, .94); color: #fff; }
+/* the M badge says where it goes once you've left the opening screen */
+#btn-home .home-cue { display: none; align-items: center; gap: 4px; margin-left: 2px; padding: 0 10px 0 2px; font: 600 14px/1 -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; white-space: nowrap; }
+html.next body:not(.title-mode) #btn-home .home-cue { display: inline-flex; }
+html.next body:not(.title-mode) #btn-home .brand-text { display: none; }
+@media (max-width: 400px) { html.next #topbar .actions { gap: 4px; } html.next #topbar .actions .ghost, html.next #topbar .actions .primary { padding-inline: 9px; }
+  html.next #btn-home .home-cue { padding-right: 6px; font-size: 13px; } }
+@media (max-width: 600px) { #nx-menu { position: fixed; top: calc(58px + env(safe-area-inset-top, 0px)); right: 8px; } }
+@media (max-width: 340px) { html.next #btn-home .hc-t { display: none; } }
+/* chapter card tools */
+.story-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 4px; }
+.story-tools button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(29, 29, 31, .14); background: rgba(255, 255, 255, .72); color: #1d1d1f; font: 600 14px/1 -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; }
+.story-tools button:hover { background: #fff; }
+.story-tools button[aria-pressed="true"] { background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+.story-tools button:disabled { opacity: .55; cursor: default; }
+html.rock .story-tools button { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: inherit; }
+@media (max-width: 860px) { .story-tools { margin: 2px 0 10px; } .story-tools button { min-height: 38px; font-size: 13.5px; } }
+`;function T({islands:o,isPhone:y}){document.head.append(Object.assign(document.createElement("style"),{textContent:z}));const s=t=>document.getElementById(t),h=s("btn-ai"),S=s("btn-call"),A=s("btn-mode"),g=s("btn-buildings"),f=s("btn-claim"),c=s("btn-home");c&&!c.querySelector(".home-cue")&&(c.append(Object.assign(document.createElement("span"),{className:"home-cue",innerHTML:'<span aria-hidden="true">‹</span><span class="hc-t">Start</span>'})),c.setAttribute("aria-label","Back to the start"));const i=document.createElement("div");i.id="nx-more";const e=document.createElement("button");e.type="button",e.className="ghost",e.id="btn-more",e.setAttribute("aria-haspopup","true"),e.setAttribute("aria-expanded","false"),e.setAttribute("aria-controls","nx-menu");const u=document.createElement("div");u.id="nx-menu",u.setAttribute("role","menu");const m=(t,r,x,C="")=>{const a=document.createElement("button");return a.type="button",a.setAttribute("role","menuitem"),a.innerHTML=`<i aria-hidden="true">${t}</i><span></span>${C}`,a.querySelector("span").textContent=r,a.addEventListener("click",()=>{d(),x?.click()}),u.append(a),a},M=m("✦","Show AI work",h,"<small></small>");m("🎯","Make the call",S);const k=m("🧭","Explore freely",A),q=m("📋","Buildings",g,"<small></small>");i.append(e,u),f.parentNode.insertBefore(i,f);const v=()=>{e.innerHTML=y()?'<span class="dots" aria-hidden="true">•••</span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">More</span>':'More <span aria-hidden="true">▾</span>'};v(),addEventListener("resize",v);function B(){M.setAttribute("aria-pressed",h?.getAttribute("aria-pressed")||"false");const t=document.body.classList.contains("exploring");k.querySelector("i").textContent=t?"📖":"🧭",k.querySelector("span").textContent=t?"Back to the story":"Explore freely";const r=(g?.textContent||"").match(/(\d+)\s*of\s*(\d+)/);q.querySelector("small").textContent=r?`${r[1]} of ${r[2]} seen`:""}function I(){B(),i.classList.add("open"),e.setAttribute("aria-expanded","true")}function d(){i.classList.remove("open"),e.setAttribute("aria-expanded","false")}e.addEventListener("click",t=>{t.stopPropagation(),i.classList.contains("open")?d():I()}),addEventListener("pointerdown",t=>{i.contains(t.target)||d()},!0),addEventListener("keydown",t=>{t.key==="Escape"&&i.classList.contains("open")&&(d(),e.focus())});const w=document.querySelector("#story .story-col")||document.querySelector("#story");let n=null,l,p;function b(){if(!n)return;const t=o.looking;l.setAttribute("aria-pressed",String(t)),l.innerHTML=t?'<span aria-hidden="true">✕</span> Put it back':'<span aria-hidden="true">◫</span> Look inside',p.disabled=o.building,p.innerHTML=o.building?'<span aria-hidden="true">🏗</span> Building…':'<span aria-hidden="true">🏗</span> Watch it get built'}function L(){const t=document.querySelector("#story .story-col");if(!t||t.querySelector(".story-tools")||t.querySelector(".story-actions"))return;n=document.createElement("div"),n.className="story-tools",n.setAttribute("role","group"),n.setAttribute("aria-label","This island"),l=document.createElement("button"),l.type="button",p=document.createElement("button"),p.type="button",l.addEventListener("click",()=>{o.lookInside(!o.looking),b()}),p.addEventListener("click",()=>{o.replay()&&b()}),n.append(l,p);const r=t.querySelector(".story-stops"),x=t.querySelector(".story-nav");y()&&r?r.after(n):x?t.insertBefore(n,x):t.append(n),b()}w&&new MutationObserver(L).observe(w,{childList:!0,subtree:!1}),L();let E="";return setInterval(()=>{if(!n?.isConnected)return;const t=`${o.looking}|${o.building}`;t!==E&&(E=t,b())},250),{close:d}}export{T as createNextUI};
