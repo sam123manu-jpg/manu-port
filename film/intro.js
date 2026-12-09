@@ -221,8 +221,11 @@ const small = Math.min(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1
 let POR = matchMedia('(orientation:portrait) and (max-width:700px)').matches && !(navigator.connection && navigator.connection.saveData);
 const big = !small && innerWidth * Math.min(devicePixelRatio || 1, 2) >= 1600 && !(navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || ''));   // big screens get the 1080p film
 const smallP = Math.min(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 600;
-let SRC = VBASE + (POR ? (smallP ? 'film-p-480.mp4' : 'film-p-720.mp4') : small ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4');
-const landscape = () => { POR = false; SRC = VBASE + (small ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4'); document.documentElement.classList.remove('pi-por'); };
+// the landscape film's size goes by the screen's long side: a phone held sideways (844 × 390 at 3x) used to count as
+// small and got the 480p film stretched over 2500 device pixels. Data saver or a 2G/3G connection still get 480p.
+const lowFilm = (navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || ''))) || Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 900;
+let SRC = VBASE + (POR ? (smallP ? 'film-p-480.mp4' : 'film-p-720.mp4') : lowFilm ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4');
+const landscape = () => { POR = false; SRC = VBASE + (lowFilm ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4'); document.documentElement.classList.remove('pi-por'); };
 if (POR) document.documentElement.classList.add('pi-por');
 let filmURL = null, filmP = null, loadPct = 0;
 function fetchFilm() {
