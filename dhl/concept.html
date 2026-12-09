@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaThi concept (first version) · Manu Pratap Singh</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A concept for SaaThi, the DHL LINK assistant: answers with evidence, honest when unsure, measured from day one. By Manu Pratap Singh.">
+<meta property="og:title" content="SaaThi: from answers to trusted resolutions">
+<meta property="og:description" content="A concept by Manu Pratap Singh: the presentation, a clickable prototype, a short film and the plan.">
+<meta property="og:image" content="https://manupratap.com/dhl/img/og.jpg">
+<meta property="og:url" content="https://manupratap.com/dhl/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* IDEA: a showcase of one case study. Liquid gold hero, one particle system that morphs through the story,
+   a ring of the work you can spin, then the film, the plan and a way to talk. DHL yellow and red on near-black. */
+:root{--y:#FFCC00;--r:#D40511;--ink:#0B0B0D;--ink2:#141417;--paper:#F4F2EC;--mut:#9A9AA2;--line:rgba(255,255,255,.12);
+  --ease:cubic-bezier(.2,.8,.2,1);--disp:'Inter Tight',Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--ink);color:#fff;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:20px;padding:16px clamp(16px,3vw,36px);
+  mix-blend-mode:normal;transition:background .4s,backdrop-filter .4s}
+.bar.solid{background:rgba(11,11,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 16px/1 var(--disp);letter-spacing:-.01em}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--y);color:var(--ink);display:grid;place-items:center;font:800 15px/1 var(--disp);font-style:normal}
+.bar nav{display:flex;gap:4px;margin-left:auto}
+.bar nav a{text-decoration:none;font:500 14px/1 Inter;padding:9px 12px;border-radius:99px;color:#d7d7dc;transition:background .2s,color .2s}
+.bar nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.chip{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 11px;border-radius:99px;border:1px solid rgba(255,204,0,.45);color:var(--y);white-space:nowrap}
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--y),var(--r));z-index:60}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;align-items:end}
+#liquid{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(120% 90% at 70% 30%,#5a4300 0,#1b1500 45%,var(--ink) 75%)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,11,13,.55) 0,transparent 22%,transparent 45%,rgba(11,11,13,.82) 100%),radial-gradient(70% 60% at 18% 78%,rgba(11,11,13,.65),transparent 70%)}
+.hin{position:relative;z-index:2;padding:0 clamp(18px,4vw,56px) clamp(28px,6vh,64px);max-width:1500px}
+.kick{color:var(--y);margin-bottom:22px;display:flex;gap:14px;flex-wrap:wrap}
+.kick span+span:before{content:"·";margin-right:14px;color:#fff6}
+h1{font:800 clamp(54px,10.4vw,176px)/.88 var(--disp);letter-spacing:-.045em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .w{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.09s)}
+h1 .st{position:relative;color:#ffffffb3}
+h1 .st:after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.09em;background:var(--r);transform:scaleX(0);transform-origin:0 50%;animation:wipe .7s var(--ease) 1.25s forwards}
+h1 .gold{color:var(--y)}
+@keyframes rise{to{transform:none}}
+@keyframes wipe{to{transform:scaleX(1)}}
+.hsub{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:30px;opacity:0;animation:fade .9s ease 1.5s forwards}
+.hsub p{max-width:440px;color:#e8e8ec;font-size:18px}
+@keyframes fade{to{opacity:1}}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 Inter;padding:15px 20px;border-radius:99px;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--y);color:var(--ink)}
+.btn.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.btn.k{background:var(--ink);color:#fff}
+.btn svg{width:16px;height:16px}
+.cue{position:absolute;right:clamp(18px,4vw,56px);bottom:clamp(28px,6vh,64px);z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;color:#fffb;opacity:0;animation:fade 1s ease 2s forwards}
+.cue b{width:1px;height:64px;background:linear-gradient(var(--y),transparent);transform-origin:top;animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.cue span{writing-mode:vertical-rl}
+
+/* morph */
+.morph{position:relative;height:520vh;background:var(--ink)}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+#dots{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:clamp(18px,4vw,56px);bottom:clamp(30px,8vh,90px);width:min(680px,calc(100% - 36px));z-index:2}
+.cap .k{color:var(--y);margin-bottom:14px;height:16px;position:relative}
+.cap .t{font:800 clamp(34px,4.6vw,68px)/.98 var(--disp);letter-spacing:-.035em;position:relative;min-height:2.1em}
+.cap .s{color:#c9c9cf;margin-top:16px;font-size:18px;max-width:460px;position:relative;min-height:3.2em}
+.cap .sw{position:absolute;left:0;right:0;top:0}
+.cap .sw .wd{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(8px);transition:opacity .5s var(--ease),transform .6s var(--ease),filter .5s;transition-delay:calc(var(--i)*.035s)}
+.cap .sw.on .wd{opacity:1;transform:none;filter:none}
+.cap .sw.out{opacity:0;transition:opacity .22s ease}
+.cap .sw.out .wd{transition:none}
+.cap .sw .wd{transition-delay:calc(.18s + var(--i)*.035s)}
+.steps{position:absolute;right:clamp(18px,4vw,56px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:2}
+.steps i{width:6px;height:6px;border-radius:50%;background:#fff3;transition:background .3s,transform .3s}
+.steps i.on{background:var(--y);transform:scale(1.6)}
+.mtag{position:absolute;left:clamp(18px,4vw,56px);top:88px;color:#fff8;z-index:2}
+
+/* ring */
+.ring{position:relative;height:640vh;background:radial-gradient(90% 60% at 50% 45%,#1d1a10 0,var(--ink) 70%)}
+.ring .pin{display:grid;grid-template-rows:auto 1fr auto}
+.rhead{padding:96px clamp(18px,4vw,56px) 0;display:flex;align-items:end;justify-content:space-between;gap:20px;position:relative;z-index:3;pointer-events:none}
+.rhead h2{font:800 clamp(40px,6vw,96px)/.9 var(--disp);letter-spacing:-.04em}
+.rhead h2 em{font-style:normal;color:var(--y)}
+.rhead p{color:var(--mut);text-align:right}
+.stage{position:relative;perspective:1700px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab}
+.stage.drag{cursor:grabbing}
+.wheel{position:absolute;left:50%;top:40%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-7deg)}
+.card{position:absolute;left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);width:var(--cw);height:var(--ch);border-radius:18px;overflow:hidden;
+  text-decoration:none;background:#1a1a1e;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.08);
+  transform-style:preserve-3d;will-change:transform,opacity}
+.card .im{position:absolute;inset:0;background-size:cover;background-position:center top}
+.card.front .im{filter:url(#liq)}
+.card.front .lab{opacity:0}
+.card .lab{transition:opacity .3s}
+.card .lab{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;align-items:end;gap:10px}
+.card .lab b{font:700 17px/1.15 var(--disp);letter-spacing:-.01em}
+.card .lab span{color:var(--y)}
+.card .num{position:absolute;top:12px;left:14px;font:500 11px/1 var(--mono);background:rgba(0,0,0,.55);padding:6px 8px;border-radius:6px;color:#fff;letter-spacing:.06em}
+.card.front{border-color:rgba(255,204,0,.7);box-shadow:0 40px 120px -20px rgba(255,204,0,.25),0 30px 80px -20px rgba(0,0,0,.8)}
+.rfoot{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:0 clamp(18px,4vw,56px) clamp(24px,5vh,48px);position:relative;z-index:3}
+.info{max-width:600px;position:relative;min-height:190px}
+.info .it{position:absolute;left:0;bottom:0;right:0;opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .55s var(--ease);pointer-events:none}
+.info .it.on{opacity:1;transform:none;pointer-events:auto}
+.info .cat{color:var(--y);margin-bottom:10px}
+.info h3{font:800 clamp(26px,3vw,42px)/1 var(--disp);letter-spacing:-.03em}
+.info p{color:#cfcfd5;margin:10px 0 16px;max-width:520px}
+.count{font:800 clamp(64px,9vw,140px)/.8 var(--disp);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5);display:flex;align-items:end;gap:10px}
+.count b{color:var(--y);-webkit-text-stroke:0;display:inline-block;min-width:1.15em;text-align:right}
+.count small{font:500 13px/1 var(--mono);-webkit-text-stroke:0;color:var(--mut);letter-spacing:.08em;margin-bottom:12px}
+
+/* film */
+section.blk{padding:clamp(80px,14vh,150px) clamp(18px,4vw,56px)}
+.eyb{color:var(--y);margin-bottom:18px}
+.h2{font:800 clamp(40px,6.4vw,104px)/.9 var(--disp);letter-spacing:-.045em;max-width:1200px}
+.film .frame{margin-top:44px;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#000;max-width:1400px;border:1px solid var(--line)}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .soon{position:absolute;inset:0;display:grid;place-items:end start;padding:clamp(18px,3vw,36px);background:linear-gradient(transparent 40%,rgba(0,0,0,.8))}
+.film .soon b{font:700 22px/1.2 var(--disp);display:block}
+.film .soon span{color:#d5d5da}
+.film .lede{color:#cfcfd5;max-width:620px;margin-top:22px;font-size:19px}
+
+/* plan */
+.plan{background:var(--paper);color:var(--ink)}
+.plan .eyb{color:var(--r)}
+.rows{margin-top:50px;border-top:1px solid #0002}
+.row{display:grid;grid-template-columns:110px 1fr 1.1fr;gap:24px;padding:30px 0;border-bottom:1px solid #0002;position:relative;isolation:isolate}
+.row:before{content:"";position:absolute;inset:0 -14px;background:var(--y);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);border-radius:12px}
+@media (hover:hover){.row:hover:before{transform:none}}
+.row .n{font:500 13px/1 var(--mono);color:#0008;padding-top:10px}
+.row h3{font:800 clamp(26px,3.4vw,52px)/.95 var(--disp);letter-spacing:-.035em;overflow:hidden}
+.row h3 span{display:block;transform:translateY(102%);transition:transform .9s var(--ease)}
+.row p{color:#33333a;align-self:center;opacity:0;transform:translateY(10px);transition:opacity .8s ease .2s,transform .8s var(--ease) .2s}
+.row.in h3 span,.row.in p{transform:none;opacity:1}
+.deck{display:flex;align-items:center;gap:16px;margin-top:40px;flex-wrap:wrap;color:#33333a}
+
+/* contact */
+.talk{position:relative;background:var(--y);color:var(--ink);overflow:hidden;padding-bottom:40px}
+#goo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.talk .eyb{color:var(--ink)}
+.talk .h2{font-size:clamp(64px,13vw,220px);line-height:.84;position:relative}
+.tgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;margin-top:50px;position:relative}
+.tgrid p{font-size:19px;max-width:560px}
+.links{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
+.links a{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 4px;border-bottom:2px solid var(--ink);text-decoration:none;font:700 clamp(18px,2vw,26px)/1.1 var(--disp);transition:padding .3s var(--ease)}
+@media (hover:hover){.links a:hover{padding-left:16px}}
+.links a small{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.disc{position:relative;margin-top:70px;padding-top:20px;border-top:1px solid #0003;font-size:14px;color:#1d1d20;max-width:900px}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  .bar nav{display:none}
+  .chip{margin-left:auto;font-size:10px;padding:7px 9px}
+  .cue{display:none}
+  .hsub p{font-size:16px}
+  .steps{right:14px}
+  .rhead{padding-top:84px;flex-direction:column;align-items:start}
+  .rhead p{text-align:left}
+  .rfoot{grid-template-columns:1fr}
+  .count{display:none}
+  .info{min-height:210px}
+  .row{grid-template-columns:1fr;gap:10px;padding:24px 0}
+  .row .n{padding:0}
+  .tgrid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  h1 .w,.hsub,.cue,h1 .st:after{animation:none!important;transform:none!important;opacity:1!important}
+  .cue b{animation:none}
+  .card.front .im{filter:none}
+  .cap .sw .wd{transition:none;filter:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="#top"><i>S</i>SaaThi concept</a>
+  <nav aria-label="Sections">
+    <a href="#work">The work</a><a href="story.html">Presentation</a><a href="prototype.html">Prototype</a><a href="#film">Film</a><a href="#plan">Plan</a><a href="#talk">Contact</a>
+  </nav>
+  <span class="chip">Concept by Manu · sample data</span>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <canvas id="liquid" aria-hidden="true"></canvas>
+  <div class="hin">
+    <div class="kick mono"><span>IT Product Owner case</span><span>DHL IT Services</span><span>December 2026</span></div>
+    <h1 aria-label="SaaThi: from answers to trusted resolutions">
+      <span class="ln"><span class="w" style="--i:0">From</span> <span class="w st" style="--i:1">answers</span></span>
+      <span class="ln"><span class="w" style="--i:2">to</span> <span class="w" style="--i:3">trusted</span></span>
+      <span class="ln"><span class="w gold" style="--i:4">resolutions.</span></span>
+    </h1>
+    <div class="hsub">
+      <p>My concept for SaaThi, the DHL LINK assistant. Everything I made for the case is on this page: the presentation, a prototype you can click, a short film and the plan.</p>
+      <div class="btns">
+        <a class="btn y" href="story.html">Start the presentation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn g" href="prototype.html">Try the prototype</a>
+      </div>
+    </div>
+  </div>
+  <div class="cue mono" aria-hidden="true"><span>Scroll</span><b></b></div>
+</section>
+
+<!-- MORPH -->
+<section class="morph" id="morph" aria-label="The idea in four steps">
+  <div class="pin">
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <div class="mtag mono">The idea · sample data</div>
+    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="cap" aria-live="polite">
+      <div class="k mono"></div>
+      <div class="t"></div>
+      <div class="s"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RING GALLERY -->
+<section class="ring" id="work" aria-label="The work">
+  <div class="pin">
+    <div class="rhead">
+      <h2>Everything<br>I <em>made.</em></h2>
+      <p class="mono">8 pieces · scroll or drag<br>click the front card to open</p>
+    </div>
+    <div class="stage" id="stage"><div class="wheel" id="wheel"></div></div>
+    <div class="rfoot">
+      <div class="info" id="info"></div>
+      <div class="count" aria-hidden="true"><b id="cnum">01</b><span>/08</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILM -->
+<section class="blk film" id="film" aria-label="The film">
+  <div class="eyb mono">The film · under a minute · sound on</div>
+  <h2 class="h2">02:07. An order stops at the gateway.</h2>
+  <p class="lede">One failed message, from the moment it stops to the moment it's accepted, built from the prototype's own screens.</p>
+  <div class="frame" id="filmbox">
+    <video controls playsinline preload="metadata" poster="img/film.webp"><source src="saathi-film.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="blk plan" id="plan" aria-label="The plan">
+  <div class="eyb mono">The plan</div>
+  <h2 class="h2">Trust first, then scale.</h2>
+  <div class="rows">
+    <div class="row"><span class="n">01</span><h3><span>Fix the root, not the symptoms</span></h3><p>Wrong answers lose trust, lost trust loses users, and more features can’t fix that. So trust comes before anything new.</p></div>
+    <div class="row"><span class="n">02</span><h3><span>Measure how wrong it is, and why</span></h3><p>A golden set of real past failures with known causes. Every wrong answer gets a cause, and nothing ships unless the set holds or improves.</p></div>
+    <div class="row"><span class="n">03</span><h3><span>Meet people where they’re stuck</span></h3><p>Ask from inside the failed message, with the evidence highlighted. Make the most frequent failure types excellent before covering everything.</p></div>
+    <div class="row"><span class="n">04</span><h3><span>Count what matters, and what can go wrong</span></h3><p>Adoption, quality, time to resolve and business value, plus safety. Counter-metrics make sure faster answers can’t hide costly wrong ones.</p></div>
+    <div class="row"><span class="n">05</span><h3><span>Listen, fix, prove, then expand</span></h3><p>Baseline first, a champion pilot next, and expansion only when agreed gates are met. In the first months SaaThi finds the cause and points to the fix; people make every change.</p></div>
+  </div>
+  <div class="deck" id="deckrow" hidden><a class="btn k" href="saathi-deck.pdf">Download the deck (PDF)</a><span>Five slides, presented on 11 December 2026.</span></div>
+</section>
+
+<!-- CONTACT -->
+<section class="blk talk" id="talk" aria-label="Contact">
+  <canvas id="goo" aria-hidden="true"></canvas>
+  <div class="eyb mono" style="position:relative">About me · Manu Pratap Singh</div>
+  <h2 class="h2">Let’s talk.</h2>
+  <div class="tgrid">
+    <p>Product manager with four years of building products from scratch. I lead AI strategy at MR Neo and I’m finishing the International MBA at The Lisbon MBA. I’d love to talk about making SaaThi the assistant people trust first.</p>
+    <div class="links">
+      <a href="mailto:sam123.manu@gmail.com">sam123.manu@gmail.com <small>Email</small></a>
+      <a href="https://www.linkedin.com/in/pratapmanusingh" target="_blank" rel="noopener">linkedin.com/in/pratapmanusingh <small>LinkedIn</small></a>
+      <a href="https://manupratap.com">manupratap.com <small>Portfolio</small></a>
+    </div>
+  </div>
+  <p class="disc">SaaThi is the name of DHL’s DHL LINK assistant. This page is an independent concept by Manu Pratap Singh, made for an interview. It uses invented sample data and no DHL internal information, and it is not affiliated with or endorsed by DHL.</p>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liq" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence id="liqT" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4"/>
+    <feDisplacementMap id="liqD" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+let VH=innerHeight,VW=innerWidth;
+addEventListener('resize',()=>{VH=innerHeight;VW=innerWidth});
+const sectP=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-VH),0,1)};
+const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<VH};
+const ptr={x:VW*.6,y:VH*.4,tx:VW*.6,ty:VH*.4};
+addEventListener('pointermove',e=>{ptr.tx=e.clientX;ptr.ty=e.clientY},{passive:true});
+
+/* ---------- 1. LIQUID GOLD HERO (WebGL) ---------- */
+const hero=$('.hero'),lc=$('#liquid');
+let gl=null,U={},hs=0;
+try{gl=lc.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'})}catch(e){}
+if(gl){
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float S;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
+  void main(){
+    vec2 uv=(gl_FragCoord.xy-.5*R)/R.y; vec2 m=(M-.5*R)/R.y; float d=length(uv-m);
+    uv-=(uv-m)*.22*exp(-d*d*5.);
+    float t=T*.05+S*1.4;
+    vec2 q=vec2(fbm(uv*1.4+t),fbm(uv*1.4+vec2(5.2,1.3)-t*.8));
+    vec2 r=vec2(fbm(uv*1.4+3.2*q+vec2(1.7,9.2)+t*1.3),fbm(uv*1.4+3.2*q+vec2(8.3,2.8)-t));
+    float f=fbm(uv*1.4+3.4*r);
+    float ridge=pow(.5+.5*sin(f*22.+length(q)*6.-T*.35),5.);
+    vec3 ink=vec3(.043,.043,.05), gold=vec3(1.,.8,0.), deep=vec3(.42,.3,0.), red=vec3(.83,.02,.07);
+    vec3 c=mix(ink,deep,smoothstep(.25,.62,f));
+    c=mix(c,gold,smoothstep(.55,.92,f));
+    c=mix(c,red,smoothstep(.62,.95,r.y)*.6*(1.-smoothstep(.7,.95,f)));
+    c+=ridge*vec3(1.,.93,.7)*.45*smoothstep(.35,.85,f);
+    c+=exp(-d*d*9.)*vec3(.25,.18,0.)*.6;
+    c*=1.-.45*dot(uv*.6,uv*.6);
+    c=mix(c,ink,S*.85);
+    c+=(h(gl_FragCoord.xy+T)-.5)*.04;
+    gl_FragColor=vec4(c,1.);
+  }`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+  try{
+    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+    const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    ['R','T','M','S'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  }catch(e){gl=null}
+}
+function sizeLiquid(){if(!gl)return;const q=Math.min(devicePixelRatio,1.5)*(VW<900?.55:.6);lc.width=Math.round(lc.clientWidth*q);lc.height=Math.round(lc.clientHeight*q);gl.viewport(0,0,lc.width,lc.height);hs=q}
+sizeLiquid();addEventListener('resize',sizeLiquid);
+const t0=performance.now();
+function drawLiquid(now){
+  if(!gl)return;const sp=clamp(-hero.getBoundingClientRect().top/hero.offsetHeight,0,1);
+  gl.uniform2f(U.R,lc.width,lc.height);gl.uniform1f(U.T,RM?8:(now-t0)/1000+8);
+  gl.uniform2f(U.M,ptr.x*hs,(lc.clientHeight-ptr.y)*hs);gl.uniform1f(U.S,sp);gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+/* ---------- 2. OBJECT MORPH (one particle system) ---------- */
+const morph=$('#morph'),dc=$('#dots'),dx=dc.getContext('2d');
+const N=VW<900?1300:2600;
+const CAPS=[
+  {k:'02:07 · NR-104882 · sample data',t:'An order stops at the gateway.',s:'A shipping order fails on its way to the warehouse. Someone has to find out why.'},
+  {k:'Inside the failed message',t:'SaaThi picks it up.',s:'It opens where the problem is, for whoever touches it: analysts, engineers and site teams.'},
+  {k:'Cause · evidence · next check',t:'It finds why, with evidence.',s:'It points to the exact line and says what to check next. When it isn’t sure, it says so and hands over.'},
+  {k:'Accepted at 02:11',t:'People make every change.',s:'SaaThi points to the fix; the engineer makes it in the mapping tool, and every step is logged.'}
+];
+const COLS=[[212,5,17],[255,204,0],[255,255,255],[255,204,0]];
+let shapes=[],P=null,dw=0,dh=0,dpr=1,placed=false;
+function sample(draw){
+  const W=520,H=320,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fff';x.strokeStyle='#fff';x.lineCap='round';x.lineJoin='round';draw(x,W,H);
+  const d=x.getImageData(0,0,W,H).data,pts=[];
+  for(let y=0;y<H;y+=2)for(let i=0;i<W;i+=2)if(d[(y*W+i)*4+3]>128)pts.push([i/W-.5,(y/H-.5)*H/W]);
+  for(let i=pts.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
+  const out=new Float32Array(N*2);for(let i=0;i<N;i++){const p=pts[i%pts.length];out[i*2]=p[0]+(i>=pts.length?(Math.random()-.5)*.004:0);out[i*2+1]=p[1]}
+  return out;
+}
+function buildShapes(){
+  const F='800 150px "Inter Tight", Inter, sans-serif';
+  shapes=[
+    sample((x,W,H)=>{x.font=F;x.textAlign='center';x.textBaseline='middle';x.fillText('02:07',W/2,H/2+6)}),
+    sample((x,W,H)=>{x.font='800 128px "Inter Tight", Inter, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('SaaThi',W/2,H/2+4)}),
+    sample((x,W,H)=>{x.lineWidth=26;x.beginPath();x.arc(W/2-34,H/2-26,82,0,7);x.stroke();x.lineWidth=34;x.beginPath();x.moveTo(W/2+28,H/2+36);x.lineTo(W/2+104,H/2+112);x.stroke();
+      x.lineWidth=12;x.beginPath();x.moveTo(W/2-80,H/2-26);x.lineTo(W/2+12,H/2-26);x.moveTo(W/2-80,H/2+4);x.lineTo(W/2-10,H/2+4);x.moveTo(W/2-80,H/2-56);x.lineTo(W/2-20,H/2-56);x.stroke()}),
+    sample((x,W,H)=>{x.lineWidth=40;x.beginPath();x.moveTo(W/2-120,H/2+4);x.lineTo(W/2-34,H/2+88);x.lineTo(W/2+124,H/2-92);x.stroke()})
+  ];
+  if(!P)P=new Float32Array(N*4);
+}
+function sizeDots(){placed=false;dpr=Math.min(devicePixelRatio,2);dw=dc.clientWidth;dh=dc.clientHeight;dc.width=dw*dpr;dc.height=dh*dpr}
+sizeDots();addEventListener('resize',sizeDots);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(buildShapes);
+buildShapes();
+const capEl=$('.cap'),stepEls=[...document.querySelectorAll('.steps i')];let capI=-1;
+function words(s){return s.split(' ').map((w,i)=>`<span class="wd" style="--i:${i}">${w}</span>`).join(' ')}
+function setCap(i){
+  if(i===capI)return;capI=i;const c=CAPS[i];
+  ['k','t','s'].forEach(f=>{const host=capEl.querySelector('.'+f);
+    host.querySelectorAll('.sw').forEach(o=>{if(o.classList.contains('out')){o.remove();return}o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.remove(),260)});
+    const el=document.createElement('div');el.className='sw';el.innerHTML=words(c[f]);host.appendChild(el);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(el.isConnected)el.classList.add('on')}));});
+  stepEls.forEach((e,j)=>e.classList.toggle('on',j===i));
+}
+setCap(0);
+let mLast=0,mVel=0,mT=0;
+function drawDots(now){
+  const p=sectP(morph);const s=p*3.25-.1;const k=clamp(Math.floor(s),0,2);const f=RM?(s-k>.5?1:0):ss(.3,.75,s-k);
+  const fk=s>=3?1:(s<=0?0:f);
+  setCap(fk>.5?k+1:k);
+  mVel+=((p-mLast)*60-mVel)*.1;mLast=p;mT+=.016;
+  const A=shapes[k],B=shapes[k+1];if(!A)return;
+  const ca=COLS[k],cb=COLS[k+1];
+  const sc=Math.min(dw*(dw<900?.92:.62),dh*1.5);const cx=dw<900?dw/2:dw*.6,cy=dw<900?dh*.36:dh*.46;
+  const scatter=Math.sin(Math.PI*fk)*(RM?0:1);
+  dx.setTransform(dpr,0,0,dpr,0,0);dx.clearRect(0,0,dw,dh);
+  const r=Math.round(ca[0]+(cb[0]-ca[0])*fk),g=Math.round(ca[1]+(cb[1]-ca[1])*fk),bl=Math.round(ca[2]+(cb[2]-ca[2])*fk);
+  dx.fillStyle=`rgb(${r},${g},${bl})`;
+  const px=ptr.x,py=ptr.y,sz=dw<900?1.7:2;
+  for(let i=0;i<N;i++){
+    const i2=i*2,i4=i*4;
+    let tx=A[i2]+(B[i2]-A[i2])*fk,ty=A[i2+1]+(B[i2+1]-A[i2+1])*fk;
+    const ph=i*.731;
+    tx+=scatter*.16*Math.sin(ph*3.1+mT*.9)+Math.sin(ph+mT*1.3)*.002;
+    ty+=scatter*.12*Math.cos(ph*2.3+mT*.7)+Math.cos(ph*1.7+mT)*.002+mVel*.02*Math.sin(ph);
+    let X=cx+tx*sc,Y=cy+ty*sc;
+    const ddx=X-px,ddy=Y-py,d2=ddx*ddx+ddy*ddy;
+    if(d2<9000&&!RM){const fz=(9000-d2)/9000*28;const d=Math.sqrt(d2)+.1;X+=ddx/d*fz;Y+=ddy/d*fz}
+    P[i4+2]+=(X-P[i4])*.14;P[i4+3]+=(Y-P[i4+1])*.14;P[i4+2]*=.72;P[i4+3]*=.72;
+    if(!placed){P[i4]=X;P[i4+1]=Y;P[i4+2]=P[i4+3]=0}
+    P[i4]+=P[i4+2];P[i4+1]+=P[i4+3];
+    dx.fillRect(P[i4],P[i4+1],sz,sz);
+  }
+  placed=true;
+}
+
+/* ---------- 3. RING GALLERY ---------- */
+const ITEMS=[
+  {img:'img/story.webp',cat:'The presentation',t:'The scroll story',d:'What I’ll present: diagnosis, vision, quality, priorities, measures and the plan, with the live demo inside. Space to advance; best full screen on a laptop.',href:'story.html',cta:'Open the presentation'},
+  {img:'img/s1.webp',cat:'Prototype · scenario 1',t:'Nordvik Retail: an empty carrier field',d:'The answer points to the exact line, recalls a similar past case and lists the fix steps; the engineer makes the change.',href:'prototype.html#s1',cta:'Open scenario 1'},
+  {img:'img/s2.webp',cat:'Prototype · scenario 2',t:'Alto Pharma: a partner changes its format',d:'SaaThi spots the change, pauses its own suggestions for that partner and routes it to the mapping team.',href:'prototype.html#s2',cta:'Open scenario 2'},
+  {img:'img/s3.webp',cat:'Prototype · scenario 3',t:'Kestrel Parts: an error nobody has documented',d:'It says “I’m not sure”, lists what it checked and hands over with the context already written.',href:'prototype.html#s3',cta:'Open scenario 3'},
+  {img:'img/s4.webp',cat:'Prototype · scenario 4',t:'Brightline Home: a message that gives orders',d:'A delivery note tells SaaThi to leak other customers’ data. It treats the text as data, flags it and logs it.',href:'prototype.html#s4',cta:'Open scenario 4'},
+  {img:'img/bts.webp',cat:'Prototype · behind the scenes',t:'How you’d know it’s getting better',d:'A golden set of past cases, the same question asked three ways, drift spotted the morning it starts, weekly use, and safety counts that should stay at zero. Sample numbers.',href:'prototype.html#bts',cta:'Open behind the scenes'},
+  {img:'img/film.webp',cat:'The film',t:'02:07. One failed message.',d:'From the moment an order stops at the gateway to the moment it’s accepted, built from the prototype’s own screens.',href:'#film',cta:'Watch the film'},
+  {img:'img/story-exec.webp',cat:'The plan',t:'Trust first, then scale',d:'Five ideas, one line each, and how the work expands team by team only when the agreed gates are met.',href:'#plan',cta:'Read the plan'}
+];
+const ring=$('#work'),wheel=$('#wheel'),stage=$('#stage'),info=$('#info'),cnum=$('#cnum');
+const NI=ITEMS.length,STEP=360/NI;
+wheel.innerHTML=ITEMS.map((it,i)=>`<a class="card" href="${it.href}" data-i="${i}" aria-label="${it.cat}: ${it.t}"><div class="im" style="background-image:url(${it.img})"></div><span class="num">${String(i+1).padStart(2,'0')}</span><div class="lab"><b>${it.t}</b><span>→</span></div></a>`).join('');
+info.innerHTML=ITEMS.map((it,i)=>`<div class="it" data-i="${i}"><div class="cat mono">${String(i+1).padStart(2,'0')} · ${it.cat}</div><h3>${it.t}</h3><p>${it.d}</p><a class="btn y" href="${it.href}" tabindex="-1">${it.cta} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>`).join('');
+const cards=[...wheel.children],infos=[...info.children];
+let cw=0,ch=0,R=0;
+function sizeRing(){
+  const mob=VW<900;cw=mob?Math.min(VW*.74,340):Math.min(VW*.3,460);ch=cw*.64;
+  R=cw/(2*Math.tan(Math.PI/NI))*1.12;
+  wheel.style.setProperty('--cw',cw+'px');wheel.style.setProperty('--ch',ch+'px');
+  stage.style.perspective=(mob?1000:1700)+'px';
+  wheel.style.transform=`translateZ(${-R}px) rotateX(-7deg)`;
+}
+sizeRing();addEventListener('resize',sizeRing);
+let rot=0,rotT=0,front=-1,rVel=0;
+const T=document.getElementById('liqT'),D=document.getElementById('liqD');let liqStart=0;
+function setFront(i){
+  if(i===front)return;front=i;
+  cards.forEach((c,j)=>{c.classList.toggle('front',j===i);c.tabIndex=0});
+  infos.forEach((e,j)=>{e.classList.toggle('on',j===i);e.querySelector('a').tabIndex=j===i?0:-1});
+  cnum.textContent=String(i+1).padStart(2,'0');liqStart=performance.now();
+}
+function drawRing(now){
+  const p=sectP(ring);const s=p*(NI-1);const k=Math.floor(s),f=s-k;
+  rotT=(k+ss(.25,.75,f))*STEP;
+  const prev=rot;rot+=(rotT-rot)*(RM?1:.12);rVel+=((rot-prev)-rVel)*.2;
+  const sk=clamp(rVel*1.6,-10,10);
+  for(let j=0;j<NI;j++){
+    const a=j*STEP-rot;const rad=a*Math.PI/180;const c=Math.cos(rad);
+    const el=cards[j];
+    el.style.transform=`rotateY(${a}deg) translateZ(${R}px) skewY(${-sk*.3}deg)`;
+    el.style.opacity=(.18+.82*Math.pow((c+1)/2,1.6)).toFixed(3);
+    el.style.zIndex=Math.round(c*100)+100;
+  }
+  setFront(((Math.round(rot/STEP)%NI)+NI)%NI);
+  if(!RM){const e=clamp((now-liqStart)/1100,0,1);const v=(1-e)*(1-e);D.setAttribute('scale',(v*50+Math.min(Math.abs(rVel)*5,24)).toFixed(1));T.setAttribute('baseFrequency',`${(.012+v*.01).toFixed(4)} ${(.02+v*.02).toFixed(4)}`)}
+}
+function scrollToCard(i){const top=ring.offsetTop,h=ring.offsetHeight-VH;scrollTo({top:top+h*(i/(NI-1))+2,behavior:RM?'auto':'smooth'})}
+cards.forEach((c,i)=>{
+  c.addEventListener('click',e=>{if(dragMoved){e.preventDefault();return}if(i!==front){e.preventDefault();scrollToCard(i)}});
+  c.addEventListener('focus',()=>{if(i!==front)scrollToCard(i)});
+});
+let dragging=false,dragMoved=false,dsx=0,dsy=0;
+stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dragging=true;dragMoved=false;dsx=e.clientX;dsy=scrollY;stage.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!dragging)return;const dxv=e.clientX-dsx;if(Math.abs(dxv)>6)dragMoved=true;const h=ring.offsetHeight-VH;scrollTo(0,dsy-dxv*(h/(NI-1))/(cw*1.1))});
+addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;stage.classList.remove('drag');if(dragMoved){setTimeout(()=>dragMoved=false,50);scrollToCard(front)}});
+
+/* ---------- 4. FILM + DECK checks ---------- */
+fetch('saathi-film.mp4',{method:'HEAD'}).then(r=>{if(!r.ok||!/video|octet/.test(r.headers.get('content-type')||''))throw 0}).catch(()=>{
+  $('#filmbox').innerHTML='<img class="poster" src="img/film.webp" alt="A still from the film: the time 02:07 above an order stopped at a gateway"><div class="soon"><div><b>The film is being finished</b><span>It will play here before the interview.</span></div></div>'});
+fetch('saathi-deck.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&/pdf/.test(r.headers.get('content-type')||''))$('#deckrow').hidden=false}).catch(()=>{});
+
+/* ---------- 5. PLAN reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.35});
+document.querySelectorAll('.row').forEach((r,i)=>{r.style.transitionDelay=(i*.04)+'s';io.observe(r)});
+
+/* ---------- 6. LIQUID BLOBS on contact (metaballs) ---------- */
+const talk=$('#talk'),gc=$('#goo'),gx=gc.getContext('2d');
+const blobs=Array.from({length:7},(_,i)=>({x:Math.random(),y:Math.random(),r:.08+Math.random()*.1,ph:i*1.7}));
+let gw=0,gh=0,gpx=-1,gpy=-1;
+function sizeGoo(){gw=Math.round(gc.clientWidth/6);gh=Math.round(gc.clientHeight/6);gc.width=gw;gc.height=gh}
+sizeGoo();addEventListener('resize',sizeGoo);
+const gimg=()=>gx.createImageData(gw,gh);let GI=null;
+function drawGoo(now){
+  if(!GI||GI.width!==gw||GI.height!==gh)GI=gimg();const d=GI.data;const t=now/1000;
+  const r=talk.getBoundingClientRect();const mx=(ptr.x-r.left)/r.width,my=(ptr.y-r.top)/r.height;
+  const B=blobs.map((b,i)=>({x:(b.x+.12*Math.sin(t*.3+b.ph))*gw,y:(b.y+.1*Math.cos(t*.25+b.ph*1.3))*gh,r:b.r*Math.min(gw,gh*1.6)}));
+  if(mx>0&&mx<1&&my>0&&my<1)B.push({x:mx*gw,y:my*gh,r:.11*Math.min(gw,gh*1.6)});
+  let o=0;
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let v=0;for(const b of B){const dx=x-b.x,dy=y-b.y;v+=b.r*b.r/(dx*dx+dy*dy+1)}
+    const a=v>1?Math.min(1,(v-1)*3):0;d[o]=255;d[o+1]=184;d[o+2]=0;d[o+3]=a*255;o+=4}
+  gx.putImageData(GI,0,0);
+}
+
+/* ---------- loop ---------- */
+const bar=$('#bar'),prog=$('#prog');
+let tGoo=0;
+function loop(now){
+  ptr.x+=(ptr.tx-ptr.x)*.12;ptr.y+=(ptr.ty-ptr.y)*.12;
+  const max=document.documentElement.scrollHeight-VH;prog.style.setProperty('--p',(scrollY/max).toFixed(4));
+  bar.classList.toggle('solid',scrollY>VH*.6);
+  if(vis(hero))drawLiquid(now);
+  if(vis(morph))drawDots(now);
+  if(vis(ring))drawRing(now);
+  if(vis(talk)&&(!RM||!tGoo)&&now-tGoo>33){drawGoo(now);tGoo=now}
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
