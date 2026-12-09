@@ -27,7 +27,8 @@ function boot(n) {
   // ---------- the button: first in the film's chip row, so it only exists in the film view ----------
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'rw-btn'; btn.setAttribute('aria-pressed', 'false');
   btn.setAttribute('aria-label', 'Rock on: play the song for this walk'); btn.title = 'Rock on: play the song for this walk';
-  btn.innerHTML = '<span class="horns" aria-hidden="true">🤘</span><span class="long">Rock on</span>';
+  btn.innerHTML = '<span class="horns" aria-hidden="true">🤘</span><span class="lbl">Rock on</span><span class="sub">· watch it with the song</span>';
+  const lbl = btn.querySelector('.lbl');
   chips.prepend(btn);
 
   // ---------- lights over the film ----------
@@ -44,6 +45,8 @@ function boot(n) {
 
   // ---------- the song ----------
   const audio = new Audio(); audio.preload = 'none'; audio.src = SONG;
+  // the loading screen asks for the song's header while it plays (src/ui/next-loader.js): Rock on then starts at once
+  addEventListener('lx:preload', () => { if (audio.preload === 'none' && audio.paused && !audio.currentTime) { audio.preload = 'metadata'; audio.load(); } }, { once: true });
   let ctx = null, analyser = null, bins = null;
   function wire() {
     if (ctx) return;
@@ -96,15 +99,20 @@ function boot(n) {
   function setPlaying(v) {
     want = v; following = false; showPlaying();
     if (!v) { audio.pause(); return; }
+    expect = scroller.scrollTop;   // a scroll event still on its way from Autoplay or a swipe is not the user taking over
     const atEnd = filmT() >= DUR - 0.3, cur = audio.currentTime || 0;
     if (atEnd && cur >= DUR - 0.3 && cur < SONG_LEN - 0.5) { play(); return; } // paused in the outro: carry on from there
     if (atEnd) setFilm(0);
-    audio.currentTime = filmT(); play();
+    // Safari: a seek on a song that has not loaded yet (preload none) never finishes, and the song sits at 0:01 (seen after
+    // Autoplay had moved the film): start it, then put it at the film's time once it knows its length
+    if (audio.readyState < 1 && filmT() > 0.05) { audio.addEventListener('loadedmetadata', () => { audio.currentTime = filmT(); }, { once: true }); play(); }
+    else { audio.currentTime = filmT(); play(); }
   }
   function set(v) {
     if (v === on) return;
     on = v; btn.setAttribute('aria-pressed', String(v));
     btn.setAttribute('aria-label', v ? 'Rock off: stop the song' : 'Rock on: play the song for this walk');
+    lbl.textContent = v ? 'Rock on · playing' : 'Rock on';
     if (v) {
       wire(); box.hidden = false; fx.classList.add('on');
       requestAnimationFrame(() => document.documentElement.classList.add('rw-bar'));
@@ -239,7 +247,10 @@ function boot(n) {
       // keep the whole line (and its drift) inside what you can see, never under the screen edge
       let left = area.x + area.w * spot[0]; if (centred) left += (maxW - blockW) / 2;
       left = Math.min(Math.max(left, f.vx + m + drift), f.vx + f.vw - m - blockW);
-      const top = Math.max(f.vy + m * 0.6, area.y + area.h * spot[1]);
+      let top = Math.max(f.vy + m * 0.6, area.y + area.h * spot[1]);
+      // 9 Dec: the film's round buttons sit in the top-right corner; a line that would run under them starts below them
+      const cr = document.querySelector('.pi-corner')?.getBoundingClientRect();
+      if (cr && cr.width && left + blockW > cr.left - 8 && top < cr.bottom + 6) top = cr.bottom + 6;
       L.rows.forEach((r, ri) => {
         const rw = r.reduce((a, b) => a + b.ww, 0) + L.sp * (r.length - 1);
         let x = centred ? left + (blockW - rw) / 2 : left;
@@ -427,7 +438,7 @@ function boot(n) {
     const dt = last ? Math.min(0.1, (ms - last) / 1000) : 0.016; last = ms;
     const playing = !audio.paused;
     // the song drives the film while it plays; after the user moved the film, it follows them and pauses when they stop
-    if (want && playing) setFilm(audio.currentTime);
+    if (want && playing && audio.readyState >= 2) setFilm(audio.currentTime);
     else if (following && playing && performance.now() - lastMove > 300) {
       // the film stopped moving: the song pauses with it, except at the film's end, where its outro plays on
       if (audio.currentTime >= DUR - 0.15) { want = true; showPlaying(); } else audio.pause();

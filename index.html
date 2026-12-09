@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <script>(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){if(/webgl/.test(t))o=Object.assign({},o,{preserveDrawingBuffer:true});return g.call(this,t,o);};})();</script>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-vvZakADC1XrOdRLcakLMF+EyT7GtZv0w1h5guewipNE=' 'sha256-T0kzX2vUTVyCReBzEvMd8myudcuNlxpbpp/GwH5hnQU=' 'sha256-B9Pqq0Mia3T5OQtpgWkwrtgQW69qegjIAMpiGKbtTpE=' 'sha256-MvKAYCRMuwOKae0mrkvfuS6tl9mzXAe/Sa9uhHCZSPU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://manu-visits.sam123-manu.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-vvZakADC1XrOdRLcakLMF+EyT7GtZv0w1h5guewipNE=' 'sha256-T0kzX2vUTVyCReBzEvMd8myudcuNlxpbpp/GwH5hnQU=' 'sha256-B9Pqq0Mia3T5OQtpgWkwrtgQW69qegjIAMpiGKbtTpE=' 'sha256-CHTk4EAcBNKwiXUiBN0UE/CiBOVJLPpGL+nlFFr4nAw=' 'sha256-MvKAYCRMuwOKae0mrkvfuS6tl9mzXAe/Sa9uhHCZSPU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com https://manu-visits.sam123-manu.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Manu City · Manu Pratap Singh</title>
@@ -47,12 +47,70 @@
       // no title card after ~4 s means the page's script didn't start (old browser, blocked script)
       setTimeout(function () { if (!window.__titleShown) window.__cityFallback('slow'); }, 4000);
     </script>
-    <script type="module" crossorigin src="./assets/main-DkQ62Cz9.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/city-DcnAYhnz.js">
+    <script type="module" crossorigin src="./assets/main-CV-5EN5f.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/city-dOZ83iYr.js">
     <link rel="stylesheet" crossorigin href="./assets/city-909CsHIz.css">
     <link rel="stylesheet" crossorigin href="./assets/main-CbuwXlNz.css">
     <script>window.__next = 1; document.documentElement.classList.add('next');</script>
     <style>html.next #title, html.next .title-hint { display: none !important; } html.next #btn-ai, html.next #btn-call, html.next #btn-mode, html.next #btn-buildings { display: none !important; } html.next:not(.city-ready):not(.no-city) #topbar .actions { opacity: 0; pointer-events: none; } html.next:not(.city-ready) :is(#labels, #eras, #badges, #turnctl, #nav-hint, #btn-reset) { visibility: hidden !important; }</style>
+    <style>html.lx.lx body { background: #06142b !important; }
+html.lx #nx-veil { display: none !important; }
+html.lx #app > :not(#scene) { visibility: hidden !important; }
+html.lx #hx { opacity: 0 !important; visibility: hidden !important; }
+html.lx #hx h1 span, html.lx #hx .row { animation-play-state: paused !important; }
+#lx { position: fixed; inset: 0; z-index: 200; pointer-events: auto; touch-action: none; cursor: progress; contain: strict; }
+html.no-city #lx { display: none; }
+#lx .m { position: absolute; inset: 0; will-change: transform, opacity; }
+#lx svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+#lx .t { position: absolute; left: 0; right: 0; text-align: center; color: #fff; transition: opacity .25s ease;
+  font: 600 11px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; letter-spacing: .42em; text-indent: .42em; text-transform: uppercase; }
+#lx .t b { font-weight: 600; opacity: .95; text-shadow: 0 1px 12px rgba(42, 27, 92, .35); }
+#lx .bar { width: min(220px, 52vw); height: 2px; margin: 14px auto 0; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, .3); }
+#lx .bar i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+#lx.out .t { opacity: 0; }</style>
+    <script>(function () {
+  var d = document.documentElement, q = new URLSearchParams(location.search);
+  if (d.classList.contains('no-city') || q.has('nolx')) return;
+  var seen = null; try { seen = sessionStorage.getItem('mp-lx'); } catch (e) {}
+  if (seen && !q.has('lx')) return;
+  try { sessionStorage.setItem('mp-lx', '1'); } catch (e) {}
+  d.classList.add('lx');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('lx-rm');
+  var NS = 'http://www.w3.org/2000/svg', M = [4,78, 4,4, 24,4, 50,40, 76,4, 96,4, 96,78, 76,78, 76,38, 58,62, 42,62, 24,38, 24,78];
+  var el = document.createElement('div'); el.id = 'lx'; el.setAttribute('role', 'progressbar'); el.setAttribute('aria-label', 'Loading the city');
+  el.innerHTML = '<div class="m"><svg aria-hidden="true"><defs><linearGradient id="lx-g" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#2a1b5c"/><stop offset=".38" stop-color="#7b2f8f"/><stop offset=".66" stop-color="#ff5f8f"/><stop offset="1" stop-color="#ffb36b"/>' +
+    '</linearGradient></defs><path class="f" fill="url(#lx-g)" fill-rule="evenodd"/><path class="s" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div>' +
+    '<div class="t"><b>Manu Pratap Singh</b><div class="bar"><i></i></div></div>';
+  d.appendChild(el);
+  var wrap = el.firstChild, svg = wrap.firstChild, f = svg.querySelector('.f'), s = svg.querySelector('.s'), t = el.querySelector('.t'), bar = el.querySelector('.bar i');
+  var lx = window.__lx = { el: el, p: 0, ax: 0, ay: 0 };
+  // the M, centred a little above the middle; ~78% of a phone's width, at most 560 px wide on a laptop
+  lx.layout = function () {
+    var W = innerWidth, H = innerHeight, mw = Math.min(W * 0.78, 560, H * 0.46 * 1.25), mh = mw * 0.8, x0 = (W - mw) / 2, y0 = H * 0.45 - mh / 2, pts = '';
+    for (var i = 0; i < M.length; i += 2) pts += (i ? 'L' : 'M') + (x0 + M[i] * mw / 100).toFixed(1) + ' ' + (y0 + M[i + 1] * mh / 80).toFixed(1);
+    pts += 'Z';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    f.setAttribute('d', 'M-4 -4H' + (W + 4) + 'V' + (H + 4) + 'H-4Z' + pts); s.setAttribute('d', pts);
+    t.style.top = (y0 + mh + Math.max(22, H * 0.04)) + 'px';
+    // the zoom flies into the M's left stem
+    lx.ax = x0 + 0.14 * mw; lx.ay = y0 + 0.51 * mh; wrap.style.transformOrigin = lx.ax + 'px ' + lx.ay + 'px';
+  };
+  lx.layout(); addEventListener('resize', lx.layout);
+  // real progress only, never a timer: it only moves forward
+  lx.set = function (v) { if (v <= lx.p) return; lx.p = Math.min(1, v); bar.style.transform = 'scaleX(' + lx.p + ')'; el.setAttribute('aria-valuenow', Math.round(lx.p * 100)); };
+  // first 30%: the page's own files (styles and scripts named in the page) as they finish downloading
+  var want = {}, n = 0, got = 0;
+  [].forEach.call(document.querySelectorAll('link[rel=stylesheet],link[rel=modulepreload],script[type=module][src]'), function (x) { var u = x.href || x.src; if (u && !want[u]) { want[u] = 1; n++; } });
+  try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (want[e.name] === 1) { want[e.name] = 2; got++; lx.set(0.3 * got / n); } }); }).observe({ type: 'resource', buffered: true }); } catch (e) {}
+  // a tap, scroll or key before the city's own code arrives: step aside (the usual veil covers the rest of the wait)
+  var EV = ['pointerdown', 'wheel', 'keydown', 'touchstart'];
+  var early = function () { if (lx.mod) return; lx.done = true; d.classList.remove('lx'); el.remove(); lx.unbind(); };
+  lx.unbind = function () { EV.forEach(function (e) { removeEventListener(e, early, true); }); };
+  EV.forEach(function (e) { addEventListener(e, early, { capture: true, passive: true }); });
+  // safety: if the city never reports in, the loading screen steps aside after 15 s (the usual veil takes over)
+  lx.timer = setTimeout(function () { if (!lx.done) { d.classList.remove('lx'); el.remove(); } }, 15000);
+})();</script>
   </head>
   <body>
     <main id="cv-static" aria-labelledby="cvs-name">

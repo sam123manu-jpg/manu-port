@@ -115,6 +115,78 @@ html.pi-por .pi-hint{top:46%}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:760px){.pi-hold button{padding:8px 10px;font-size:13px}.pi-chips{gap:4px}.pi-chips button{padding:8px 8px;font-size:12.5px}}
 /* tablets held upright: chapter, hold buttons and chips stack in full-width rows instead of squeezing into one */
 @media (pointer:coarse) and (orientation:portrait) and (min-width:601px){.pi-ov .pi-hud{flex-direction:column;align-items:stretch;gap:10px}.pi-hold button{white-space:nowrap}.pi-chips{justify-content:flex-start}}
+/* 9 Dec (Manu: less clutter, a bigger Rock on): glass icons top right (Restart, Sound, Back), then at the bottom a thin
+   progress line, one Rock on hero pill and one glass dock (Hold back, Autoplay, Hold to walk). Phones first; laptops and
+   sideways phones get the same pieces as one compact cluster at the bottom right. */
+.pi-shade{position:fixed;left:0;right:0;bottom:0;height:230px;background:linear-gradient(to top,rgba(6,18,40,.72),rgba(6,18,40,0));pointer-events:none;opacity:0;transition:opacity .5s}
+.pi-scroll.on .pi-shade{opacity:1}
+.pi-corner{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));z-index:9;display:flex;gap:8px;opacity:0;transition:opacity .5s}
+.pi-scroll.on .pi-corner{opacity:1}
+.pi-corner button{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;cursor:pointer;color:#fff;
+  background:rgba(20,30,60,.28);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,10,30,.16);transition:background .15s,transform .1s}
+.pi-corner button::before{content:"";position:absolute;inset:-4px;border-radius:50%}
+.pi-corner button:hover{background:rgba(20,30,60,.46)}
+.pi-corner button:active{transform:scale(.93)}
+.pi-corner button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pi-corner svg{width:20px;height:20px;display:block}
+.pi-snd .on,.pi-snd .off{transform-box:fill-box;transform-origin:center;transition:opacity .25s ease,transform .3s cubic-bezier(.3,1.4,.5,1)}.pi-snd .off{opacity:0;transform:scale(.4) rotate(-90deg)}.pi-snd[aria-pressed=false] .on{opacity:0;transform:scale(.5)}.pi-snd[aria-pressed=false] .off{opacity:1;transform:none}
+.pi-ov .pi-hud{left:0;right:0;display:block;padding:0 16px calc(14px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:none;color:#fff}
+.pi-ov .pi-cap{display:none}
+.pi-stack{display:flex;flex-direction:column;gap:10px}
+.pi-prog{height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden;margin:0 6px}
+.pi-ov .pi-bar{position:static;display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#ff4d8d,#a855f7)}
+html.rw-bar .pi-prog{display:none}
+.pi-ov .pi-chips{display:flex;gap:0}
+.pi-ov .pi-chips .rw-btn{flex:1 1 auto;display:flex;align-items:baseline;justify-content:center;gap:7px;height:52px;min-height:52px;box-sizing:border-box;border:0;border-radius:999px;padding:0 20px;
+  font:700 17px/52px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff;white-space:nowrap;
+  background:linear-gradient(100deg,#ff3d7f,#c13cff 55%,#7c5cff);background-size:100% 100%;filter:none;
+  box-shadow:0 10px 30px rgba(214,60,255,.55),0 0 0 6px rgba(214,60,255,.16),inset 0 1px 0 rgba(255,255,255,.45);animation:pi-ring 2.6s ease-in-out infinite}
+.pi-ov .pi-chips .rw-btn:hover{filter:brightness(1.07)}
+.pi-ov .pi-chips .rw-btn:active{transform:scale(.98)}
+.pi-ov .pi-chips .rw-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pi-ov .pi-chips .rw-btn .horns{font-size:18px;align-self:center}
+.pi-ov .pi-chips .rw-btn .sub{font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;opacity:.85}
+.pi-ov .pi-chips .rw-btn[aria-pressed=true]{animation:pi-ring 1.2s ease-in-out infinite;box-shadow:0 10px 30px rgba(214,60,255,.65),0 0 0 6px rgba(214,60,255,.22),inset 0 1px 0 rgba(255,255,255,.45)}
+.pi-ov .pi-chips .rw-btn[aria-pressed=true] .sub{display:none}
+@keyframes pi-ring{50%{box-shadow:0 10px 34px rgba(214,60,255,.7),0 0 0 9px rgba(214,60,255,.12),inset 0 1px 0 rgba(255,255,255,.45)}}
+@media (max-width:349px){.pi-ov .pi-chips .rw-btn .sub{display:none}}
+.pi-ov .pi-hold{display:flex;align-items:center;height:56px;box-sizing:border-box;border-radius:999px;padding:5px;gap:5px;
+  background:rgba(14,22,48,.42);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.28)}
+.pi-ov .pi-hold button[data-d]{flex:1 1 0;height:100%;min-height:0;min-width:0;box-sizing:border-box;border:0;border-radius:999px;padding:0 12px;font:600 15px/1 Inter,system-ui,sans-serif;
+  white-space:nowrap;background:transparent;color:#fff;cursor:pointer}
+.pi-ov .pi-hold button[data-d="1"]{background:#fff;color:#0c1530}
+.pi-ov .pi-hold button[data-d].on{background:rgba(255,255,255,.2);transform:scale(.97)}
+.pi-ov .pi-hold button[data-d="1"].on{background:#dfe4ff}
+.pi-ov .pi-hold .pi-play{flex:0 0 46px;width:46px;height:46px;min-height:0;box-sizing:border-box;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;transition:background .15s}
+.pi-ov .pi-hold .pi-play svg{width:20px;height:20px;display:block}
+.pi-ov .pi-hold .pi-play[aria-pressed=true]{background:#fff;color:#0c1530}
+.pi-ov .pi-hold button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pi-ov .sk-hint:not(.por){top:calc(72px + env(safe-area-inset-top,0px))}
+/* laptops and sideways phones: one compact cluster at the bottom right (pill + dock in a row, progress line over them) */
+@media (min-width:861px),(orientation:landscape) and (max-height:500px){
+  .pi-ov .pi-hud{left:auto;padding:0 max(24px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) 24px}
+  .pi-stack{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px}
+  .pi-prog{flex:1 0 100%;margin:0 8px 2px}
+  .pi-ov .pi-chips .rw-btn{flex:none;height:50px;min-height:50px;line-height:50px;padding:0 24px;font-size:16px}
+  .pi-ov .pi-hold{height:52px;padding:4px;gap:4px}
+  .pi-ov .pi-hold button[data-d]{flex:none;padding:0 18px;font-size:14px}
+  .pi-ov .pi-hold .pi-play{flex-basis:44px;width:44px;height:44px}
+  .pi-shade{height:180px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .pi-ov .pi-hud{padding:0 max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) 12px}
+  .pi-stack{gap:8px}.pi-prog{margin:0 6px}
+  .pi-ov .pi-chips .rw-btn{height:44px;min-height:44px;line-height:44px;padding:0 18px;font-size:15px}
+  .pi-ov .pi-chips .rw-btn .sub{display:none}
+  .pi-ov .pi-hold{height:44px;padding:3px;gap:3px}
+  .pi-ov .pi-hold button[data-d]{padding:0 14px;font-size:13.5px}
+  .pi-ov .pi-hold .pi-play{flex-basis:38px;width:38px;height:38px}
+  .pi-corner{top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+  .pi-shade{height:120px}
+}
+@media (prefers-reduced-motion:reduce){.pi-ov .pi-chips .rw-btn,.pi-ov .pi-chips .rw-btn[aria-pressed=true]{animation:none}}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600&display=swap'; document.head.appendChild(font);
@@ -126,10 +198,14 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
   <div class="pi-load"><span>Loading the film…</span><i></i></div>
   <div class="pi-hint" aria-hidden="true"><span>Scroll to walk</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
   <div class="pi-scroll"><div class="pi-track"></div>
-    <div class="pi-hud"><div class="pi-bar"></div>
+    <div class="pi-shade" aria-hidden="true"></div>
+    <div class="pi-corner"><button class="pi-top" type="button" aria-label="Restart the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 3.5V8h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="pi-snd" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><g class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><g class="off" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button><button class="pi-back" type="button" aria-label="Back to site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+    <div class="pi-hud">
       <div class="pi-cap"><b class="pi-ct">The islands rise</b><span class="pi-cs">Scroll to play.</span><span class="pi-tip">Turn your phone sideways for the full picture.</span></div>
-      <div class="pi-hold"><button type="button" data-d="-1" aria-label="Hold to go back">◀ Hold to go back</button><button type="button" data-d="1" aria-label="Hold to walk forward">Hold to walk ▶</button></div>
-      <div class="pi-chips"><button class="pi-snd" type="button" aria-pressed="true">Sound on</button><button class="pi-play" type="button">Autoplay</button><button class="pi-top" type="button">Restart</button><button class="pi-back" type="button">Back to site</button></div>
+      <div class="pi-stack"><div class="pi-prog"><div class="pi-bar"></div></div>
+        <div class="pi-chips"></div>
+        <div class="pi-hold"><button type="button" data-d="-1" aria-label="Hold to go back">◀ Hold back</button><button class="pi-play" type="button" aria-pressed="false" aria-label="Autoplay"><svg viewBox="0 0 24 24" data-morph="pp" aria-hidden="true"><path d="M8 5.5L13.25 8.75L13.25 15.25L8 18.5ZM13.25 8.75L18.5 12L18.5 12L13.25 15.25Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button type="button" data-d="1" aria-label="Hold to walk forward">Hold to walk ▶</button></div>
+      </div>
     </div>
   </div>
 </div>`);
@@ -544,23 +620,23 @@ function flowTick() {
 }
 scroller.addEventListener('scroll', () => requestAnimationFrame(scrub), { passive: true });
 let playing = false, praf = 0, plast = 0; const pb = $('.pi-play');
-function stop() { playing = false; cancelAnimationFrame(praf); pb.textContent = 'Autoplay'; }
+function stop() { playing = false; cancelAnimationFrame(praf); pb.setAttribute('aria-pressed', 'false'); }
 function step(t) { if (!playing) return; const max = scroller.scrollHeight - scroller.clientHeight; const dt = plast ? (t - plast) / 1000 : 0; plast = t;
   const ny = Math.min(max, scroller.scrollTop + max / 120 * dt); scroller.scrollTop = ny; if (ny >= max) return stop(); praf = requestAnimationFrame(step); }
-function play() { const max = scroller.scrollHeight - scroller.clientHeight; if (scroller.scrollTop >= max - 2) scroller.scrollTop = 0; playing = true; plast = 0; pb.textContent = 'Pause'; praf = requestAnimationFrame(step); }
+function play() { const max = scroller.scrollHeight - scroller.clientHeight; if (scroller.scrollTop >= max - 2) scroller.scrollTop = 0; playing = true; plast = 0; pb.setAttribute('aria-pressed', 'true'); praf = requestAnimationFrame(step); }
 pb.addEventListener('click', () => (playing ? stop() : play()));
 $('.pi-top').addEventListener('click', () => { stop(); scroller.scrollTop = 0; });
 $('.pi-back').addEventListener('click', leave);
-{ const bk = $('.pi-back'), mq = matchMedia('(max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:500px)'), fit = () => { bk.textContent = mq.matches ? '← Back' : 'Back to site'; }; bk.setAttribute('aria-label', 'Back to site'); fit(); mq.addEventListener?.('change', fit); }
-const sb = $('.pi-snd'); function sndBtn(v) { sb.textContent = v ? 'Sound on' : 'Sound off'; sb.setAttribute('aria-pressed', String(v)); }
+const sb = $('.pi-snd'); function sndBtn(v) { sb.setAttribute('aria-pressed', String(v)); sb.setAttribute('aria-label', v ? 'Sound on: turn the film sound off' : 'Sound off: turn the film sound on'); }
 sb.addEventListener('click', () => { Snd.setOn(!Snd.on); sndBtn(Snd.on); });
-['wheel', 'touchstart'].forEach(e => scroller.addEventListener(e, () => { if (playing) stop(); }, { passive: true }));
+// a swipe or the wheel takes over from Autoplay; a tap on one of the film's own buttons (sound, restart...) does not
+['wheel', 'touchstart'].forEach(e => scroller.addEventListener(e, (ev) => { if (playing && !ev.target.closest?.('button')) stop(); }, { passive: true }));
 if (matchMedia('(pointer:coarse)').matches) hint.querySelector('span').textContent = 'Swipe up, or hold to walk';
 // Phones: hold a button to walk forward or back, at the film's own speed.
 let hdir = 0, hraf = 0, hlast = 0;
 function holdStep(t) { if (!hdir) return; const max = scroller.scrollHeight - scroller.clientHeight, dt = hlast ? Math.min(.1, (t - hlast) / 1000) : 0; hlast = t;
   scroller.scrollTop = Math.max(0, Math.min(max, scroller.scrollTop + hdir * max / (N / FPS) * dt)); hraf = requestAnimationFrame(holdStep); }
-document.querySelectorAll('.pi-hold button').forEach(b => {
+document.querySelectorAll('.pi-hold button[data-d]').forEach(b => {
   const go = e => { e.preventDefault(); if (playing) stop(); try { b.setPointerCapture(e.pointerId); } catch (_) { /* synthetic or already released */ } b.classList.add('on'); hdir = +b.dataset.d; hlast = 0; cancelAnimationFrame(hraf); hraf = requestAnimationFrame(holdStep); };
   const end = () => { if (!b.classList.contains('on')) return; b.classList.remove('on'); hdir = 0; cancelAnimationFrame(hraf); };
   b.addEventListener('pointerdown', go); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(e => b.addEventListener(e, end));
