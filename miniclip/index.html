@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (max-width:760px){.top nav a:not(.cta){display:none}}
 
 /* hero: a plain browser window that "loads" the address, then my own words */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:86px clamp(14px,4vw,48px) 76px;overflow:hidden;
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:78px clamp(14px,4vw,48px) 84px;overflow:hidden;
   background:radial-gradient(120% 90% at 50% 0%,#0F2A20 0%,var(--ink) 62%)}
 #dots{position:absolute;inset:0;width:100%;height:100%}
 .win{position:relative;width:min(1080px,100%);background:rgba(13,18,16,.78);border:1px solid rgba(255,255,255,.2);border-radius:14px;
@@ -68,12 +68,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @keyframes blink{50%{opacity:0}}
 .load{height:10px;margin:10px 14px 0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:rgba(0,0,0,.4)}
 .loadbar{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--ok) 0 10px,transparent 10px 13px)}
-.winbody{position:relative;padding:clamp(26px,5vw,64px) clamp(20px,5vw,64px) clamp(30px,5vw,60px);min-height:min(56svh,520px);display:grid;align-content:center}
+.winbody{position:relative;padding:clamp(24px,3.6vw,48px) clamp(20px,5vw,64px) clamp(26px,3.8vw,48px);min-height:min(46svh,440px);display:grid;align-content:center}
 .loading{position:absolute;left:clamp(20px,5vw,64px);top:clamp(26px,5vw,64px);color:var(--mut);transition:opacity .3s}
 .win.ready .loading{opacity:0}
 .hi{opacity:0}
 .win.ready .hi{opacity:1}
-.hero h1{font:800 clamp(40px,7.6vw,118px)/.92 var(--disp);letter-spacing:-.035em;margin:0 0 26px;text-wrap:balance}
+.hero h1{font:800 clamp(40px,min(7vw,12.4svh),104px)/.92 var(--disp);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .w{display:inline-block;transform:translateY(108%)}
 .win.ready h1 .w{transform:none;transition:transform 1s var(--ease);transition-delay:calc(var(--i)*70ms + 80ms)}
@@ -102,8 +102,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .years span.on{color:var(--ink);background:var(--cream)}
 .sgrid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,5vw,80px);align-items:center;min-height:0}
 .beats{position:relative;height:100%;min-height:260px}
-.beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(34px);transition:opacity .5s var(--ease),transform .7s var(--ease);pointer-events:none}
-.beat.on{opacity:1;transform:none;pointer-events:auto}
+.beat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(34px);transition:opacity .18s linear,transform .5s var(--ease);pointer-events:none}
+.beat.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .5s var(--ease) .16s,transform .7s var(--ease) .16s}
 .beat.past{transform:translateY(-34px)}
 .beat .yr{font:800 clamp(64px,10vw,150px)/.8 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(244,238,221,.5);margin-bottom:18px}
 .beat h2{font:800 clamp(28px,3.8vw,56px)/1 var(--disp);letter-spacing:-.025em;margin-bottom:16px;text-wrap:balance}
@@ -259,6 +259,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .pfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
 .pfoot b{color:var(--ok)}
 .pfoot button{color:var(--cream);text-decoration:underline;font-size:13.5px}
+@media (min-width:901px) and (min-height:760px){#panel{position:sticky;top:84px}}
 @media (max-width:900px){.tgrid2{grid-template-columns:1fr}.meters{grid-template-columns:repeat(2,1fr)}.meter:nth-child(2){border-right:0}.meter:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
 /* fit */
@@ -901,7 +902,7 @@ $$('.tile b').forEach(b=>{
 const st=$('#studios'),track=$('#track'),cards=$$('.card',track);let over=0;
 function layoutTrack(){
   if(RM)return;track.style.transform='none';
-  over=Math.max(0,track.scrollWidth-innerWidth);st.style.height=(innerHeight+over*1.1)+'px';
+  const lc=cards[cards.length-1],vw=document.documentElement.clientWidth;over=Math.max(0,lc.offsetLeft+lc.offsetWidth+cards[0].offsetLeft-vw);st.style.height=(innerHeight+over*1.1)+'px';
   cards.forEach(c=>{c._x=c.offsetLeft;c._w=c.offsetWidth});
 }
 function trackFrame(){
