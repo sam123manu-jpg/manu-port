@@ -566,15 +566,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <section class="blk film" id="film" aria-label="The film I made">
   <div class="wrap">
     <p class="eyb mono rv">A film I made to prepare</p>
-    <h2 class="h2 rv">Your whole story in nine minutes.</h2>
+    <h2 class="h2 rv">Your whole story in under nine minutes.</h2>
     <p class="lead rv">I made this film to get ready for our first call. It follows Miniclip from 2001 to today. Maybe your team can use it too.</p>
     <div class="tv" id="tv">
       <div class="tvin" id="tvin">
         <img src="poster.jpg" alt="Opening frame of the film: Why close the thing everyone loved you for?" width="1280" height="720" loading="lazy" decoding="async">
-        <button class="play" id="play" type="button" aria-label="Play the film, 9 minutes, with sound"><span>Play the film</span></button>
+        <button class="play" id="play" type="button" aria-label="Play the film, eight and a half minutes, with sound"><span>Play the film</span></button>
       </div>
     </div>
-    <p class="filmmeta mono"><span>9 min 9 s · with sound</span><a href="history-720.mp4" download="Miniclip-history-by-Manu-Pratap-Singh.mp4">Download the film (MP4, 44 MB)</a></p>
+    <p class="filmmeta mono"><span>8 min 34 s · with sound</span><a href="history-720.mp4" download="Miniclip-history-by-Manu-Pratap-Singh.mp4">Download the film (MP4, 42 MB)</a></p>
   </div>
 </section>
 
@@ -919,7 +919,7 @@ function filmFrame(){const r=tv.getBoundingClientRect();if(r.bottom<-100||r.top>
 $('#play').addEventListener('click',()=>{
   const small=innerWidth<760||(navigator.connection&&navigator.connection.saveData);
   const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';v.poster='poster.jpg';
-  v.setAttribute('aria-label','A nine-minute film about the history of Miniclip, made by Manu Pratap Singh');
+  v.setAttribute('aria-label','A film of eight and a half minutes about the history of Miniclip, made by Manu Pratap Singh');
   [small?'history-480.mp4':'history-720.mp4',small?'history-720.mp4':'history-480.mp4'].forEach(s=>{const e=document.createElement('source');e.src=s;e.type='video/mp4';v.appendChild(e)});
   tvin.innerHTML='';tvin.appendChild(v);const p=v.play();if(p&&p.catch)p.catch(()=>{});v.focus();
 });
