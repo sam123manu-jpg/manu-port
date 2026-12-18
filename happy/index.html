@@ -274,6 +274,14 @@ input::placeholder{color:var(--fg2);opacity:.75}
 .end .pan{transition:background 1.4s ease,color 1s}
 .delta{display:inline-block;margin-left:8px;padding:2px 11px;border-radius:999px;background:var(--mari);color:var(--ink);font-weight:800;animation:say .7s cubic-bezier(.2,1.6,.3,1)}
 @media(prefers-reduced-motion:reduce){.gc .inside,.seal,.wax{transition:none!important}}
+/* WORDS4: Get smarter cards */
+.smart .col{grid-template-rows:1fr}
+.smart .face.f{background:#BDE0FE;color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+.smart .face.b{background:var(--ink);color:#FFFDF9}
+.smart .face q{font-size:clamp(24px,8.4cqw,38px)}
+.smart .face.b q{font-size:clamp(19px,6.4cqw,27px);line-height:1.25}
+.send.cur{background:#BDE0FE}
+.smart .acts{justify-content:center}
 /* VIS3 END */
 </style>
 </head>
@@ -739,23 +747,23 @@ const F=[
  {k:'intro',pal:'sun'},
  {k:'num',t:'people',n:84000000,lab:'Americans volunteered last year. A 24-year high.',u:GGG+'new-study-points-of-light-volunteering-rates'},
  {k:'joke',pal:'rose',q:'Me: I will watch just one video.',a:'Me, 3 hours later: learning that sea otters hold hands while they sleep.'},
- {k:'story',t:'nature',w:'Salmon',h:'The largest salmon *restoration* in history',p:'Dams came down on the Klamath River. The salmon are coming back.',u:GGG+'undam-the-klamath-river-restoration-project'},
+ {k:'story',t:'nature',w:'Salmon',h:'They tore down *4 dams.* Guess who came back.',p:'The largest river restoration in history, on the Klamath River. The salmon are swimming home.',u:GGG+'undam-the-klamath-river-restoration-project'},
  {k:'simple',pal:'sea',topic:'AI',h:'AI is a *tool.* You stay in charge.',l:['AI writes and answers by finding patterns in a lot of text.','It does not want anything. It only works when a person asks it to.','Some jobs will change, as they did with computers. New jobs come too.'],act:'Ask an AI to explain one thing you are curious about.'},
- {k:'story',t:'animals',w:'Roam',h:'A runaway kangaroo gets *1,400 acres*',p:'He escaped the illegal pet trade. Now he has room to roam.',u:GGG+'runaway-kangaroo-canada-texas-pierre'},
+ {k:'story',t:'animals',w:'Roam',h:'He escaped the pet trade. Now this kangaroo has *1,400 acres.*',p:'From illegal pet to a huge new home where he can finally roam.',u:GGG+'runaway-kangaroo-canada-texas-pierre'},
  {k:'joke',pal:'gold',q:'Dog hears the word “walk”.',a:'Dog: has never been this awake in its entire life.'},
- {k:'story',t:'ideas',w:'Hear',h:'An app that gives *real-life* subtitles',p:'Its inventor has hearing loss. The app won an Apple award.',u:GGG+'apple-app-store-hearing-buddy-awards'},
+ {k:'story',t:'ideas',w:'Hear',h:'What if real life came with *subtitles?*',p:'An inventor with hearing loss built the app. Apple gave it an award.',u:GGG+'apple-app-store-hearing-buddy-awards'},
  {k:'breathe',pal:'sea'},
- {k:'story',t:'ideas',w:'Elders',h:'Holograms keep *old stories* alive',p:'A First Nation and a university save teachings and language.',u:GGG+'indigenous-elders-storytelling-holograms'},
- {k:'story',t:'animals',w:'Sentient',h:'Mexico says animals *can feel*',p:'Parliament passed its first full animal protection law, unanimously.',u:GGG+'mexico-animal-welfare-law-sentient'},
+ {k:'story',t:'ideas',w:'Elders',h:'Why elders are being turned into *holograms*',p:'A First Nation and a university save their stories and language, so kids can still hear them.',u:GGG+'indigenous-elders-storytelling-holograms'},
+ {k:'story',t:'animals',w:'Sentient',h:'A whole country just voted: animals *can feel.*',p:'Mexico passed its first full animal protection law. Not one vote against.',u:GGG+'mexico-animal-welfare-law-sentient'},
  {k:'joke',pal:'leaf',q:'My plant after I water it once:',a:'“I am healed. I am reborn. I forgive you.”'},
- {k:'story',t:'people',w:'Safer',h:'Traffic deaths hit a *historic low*',p:'Roads are getting safer. More good news from that week inside.',u:GGG+'good-news-this-week-november-28-2026'},
- {k:'story',t:'animals',w:'Feast',h:'Shelter pets get a *Thanksgiving* feast',p:"Shelters held a 'Pawsgiving' for pets waiting for a home.",u:GGG+'tacoma-washington-animal-shelter-thanksgiving'},
+ {k:'story',t:'people',w:'Safer',h:'Fewer people are dying on the roads. It just hit a *historic low.*',p:'Roads keep getting safer. More good news from that week inside.',u:GGG+'good-news-this-week-november-28-2026'},
+ {k:'story',t:'animals',w:'Feast',h:'Shelter pets got their own *Thanksgiving dinner*',p:"Shelters threw a 'Pawsgiving' for pets still waiting for a home.",u:GGG+'tacoma-washington-animal-shelter-thanksgiving'},
  {k:'simple',pal:'sky',topic:'A big internet outage',h:'When the internet breaks, it *gets fixed.*',l:['Big outages happen when one key service has a fault.','Engineers find the fault and fix it, often within hours.','An outage is not always an attack. It is not the start of anything bigger.'],act:'Keep a little cash and your key numbers written down. Then relax.'},
- {k:'story',t:'people',w:'Lunch',h:'Native foods come to the *school* cafeteria',p:'Schools and tribes put Indigenous ingredients on lunch menus.',u:GGG+'hopi-schools-native-foods'},
+ {k:'story',t:'people',w:'Lunch',h:'These kids eat their *ancestors\' food* at school',p:'Schools and tribes put Indigenous ingredients back on the lunch menu.',u:GGG+'hopi-schools-native-foods'},
  {k:'joke',pal:'rose',q:'Fun fact: cows have best friends.',a:'They are calmer when they are together. Same, honestly.'},
- {k:'story',t:'nature',w:'Trees',h:'Women plant *hundreds of thousands* of trees',p:"Indigenous women in Bolivia's Andes restore their water sources.",u:GGG+'bolivian-andes-indigenous-women'},
- {k:'story',t:'people',w:'Help',h:'Vending machines that give *free help*',p:"'BeSeen' machines help people without a home, 24/7. Volunteers run them online.",u:GGG+'be-seen-vending-machines-homeless-help'},
- {k:'story',t:'ideas',w:'Lakota',h:'Avengers actors help save a *Native language*',p:'The cast voiced a Lakota version of the film.',u:GGG+'avengers-doomsday-native-american-lakota-dub'},
+ {k:'story',t:'nature',w:'Trees',h:'They planted *hundreds of thousands* of trees. Their water came back.',p:"Indigenous women in Bolivia's Andes are restoring the springs their villages need.",u:GGG+'bolivian-andes-indigenous-women'},
+ {k:'story',t:'people',w:'Help',h:'This vending machine *only gives things away*',p:"'BeSeen' machines hand out help to people without a home, 24/7. Volunteers run them online.",u:GGG+'be-seen-vending-machines-homeless-help'},
+ {k:'story',t:'ideas',w:'Lakota',h:'The Avengers now speak *Lakota*',p:'The cast voiced a Lakota version of the film to help save a Native language.',u:GGG+'avengers-doomsday-native-american-lakota-dub'},
  {k:'guide',pal:'sky'},
  {k:'gold',pal:'gold',q:'Scientists found that rats laugh when you tickle them.',a:'They squeak with joy and chase the hand for more.'},
  {k:'end',pal:'sun'}
@@ -763,11 +771,17 @@ const F=[
 F.splice(1,0,{k:'lifts',pal:'gold'});
 const YT='https://www.youtube.com/watch?v=';
 const CLIPS=[
- ['num',{k:'clip',t:'nature',id:'fKPKfC7SnDM',h:'Baby sea turtles hatch and walk to the *ocean*',src:'The Dodo',dur:'1:46'}],
+ ['num',{k:'clip',t:'nature',id:'fKPKfC7SnDM',h:'Baby sea turtles take their *very first* walk to the ocean',src:'The Dodo',dur:'1:46'}],
  ['Roam',{k:'clip',t:'animals',id:'fKsK3IPkv6E',h:"A raven copies his mom's voice and *fools everyone*",src:'The Dodo',dur:'2:40'}],
- ['Elders',{k:'clip',t:'people',id:'RmQczPAz5Os',h:"How one act of *kindness* changed a boy's birthday",src:'CBS Evening News',dur:'2:48'}],
+ ['Elders',{k:'clip',t:'people',id:'RmQczPAz5Os',h:"One small act of kindness *changed his whole birthday*",src:'CBS Evening News',dur:'2:48'}],
  ['Feast',{k:'clip',t:'animals',id:'xZCBYcr5_LM',h:'A street dog who only had coconuts goes *toy shopping*',src:'The Dodo',dur:'4:29'}]];
 CLIPS.forEach(([after,c])=>{c.u=YT+c.id;const i=F.findIndex(f=>f.k===after||f.w===after);F.splice(i+1,0,c)});
+// WORDS4: Get smarter quiz cards. Facts checked Dec 2026.
+[['Hear',{k:'smart',pal:'sky',q:'Which is longer on Venus: a day or a year?',a:'A day. Venus spins so slowly that one day lasts 243 Earth days. Its year is only 225.'}],
+ ['Sentient',{k:'smart',pal:'sky',q:'How many hearts does an octopus have?',a:'Three. Two pump blood through the gills, one pumps it round the body. And its blood is blue.'}],
+ ['Lunch',{k:'smart',pal:'sky',q:'Is a banana a berry? Is a strawberry?',a:'Banana: yes. Strawberry: no. To a botanist, a berry grows from one flower and has its seeds inside.'}],
+ ['Help',{k:'smart',pal:'sky',q:'Your brain is about 2% of your weight. How much of your energy does it use?',a:'About 20%. Thinking is hard work, even while you rest.'}]
+].forEach(([after,c])=>{const i=F.findIndex(f=>f.w===after);F.splice(i+1,0,c)});
 F.forEach(f=>{if(f.t)f.pal=TOP[f.t][1]});
 const LIFTS=[['people','People'],['nature','Nature'],['animals','Animals'],['ideas','Clever ideas'],['laughs','Laughs']];
 const MOODS=['Heavy','Low','Okay','Good','Light'];
@@ -809,7 +823,7 @@ const read=u=>`<a class="btn up" style="--d:3" href="${esc(u)}" target="_blank" 
 function card(f,i){
  let pre='',col='';
  if(f.k==='intro'){
-  col=`<div class="stack">${head('h1','Good things are *happening.*')}<p class="up" style="--d:1">Happy stories, light laughs, and scary things made simple. Every card you see clears the fog a little more.</p>${moodRow('in','How do you feel right now?')}<p class="mres" id="mresIn" aria-live="polite"></p><span class="hint up" style="--d:3"><i></i>Scroll to start</span><span class="small up" style="--d:4">Stories: Good Good Good, 18 Dec 2026. Jokes and explainers: written for this preview.</span></div>`;}
+  col=`<div class="stack">${head('h1','Good things are *happening.*')}<p class="up" style="--d:1">Real good news, small laughs and mind-blowing facts. Every card you see clears the fog a little more.</p>${moodRow('in','How do you feel right now?')}<p class="mres" id="mresIn" aria-live="polite"></p><span class="hint up" style="--d:3"><i></i>Scroll to start</span><span class="small up" style="--d:4">Stories: Good Good Good, 18 Dec 2026. Jokes and explainers: written for this preview.</span></div>`;}
  else if(f.k==='lifts'){
   col=`<div class="pan">${head('h2','What lifts *you?*')}<p class="up" style="--d:2">Pick what makes you smile. Those cards come first.</p><div class="chips2 up" style="--d:3" role="group" aria-label="What lifts you">${LIFTS.map(([id,l])=>`<button type="button" data-lift="${id}" aria-pressed="${lifts.includes(id)}"><i class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>${l}</button>`).join('')}</div><p class="lres" id="lres" aria-live="polite">${liftMsg()}</p><div class="lgo"><button class="btn" type="button" data-next>${lifts.length?'Show my feed':'Skip for now'} ↓</button><span class="small">Saved on this device only.</span></div></div>`;}
  else if(f.k==='clip'){
@@ -819,13 +833,15 @@ function card(f,i){
   pre=`<div class="kw" aria-hidden="true" style="--n:${Math.max(4,f.w.length)}">${esc(f.w)}</div>`;
   col=`<div class="vis"></div><div class="stage"><div class="pop viz" style="--d:0"><div class="in">${photo(vz)}<div class="art" aria-hidden="true">${VIZ[vz]}</div></div></div><div class="pop fact f1" style="--d:1"><div class="in"><b>${esc(a1[0])}</b><span>${esc(a1[1])}</span></div></div><div class="pop fact f2" style="--d:2"><div class="in"><b>${esc(a2[0])}</b><span>${esc(a2[1])}</span></div></div><div class="pan">${lab('Happy story · '+TOP[f.t][0])}${head('h2',f.h)}<p class="up" style="--d:2">${esc(f.p)}</p><div class="acts">${read(f.u)}${send(4)}</div></div></div>`;}
  else if(f.k==='num'){
-  col=`<div class="vis"><div>${odo(f.n)}<div class="biglab up">${esc(f.lab)}</div></div></div><div class="pan">${lab('Big number · '+TOP[f.t][0])}${head('h2','People keep *showing up* for each other.')}<div class="acts">${read(f.u)}${send(4)}</div></div>`;}
+  col=`<div class="vis"><div>${odo(f.n)}<div class="biglab up">${esc(f.lab)}</div></div></div><div class="pan">${lab('Big number · '+TOP[f.t][0])}${head('h2','Kindness is going *up*, not down.')}<div class="acts">${read(f.u)}${send(4)}</div></div>`;}
  else if(f.k==='joke'){
   col=`<div class="vis"><div class="jk"><button class="flip up" type="button" aria-label="Flip the card"><span class="face f" style="--jc:${({rose:'#FF9EBB',gold:'#FFE169',leaf:'#A8EBC4'})[f.pal]||'#FFE169'}"><span class="lab">Light laugh</span><q>${esc(f.q)}</q><small>Tap to flip</small></span><span class="face b"><span class="lab">Light laugh</span><q>${esc(f.a)}</q><small>Tap to flip back</small></span></button>${send(3)}</div></div>`;}
  else if(f.k==='simple'){
   col=`<div class="pan">${lab('Made simple · '+f.topic)}${head('h2',f.h)}<ol class="ol">${f.l.map((x,k)=>`<li class="up" style="--d:${k+2}">${esc(x)}</li>`).join('')}</ol><div class="act up" style="--d:5"><b>What you can do</b>${esc(f.act)}</div><button class="link up" style="--d:6" type="button" data-simple>Ask about another topic</button></div>`;}
  else if(f.k==='guide'){
   col=`<div class="pan">${lab('Your other feeds')}${head('h2','Make your *other* feeds calmer too.')}<p class="up" style="--d:2">A 10-minute guide for Instagram, TikTok, YouTube, Facebook and X. Why your feed looks like it does, and how to change it.</p><div class="acts"><a class="btn up" style="--d:3" href="#feedfix">Open the guide</a></div></div>`;}
+ else if(f.k==='smart'){
+  col=`<div class="vis"><div class="jk"><button class="flip up" type="button" aria-label="Flip the card to see the answer"><span class="face f"><span class="lab">Get smarter · 20 seconds</span><q>${esc(f.q)}</q><small>Tap for the answer</small></span><span class="face b"><span class="lab">The answer</span><q>${esc(f.a)}</q><small>Tap to flip back</small></span></button><div class="acts">${send(3)}<button class="send cur up" style="--d:4" type="button" data-curious>More curious videos</button></div></div></div>`;}
  else if(f.k==='gold'){
   col=`<div class="vis"><div class="jk"><button class="gc up" type="button" aria-label="Open your golden card"><span class="inside"><span class="lab">Golden card · Best of today</span><q>${esc(f.q)} ${esc(f.a)}</q><small>You made it to the end. This one is for you.</small></span><span class="seal s1" aria-hidden="true"><b>Your golden card</b></span><span class="seal s2" aria-hidden="true"><span>Tap to open</span></span><i class="wax" aria-hidden="true"></i></button>${send(3)}</div></div>`;}
  else if(f.k==='breathe'){
@@ -877,6 +893,7 @@ feed.addEventListener('click',e=>{
  const fl=e.target.closest('.flip');if(fl){fl.classList.toggle('flipped');return}
  if(e.target.closest('[data-top]'))go(0);
  if(e.target.closest('[data-simple]'))show('simple');
+ if(e.target.closest('[data-curious]')){show('movies');document.querySelector('#wxSeg [data-w=c]')?.click()}
  const yt=e.target.closest('[data-yt]');if(yt&&!window.claude){e.preventDefault();if(!yt.querySelector('iframe')){const fr=document.createElement('iframe');fr.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.dataset.yt)}?autoplay=1&playsinline=1&rel=0`;fr.title=yt.getAttribute('aria-label');fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;yt.appendChild(fr)}return}
  const sd=e.target.closest('[data-send]');if(sd)share(ORDER[+sd.closest('.r').dataset.i]);
  const md=e.target.closest('[data-mood]');if(md)mood(md);
@@ -893,7 +910,7 @@ function tap(b,e){
 const toastEl=$('toast');let toastT;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
 async function share(f){
- const text=f.k==='clip'?`A happy clip: ${plain(f.h)} ${f.u}`:(f.k==='joke'||f.k==='gold')?`${f.q} ${f.a}\n\nFrom Happy, a feed of only good things.`:`Some good news: ${plain(f.h||f.lab)} ${f.u}`;
+ const text=f.k==='clip'?`A happy clip: ${plain(f.h)} ${f.u}`:(f.k==='joke'||f.k==='gold'||f.k==='smart')?`${f.q} ${f.a}\n\nFrom Happy, a feed of only good things.`:`Some good news: ${plain(f.h||f.lab)} ${f.u}`;
  if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);toast('Copied. Paste it to a friend.')}catch(err){toast('Could not copy here. Try the Read the story link.')}
 }
