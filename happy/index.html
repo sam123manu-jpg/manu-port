@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy</title>
-<meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple has 30 ready, calm answers to common worries such as AI, money, war and health. Watch shows feel-good and funny films as colourful posters that flip, a 2-tap spinner that picks one for you, and curious science question cards that flip to a short video. Fix your feed is a 7-chapter swipe guide: a tap-to-try feed simulator, animated bars on creator accuracy, tap-to-check reset steps per app, 10 happy videos to tick off, a prompt for your AI, a 60-second daily fix and a Sunday mood check."pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
+<meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple opens on one big self-drawing chart of a weekly worry with its calm headline number, then a hairline grid of top worries (all 30, such as AI, money, war and health), each with a big number; an answer plays as five full screens: chart and truth, a counting number, a real example, a video, one thing to do. A small sun on a horizon under the logo counts down to the weekly Saturday update and opens a sunrise countdown strip. Watch shows feel-good and funny films as colourful posters that flip, a 2-tap spinner that picks one for you, and curious science question cards that flip to a short video. Fix your feed is a 7-chapter swipe guide: a tap-to-try feed simulator, animated bars on creator accuracy, tap-to-check reset steps per app, 10 happy videos to tick off, a prompt for your AI, a 60-second daily fix and a Sunday mood check."pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap" rel="stylesheet">
 <style>
@@ -298,6 +298,7 @@ input::placeholder{color:var(--fg2);opacity:.75}
   <button role="tab" id="t-movies" aria-selected="false" aria-controls="movies">Watch</button>
   <button role="tab" id="t-feedfix" aria-selected="false" aria-controls="feedfix">Fix<span class="lg"> your</span> feed</button>
   <button role="tab" id="t-onestep" aria-selected="false" aria-controls="onestep"><span class="lg">One step</span><span class="sm">Step</span></button>
+  <button role="tab" id="t-slow" aria-selected="false" aria-controls="slow"><span class="lg">Not behind</span><span class="sm">Slow</span></button>
  </nav>
 </header>
 
@@ -316,6 +317,213 @@ input::placeholder{color:var(--fg2);opacity:.75}
  </div>
 </section>
 
+<!-- LDS-SEC START: Landing page (I feel / I have / I want) + Not behind tab markup + styles (18 Dec 2026). Source: happy-web/extras/landing-slow/ (sec.html, style.css, block.js, splice.py). -->
+<style>
+/* ---------- Landing ---------- */
+#ld{--ink:#111312;--ink2:rgba(17,19,18,.6);--paper:#FCFBF8;position:fixed;inset:0;z-index:40;background:var(--paper);color:var(--ink);overflow-y:auto;font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:opacity .5s ease}
+#ld.ld-out{opacity:0;pointer-events:none}
+html.ld-open,html.ld-open body{overflow:hidden}
+.ld-in{width:min(100% - 2*clamp(18px,4vw,64px),1280px);margin:0 auto;padding:clamp(16px,2.6vw,32px) 0 calc(24px + env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column}
+.ld-bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ld-logo{display:flex;align-items:flex-end;gap:9px;font:800 24px/1 var(--fd),system-ui,sans-serif;letter-spacing:-.04em}
+.ld-logo i{width:19px;height:10px;border-radius:20px 20px 0 0;background:linear-gradient(180deg,#ffd27a,#ff8a3d);margin-bottom:5px;position:relative}
+.ld-logo i::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-3px;height:1.5px;background:var(--ink)}
+.ld-skip{border:0;background:none;padding:10px 0;min-height:44px;font-weight:600;font-size:15px;color:var(--ink2);cursor:pointer}
+.ld-skip:hover,.ld-skip:focus-visible{color:var(--ink)}
+.ld-q{margin:clamp(20px,5vh,64px) 0 0;font-size:clamp(34px,5.4vw,84px);font-weight:800;letter-spacing:-.05em;line-height:.98;max-width:13ch}
+.ld-q span{display:block;font-size:.36em;letter-spacing:-.02em;font-weight:600;color:var(--ink2);margin-bottom:.5em}
+.ld-doors{display:flex;gap:clamp(18px,3vw,40px);margin-top:clamp(18px,3.4vh,36px);flex-wrap:wrap}
+.ld-doors button{border:0;background:none;padding:6px 0 10px;min-height:44px;font:800 clamp(22px,2.4vw,34px)/1 var(--fd),system-ui,sans-serif;letter-spacing:-.035em;color:rgba(17,19,18,.32);cursor:pointer;position:relative;transition:color .25s}
+.ld-doors button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:2px;background:var(--dc);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.ld-doors button:hover{color:rgba(17,19,18,.6)}
+.ld-doors button[aria-selected=true]{color:var(--ink)}
+.ld-doors button[aria-selected=true]::after{transform:none}
+.ld-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(14px,2.4vh,24px);flex:1;min-height:0;grid-auto-rows:minmax(150px,1fr)}
+.ld-t{position:relative;border:0;padding:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(150deg,var(--c1),var(--c2));min-height:150px;isolation:isolate}
+.ld-t::before{content:"";position:absolute;width:46%;aspect-ratio:1;right:-8%;top:-14%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.9),rgba(255,220,120,.35) 55%,transparent 70%);z-index:-1}
+.ld-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.ld-t::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.ld-t:hover img,.ld-t:focus-visible img{transform:scale(1.05)}
+.ld-t b{position:absolute;left:clamp(14px,1.6vw,22px);right:56px;bottom:clamp(30px,3.4vw,44px);z-index:2;font-size:clamp(22px,2.3vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.ld-t small{position:absolute;left:clamp(14px,1.6vw,22px);bottom:clamp(12px,1.4vw,18px);z-index:2;font-size:13px;font-weight:600;opacity:.88}
+.ld-t svg{position:absolute;right:clamp(12px,1.4vw,18px);bottom:clamp(12px,1.4vw,18px);z-index:2;width:34px;height:34px;padding:7px;border-radius:50%;background:#fff;color:#111312;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.ld-t:hover svg,.ld-t:focus-visible svg{transform:translateX(3px)}
+.ld-t:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ld-grid.n5 .ld-t:first-child{grid-row:span 2}
+.ld-grid.n5 .ld-t:first-child b{font-size:clamp(28px,3.2vw,48px)}
+.ld-grid.in .ld-t{animation:ldIn .4s cubic-bezier(.22,1,.36,1) both}
+.ld-grid.in .ld-t:nth-child(2){animation-delay:.03s}.ld-grid.in .ld-t:nth-child(3){animation-delay:.06s}.ld-grid.in .ld-t:nth-child(4){animation-delay:.09s}.ld-grid.in .ld-t:nth-child(5){animation-delay:.12s}.ld-grid.in .ld-t:nth-child(6){animation-delay:.15s}
+@keyframes ldIn{from{opacity:0;transform:translateY(12px)}}
+#ld.ld-go-out .ld-t.picked img{transform:scale(1.12)}
+.ld-low{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:14px 0 0}
+.ld-sur{display:inline-flex;align-items:center;gap:12px;border:0;border-radius:14px;background:#F5B700;color:#111312;font:700 17px/1 var(--ft),system-ui,sans-serif;letter-spacing:-.01em;height:54px;padding:0 22px;cursor:pointer;transition:transform .2s,background .3s}
+.ld-sur svg{width:20px;height:20px}
+.ld-sur:hover{background:#FFC61A}.ld-sur:active{transform:scale(.98)}
+.ld-sur:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ld-cr{font-size:11px;color:var(--ink2);text-align:right}
+.ld-cr a{color:inherit}
+@media(max-width:760px){
+ .ld-q{font-size:clamp(32px,9vw,46px)}
+ .ld-doors{gap:20px}
+ .ld-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:minmax(132px,1fr)}
+ .ld-t{border-radius:18px;min-height:132px}
+ .ld-t b{font-size:21px;right:14px;bottom:30px}
+ .ld-t svg{display:none}
+ .ld-grid.n5 .ld-t:first-child{grid-row:auto;grid-column:span 2}
+ .ld-grid.n5 .ld-t:first-child b{font-size:26px}
+ .ld-cr{display:none}
+ .ld-sur{width:100%;justify-content:center}
+}
+/* ---------- Not behind tab ---------- */
+#slow{--ink:#111312;--ink2:rgba(17,19,18,.64);--paper:#FCFBF8;--sky:#1E88E5;--leaf:#228B44;--sun:#F5B700;--pop:#E6396B;--p:0;position:fixed;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;background:var(--paper);color:var(--ink);font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#slow::before{content:"";position:fixed;top:0;left:0;right:0;height:92px;z-index:5;pointer-events:none;background:linear-gradient(180deg,#FCFBF8 62%,rgba(252,251,248,0));opacity:0;transition:opacity .3s}
+html.hd-slow #slow::before{opacity:1}
+#slow .lb-s{scroll-margin-top:100px}
+html.hd-slow .top{color:#111312;--fg:#111312;--fg2:rgba(17,19,18,.72);--tsh:none}
+#slow h2{margin:0;font-weight:800;letter-spacing:-.05em;line-height:.95}
+.lb-hero{height:220svh;position:relative}
+.lb-stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#C9553A;color:#FCFBF8}
+.lb-track{position:absolute;inset:0;width:100%;height:100%;opacity:calc(1 - var(--p)*1.3);transform:scale(calc(1 + var(--p)*.25));transform-origin:50% 100%}
+.lb-stick::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#F08A5D 0%,#D8603F 38%,#C9553A 100%);opacity:clamp(0,calc(1 - var(--p)*1.7),1)}
+.lb-track{z-index:2}.lb-ht,.lb-cue{z-index:3}
+.lb-path{position:absolute;inset:0;opacity:var(--p);background:linear-gradient(180deg,#7CC4FF,#BFE3A0 60%,#6FAF5A)}
+.lb-path img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.15 - var(--p)*.15))}
+.lb-path::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 45%,rgba(0,0,0,.18))}
+.lb-leaf{position:absolute;inset:-10%;z-index:1;opacity:.55;mix-blend-mode:multiply;background:radial-gradient(60px 40px at 20% 30%,rgba(20,60,30,.35),transparent 70%),radial-gradient(90px 60px at 70% 20%,rgba(20,60,30,.3),transparent 70%),radial-gradient(70px 50px at 40% 70%,rgba(20,60,30,.3),transparent 70%),radial-gradient(110px 70px at 85% 65%,rgba(20,60,30,.28),transparent 70%),radial-gradient(50px 36px at 10% 80%,rgba(20,60,30,.3),transparent 70%);filter:blur(6px);animation:lbSway 9s ease-in-out infinite alternate}
+@keyframes lbSway{from{transform:translate(0,0) rotate(0)}to{transform:translate(18px,-10px) rotate(1.5deg)}}
+.lb-ht{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);padding:0 clamp(20px,6vw,96px);display:grid}
+.lb-ht>*{grid-area:1/1}
+.lb-a{font-size:clamp(54px,11vw,168px);opacity:calc(1 - var(--p)*2.2);transform:translateY(calc(var(--p)*-60px));text-shadow:0 2px 30px rgba(80,20,10,.25)}
+.lb-b{margin:0;font-size:clamp(44px,8.4vw,128px);font-weight:800;letter-spacing:-.05em;line-height:.95;opacity:clamp(0,calc(var(--p)*2.4 - 1),1);transform:translateY(calc((1 - var(--p))*40px));text-shadow:0 2px 30px rgba(0,0,0,.3)}
+.lb-cue{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;opacity:calc(.8 - var(--p)*2)}
+.lb-cue::after{content:"";display:block;width:1.5px;height:28px;margin:8px auto 0;background:currentColor;animation:lbCue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes lbCue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.lb-body{position:relative;z-index:1;background:var(--paper);width:100%;padding:clamp(64px,10vw,140px) clamp(20px,6vw,96px) calc(110px + env(safe-area-inset-bottom));display:grid;gap:clamp(96px,14vw,180px)}
+.lb-s h2{font-size:clamp(44px,7.4vw,112px);max-width:14ch}
+.lb-sl{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:6px 16px;margin-top:clamp(28px,4vw,48px);max-width:900px}
+.lb-sl label{font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.03em}
+.lb-sl output{font-size:clamp(56px,7vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1;min-width:2ch;color:var(--pop);font-variant-numeric:tabular-nums}
+.lb-sl input{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:0 0 0 10px;padding:0;border:0;border-radius:0;box-shadow:none;outline-offset:4px}
+.lb-sl input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--f,20%),rgba(17,19,18,.14) var(--f,20%))}
+.lb-sl input::-moz-range-track{height:4px;border-radius:2px;background:rgba(17,19,18,.14)}
+.lb-sl input::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
+.lb-sl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--sun);margin-top:-13px;box-shadow:0 0 0 6px rgba(245,183,0,.22);transition:box-shadow .2s}
+.lb-sl input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(245,183,0,.22)}
+.lb-sl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(17,19,18,.35)}
+.lb-sl input:active::-webkit-slider-thumb{box-shadow:0 0 0 12px rgba(245,183,0,.25)}
+.lb-cnt{margin:18px 0 0;font-size:clamp(18px,1.7vw,22px);font-weight:600;color:var(--ink2)}
+.lb-cnt b{color:var(--ink)}
+.lb-ppl{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 28px}
+.lb-ppl li{border-top:2px solid var(--ink);padding-top:12px;transition:opacity .4s,transform .4s cubic-bezier(.22,1,.36,1)}
+.lb-ppl li b{display:block;font-size:clamp(64px,6.4vw,96px);font-weight:800;letter-spacing:-.06em;line-height:.9;font-variant-numeric:tabular-nums}
+.lb-ppl li:nth-child(4n+1) b{color:var(--pop)}.lb-ppl li:nth-child(4n+2) b{color:var(--sky)}.lb-ppl li:nth-child(4n+3) b{color:var(--leaf)}.lb-ppl li:nth-child(4n+4) b{color:#D99A00}
+.lb-ppl li strong{display:block;margin-top:10px;font-size:18px;letter-spacing:-.02em}
+.lb-ppl li span{display:block;font-size:16px;color:var(--ink2);margin-top:2px}
+.lb-ppl li.gone{display:none}
+.lb-ppl li.new{animation:lbIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes lbIn{from{opacity:0;transform:translateY(14px)}}
+.lb-src{margin:28px 0 0;font-size:14px;color:var(--ink2);max-width:60ch}
+.lb-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,64px)}
+.lb-f{border-top:2px solid var(--ink);padding-top:14px}
+.lb-f b{display:block;font-size:clamp(76px,10vw,168px);font-weight:800;letter-spacing:-.06em;line-height:.88}
+.lb-f b span{font-weight:500;opacity:.5;margin:0 .04em}
+.lb-f .c1{color:var(--pop)}.lb-f .c2{color:var(--sky)}.lb-f .c3{color:var(--leaf)}.lb-f .c4{color:#D99A00}
+.lb-f p{margin:14px 0 6px;font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.35;max-width:30ch}
+.lb-f small,.lb-big small{display:block;font-size:13px;color:var(--ink2);font-weight:500;letter-spacing:0}
+.lb-big{margin:clamp(56px,7vw,96px) 0 0;font-size:clamp(30px,3.6vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1.05;max-width:20ch}
+.lb-big small{margin-top:12px}
+.lb-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(32px,4vw,56px)}
+.lb-t{position:relative;min-height:clamp(380px,46vw,560px);border-radius:24px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.lb-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.lb-t:hover img{transform:scale(1.04)}
+.lb-t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.6))}
+.lb-t>*:not(img){position:relative;z-index:1}
+.lb-t h3{margin:0;font-size:clamp(28px,2.8vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.lb-t p{margin:10px 0 18px;font-size:15px;line-height:1.4;opacity:.92;max-width:30ch}
+.lb-t button{align-self:flex-start;border:0;border-radius:12px;background:#FCFBF8;color:#111312;font-weight:700;font-size:16px;min-height:48px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .3s,color .3s}
+.lb-t button[aria-pressed=true]{background:var(--sun);color:#111312}
+.lb-t button svg{width:18px;height:18px}
+.lb-t .cr{position:absolute;top:14px;right:16px;z-index:1;font-size:10px;color:rgba(255,255,255,.75);text-decoration:none;max-width:70%;text-align:right}
+.lb-end{display:grid;justify-items:start;gap:28px;padding-bottom:20px}
+.lb-sun{display:block;width:clamp(90px,10vw,140px);aspect-ratio:2/1;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#FFD27A,#F5B700 55%,#FF8A3D);transform:translateY(40%);opacity:0;transition:transform 1.6s cubic-bezier(.22,1,.36,1),opacity 1.2s}
+.lb-end.in .lb-sun{transform:none;opacity:1}
+.lb-end h2{font-size:clamp(44px,7vw,104px);max-width:13ch}
+.lb-endb{display:flex;flex-wrap:wrap;gap:12px}
+.lb-endb button{border:0;border-radius:14px;min-height:56px;padding:0 22px;font-weight:700;font-size:17px;cursor:pointer;background:var(--ink);color:var(--paper)}
+.lb-endb button+button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:760px){
+ .lb-facts{grid-template-columns:1fr}
+ .lb-tiles{grid-template-columns:1fr}
+ .lb-t{min-height:46svh}
+ .lb-sl{grid-template-columns:auto 1fr}.lb-sl input{grid-column:1/-1;margin:0}
+ .lb-ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+ .lb-ppl li strong{font-size:16px}.lb-ppl li span{font-size:14px}
+ .lb-body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+ .ld-grid.in .ld-t,.lb-leaf,.lb-cue::after{animation:none}
+ .ld-t img,.lb-ppl li,.lb-sun{transition:none}
+ #ld{transition:none}
+}
+</style>
+<div id="ld" role="dialog" aria-modal="true" aria-labelledby="ldQ" hidden>
+ <div class="ld-in">
+  <div class="ld-bar"><span class="ld-logo"><i aria-hidden="true"></i>happy</span><button type="button" class="ld-skip" id="ldSkip">Skip to feed <span aria-hidden="true">&rarr;</span></button></div>
+  <h1 class="ld-q" id="ldQ"><span id="ldHi">Hello.</span> What would help right now?</h1>
+  <div class="ld-doors" role="tablist" aria-label="Start the sentence" id="ldDoors"></div>
+  <div class="ld-grid" id="ldGrid" role="tabpanel" aria-labelledby="ldQ"></div>
+  <p class="ld-low"><button type="button" class="ld-sur" id="ldSur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Take me somewhere happy</button><span class="ld-cr" id="ldCr"></span></p>
+ </div>
+</div>
+<script>/* decide before first paint: show landing on a fresh visit (30+ min away) or #home; direct links skip it */
+(function(){try{var h=location.hash.slice(1),last=+localStorage.getItem('ld-last')||0,fresh=Date.now()-last>18e5;if(h==='home'||(!h&&fresh)){document.getElementById('ld').hidden=false;document.documentElement.classList.add('ld-open','mob-hide-bar')}}catch(e){}})();
+</script>
+
+<section id="slow" role="tabpanel" aria-labelledby="t-slow" hidden>
+ <div class="lb-hero" id="lbHero">
+  <div class="lb-stick">
+   <div class="lb-path" aria-hidden="true"><img alt="" id="lbPathImg" decoding="async"><i class="lb-leaf"></i></div>
+   <svg class="lb-track" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="#FCFBF8" stroke-width="3"><path d="M500 140 L-420 600"/><path d="M500 140 L-80 600"/><path d="M500 140 L240 600"/><path d="M500 140 L500 600"/><path d="M500 140 L760 600"/><path d="M500 140 L1080 600"/><path d="M500 140 L1420 600"/></g><g fill="none" stroke="#FCFBF8" stroke-width="2" opacity=".55"><path d="M120 330 H880"/><path d="M-60 430 H1060"/></g></svg>
+   <div class="lb-ht">
+    <h2 class="lb-a">You're not behind.</h2>
+    <p class="lb-b">There's no race.<br>Just a path.</p>
+   </div>
+   <p class="lb-cue" aria-hidden="true">Scroll</p>
+  </div>
+ </div>
+ <div class="lb-body">
+  <section class="lb-s lb-age" aria-labelledby="lbAgeH">
+   <h2 id="lbAgeH">Started after you.</h2>
+   <div class="lb-sl">
+    <label for="lbAge">I'm</label><output id="lbAgeO" for="lbAge">28</output>
+    <input type="range" id="lbAge" min="16" max="80" value="28" aria-describedby="lbCnt">
+   </div>
+   <p class="lb-cnt" id="lbCnt" aria-live="polite"></p>
+   <ol class="lb-ppl" id="lbPpl"></ol>
+   <p class="lb-src">Ages at the time, from public records. Some made a fortune. Most just did the thing they loved.</p>
+  </section>
+  <section class="lb-s lb-myth" aria-labelledby="lbMythH">
+   <h2 id="lbMythH">Work is not the whole story.</h2>
+   <div class="lb-facts">
+    <div class="lb-f"><b class="c1">45</b><p>Average age of founders behind the fastest-growing US startups.</p><small>Azoulay et al., 2020</small></div>
+    <div class="lb-f"><b class="c2">70h<span>&asymp;</span>55h</b><p>A 70-hour week makes about the same output as 55 hours. The extra hours are mostly lost.</p><small>Pencavel, Stanford, 2014</small></div>
+    <div class="lb-f"><b class="c3">2h</b><p>A week in nature is linked to better health and mood. Split it any way you like.</p><small>White et al., 2019 &middot; 19,806 people</small></div>
+    <div class="lb-f"><b class="c4">56<span>/</span>61</b><p>UK firms that tried a 4-day week and kept it.</p><small>UK 4-day week pilot, 2023</small></div>
+   </div>
+   <p class="lb-big">People who value time over money are happier.<small>Whillans et al., 2016 &middot; 4,600+ people</small></p>
+  </section>
+  <section class="lb-s lb-now" aria-labelledby="lbNowH">
+   <h2 id="lbNowH">Right now, try one.</h2>
+   <div class="lb-tiles" id="lbTiles"></div>
+  </section>
+  <section class="lb-s lb-end">
+   <i class="lb-sun" aria-hidden="true"></i>
+   <h2>Slowing down is not falling behind.</h2>
+   <div class="lb-endb"><button type="button" data-lbgo="onestep">Take one small step</button><button type="button" data-lbgo="news">Back to the feed</button></div>
+  </section>
+ </div>
+</section>
+<!-- LDS-SEC END -->
 <!-- HM-FF START: Watch + Fix your feed + One step. Source: happy-web/extras/movies-feed.html. Data checked 18 Dec 2026 (happy-web/extras/watch-data.json). v6: one question at a time, flip deal, mood tint; v5: 3-card deal; v4: researched redesign (dusk cinema, vertical chapters, one-step ladder). -->
 <style>
 #movies,#feedfix,#onestep{position:fixed;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -1458,7 +1666,7 @@ initGL();size();addEventListener('resize',()=>{size();onScroll()});
 document.addEventListener('visibilitychange',()=>{if(reduce)return;const was=running;running=!document.hidden;if(running&&!was)requestAnimationFrame(loop)});
 
 // tabs
-const tabs=[['t-news','news'],['t-simple','simple'],['t-movies','movies'],['t-feedfix','feedfix'],['t-onestep','onestep']];
+const tabs=[['t-news','news'],['t-simple','simple'],['t-movies','movies'],['t-feedfix','feedfix'],['t-onestep','onestep'],['t-slow','slow']];
 function show(id){
  tabs.forEach(([t,p])=>{const on=p===id;$(t).setAttribute('aria-selected',on);$(p).hidden=!on});
  $('rail').hidden=id!=='news';
@@ -2523,6 +2731,7 @@ function blip(freq,t=.35,vol=.12,type='sine'){
 function hush(){if(!ctx||!srcGain)return;const n=ctx.currentTime;srcGain.gain.cancelScheduledValues(n);srcGain.gain.setTargetAtTime(.6,n,.05);srcGain.gain.setTargetAtTime(1,n+1.5,.3)}
 function chime(){hush();[784,1175,1568].forEach((f,i)=>setTimeout(()=>blip(f,2.2-i*.4,.09-i*.02),i*90))}
 function chord(){[262,330,392,523].forEach((f,i)=>setTimeout(()=>blip(f,3.2,.05,'triangle'),i*120))}
+addEventListener('happy:video',e=>setDuck(!!(e.detail&&e.detail.playing)));
 function setDuck(v){
  if(duck===v||!ctx)return;duck=v;
  if(v){master.gain.setTargetAtTime(0,ctx.currentTime,.15);setTimeout(()=>{if(duck)ctx.suspend()},500)}
@@ -2714,6 +2923,141 @@ ui();
 
 
 
+
+
+<!-- LDS START: Landing + Not behind logic (18 Dec 2026). Source: happy-web/extras/landing-slow/block.js -->
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fp=(f,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/ /g,'_'))}?width=${w}`;
+const loc=k=>`img/home/${k}.jpg`;
+const fpage=f=>`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g,'_'))}`;
+/* free-licence photos, Wikimedia Commons (checked 18 Dec 2026) */
+const PH={
+ pup:['Callie the golden retriever puppy.jpg','MichaelMcPhee','CC BY 3.0','#FFC46B','#7CC46B'],
+ sky:['Cumulus humilis Schönwald im Schwarzwald 20180810.jpg','Uoaei1','CC BY-SA 4.0','#1E88E5','#BFE3FF'],
+ sunset:['Nottuln, Gladbeck, Grashalm -- 2024 -- 4342.jpg','Dietmar Rabich','CC BY-SA 4.0','#FF8A3D','#F5B700'],
+ poppy:['Dülmen, Brachliegendes Feld mit Wildblumen -- 2021 -- 9771.jpg','Dietmar Rabich','CC BY-SA 4.0','#E6396B','#7CC46B'],
+ sunfl:['Arkaia - Girasoles -BT- 04.jpg','Basotxerri','CC BY-SA 4.0','#1E88E5','#F5B700'],
+ sunrise:['Dülmen, Wildpark -- 2015 -- 8871-7.jpg','Dietmar Rabich','CC BY-SA 4.0','#F5B700','#228B44'],
+ path:['Nottuln, Bauerschaft Draum, Wirtschaftsweg -- 2020 -- 7020.jpg','Dietmar Rabich','CC BY-SA 4.0','#7CC4FF','#F5D000'],
+ rainbow:['Rainbow in Podlasie.JPG','Pudelek','CC BY-SA 4.0','#6A8CAF','#F5D000'],
+ leaves:['Olfen, Baum an der Stever -- 2021 -- 8942.jpg','Dietmar Rabich','CC BY-SA 4.0','#BFE3A0','#228B44'],
+ park:['Dülmen, Wildpark -- 2018 -- 1458-62.jpg','Dietmar Rabich','CC BY-SA 4.0','#F5B700','#228B44']
+};
+/* destinations */
+const D={
+ news:{n:'Feed',h:'Happy stories, funny bits, real clips.',p:'pup'},
+ simple:{n:'Make it simple',h:'Calm facts about a worry, one small thing to do.',p:'sky'},
+ movies:{n:'Watch',h:'A happy film or show that fits your time.',p:'sunset'},
+ feedfix:{n:'Fix your feed',h:'Make your phone show you better things.',p:'poppy'},
+ onestep:{n:'One step',h:'One tiny action. Done in under a minute.',p:'sunfl'},
+ calm:{n:'First Light',h:'A 3-minute breathing game. Sound on.',p:'sunrise'},
+ slow:{n:'Not behind',h:'You are not late. Here is proof.',p:'path'}
+};
+const DOORS=[
+ {w:'I feel',c:'#E6396B',o:[['behind','slow'],['worried by news','simple'],["like it's too much",'calm'],['stuck on my phone','feedfix'],['bored','news'],['pretty good','onestep']]},
+ {w:'I have',c:'#1E88E5',o:[['a minute','onestep'],['three minutes','calm'],['five minutes','slow'],['ten minutes','news'],['fifteen minutes','simple'],['all evening','movies']]},
+ {w:'I want to',c:'#228B44',o:[['laugh','news'],['understand a worry','simple'],['watch something','movies'],['breathe','calm'],['do one small thing','onestep'],['slow down','slow']]}
+];
+/* ---------- Landing ---------- */
+const ld=$('ld');
+if(ld){
+const doors=$('ldDoors'),grid=$('ldGrid');
+const hr=new Date().getHours();
+let door=hr>=21||hr<5?2:hr<11?2:hr<17?0:1;
+$('ldHi').textContent=hr<5?'Still up?':hr<12?'Good morning.':hr<18?'Good afternoon.':'Good evening.';
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const W=()=>innerWidth<=760?500:960;
+function drawDoors(){doors.innerHTML=DOORS.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===door}" style="--dc:${d.c}" data-door="${i}">${d.w}...</button>`).join('')}
+function drawGrid(anim){
+ const d=DOORS[door];
+ grid.innerHTML=d.o.filter(([,id])=>id!=='calm'||window.firstLight).map(([t,id])=>{const x=D[id],p=PH[x.p];return `<button type="button" class="ld-t" data-go="${id}" style="--c1:${p[3]};--c2:${p[4]}" aria-label="${esc(d.w+' '+t)}. Opens ${esc(x.n)}"><img alt="" decoding="async" src="${loc(x.p)}"><b>${esc(t)}</b><small>${esc(x.n)}</small>${arrow}</button>`}).join('');
+ grid.classList.toggle('n5',grid.children.length===5);
+ grid.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>i.remove(),{once:true}));
+ if(anim&&!reduce){grid.classList.remove('in');void grid.offsetWidth;grid.classList.add('in')}
+ const who=[...new Set(d.o.filter(([,id])=>id!=='calm'||window.firstLight).map(([,id])=>PH[D[id].p][1]))].join(', ');
+ $('ldCr').innerHTML=`Photos: ${esc(who)} &middot; Wikimedia Commons, CC BY / BY-SA`;
+}
+doors.addEventListener('click',e=>{const b=e.target.closest('[data-door]');if(!b||+b.dataset.door===door)return;door=+b.dataset.door;doors.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-selected',i===door));drawGrid(true)});
+doors.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=(door+(e.key==='ArrowRight'?1:2))%3;doors.querySelectorAll('button')[n].click();doors.querySelectorAll('button')[n].focus()});
+grid.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;t.classList.add('picked');go(t.dataset.go)});
+let started=false;
+function start(){if(started)return;started=true;drawDoors();drawGrid(true)}
+function open(){
+ if(!ld.hidden&&!ld.classList.contains('ld-out')&&started)return;
+ ld.hidden=false;ld.classList.remove('ld-out','ld-go-out');R.classList.add('ld-open','mob-hide-bar');start();
+}
+function close(){
+ if(ld.hidden)return;ld.classList.add('ld-out');R.classList.remove('ld-open');
+ if(!R.classList.contains('fl-open'))R.classList.remove('mob-hide-bar');
+ setTimeout(()=>{if(ld.classList.contains('ld-out')){ld.hidden=true;grid.querySelectorAll('.picked').forEach(x=>x.classList.remove('picked'))}},reduce?0:500);
+ if(location.hash==='#home')history.replaceState(null,'',location.pathname+location.search);
+}
+function route(id){
+ if(id==='calm'){if(window.firstLight){window.firstLight.open();return}id='news'}
+ if(location.hash!=='#'+id)location.hash=id;
+}
+function go(id){ld.classList.add('ld-go-out');setTimeout(()=>{close();route(id)},reduce?0:240)}
+$('ldSkip').addEventListener('click',()=>go('news'));
+$('ldSur').addEventListener('click',()=>{const ids=Object.keys(D).filter(k=>k!=='calm'||window.firstLight);go(ids[Math.floor(Math.random()*ids.length)])});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ld.hidden&&!ld.classList.contains('ld-out'))go(location.hash&&location.hash!=='#home'?location.hash.slice(1):'news')});
+/* logo opens the landing again */
+document.querySelectorAll('.top .logo').forEach(l=>{l.style.cursor='pointer';l.setAttribute('role','button');l.tabIndex=0;l.setAttribute('aria-label','Happy home: what would help right now?');
+ l.addEventListener('click',open);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+addEventListener('hashchange',()=>{if(location.hash==='#home')open();else if(location.hash.length>1&&!ld.hidden&&!ld.classList.contains('ld-out'))close()});
+/* remember the visit, so the landing shows only on a fresh visit (30+ min away) */
+const stamp=()=>{try{localStorage.setItem('ld-last',Date.now())}catch(e){}};
+addEventListener('pagehide',stamp);document.addEventListener('visibilitychange',()=>{if(document.hidden)stamp()});setInterval(()=>{if(!document.hidden)stamp()},60000);
+if(!ld.hidden)start();
+window.happyHome={open,close,get isOpen(){return !ld.hidden&&!ld.classList.contains('ld-out')}};
+}
+/* ---------- Not behind tab ---------- */
+const sec=$('slow');
+if(sec){
+const PPL=[[27,'Vincent van Gogh','starts painting'],[31,'J.K. Rowling','first book comes out'],[34,'Harrison Ford','a carpenter until Star Wars'],[37,'Julia Child','takes her first cooking class'],[38,'Stan Lee','co-creates the Fantastic Four'],[39,'Toni Morrison','first novel'],[40,'Vera Wang','designs her first dress'],[42,'Alan Rickman','first film role'],[45,'J.R.R. Tolkien','The Hobbit comes out'],[45,'Samuel L. Jackson','breaks through in Pulp Fiction'],[48,'Momofuku Ando','invents instant noodles'],[49,'Morgan Freeman','first big film role'],[50,'Charles Darwin','publishes his big idea'],[56,'Ernestine Shepherd','starts bodybuilding'],[62,'Harland Sanders','first KFC franchise'],[65,'Laura Ingalls Wilder','first Little House book'],[66,'Frank McCourt','first book, Angela\u2019s Ashes'],[73,'Peter Mark Roget','publishes his thesaurus'],[78,'Grandma Moses','starts painting'],[89,'Fauja Singh','runs his first marathon'],[95,'Nola Ochs','finishes her college degree']];
+const NOW=[
+ {k:'walk',p:'park',t:'Walk 20 minutes somewhere green.',w:'Stress hormone drops most after 20 to 30 minutes outside. Hunter et al., 2019.'},
+ {k:'sky',p:'sky',t:'Look at the sky for 2 minutes.',w:'Awe makes your worries feel smaller. Piff et al., 2015.'},
+ window.firstLight?{k:'breathe',p:'leaves',t:'Breathe with Sol for 3 minutes.',w:'Slow breathing calms you fast. Opens the First Light game.'}:{k:'breathe0',p:'leaves',t:'Breathe slowly for 1 minute.',w:'In for 4, out for 6. A long breath out calms you fast.'}
+];
+const ppl=$('lbPpl'),age=$('lbAge'),ao=$('lbAgeO'),cnt=$('lbCnt');
+ppl.innerHTML=PPL.map(([a,n,t])=>`<li data-a="${a}"><b>${a}</b><strong>${n}</strong><span>${t}</span></li>`).join('');
+let saved=28;try{saved=+localStorage.getItem('lb-age')||28}catch(e){}
+age.value=saved;
+function setAge(first){
+ const v=+age.value;ao.textContent=v;age.style.setProperty('--f',((v-16)/(80-16)*100)+'%');
+ let c=0;ppl.querySelectorAll('li').forEach(l=>{const on=+l.dataset.a>v;if(on){c++;if(l.classList.contains('gone')&&!first){l.classList.remove('gone');l.classList.add('new');setTimeout(()=>l.classList.remove('new'),600)}}else l.classList.add('gone')});
+ cnt.innerHTML=c?`<b>${c} ${c===1?'person':'people'}</b> on this list started after ${v}. And millions more nobody wrote about.`:`<b>${v}.</b> Still not late. Nola Ochs got her degree at 95.`;
+}
+age.addEventListener('input',()=>{setAge(false);try{localStorage.setItem('lb-age',age.value)}catch(e){}});
+setAge(true);
+const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const today=new Date().toDateString();let done={};try{done=JSON.parse(localStorage.getItem('lb-done')||'{}')}catch(e){}
+if(done.d!==today)done={d:today};
+$('lbTiles').innerHTML=NOW.map(x=>{const p=PH[x.p],on=!!done[x.k],br=x.k==='breathe';return `<article class="lb-t" style="--c1:${p[3]};--c2:${p[4]}"><img alt="" loading="lazy" decoding="async" src="${loc(x.p)}"><a class="cr" href="${fpage(p[0])}" target="_blank" rel="noopener">Photo: ${p[1]}, ${p[2]}</a><h3>${x.t}</h3><p>${x.w}</p><button type="button" data-lbk="${x.k}" aria-pressed="${on}">${br?'Start breathing':on?ck+'Done. That counts.':'I did it'}</button></article>`}).join('');
+sec.addEventListener('click',e=>{
+ const b=e.target.closest('[data-lbk]');
+ if(b){const k=b.dataset.lbk;if(k==='breathe'){if(window.firstLight)window.firstLight.open();return}
+  const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.innerHTML=on?ck+'Done. That counts.':'I did it';done[k]=on;try{localStorage.setItem('lb-done',JSON.stringify(done))}catch(e){}return}
+ const g=e.target.closest('[data-lbgo]');if(g){location.hash=g.dataset.lbgo}
+});
+/* hero: running track turns into a real path as you scroll */
+const hero=$('lbHero'),pimg=$('lbPathImg');let pLoaded=false;
+function loadPath(){if(pLoaded)return;pLoaded=true;pimg.src=loc('path');pimg.onerror=()=>pimg.remove()}
+let raf=0;
+function tick(){raf=0;const h=hero.offsetHeight-sec.clientHeight,p=Math.max(0,Math.min(1,sec.scrollTop/(h||1)));sec.style.setProperty('--p',p.toFixed(3));
+ R.classList.toggle('hd-slow',!sec.hidden&&sec.scrollTop>h+40);
+ const end=sec.querySelector('.lb-end');if(end&&!end.classList.contains('in')&&end.getBoundingClientRect().top<innerHeight*.85)end.classList.add('in')}
+sec.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+new MutationObserver(()=>{if(!sec.hidden){loadPath();tick()}else R.classList.remove('hd-slow')}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+if(!sec.hidden){loadPath();tick()}
+}
+}
+</script>
+<!-- LDS END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
