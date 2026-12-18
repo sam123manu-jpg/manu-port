@@ -238,6 +238,43 @@ input::placeholder{color:var(--fg2);opacity:.75}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:20;background:var(--fg);color:var(--inv);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:opacity .4s,transform .4s;pointer-events:none;box-shadow:0 20px 40px -16px rgba(0,0,0,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.pop{opacity:1!important}.dr{stroke-dashoffset:0!important}.typ,.grow{transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}.wd,.up,.kw{opacity:1!important}.vis,.pan,.stack{transform:none!important;opacity:1!important}.kw{transform:translateY(-50%)!important}.st{transform:translateY(calc(var(--v)*-1em))!important}.orb2{transform:scale(.9)}.bw span+span{opacity:0}}
+
+/* VIS3 START: joyful colours, bigger photos, golden card, mood tint (18 Dec 2026) */
+:root{--ink:#18181B;--mari:#FFB703;--coral:#FF5D8F;--teal:#2EC4B6}
+.prog{background:linear-gradient(90deg,var(--coral),var(--mari))}
+.joke .face.f{background:var(--jc,#FFE169);color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+.joke .face.b{background:var(--ink);color:#FFFDF9}
+.fact .in{color:var(--ink);box-shadow:0 18px 30px -16px rgba(0,0,0,.35)}
+.f1 .in{background:var(--mari)}
+.f2 .in{background:var(--coral)}
+.fact span{opacity:.85}
+.send{background:var(--coral);color:var(--ink)}
+.simple .act{background:var(--teal);color:var(--ink)}
+.viz:has(.ph){width:min(100%,560px);bottom:calc(100% - 26px)}
+.ph{aspect-ratio:4/3;max-height:max(200px,calc(100svh - 430px));border-radius:26px}
+.ph::after{background:linear-gradient(180deg,transparent 72%,rgba(0,0,0,.45))}
+@media(max-width:700px){.viz:has(.ph){width:100%}.ph{max-height:max(190px,calc(100svh - 440px))}}
+.gold .col{grid-template-rows:1fr}
+.gc{position:relative;height:min(100%,500px);aspect-ratio:4/5;max-width:94%;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:var(--ink);container-type:inline-size}
+.gc .inside{position:absolute;inset:0;border-radius:30px;background:#FFFDF9;padding:28px;display:grid;grid-template-rows:auto 1fr auto;gap:12px;box-shadow:0 40px 90px -40px rgba(0,0,0,.45);opacity:0;transform:scale(.94);transition:opacity .6s .3s,transform .9s .3s cubic-bezier(.2,1.25,.3,1)}
+.gc .lab{color:#9a6400}
+.gc q{quotes:none;align-self:center;font:var(--dw) clamp(26px,9.5cqw,42px)/1.1 var(--fd),sans-serif;letter-spacing:var(--tr);text-wrap:balance}
+.gc small{font-size:13px;font-weight:600;opacity:.7}
+.seal{position:absolute;left:0;right:0;height:50%;display:grid;justify-items:center;background:linear-gradient(135deg,#FFD166,#FFB703 50%,#F59E0B);color:var(--ink);transition:transform 1s cubic-bezier(.7,0,.2,1),opacity .9s .1s}
+.s1{top:0;border-radius:30px 30px 0 0;align-items:end;padding-bottom:52px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+.s2{bottom:0;border-radius:0 0 30px 30px;align-items:start;padding-top:52px}
+.s1 b{font:var(--dw) clamp(30px,10cqw,46px)/1 var(--fd),sans-serif;letter-spacing:var(--tr);text-align:center;padding:0 20px}
+.s2 span{font-weight:700;font-size:15px;letter-spacing:.02em}
+.wax{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFF6D6,#FFB703 55%,#E07A00);box-shadow:0 0 0 7px rgba(255,255,255,.4),0 14px 30px -8px rgba(120,60,0,.5);z-index:2;transition:transform .6s cubic-bezier(.2,1.4,.4,1),opacity .4s .15s}
+.on .gc:not(.open) .wax{animation:beat 2.4s ease-in-out infinite}
+.gc.open .s1{transform:translateY(-115%) rotate(-5deg);opacity:0}
+.gc.open .s2{transform:translateY(115%) rotate(4deg);opacity:0}
+.gc.open .wax{transform:scale(1.7);opacity:0}
+.gc.open .inside{opacity:1;transform:none}
+.end .pan{transition:background 1.4s ease,color 1s}
+.delta{display:inline-block;margin-left:8px;padding:2px 11px;border-radius:999px;background:var(--mari);color:var(--ink);font-weight:800;animation:say .7s cubic-bezier(.2,1.6,.3,1)}
+@media(prefers-reduced-motion:reduce){.gc .inside,.seal,.wax{transition:none!important}}
+/* VIS3 END */
 </style>
 </head>
 <body>
@@ -720,6 +757,7 @@ const F=[
  {k:'story',t:'people',w:'Help',h:'Vending machines that give *free help*',p:"'BeSeen' machines help people without a home, 24/7. Volunteers run them online.",u:GGG+'be-seen-vending-machines-homeless-help'},
  {k:'story',t:'ideas',w:'Lakota',h:'Avengers actors help save a *Native language*',p:'The cast voiced a Lakota version of the film.',u:GGG+'avengers-doomsday-native-american-lakota-dub'},
  {k:'guide',pal:'sky'},
+ {k:'gold',pal:'gold',q:'Scientists found that rats laugh when you tickle them.',a:'They squeak with joy and chase the hand for more.'},
  {k:'end',pal:'sun'}
 ];
 F.splice(1,0,{k:'lifts',pal:'gold'});
@@ -738,7 +776,7 @@ let lifts=store.get('lifts',[]);if(!Array.isArray(lifts))lifts=[];
 const liftMsg=()=>{if(!lifts.length)return 'Pick one or more. Or skip.';const n=F.filter(f=>lifts.includes(topicOf(f))).length;return `${n} card${n===1?'':'s'} moved to the front.`};
 const topicOf=f=>f.k==='joke'?'laughs':(f.t||'');
 function order(){
- const head=F.filter(f=>f.k==='intro'||f.k==='lifts'),end=F.filter(f=>f.k==='end'),mid=F.filter(f=>!head.includes(f)&&!end.includes(f));
+ const head=F.filter(f=>f.k==='intro'||f.k==='lifts'),end=F.filter(f=>f.k==='gold'||f.k==='end'),mid=F.filter(f=>!head.includes(f)&&!end.includes(f));
  const pick=mid.filter(f=>lifts.includes(topicOf(f)));
  return [...head,...pick,...mid.filter(f=>!pick.includes(f)),...end];
 }
@@ -783,11 +821,13 @@ function card(f,i){
  else if(f.k==='num'){
   col=`<div class="vis"><div>${odo(f.n)}<div class="biglab up">${esc(f.lab)}</div></div></div><div class="pan">${lab('Big number · '+TOP[f.t][0])}${head('h2','People keep *showing up* for each other.')}<div class="acts">${read(f.u)}${send(4)}</div></div>`;}
  else if(f.k==='joke'){
-  col=`<div class="vis"><div class="jk"><button class="flip up" type="button" aria-label="Flip the card"><span class="face f"><span class="lab">Light laugh</span><q>${esc(f.q)}</q><small>Tap to flip</small></span><span class="face b"><span class="lab">Light laugh</span><q>${esc(f.a)}</q><small>Tap to flip back</small></span></button>${send(3)}</div></div>`;}
+  col=`<div class="vis"><div class="jk"><button class="flip up" type="button" aria-label="Flip the card"><span class="face f" style="--jc:${({rose:'#FF9EBB',gold:'#FFE169',leaf:'#A8EBC4'})[f.pal]||'#FFE169'}"><span class="lab">Light laugh</span><q>${esc(f.q)}</q><small>Tap to flip</small></span><span class="face b"><span class="lab">Light laugh</span><q>${esc(f.a)}</q><small>Tap to flip back</small></span></button>${send(3)}</div></div>`;}
  else if(f.k==='simple'){
   col=`<div class="pan">${lab('Made simple · '+f.topic)}${head('h2',f.h)}<ol class="ol">${f.l.map((x,k)=>`<li class="up" style="--d:${k+2}">${esc(x)}</li>`).join('')}</ol><div class="act up" style="--d:5"><b>What you can do</b>${esc(f.act)}</div><button class="link up" style="--d:6" type="button" data-simple>Ask about another topic</button></div>`;}
  else if(f.k==='guide'){
   col=`<div class="pan">${lab('Your other feeds')}${head('h2','Make your *other* feeds calmer too.')}<p class="up" style="--d:2">A 10-minute guide for Instagram, TikTok, YouTube, Facebook and X. Why your feed looks like it does, and how to change it.</p><div class="acts"><a class="btn up" style="--d:3" href="#feedfix">Open the guide</a></div></div>`;}
+ else if(f.k==='gold'){
+  col=`<div class="vis"><div class="jk"><button class="gc up" type="button" aria-label="Open your golden card"><span class="inside"><span class="lab">Golden card · Best of today</span><q>${esc(f.q)} ${esc(f.a)}</q><small>You made it to the end. This one is for you.</small></span><span class="seal s1" aria-hidden="true"><b>Your golden card</b></span><span class="seal s2" aria-hidden="true"><span>Tap to open</span></span><i class="wax" aria-hidden="true"></i></button>${send(3)}</div></div>`;}
  else if(f.k==='breathe'){
   col=`<div class="vis"><div class="orb2"><div class="bw" aria-hidden="true"><span>Breathe in</span><span>Breathe out</span></div></div></div><div class="pan">${lab('Happy moment')}${head('h2','Take one *slow breath* with the circle.')}</div>`;}
  else{
@@ -814,9 +854,11 @@ function setActive(i){
  secs.forEach((x,k)=>{if(k!==i){x.querySelector('.flip')?.classList.remove('flipped');x.querySelector('.vframe iframe')?.remove()}});
  if(reduce){for(let k=0;k<3;k++)curPal[k]=target[k].slice();draw(0)}
 }
+// VIS3: short sunrise. Night on cards 1-2, sunrise by cards 3-4, daylight from card 5 on.
+function dayOf(c){const N=Math.max(6,secs.length-1);if(c<=1)return .08*Math.max(0,c);if(c<=4){const t=(c-1)/3;return .08+.74*t*t*(3-2*t)}return Math.min(1,.82+.18*(c-4)/(N-4))}
 function onScroll(){
  tick=false;const h=feed.clientHeight,y=feed.scrollTop;
- if(!feed.hidden)dayT=Math.min(1,y/Math.max(1,feed.scrollHeight-h));
+ if(!feed.hidden)dayT=dayOf(y/(secs[0].offsetHeight||h));
  if(reduce&&!feed.hidden){day=dayT;draw(0)}
  setActive(Math.round(y/(secs[0].offsetHeight||h)));
  secs.forEach(s=>{const p=(s.offsetTop-y)/h;if(Math.abs(p)<1.6){s.style.setProperty('--p',p.toFixed(3));s.style.setProperty('--ap',Math.min(1,Math.abs(p)).toFixed(3))}});
@@ -831,6 +873,7 @@ document.addEventListener('keydown',e=>{
  else if(['ArrowUp','PageUp','k'].includes(e.key)){go(active-1);e.preventDefault()}
 });
 feed.addEventListener('click',e=>{
+ const gcb=e.target.closest('.gc');if(gcb&&!gcb.classList.contains('open')){gcb.classList.add('open');gcb.setAttribute('aria-label','Golden card, opened');tap(gcb,e);return}
  const fl=e.target.closest('.flip');if(fl){fl.classList.toggle('flipped');return}
  if(e.target.closest('[data-top]'))go(0);
  if(e.target.closest('[data-simple]'))show('simple');
@@ -850,7 +893,7 @@ function tap(b,e){
 const toastEl=$('toast');let toastT;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
 async function share(f){
- const text=f.k==='clip'?`A happy clip: ${plain(f.h)} ${f.u}`:f.k==='joke'?`${f.q} ${f.a}\n\nFrom Happy, a feed of only good things.`:`Some good news: ${plain(f.h||f.lab)} ${f.u}`;
+ const text=f.k==='clip'?`A happy clip: ${plain(f.h)} ${f.u}`:(f.k==='joke'||f.k==='gold')?`${f.q} ${f.a}\n\nFrom Happy, a feed of only good things.`:`Some good news: ${plain(f.h||f.lab)} ${f.u}`;
  if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);toast('Copied. Paste it to a friend.')}catch(err){toast('Could not copy here. Try the Read the story link.')}
 }
@@ -868,6 +911,8 @@ function mood(b){
  else if(v===inV)res.textContent=`Same as when you came in. Thanks for being honest.`;
  else res.textContent=`Thanks for telling us. Sorry it did not help today.`;
  res.classList.remove('on');void res.offsetWidth;res.classList.add('on');
+ if(inV!=null&&v>inV)res.insertAdjacentHTML('beforeend',` <span class="delta">+${v-inV}</span>`);
+ {const pn=res.closest('.pan');if(pn){const t=(v-1)/4,a=[203,213,225],b2=[255,224,130];pn.style.background=`rgb(${a.map((x,k)=>Math.round(x+(b2[k]-x)*t)).join(',')})`;pn.style.color='#18181B'}}
  const log=store.get('moodLog',[]);(Array.isArray(log)?log:[]).push({d:today(),in:inV,out:v});store.set('moodLog',log.slice(-60));
 }
 function lift(b){
@@ -933,7 +978,7 @@ void main(){
  float md=length((p-M)*vec2(1.,1.15));
  float hole=CL*(1.-smoothstep(.06,.3,md+(fg-.5)*.12));
  float fog=clamp(fogA*(.55+.6*fg)-hole,0.,1.);
- vec3 fogC=mix(vec3(.16,.17,.2),vec3(.85,.88,.92),d)+sc*.08*up;
+ vec3 fogC=mix(vec3(.13,.15,.25),vec3(.85,.88,.92),d)+sc*.08*up;
  col=mix(col,fogC,fog);
  col+=A*.05*exp(-md*md*20.)*CL;
  col*=1.-.28*dot(p,p);
@@ -958,7 +1003,7 @@ let lastPol='';
 function polarity(d){
  const k=sm(.605,.645,d),w=sm(.22,.5,d);
  const key=k.toFixed(3)+w.toFixed(3);if(key===lastPol)return;lastPol=key;
- const pan=mx(mx([12,14,22,.42],[58,30,26,.46],w),[255,250,243,.62],k);
+ const pan=mx(mx([12,14,22,.42],[58,30,26,.46],w),[255,253,249,.94],k);
  const fg=mx([246,243,238],[20,22,29],k),inv=mx([20,22,29],[250,247,242],k);
  const R=document.documentElement.style,c=a=>a.slice(0,3).map(Math.round).join(',');
  R.setProperty('--pan',`rgba(${c(pan)},${pan[3].toFixed(3)})`);
@@ -997,7 +1042,7 @@ const tabs=[['t-news','news'],['t-simple','simple'],['t-movies','movies'],['t-fe
 function show(id){
  tabs.forEach(([t,p])=>{const on=p===id;$(t).setAttribute('aria-selected',on);$(p).hidden=!on});
  $('rail').hidden=id!=='news';
- dayT=id==='news'?Math.min(1,feed.scrollTop/Math.max(1,feed.scrollHeight-feed.clientHeight)):.8;if(reduce){day=dayT}
+ dayT=id==='news'?dayOf(feed.scrollTop/(secs[0].offsetHeight||feed.clientHeight)):.8;if(reduce){day=dayT}
  (id==='news'?PAL[ORDER[Math.max(0,active)].pal]:PAL.sea).forEach((h,k)=>target[k]=hex(h));
  if(reduce){for(let k=0;k<3;k++)curPal[k]=target[k].slice();day=dayT;draw(0)}
  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
