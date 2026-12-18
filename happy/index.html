@@ -293,6 +293,7 @@ input::placeholder{color:var(--fg2);opacity:.75}
 <header class="top">
  <div class="logo"><i aria-hidden="true"></i>happy<span class="left" id="left" aria-live="off"></span></div>
  <nav class="tabs" role="tablist" aria-label="Views">
+  <button type="button" id="t-home" aria-label="Home: what would help right now?"><span class="lg">Home</span><span class="sm">Home</span></button>
   <button role="tab" id="t-news" aria-selected="true" aria-controls="news">Feed</button>
   <button role="tab" id="t-simple" aria-selected="false" aria-controls="simple"><span class="lg">Make it simple</span><span class="sm">Simple</span></button>
   <button role="tab" id="t-movies" aria-selected="false" aria-controls="movies">Watch</button>
@@ -319,6 +320,9 @@ input::placeholder{color:var(--fg2);opacity:.75}
 
 <!-- LDS-SEC START: Landing page (I feel / I have / I want) + Not behind tab markup + styles (18 Dec 2026). Source: happy-web/extras/landing-slow/ (sec.html, style.css, block.js, splice.py). -->
 <style>
+/* ---------- Home button in the header (laptop; phone icon is in MOB) ---------- */
+@media(min-width:821px){#t-home{display:inline-flex;align-items:center;gap:7px}#t-home::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--hm) center/17px 17px no-repeat;mask:var(--hm) center/17px 17px no-repeat}}
+#t-home{--hm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 11 12 4l8.5 7'/%3E%3Cpath d='M6 9.5V20h12V9.5'/%3E%3Cpath d='M10 20v-5.5h4V20'/%3E%3C/svg%3E")}
 /* ---------- Landing ---------- */
 #ld{--ink:#111312;--ink2:rgba(17,19,18,.6);--paper:#FCFBF8;position:fixed;inset:0;z-index:40;background:var(--paper);color:var(--ink);overflow-y:auto;font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:opacity .5s ease}
 #ld.ld-out{opacity:0;pointer-events:none}
@@ -379,6 +383,7 @@ html.ld-open,html.ld-open body{overflow:hidden}
 #slow::before{content:"";position:fixed;top:0;left:0;right:0;height:92px;z-index:5;pointer-events:none;background:linear-gradient(180deg,#FCFBF8 62%,rgba(252,251,248,0));opacity:0;transition:opacity .3s}
 html.hd-slow #slow::before{opacity:1}
 #slow .lb-s{scroll-margin-top:100px}
+html.hd-slowhero .top{color:#FCFBF8;--fg:#FCFBF8;--fg2:rgba(252,251,248,.85);--tsh:0 1px 14px rgba(80,20,10,.3)}
 html.hd-slow .top{color:#111312;--fg:#111312;--fg2:rgba(17,19,18,.72);--tsh:none}
 #slow h2{margin:0;font-weight:800;letter-spacing:-.05em;line-height:.95}
 .lb-hero{height:220svh;position:relative}
@@ -3057,6 +3062,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!ld.hidden&&!ld.classList.co
 /* logo opens the landing again */
 document.querySelectorAll('.top .logo').forEach(l=>{l.style.cursor='pointer';l.setAttribute('role','button');l.tabIndex=0;l.setAttribute('aria-label','Happy home: what would help right now?');
  l.addEventListener('click',open);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+$('t-home')?.addEventListener('click',open);
 addEventListener('hashchange',()=>{if(location.hash==='#home')open();else if(location.hash.length>1&&!ld.hidden&&!ld.classList.contains('ld-out'))close()});
 /* remember the visit, so the landing shows only on a fresh visit (30+ min away) */
 const stamp=()=>{try{localStorage.setItem('ld-last',Date.now())}catch(e){}};
@@ -3100,9 +3106,10 @@ function loadPath(){if(pLoaded)return;pLoaded=true;pimg.src=loc('path');pimg.one
 let raf=0;
 function tick(){raf=0;const h=hero.offsetHeight-sec.clientHeight,p=Math.max(0,Math.min(1,sec.scrollTop/(h||1)));sec.style.setProperty('--p',p.toFixed(3));
  R.classList.toggle('hd-slow',!sec.hidden&&sec.scrollTop>h+40);
+ R.classList.toggle('hd-slowhero',!sec.hidden&&sec.scrollTop<=h+40);
  const end=sec.querySelector('.lb-end');if(end&&!end.classList.contains('in')&&end.getBoundingClientRect().top<innerHeight*.85)end.classList.add('in')}
 sec.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
-new MutationObserver(()=>{if(!sec.hidden){loadPath();tick()}else R.classList.remove('hd-slow')}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if(!sec.hidden){loadPath();tick()}else R.classList.remove('hd-slow','hd-slowhero')}).observe(sec,{attributes:true,attributeFilter:['hidden']});
 if(!sec.hidden){loadPath();tick()}
 }
 }
@@ -3165,6 +3172,7 @@ html.mb-day .tabs{--mb-bg:#FFFCF6;--mb-ic:rgba(24,24,27,.5);--mb-on:#18181B;--mb
 #t-feedfix{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h9M18 7h2M4 17h3M11 17h9'/%3E%3Ccircle cx='15.5' cy='7' r='2.3'/%3E%3Ccircle cx='9' cy='17' r='2.3'/%3E%3C/svg%3E")}
 #t-onestep{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 19.5h5v-5h5v-5h7'/%3E%3Cpath d='M17.5 6.5l3 3-3 3' opacity='0'/%3E%3C/svg%3E")}
 #t-slow{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l2.5 2'/%3E%3C/svg%3E")}
+#t-home{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 11 12 4l8.5 7'/%3E%3Cpath d='M6 9.5V20h12V9.5'/%3E%3Cpath d='M10 20v-5.5h4V20'/%3E%3C/svg%3E")}
 /* auto-scroll progress: line on the top edge of the bar */
 .tabs::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#ff8a3d,#ffd27a);transform:scaleX(var(--mb-ap,0));transform-origin:0 50%;opacity:0;transition:opacity .3s}
 html.mb-auto .tabs::before{opacity:1}
