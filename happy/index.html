@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy</title>
-<meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple has 30 ready, calm answers to common worries such as AI, money, war and health. Watch lists feel-good and funny films with run times, a 2-tap "pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
+<meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple has 30 ready, calm answers to common worries such as AI, money, war and health. Watch shows feel-good and funny films as colourful posters that flip, a 2-tap spinner that picks one for you, and curious science question cards that flip to a short video. Fix your feed is a 7-chapter swipe guide: a tap-to-try feed simulator, animated bars on creator accuracy, tap-to-check reset steps per app, 10 happy videos to tick off, a prompt for your AI, a 60-second daily fix and a Sunday mood check."pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap" rel="stylesheet">
 <style>
@@ -297,6 +297,7 @@ input::placeholder{color:var(--fg2);opacity:.75}
   <button role="tab" id="t-simple" aria-selected="false" aria-controls="simple"><span class="lg">Make it simple</span><span class="sm">Simple</span></button>
   <button role="tab" id="t-movies" aria-selected="false" aria-controls="movies">Watch</button>
   <button role="tab" id="t-feedfix" aria-selected="false" aria-controls="feedfix">Fix<span class="lg"> your</span> feed</button>
+  <button role="tab" id="t-onestep" aria-selected="false" aria-controls="onestep"><span class="lg">One step</span><span class="sm">Step</span></button>
  </nav>
 </header>
 
@@ -323,202 +324,400 @@ input::placeholder{color:var(--fg2);opacity:.75}
  </div>
 </section>
 
-<!-- HM-FF START: Happy movies + Fix your feed. Source: happy-web/extras/movies-feed.html. Facts checked Dec 2026. -->
+<!-- HM-FF START: Watch + Fix your feed + One step. Source: happy-web/extras/movies-feed.html. Data checked 18 Dec 2026 (happy-web/extras/watch-data.json). v4: researched redesign (dusk cinema, vertical chapters, one-step ladder). -->
 <style>
-#movies,#feedfix{position:fixed;inset:0;z-index:3;overflow-y:auto;display:grid;place-items:start center;padding:90px 16px 40px}
-.hx h3{margin:0;font:700 clamp(22px,3.6vw,28px)/1.12 var(--fd),sans-serif;letter-spacing:-.025em;text-wrap:balance}
-.hx .seg{display:flex;flex-wrap:wrap;gap:8px}
-.hx .seg button{border:0;background:color-mix(in srgb,var(--fg) 9%,transparent);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;transition:background .3s,color .3s}
-.hx .seg button:hover{background:color-mix(in srgb,var(--fg) 16%,transparent)}
-.hx .seg button[aria-pressed=true]{background:var(--fg);color:var(--inv)}
-.hm-list{list-style:none;margin:4px 0 0;padding:0;width:100%;display:grid}
-.hm-list li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-.hm-list li:last-child{border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-.hm-t{font:700 clamp(20px,3.2vw,24px)/1.15 var(--fd),sans-serif;letter-spacing:-.02em}
-.hm-m{font-size:14px;color:var(--fg2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.hm-p{grid-column:1/-1;margin:0;color:var(--fg2);font-size:16px}
-.hm-w{grid-column:1/-1;justify-self:start;font-size:14px;font-weight:600;text-underline-offset:4px;padding:6px 0}
-.hm-note{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--fg2)}
-@media(prefers-reduced-motion:no-preference){.hm-list li{animation:up .6s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*40ms)}}
-.hx-view{display:grid;gap:14px;justify-items:start;width:100%}
-.hx-views{margin-bottom:6px}
-.hm-pick{width:100%;display:grid;gap:10px;padding:20px 22px;border-radius:22px;background:color-mix(in srgb,var(--fg) 7%,transparent)}
-.hm-q{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--fg2)}
-#hmRes:not(:empty){display:grid;gap:6px;margin-top:8px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-#hmRes .hm-t{font-size:clamp(24px,4.6vw,32px)}
-#hmRes .acts{margin-top:6px}
-.cv-list{list-style:none;margin:4px 0 0;padding:0;width:100%;display:grid}
-.cv-list li{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);display:grid;gap:6px}
-.cv-list li:last-child{border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-.cv-list .hm-t{font-size:clamp(20px,3.4vw,25px)}
-.cv-list a{font-size:15px;font-weight:600;text-underline-offset:4px;color:var(--fg)}
-.cv-list small{color:var(--fg2);font-size:14px}
-.ff-tags a{background:color-mix(in srgb,var(--fg) 9%,transparent);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
-.ff-tags a:hover{background:color-mix(in srgb,var(--fg) 16%,transparent)}
-.ff-acc{display:grid;gap:10px;width:100%}
-.ff-acc b{font-size:14px;color:var(--fg)}
-.ff-week{display:flex;flex-wrap:wrap;gap:8px}
-.ff-chart{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;height:110px;width:100%;max-width:420px}
-.ff-chart div{display:grid;grid-template-rows:1fr auto;gap:4px;height:100%;text-align:center;font-size:12px;color:var(--fg2)}
-.ff-chart i{align-self:end;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ffd27a,#ff8a3d);min-height:4px}
-.ff-chart i.no{background:color-mix(in srgb,var(--fg) 10%,transparent)}
-.ff-step{width:100%;display:grid;gap:12px;padding-top:26px;margin-top:8px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-.ff-n{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
-.ff-step p{margin:0;color:var(--fg2);font-size:17px}
-.ff-step ol,.ff-step ul{margin:0;padding-left:1.2em;display:grid;gap:8px;color:var(--fg2);font-size:16px}
-.ff-step li b{color:var(--fg)}
-.ff-stat{display:grid;gap:4px}
-.ff-stat b{font:800 clamp(40px,9vw,64px)/1 var(--fd),sans-serif;letter-spacing:-.04em;color:var(--fg)}
-.ff-stat span{color:var(--fg2);font-size:16px;max-width:30em}
-.ff-step details{font-size:14px;color:var(--fg2)}
-.ff-step summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
-.ff-step details p,.ff-step details li{font-size:14px}
-.ff-vids{list-style:none!important;padding:0!important;display:grid;gap:0!important}
-.ff-vids li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 10%,transparent)}
-.ff-vids input{flex:none;width:22px;height:22px;min-height:0;padding:0;border-radius:4px;box-shadow:none;background:none;accent-color:#ff8a3d;margin:0;cursor:pointer}
-.ff-vids a{color:var(--fg);font-weight:600;text-underline-offset:4px}
-.ff-vids small{display:block;color:var(--fg2);font-size:13px;font-weight:400}
-.ff-count{font-weight:600;color:var(--fg)!important}
-.ff-tags{display:flex;flex-wrap:wrap;gap:8px}
-.ff-tags span{background:color-mix(in srgb,var(--fg) 9%,transparent);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-.ff-prompt{width:100%;margin:0;white-space:pre-wrap;font:15px/1.5 var(--ft),sans-serif;color:var(--fg);background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:18px;padding:18px 20px}
-.ff-today{font:700 clamp(22px,4vw,30px)/1.15 var(--fd),sans-serif;letter-spacing:-.02em;color:var(--fg)!important}
-.ff-dots{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;width:100%;max-width:420px}
-.ff-dots i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--fg) 12%,transparent)}
-.ff-dots i.on{background:linear-gradient(180deg,#ffd27a,#ff8a3d)}
-.ff-dots i.now{box-shadow:0 0 0 2px var(--fg)}
+#movies,#feedfix,#onestep{position:fixed;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#movies button,#feedfix button,#onestep button{font-family:inherit;cursor:pointer}
+#movies a,#feedfix a,#onestep a{color:inherit}
+.w4 h2,.w4 h3,.f4 h3,.o4 h2,.o4 h3{margin:0;font-family:var(--fd),system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.w4 p,.f4 p,.o4 p{margin:0}
+.sq{border:0;border-radius:0;min-height:48px;padding:12px 20px;font-weight:700;font-size:15px;transition:transform .15s,background .2s,color .2s}
+.sq:active{transform:scale(.97)}
+.sq:focus-visible,.tile:focus-visible,.tm:focus-visible,.ch button:focus-visible,.ch a:focus-visible{outline:3px solid #FFB703;outline-offset:3px}
+
+/* tab bar fit on phones (5 tabs) */
 @media(max-width:700px){.tabs{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 120px)}.tabs::-webkit-scrollbar{display:none}.tabs button{white-space:nowrap}.tabs .lg{display:none}}
 .tabs .sm{display:none}@media(max-width:700px){.tabs .sm{display:inline}}
 @media(max-width:430px){.top .left{display:none}.tabs button{padding:10px 7px}.tabs button::after{left:7px;right:7px}.tabs{max-width:calc(100vw - 112px)}}
+/* solid band under the header so content never runs under the logo */
+#movies::before,#onestep::before,#feedfix::before{content:"";position:fixed;top:0;left:0;right:0;height:68px;z-index:2;background:inherit;pointer-events:none}
+#feedfix::before{background:var(--band,#12131A);transition:background .4s}
+html.hd-dark .top{color:#F4EFE6;--fg:#F4EFE6;--fg2:rgba(244,239,230,.8);--tsh:none}
+html.hd-light .top{color:#18181B;--fg:#18181B;--fg2:rgba(24,24,27,.74);--tsh:none}
+/* ================= WATCH ================= */
+#movies{background:#12131A;color:#F4EFE6;padding:92px 0 72px}
+.w4{width:min(100% - 32px,1200px);margin:0 auto;display:grid;gap:28px}
+.w4 h2{font-size:clamp(44px,8vw,104px);font-weight:800;line-height:.92;letter-spacing:-.05em;max-width:12ch}
+.tms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tm{border:0;border-radius:0;background:#1C1E28;color:#F4EFE6;text-align:left;padding:18px 18px 16px;display:grid;gap:2px;min-height:132px;align-content:end;transition:background .2s,color .2s,transform .15s}
+.tm:hover{background:#262938}
+.tm:active{transform:scale(.98)}
+.tm b{font:800 clamp(48px,8vw,92px)/.85 var(--fd),sans-serif;letter-spacing:-.05em}
+.tm b small{font-size:.32em;letter-spacing:-.02em;margin-left:4px}
+.tm span{font-size:15px;font-weight:600;opacity:.8}
+.tm[aria-pressed=true]{background:#FFB703;color:#12131A}
+.tm[aria-pressed=true] span{opacity:1}
+.whero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:end}
+.still{position:relative;aspect-ratio:16/9;background:#1C1E28;overflow:hidden}
+.still img,.still iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.still img{transition:transform 1.2s cubic-bezier(.16,1,.3,1),opacity .4s}
+.still.swap img{opacity:0;transform:scale(1.04)}
+.still .nopic{position:absolute;inset:0;display:grid;place-items:center;padding:24px;font:800 clamp(28px,4vw,48px)/1 var(--fd),sans-serif;letter-spacing:-.04em;text-align:center;color:#12131A}
+.hinfo{display:grid;gap:14px;align-content:end}
+.hinfo .ht{font:800 clamp(34px,4.4vw,58px)/.95 var(--fd),sans-serif;letter-spacing:-.045em}
+.wmeta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;font-weight:600;color:rgba(244,239,230,.82)}
+.wmeta .rt{color:#F4EFE6}
+.rt b{font-size:1.15em}
+.hinfo p{font-size:17px;line-height:1.45;max-width:38ch}
+.hact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wgo{background:#FFB703;color:#12131A}.wgo:hover{background:#FFC633}
+.mute{background:#262938;color:#F4EFE6}.mute:hover{background:#30344A}
+.tlink{font-weight:700;font-size:15px;text-underline-offset:4px;padding:12px 4px}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs button{background:#1C1E28;color:#F4EFE6;min-height:44px;padding:10px 16px}
+.langs button:hover{background:#262938}
+.langs button[aria-pressed=true]{background:#F4EFE6;color:#12131A}
+.row{display:grid;gap:12px}
+.row h3{font-size:clamp(26px,3vw,36px);font-weight:800;display:flex;align-items:baseline;gap:12px}
+.row h3 span{font:600 15px/1 var(--ft),sans-serif;letter-spacing:0;color:rgba(244,239,230,.7)}
+.row h3 em{font:700 14px/1 var(--ft),sans-serif;font-style:normal;letter-spacing:0;background:#FFB703;color:#12131A;padding:6px 8px}
+.wrail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(232px,24vw,300px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-padding:0 16px;scrollbar-width:thin;scrollbar-color:#30344A transparent;list-style:none}
+.tile{position:relative;display:block;width:100%;border:0;border-radius:0;padding:0;aspect-ratio:16/9;overflow:hidden;background:var(--tc,#262938);color:#F4EFE6;text-align:left;scroll-snap-align:start}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.tile:hover img{transform:scale(1.05)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,16,.92) 0%,rgba(10,11,16,.55) 38%,rgba(10,11,16,0) 70%)}
+.tile .tt{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;display:grid;gap:3px}
+.tile .tt b{font:800 18px/1.08 var(--fd),sans-serif;letter-spacing:-.02em}
+.tile .tt small{font-size:13px;font-weight:600;color:rgba(244,239,230,.85)}
+.tile.on{outline:3px solid #FFB703;outline-offset:-3px}
+.w4 .note{font-size:14px;color:rgba(244,239,230,.7);max-width:70ch}
+@media(max-width:760px){.whero{grid-template-columns:1fr;gap:16px}.tms{gap:6px}.tm{padding:14px 12px;min-height:112px}.tm span{font-size:13px}.wrail{grid-auto-columns:72vw}}
+
+/* ================= FIX YOUR FEED ================= */
+#feedfix{background:#12131A;color:#F4EFE6;scroll-snap-type:y proximity}
+.ch{min-height:100svh;scroll-snap-align:start;display:grid;align-content:center;padding:100px 20px 72px;background:var(--bg);color:var(--fgc)}
+.c1{--bg:#12131A;--fgc:#F4EFE6;--sf:#1C1E28}.c2{--bg:#22273B;--fgc:#F4EFE6;--sf:#2D3349}.c3{--bg:#F9C6B8;--fgc:#18181B;--sf:#FBD8CE}.c4{--bg:#FFF8EE;--fgc:#18181B;--sf:#F3EADB}.c5{--bg:#EAF5FF;--fgc:#18181B;--sf:#D6EAFB}.c6{--bg:#FFB703;--fgc:#18181B;--sf:#FFC933}.c7{--bg:#FFE2A8;--fgc:#18181B;--sf:#FFEBC2}
+.ci{width:min(100%,1120px);margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kn{display:grid;gap:14px;align-content:center;align-self:start;position:sticky;top:120px}
+.kn b{font:800 clamp(76px,10.5vw,156px)/.82 var(--fd),sans-serif;letter-spacing:-.06em;display:block}
+.kn p{font-size:clamp(18px,2vw,22px);line-height:1.35;font-weight:600;max-width:24ch}
+.f4 h2{font:800 clamp(38px,4.8vw,66px)/.95 var(--fd),sans-serif;letter-spacing:-.05em;margin:0 0 6px}
+.f4 h3{font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1}
+.ia{display:grid;gap:16px}
+.ia .fsmall{font-size:14px;font-weight:600;opacity:.8}
+.f4 .sq.dk{background:var(--fgc);color:var(--bg)}
+.f4 .sq.lt{background:var(--sf);color:var(--fgc)}
+.fold{font-size:14px;opacity:.85}.fold summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.fold ul{margin:4px 0 0;padding-left:18px}
+/* c1 simulator */
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.post{border:0;border-radius:0;background:var(--sf);color:inherit;text-align:left;padding:14px;display:grid;grid-template-columns:36px 1fr;gap:4px 10px;min-height:96px;align-content:start;transition:background .2s,transform .15s}
+.post:hover{background:#262938}
+.post::before{content:"";grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--pc)}
+.post b{font-size:15px;line-height:1.25}
+.post small{font-size:13px;opacity:.75;font-weight:600}
+.post[aria-pressed=true]{background:var(--pc);color:#18181B}
+.post[aria-pressed=true]::before{background:#18181B}
+.phone{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.mini{display:grid;grid-template-columns:repeat(3,22px);gap:4px}
+.mini i{width:22px;height:22px;background:#30344A;transition:background .4s calc(var(--k)*50ms),transform .4s calc(var(--k)*50ms)}
+.mini i.f{transform:scale(1.08)}
+.simsay{font-size:18px;font-weight:700;line-height:1.3}
+/* c2 */
+.bars{display:grid;gap:10px}
+.bar b{display:block;font-size:14px;margin-bottom:6px}
+.bar>div{background:var(--sf);height:44px}
+.bar i{min-width:3em;display:flex;align-items:center;padding:0 10px;height:100%;width:0;font-style:normal;font-weight:800;font-size:18px;white-space:nowrap;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.bars.seen i{width:max(3em,var(--w))}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mc{border:0;border-radius:0;background:var(--sf);color:inherit;text-align:left;padding:14px;min-height:96px;display:grid;gap:6px;align-content:start;transition:background .2s}
+.mc b{font-size:17px}
+.mc .a{display:none;font-size:15px;line-height:1.35}
+.mc .q{font-size:13px;font-weight:700;opacity:.7}
+.mc[aria-pressed=true]{background:#F4EFE6;color:#18181B}
+.mc[aria-pressed=true] .a{display:block}.mc[aria-pressed=true] .q{display:none}
+div.mc .a,div.mc span{display:block}
+/* chips + rings + ticks */
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips button{background:var(--sf);color:var(--fgc);min-height:44px;padding:10px 16px}
+.fchips button[aria-pressed=true]{background:var(--fgc);color:var(--bg)}
+.ring{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.ring .rb{fill:none;stroke:var(--sf);stroke-width:8}
+.ring .rf{fill:none;stroke:var(--fgc);stroke-width:8;transition:stroke-dashoffset .6s cubic-bezier(.16,1,.3,1)}
+.ring b{font-size:22px}
+.tick{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tick button{width:100%;border:0;border-radius:0;background:var(--sf);color:inherit;text-align:left;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 14px;min-height:56px;align-items:center;font-size:15px;line-height:1.35}
+.tick b{display:block;font-size:16px}
+.bx{width:32px;height:32px;background:var(--bg);display:grid;place-items:center;color:transparent;transition:background .2s,color .2s}
+.bx svg{width:20px;height:20px}
+.tick [aria-pressed=true] .bx{background:var(--fgc);color:var(--bg)}
+/* c4 videos */
+.vt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vt li{position:relative}
+.vt a{display:grid;text-decoration:none;background:var(--sf)}
+.vt .th{display:block;aspect-ratio:16/9;background:#262938;position:relative;overflow:hidden}
+.vt .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vt .tt{padding:8px 52px 10px 10px;font-weight:700;font-size:14px;line-height:1.25}
+.vt .tt small{display:block;font-weight:600;opacity:.7}
+.vt .tk{position:absolute;right:6px;bottom:6px;width:44px;height:44px;border:0;border-radius:0;background:var(--bg);color:transparent;display:grid;place-items:center}
+.vt .tk svg{width:22px;height:22px}
+.vt .tk[aria-pressed=true]{background:#18181B;color:#FFB703}
+.acc{display:flex;flex-wrap:wrap;gap:6px}
+.acc a{background:var(--sf);padding:10px 12px;font-weight:700;font-size:14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:var(--sf);padding:8px 12px;font-weight:600;font-size:14px}
+/* c5 prompt */
+.bub{margin:0;white-space:pre-wrap;font:500 15px/1.5 var(--ft),sans-serif;background:#18181B;color:#F4EFE6;padding:18px 20px;max-width:56ch}
+.bub2{background:var(--sf);padding:12px 16px;font-weight:600;justify-self:end;max-width:30ch}
+/* c6 daily */
+.today{font:800 clamp(26px,3.2vw,38px)/1.08 var(--fd),sans-serif;letter-spacing:-.03em}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;max-width:420px}
+.dots i{aspect-ratio:1;background:var(--sf)}
+.dots i.on{background:#18181B}
+.dots i.now{box-shadow:inset 0 0 0 3px #18181B}
+/* c7 week */
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.faces button{border:0;border-radius:0;background:var(--sf);color:inherit;padding:10px 4px;display:grid;justify-items:center;gap:6px;font-weight:700;font-size:13px;min-height:88px;transition:background .2s,transform .15s}
+.faces svg{width:40px;height:40px}
+.faces [aria-pressed=true]{background:#18181B;color:#FFE2A8}
+.chart{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;height:120px;align-items:end}
+.chart div{display:grid;grid-template-rows:1fr auto;height:100%;gap:4px;text-align:center;font-size:12px;font-weight:600}
+.chart i{align-self:end;background:#18181B;min-height:4px}.chart i.no{background:var(--sf)}
+.ffnav{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:4px}
+.ffnav button{width:28px;height:28px;border:0;background:none;display:grid;place-items:center;padding:0}
+.ffnav button i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .2s,transform .2s}
+.ffnav button[aria-current=true] i{opacity:1;transform:scale(1.4)}
+#feedfix[hidden] .ffnav{display:none}
+.rv{transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0)*80ms)}
+.anim .ch:not(.in) .rv{opacity:0;transform:translateY(28px)}
+@media(max-width:820px){.kn{position:static}.ci{grid-template-columns:1fr;gap:28px}.ch{padding:92px 16px 64px;align-content:start}.ffnav{display:none}}
+@media(max-width:440px){.post{min-height:0;grid-template-columns:1fr;padding:12px}.post::before{grid-row:auto;width:22px;height:22px}.post b{font-size:14px}.mc{min-height:0}}
+
+/* ================= ONE STEP ================= */
+#onestep{--w:0;background:color-mix(in oklab,#22273B calc((1 - var(--w))*100%),#FFC94D);color:#F4EFE6;padding:92px 0 72px;transition:color .5s}
+#onestep.osgold{color:#18181B}
+.o4{width:min(100% - 32px,1200px);margin:0 auto;display:grid;gap:clamp(48px,8vw,96px)}
+.ost{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100svh - 180px)}
+.o4 h2{font-size:clamp(44px,8vw,104px);font-weight:800;line-height:.92;letter-spacing:-.05em}
+.rung{font:700 clamp(28px,3.8vw,48px)/1.1 var(--fd),sans-serif;letter-spacing:-.035em;margin-top:22px;max-width:20ch}
+.rung span{opacity:.62}
+.lad{margin-top:18px}
+.lad>button{background:rgba(244,239,230,.12);color:inherit;min-height:44px;padding:10px 16px}
+.osgold .lad>button{background:rgba(24,24,27,.1)}
+.lad ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;max-width:560px}
+.lad li button{width:100%;border:0;border-radius:0;background:rgba(244,239,230,.1);color:inherit;text-align:left;padding:12px 14px;min-height:48px;display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}
+.osgold .lad li button{background:rgba(24,24,27,.08)}
+.lad li button[aria-current=true]{background:#F4EFE6;color:#18181B}
+.osgold .lad li button[aria-current=true]{background:#18181B;color:#FFE2A8}
+.holdw{display:grid;justify-items:center;gap:18px;text-align:center}
+.hold{position:relative;width:clamp(200px,24vw,260px);aspect-ratio:1;border:0;border-radius:50%;background:#F4EFE6;color:#18181B;display:grid;place-items:center;font:800 24px/1.1 var(--fd),sans-serif;letter-spacing:-.02em;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s}
+.hold:active{transform:scale(.97)}
+.hold svg{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);transform:rotate(-90deg);pointer-events:none}
+.hold circle{fill:none;stroke:#FFB703;stroke-width:6}
+.hold small{display:block;font:600 14px/1.3 var(--ft),sans-serif;letter-spacing:0;margin-top:6px;opacity:.7}
+.hold:disabled{cursor:default;background:#18181B;color:#FFE2A8}
+.osgold .hold:disabled{background:#18181B}
+.kind{font:800 clamp(26px,3vw,36px)/1.1 var(--fd),sans-serif;letter-spacing:-.03em;min-height:1.1em;max-width:16ch}
+.cnt{font-size:17px;font-weight:600}
+.cnt b{font:800 clamp(40px,5vw,64px)/1 var(--fd),sans-serif;letter-spacing:-.04em;display:block}
+.celeb{font-size:15px;font-weight:600;opacity:.8;max-width:30ch}
+.proof h3,.why h3{font-size:clamp(32px,4.4vw,56px);font-weight:800;line-height:.95;margin-bottom:16px}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,22vw,270px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 10px;scroll-padding:0 16px;list-style:none;scrollbar-width:thin}
+.rc{position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;border-radius:0;padding:0;overflow:hidden;background:#2D3349;color:#F4EFE6;text-align:left;scroll-snap-align:start}
+.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.rc:hover img{transform:scale(1.05)}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,16,.94) 0%,rgba(10,11,16,.6) 42%,rgba(10,11,16,0) 72%)}
+.rc .rt2{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;display:grid;gap:6px}
+.rc .rt2 b{font:800 22px/1.05 var(--fd),sans-serif;letter-spacing:-.025em}
+.rc .rt2 small{font-size:13px;font-weight:600;opacity:.85}
+.rc.num{background:#FFB703;color:#18181B}
+.rc.num::after{display:none}
+.rc.num .nbig{position:absolute;left:14px;top:12px;font:800 76px/.9 var(--fd),sans-serif;letter-spacing:-.06em}
+.why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.why li b{display:block;font:800 clamp(44px,5vw,72px)/.9 var(--fd),sans-serif;letter-spacing:-.05em;margin-bottom:10px}
+.why li span{font-size:16px;line-height:1.45;display:block;max-width:30ch}
+.why li small{display:block;font-size:13px;opacity:.7;margin-top:6px}
+.pl{border:0;padding:0;width:min(100% - 24px,960px);background:#000;color:#F4EFE6;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pl::backdrop{background:rgba(10,11,16,.8)}
+.pl .fr{aspect-ratio:16/9;position:relative}.pl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl .x{position:absolute;right:0;top:-52px;background:#F4EFE6;color:#18181B}
+@media(max-width:820px){.ost{grid-template-columns:1fr;min-height:0}.why ul{grid-template-columns:1fr}.reel{grid-auto-columns:64vw}}
+@media(prefers-reduced-motion:reduce){.rv,.still img,.tile img,.rc img,.mini i,.bar i{transition:none!important}.anim .ch:not(.in) .rv{opacity:1;transform:none}}
 </style>
 
 <section id="movies" role="tabpanel" aria-labelledby="t-movies" hidden>
- <div class="panel hx">
-  <div class="seg hx-views" id="wxSeg" role="group" aria-label="What to watch"><button type="button" data-w="m" aria-pressed="true">Movies</button><button type="button" data-w="c" aria-pressed="false">Curious videos</button></div>
-  <div id="wxM" class="hx-view">
-   <span class="lab">Happy movies</span>
-   <h2>Movies that leave you lighter.</h2>
-   <p class="lead">Only films that make you smile or laugh. No sad ones.</p>
-   <div class="hm-pick" id="hmPick">
-    <h3>Pick one for me</h3>
-    <p class="hm-q">How much energy do you have?</p>
-    <div class="seg" id="hmE" role="group" aria-label="Energy"><button type="button" data-e="calm" aria-pressed="false">Low, keep it calm</button><button type="button" data-e="lively" aria-pressed="false">Lots, bring it on</button></div>
-    <p class="hm-q">What do you want?</p>
-    <div class="seg" id="hmF" role="group" aria-label="Feeling"><button type="button" data-f="laugh" aria-pressed="false">To laugh</button><button type="button" data-f="light" aria-pressed="false">To feel warm</button></div>
-    <div id="hmRes" aria-live="polite"></div>
+ <div class="w4">
+  <h2>What fits your night?</h2>
+  <div class="tms" id="wTime" role="group" aria-label="How much time do you have?">
+   <button type="button" class="tm" data-t="20" aria-pressed="false"><b>20<small>min</small></b><span>A curious video</span></button>
+   <button type="button" class="tm" data-t="60" aria-pressed="false"><b>1<small>hour</small></b><span>An episode or two</span></button>
+   <button type="button" class="tm" data-t="120" aria-pressed="false"><b>2<small>hours</small></b><span>A whole film</span></button>
+  </div>
+  <div class="whero" id="wHero" aria-live="polite">
+   <div class="still" id="wStill"></div>
+   <div class="hinfo">
+    <div class="ht" id="wTitle"></div>
+    <div class="wmeta" id="wMeta"></div>
+    <p id="wLine"></p>
+    <div class="hact">
+     <button type="button" class="sq wgo" id="wPlay">Play trailer</button>
+     <button type="button" class="sq mute" id="wAgain">Another one</button>
+     <a class="tlink" id="wWhere" href="#" target="_blank" rel="noopener">Where to watch ↗</a>
+    </div>
    </div>
-   <h3 style="margin-top:10px">All movies</h3>
-   <div class="seg" id="hmSeg" role="group" aria-label="Movie mood"></div>
-   <ul class="hm-list" id="hmList"></ul>
-   <p class="small" style="margin:0;font-size:13px;color:var(--fg2)">Years and run times checked on Wikidata, Dec 2026. "Where to watch" opens a web search.</p>
   </div>
-  <div id="wxC" class="hx-view" hidden>
-   <span class="lab">Curious videos</span>
-   <h2>Wait, what? Small questions, great answers.</h2>
-   <p class="lead">Short videos from science channels. Each one starts with a question you never thought to ask.</p>
-   <ul class="cv-list" id="cvList"></ul>
-   <h3 style="margin-top:10px">Channels worth following</h3>
-   <div class="ff-tags" id="cvCh"></div>
-   <p class="small" style="margin:0;font-size:13px;color:var(--fg2)">All videos checked live on YouTube, 18 Dec 2026. Following these channels also teaches your feed.</p>
-  </div>
+  <div class="langs" id="wLang" role="group" aria-label="Language"></div>
+  <div id="wRows" style="display:grid;gap:36px"></div>
+  <div hidden><div class="tog" id="wxSeg"><button type="button" data-w="m">Films</button><button type="button" data-w="c">Curious</button></div></div>
+  <p class="note">Only happy titles, nothing sad. Ratings from IMDb, checked 18 Dec 2026. Pictures from each title's trailer on YouTube.</p>
  </div>
 </section>
 
 <section id="feedfix" role="tabpanel" aria-labelledby="t-feedfix" hidden>
- <div class="panel hx" id="ffPanel">
-  <span class="lab">Fix your feed</span>
-  <h2>Your feed is not random. It learns from you.</h2>
-  <p class="lead">Every pause, replay and comment is a vote. Even angry ones. Here is how to vote for calm, on the apps you already use.</p>
-  <div class="acts"><button class="send" type="button" data-ffshare><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>Send this guide to a friend</button></div>
+ <nav class="ffnav" id="ffNav" aria-label="Chapters"></nav>
+ <div class="f4">
 
-  <div class="ff-step">
-   <span class="ff-n">Step 1 · Why it looks like this</span>
-   <h3>Apps show what holds your eyes. Bad news holds eyes best.</h3>
-   <div class="ff-stat"><b>+2.3%</b><span>more clicks for each extra negative word in a news headline. Each positive word: 1% fewer.</span></div>
-   <p>The app is not evil. It is a machine that counts what you stop for. Stop for drama, get more drama.</p>
-   <details><summary>Sources</summary><ul>
-    <li>Robertson et al., Nature Human Behaviour, 2023. 105,000 headline tests on Upworthy.</li>
-    <li>Rathje et al., PNAS, 2021. 2.7 million posts: each word attacking the "other side" raised the odds of a share by 67%.</li>
-   </ul></details>
-  </div>
+  <article class="ch c1" aria-label="Why your feed looks like this">
+   <div class="ci">
+    <div class="kn rv"><h2>Why does your feed feel bad?</h2><b>+2.3%</b><p>more clicks for each negative word in a headline. So apps show more of it.</p></div>
+    <div class="ia">
+     <h3 class="rv" style="--d:1">Which post would you stop on?</h3>
+     <div class="sim rv" style="--d:2" id="ffSim">
+      <button type="button" class="post" data-p="rage" aria-pressed="false" style="--pc:#FF5D8F"><b>"You won't BELIEVE what they said"</b><small>Angry news</small></button>
+      <button type="button" class="post" data-p="dog" aria-pressed="false" style="--pc:#2EC4B6"><b>Shelter dog meets his new family</b><small>Animals</small></button>
+      <button type="button" class="post" data-p="drama" aria-pressed="false" style="--pc:#9BB8FF"><b>Celebrity fight: who is right?</b><small>Drama</small></button>
+      <button type="button" class="post" data-p="bake" aria-pressed="false" style="--pc:#FFB703"><b>Grandma's 3-step bread</b><small>Calm hobby</small></button>
+     </div>
+     <div class="phone rv" style="--d:3"><div class="mini" id="ffMini" aria-hidden="true"></div><p class="simsay" id="ffSay">Your feed is a mirror. It shows more of what you stop on.</p></div>
+     <details class="fold"><summary>Sources</summary><ul><li>Robertson et al., Nature Human Behaviour, 2023. 105,000 headline tests. Each positive word: 1% fewer clicks.</li><li>Rathje et al., PNAS, 2021. 2.7 million posts: each word attacking the "other side" raised shares by 67%.</li></ul></details>
+    </div>
+   </div>
+  </article>
 
-  <div class="ff-step">
-   <span class="ff-n">Step 2 · Who is talking to you</span>
-   <h3>Many creators are not experts. Check before you trust.</h3>
-   <div class="ff-stat"><b>55% vs 3%</b><span>ADHD videos on TikTok with wrong facts: 55% from non-experts, 3% from trained professionals.</span></div>
-   <p>Ask 4 quick questions:</p>
-   <ol>
-    <li><b>Who made it?</b> Look for real training, not follower count.</li>
-    <li><b>What do they sell?</b> Codes, links and #ad mean money is involved.</li>
-    <li><b>Can you find it somewhere else?</b> One trusted second source.</li>
-    <li><b>How do you feel after?</b> Scared or "not enough" is a red flag.</li>
-   </ol>
-   <p>Most life online is edited. Good light, good angles, many takes. You see the best 10 seconds of someone's day.</p>
-   <details><summary>Sources</summary><ul>
-    <li>University of East Anglia review, March 2026. About 5,000 mental health posts studied.</li>
-    <li>UNESCO survey of 500 creators in 45 countries, Nov 2024: 62% do not rigorously fact-check before sharing. 42% judge a source by its likes and shares.</li>
-   </ul></details>
-  </div>
+  <article class="ch c2" aria-label="Who is talking to you">
+   <div class="ci">
+    <div class="kn rv"><b>55%</b><p>of ADHD TikToks by non-experts got facts wrong. By trained professionals: 3%.</p></div>
+    <div class="ia">
+     <div class="bars rv" style="--d:1" id="ffBars">
+      <div class="bar"><b>Made by non-experts</b><div><i style="--w:55%;background:#FF5D8F;color:#18181B">55%</i></div></div>
+      <div class="bar"><b>Made by trained professionals</b><div><i style="--w:6%;background:#2EC4B6;color:#18181B">3%</i></div></div>
+     </div>
+     <h3 class="rv" style="--d:2">Before you trust a creator, tap each question.</h3>
+     <div class="checks rv" style="--d:3" id="ffChecks">
+      <button type="button" class="mc" aria-pressed="false"><b>Who made it?</b><span class="q">Tap for the answer</span><span class="a">Look for real training, not follower count.</span></button>
+      <button type="button" class="mc" aria-pressed="false"><b>What do they sell?</b><span class="q">Tap for the answer</span><span class="a">Codes, links and #ad mean money is involved.</span></button>
+      <button type="button" class="mc" aria-pressed="false"><b>Is it anywhere else?</b><span class="q">Tap for the answer</span><span class="a">Find it in one trusted second source.</span></button>
+      <button type="button" class="mc" aria-pressed="false"><b>How do you feel after?</b><span class="q">Tap for the answer</span><span class="a">Scared or "not enough" is a red flag.</span></button>
+     </div>
+     <details class="fold"><summary>Sources</summary><ul><li>University of East Anglia review, March 2026, about 5,000 mental health posts.</li><li>UNESCO survey, Nov 2024: 62% of 500 creators in 45 countries do not rigorously fact-check before sharing.</li></ul></details>
+    </div>
+   </div>
+  </article>
 
-  <div class="ff-step">
-   <span class="ff-n">Step 3 · Reset in 10 minutes</span>
-   <h3>Pick your app. Do these once.</h3>
-   <div class="seg" id="ffSeg" role="group" aria-label="Your app"></div>
-   <ol id="ffSteps"></ol>
-   <p style="font-size:14px">Menus move. If you cannot find a button, type its name into the app's Settings search. Checked Dec 2026.</p>
-  </div>
+  <article class="ch c3" aria-label="10-minute reset">
+   <div class="ci">
+    <div class="kn rv"><b>10 min</b><p>to reset what your app shows you. Pick your app, tick each step.</p></div>
+    <div class="ia">
+     <h3 class="rv" style="--d:1">Which app do you use most?</h3>
+     <div class="fchips rv" style="--d:2" id="ffSeg" role="group" aria-label="Your app"></div>
+     <div class="ring rv" style="--d:2" id="ffRing3"></div>
+     <ul class="tick rv" style="--d:3" id="ffSteps"></ul>
+     <p class="fsmall">Can't find a button? Type its name into the app's Settings search. Checked Dec 2026.</p>
+    </div>
+   </div>
+  </article>
 
-  <div class="ff-step">
-   <span class="ff-n">Step 4 · Teach it with good things</span>
-   <h3>Watch these to the end. Like them. Follow the channel.</h3>
-   <p>Watching fully and following tells the app: more of this, please. No one can promise a result, but these are strong signals.</p>
-   <ul class="ff-vids" id="ffVids"></ul>
-   <p class="ff-count" id="ffCount"></p>
-   <p>On Instagram or TikTok? Follow a few of these. Each account checked to exist, Dec 2026:</p>
-   <div class="ff-acc" id="ffAcc"></div>
-   <p>Or type these into any app's search, then watch 2 videos fully:</p>
-   <div class="ff-tags"><span>animal rescue</span><span>good news</span><span>acts of kindness</span><span>pottery</span><span>baking</span><span>nature sounds</span><span>stand-up comedy</span><span>wholesome</span></div>
-  </div>
+  <article class="ch c4" aria-label="Feed it good things">
+   <div class="ci">
+    <div class="kn rv"><b>10</b><p>good videos, watched to the end, teach your feed what you like.</p></div>
+    <div class="ia">
+     <h3 class="rv" style="--d:1">Watch. Like. Tick it off.</h3>
+     <div class="ring rv" style="--d:2" id="ffRing4"></div>
+     <ul class="vt rv" style="--d:3" id="ffVids"></ul>
+     <p style="font-weight:700">On Instagram or TikTok? Follow a few.</p>
+     <div id="ffAcc" style="display:grid;gap:8px"></div>
+     <p style="font-weight:700">Or search these and watch 2 videos fully.</p>
+     <div class="tags"><span>animal rescue</span><span>good news</span><span>acts of kindness</span><span>pottery</span><span>baking</span><span>nature sounds</span><span>stand-up comedy</span><span>wholesome</span></div>
+     <p class="fsmall">Videos and accounts checked live, Dec 2026. No one can promise a result, but these are strong signals.</p>
+    </div>
+   </div>
+  </article>
 
-  <div class="ff-step">
-   <span class="ff-n">Step 5 · Ask your AI</span>
-   <h3>Let ChatGPT, Gemini or Claude make you a 7-day plan.</h3>
-   <pre class="ff-prompt" id="ffPrompt"></pre>
-   <div class="acts"><button class="btn" type="button" id="ffCopy">Copy prompt</button></div>
-  </div>
+  <article class="ch c5" aria-label="Ask your AI">
+   <div class="ci">
+    <div class="kn rv"><b>1</b><p>prompt, and your AI plans a calmer week for you.</p></div>
+    <div class="ia">
+     <h3 class="rv" style="--d:1">Let ChatGPT, Gemini or Claude plan it.</h3>
+     <pre class="bub rv" style="--d:2" id="ffPrompt"></pre>
+     <p class="bub2 rv" style="--d:3">Sure! First, 3 quick questions...</p>
+     <div><button class="sq dk" type="button" id="ffCopy">Copy the prompt</button></div>
+    </div>
+   </div>
+  </article>
 
-  <div class="ff-step">
-   <span class="ff-n">Step 6 · Make it stick</span>
-   <h3>One tiny fix a day. 60 seconds.</h3>
-   <p>Today's reset:</p>
-   <p class="ff-today" id="ffToday"></p>
-   <div class="acts"><button class="btn" type="button" id="ffDone">Done today</button></div>
-   <div class="ff-dots" id="ffDots" role="img"></div>
-   <p id="ffDays" style="font-size:15px"></p>
-   <p>Missed a day? That is fine. In a UCL study, new habits took about 66 days on average, and missing one day did not break them.</p>
-   <ul>
-    <li><b>Tie it to something you already do.</b> "After my morning coffee, I do my reset."</li>
-    <li><b>Move social apps off your home screen.</b> Put a book or music app in that spot.</li>
-    <li><b>Turn off one notification</b> you do not need.</li>
-    <li><b>Keep a second account</b> just for hobbies, animals and comedy.</li>
-   </ul>
-   <details><summary>Source</summary><p>Lally et al., European Journal of Social Psychology, 2010 (UCL). Saved on this device only.</p></details>
-  </div>
+  <article class="ch c6" aria-label="Today's 60-second fix">
+   <div class="ci">
+    <div class="kn rv"><b>60 s</b><p>a day. Missing a day doesn't break it.</p></div>
+    <div class="ia">
+     <p class="today rv" style="--d:1" id="ffToday"></p>
+     <div class="rv" style="--d:2"><button class="sq dk" type="button" id="ffDone">Done today</button></div>
+     <div class="dots rv" style="--d:3" id="ffDots" role="img"></div>
+     <p id="ffDays" style="font-weight:700"></p>
+     <div class="checks">
+      <div class="mc"><b>Missed a day?</b><span>That's fine. In a UCL study, habits took about 66 days, and one missed day did not break them.</span></div>
+      <div class="mc"><b>Tie it to coffee</b><span>"After my morning coffee, I do my fix."</span></div>
+     </div>
+     <details class="fold"><summary>Source</summary><p>Lally et al., European Journal of Social Psychology, 2010 (UCL). Saved on this device only.</p></details>
+    </div>
+   </div>
+  </article>
 
-  <div class="ff-step">
-   <span class="ff-n">Step 7 · Sunday check</span>
-   <h3>How did your feeds make you feel this week?</h3>
-   <p id="ffSun">Once a week is enough. Sunday is a good day.</p>
-   <div class="seg ff-week" id="ffWeek" role="group" aria-label="This week"></div>
-   <div class="ff-chart" id="ffChart" role="img"></div>
-   <p id="ffTrend" style="font-size:15px"></p>
-  </div>
-
-  <div class="ff-step">
-   <h3>Know someone whose feed stresses them out?</h3>
-   <div class="acts"><button class="btn" type="button" data-ffshare>Send this guide to a friend</button></div>
-  </div>
+  <article class="ch c7" aria-label="Sunday check">
+   <div class="ci">
+    <div class="kn rv"><b id="ffSunN">Sun</b><p id="ffSun">day check. 10 seconds, once a week.</p></div>
+    <div class="ia">
+     <h3 class="rv" style="--d:1">How did your feeds make you feel this week?</h3>
+     <div class="faces rv" style="--d:2" id="ffWeek" role="group" aria-label="This week"></div>
+     <div class="chart rv" style="--d:3" id="ffChart" role="img"></div>
+     <p id="ffTrend" style="font-weight:700"></p>
+     <div><button class="sq dk" type="button" data-ffshare>Send this guide to a friend</button></div>
+    </div>
+   </div>
+  </article>
  </div>
+</section>
+
+<section id="onestep" role="tabpanel" aria-labelledby="t-onestep" hidden>
+ <div class="o4">
+  <div class="ost">
+   <div>
+    <h2>One small step.</h2>
+    <p class="rung" id="osRung"></p>
+    <div class="lad"><button type="button" class="sq" id="osLadB" aria-expanded="false" aria-controls="osLad"></button><ol id="osLad" hidden></ol></div>
+   </div>
+   <div class="holdw">
+    <button type="button" class="hold" id="osHold" aria-describedby="osHint"><svg viewBox="0 0 100 100" aria-hidden="true"><circle id="osArc" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span id="osHoldT">I did it<small>Press and hold</small></span></button>
+    <p class="kind" id="osKind" aria-live="polite"></p>
+    <p class="cnt" id="osCnt"></p>
+    <p class="celeb" id="osHint">Hold for one second. Then smile or say "yes". Celebrating right away helps a habit stick.</p>
+   </div>
+  </div>
+
+  <div class="proof">
+   <h3>Small steps, real people.</h3>
+   <ul class="reel" id="osReel"></ul>
+  </div>
+
+  <div class="why">
+   <h3>Why tiny works.</h3>
+   <ul>
+    <li><b>30 s</b><span>A step that takes under 30 seconds, done right after something you already do, then celebrated.</span><small>BJ Fogg, Tiny Habits (Stanford)</small></li>
+    <li><b>94</b><span>studies agree: an "After I..., I will..." plan makes you far more likely to follow through.</span><small>Gollwitzer & Sheeran, 2006</small></li>
+    <li><b>12,000</b><span>work diaries showed the best days were the ones with a small bit of progress.</span><small>Amabile & Kramer, Harvard</small></li>
+   </ul>
+  </div>
+  <p style="font-size:14px;opacity:.75">Saved on this device only. No streaks to lose. Videos checked on YouTube, 18 Dec 2026.</p>
+ </div>
+ <dialog class="pl" id="osPl"><button type="button" class="sq x" id="osPlX">Close</button><div class="fr" id="osPlF"></div></dialog>
 </section>
 
 <script>
@@ -526,208 +725,301 @@ input::placeholder{color:var(--fg2);opacity:.75}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const toastEl=$('toast');let tT;function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+const toastEl=$('toast');let tT;function toast(t){if(!toastEl)return;toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const preview=!!window.claude;
+const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const thumb=(id,q)=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/${q||'mqdefault'}.jpg`;
+const ytUrl=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
+['movies','feedfix','onestep'].forEach(id=>$(id).addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true));
 
-// ---- Happy movies. [title, year, minutes, group, line, note]
-const MG={light:'Feel warm',laugh:'Laugh'};
-// [title, year, minutes, group, line, energy]
-const MV=[
- ['Paddington 2',2017,103,'light','A polite bear makes a whole prison kinder. Pure warmth.','lively'],
- ['Paddington',2014,95,'light','A small bear from Peru finds a family in London.','lively'],
- ['My Neighbor Totoro',1988,86,'light','Two sisters meet a gentle forest spirit. Slow, calm and kind.','calm'],
- ['Kiki\u2019s Delivery Service',1989,103,'light','A young witch moves to a seaside town and starts a flying delivery job.','calm'],
- ['Ponyo',2008,101,'light','A goldfish wants to become a girl. Bright, gentle and sweet.','calm'],
- ['The Intouchables',2011,112,'light','A rich man and his carer become true friends. Big laughs.','lively'],
- ['Chef',2014,114,'light','A chef quits, buys a food truck and road-trips with his son.','calm'],
- ['Sing Street',2016,106,'light','A Dublin teen starts a band to impress a girl. Great songs.','lively'],
- ['Amélie',2001,122,'light','A shy woman in Paris secretly makes strangers happy.','calm'],
- ['The Secret Life of Walter Mitty',2013,114,'light','A daydreamer finally goes on a real adventure.','lively'],
- ['Ratatouille',2007,110,'light','A rat in Paris dreams of being a chef. And he is good.','lively'],
- ['Singin\u2019 in the Rain',1952,103,'light','Song, dance and pure joy in old Hollywood.','lively'],
- ['Groundhog Day',1993,101,'laugh','A grumpy weatherman lives the same day until he gets it right.','calm'],
- ['The Princess Bride',1987,97,'laugh','A fairy tale with sword fights, giants and great jokes.','calm'],
- ['The Intern',2015,121,'laugh','A 70-year-old intern quietly helps his busy young boss.','calm'],
- ['Napoleon Dynamite',2004,82,'laugh','An awkward teen helps his friend run for class president.','calm'],
- ['School of Rock',2003,108,'laugh','A fake substitute teacher turns his class into a rock band.','lively'],
- ['Elf',2003,97,'laugh','A man raised by elves at the North Pole visits New York.','lively'],
- ['Ferris Bueller\u2019s Day Off',1986,103,'laugh','One perfect day off school in Chicago.','lively'],
- ['Hairspray',2007,117,'laugh','A big-hearted teen dances her way onto TV.','lively'],
- ['Mrs. Doubtfire',1993,125,'laugh','A dad dresses up as a nanny to stay close to his kids.','lively'],
- ['Zootopia',2016,108,'laugh','A rookie bunny cop and a sly fox solve a case.','lively'],
- ['Mamma Mia!',2008,108,'laugh','A Greek island, a wedding and a lot of ABBA songs.','lively'],
- ['Legally Blonde',2001,92,'laugh','Everyone underestimates Elle at law school. Big mistake.','lively'],
- ['Night at the Museum',2006,105,'laugh','A night guard finds the museum comes alive after dark.','lively'],
- ['The Lego Movie',2014,101,'laugh','An ordinary Lego worker is mistaken for a hero.','lively']
-];
-let mg=store.get('hm-g','all');if(mg!=='all'&&!MG[mg])mg='all';
-const rt=m=>`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`;
-function drawMovies(){
- $('hmSeg').innerHTML=[['all','All'],...Object.entries(MG)].map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${k===mg}">${esc(l)}</button>`).join('');
- const list=MV.filter(m=>mg==='all'||m[3]===mg);
- $('hmList').innerHTML=list.map((m,i)=>`<li style="--i:${i}"><span class="hm-t">${esc(m[0])}</span><span class="hm-m">${m[1]} · ${rt(m[2])}</span><p class="hm-p">${esc(m[4])}</p><a class="hm-w" href="https://www.google.com/search?q=${encodeURIComponent(m[0]+' '+m[1]+' film where to watch')}" target="_blank" rel="noopener">Where to watch ↗</a></li>`).join('');
+// ===== WATCH data. Ratings = IMDb (18 Dec 2026). yt = official or studio trailer. No sad titles (Manu, 18 Dec 2026).
+// [title, kind, lang, year, minutes (film) or episode minutes, imdb, yt, line]
+const W=[
+ ['Paddington 2','film','English',2017,103,7.8,'52x5HJ9H8DM','A polite bear makes a whole prison kinder. Pure warmth.'],
+ ['Paddington','film','English',2014,95,7.3,'qFuzMlfZGWM','A small bear from Peru finds a family in London.'],
+ ['My Neighbor Totoro','film','Japanese',1988,86,8.1,'HaLISMAGdOE','Two sisters meet a gentle forest spirit. Slow, calm and kind.'],
+ ['Kiki\u2019s Delivery Service','film','Japanese',1989,103,7.8,'t6-fT0hjTvc','A young witch moves to a seaside town and starts a flying delivery job.'],
+ ['Ponyo','film','Japanese',2008,101,7.6,'h6XP82TyFWw','A goldfish wants to become a girl. Bright, gentle and sweet.'],
+ ['The Intouchables','film','French',2011,112,8.5,'34WIbmXkewU','A rich man and his carer become true friends. Big laughs.'],
+ ['Chef','film','English',2014,114,7.3,'5xlHJAEaf-s','A chef quits, buys a food truck and road-trips with his son.'],
+ ['Sing Street','film','English',2016,106,7.9,'jYk2Vx1z6lk','A Dublin teen starts a band to impress a girl. Great songs.'],
+ ['Amélie','film','French',2001,122,8.2,'Py7cDXQae2U','A shy woman in Paris secretly makes strangers happy.'],
+ ['The Secret Life of Walter Mitty','film','English',2013,114,7.3,'QD6cy4PBQPI','A daydreamer finally goes on a real adventure.'],
+ ['Ratatouille','film','English',2007,110,8.1,'NgsQ8mVkN8w','A rat in Paris dreams of being a chef. And he is good.'],
+ ['Singin\u2019 in the Rain','film','English',1952,103,8.3,'lSE8sl2-PZg','Song, dance and pure joy in old Hollywood.'],
+ ['Groundhog Day','film','English',1993,101,8.0,'86jI-u2zp7s','A grumpy weatherman lives the same day until he gets it right.'],
+ ['The Princess Bride','film','English',1987,97,8.0,'O3CIXEAjcc8','A fairy tale with sword fights, giants and great jokes.'],
+ ['The Intern','film','English',2015,121,7.1,'ZU3Xban0Y6A','A 70-year-old intern quietly helps his busy young boss.'],
+ ['Napoleon Dynamite','film','English',2004,82,7.0,'WjBkjq1v4pc','An awkward teen helps his friend run for class president.'],
+ ['School of Rock','film','English',2003,108,7.2,'TExoc0MG4I4','A fake substitute teacher turns his class into a rock band.'],
+ ['Elf','film','English',2003,97,7.1,'14o38xfHlXc','A man raised by elves at the North Pole visits New York.'],
+ ['Ferris Bueller\u2019s Day Off','film','English',1986,103,7.8,'0ZDbKhkLxTs','One perfect day off school in Chicago.'],
+ ['Hairspray','film','English',2007,117,6.7,'SUoG7mqCixI','A big-hearted teen dances her way onto TV.'],
+ ['Mrs. Doubtfire','film','English',1993,125,7.1,'3euGQ7-brs4','A dad dresses up as a nanny to stay close to his kids.'],
+ ['Zootopia','film','English',2016,108,8.0,'jWM0ct-OLsM','A rookie bunny cop and a sly fox solve a case.'],
+ ['Mamma Mia!','film','English',2008,108,6.5,'iCVpJ8x1Tnc','A Greek island, a wedding and a lot of ABBA songs.'],
+ ['Legally Blonde','film','English',2001,92,6.6,'vWOHwI_FgAo','Everyone underestimates Elle at law school. Big mistake.'],
+ ['Night at the Museum','film','English',2006,105,6.5,'Ltba1_-tRT4','A night guard finds the museum comes alive after dark.'],
+ ['The Lego Movie','film','English',2014,101,7.7,'fZ_JOBCLF-I','An ordinary Lego worker is mistaken for a hero.'],
+ ['Bluey','series','English',2018,7,9.2,'2ZtG5Ba6iT0','A puppy family plays pretend. Adults love it as much as kids.'],
+ ['Gullak','series','Hindi',2019,30,9.0,'XKVYXYuPUm8','A small-town family\u2019s everyday fights and love. Very warm.'],
+ ['Yeh Meri Family','series','Hindi',2018,30,8.9,'-8RHxGQy7H8','A 12-year-old\u2019s summer in 1998. Pure nostalgia.'],
+ ['Ted Lasso','series','English',2020,40,8.7,'3u7EIiohs6U','An American coach runs an English football team on kindness.'],
+ ['Parks and Recreation','series','English',2009,22,8.6,'5IZWeAwdJ-s','A small-town office with the most cheerful boss alive.'],
+ ['Schitt\u2019s Creek','series','English',2015,22,8.5,'W0uWS6CnC2o','A rich family goes broke and moves to a tiny town.'],
+ ['Derry Girls','series','English',2018,25,8.5,'UFmFuXH0IRY','Teen girls cause chaos in 1990s Northern Ireland.'],
+ ['Brooklyn Nine-Nine','series','English',2013,22,8.4,'q6G_RMGk3vs','A goofy detective squad that always has each other\u2019s backs.'],
+ ['Call My Agent!','series','French',2015,52,8.3,'mjrCX5-U4w4','Chaos at a Paris agency for film stars, who play themselves.'],
+ ['Welcome to Waikiki','series','Korean',2018,65,8.2,'AJ_eVJp-IuQ','Broke friends run a guesthouse. Non-stop slapstick.'],
+ ['Abbott Elementary','series','English',2021,22,8.2,'l4lP8roLz3I','Teachers at an underfunded school make it work, with jokes.'],
+ ['The Good Place','series','English',2016,22,8.2,'29iKAAeRvI4','A woman wakes up in the afterlife by mistake. Clever and kind.'],
+ ['Business Proposal','series','Korean',2022,60,8.1,'M-PHcxPyasA','She goes on a blind date for a friend. It\u2019s her new boss.'],
+ ['Maamla Legal Hai','series','Hindi',2024,35,8.0,'Az63PtQVErY','Odd cases and odder lawyers at a Delhi district court.'],
+ ['Paquita Salas','series','Spanish',2016,30,8.0,'6o0LwrRWY4I','A talent agent stuck in the 90s fights to stay relevant.'],
+ ['The Makanai','series','Japanese',2023,45,7.9,'uTQ1oCVR74o','A teen cooks home meals for the maiko houses of Kyoto.'],
+ ['Haikyu!!','anime','Japanese',2014,24,8.7,'JOGp2c7-cKc','A short kid joins a volleyball team and never gives up.'],
+ ['Kaguya-sama: Love Is War','anime','Japanese',2019,24,8.5,'rZ95aZmQu_8','Two genius students are too proud to say "I like you".'],
+ ['The Disastrous Life of Saiki K.','anime','Japanese',2016,24,8.3,'RChRfCHWsOI','A psychic teen just wants a quiet life. Fast, silly jokes.'],
+ ['Nichijou','anime','Japanese',2011,24,8.3,'3bMAMumxt6Q','Ordinary school days, turned wildly absurd.'],
+ ['Spy x Family','anime','Japanese',2022,24,8.2,'JP6vBnazpWI','A spy, an assassin and a mind-reading girl play happy family.'],
+ ['Barakamon','anime','Japanese',2014,24,8.2,'1gmN_3kr4wo','A city calligrapher moves to a small island. The kids adopt him.'],
+ ['Delicious in Dungeon','anime','Japanese',2024,24,8.1,'n5JEoD7keVo','Adventurers cook and eat the monsters they meet.'],
+ ['Laid-Back Camp','anime','Japanese',2018,24,8.0,'ZlL01zXTq4c','Friends go winter camping. Hot noodles, quiet views.'],
+ ['K-On!','anime','Japanese',2009,24,7.9,'f-_BPUz-Rxs','Four friends start a school band, mostly to drink tea.'],
+ ['Skip and Loafer','anime','Japanese',2023,24,7.8,'yU7AJxVOZKQ','A country girl starts high school in Tokyo and makes friends.'],
+ // Curious videos, checked live (oEmbed) 18 Dec 2026. [question, 'curious', lang, -, -, -, id, 'Channel: title']
+ ['What does a cell in your body really look like?','curious','English',0,0,0,'08qlns-fS5o','Be Smart: Your Cells Don\u2019t Look Like This'],
+ ['What is a kilo, really?','curious','English',0,0,0,'c_e1wITe_ig','Veritasium: for 130 years it was one metal lump near Paris.'],
+ ['Why build the roundest ball on Earth?','curious','English',0,0,0,'ZMByI4s-D-Y','Veritasium: World\u2019s Roundest Object'],
+ ['Why don\u2019t sleeping birds fall out of trees?','curious','English',0,0,0,'5kWanQjVt9U','Be Smart'],
+ ['Why are humans not furry?','curious','English',0,0,0,'BsGQNm4Fwe4','Be Smart'],
+ ['Could you be your own twin?','curious','English',0,0,0,'ofQP55eIRmc','Be Smart'],
+ ['Does helium make a balloon lighter?','curious','English',0,0,0,'HZjRoKgDnow','Veritasium'],
+ ['Where does the oxygen you breathe come from?','curious','English',0,0,0,'2i-S2N7cENw','Veritasium'],
+ ['Could a person have two hearts?','curious','English',0,0,0,'_ak28Nr7JAU','Kurzgesagt'],
+ ['What lives in the world under your feet?','curious','English',0,0,0,'Lz9FwIaCNIE','Kurzgesagt'],
+ ['How can a material sort itself?','curious','English',0,0,0,'Z-2pTzSZtLU','Steve Mould'],
+ ['How many continents are there, really?','curious','English',0,0,0,'jt0tjfJuZi0','SciShow'],
+ ['Can you never lose at tic-tac-toe?','curious','English',0,0,0,'s2k5dpgfy48','Mark Rober']
+].map(a=>({t:a[0],k:a[1],l:a[2],y:a[3],m:a[4],r:a[5],yt:a[6],s:a[7]}));
+const ROWS=[['film','Films'],['series','Series'],['anime','Anime'],['curious','Curious videos']];
+const TC={film:'#3A2F4A',series:'#2C3A4A',anime:'#4A2F3A',curious:'#2F4A40'};
+const FIT={20:w=>w.k==='curious'||w.m<=10,60:w=>(w.k==='series'||w.k==='anime'),120:w=>w.k==='film'};
+const FITROW={20:'curious',60:'series',120:'film'};
+const LANGS=['Any',...[...new Set(W.map(w=>w.l))].sort((a,b)=>a==='English'?-1:b==='English'?1:a.localeCompare(b))];
+let wt=store.get('w-t',0);if(!FIT[wt])wt=0;
+let wl=store.get('w-l','Any');if(!LANGS.includes(wl))wl='Any';
+const len=w=>w.k==='film'?`${Math.floor(w.m/60)}h ${String(w.m%60).padStart(2,'0')}m`:w.k==='curious'?'Short video':`${w.m} min episodes`;
+const kindName={film:'Film',series:'Series',anime:'Anime',curious:'Curious video'};
+const where=w=>w.k==='curious'?ytUrl(w.yt):`https://www.google.com/search?q=${encodeURIComponent(w.t+' '+(w.k==='film'?w.y+' film':'series')+' where to watch')}`;
+const pool=()=>W.filter(w=>(!wt||FIT[wt](w))&&(wl==='Any'||w.l===wl));
+let cur=null,lastT='';
+function setHero(w,anim){
+ cur=w;const st=$('wStill');
+ const paint=()=>{
+  st.classList.remove('swap');
+  st.innerHTML=`<div class="nopic" style="background:${TC[w.k]};color:#F4EFE6">${esc(w.t)}</div><img alt="" src="${thumb(w.yt,'maxresdefault')}">`;
+  const im=st.querySelector('img');im.addEventListener('load',()=>{if(im.naturalWidth<=120)im.src=thumb(w.yt,'hqdefault')});
+ };
+ if(anim&&!reduce){st.classList.add('swap');setTimeout(paint,220)}else paint();
+ $('wTitle').textContent=w.t;
+ $('wMeta').innerHTML=(w.r?`<span class="rt"><b>${w.r.toFixed(1)}</b> IMDb</span>`:'')+(w.k==='curious'?`<span>${esc(w.s.split(':')[0])}</span>`:`<span>${esc(w.l)}</span><span>${kindName[w.k]}</span><span>${w.y}</span>`)+`<span>${len(w)}</span>`;
+ $('wLine').textContent=w.k==='curious'?(w.s.includes(':')?w.s.split(':').slice(1).join(':').trim():'Tap play and find out.'):w.s;
+ $('wPlay').textContent=w.k==='curious'?'Play video':'Play trailer';
+ $('wWhere').href=where(w);$('wWhere').textContent=w.k==='curious'?'Open on YouTube ↗':'Where to watch ↗';
+ document.querySelectorAll('#wRows .tile').forEach(b=>b.classList.toggle('on',b.dataset.yt===w.yt));
 }
-$('hmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;mg=b.dataset.g;store.set('hm-g',mg);drawMovies()});
-drawMovies();
-const where=m=>`https://www.google.com/search?q=${encodeURIComponent(m[0]+' '+m[1]+' film where to watch')}`;
-let pe=null,pf=null,last='';
-function pick(){
- if(!pe||!pf)return;
- const pool=MV.filter(m=>m[5]===pe&&m[3]===pf&&m[0]!==last);const m=pool[Math.floor(Math.random()*pool.length)];last=m[0];
- $('hmRes').innerHTML=`<span class="hm-q" style="margin:0">Tonight, watch:</span><span class="hm-t">${esc(m[0])}</span><span class="hm-m">${m[1]} · ${rt(m[2])}</span><p class="hm-p">${esc(m[4])}</p><div class="acts"><a class="btn" href="${where(m)}" target="_blank" rel="noopener">Where to watch ↗</a><button class="link" type="button" id="hmAgain">Pick another</button></div>`;
+function another(anim){const p=pool();if(!p.length)return;let c=p.filter(w=>w.t!==lastT);if(!c.length)c=p;const w=c[Math.floor(Math.random()*c.length)];lastT=w.t;setHero(w,anim)}
+function drawRows(){
+ $('wTime').querySelectorAll('.tm').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===wt));
+ $('wLang').innerHTML=LANGS.map(l=>`<button type="button" class="sq" data-l="${esc(l)}" aria-pressed="${l===wl}">${esc(l)}</button>`).join('');
+ const order=wt?[...ROWS].sort((a,b)=>(b[0]===FITROW[wt])-(a[0]===FITROW[wt])||(wt===60&&a[0]==='anime'?-1:0)):ROWS;
+ $('wRows').innerHTML=order.map(([k,name])=>{
+  const it=W.filter(w=>w.k===k&&(wl==='Any'||w.l===wl));if(!it.length)return'';
+  const fits=wt&&it.some(w=>FIT[wt](w));
+  return `<div class="row"><h3>${name}<span>${it.length}</span>${fits?`<em>Fits your time</em>`:''}</h3><ul class="wrail">${it.map(w=>`<li><button type="button" class="tile" data-yt="${esc(w.yt)}" style="--tc:${TC[k]}" aria-label="${esc(w.t)}${w.r?', rated '+w.r.toFixed(1):''}"><img alt="" loading="lazy" src="${thumb(w.yt)}"><span class="tt"><b>${esc(w.t)}</b><small>${w.r?w.r.toFixed(1)+' · ':''}${esc(w.k==='curious'?w.s.split(':')[0]:w.l)}${w.k!=='film'&&w.k!=='curious'?' · '+w.m+' min':''}</small></span></button></li>`).join('')}</ul></div>`}).join('');
+ if(cur)document.querySelectorAll('#wRows .tile').forEach(b=>b.classList.toggle('on',b.dataset.yt===cur.yt));
 }
-$('hmPick').addEventListener('click',e=>{
- const b=e.target.closest('[data-e],[data-f]');
- if(b){if(b.dataset.e){pe=b.dataset.e;$('hmE').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}else{pf=b.dataset.f;$('hmF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}pick();return}
- if(e.target.closest('#hmAgain'))pick();
-});
-$('wxSeg').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const c=b.dataset.w==='c';$('wxM').hidden=c;$('wxC').hidden=!c;$('wxSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));store.set('wx-v',b.dataset.w)});
-if(store.get('wx-v','m')==='c')$('wxSeg').querySelector('[data-w=c]').click();
+$('wTime').addEventListener('click',e=>{const b=e.target.closest('.tm');if(!b)return;const t=+b.dataset.t;wt=wt===t?0:t;store.set('w-t',wt);drawRows();if(wt)another(true)});
+$('wLang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;wl=b.dataset.l;store.set('w-l',wl);drawRows();if(cur&&!pool().includes(cur))another(true)});
+$('wRows').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const w=W.find(x=>x.yt===b.dataset.yt);if(!w)return;setHero(w,true);$('wHero').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+$('wAgain').addEventListener('click',()=>another(true));
+$('wPlay').addEventListener('click',()=>{if(!cur)return;if(preview){open(ytUrl(cur.yt),'_blank','noopener');return}
+ const st=$('wStill');st.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(cur.yt)}?autoplay=1&playsinline=1&rel=0" title="${esc(cur.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
+// old Feed "More curious videos" button clicks #wxSeg [data-w=c]: show curious rows
+$('wxSeg').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(b.dataset.w==='c'){wt=20;wl='Any';store.set('w-t',20);store.set('w-l','Any');drawRows();another(false);setTimeout(()=>$('wRows').scrollIntoView({behavior:reduce?'auto':'smooth'}),60)}});
+drawRows();
+{const p=pool();const n=Math.floor(Date.now()/864e5);setHero(p.length?p[n%p.length]:W[0],false)}
 
-// ---- Curious videos. All checked live on YouTube (oEmbed), 18 Dec 2026. [id, hook, title, channel]
-const CV=[
- ['08qlns-fS5o','The cell picture from school is wrong.','Your Cells Don\u2019t Look Like This','Be Smart'],
- ['c_e1wITe_ig','What is a kilo, really? For 130 years it was one metal lump near Paris.','The kg is dead, long live the kg','Veritasium'],
- ['ZMByI4s-D-Y','Why did scientists build the roundest ball on Earth?','World\u2019s Roundest Object!','Veritasium'],
- ['5kWanQjVt9U','Why don\u2019t sleeping birds fall out of trees?','Why don\u2019t sleeping birds fall out of trees?','Be Smart'],
- ['BsGQNm4Fwe4','Why are humans not furry?','This is why humans aren\u2019t furry','Be Smart'],
- ['ofQP55eIRmc','Could you be your own twin?','Could you be your own twin?','Be Smart'],
- ['HZjRoKgDnow','Does helium make a balloon lighter?','Does adding helium reduce a balloon\u2019s mass?','Veritasium'],
- ['2i-S2N7cENw','Where does most of the oxygen you breathe come from?','What produces most of the oxygen on Earth?','Veritasium'],
- ['_ak28Nr7JAU','Could a person have two hearts?','Could You Have Two Hearts?','Kurzgesagt'],
- ['Lz9FwIaCNIE','There is a hidden world under your feet.','There Is a Secret World Beneath Your Feet!','Kurzgesagt'],
- ['Z-2pTzSZtLU','A material that sorts itself. How?','This Material Sorts Itself','Steve Mould'],
- ['jt0tjfJuZi0','How many continents are there?','How many continents are there?','SciShow'],
- ['s2k5dpgfy48','How to never lose at tic-tac-toe.','How To Win Tic-Tac-Toe Every Time','Mark Rober']
-];
-$('cvList').innerHTML=CV.map(([id,h,t,c])=>`<li><span class="hm-t">${esc(h)}</span><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">Watch: ${esc(t)} ↗</a><small>${esc(c)} on YouTube</small></li>`).join('');
-const CH=[['Be Smart','UCH4BNI0-FOK2dMXoFtViWHw'],['Veritasium','UCHnyfMqiRRG1u-2MsSQLbXA'],['Kurzgesagt','UCsXVk37bltHxD1rDPwtNM8Q'],['Vsauce','UC6nSFpj9HTCZ5t-N3Rm3-HA'],['Steve Mould','UCEIwxahdLz7bap-VDs9h35A'],['Tom Scott','UCBa659QWEk1AI4Tg--mrJ2A'],['Mark Rober','UCY1kMZp36IQSyNx_9h4mpCg'],['SciShow','UCZYTClx2T1of7BRZ86-8fow']];
-$('cvCh').innerHTML=CH.map(([n,id])=>`<a href="https://www.youtube.com/channel/${id}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('');
+// ===== FIX YOUR FEED: vertical chapters
+const ff=$('feedfix'),chs=[...ff.querySelectorAll('.ch')];
+ff.classList.add('anim');
+$('ffNav').innerHTML=chs.map((c,i)=>`<button type="button" data-c="${i}" aria-label="${esc(c.getAttribute('aria-label'))}"><i></i></button>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');const i=chs.indexOf(en.target);$('ffNav').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i));$('ffNav').style.color=getComputedStyle(en.target).color;ffDark=i<2;ff.style.setProperty('--band',getComputedStyle(en.target).backgroundColor);if(typeof hdr==='function')hdr();if(i===1)setTimeout(()=>$('ffBars').classList.add('seen'),250)}}),{root:ff,threshold:.35});
+chs.forEach(c=>io.observe(c));
+$('ffNav').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)chs[+b.dataset.c].scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
-// ---- Fix your feed: per-app steps (feature names from official Meta, TikTok, Google pages, Dec 2026)
+// c1 simulator
+const SIMC={rage:'#FF5D8F',dog:'#2EC4B6',drama:'#9BB8FF',bake:'#FFB703'};
+const SAY={rage:'You stopped on angry news. Tomorrow, 7 of 9 posts are more anger.',dog:'You stopped on a happy animal. Tomorrow, 7 of 9 posts make you smile.',drama:'You stopped on drama. Tomorrow, 7 of 9 posts are more drama.',bake:'You stopped on a calm hobby. Tomorrow, 7 of 9 posts are calm.'};
+function drawMini(p){const o=Object.values(SIMC);$('ffMini').innerHTML=Array.from({length:9},(_,k)=>{const col=!p?'':(k===3||k===7)?o[(o.indexOf(SIMC[p])+1+k%2)%4]:SIMC[p];return `<i class="${p?'f':''}" style="--k:${k};${col?'background:'+col:''}"></i>`}).join('')}
+drawMini(null);
+$('ffSim').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;$('ffSim').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMini(b.dataset.p);$('ffSay').textContent=SAY[b.dataset.p]});
+// c2
+$('ffChecks').addEventListener('click',e=>{const b=e.target.closest('button.mc');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+const ring=(el,n,t,label)=>{const C=2*Math.PI*26;el.innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="rb" cx="32" cy="32" r="26"/><circle class="rf" cx="32" cy="32" r="26" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-n/t)).toFixed(1)}"/></svg><div><b>${n}/${t}</b><br><span>${esc(label)}</span></div>`};
+// c3 per-app steps (official Meta, TikTok, Google pages, Dec 2026)
 const APPS={
- Instagram:[
-  '<b>Reset suggested content:</b> Profile, menu (☰), Content preferences, Reset suggested content.',
-  '<b>Your Algorithm:</b> in Reels, tap the icon top right. Pick topics to see more or less of. (Rolling out by country.)',
-  '<b>Not interested:</b> tap ⋯ on any post that drains you. Tap Interested on ones you love.',
-  '<b>Hidden Words:</b> hide posts with words you choose, like "breaking" or "drama".',
-  '<b>Following feed:</b> see only accounts you follow, newest first.'],
- TikTok:[
-  '<b>Not interested:</b> press and hold on a video, then tap Not interested.',
-  '<b>Manage topics:</b> turn topics up or down. Find it under Content preferences.',
-  '<b>Filter keywords:</b> add words to hide. You can add up to 200.',
-  '<b>Refresh your For You feed:</b> start fresh, as if you were new.'],
- YouTube:[
-  '<b>Not interested:</b> tap ⋮ next to a video, then Not interested.',
-  '<b>Don\u2019t recommend channel:</b> same menu. Use it on rage and drama channels.',
-  '<b>Watch history:</b> remove the videos that made you feel bad. Your Home feed learns from this list.'],
- 'Facebook & X':[
-  '<b>Facebook:</b> tap ⋯ on a post and look for Show less or Hide.',
-  '<b>X:</b> tap ⋯ on a post, then Not interested. In Settings, search "Muted words" and add words that stress you.',
-  '<b>Both:</b> unfollow or mute 3 accounts that make you angry or feel behind.']
+ Instagram:[['Reset suggested content','Profile, menu (☰), Content preferences.'],['Your Algorithm','In Reels, tap the icon top right. Pick topics. (Rolling out by country.)'],['Not interested','Tap ⋯ on a post that drains you.'],['Hidden Words','Hide posts with words like "breaking" or "drama".'],['Following feed','Only people you follow, newest first.']],
+ TikTok:[['Not interested','Press and hold a video.'],['Manage topics','Turn topics up or down in Content preferences.'],['Filter keywords','Hide up to 200 words.'],['Refresh your For You feed','Start fresh, as if you were new.']],
+ YouTube:[['Not interested','Tap ⋮ next to a video.'],['Don\u2019t recommend channel','Same menu. Use it on rage channels.'],['Watch history','Remove videos that made you feel bad. Home learns from it.']],
+ 'Facebook & X':[['Facebook: Show less','Tap ⋯ on a post. Look for Show less or Hide.'],['X: Not interested + Muted words','⋯ on a post. In Settings, search "Muted words".'],['Unfollow 3 accounts','The ones that make you angry or feel behind.']]
 };
 let app=store.get('ff-app','Instagram');if(!APPS[app])app='Instagram';
+let stepsDone=store.get('ff-steps',{});if(typeof stepsDone!=='object'||!stepsDone)stepsDone={};
 function drawApp(){
- $('ffSeg').innerHTML=Object.keys(APPS).map(a=>`<button type="button" data-a="${esc(a)}" aria-pressed="${a===app}">${esc(a)}</button>`).join('');
- $('ffSteps').innerHTML=APPS[app].map(s=>`<li>${s}</li>`).join('');
+ $('ffSeg').innerHTML=Object.keys(APPS).map(a=>`<button type="button" class="sq" data-a="${esc(a)}" aria-pressed="${a===app}">${esc(a)}</button>`).join('');
+ const d=stepsDone[app]||[];
+ $('ffSteps').innerHTML=APPS[app].map(([t,s],k)=>`<li><button type="button" data-k="${k}" aria-pressed="${d.includes(k)}"><span class="bx">${CK}</span><span><b>${esc(t)}</b>${esc(s)}</span></button></li>`).join('');
+ ring($('ffRing3'),d.length,APPS[app].length,d.length===APPS[app].length?'All done. Nice reset.':'Tap each step when done');
 }
 $('ffSeg').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;app=b.dataset.a;store.set('ff-app',app);drawApp()});
+$('ffSteps').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;let d=stepsDone[app]||[];d=d.includes(k)?d.filter(x=>x!==k):[...d,k];stepsDone[app]=d;store.set('ff-steps',stepsDone);drawApp()});
 drawApp();
-
-// ---- 10 happy videos. All checked live on YouTube (oEmbed), 18 Dec 2026.
-const VIDS=[
- ['F5pgG1M_h_U','Some Good News with John Krasinski, Ep. 1','SomeGoodNews · good news'],
- ['l-gQLqv9f4o','A Pep Talk from Kid President to You','SoulPancake · fun'],
- ['L-e5Rpt8CAs','Stories about acts of kindness from Steve Hartman','CBS Evening News · good news'],
- ['YD5bqpvhgB4','Love stories that will make you laugh and cry','CBS Evening News · good news'],
- ['NTvGxz8euAk','7 mood-boosting, feel-good moments to lift your day','Humankind · good news'],
- ['4_HcgsL9hhM','Tiny Puppies Were So Scared Until They Got Rescued','The Dodo · animals'],
- ['wzmiQec6tXY','This Dog Rescue Will Make You Believe In Fate','The Dodo · animals'],
- ['-z29nEBo3xw','People Come Together To Save A Trapped Leopard','The Dodo · animals'],
- ['2k9MpD1gM14','Mr Bean: Cup of Coffee','Mr Bean · comedy'],
- ['nGxaO5E-ZGU','Kid Snippets: "Cat Food" (Imagined by Kids)','Bored Shorts TV · comedy']
-];
-let seen=store.get('ff-seen',[]);
+// c4 videos (checked live 18 Dec 2026) + accounts
+const VIDS=[['F5pgG1M_h_U','Some Good News, Ep. 1','SomeGoodNews'],['l-gQLqv9f4o','A Pep Talk from Kid President','SoulPancake'],['L-e5Rpt8CAs','Acts of kindness, Steve Hartman','CBS Evening News'],['YD5bqpvhgB4','Love stories to laugh and cry','CBS Evening News'],['NTvGxz8euAk','7 feel-good moments','Humankind'],['4_HcgsL9hhM','Tiny puppies get rescued','The Dodo'],['wzmiQec6tXY','A dog rescue that feels like fate','The Dodo'],['-z29nEBo3xw','People save a trapped leopard','The Dodo'],['2k9MpD1gM14','Mr Bean: Cup of Coffee','Mr Bean'],['nGxaO5E-ZGU','Kid Snippets: "Cat Food"','Bored Shorts TV']];
+let seen=store.get('ff-seen',[]);if(!Array.isArray(seen))seen=[];
 function drawVids(){
- $('ffVids').innerHTML=VIDS.map(([id,t,s])=>`<li><input type="checkbox" id="v-${esc(id)}" data-v="${esc(id)}" ${seen.includes(id)?'checked':''} aria-label="Watched: ${esc(t)}"><label for="v-${esc(id)}"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">${esc(t)} ↗</a><small>${esc(s)}</small></label></li>`).join('');
- $('ffCount').textContent=`${seen.length} of ${VIDS.length} watched`+(seen.length===VIDS.length?'. Nice. Your feed got 10 good votes.':'');
+ $('ffVids').innerHTML=VIDS.map(([id,t,s])=>`<li><a href="${ytUrl(id)}" target="_blank" rel="noopener"><span class="th"><img alt="" loading="lazy" src="${thumb(id)}"></span><span class="tt">${esc(t)}<small>${esc(s)}</small></span></a><button type="button" class="tk" data-v="${esc(id)}" aria-pressed="${seen.includes(id)}" aria-label="Mark watched: ${esc(t)}">${CK}</button></li>`).join('');
+ ring($('ffRing4'),seen.length,VIDS.length,seen.length===VIDS.length?'10 good votes. Nice.':'good votes for your feed');
 }
-$('ffVids').addEventListener('change',e=>{const c=e.target.closest('[data-v]');if(!c)return;seen=seen.filter(x=>x!==c.dataset.v);if(c.checked)seen.push(c.dataset.v);store.set('ff-seen',seen);$('ffCount').textContent=`${seen.length} of ${VIDS.length} watched`+(seen.length===VIDS.length?'. Nice. Your feed got 10 good votes.':'')});
+$('ffVids').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const id=b.dataset.v;seen=seen.includes(id)?seen.filter(x=>x!==id):[...seen,id];store.set('ff-seen',seen);drawVids()});
 drawVids();
-
-// ---- Happy accounts (checked to exist, 18 Dec 2026)
 const ACC={Instagram:['thedodo','upworthy','goodnews_movement','tanksgoodnews','goodgoodgoodco','markrober','veritasium','kurzgesagt','scishow'],TikTok:['thedodo','upworthy','tanksgoodnews','markrober','veritasium','besmartpbs','scishow','stevemould']};
-$('ffAcc').innerHTML=Object.entries(ACC).map(([p,l])=>`<b>${p}</b><div class="ff-tags">${l.map(u=>`<a href="https://www.${p==='TikTok'?'tiktok.com/@':'instagram.com/'}${u}${p==='TikTok'?'':'/'}" target="_blank" rel="noopener">@${esc(u)} ↗</a>`).join('')}</div>`).join('');
-
-// ---- AI prompt
+$('ffAcc').innerHTML=Object.entries(ACC).map(([p,l])=>`<b style="font-size:14px">${p}</b><div class="acc">${l.map(u=>`<a href="https://www.${p==='TikTok'?'tiktok.com/@':'instagram.com/'}${u}${p==='TikTok'?'':'/'}" target="_blank" rel="noopener">@${esc(u)}</a>`).join('')}</div>`).join('');
+// c5 prompt
 const PROMPT=`Help me make my social media feeds calmer and happier.
 
 First, ask me 3 short questions: which apps I use most, which topics make me feel bad, and what makes me smile.
 
-Then give me a 7-day plan. Each day: one task that takes under 2 minutes, in plain words, with the exact button or setting name for my app (for example: Not interested, muted words, reset suggested content).
+Then give me a 7-day plan. Each day: one task under 2 minutes, in plain words, with the exact button or setting name for my app (like Not interested, muted words, reset suggested content).
 
-Include: topics and kinds of accounts to search and follow, words to mute, and one habit tip (like moving the app off my home screen). No guilt, no lectures.
+Include topics and accounts to follow, words to mute, and one habit tip. No guilt, no lectures.
 
-On day 7, ask me how my feed feels now and adjust the plan.`;
+On day 7, ask how my feed feels now and adjust the plan.`;
 $('ffPrompt').textContent=PROMPT;
 $('ffCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PROMPT);toast('Copied. Paste it into your AI app.')}catch(e){const r=document.createRange();r.selectNodeContents($('ffPrompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected. Copy it with your keyboard.')}});
-
-// ---- Daily 60-second reset (rotates by date)
-const RESETS=[
- 'Mute 3 words that spike your stress.',
- 'Tap "Not interested" on the first post that annoys you today.',
- 'Unfollow 3 accounts that make you feel behind or angry.',
- 'Search a calm craft, like pottery or baking. Watch 2 videos to the end.',
- 'Like and save 3 posts that made you smile.',
- 'Scroll straight past one rage-bait post. Do not open the comments.',
- 'Follow 1 new account about nature, comedy or art.',
- 'Clear stressful topics from your search history.',
- 'Turn off one notification you do not need.',
- 'Close the app the moment you feel tense.',
- 'Send one funny or kind post to a friend.',
- 'Watch one video from Step 4 to the end.',
- 'Move one social app off your home screen.',
- 'Check one "fact" you saw today in a second, trusted source.'
-];
-const dayKey=d=>d.toISOString().slice(0,10);
-const now=new Date();const today=dayKey(new Date(now.getTime()-now.getTimezoneOffset()*60000));
+// c6 daily fix
+const RESETS=['Mute 3 words that spike your stress.','Tap "Not interested" on the first post that annoys you today.','Unfollow 3 accounts that make you feel behind or angry.','Search a calm craft, like pottery or baking. Watch 2 videos to the end.','Like and save 3 posts that made you smile.','Scroll straight past one rage-bait post. Skip the comments.','Follow 1 new account about nature, comedy or art.','Clear stressful topics from your search history.','Turn off one notification you do not need.','Close the app the moment you feel tense.','Send one funny or kind post to a friend.','Watch one video from the list above to the end.','Move one social app off your home screen.','Check one "fact" you saw today in a second, trusted source.'];
+const now=new Date();const today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 const dayNum=Math.floor(Date.parse(today)/864e5);
 $('ffToday').textContent=RESETS[dayNum%RESETS.length];
-let done=store.get('ff-done',[]);
+let done=store.get('ff-done',[]);if(!Array.isArray(done))done=[];
 function drawDays(){
- const start=store.get('ff-start',null);
- const s0=start?Math.floor(Date.parse(start)/864e5):dayNum;
+ const start=store.get('ff-start',null);const s0=start?Math.floor(Date.parse(start)/864e5):dayNum;
  const doneN=done.map(d=>Math.floor(Date.parse(d)/864e5));
  let h='';for(let i=0;i<30;i++){const n=s0+i;h+=`<i class="${doneN.includes(n)?'on':''} ${n===dayNum?'now':''}"></i>`}
- $('ffDots').innerHTML=h;
- $('ffDots').setAttribute('aria-label',`${done.length} of 30 days done`);
+ $('ffDots').innerHTML=h;$('ffDots').setAttribute('aria-label',`${done.length} of 30 days done`);
  $('ffDays').textContent=done.length?`${done.length} of 30 days done.`:'Your 30 days start when you tap Done.';
- const b=$('ffDone');const d=done.includes(today);b.textContent=d?'Done for today ✓':'Done today';b.disabled=d;b.style.opacity=d?.6:1;
+ const b=$('ffDone'),d=done.includes(today);b.textContent=d?'Done for today ✓':'Done today';b.disabled=d;
 }
-$('ffDone').addEventListener('click',()=>{if(done.includes(today))return;if(!store.get('ff-start',null)||dayNum-Math.floor(Date.parse(store.get('ff-start'))/864e5)>=30){store.set('ff-start',today);done=[]}done.push(today);store.set('ff-done',done);drawDays();toast('Nice. One small vote for a calmer feed.')});
+$('ffDone').addEventListener('click',()=>{if(done.includes(today))return;const st=store.get('ff-start',null);if(!st||dayNum-Math.floor(Date.parse(st)/864e5)>=30){store.set('ff-start',today);done=[]}done.push(today);store.set('ff-done',done);drawDays();toast('Nice. One small vote for a calmer feed.')});
 drawDays();
-
-// ---- Sunday check (one score per week, Monday-start)
+// c7 Sunday check
 const WK=['Drained','Meh','Okay','Good','Great'];
+const FACE=k=>`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${['#9BB8FF','#C9B8FF','#FFF8EE','#2EC4B6','#FFB703'][k]}" stroke="#18181B" stroke-width="2"/><circle cx="14" cy="16" r="2" fill="#18181B"/><circle cx="26" cy="16" r="2" fill="#18181B"/><path d="M12 ${[29,27,26,25,24][k]}Q20 ${[22,25,26,30,33][k]} 28 ${[29,27,26,25,24][k]}" fill="none" stroke="#18181B" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const wkStart=n=>{const d=new Date(n*864e5);return n-((d.getUTCDay()+6)%7)};
 const thisWk=wkStart(dayNum);
-let weeks=store.get('ff-weeks',{});
-if(new Date(dayNum*864e5).getUTCDay()===0)$('ffSun').textContent='It is Sunday. Time for your 10-second check.';
+let weeks=store.get('ff-weeks',{});if(typeof weeks!=='object'||!weeks)weeks={};
+if(new Date(dayNum*864e5).getUTCDay()===0){$('ffSunN').textContent='Today';$('ffSun').textContent='is Sunday. Your 10-second check.'}
 function drawWeek(){
- const cur=weeks[thisWk];
- $('ffWeek').innerHTML=WK.map((w,k)=>`<button type="button" data-s="${k+1}" aria-pressed="${cur===k+1}">${w}</button>`).join('');
+ const c=weeks[thisWk];
+ $('ffWeek').innerHTML=WK.map((w,k)=>`<button type="button" data-s="${k+1}" aria-pressed="${c===k+1}">${FACE(k)}${w}</button>`).join('');
  let h='',got=[];for(let i=7;i>=0;i--){const w=thisWk-i*7,v=weeks[w];if(v)got.push(v);const d=new Date(w*864e5);h+=`<div><i class="${v?'':'no'}" style="height:${v?v*20:4}%"></i><span>${i===0?'Now':(d.getUTCMonth()+1)+'/'+d.getUTCDate()}</span></div>`}
- $('ffChart').innerHTML=h;$('ffChart').setAttribute('aria-label','Last 8 weeks: '+got.map(v=>WK[v-1]).join(', '));
- $('ffTrend').textContent=got.length<2?(got.length?'Saved. Come back next week to see your trend.':'Your answers build a simple chart, week by week. Saved on this device only.'):(got[got.length-1]>got[got.length-2]?'Better than last time. Your changes are working.':got[got.length-1]<got[got.length-2]?'A bit lower than last time. Try one more reset from Step 3.':'Same as last time. Steady is good.');
+ $('ffChart').innerHTML=h;$('ffChart').setAttribute('aria-label','Last 8 weeks: '+(got.map(v=>WK[v-1]).join(', ')||'no answers yet'));
+ $('ffTrend').textContent=got.length<2?(got.length?'Saved. Come back next Sunday to see your trend.':'Tap a face once a week. Your chart grows here. Saved on this device only.'):(got[got.length-1]>got[got.length-2]?'Better than last time. Your changes are working.':got[got.length-1]<got[got.length-2]?'A bit lower. Try one more reset from the app steps.':'Same as last time. Steady is good.');
 }
 $('ffWeek').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;weeks[thisWk]=+b.dataset.s;store.set('ff-weeks',weeks);drawWeek()});
 drawWeek();
-
-// ---- Send this guide to a friend
 const SHARE='This helped me make my social media feeds calmer. 10 minutes, free: https://manupratap.com/happy/#feedfix';
-document.getElementById('feedfix').addEventListener('click',async e=>{if(!e.target.closest('[data-ffshare]'))return;
+ff.addEventListener('click',async e=>{if(!e.target.closest('[data-ffshare]'))return;
  if(navigator.share){try{await navigator.share({title:'Fix your feed',text:SHARE});return}catch(err){if(err&&err.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(SHARE);toast('Copied. Paste it to a friend.')}catch(err){toast('Could not copy here.')}});
-addEventListener('claude:export',e=>{e.detail.setRows('#hmList',MV.map(m=>({Movie:m[0],Year:m[1],Runtime:rt(m[2]),Mood:MG[m[3]],Energy:m[5],Why:m[4]})));e.detail.setRows('#cvList',CV.map(([id,h,t,c])=>({Question:h,Video:t,Channel:c,Link:'https://www.youtube.com/watch?v='+id})));e.detail.setRows('#ffVids',VIDS.map(([id,t,s])=>({Video:t,Channel:s,Link:'https://www.youtube.com/watch?v='+id,Watched:seen.includes(id)?'yes':'no'})))});
+
+// ===== ONE STEP: tiny-habit ladder (Fogg: anchor + tiny step + celebrate). Saved on device only.
+const LAD=[['After I wake up,','I drink one glass of water.'],['After I brush my teeth,','I stretch for 30 seconds.'],['After lunch,','I step outside for 2 minutes.'],['After I put my phone down,','I tidy one thing for 2 minutes.'],['After dinner,','I send one kind text to a friend.'],['Before bed,','I write down one good thing from today.'],['After my morning coffee,','I walk for 10 minutes.']];
+const KIND=['That counts.','You showed up. That is the whole trick.','Small, and real.','Future you says thanks.','Look at you, doing the thing.','One more brick in the wall.','Nice. Really.'];
+const os=$('onestep');
+let osN=store.get('os-n',0);if(typeof osN!=='number')osN=0;
+let osDays=store.get('os-days',[]);if(!Array.isArray(osDays))osDays=[];
+let osR=store.get('os-r',0);if(!(osR>=0&&osR<LAD.length))osR=0;
+let osRD=store.get('os-rd',{});if(typeof osRD!=='object'||!osRD)osRD={};
+const doneToday=()=>osDays.includes(today);
+function drawOS(){
+ $('osRung').innerHTML=`<span>${esc(LAD[osR][0])}</span> ${esc(LAD[osR][1])}`;
+ const c=Object.values(osRD).filter(v=>v>=3).length;
+ $('osLadB').textContent=`Your ladder: ${c} of ${LAD.length} steps learned`;
+ $('osLad').innerHTML=LAD.map(([a,b],k)=>`<li><button type="button" data-r="${k}" aria-current="${k===osR}"><span>${esc(a)} ${esc(b)}</span><span>${osRD[k]>=3?'Learned':osRD[k]?osRD[k]+'/3':''}</span></button></li>`).join('');
+ const h=$('osHold');
+ if(doneToday()){h.disabled=true;$('osHoldT').innerHTML='Done today<small>See you tomorrow</small>';os.style.setProperty('--w',1);os.classList.add('osgold');$('osArc').style.strokeDashoffset=0}
+ else{h.disabled=false;$('osHoldT').innerHTML='I did it<small>Press and hold</small>';os.style.setProperty('--w',0);os.classList.remove('osgold');$('osArc').style.strokeDashoffset=100}
+ $('osCnt').innerHTML=osN?`<b>${osN}</b>${osN===1?'step taken':'steps taken'}`:'';
+ if(doneToday()&&(osRD[osR]||0)>=3&&osR<LAD.length-1)$('osKind').innerHTML=`${esc(KIND[osN%KIND.length])} <button type="button" class="sq" id="osNext" style="display:block;margin:14px auto 0;background:#18181B;color:#FFE2A8;font-size:15px;letter-spacing:0">Ready for the next step?</button>`;
+}
+$('osLadB').addEventListener('click',()=>{const l=$('osLad');l.hidden=!l.hidden;$('osLadB').setAttribute('aria-expanded',!l.hidden)});
+$('osLad').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;osR=+b.dataset.r;store.set('os-r',osR);drawOS()});
+os.addEventListener('click',e=>{if(e.target.id==='osNext'){osR=Math.min(LAD.length-1,osR+1);store.set('os-r',osR);$('osKind').textContent='New step. Start tomorrow, tiny as ever.';drawOS()}});
+let hRaf=0,hT0=0;
+const HOLD=reduce?400:1000;
+function finish(){
+ cancelAnimationFrame(hRaf);hRaf=0;
+ if(doneToday())return;
+ osDays.push(today);osDays=osDays.slice(-400);osN++;osRD[osR]=(osRD[osR]||0)+1;
+ store.set('os-days',osDays);store.set('os-n',osN);store.set('os-rd',osRD);
+ $('osKind').textContent=KIND[(osN-1)%KIND.length];
+ drawOS();
+ if(!reduce){const b=$('osCnt').querySelector('b');if(b){let i=Math.max(0,osN-8);const t=setInterval(()=>{b.textContent=++i;if(i>=osN)clearInterval(t)},60)}}
+}
+function tick(t){const p=Math.min(1,(t-hT0)/HOLD);os.style.setProperty('--w',p*.9);os.classList.toggle('osgold',p>.55);$('osArc').style.strokeDashoffset=100-p*100;if(p>=1)finish();else hRaf=requestAnimationFrame(tick)}
+function startHold(e){if(doneToday()||hRaf)return;if(e&&e.type==='pointerdown')e.target.closest('.hold').setPointerCapture?.(e.pointerId);hT0=performance.now();hRaf=requestAnimationFrame(tick)}
+function endHold(){if(!hRaf)return;cancelAnimationFrame(hRaf);hRaf=0;if(!doneToday()){os.style.setProperty('--w',0);os.classList.remove('osgold');$('osArc').style.strokeDashoffset=100;$('osKind').textContent='Hold a little longer.'}}
+const hb=$('osHold');
+hb.addEventListener('pointerdown',startHold);['pointerup','pointercancel','pointerleave'].forEach(ev=>hb.addEventListener(ev,endHold));
+hb.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();startHold()}});
+hb.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')endHold()});
+hb.addEventListener('contextmenu',e=>e.preventDefault());
+drawOS();
+// proof strip: real people + talks (all checked on YouTube, 18 Dec 2026)
+const PROOF=[
+ ['na6yl8yIZUI','She started bodybuilding at 56.','Ernestine Shepherd · Prevention · 8 min'],
+ ['61ehmdxVvEc','She finished a marathon at 92.','Harriette Thompson · CNN · 2 min'],
+ ['qX9FSZJu448','Told he would never walk unaided. Watch this.','Arthur Boorman · DDP Yoga · 5 min'],
+ ['JnfBXjWm7hc','Try something new for 30 days.','Matt Cutts · TED · 3 min'],
+ [null,'prototypes before the first Dyson vacuum worked.','James Dyson, in his own words','5,127'],
+ ['-vZXgApsPCQ','He asked strangers for odd things for 100 days.','Jia Jiang · TED · 16 min'],
+ ['AdKUJxjn-R8','Start with one push-up. Really.','BJ Fogg · TEDx · 17 min'],
+ ['yaQZFhrW0fU','Want to change the world? Make your bed.','Adm. McRaven · UT Austin · 19 min'],
+ ['TQMbvJNRpLE','Big goals, made of tiny steps.','Stephen Duneier · TEDx · 18 min'],
+ ['fLJsdqxnZb0','Be happy first. Success follows.','Shawn Achor · TED · 12 min'],
+ ['u1zNHoYmhUI','A pep talk for the whole world.','Kid President · 3 min']
+];
+$('osReel').innerHTML=PROOF.map(([id,line,src,big])=>id?`<li><button type="button" class="rc" data-yt="${esc(id)}" aria-label="${esc(line)} ${esc(src)}. Play video"><img alt="" loading="lazy" src="${thumb(id,'hqdefault')}"><span class="rt2"><b>${esc(line)}</b><small>${esc(src)}</small></span></button></li>`:`<li><div class="rc num"><span class="nbig">${esc(big)}</span><span class="rt2"><b>${esc(line)}</b><small>${esc(src)}</small></span></div></li>`).join('');
+const pl=$('osPl');
+$('osReel').addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b)return;const id=b.dataset.yt;
+ if(preview||!pl.showModal){open(ytUrl(id),'_blank','noopener');return}
+ $('osPlF').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;pl.showModal()});
+$('osPlX').addEventListener('click',()=>pl.close());
+pl.addEventListener('close',()=>{$('osPlF').innerHTML=''});
+pl.addEventListener('click',e=>{if(e.target===pl)pl.close()});
+
+
+// header text colour follows the ground under it (dark ground -> light text)
+const R=document.documentElement;let ffDark=true;
+function hdr(){const m=!$('movies').hidden,f=!$('feedfix').hidden,o=!$('onestep').hidden;const dark=m||(f&&ffDark)||(o&&!os.classList.contains('osgold'));const light=(f&&!ffDark)||(o&&os.classList.contains('osgold'));R.classList.toggle('hd-dark',dark);R.classList.toggle('hd-light',light)}
+const mo=new MutationObserver(hdr);['movies','feedfix','onestep'].forEach(id=>mo.observe($(id),{attributes:true,attributeFilter:['hidden','class']}));
+hdr();
+addEventListener('claude:export',e=>{e.detail.setRows('#wRows',W.map(w=>({Title:w.t,Type:kindName[w.k],Language:w.l,Year:w.y||'',IMDb:w.r||'',Length:len(w),About:w.s,Trailer:ytUrl(w.yt)})));e.detail.setRows('#ffVids',VIDS.map(([id,t,s])=>({Video:t,Channel:s,Link:ytUrl(id),Watched:seen.includes(id)?'yes':'no'})));e.detail.setRows('#osReel',PROOF.filter(p=>p[0]).map(([id,l,s])=>({Story:l,Source:s,Link:ytUrl(id)})))});
 }
 </script>
 <!-- HM-FF END -->
@@ -1055,7 +1347,7 @@ initGL();size();addEventListener('resize',()=>{size();onScroll()});
 document.addEventListener('visibilitychange',()=>{if(reduce)return;const was=running;running=!document.hidden;if(running&&!was)requestAnimationFrame(loop)});
 
 // tabs
-const tabs=[['t-news','news'],['t-simple','simple'],['t-movies','movies'],['t-feedfix','feedfix']];
+const tabs=[['t-news','news'],['t-simple','simple'],['t-movies','movies'],['t-feedfix','feedfix'],['t-onestep','onestep']];
 function show(id){
  tabs.forEach(([t,p])=>{const on=p===id;$(t).setAttribute('aria-selected',on);$(p).hidden=!on});
  $('rail').hidden=id!=='news';
@@ -1071,6 +1363,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#news',F.filter(f=>f.h||f.
 onScroll();setActive(0);
 {const h=location.hash.slice(1);if(h&&h!=='news'&&tabs.some(([,p])=>p===h))show(h)}
 if(running)requestAnimationFrame(loop);else{for(let k=0;k<3;k++)curPal[k]=target[k].slice();draw(0)}
+window.happyFeed={get active(){return active},get secs(){return secs},get order(){return ORDER},go,get day(){return day},get hidden(){return feed.hidden},feed,tap};
 
 const SIMPLE=[
 {id:'ai-jobs',g:'Tech',t:'AI taking jobs',k:'ai jobs job work career replace automation robots chatgpt claude unemployment',h:'AI will change jobs. It will not erase work.',l:['New tools changed jobs before: tractors, computers, the internet. Each time, new kinds of work appeared.','Today AI is best at parts of a job, like drafts and sorting. People still decide, check and care.','People who learn to use AI as a helper are in a stronger spot.'],a:'Try one AI tool on one boring task this week. See what it can and cannot do.'},
@@ -1169,5 +1462,358 @@ form.addEventListener('submit',e=>{
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- SND START: feed sound, auto-scroll, spark game (18 Dec 2026). Songs made with Gemini (Lyria 3.5). Audio in audio/. -->
+<style>
+.snd-sun{position:fixed;left:0;top:0;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;pointer-events:none;z-index:1;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,214,140,.55),rgba(255,183,3,.18) 38%,rgba(255,183,3,0) 68%);opacity:0;transform:translate3d(var(--sx,50vw),var(--sy,50vh),0) scale(var(--ss,1));will-change:transform,opacity}
+#sndGame{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.snd-mp{--dk:0;position:fixed;z-index:11;left:max(16px,3vw);bottom:max(16px,calc(env(safe-area-inset-bottom) + 10px));display:flex;align-items:center;gap:4px;padding:6px 8px 6px 6px;border-radius:34px;background:var(--pan);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 18px 50px -24px rgba(0,0,0,.55);color:var(--fg);font-family:var(--ft),system-ui,sans-serif;transition:padding .45s cubic-bezier(.2,.8,.2,1),gap .45s}
+.snd-mp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.snd-disc{position:relative;width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:50%}
+.snd-disc .art{width:48px;height:48px;border-radius:50%;background:#2a2530 center/cover no-repeat;transform:scale(calc(1 + var(--b,0)*.07));box-shadow:0 0 0 1.5px rgba(246,243,238,calc(.28 - var(--dk)*.28)),0 0 0 3px rgba(255,183,3,calc(var(--dk)*.9)),0 0 0 4.5px rgba(24,24,27,calc(var(--dk)*.75));transition:filter .4s}
+.snd-disc .art i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 5px,rgba(0,0,0,.18) 5.5px 6.5px,transparent 7px)}
+.snd-mp.on .snd-disc .art{animation:sndSpin 14s linear infinite}
+.snd-mp:not(.on) .snd-disc .art{filter:saturate(.35) brightness(.85)}
+@keyframes sndSpin{to{rotate:360deg}}
+.snd-ring{position:absolute;inset:0;width:56px;height:56px;transform:rotate(-90deg);pointer-events:none}
+.snd-ring circle{fill:none;stroke-width:2.5;stroke-linecap:round}
+.snd-ring .tr{stroke:rgba(127,127,127,.0)}
+.snd-ring .pg{stroke:#FFB703;stroke-dasharray:166;stroke-dashoffset:calc(166 - 166*var(--rp,0));opacity:0;transition:opacity .3s}
+.snd-mp.auto .snd-ring .pg{opacity:1}
+.snd-txt{display:grid;gap:1px;text-align:left;padding:0 6px 0 4px;max-width:210px;overflow:hidden;transition:max-width .45s cubic-bezier(.2,.8,.2,1),opacity .3s,padding .45s}
+.snd-txt b{font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snd-txt span{font-size:12px;color:var(--fg2);white-space:nowrap}
+.snd-auto{display:flex;align-items:center;gap:7px;height:44px;padding:0 12px!important;border-radius:22px;font-size:14px!important;font-weight:600!important;transition:max-width .45s,opacity .3s,padding .45s;max-width:180px;overflow:hidden;white-space:nowrap}
+.snd-auto svg{width:16px;height:16px;flex:none}
+.snd-auto:hover,.snd-txt:hover b{text-decoration:underline;text-underline-offset:3px}
+.snd-mp.mini{gap:0;padding:4px}
+.snd-mp.mini .snd-txt,.snd-mp.mini .snd-auto{max-width:0;opacity:0;padding:0!important}
+.snd-tip{position:fixed;z-index:11;left:max(16px,3vw);bottom:calc(max(16px,calc(env(safe-area-inset-bottom) + 10px)) + 78px);max-width:290px;padding:12px 14px;border-radius:14px;background:var(--fg);color:var(--inv);font:600 14px/1.35 var(--ft),system-ui,sans-serif;box-shadow:0 18px 40px -20px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;animation:sndUp .5s cubic-bezier(.2,.8,.2,1)}
+.snd-tip button{font:inherit;border:0;background:none;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;white-space:nowrap}
+.snd-tip .x{text-decoration:none;opacity:.6;font-size:18px;line-height:1}
+@keyframes sndUp{from{opacity:0;transform:translateY(10px)}}
+.snd-sheet{position:fixed;z-index:13;left:max(16px,3vw);bottom:calc(max(16px,calc(env(safe-area-inset-bottom) + 10px)) + 78px);width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 130px);overflow:auto;padding:18px;border-radius:6px;background:#FFFDF9;color:#18181B;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);font-family:var(--ft),system-ui,sans-serif;animation:sndUp .45s cubic-bezier(.2,.8,.2,1);scrollbar-width:none}
+.snd-sheet h2{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.snd-sheet .hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid #18181B}
+.snd-sheet .hd button,.snd-sheet .ft button{font:600 14px var(--ft),system-ui,sans-serif;border:0;background:none;color:#18181B;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.snd-t{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0;position:relative}
+.snd-t img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px;background:#eee7dc;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.snd-t:hover img{transform:scale(1.02)}
+.snd-t b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em;margin-top:8px}
+.snd-t small{display:block;font-size:12.5px;line-height:1.35;color:#52525B;margin-top:2px}
+.snd-t[aria-pressed=true] img{outline:2.5px solid #FFB703;outline-offset:3px}
+.snd-t[aria-pressed=true] b::after{content:" · playing";font-weight:600;color:#B45309}
+.snd-t.ld b::after{content:" · loading";font-weight:600;color:#71717A}
+.snd-hero{display:grid!important;grid-template-columns:104px 1fr;gap:14px;align-items:center;padding:14px 0!important;border-bottom:1px solid #18181B}
+.snd-hero img{width:104px}
+.snd-hero b{margin-top:2px;font-size:18px}
+.snd-hero em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B45309}
+.snd-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:14px 0;border-bottom:1px solid #18181B}
+.snd-sheet .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;font-size:13.5px;color:#3F3F46}
+.snd-lyr{--dk:0;position:fixed;z-index:8;left:50%;top:var(--lt,64px);transform:translateX(-50%);width:min(680px,calc(100vw - 2*max(16px,3vw) - 340px));min-width:300px;padding:12px 24px 34px;text-align:center;pointer-events:none;font-family:var(--fd),system-ui,sans-serif}
+.snd-lyr p{margin:0;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 1px 2px rgba(8,10,20,calc(.5*(1 - var(--dk)))),0 2px 22px rgba(8,10,20,calc(.7*(1 - var(--dk)))),0 0 16px rgba(255,253,249,calc(.95*var(--dk))),0 0 4px rgba(255,253,249,var(--dk))}
+.snd-lyr .cur{font-size:clamp(21px,2.6vw,32px);line-height:1.12;font-weight:800;color:rgb(calc(246 - 222*var(--dk)),calc(243 - 219*var(--dk)),calc(238 - 211*var(--dk)))}
+.snd-lyr .nxt{font-size:clamp(14px,1.4vw,17px);font-weight:600;margin-top:8px;opacity:.5;color:rgb(calc(246 - 222*var(--dk)),calc(243 - 219*var(--dk)),calc(238 - 211*var(--dk)))}
+.snd-lyr .cur.in{animation:sndLine .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes sndLine{from{opacity:0;transform:translateY(14px)}}
+.snd-lyr button{pointer-events:auto;margin-top:10px;font:700 13.5px var(--ft),system-ui,sans-serif;border:0;border-radius:4px;padding:8px 12px;background:#FFB703;color:#18181B;cursor:pointer}
+.gc-wait::after{content:"Tap to open";position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font:700 14px var(--ft),system-ui,sans-serif;color:var(--fg);text-shadow:var(--tsh);animation:sndUp .5s}
+.snd-end{margin:0;font-size:15px;font-weight:600}
+@media(max-width:700px){
+ .snd-mp{left:auto;right:12px;bottom:max(12px,calc(env(safe-area-inset-bottom) + 8px))}
+ .snd-txt{display:none}
+ .snd-auto{padding:0 10px!important}
+ .snd-sheet{left:12px;right:12px;width:auto;bottom:0;border-radius:10px 10px 0 0;max-height:82vh;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ .snd-tip{left:12px;right:12px;max-width:none;bottom:calc(max(12px,calc(env(safe-area-inset-bottom) + 8px)) + 72px)}
+ .snd-lyr{width:calc(100vw - 24px);min-width:0;padding:10px 14px 26px}
+ #sndAutoTxt{display:none}
+ .snd-mp{padding:4px;gap:2px}
+ .snd-auto{width:40px;height:40px;justify-content:center;padding:0!important}
+}
+@media(prefers-reduced-motion:reduce){.snd-mp.on .snd-disc .art{animation:none}}
+</style>
+
+<div class="snd-sun" id="sndSun" aria-hidden="true"></div>
+<canvas id="sndGame" aria-hidden="true"></canvas>
+<div class="snd-lyr" id="sndLyr" aria-live="polite" hidden><p class="cur" id="sndCur"></p><p class="nxt" id="sndNxt"></p><button type="button" id="sndFollow" hidden>Follow the song</button></div>
+<div class="snd-tip" id="sndTip" role="status" hidden></div>
+<div class="snd-sheet" id="sndSheet" role="dialog" aria-label="Sound" hidden></div>
+<div class="snd-mp" id="sndMp" role="group" aria-label="Sound and auto-scroll">
+ <button type="button" class="snd-disc" id="sndDisc" aria-haspopup="dialog" aria-expanded="false" aria-label="Choose a sound"><span class="art" id="sndArt"><i></i></span><svg class="snd-ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="tr" cx="28" cy="28" r="26.4"/><circle class="pg" cx="28" cy="28" r="26.4"/></svg></button>
+ <button type="button" class="snd-txt" id="sndTxt" aria-label="Choose a sound"><b id="sndName">Sound off</b><span id="sndMeta">Tap for music</span></button>
+ <button type="button" class="snd-auto" id="sndAuto" aria-pressed="false"><svg id="sndAutoIco" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span id="sndAutoTxt">Auto-scroll</span></button>
+</div>
+<script>
+{
+const H=window.happyFeed;
+if(H){
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide=()=>innerWidth>=1000;
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('happy.'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('happy.'+k,JSON.stringify(v))}catch(e){}}};
+const A='audio/';
+// Songs made with Gemini (Lyria 3.5). Background tracks loop; only the week song changes each week.
+const TR={
+ energy:{n:'Energy',t:'Seven AM Sunlight',d:'Bright indie-pop. Keeps you moving.',f:'energy.mp3',c:'cover-energy.jpg'},
+ nature:{n:'Nature',t:'First Light on the Creek',d:'Birdsong, a creek, soft marimba.',f:'nature.mp3',c:'cover-nature.jpg'},
+ fun:{n:'Fun',t:'Apricot Morning',d:'Bouncy funk for the jokes.',f:'fun.mp3',c:'cover-fun.jpg'},
+ calm:{n:'Calm',t:'The First Unread Page',d:'Soft piano. Slow and warm.',f:'calm.mp3',c:'cover-calm.jpg'},
+ rap:{n:"This week's song",t:'Sun Breaking Through',d:"A rap about this week's stories. The feed follows the song.",f:'week-rap.mp3',c:'cover-rap.jpg',dur:'2:11'}
+};
+// Week song lyric cues: [start sec, line, card it belongs to]. Times from the song's own timed lyrics.
+const LINES=[[0.0,"Phones up, fog out, sun on the rise","intro"],[5.05,"This is Happy, here's the good week, open your eyes",null],[10.1,"Eighty-four million came out to give","num"],[12.62,"Volunteers high, that's a way to live",null],[15.15,"Klamath River, four dams came down","Salmon"],[17.68,"Salmon swim home to their old hometown",null],[20.2,"Kangaroo free from a pet trade cage","Roam"],[22.73,"Fourteen hundred acres, brand new page",null],[25.25,"An inventor with hearing loss had a plan","Hear"],[27.77,"Subtitles for real life, right there in your hand",null],[30.3,"Good things happening, turn it up loud",null],[35.35,"Sun breaking through every grey cloud",null],[40.4,"Scroll with me, scroll with me, feel that heat",null],[45.45,"This is the good news, this is the good week",null],[50.5,"Elders as holograms, wisdom stays strong","Elders"],[53.02,"Kids still hear the language and the old songs",null],[55.55,"Mexico voted, not one said no","Sentient"],[58.08,"Animals can feel, now the law says so",null],[60.6,"Roads keep getting safer, a record low","Safer"],[63.12,"Shelter pets feasting at the Pawsgiving show","Feast"],[65.65,"Hopi kids at lunch eat their ancestors' food","Lunch"],[68.17,"Women plant the Andes, and the springs renewed","Trees"],[70.7,"Good things happening, turn it up loud",null],[75.78,"Sun breaking through every grey cloud",null],[80.85,"Scroll with me, scroll with me, feel that heat",null],[85.92,"This is the good news, this is the good week",null],[91.0,"A vending machine that gives help for free","Help"],[96.05,"The Avengers speak Lakota, saving history","Lakota"],[101.1,"Tickle a rat and it laughs, that's science, so sweet","gold"],[106.15,"You made it to daylight, that's the good week","end"],[111.2,"Good things happening, turn it up loud",null],[116.25,"Sun breaking through every grey cloud",null],[121.3,"Scroll with me, scroll with me, feel that heat",null],[126.35,"This is the good news, this is the good week",null]];
+const BG=['energy','nature','fun','calm'];
+const mp=$('sndMp'),art=$('sndArt'),sheet=$('sndSheet'),tip=$('sndTip'),lyr=$('sndLyr'),cv=$('sndGame'),sunEl=$('sndSun');
+let mode='off',ctx=null,master,lp,an,anBuf,chorusGain,src=null,srcGain=null,bufs={},rapT0=0,follow=false,lineIx=-1,duck=false;
+let bass=0,bassAvg=0,lastBeat=0,flare=0;
+const setArt=k=>{art.style.backgroundImage=`url("${A}${TR[k||'rap'].c}")`};
+setArt(store.get('sndLast','rap'));
+
+// ---------- audio ----------
+function ensureCtx(){
+ if(ctx)return;
+ const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC();
+ master=ctx.createGain();master.gain.value=0;
+ lp=ctx.createBiquadFilter();lp.type='lowpass';lp.Q.value=.6;lp.frequency.value=20000;
+ an=ctx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.6;anBuf=new Uint8Array(an.frequencyBinCount);
+ chorusGain=ctx.createGain();chorusGain.gain.value=0;
+ lp.connect(master);master.connect(an);an.connect(ctx.destination);chorusGain.connect(lp);
+}
+async function load(k){
+ if(bufs[k])return bufs[k];
+ const r=await fetch(A+TR[k].f);if(!r.ok)throw new Error('load');
+ const ab=await r.arrayBuffer();
+ bufs[k]=await new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej));return bufs[k];
+}
+function stopSrc(fade){
+ if(!src)return;const s=src,g=srcGain;src=null;srcGain=null;
+ try{g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,fade/4);s.stop(ctx.currentTime+fade+.05)}catch(e){}
+}
+async function play(k){
+ ensureCtx();if(ctx.state==='suspended')await ctx.resume();
+ const tile=sheet.querySelector(`[data-k="${k}"]`);tile&&tile.classList.add('ld');
+ let b;try{b=await load(k)}catch(e){tile&&tile.classList.remove('ld');tipMsg('Could not load this sound here.');return}
+ tile&&tile.classList.remove('ld');
+ stopSrc(.8);
+ const s=ctx.createBufferSource();s.buffer=b;s.loop=k!=='rap';
+ const g=ctx.createGain();g.gain.value=0;s.connect(g);g.connect(lp);
+ g.gain.setTargetAtTime(1,ctx.currentTime,.25);
+ master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(duck?0:.9,ctx.currentTime,.2);
+ s.start();src=s;srcGain=g;mode=k;store.set('sndLast',k);
+ if(k==='rap'){rapT0=ctx.currentTime;lineIx=-1;follow=true;lyr.hidden=false;$('sndFollow').hidden=true;if(H.active>1)H.go(0);
+  s.onended=()=>{if(src===s){src=null;setMode('off',true)}}}
+ else{lyr.hidden=true;follow=false}
+ chorusOn();ui();
+}
+function setMode(k,fromEnd){
+ if(k==='off'){stopSrc(fromEnd?.1:.6);mode='off';lyr.hidden=true;follow=false;if(chorusSrc){try{chorusSrc.stop()}catch(e){}chorusSrc=null}ui();return}
+ play(k);
+}
+// dawn chorus: every 5 sparks layers soft birdsong (the Nature track) under the music
+let chorusSrc=null;
+async function chorusOn(){
+ if(!ctx)return;const lvl=Math.min(.32,Math.floor(sparks.n/5)*.07);
+ const want=lvl>0&&mode!=='off'&&mode!=='rap'&&mode!=='nature';
+ if(want&&!chorusSrc){try{const b=await load('nature');if(chorusSrc||mode==='off')return;chorusSrc=ctx.createBufferSource();chorusSrc.buffer=b;chorusSrc.loop=true;chorusSrc.connect(chorusGain);chorusSrc.start(0,Math.random()*60)}catch(e){}}
+ chorusGain.gain.setTargetAtTime(want?lvl:0,ctx.currentTime,1.2);
+}
+function blip(freq,t=.35,vol=.12,type='sine'){
+ if(!ctx||mode==='off')return;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(vol,ctx.currentTime+.008);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t);
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+t+.05);
+}
+function hush(){if(!ctx||!srcGain)return;const n=ctx.currentTime;srcGain.gain.cancelScheduledValues(n);srcGain.gain.setTargetAtTime(.6,n,.05);srcGain.gain.setTargetAtTime(1,n+1.5,.3)}
+function chime(){hush();[784,1175,1568].forEach((f,i)=>setTimeout(()=>blip(f,2.2-i*.4,.09-i*.02),i*90))}
+function chord(){[262,330,392,523].forEach((f,i)=>setTimeout(()=>blip(f,3.2,.05,'triangle'),i*120))}
+function setDuck(v){
+ if(duck===v||!ctx)return;duck=v;
+ if(v){master.gain.setTargetAtTime(0,ctx.currentTime,.15);setTimeout(()=>{if(duck)ctx.suspend()},500)}
+ else{ctx.resume().then(()=>{if(mode!=='off')master.gain.setTargetAtTime(.9,ctx.currentTime,.3)})}
+}
+
+// ---------- UI ----------
+function ui(){
+ const on=mode!=='off';mp.classList.toggle('on',on);
+ if(on)setArt(mode);
+ $('sndName').textContent=on?TR[mode].n:'Sound off';
+ $('sndMeta').textContent=on?TR[mode].t:'Tap for music';
+ $('sndDisc').setAttribute('aria-label',on?`Sound: ${TR[mode].n}. Change sound`:'Choose a sound');
+ sheet.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===mode));
+ const g=sheet.querySelector('[data-game]');if(g)g.textContent=game?'On':'Off';
+ autoUI();
+}
+function tile(k,hero){const t=TR[k];return hero
+ ?`<button type="button" class="snd-t snd-hero" data-k="${k}" aria-pressed="false"><img alt="" src="${A}${t.c}"><span><em>This week's song · ${t.dur}</em><b>${t.t}</b><small>${t.d}</small></span></button>`
+ :`<button type="button" class="snd-t" data-k="${k}" aria-pressed="false"><img alt="" src="${A}${t.c}"><b>${t.n}</b><small>${t.d}</small></button>`}
+function openSheet(){
+ if(!sheet.innerHTML)sheet.innerHTML=`<div class="hd"><h2>Sound</h2><button type="button" data-off>Sound off</button></div>${tile('rap',1)}<div class="snd-grid">${BG.map(k=>tile(k)).join('')}</div><div class="ft"><span>Sparks game on the sides</span><button type="button" data-game>On</button></div>`;
+ sheet.hidden=false;$('sndDisc').setAttribute('aria-expanded','true');hideTip();ui();
+ setTimeout(()=>sheet.querySelector('[aria-pressed=true]')?.focus()||sheet.querySelector('button')?.focus(),30);
+}
+function closeSheet(){sheet.hidden=true;$('sndDisc').setAttribute('aria-expanded','false')}
+$('sndDisc').addEventListener('click',()=>sheet.hidden?openSheet():closeSheet());
+$('sndTxt').addEventListener('click',()=>sheet.hidden?openSheet():closeSheet());
+sheet.addEventListener('click',e=>{
+ const t=e.target.closest('[data-k]');if(t){const k=t.dataset.k;if(k===mode&&k!=='rap')setMode('off');else{setMode(k);if(k==='rap')closeSheet()}return}
+ if(e.target.closest('[data-off]')){setMode('off');closeSheet();return}
+ if(e.target.closest('[data-game]')){game=!game;store.set('sndGame',game);ui()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden){closeSheet();$('sndDisc').focus()}});
+document.addEventListener('pointerdown',e=>{if(!sheet.hidden&&!e.target.closest('#sndSheet,#sndMp'))closeSheet()},true);
+let tipT;
+function tipMsg(html,act){tip.innerHTML=html;tip.hidden=false;clearTimeout(tipT);tipT=setTimeout(hideTip,act?9000:3500);
+ tip.querySelector('[data-play]')?.addEventListener('click',()=>{setMode(act);hideTip()});tip.querySelector('.x')?.addEventListener('click',hideTip)}
+function hideTip(){tip.hidden=true}
+// mood check suggests a sound, never plays by itself
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-mood="in"]');if(!b||mode!=='off')return;
+ const v=+b.dataset.v,k=v<=2?'nature':v>=4?'energy':'calm';
+ setTimeout(()=>tipMsg(`<span>${v<=2?'Something gentle?':v>=4?'Keep the good mood going?':'A little background music?'}</span><button type="button" data-play>Play ${TR[k].n}</button><button type="button" class="x" aria-label="No thanks">×</button>`,k),900);
+});
+
+// ---------- auto-scroll ----------
+let auto=false,paused=false,cardT0=0,cardDur=6,cardIx=-1,flipped=false,gcWait=null;
+function words(el){return(el?.querySelector('.col')?.innerText||'').split(/\s+/).filter(Boolean).length}
+function dwell(i){
+ const f=H.order[i],el=H.secs[i];if(!f)return 6;
+ switch(f.k){case'end':return 0;case'clip':return 6;case'breathe':return 12;case'joke':case'smart':return 8.5;case'gold':return 9;case'intro':return 7;case'lifts':return 6;case'guide':return 6}
+ return Math.min(16,Math.max(4.5,words(el)/3.5+2));
+}
+function clickAt(el){const r=el.getBoundingClientRect();el.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}))}
+function startCard(){cardIx=H.active;cardT0=performance.now();cardDur=dwell(cardIx)*1000;flipped=false;clearGc()}
+function clearGc(){if(gcWait){gcWait.classList.remove('gc-wait');gcWait=null}}
+function autoUI(){
+ const following=mode==='rap'&&follow;
+ mp.classList.toggle('auto',auto&&!paused&&!following);
+ $('sndAuto').setAttribute('aria-pressed',auto);
+ $('sndAutoTxt').textContent=following?'Following song':auto?(paused?'Paused':'Auto-scroll'):'Auto-scroll';
+ $('sndAutoIco').innerHTML=auto&&!paused?'<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>':'<path d="M7 4.5v15l13-7.5z"/>';
+}
+function setAuto(v){auto=v;paused=false;if(v){if(H.active>=H.secs.length-1)H.go(0);startCard()}else clearGc();autoUI()}
+$('sndAuto').addEventListener('click',()=>{if(mode==='rap'&&follow){follow=false;$('sndFollow').hidden=false;autoUI();return}if(auto&&paused){paused=false;startCard();autoUI()}else setAuto(!auto)});
+function userTook(){
+ if(mode==='rap'&&follow){follow=false;$('sndFollow').hidden=false;autoUI()}
+ if(auto&&!paused){paused=true;clearGc();autoUI()}
+}
+H.feed.addEventListener('wheel',userTook,{passive:true});
+H.feed.addEventListener('touchstart',userTook,{passive:true});
+H.feed.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')userTook()});
+document.addEventListener('keydown',e=>{if(!H.feed.hidden&&['ArrowDown','ArrowUp','PageDown','PageUp','j','k',' '].includes(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName))userTook()});
+$('sndFollow').addEventListener('click',()=>{follow=true;$('sndFollow').hidden=true;lineIx=-1;autoUI()});
+document.addEventListener('click',e=>{const g=e.target.closest('.gc');if(g&&!g.classList.contains('open'))setTimeout(chime,60)},true);
+
+// ---------- spark game: catch the light ----------
+let game=store.get('sndGame',null);if(game===null)game=wide()&&!reduce;
+const wk=(()=>{const d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-'+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)})();
+let sparks=store.get('sparks',{w:wk,n:0});if(!sparks||sparks.w!==wk)sparks={w:wk,n:0};
+const g2=cv.getContext('2d');let SP=[],FX=[],lastSpawn=0,dpr=1,combo=0,lastCatch=0;
+function size(){dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr}
+size();addEventListener('resize',size);
+function zones(){
+ const W=innerWidth;
+ if(W>=1000){const c=620,l=[24,(W-c)/2-30],r=[(W+c)/2+30,W-90];return[l,r].filter(z=>z[1]-z[0]>70)}
+ return[[4,W*.12],[W*.88,W-4]];
+}
+function spawn(){
+ const zs=zones();if(!zs.length||SP.length>=5)return;const z=zs[Math.random()*zs.length|0];
+ SP.push({x:z[0]+Math.random()*(z[1]-z[0]),y:innerHeight+20,vy:28+Math.random()*30,amp:10+Math.random()*18,ph:Math.random()*6.3,r:5+Math.random()*2.5,b:performance.now()});
+}
+function sunXY(){
+ const W=innerWidth,Hh=innerHeight,asp=W/Hh,d=Math.max(0,Math.min(1,H.day)),sm=d*d*(3-2*d);
+ return[W/2+(asp>1.2?-.55*asp*.5-.08:-.12)*Hh,Hh/2-(-.36+.63*sm)*Hh];
+}
+addEventListener('pointerdown',e=>{
+ if(!game||H.feed.hidden||e.target.closest('#sndMp,#sndSheet,#sndTip,.top,.rail'))return;
+ const hit=SP.findIndex(s=>Math.hypot((s.cx??s.x)-e.clientX,s.y-e.clientY)<28);if(hit<0)return;
+ const s=SP.splice(hit,1)[0];e.stopPropagation();
+ const now=performance.now();combo=now-lastCatch<1600?combo+1:0;lastCatch=now;
+ blip([784,880,988,1175,1319,1568][Math.min(combo,5)],.4,.1);
+ FX.push({x0:s.x,y0:s.y,t0:now});
+ sparks.n++;store.set('sparks',sparks);if(sparks.n%5===0){chorusOn();if(sparks.n===5&&mode!=='off'&&mode!=='rap'&&mode!=='nature')tipMsg('Birdsong joins the music.')}
+ endLine();
+},true);
+function drawSpark(x,y,r,a,t){
+ const g=g2.createRadialGradient(x,y,0,x,y,r*2.6);g.addColorStop(0,`rgba(255,240,200,${a*.8})`);g.addColorStop(.35,`rgba(255,183,3,${a*.32})`);g.addColorStop(1,'rgba(255,183,3,0)');
+ g2.fillStyle=g;g2.beginPath();g2.arc(x,y,r*2.6,0,7);g2.fill();
+ g2.save();g2.translate(x,y);g2.rotate(t*.0008);g2.fillStyle=`rgba(255,252,240,${a})`;g2.beginPath();
+ for(let k=0;k<8;k++){const rr=k%2?r*.32:r*1.15,an=k*Math.PI/4;g2.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}g2.closePath();g2.fill();g2.restore();
+}
+function endLine(){
+ const end=H.secs[H.secs.length-1]?.querySelector('.pan');if(!end)return;let p=end.querySelector('.snd-end');
+ if(!sparks.n){p&&p.remove();return}
+ if(!p){p=document.createElement('p');p.className='snd-end';const b=end.querySelector('[data-top]');end.insertBefore(p,b)}
+ p.textContent=`You caught ${sparks.n} spark${sparks.n===1?'':'s'} of light this week.`;
+}
+endLine();
+
+// ---------- main loop ----------
+let lastActive=-1,scrollT=0,lastY=0;
+H.feed.addEventListener('scroll',()=>{scrollT=performance.now();mp.classList.add('mini')},{passive:true});
+function loop(now){
+ requestAnimationFrame(loop);
+ const d=Math.max(0,Math.min(1,H.day)),dk=Math.max(0,Math.min(1,(d-.55)/.35));
+ mp.style.setProperty('--dk',dk.toFixed(3));lyr.style.setProperty('--dk',dk.toFixed(3));if(!lyr.hidden){const tb=document.querySelector('.top');lyr.style.setProperty('--lt',((tb?tb.getBoundingClientRect().bottom:50)+8)+'px')}
+ if(now-scrollT>900)mp.classList.remove('mini');
+ // audio analysis: smoothed bass drives the sun and the disc
+ let v=0;
+ if(ctx&&mode!=='off'&&!duck){
+  an.getByteFrequencyData(anBuf);for(let k=1;k<6;k++)v+=anBuf[k];v/=5*255;
+  lp.frequency.setTargetAtTime(mode==='rap'?20000:380*Math.pow(20000/380,d),ctx.currentTime,.4);
+  if(v>bassAvg*1.12&&v>.45&&now-lastBeat>900){lastBeat=now;if(game&&!H.feed.hidden&&!reduce)spawn()}
+  bassAvg+=(v-bassAvg)*.02;
+ }
+ bass+=(v-bass)*.12;flare*=.94;
+ mp.style.setProperty('--b',bass.toFixed(3));
+ const [sx,sy]=sunXY(),up=Math.max(0,Math.min(1,(-.36+.63*d*d*(3-2*d)+.22)/.2));
+ sunEl.style.setProperty('--sx',sx+'px');sunEl.style.setProperty('--sy',sy+'px');
+ sunEl.style.setProperty('--ss',(1+bass*.25+flare*.35).toFixed(3));
+ sunEl.style.opacity=H.feed.hidden?0:Math.min(1,(mode!=='off'?bass*.7:0)+flare)*up;
+ // active card changes
+ const a=H.active;
+ if(a!==lastActive){lastActive=a;
+  if(!H.secs[a]?.querySelector('.vframe iframe'))setDuck(false);
+  if(a===H.secs.length-1){endLine();if(mode!=='off'&&mode!=='rap'){chord();if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,2);const m=mode;setTimeout(()=>{if(mode===m)setMode('off')},7000)}}if(auto){auto=false;autoUI()}}
+  if(auto&&!paused)startCard();
+ }
+ // week song: captions + feed follows
+ if(mode==='rap'&&ctx&&src){
+  const t=ctx.currentTime-rapT0;let i=-1;for(let k=0;k<LINES.length;k++){if(LINES[k][0]<=t+.05)i=k;else break}
+  if(i!==lineIx){lineIx=i;const c=$('sndCur');c.textContent=i>=0?LINES[i][1]:'';c.classList.remove('in');void c.offsetWidth;c.classList.add('in');
+   $('sndNxt').textContent=LINES[i+1]?LINES[i+1][1]:'';
+   const key=i>=0&&LINES[i][2];if(key&&follow){const j=H.order.findIndex(f=>f.w===key||f.k===key);if(j>=0&&j!==H.active)H.go(j)}}
+ }
+ lyr.hidden=mode!=='rap'||H.feed.hidden;
+ // auto-scroll timer
+ if(auto&&!paused&&!(mode==='rap'&&follow)&&!H.feed.hidden&&!duck){
+  if(cardIx!==H.active)startCard();
+  const el=H.secs[cardIx],f=H.order[cardIx],e=now-cardT0;
+  mp.style.setProperty('--rp',Math.min(1,e/cardDur).toFixed(3));
+  if(f&&(f.k==='joke'||f.k==='smart')&&!flipped&&e>3200){flipped=true;const fl=el.querySelector('.flip:not(.flipped)');fl&&clickAt(fl)}
+  if(f&&f.k==='gold'){const gc=el.querySelector('.gc');if(gc&&!gc.classList.contains('open')){if(!gcWait){gcWait=gc;gc.classList.add('gc-wait')}if(e>6000){clearGc();clickAt(gc);cardT0=now-3000}else return}else clearGc()}
+  if(cardDur&&e>=cardDur)H.go(cardIx+1);
+ }
+ // sparks
+ g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,innerWidth,innerHeight);
+ if(game&&!H.feed.hidden){
+  if(!reduce&&now-lastSpawn>(mode!=='off'?3200:2600)){lastSpawn=now;spawn()}
+  SP=SP.filter(s=>s.y>-40);
+  for(const s of SP){s.y-=s.vy/60;const x=s.x+Math.sin(now/900+s.ph)*s.amp;s.cx=x;drawSpark(x,s.y,s.r,.9,now)}
+  SP.forEach(s=>{s.x+=0;});
+ }
+ FX=FX.filter(f=>{const k=(now-f.t0)/700;if(k>=1){flare=Math.min(1,flare+.6);return false}
+  const e=1-Math.pow(1-k,3),cx=(f.x0+sx)/2,cy=Math.min(f.y0,sy)-140,x=(1-e)*(1-e)*f.x0+2*(1-e)*e*cx+e*e*sx,y=(1-e)*(1-e)*f.y0+2*(1-e)*e*cy+e*e*sy;
+  drawSpark(x,y,9*(1-k*.6),1-k*.3,now);return true});
+}
+requestAnimationFrame(loop);
+// clips: music pauses while a YouTube clip plays
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.tagName==='IFRAME'&&n.closest('.vframe')){setDuck(true);if(auto&&!paused){paused=true;autoUI()}}}).observe(H.feed,{childList:true,subtree:true});
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(!duck)ctx.resume()});
+ui();
+}
+}
+</script>
+<!-- SND END -->
+
+
+
 </body>
 </html>
