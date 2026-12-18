@@ -2920,6 +2920,56 @@ ui();
 }
 </script>
 <!-- SND END -->
+<!-- CALM START: First Light calm game for overwhelmed moments (18 Dec 2026). Game: calm/index.html. Entry: window.firstLight.open(), #calm, or the "Overwhelmed?" button. Source: happy-web/extras/calm-block.html -->
+<style>
+.fl-btn{border:0;background:none;color:var(--fg2);font:600 15px/1 var(--ft),system-ui,sans-serif;letter-spacing:-.01em;min-height:44px;padding:10px 12px;margin-left:10px;cursor:pointer;display:flex;align-items:center;gap:8px;text-shadow:var(--tsh);transition:color .3s}
+.fl-btn:hover,.fl-btn:focus-visible{color:var(--fg)}
+.fl-btn i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff6e0,#ffb15a 60%,#ff8a3d);box-shadow:0 0 10px 2px rgba(255,170,90,.55);animation:flb 5s ease-in-out infinite}
+@keyframes flb{0%,100%{transform:scale(.8)}40%{transform:scale(1.15)}}
+.fl-btn.m{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:11;margin:0;padding:0 14px;height:44px;border-radius:22px;background:rgba(12,14,22,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:14px;display:none}
+@media(max-width:700px){.top .fl-btn:not(.m){display:none}.fl-btn.m{display:flex}}
+html.fl-open .fl-btn.m{display:none}
+.fl-wrap{position:fixed;inset:0;z-index:60;background:#060814;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.fl-wrap.on{opacity:1;pointer-events:auto}
+.fl-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+html.fl-open,html.fl-open body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.fl-btn i{animation:none}.fl-wrap{transition:none}}
+</style>
+<script>
+{
+const top=document.querySelector('.top');
+const mk=cls=>{const b=document.createElement('button');b.type='button';b.className='fl-btn'+(cls?' '+cls:'');b.innerHTML='<i aria-hidden="true"></i><span>Overwhelmed?</span>';b.setAttribute('aria-label','Feeling overwhelmed? Open the calm game');b.addEventListener('click',()=>open());return b};
+if(top)top.appendChild(mk(''));
+document.body.appendChild(mk('m'));
+let wrap=null,isOpen=false,prevHash='';
+function open(){
+ if(isOpen)return;isOpen=true;
+ wrap=document.createElement('div');wrap.className='fl-wrap';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','First Light, a calm game');
+ const f=document.createElement('iframe');f.src='calm/';f.title='First Light';f.allow='microphone; autoplay';
+ wrap.appendChild(f);document.body.appendChild(wrap);
+ document.documentElement.classList.add('fl-open','mob-hide-bar');
+ dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.classList.add('on')));
+ f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}});
+ if(location.hash!=='#calm'){prevHash=location.hash;history.pushState(null,'','#calm')}
+}
+function close(fromHash){
+ if(!isOpen)return;isOpen=false;
+ const w=wrap;wrap=null;w.classList.remove('on');
+ try{w.querySelector('iframe').contentWindow.postMessage({happy:'calm-pause'},'*')}catch(e){}
+ setTimeout(()=>w.remove(),900);
+ document.documentElement.classList.remove('fl-open','mob-hide-bar');
+ dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}));
+ if(!fromHash&&location.hash==='#calm')history.replaceState(null,'',location.pathname+location.search+(prevHash||''));
+}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.happy==='calm-close')close()});
+addEventListener('hashchange',()=>{if(location.hash==='#calm')open();else if(isOpen)close(true)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close()});
+if(location.hash==='#calm')setTimeout(open,300);
+window.firstLight={open,close,get isOpen(){return isOpen}};
+}
+</script>
+<!-- CALM END -->
 
 
 
@@ -3021,7 +3071,7 @@ const PPL=[[27,'Vincent van Gogh','starts painting'],[31,'J.K. Rowling','first b
 const NOW=[
  {k:'walk',p:'park',t:'Walk 20 minutes somewhere green.',w:'Stress hormone drops most after 20 to 30 minutes outside. Hunter et al., 2019.'},
  {k:'sky',p:'sky',t:'Look at the sky for 2 minutes.',w:'Awe makes your worries feel smaller. Piff et al., 2015.'},
- window.firstLight?{k:'breathe',p:'leaves',t:'Breathe with Sol for 3 minutes.',w:'Slow breathing calms you fast. Opens the First Light game.'}:{k:'breathe0',p:'leaves',t:'Breathe slowly for 1 minute.',w:'In for 4, out for 6. A long breath out calms you fast.'}
+ window.firstLight?{k:'breathe',p:'leaves',t:'Breathe with Ember for 3 minutes.',w:'Slow breathing calms you fast. Opens the First Light game.'}:{k:'breathe0',p:'leaves',t:'Breathe slowly for 1 minute.',w:'In for 4, out for 6. A long breath out calms you fast.'}
 ];
 const ppl=$('lbPpl'),age=$('lbAge'),ao=$('lbAgeO'),cnt=$('lbCnt');
 ppl.innerHTML=PPL.map(([a,n,t])=>`<li data-a="${a}"><b>${a}</b><strong>${n}</strong><span>${t}</span></li>`).join('');
