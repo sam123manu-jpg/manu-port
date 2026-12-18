@@ -1310,9 +1310,9 @@ const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t
 const mx=(a,b,t)=>a.map((v,k)=>v+(b[k]-v)*t);
 let lastPol='';
 function polarity(d){
- const k=sm(.605,.645,d),w=sm(.22,.5,d);
+ const k=d>.72?1:0,w=sm(.22,.5,d);
  const key=k.toFixed(3)+w.toFixed(3);if(key===lastPol)return;lastPol=key;
- const pan=mx(mx([12,14,22,.42],[58,30,26,.46],w),[255,253,249,.94],k);
+ const pan=mx(mx([12,14,22,.66],[52,28,26,.82],w),[255,253,249,.94],k);
  const fg=mx([246,243,238],[20,22,29],k),inv=mx([20,22,29],[250,247,242],k);
  const R=document.documentElement.style,c=a=>a.slice(0,3).map(Math.round).join(',');
  R.setProperty('--pan',`rgba(${c(pan)},${pan[3].toFixed(3)})`);
