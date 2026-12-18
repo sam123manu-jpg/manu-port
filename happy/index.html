@@ -310,17 +310,9 @@ input::placeholder{color:var(--fg2);opacity:.75}
 </div>
 
 <section id="simple" role="tabpanel" aria-labelledby="t-simple" hidden>
- <div class="panel">
-  <span class="lab">Make it simple</span>
-  <h2>Something <em>worrying</em> you?</h2>
-  <p class="lead">Pick a topic or type one. Get a short, calm, plain answer. Facts only.</p>
-  <form id="ask">
-   <input id="topic" name="topic" placeholder="Try: AI, money, war" autocomplete="off" aria-label="Topic">
-   <button class="btn go" id="goBtn" type="submit">Find</button>
-  </form>
-  <p class="breath" id="breath" aria-hidden="true"></p>
-  <div id="answer" aria-live="polite"></div>
-  <div class="groups" id="chips"></div>
+ <div class="m2" id="m2">
+  <div class="m2-pick" id="m2Pick"><p class="m2-lab">Make it simple</p><h2 class="m2-h">What's worrying you?</h2></div>
+  <article class="m2-ans" id="m2Ans" hidden></article>
  </div>
 </section>
 
@@ -1484,103 +1476,891 @@ onScroll();setActive(0);
 if(running)requestAnimationFrame(loop);else{for(let k=0;k<3;k++)curPal[k]=target[k].slice();draw(0)}
 window.happyFeed={get active(){return active},get secs(){return secs},get order(){return ORDER},go,get day(){return day},get hidden(){return feed.hidden},feed,tap};
 
-const SIMPLE=[
-{id:'ai-jobs',g:'Tech',t:'AI taking jobs',k:'ai jobs job work career replace automation robots chatgpt claude unemployment',h:'AI will change jobs. It will not erase work.',l:['New tools changed jobs before: tractors, computers, the internet. Each time, new kinds of work appeared.','Today AI is best at parts of a job, like drafts and sorting. People still decide, check and care.','People who learn to use AI as a helper are in a stronger spot.'],a:'Try one AI tool on one boring task this week. See what it can and cannot do.'},
-{id:'ai-power',g:'Tech',t:'AI getting too powerful',k:'ai superintelligence agi takeover robots control dangerous powerful smarter',h:'AI is a tool. People decide how it is used.',l:['AI does not want things. It works when people switch it on and give it a task.','Companies, researchers and governments test AI models and write safety rules for them.','Real risks exist, and many smart people work on them full time.'],a:'Read one calm explainer from a trusted source, not a scary clip.'},
-{id:'deepfakes',g:'Tech',t:'Fake videos and fake news',k:'deepfake fake video photo misinformation disinformation news real ai image voice',h:'Fakes exist. A few habits catch most of them.',l:['AI can make fake pictures, voices and videos.','Fakes spread fastest when they make us angry or scared.','Trusted news outlets check before they publish. Most fakes fall apart within hours.'],a:'Before you share, wait one minute and look for a second trusted source.'},
-{id:'cyber',g:'Tech',t:'Cyber attacks and hackers',k:'cyber attack hack hacker hacked ransomware security breach virus malware',h:'Defenders block attacks every day. You can block most of the rest.',l:['Security teams stop huge numbers of attacks you never hear about.','Most attacks on normal people are simple tricks, not movie-style hacking.','Two-step login blocks most attempts to break into an account.'],a:'Turn on two-step login for your email today.'},
-{id:'outage',g:'Tech',t:'A big internet outage',k:'outage internet down cloud aws server offline crash broke whatsapp instagram',h:'Big outages are rare, short and get fixed.',l:['The internet is built from many separate networks. When one breaks, others keep running.','Most big outages come from a bad update or a setting, not an attack.','Engineers usually fix them within hours, then write up what went wrong.'],a:'Save a few key phone numbers on paper, just in case.'},
-{id:'identity',g:'Tech',t:'Scams and identity theft',k:'scam scams identity theft fraud phishing stolen bank card text call fake',h:'Scams follow a pattern. Once you know it, you can spot it.',l:['Scams try to rush you: act now, pay now, or something bad will happen.','Real banks do not ask for your codes or passwords.','Banks can often stop or reverse fraud when you report it fast.'],a:'If unsure, hang up and call the number on the real website.'},
-{id:'blackout',g:'Tech',t:'Power blackouts',k:'blackout power cut outage electricity grid lights out energy',h:'Most blackouts are short and local.',l:['Power networks are built with backups, so one fault rarely takes down everything.','Crews are trained and ready, and most power comes back within hours.','A little planning makes a blackout just an annoying evening.'],a:'Keep a torch, a charged power bank and some water at home.'},
-{id:'ww3',g:'World',t:'World War 3',k:'war ww3 world war three conflict russia china invasion army military',h:'Wars in the news feel close. Leaders work hard to stop them spreading.',l:['A war in one place does not mean a world war is coming.','Diplomats, alliances and trade give countries strong reasons to avoid a big war.','News shows fighting minute by minute, which makes it feel bigger and nearer.'],a:'Check the news once a day, not every hour.'},
-{id:'nuclear',g:'World',t:'Nuclear weapons',k:'nuclear nukes atomic bomb missile weapons radiation',h:'Nuclear weapons have not been used in war for more than 80 years.',l:['The last use in war was in 1945.','Countries know using them would hurt themselves too. That keeps them unused.','Hotlines, treaties and inspectors help stop mistakes.'],a:'Notice when a headline is guessing. "Could" is not "will".'},
-{id:'politics',g:'World',t:'Politics and corruption',k:'politics politicians government corrupt corruption president leaders democracy officials',h:'One person cannot change everything. Systems push back.',l:['Courts, a free press, elections and local governments all act as checks.','Most daily life is run by local services that keep working whoever is in charge.','Politics coverage is built to keep you watching, so it often sounds worse than daily life.'],a:'Mute political news for one day and see how you feel.'},
-{id:'elections',g:'World',t:'Elections',k:'election elections vote voting results candidate polls',h:'After an election, change is slow and life goes on.',l:['Big changes need laws, budgets and courts. That takes time.','Your daily life, friends and work stay the same the next morning.','Constant poll news changes nothing about the result.'],a:'Vote if you can. Then check the result once, not all night.'},
-{id:'doom',g:'World',t:'The news feels like doom',k:'doom news bad world ending everything terrible doomscroll hopeless future',h:'News shows what went wrong today. It skips what slowly got better.',l:['A plane crash is news. The thousands of safe flights each day are not.','Over the long run, extreme poverty and child deaths have fallen a lot around the world.','Feeling bad after news is normal. It does not mean the world is ending.'],a:'For every bad story you read, find one good one. Start here.'},
-{id:'economy',g:'Money',t:'Recession and the economy',k:'economy recession inflation prices crash depression cost living',h:'Recessions happen. They also end.',l:['Economies go up and down. A slow year is part of the normal cycle.','Most recessions since 1945 lasted about a year or less.','Governments and central banks have tools to soften them.'],a:'Start a small emergency fund. Even a little helps you sleep.'},
-{id:'bills',g:'Money',t:'Paying the bills',k:'bills money rent debt pay afford expensive cost budget broke',h:'You are not alone. Money stress is one of the most common worries.',l:['In a 2026 US poll, 62% of adults said paying bills made them anxious.','Small changes add up: one cancelled subscription can save hundreds a year.','Free money advice services exist in most countries.'],a:'Write down your 3 biggest bills. See if one can be cut or moved.'},
-{id:'market',g:'Money',t:'Stock market drops',k:'stock market stocks crash shares investments pension retirement savings drop bitcoin crypto',h:'Markets drop sometimes. History shows they recover.',l:['Drops are normal. They happen every few years.','The US market has recovered from every big crash so far, sometimes after a few years.','Checking every day makes normal ups and downs feel scary. This is not money advice.'],a:'Check your savings once a month, not every day.'},
-{id:'layoffs',g:'Money',t:'Losing my job',k:'layoff layoffs fired job loss unemployed redundancy lose',h:'Losing a job is hard. Most people find work again.',l:['Layoffs are usually about company money, not about you.','Your skills, friends and past work go with you.','Many people say a job change later led to something better.'],a:'Update your CV this week, even if things feel fine.'},
-{id:'pandemic',g:'Health',t:'Another pandemic',k:'pandemic virus covid outbreak disease spread lockdown epidemic',h:'The world is much better at spotting and stopping new viruses.',l:['Scientists can read a new virus\'s genes within days.','Vaccines for COVID were made in less than a year. The tools are now ready for the next one.','Health agencies watch for new outbreaks all the time.'],a:'Wash your hands. It is simple and it works.'},
-{id:'birdflu',g:'Health',t:'Bird flu',k:'bird flu h5n1 avian influenza chickens cows',h:'Bird flu mostly affects birds. Human cases are rare.',l:['Most human cases came from close contact with sick animals.','Health agencies track it closely and say the risk to the public is low.','Cooking chicken and eggs well keeps food safe.'],a:'Get updates from your national health agency, not social media.'},
-{id:'lovedone',g:'Health',t:'Someone I love getting ill',k:'family parent mum dad love loved one sick ill illness die death',h:'This is one of the most human worries there is.',l:['In a 2026 US survey, about half of adults named it as a top fear.','Medicine finds many illnesses earlier now, when they are easier to treat.','Time together matters more than worrying about the future.'],a:'Call or message someone you love today.'},
-{id:'health',g:'Health',t:'My own health',k:'health symptoms cancer disease doctor sick body pain google',h:'Searching symptoms online often scares more than it helps.',l:['Search results show the rarest, worst cases first.','Most symptoms have simple, common causes.','A doctor can check what a search engine cannot.'],a:'If something worries you, book a check-up instead of searching.'},
-{id:'kids-screens',g:'Health',t:'Kids and social media',k:'kids children teens social media phones screens tiktok instagram',h:'Screens are not all bad. Balance is what matters.',l:['Problems grow when screens push out sleep, play and time with people.','Talking openly works better than strict bans alone.','Small house rules help, like no phones at dinner.'],a:'Try one phone-free hour at home tonight.'},
-{id:'superbugs',g:'Health',t:'Superbugs',k:'superbug superbugs antibiotics resistance bacteria infection',h:'Superbugs are real. So is the work against them.',l:['Some germs have learned to resist old medicines.','Scientists are working on new antibiotics and new kinds of treatment.','Using antibiotics only when needed slows the problem down.'],a:'Take antibiotics exactly as your doctor says, to the end.'},
-{id:'crime',g:'Safety',t:'Crime',k:'crime safe safety robbery violence neighbourhood stealing theft',h:'Crime makes the news because it is unusual.',l:['In the US and many other countries, violent crime is far below its 1990s peak.','Local news shows crime from a wide area, so it feels close.','Strong communities are one of the best protections.'],a:'Say hello to one neighbour this week.'},
-{id:'shootings',g:'Safety',t:'Mass shootings',k:'shooting shootings gun guns mass school attack',h:'These events are terrible, and still rare for any one person.',l:['Wall-to-wall coverage makes them feel more common than they are.','Schools and police train for them, and many attacks are stopped early.','It is okay to step away from the coverage.'],a:'Turn off breaking-news alerts for a day.'},
-{id:'terror',g:'Safety',t:'Terror attacks',k:'terror terrorism terrorist attack bomb',h:'Terror attacks aim to scare. Daily risk stays very low.',l:['Everyday things like cars carry far more risk than terror.','Police and security services stop many plots you never hear about.','Living your normal life is the strongest answer.'],a:'Keep your plans. Go to the concert.'},
-{id:'flying',g:'Safety',t:'Flying',k:'flying fly plane planes crash airplane flight turbulence airport',h:'Flying is one of the safest ways to travel.',l:['Commercial flights carry millions of people safely every day.','Every crash is studied, and the lessons make all planes safer.','Turbulence feels scary, but planes are built to handle it.'],a:'Keep your seatbelt on when seated. Then relax.'},
-{id:'climate',g:'Nature',t:'Climate change',k:'climate change global warming heat carbon environment planet emissions',h:'Climate change is real. So is the progress.',l:['Solar and wind are now among the cheapest new electricity in many countries.','Electric cars and heat pumps are growing fast.','Every bit of warming avoided matters. It is not all or nothing.'],a:'Pick one small change you like, such as a meat-free day.'},
-{id:'weather',g:'Nature',t:'Extreme weather',k:'weather storm storms hurricane flood floods wildfire fire heatwave earthquake disaster',h:'Warnings have never been better.',l:['Forecasts today are far more accurate than 30 years ago.','Early warnings give people time to get safe.','Deaths from natural disasters have fallen a lot over the last 100 years.'],a:'Turn on weather alerts on your phone.'},
-{id:'solar',g:'Nature',t:'Solar storms',k:'solar storm sun flare geomagnetic space weather',h:'Solar storms are watched closely, and give warning.',l:['Space weather forecasters watch the sun every day.','A big storm takes a day or more to reach Earth, so power companies can prepare.','The best-known side effect is a beautiful aurora.'],a:'Sign up for aurora alerts. You might see the northern lights.'},
-{id:'asteroid',g:'Nature',t:'Asteroids hitting Earth',k:'asteroid asteroids meteor comet impact space hit earth',h:'No known asteroid is a real threat for at least 100 years.',l:['Astronomers track tens of thousands of space rocks near Earth.','NASA says no known asteroid poses a significant risk for the next 100 years.','In 2022 NASA\'s DART spacecraft changed an asteroid\'s path on purpose. Defence works.'],a:'Look up at the night sky this week, just for fun.'}
-];
-
-// make it simple (pre-written answers, AI only as fallback in the preview)
-const chipBox=$('chips'),topicIn=$('topic'),form=$('ask'),btn=$('goBtn'),ans=$('answer'),breath=$('breath');
-const GROUPS=[...new Set(SIMPLE.map(x=>x.g))];
-chipBox.innerHTML=GROUPS.map(g=>`<div class="grp"><b>${g==='Nature'?'Nature and space':esc(g)}</b><div class="chips">${SIMPLE.filter(x=>x.g===g).map(x=>`<button type="button" data-id="${x.id}" aria-pressed="false">${esc(x.t)}</button>`).join('')}</div></div>`).join('');
-const chipBtns=[...chipBox.querySelectorAll('button')];
-function norm(t){return t.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>1)}
-function find(q){
- const qs=norm(q);if(!qs.length)return[];
- return SIMPLE.map(x=>{const keys=norm(x.k+' '+x.t);let sc=0;
-  qs.forEach(w=>{if(keys.includes(w))sc+=3;else if(w.length>3&&keys.some(k=>k.startsWith(w)||w.startsWith(k)&&k.length>3))sc+=1});
-  return[sc,x]}).filter(r=>r[0]>0).sort((m,n)=>n[0]-m[0]).map(r=>r[1]);
-}
-function mark(id,hits){
- chipBtns.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false');b.classList.toggle('hit',!!hits&&hits.includes(b.dataset.id))});
- chipBox.classList.toggle('dim',!!hits&&hits.length>0);
-}
-function tapAt(b,e){if(typeof tap!=='function')return;const r=b.getBoundingClientRect();tap(b,e&&e.clientX?e:{clientX:r.left+r.width/2,clientY:r.top+r.height/2})}
-function showTopic(x,from,e){
- mark(x.id);
- ans.classList.remove('on');void ans.offsetWidth;ans.classList.add('on');
- ans.innerHTML=`<h3>${esc(x.h)}</h3><ol>${x.l.map((t,i)=>`<li style="--i:${i}"><span>${esc(t)}</span></li>`).join('')}</ol><div class="act"><b>What you can do</b> ${esc(x.a)}</div><div class="meta"><span>Facts checked Dec 2026</span><button type="button" data-more>Pick another topic</button></div>`;
- if(from)tapAt(from,e);
- ans.scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-chipBox.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const x=SIMPLE.find(s=>s.id===b.dataset.id);topicIn.value=x.t;showTopic(x,b,e)});
-ans.addEventListener('click',e=>{
- if(e.target.closest('[data-more]')){chipBox.scrollIntoView({behavior:'smooth',block:'start'});return}
- const p=e.target.closest('[data-pick]');if(p){const x=SIMPLE.find(s=>s.id===p.dataset.pick);showTopic(x,p,e);return}
- if(e.target.closest('[data-ai]'))askAI(topicIn.value.trim());
-});
-let sample=null;
-window.claude?.use?.('sample').then(s=>{sample=s}).catch(()=>{});
-const rules=`You explain a topic that worries someone. Rules:
-- Calm, kind, plain words. Short sentences. A 12-year-old must understand.
-- Facts only. Do not hide real risks. Do not make it sound scary either.
-- Maximum 5 short sentences, then one line that starts "What you can do:" with one small, real action.
-- No headings, no lists, no markdown.
-Topic: `;
-function showAI(text){
- const k=text.indexOf('What you can do:'),main=k<0?text:text.slice(0,k),act=k<0?'':text.slice(k+16);
- ans.innerHTML=`<p>${esc(main.trim())}</p>`+(act.trim()?`<div class="act"><b>What you can do</b> ${esc(act.trim())}</div>`:'')+`<div class="meta"><span>Written by AI just now</span></div>`;
-}
-async function askAI(q){
- if(!sample||!q)return;
- btn.disabled=true;ans.innerHTML='<p>Thinking...</p>';
- let inhale=true;breath.textContent='Breathe in...';
- const bt=setInterval(()=>{inhale=!inhale;breath.textContent=inhale?'Breathe in...':'Breathe out...'},3000);
- try{const r=await sample(rules+q,{modelTier:'quick',onText:({text})=>showAI(text)});showAI(r.text)}
- catch(err){ans.innerHTML=`<p>${err&&err.code==='rate_limited'?'Too many questions right now. Try again in a minute.':'Could not get an answer. Pick a topic below instead.'}</p>`}
- finally{btn.disabled=false;clearInterval(bt);breath.textContent=''}
-}
-form.addEventListener('submit',e=>{
- e.preventDefault();
- const q=topicIn.value.trim();if(!q)return;
- const hits=find(q);
- if(hits.length){showTopic(hits[0],btn);if(hits.length>1)mark(hits[0].id,hits.slice(0,4).map(x=>x.id));return}
- mark(null,[]);
- ans.classList.remove('on');void ans.offsetWidth;ans.classList.add('on');
- ans.innerHTML=`<h3>Not in our list yet.</h3><p>We add new topics with each update. For now, pick the closest topic below.</p>`+(sample?`<div class="meta"><span></span><button type="button" data-ai>Ask AI instead</button></div>`:'');
- tapAt(btn);
-});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- MIS2 START: Make it simple v4 (colour shutters, night-to-sunrise story) + Sun clock weekly countdown (18 Dec 2026). Source: happy-web/extras/simple-v2/ (block.html, section.html, splice.py). Answers: happy-web/simple-answers.js -->
+<style>
+/* ---------- Make it simple v2 ---------- */
+#simple{display:block;padding:0;overflow-x:hidden;--w:0;--ink:#17181C;--ink2:rgba(23,24,28,.7);--rule:rgba(23,24,28,.14);--slate:#5B6474;--och:#D9890B;--och2:#8F5400;color:var(--ink);font-family:var(--ft),system-ui,sans-serif}
+#simple::before{content:"";position:fixed;left:0;right:0;top:0;height:96px;z-index:2;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,#FFE3B6 calc(var(--w)*100%),#D3DAE4) 50%,color-mix(in srgb,#FFE3B6 calc(var(--w)*100%),#D3DAE4 0%) 100%)}
+@supports not (background:color-mix(in srgb,red 50%,blue)){#simple::before{background:linear-gradient(180deg,#D3DAE4 50%,rgba(211,218,228,0))}}
+html.hd-simple .top{color:#18181B;--fg:#18181B;--fg2:rgba(24,24,27,.74);--tsh:none}
+.m2-sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#D3DAE4 0%,#E3E7ED 55%,#ECEEF1 100%)}
+.m2-sky i{position:absolute;display:block}
+.m2-warm{inset:0;background:linear-gradient(180deg,#FFDFAE 0%,#FFF0D6 42%,#FFF8EE 100%);opacity:calc(var(--w)*1.15)}
+.m2-glow{left:50%;top:-34vmax;width:80vmax;height:60vmax;margin-left:-40vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,90,.75),rgba(255,190,90,0));opacity:calc(var(--w)*1.3 - .15)}
+.m2-fog{width:70vmax;height:28vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0));filter:blur(18px);opacity:calc(.85 - var(--w)*1.2)}
+.m2-fog.f1{left:-20vmax;top:8vh}.m2-fog.f2{right:-25vmax;top:42vh}.m2-fog.f3{left:10vmax;bottom:-10vmax}
+@media(prefers-reduced-motion:no-preference){.m2-fog.f1{animation:m2drift 38s ease-in-out infinite alternate}.m2-fog.f2{animation:m2drift 46s ease-in-out infinite alternate-reverse}.m2-fog.f3{animation:m2drift 52s ease-in-out infinite alternate}}
+@keyframes m2drift{to{transform:translateX(12vmax)}}
+.m2{position:relative;z-index:1;width:min(100%,780px);margin:0 auto;padding:104px 22px 140px}
+.m2 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+.m2 button:focus-visible,.m2 a:focus-visible,.m2 input:focus-visible{outline:2.5px solid var(--och2);outline-offset:4px}
+.m2-lab{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.m2-h{margin:0;font:700 clamp(46px,8.4vw,92px)/.95 var(--fd),system-ui,sans-serif;letter-spacing:-.05em;text-wrap:balance;color:var(--ink)}
+.m2-lead{margin:18px 0 0;font-size:clamp(17px,2.1vw,20px);line-height:1.45;color:var(--ink2);max-width:30em}
+.m2-search{display:flex;align-items:center;gap:8px;margin:30px 0 8px;border-bottom:2px solid var(--ink)}
+.m2-search input{flex:1;min-width:0;border:0;background:none;box-shadow:none;border-radius:0;min-height:0;font:500 clamp(20px,3vw,26px)/1.2 var(--ft),sans-serif;color:var(--ink);padding:14px 0;outline:none;-webkit-appearance:none;appearance:none}
+.m2-search input::placeholder{color:rgba(23,24,28,.42)}
+.m2-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.m2-search button{width:48px;height:48px;display:grid!important;place-items:center;flex:none}
+.m2-search svg{width:24px;height:24px;transition:transform .3s}
+.m2-search button:hover svg{transform:translateX(4px)}
+.m2-groups{margin-top:26px}
+.m2-g{border-top:1px solid var(--rule)}
+.m2-g:last-child{border-bottom:1px solid var(--rule)}
+.m2-gh{width:100%;display:grid!important;grid-template-columns:1fr auto 36px;align-items:center;gap:14px;padding:18px 0;min-height:64px}
+.m2-gn{font:650 clamp(30px,5.2vw,54px)/1 var(--fd),sans-serif;letter-spacing:-.04em;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.m2-gh:hover .m2-gn,.m2-gh[aria-expanded=true] .m2-gn{transform:translateX(8px)}
+.m2-gc{font-size:14px;font-weight:600;color:var(--slate);font-variant-numeric:tabular-nums}
+.m2-gh svg{width:26px;height:26px;justify-self:end;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.m2-gh[aria-expanded=true] svg{transform:rotate(45deg)}
+.m2-list,.m2-hits ul{list-style:none;margin:0;padding:0 0 16px}
+.m2-list li,.m2-hits li{opacity:1}
+@media(prefers-reduced-motion:no-preference){.m2-list li,.m2-hits li{animation:m2in .55s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*45ms)}}
+@keyframes m2in{from{opacity:0;transform:translateY(10px)}}
+.m2 .m2-it{width:100%;display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:11px 0 11px 6px;min-height:48px;font:500 clamp(19px,2.6vw,25px)/1.2 var(--ft),sans-serif;letter-spacing:-.01em}
+.m2-it svg{width:20px;height:20px;flex:none;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+.m2-it:hover svg,.m2-it:focus-visible svg{opacity:1;transform:none}
+.m2-it:hover span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.m2-hits:empty{display:none}
+.m2-hits{margin-top:10px}
+.m2-none{margin:14px 0 0;font-size:18px;color:var(--ink2)}
+.m2-none button{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+/* answer */
+.m2-ans{position:relative}
+.m2-back{display:inline-flex!important;align-items:center;gap:8px;font-weight:600!important;font-size:15px!important;padding:10px 0!important;min-height:44px;margin-bottom:14px}
+.m2-back svg{width:18px;height:18px;transition:transform .3s}.m2-back:hover svg{transform:translateX(-4px)}
+.m2-topic{margin:0 0 26px;font:650 clamp(20px,2.6vw,24px)/1.2 var(--fd),sans-serif;letter-spacing:-.02em;color:var(--slate)}
+.m2-steps{position:relative}
+.m2-spine{position:absolute;left:17px;top:18px;bottom:60px;width:2px;background:var(--rule);border-radius:2px;overflow:hidden}
+.m2-spine i{position:absolute;left:0;right:0;top:0;height:calc(var(--sp,0)*100%);background:linear-gradient(180deg,#5B6474,#D9890B);transition:height .25s linear}
+.m2-step{position:relative;padding:4px 0 60px 64px}
+.m2-num{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1.5px solid var(--slate);color:var(--slate);background:color-mix(in srgb,#FFF4DF calc(var(--w)*100%),#DDE3EA);transition:background .5s,color .5s,border-color .5s,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.m2-step.on .m2-num{background:#F2A93B;border-color:#F2A93B;color:var(--ink);transform:scale(1.08)}
+.m2-kick{margin:6px 0 14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.m2-truth{margin:0;font:700 clamp(34px,5.8vw,62px)/1.02 var(--fd),sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.m2-why{margin:18px 0 0;font-size:clamp(18px,2.2vw,21px);line-height:1.45;color:var(--ink2);max-width:32em}
+.m2-facts{list-style:none;margin:8px 0 0;padding:0;max-width:36em}
+.m2-facts li{padding:14px 0;border-top:1px solid var(--rule);font-size:18px;line-height:1.45}
+.m2-facts b{font-weight:750;font-size:1.22em;letter-spacing:-.02em;color:var(--ink)}
+.m2-ex h3{margin:0;font:700 clamp(24px,3.4vw,34px)/1.1 var(--fd),sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.m2-ex p{margin:14px 0 0;font-size:18px;line-height:1.55;color:var(--ink2);max-width:34em}
+.m2-act{margin:0;font:650 clamp(24px,3.8vw,36px)/1.18 var(--fd),sans-serif;letter-spacing:-.03em;text-wrap:balance;max-width:20em}
+/* drawings */
+.m2-draw{margin:0 0 10px;max-width:560px}
+.m2-draw svg{display:block;width:100%;height:auto;overflow:visible}
+.m2-draw.rd{display:grid;grid-template-columns:minmax(150px,220px) 1fr;align-items:center;gap:18px}
+.m2-rdt b{display:block;font:700 clamp(20px,2.8vw,26px)/1.15 var(--fd),sans-serif;letter-spacing:-.03em}
+.m2-rdt span{display:block;margin-top:6px;font-size:16px;color:var(--ink2)}
+.m2-draw text{font-family:var(--ft),sans-serif;fill:var(--ink)}
+.m2-draw .mu{fill:rgba(23,24,28,.62)}
+.m2-draw .ac{fill:var(--och2)}
+.m2-draw .sk{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.m2-draw .sa{fill:none;stroke:var(--och);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.m2-draw .sm{fill:none;stroke:rgba(23,24,28,.3);stroke-width:1.2}
+.m2-draw .fa{fill:var(--och)}
+.m2-draw .fb{fill:rgba(217,137,11,.2)}
+.m2-draw .dl{stroke-dasharray:1 1;stroke-dashoffset:1}
+.m2-draw .df,.m2-draw .bf{opacity:0}
+.m2-draw.go .dl{animation:m2draw 1s cubic-bezier(.65,0,.25,1) forwards;animation-delay:calc(var(--d,0)*1s)}
+.m2-draw.go .df{animation:m2fade .6s ease forwards;animation-delay:calc(var(--d,0)*1s)}
+.m2-draw .bf{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.m2-draw.go .bf{animation:m2grow 1.1s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--d,0)*1s)}
+.m2-draw.go .fz{animation:m2gone .6s ease forwards;animation-delay:calc(var(--d,0)*1s)}
+@keyframes m2gone{to{opacity:0}}
+.m2-draw.go .fo{animation:m2out .8s ease forwards;animation-delay:calc(var(--d,0)*1s)}
+.m2-draw .zm{transform-box:view-box;transform-origin:220px 80px;transform:scale(3.4)}
+.m2-draw.go .zm{animation:m2zoom 1.7s cubic-bezier(.65,0,.2,1) .7s forwards}
+.m2-draw .sw{transform-box:view-box;transform-origin:96px 95px;opacity:0}
+.m2-draw.go .sw{animation:m2sweep 1.8s cubic-bezier(.4,0,.2,1) .4s forwards}
+@keyframes m2draw{to{stroke-dashoffset:0}}
+@keyframes m2fade{to{opacity:1}}
+@keyframes m2out{to{opacity:.22}}
+@keyframes m2grow{to{opacity:1;transform:none}}
+@keyframes m2zoom{to{transform:none}}
+@keyframes m2sweep{0%{opacity:.9;transform:rotate(0)}85%{opacity:.9}100%{opacity:0;transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.m2-draw .dl{stroke-dashoffset:0}.m2-draw .df,.m2-draw .bf{opacity:1;transform:none}.m2-draw .zm{transform:none}.m2-draw .fo{opacity:.22}.m2-draw.go *{animation:none!important}}
+.m2-cap{max-width:560px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:6px 0 10px;font-size:14px;color:var(--ink2)}
+.m2-leg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;counter-reset:lg}
+.m2-leg li{counter-increment:lg}
+.m2-leg li::before{content:counter(lg) " ";font-weight:700;color:var(--ink)}
+.m2-replay{font-size:14px!important;font-weight:600!important;text-decoration:underline;text-underline-offset:4px;padding:6px 0!important;min-height:32px}
+/* videos */
+.m2-watch{padding:0 0 40px 64px}
+.m2-vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:2px}
+.m2-vid{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;text-decoration:none;color:#FFF8EE;background:linear-gradient(135deg,#FFD48A,#E88A5A 60%,#9A4F3A);isolation:isolate;box-shadow:0 24px 50px -28px rgba(60,30,10,.55)}
+.m2-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(1.08);mix-blend-mode:multiply;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.m2-vid:hover img{transform:scale(1.05)}
+.m2-vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,24,28,0) 35%,rgba(23,24,28,.82));z-index:1}
+.m2-vid .m2-pl{position:absolute;left:16px;top:16px;width:46px;height:46px;border-radius:50%;border:1.5px solid #FFF8EE;display:grid;place-items:center;z-index:2;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.m2-vid:hover .m2-pl{transform:scale(1.1)}
+.m2-vid .m2-pl svg{width:16px;height:16px;margin-left:3px}
+.m2-vid .m2-tx{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.m2-vid .m2-tx b{display:block;font:650 18px/1.2 var(--fd),sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.m2-vid .m2-tx span{display:block;margin-top:4px;font-size:13px;opacity:.85}
+.m2-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.m2-foot{padding:10px 0 0 64px}
+.m2-more{border-top:1px solid var(--rule);padding-top:8px}
+.m2-src{margin:26px 0 0;font-size:13px;line-height:1.5;color:var(--ink2);max-width:40em}
+@media(max-width:600px){.m2{padding:92px 18px 150px}.m2-step{padding:2px 0 52px 50px}.m2-spine{left:14px}.m2-num{width:30px;height:30px;font-size:13px}.m2-watch,.m2-foot{padding-left:0}.m2-draw.rd{grid-template-columns:150px 1fr;gap:12px}}
+
+/* ---------- Make it simple v3: visual first ---------- */
+@property --w{syntax:'<number>';inherits:true;initial-value:0}
+#simple{transition:--w 1.1s ease}
+.m2{width:min(100%,1180px);padding:92px max(18px,3vw) 140px}
+.m3-hero{min-height:min(720px,calc(100svh - 160px));display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding-bottom:18px}
+.m3-hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px)}
+.m3-hgrid .m2-draw{max-width:none;margin:0}
+.m3-hgrid .m2-draw svg{max-height:56svh}
+.m3-hgrid .m2-draw.rd{grid-template-columns:1fr;justify-items:center}
+.m3-hgrid .m2-draw.rd svg{max-width:340px}
+.m3-hgrid .m2-draw text{font-size:12.5px}
+.m3-htx{display:grid;gap:10px;justify-items:start}
+.m3-fear{margin:0;font:600 clamp(18px,2vw,22px)/1.25 var(--fd),sans-serif;letter-spacing:-.02em;color:var(--slate)}
+.m3-num{margin:0;font:800 clamp(64px,10.5vw,150px)/.9 var(--fd),sans-serif;letter-spacing:-.06em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.m3-hl{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.35;color:var(--ink);max-width:18em;text-wrap:balance}
+.m2 .m3-open{margin-top:12px;display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#FFF8EE;font-weight:650;font-size:16px;padding:15px 22px;min-height:52px;border-radius:0;transition:transform .3s cubic-bezier(.2,1.4,.4,1),background .3s}
+.m2 .m3-open:hover{transform:translateX(4px);background:#2C2D33}
+.m3-open svg{width:20px;height:20px}
+.m3-swap{transition:opacity .35s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+.m3-swap.out{opacity:0;transform:translateY(10px)}
+.m3-words{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:baseline;border-top:1px solid var(--rule);padding-top:14px}
+.m3-words span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-right:4px}
+.m2 .m3-w{font:600 clamp(17px,1.9vw,21px)/1 var(--fd),sans-serif;letter-spacing:-.02em;padding:12px 0;min-height:44px;color:var(--ink2);border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.m2 .m3-w:hover{color:var(--ink)}
+.m2 .m3-w[aria-selected=true]{color:var(--ink);border-color:var(--och)}
+.m3-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:34px 0 0;padding-bottom:6px}
+.m3-bar h3{margin:0;font:700 clamp(28px,4vw,44px)/1 var(--fd),sans-serif;letter-spacing:-.04em}
+.m3-filt{display:flex;flex-wrap:wrap;gap:2px 18px}
+.m2 .m3-f{font-weight:600;font-size:15px;padding:10px 0;min-height:44px;color:var(--ink2);border-bottom:2px solid transparent}
+.m2 .m3-f[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.m3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin-top:10px}
+.m2 .m3-c{position:relative;display:grid!important;grid-template-rows:auto auto 1fr;border-radius:0;-webkit-appearance:none;appearance:none;text-align:left;align-content:start;gap:6px;min-height:270px;padding:20px 20px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden;isolation:isolate}
+.m3-c::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(255,183,90,.55),rgba(255,214,150,.18) 55%,rgba(255,230,190,0));transform:translateY(101%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.m3-c.act::before{transform:none}
+.m3-c .t{font-size:15px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+.m3-c .n{font:800 clamp(40px,4.6vw,60px)/.95 var(--fd),sans-serif;letter-spacing:-.055em;margin-top:8px;white-space:nowrap}
+.m3-c .n.sm{font-size:clamp(32px,3.4vw,46px)}
+.m3-c .h{font-size:14.5px;line-height:1.35;color:var(--ink2);max-width:17em}
+.m3-c .m2-draw{position:absolute;right:-6px;bottom:-4px;width:62%;max-width:none;margin:0;opacity:.3;transition:opacity .5s;z-index:-1}
+.m3-c .m2-draw.rd{display:block}
+.m3-c .m2-draw text,.m3-c .m2-draw .ac,.m3-c .m2-draw .mu{display:none}
+.m3-c.act .m2-draw{opacity:.9}
+.m3-c .go2{position:absolute;right:18px;top:20px;width:22px;height:22px;opacity:.45;transition:transform .3s,opacity .3s}
+.m3-c:hover .go2{opacity:1;transform:translateX(4px)}
+.m2-draw.st .dl{stroke-dashoffset:0}.m2-draw.st .df,.m2-draw.st .bf{opacity:1;transform:none}.m2-draw.st .zm{transform:none}.m2-draw.st .fo{opacity:.22}.m2-draw.st .fz{opacity:0}
+.m3-srch{display:flex;align-items:center;gap:6px;border-bottom:1.5px solid var(--ink);min-width:min(100%,260px)}
+.m3-srch input{flex:1;min-width:0;border:0;background:none;box-shadow:none;border-radius:0;min-height:44px;font:500 16px var(--ft),sans-serif;color:var(--ink);padding:8px 0;outline:none;-webkit-appearance:none;appearance:none}
+.m3-srch input::placeholder{color:rgba(23,24,28,.45)}
+.m3-srch svg{width:18px;height:18px;flex:none;opacity:.6}
+.m3-empty{grid-column:1/-1;padding:26px 20px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:17px;color:var(--ink2)}
+.m3-empty button{text-decoration:underline;font-weight:600}
+/* story mode */
+#simple.story{scroll-snap-type:y mandatory}
+#simple.story .m2{padding-top:0;padding-bottom:0}
+.m3-s{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;align-content:center;gap:16px;padding:96px 0 64px;position:relative}
+.m3-s .m2-kick{margin:0}
+.m3-top{position:absolute;left:0;right:0;top:78px;display:flex;align-items:center;gap:16px}
+.m3-top .m2-back{margin:0}
+.m3-top b{font-size:15px;color:var(--slate);font-weight:650}
+.m3-s1{grid-template-rows:auto auto;align-content:center;padding-top:140px}
+.m3-s1 .m2-draw{max-width:820px;width:100%;margin:0 auto;align-self:end}
+.m3-s1 .m2-draw svg{max-height:44svh;margin:0 auto}
+.m3-s1 .m2-draw.rd{grid-template-columns:1fr;justify-items:center}
+.m3-s1 .m2-draw.rd svg{max-width:360px}
+.m3-s1 .m2-draw text{font-size:12.5px}
+.m3-s1 .m2-truth{max-width:16em}
+.m3-big{margin:0;font:800 clamp(84px,17vw,220px)/.88 var(--fd),sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m3-big.sm{font-size:clamp(54px,12vw,170px)}.m3-num.sm{font-size:clamp(52px,8vw,120px)}
+.m3-big+p{margin:0;font:600 clamp(22px,3.2vw,34px)/1.2 var(--fd),sans-serif;letter-spacing:-.03em;max-width:18em;text-wrap:balance}
+.m2 .m3-more{justify-self:start;font-weight:600;font-size:15px;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.m3-fact{display:grid;gap:4px;min-height:7.5em;align-content:start}.m3-ft{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:30em;color:var(--ink)}.m3-ft:empty{display:none}.m3-ft b{font-weight:750}.m3-ft.in{animation:m2in .5s cubic-bezier(.16,1,.3,1)}
+.m3-st{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--och2)}
+.m3-s3 h3{margin:0;font:750 clamp(36px,6vw,72px)/1 var(--fd),sans-serif;letter-spacing:-.05em;max-width:14em;text-wrap:balance}
+.m3-s3 p:last-child{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--ink2);max-width:34em}
+.m3-s4 .m2-vid{width:100%;max-width:980px;border-radius:0}
+.m3-s4 .m2-vid .m2-tx b{font-size:clamp(20px,2.6vw,30px)}
+.m3-s4 .m2-vid .m2-pl{left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px}
+.m3-s4 .m2-vid .m2-pl svg{width:24px;height:24px}
+.m3-s5 .m2-act{font-size:clamp(30px,5vw,58px);max-width:16em}
+.m2 .m3-next{display:grid!important;gap:4px;margin-top:26px;padding:20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);width:100%}
+.m3-next span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.m3-next b{font:750 clamp(26px,3.6vw,40px)/1.05 var(--fd),sans-serif;letter-spacing:-.04em}
+.m3-next i{font-style:normal;color:var(--ink2);font-size:16px}
+.m3-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.m3-links a,.m2 .m3-links button{font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:10px 0;min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+.m3-ticks{position:fixed;right:max(10px,1.6vw);top:50%;transform:translateY(-50%);z-index:4;display:grid;gap:10px}
+.m2 .m3-ticks button{width:28px;height:28px;display:grid!important;place-items:center}
+.m3-ticks button i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink);opacity:.5;transition:all .35s}
+.m3-ticks button[aria-current=true] i{background:var(--ink);opacity:1;transform:scale(1.25)}
+@media(max-width:760px){.m3-hgrid{grid-template-columns:1fr;gap:6px}.m3-hgrid .m2-draw svg{max-height:34svh}.m3-hero{min-height:0}.m3-num{font-size:clamp(64px,22vw,110px)}.m3-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.m2 .m3-c{min-height:200px;padding:14px 14px 12px}.m3-c .n{font-size:clamp(30px,9.5vw,44px)}.m3-c .h{font-size:13.5px}.m3-c .go2{display:none}.m3-c .m2-draw{width:80%}.m3-big{font-size:clamp(64px,24vw,120px)}.m3-s1 .m2-draw svg{max-height:34svh}.m3-s{padding-bottom:110px}.m3-c .n.sm{font-size:clamp(24px,7.4vw,32px)}.m3-words{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.m3-words::-webkit-scrollbar{display:none}.m2 .m3-w{white-space:nowrap;flex:none}.m3-words span{flex:none}.m3-ticks{right:4px}}
+
+/* ---------- Make it simple v4: colour shutters, night to sunrise (18 Dec 2026) ---------- */
+#simple{--cream:#FAF3E6;--cocoa:#261815;--gold:#FFD166;--mari:#F5A623;--coral:#E86A42;--ink:#261815;--ink2:rgba(38,24,21,.74);--slate:#875640;--rule:rgba(38,24,21,.16);--och2:#261815;--hb:#FAF3E6;--tk:#261815;background:var(--cream);color:var(--cocoa)}
+#simple::before{height:92px;background:linear-gradient(180deg,var(--hb) 70%,transparent)}
+.m2-sky{display:none}
+html.hd-simple.hd-sd .top{color:#FAF3E6;--fg:#FAF3E6;--fg2:rgba(250,243,230,.8);--tsh:none}
+#simple .m2{width:100%;padding:0}
+/* drawings on colour: cream lines, gold for the calm part */
+#simple .m2-draw text{fill:var(--cream)}
+#simple .m2-draw .mu{fill:rgba(250,243,230,.7)}
+#simple .m2-draw .ac{fill:var(--gold)}
+#simple .m2-draw .sk{stroke:var(--cream);stroke-width:2.2}
+#simple .m2-draw .sa{stroke:var(--gold);stroke-width:3.2}
+#simple .m2-draw .sm{stroke:rgba(250,243,230,.38);stroke-width:1.4}
+#simple .m2-draw .fa{fill:var(--gold)}
+#simple .m2-draw .fb{fill:rgba(250,243,230,.14)}
+#simple .m2-draw .fk{fill:rgba(250,243,230,.5)}
+#simple .m2-draw .gn{fill:var(--gold);filter:drop-shadow(0 0 12px rgba(255,209,102,.7))}
+#simple .m2-draw .dot{fill:var(--c,#2B3A8A)}
+#simple .m2-draw .swl{stroke:var(--gold);stroke-width:2.4;stroke-linecap:round}
+#simple .m2-rdt span{color:rgba(250,243,230,.8)}
+@media(prefers-reduced-motion:no-preference){#simple .m2-draw.go .gn,#simple .m2-draw.st .gn{animation:m2grow 1.1s cubic-bezier(.16,1,.3,1) calc(var(--d,0)*1s) forwards,m4glow 3.2s ease-in-out 2.4s infinite}}
+@keyframes m4glow{50%{filter:drop-shadow(0 0 22px rgba(255,209,102,.95))}}
+/* landing */
+.m4-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding:92px max(20px,3vw) 18px}
+.m4-bar .m2-lab{margin:0 0 6px}
+.m4-h{margin:0;font:750 clamp(30px,3.6vw,50px)/1 var(--fd),system-ui,sans-serif;letter-spacing:-.045em;color:var(--cocoa)}
+.m2 .m4-sb{display:inline-flex!important;align-items:center;gap:8px;font-weight:650;font-size:15px;padding:12px 0;min-height:44px;border-bottom:2px solid var(--cocoa)}
+.m4-sb svg{width:18px;height:18px}
+.m4-sh{--pp:clamp(18px,1.6vw,26px);display:flex;height:clamp(460px,calc(100svh - 196px),640px)}
+.m2 .m4-p{position:relative;flex:1 1 0;min-width:0;display:flex!important;flex-direction:column;justify-content:flex-start;gap:12px;padding:56px var(--pp) 0;background:var(--c);color:var(--cream);overflow:hidden;isolation:isolate;border-radius:0;-webkit-appearance:none;appearance:none;transition:flex-grow .75s cubic-bezier(.16,1,.3,1)}
+.m4-g{position:absolute;left:var(--pp);top:20px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.72}
+.m4-q,.m4-sp{display:block;width:calc((100vw - 132px)/6.7 - 2*var(--pp))}
+.m4-q{font:750 clamp(20px,1.85vw,30px)/1.04 var(--fd),sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.m4-sp{font-size:clamp(14px,1.1vw,17px);line-height:1.3;font-weight:650;color:var(--gold)}
+.m4-p .m2-draw{margin:auto calc(-1*var(--pp));width:calc(100% + 2*var(--pp));max-width:none;opacity:.7;transition:opacity .5s}
+.m4-p .m2-draw.rd{display:block}.m4-p .m2-rdt{display:none}
+.m4-p .m2-draw svg{max-height:34svh}
+#simple .m4-p:not(.act) .m2-draw text{opacity:0!important;animation:none!important}
+.m4-p.act .m2-draw{opacity:1}
+.m4-sun{position:absolute;left:50%;top:64%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(255,209,102,.9),rgba(245,166,35,.55) 34%,rgba(232,106,66,.22) 60%,rgba(232,106,66,0));opacity:0;transition:opacity .7s ease,transform 1s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.m4-p.act .m4-sun{opacity:.8;transform:translate(-50%,-50%) scale(1)}
+@media(hover:hover) and (min-width:900px){.m4-p.act{flex-grow:1.7}}
+.m2 .m4-p:focus-visible{outline:3px solid var(--gold);outline-offset:-7px}
+.m2 .m4-all{flex:0 0 132px;background:#F8C98A;color:var(--cocoa);justify-content:flex-start}
+.m4-all .m4-q,.m4-all .m4-sp{width:auto}
+.m4-all .m4-sp{color:var(--cocoa);opacity:.8;font-weight:600}
+.m4-all>svg{width:30px;height:30px;margin-top:auto;margin-bottom:26px;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.m4-all:hover>svg{transform:translateX(6px)}
+.m2 .m4-all:focus-visible{outline-color:var(--cocoa)}
+@media(prefers-reduced-motion:no-preference){.m4-sh>.m4-p{animation:m4in .8s cubic-bezier(.16,1,.3,1) backwards}.m4-sh>.m4-p:nth-child(2){animation-delay:.06s}.m4-sh>.m4-p:nth-child(3){animation-delay:.12s}.m4-sh>.m4-p:nth-child(4){animation-delay:.18s}.m4-sh>.m4-p:nth-child(5){animation-delay:.24s}.m4-sh>.m4-p:nth-child(6){animation-delay:.3s}.m4-sh>.m4-p:nth-child(7){animation-delay:.36s}}
+@keyframes m4in{from{transform:translateY(40px);opacity:0}}
+/* tap: the panel grows to fill the screen and the sun comes up */
+.m4-grow{position:fixed;z-index:8;background:var(--c);overflow:hidden;pointer-events:none;transition:left .55s cubic-bezier(.7,0,.2,1),top .55s cubic-bezier(.7,0,.2,1),width .55s cubic-bezier(.7,0,.2,1),height .55s cubic-bezier(.7,0,.2,1),opacity .45s ease}
+.m4-grow.on{left:0!important;top:0!important;width:100vw!important;height:100vh!important}
+.m4-grow.out{opacity:0}
+.m4-grow::after{content:"";position:absolute;left:50%;bottom:-70vmax;width:120vmax;height:120vmax;margin-left:-60vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,209,102,.7),rgba(245,166,35,.35) 40%,rgba(232,106,66,0) 70%);transform:translateY(30%);opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s}
+.m4-grow.on::after{transform:none;opacity:1}
+/* all 30 */
+.m4-allv{padding:0 0 130px}
+.m4-allv .m4-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding:92px max(20px,3vw) 20px}
+.m4-allv .m2-back{margin:0}
+.m4-srch{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--cocoa);flex:1 1 320px;max-width:560px}
+.m4-srch svg{width:20px;height:20px;flex:none;opacity:.7}
+.m4-srch input{flex:1;min-width:0;border:0;background:none;box-shadow:none;border-radius:0;min-height:48px;font:500 20px var(--ft),sans-serif;color:var(--cocoa);padding:8px 0;outline:none;-webkit-appearance:none;appearance:none}
+.m2 .m4-srch input:focus-visible{outline:none}.m4-srch:focus-within{border-bottom-width:3px}
+.m4-srch input::placeholder{color:rgba(38,24,21,.5)}
+.m4-srch input::-webkit-search-cancel-button{-webkit-appearance:none}
+.m4-gb{background:var(--c);color:var(--cream);padding:26px max(20px,3vw) 30px;display:grid;grid-template-columns:minmax(110px,200px) 1fr;gap:8px 32px}
+.m4-gb[hidden]{display:none}
+.m4-gb h3{margin:0;padding-top:16px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.m4-gb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 36px}
+.m4-gb li[hidden]{display:none}
+.m2 .m4-gb li button{width:100%;display:grid!important;gap:4px;padding:15px 0;min-height:64px;border-bottom:1px solid rgba(250,243,230,.22)}
+.m4-gb .q{font:700 clamp(20px,2vw,26px)/1.12 var(--fd),sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.m4-gb .sp{font-size:15px;font-weight:650;color:var(--gold)}
+.m4-gb li button:hover .q{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.m2 .m4-gb li button:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px}
+.m4-empty{padding:22px max(20px,3vw);font-size:18px;color:var(--ink2)}
+.m4-empty p{margin:0 0 8px}
+.m2 .m4-empty button{text-decoration:underline;text-underline-offset:4px;font-weight:650;padding:8px 0}
+.m4-ai{max-width:40em}
+/* story: night to sunrise, one colour block per screen */
+#simple.story .m2{padding:0}
+.m3-s{--bg:var(--c);--fg:var(--cream);--hi:var(--gold);background:var(--bg);color:var(--fg);--ink:var(--fg);--ink2:color-mix(in srgb,var(--fg) 80%,transparent);--slate:color-mix(in srgb,var(--fg) 74%,transparent);--rule:color-mix(in srgb,var(--fg) 24%,transparent);--och2:var(--hi);padding:100px max(22px,calc((100% - 1100px)/2)) 70px;overflow:hidden;isolation:isolate}
+.m3-s .m2-kick,.m3-s .m3-st{color:var(--hi);opacity:1}
+.m3-top{left:max(22px,calc((100% - 1100px)/2));right:max(22px,calc((100% - 1100px)/2))}
+.m3-top b{color:var(--fg);opacity:.8}
+.m3-s .m2-back{color:var(--fg)}
+.m2 .m3-s button:focus-visible,.m2 .m3-s a:focus-visible{outline-color:var(--fg)}
+.m3-s2 .m3-big{color:var(--gold)}
+.m3-s4,.m3-s5{--fg:#261815;--hi:#261815}
+.m3-s5 .m2-act{position:relative}
+.m4-rise{position:absolute;right:-12vmin;bottom:-34vmin;width:min(78vmin,720px);aspect-ratio:1;border-radius:50%;z-index:-1;background:radial-gradient(circle at 50% 50%,#FFE7A3 0,#FFD166 34%,rgba(245,166,35,.55) 58%,rgba(245,166,35,0) 71%);transform:translateY(40%);opacity:.4;transition:transform 1.6s cubic-bezier(.16,1,.3,1),opacity 1.2s}
+.m3-s5.on .m4-rise{transform:none;opacity:1}
+.m2 .m3-next{background:var(--nc);color:var(--cream);border:0;padding:22px 24px;margin-top:22px;max-width:560px;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.m2 .m3-next:hover{transform:translateX(6px)}
+.m3-next span{color:rgba(250,243,230,.75)}
+.m3-next i{color:var(--gold)}
+.m3-links a,.m2 .m3-links button{color:var(--fg)}
+.m3-s5 .m2-src{color:rgba(38,24,21,.72)}
+.m3-ticks{color:var(--tk)}
+.m3-ticks button i{border-color:currentColor}
+.m3-ticks button[aria-current=true] i{background:currentColor}
+.m3-s4 .m2-vid{box-shadow:0 30px 70px -30px rgba(90,30,10,.6)}
+@media(max-width:899px){
+ .m4-bar{padding:84px 18px 14px;flex-wrap:wrap}
+ .m4-sh{flex-direction:column;height:auto}
+ .m2 .m4-p{flex:none;min-height:clamp(150px,21svh,190px);padding:16px 18px 16px;gap:8px}
+ .m4-g{position:static;margin-bottom:2px}
+ .m4-q,.m4-sp{width:auto;max-width:62%}
+ .m4-q{font-size:clamp(23px,6.6vw,30px)}
+ .m4-sp{font-size:15px}
+ .m4-p .m2-draw{position:absolute;right:10px;bottom:4px;width:40%;max-width:200px;margin:0;padding:0;opacity:.75;z-index:-1}
+ .m4-p .m2-draw svg{max-height:none}
+ .m4-sun{display:none}
+ .m2 .m4-all{flex:none;min-height:110px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px}
+ .m4-all .m4-sp{max-width:none;flex-basis:100%;order:3}
+ .m4-all>svg{margin:0}
+ .m4-gb{grid-template-columns:1fr;padding:20px 18px 24px}
+ .m4-gb h3{padding-top:0}
+ .m4-allv .m4-top{padding:84px 18px 16px}
+ .m3-s{padding-left:20px;padding-right:20px}
+ .m3-top{left:20px;right:20px}
+ .m4-rise{right:-30vmin;bottom:-40vmin;width:96vmin}
+}
+
+/* ---------- Sun clock (site-wide weekly countdown) ---------- */
+.logo{position:relative}
+.sclk{position:absolute;left:30px;top:calc(100% + 3px);display:flex;align-items:center;gap:8px;padding:5px 2px;margin:0;border:0;background:none;color:inherit;cursor:pointer;font:600 11.5px/1 var(--ft),sans-serif;letter-spacing:.01em;white-space:nowrap;text-shadow:var(--tsh);-webkit-tap-highlight-color:transparent}
+.sclk svg{width:66px;height:18px;overflow:visible;flex:none}
+.sclk .hz{stroke:currentColor;stroke-width:1.3;opacity:.75}
+.sclk .tk{stroke:currentColor;stroke-width:1.2;opacity:.6}
+.sclk .tk.now{opacity:1;stroke-width:1.6}
+.sclk .sn{fill:url(#sclkG);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.sclk .sh{opacity:.85}
+.sclk:hover .sh{text-decoration:underline;text-underline-offset:3px}
+.sclk:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:no-preference){.sclk .sn{animation:sclkPulse 3.6s ease-in-out 1.2s 2}}
+@keyframes sclkPulse{50%{opacity:.55}}
+.sstrip{position:fixed;left:0;right:0;top:0;z-index:9;padding:78px max(18px,4vw) 0;color:#FFF6E6;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.16,1,.3,1);box-shadow:0 30px 60px -30px rgba(10,10,30,.6)}
+.sstrip.open{clip-path:inset(0 0 0 0)}
+.sstrip .bgN,.sstrip .bgD{position:absolute;inset:0;z-index:-1}
+.sstrip .bgN{background:linear-gradient(180deg,#141729 0%,#262B45 55%,#3D3A5A 100%)}
+.sstrip .bgD{background:linear-gradient(180deg,#1E2240 0%,#4E4466 42%,#C9727A 78%,#FFC58A 100%);opacity:0;transition:opacity 1.2s ease}
+.sstrip.lit .bgD{opacity:1}
+.ss-in{position:relative;width:min(100%,780px);margin:0 auto}
+.ss-x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.ss-x svg{width:20px;height:20px}
+.ss-x:focus-visible{outline:2px solid #FFF6E6}
+.ss-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.ss-n{margin:8px 0 0;font:700 clamp(40px,7.5vw,76px)/1 var(--fd),sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:0 .32em}
+.ss-n span{display:inline-flex;align-items:baseline;gap:.04em}.ss-n b{font-weight:inherit}
+.ss-n small{font-size:.42em;font-weight:600;opacity:.75;letter-spacing:0}
+.ss-n .sec{opacity:.55}
+.ss-t{margin:12px 0 0;font-size:clamp(16px,2vw,19px);line-height:1.45;max-width:34em;opacity:.92}
+.ss-hz{display:block;width:100%;height:96px;margin-top:10px;overflow:visible}
+.ss-hz text{fill:#FFF6E6;font:600 11px var(--ft),sans-serif;opacity:.78}
+.ss-hz text.now{opacity:1;font-weight:800}
+@media(prefers-reduced-motion:no-preference){.sstrip.open .ss-n span{animation:ssRoll .7s cubic-bezier(.16,1,.3,1) backwards}.sstrip.open .ss-n span:nth-child(2){animation-delay:.08s}.sstrip.open .ss-n span:nth-child(3){animation-delay:.16s}.sstrip.open .ss-n span:nth-child(4){animation-delay:.24s}}
+@keyframes ssRoll{from{opacity:0;transform:translateY(.4em);filter:blur(6px)}}
+@media(max-width:430px){.sclk .sl{display:none}.sclk svg{width:54px}}
+html.ss-open.ss-open .top{color:#F4EFE6;--fg:#F4EFE6;--fg2:rgba(244,239,230,.8);--tsh:none}
+</style>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Make it simple v2 answers. Facts checked 18 Dec 2026. Videos checked (exist + embeddable) 18 Dec 2026 via YouTube oEmbed.
+// Fields: h = short truth, why = why it feels worse, s = the actual scale, d = drawing (8 templates),
+// sp = spoiler line on the landing (short, calm, true), ex = real example, a = one thing to do, v = videos [id, our title, channel, length], src = sources.
+const SIMPLE=[
+{id:'ai-jobs',sp:"New jobs keep showing up.",f:"Will AI take my job?",n:"6 in 10",hl:"of today's US jobs did not exist in 1940",g:'Tech',t:'AI taking jobs',k:'ai jobs job work career replace automation robots chatgpt claude unemployment',
+ h:'AI will change jobs. It will not erase work.',
+ why:'Headlines count the jobs that could change. They rarely count the new ones.',
+ s:['In 1900, about 4 in 10 US workers were on farms. Today it is under 2 in 100. People found other work.','About 6 in 10 US jobs in 2018 did not exist in 1940 (MIT study).','Today AI is good at parts of jobs, like first drafts. People still decide, check and care.'],
+ d:{t:'timeline',pts:[['1900','Tractor'],['1980','Computer'],['2025','AI']],note:'New kinds of work after each one'},
+ ex:{st:'1970s to now · US banks',h:'The ATM did not end bank jobs',p:'When cash machines spread, many said bank tellers were finished. Instead, banks opened more branches, and tellers moved to helping customers (James Bessen, Boston University).'},
+ a:'Try one AI tool on one boring task this week. See what it can and cannot do.',
+ v:[['XuH0k7nGqw4','Worried about AI taking your job?','NYT Opinion','5 min'],['cXQrbxD9_Ng','What will future jobs look like?','TED','14 min']],
+ src:'USDA; Autor et al. (MIT) 2022; Bessen 2015'},
+{id:'ai-power',sp:"Laws and tests check it.",f:"Will AI take over?",n:"1st",hl:"big AI law came into force in 2024",g:'Tech',t:'AI getting too powerful',k:'ai superintelligence agi takeover robots control dangerous powerful smarter',
+ h:'AI is a tool. People decide how it is used.',
+ why:'Films show robots with their own plans. Real AI waits for a person to ask it something.',
+ s:['AI finds patterns in huge amounts of text and pictures. It does not want things.','Companies test new models for risks before release, and outside testers check too.','Governments now write rules. The EU AI Act became law in August 2024.'],
+ d:{t:'layers',l:['Company tests','Outside testers','Laws','People in charge'],end:'Checked before use'},
+ ex:{st:'1 Aug 2024 · European Union',h:'The first big AI law',p:'The EU AI Act came into force on 1 August 2024. It bans some uses, like social scoring, and sets rules for risky ones.'},
+ a:'Watch one calm explainer on how AI works. Knowing how it works takes the magic and the fear away.',
+ v:[['LPZh9BOjkQs','How AI chat tools work, briefly','3Blue1Brown','8 min'],['0yCJMt9Mx9c','How does AI learn?','TED-Ed','5 min']],
+ src:'European Commission, AI Act 2024'},
+{id:'deepfakes',sp:"One pause beats most fakes.",f:"Can I trust any video?",n:"1 min",hl:"pause before sharing beats most fakes",g:'Tech',t:'Fake videos and fake news',k:'deepfake fake video photo misinformation disinformation news real ai image voice',
+ h:'Fakes exist. One small habit catches most of them.',
+ why:'Fakes are made to make you angry or scared, because those feelings make people share fast.',
+ s:['An MIT study of Twitter found false stories spread about 6 times faster than true ones.','Most fakes fall apart within hours, once trusted outlets check them.','The best tool is a pause before you share.'],
+ d:{t:'cut',s:['See it','Feel angry','Share'],cut:'Pause 1 minute'},
+ ex:{st:'May 2023 · Washington',h:'The fake Pentagon photo',p:'In May 2023 an AI photo of a "blast" at the Pentagon went viral. Officials said within the hour that nothing had happened, and the story died.'},
+ a:'Before you share, wait one minute and look for a second trusted source.',
+ v:[['7akzhpx0EIU','How to spot deepfakes','New Scientist','3 min'],['AkwWcHekMdo','How to spot fake news','FactCheck.org','3 min']],
+ src:'Vosoughi, Roy & Aral, Science 2018'},
+{id:'cyber',sp:"Two-step login stops 99%.",f:"Will I get hacked?",n:"99%",hl:"of account takeovers blocked by two-step login",g:'Tech',t:'Cyber attacks and hackers',k:'cyber attack hack hacker hacked ransomware security breach virus malware',
+ h:'Defenders stop attacks every day. You can block most of the rest.',
+ why:'You hear about the one attack that worked, not the millions that were stopped.',
+ s:['Most attacks on normal people are simple tricks, like fake login pages.','Microsoft says two-step login blocks over 99% of account takeover attempts.','Updates close the holes attackers use. Turning them on does most of the work.'],
+ d:{t:'layers',l:['Strong password','Two-step login','Auto updates','Bank alerts'],end:'Account safe'},
+ ex:{st:'Microsoft study',h:'Two-step login works',p:'A Microsoft study of millions of accounts found that accounts with two-step login were over 99% less likely to be taken over.'},
+ a:'Turn on two-step login for your email today. It takes 3 minutes.',
+ v:[['0mvCeNsTa1g','What is two-step login?','Duo Security','2 min']],
+ src:'Microsoft Security 2019 and 2023'},
+{id:'outage',sp:"A fix came in 80 minutes.",f:"What if the internet breaks?",n:"80 min",hl:"to a fix for the biggest IT outage ever",g:'Tech',t:'A big internet outage',k:'outage internet down cloud aws server offline crash broke whatsapp instagram',
+ h:'Big outages are rare, short and get fixed.',
+ why:'When your apps stop, it feels like everything stopped. Most of the internet keeps running.',
+ s:['The internet is made of over 70,000 separate networks. When one breaks, others keep going.','Most big outages come from a bad update or a setting, not an attack.','Engineers usually fix them within hours, then publish what went wrong.'],
+ d:{t:'wave',dip:'Bad update',up:'Fixed in hours'},
+ ex:{st:'19 Jul 2024 · worldwide',h:'The CrowdStrike outage, July 2024',p:'A faulty security update crashed about 8.5 million Windows computers. A fix was out within about 80 minutes, and most systems were back within days.'},
+ a:'Save a few key phone numbers on paper, just in case.',
+ v:[['7_LPdttKXPc','How the internet works in 5 minutes','Aaron','5 min']],
+ src:'Microsoft and CrowdStrike reports 2024'},
+{id:'identity',sp:"3 signs give it away.",f:"Will I get scammed?",n:"3",hl:"signs give away almost every scam",g:'Tech',t:'Scams and identity theft',k:'scam scams identity theft fraud phishing stolen bank card text call fake',
+ h:'Scams follow one pattern. Once you see it, you can spot it.',
+ why:'Scammers sound official and rush you, so your brain has no time to check.',
+ s:['Almost every scam has 3 parts: rush, secrecy and an odd way to pay (gift cards, crypto, transfer).','Real banks never ask for your codes or passwords.','Banks can often stop or reverse fraud when you report it fast.'],
+ d:{t:'cut',s:['Rush','Keep it secret','Pay now'],cut:'Hang up, call back'},
+ ex:{st:'Any day · your phone',h:'The call-back trick',p:'A caller says they are your bank and you must move money now. You hang up and call the number on your card. The real bank says they never called. Scam over.'},
+ a:'If unsure, hang up and call the number on the real website or on your card.',
+ v:[['THYmUx3ofJk','How to avoid a tech support scam','US Federal Trade Commission','3 min']],
+ src:'US FTC consumer advice'},
+{id:'blackout',sp:"Back on in under a day.",f:"What if the power goes out?",n:"<13 h",hl:"to bring all of Portugal back in 2025",g:'Tech',t:'Power blackouts',k:'blackout power cut outage electricity grid lights out energy',
+ h:'Most blackouts are short. Even the big one came back fast.',
+ why:'Lights out feels like the world stopped. Crews start fixing it within minutes.',
+ s:['Power grids are built with backups, so one fault rarely takes everything down.','Grid operators practise "black starts" to bring power back step by step.','A little planning turns a blackout into an odd, candle-lit evening.'],
+ d:{t:'wave',dip:'Power off',up:'Back by morning'},
+ ex:{st:'28 Apr 2025 · Spain and Portugal',h:'Spain and Portugal, 28 April 2025',p:'The biggest blackout in Europe in decades cut power to the whole Iberian Peninsula at midday. Portugal had all its grid stations back on before midnight, and Spain had 99% back by the next morning.'},
+ a:'Keep a torch, a charged power bank and some water at home.',
+ v:[['v1BMWczn7JM','How does the power grid work?','Practical Engineering','10 min']],
+ src:'REN, Red Electrica, Euronews 29 Apr 2025'},
+{id:'ww3',sp:"80 years of big-power peace.",f:"Is World War 3 coming?",n:"80 yrs",hl:"with no war between the great powers",g:'World',t:'World War 3',k:'war ww3 world war three conflict russia china invasion army military',
+ h:'The big powers have not fought each other directly for over 80 years.',
+ why:'News shows fighting minute by minute, so one war feels like the start of a bigger one.',
+ s:['Since 1945 there has been no direct war between great powers. Before that, it happened every few decades.','Trade, alliances and nuclear risk give big countries strong reasons not to fight each other.','A war in one place does not mean a world war is coming.'],
+ d:{t:'timeline',mode:'calm',pts:[['1914','World War 1'],['1939','World War 2'],['1945 to now','No big-power war']],note:'The longest calm between big powers in centuries'},
+ ex:{st:'Oct 1962 · Cuba',h:'The Cuban Missile Crisis',p:'In 1962 the US and the Soviet Union came close to war. Both leaders stepped back, and in 1963 they set up a direct hotline so it would never get that close by accident again.'},
+ a:'Check the news once a day, not every hour.',
+ v:[['NbuUW9i-mHs','Is war over? A paradox explained','Kurzgesagt','6 min'],['yCm9Ng0bbEQ','Is the world getting better or worse?','TED, Steven Pinker','19 min']],
+ src:'Our World in Data, war and peace; Pinker 2011'},
+{id:'nuclear',sp:"Down 83% since 1986.",f:"Will someone use nukes?",n:"−83%",hl:"nuclear warheads since 1986",g:'World',t:'Nuclear weapons',k:'nuclear nukes atomic bomb missile weapons radiation',
+ h:'Nuclear weapons have not been used in war for over 80 years. There are far fewer now.',
+ why:'Headlines say "could". Could is not will.',
+ s:['In 1986 the world had about 70,000 nuclear warheads. Today it has about 12,000.','The last use in war was in 1945.','Hotlines, treaties and inspectors exist to stop mistakes.'],
+ d:{t:'bars',bars:[['1986',70000],['Today',12000]],unit:'Nuclear warheads in the world'},
+ ex:{st:'1987 · INF Treaty',h:'A whole class of missiles destroyed',p:'Under the 1987 INF Treaty, the US and Soviet Union destroyed 2,692 missiles, with inspectors watching each other.'},
+ a:'Notice when a headline is guessing. "Could" is not "will".',
+ v:[['pKjbEQsPxXU','How arms control works','UN Office for Disarmament Affairs','2 min']],
+ src:'Federation of American Scientists; SIPRI; US State Dept'},
+{id:'politics',sp:"Daily life keeps running.",f:"Is it all corrupt?",n:"Days",hl:"for a leak to topple a prime minister",g:'World',t:'Politics and corruption',k:'politics politicians government corrupt corruption president leaders democracy officials',
+ h:'One person cannot change everything. Systems push back.',
+ why:'Political news is built to keep you watching, so it sounds worse than daily life.',
+ s:['Courts, a free press, elections and local councils all act as checks.','Most daily life, like water, schools and buses, is run locally and keeps working.','Corruption gets found. Journalists and courts expose it every year.'],
+ d:{t:'zoom',a:'Tonight\'s row',b:'Daily life keeps running'},
+ ex:{st:'Apr 2016 · Iceland',h:'The Panama Papers',p:'In 2016 journalists from around the world exposed hidden offshore money. Iceland\'s prime minister resigned within days, and countries opened investigations.'},
+ a:'Mute political news for one day and see how you feel.',
+ v:[['o08ykAqLOxk','How we can make the world better','TED, Michael Green','15 min']],
+ src:'ICIJ, Panama Papers 2016'},
+{id:'elections',sp:"Hand recounts match.",f:"Is the election rigged?",n:"5 M",hl:"ballots counted again by hand. Same result.",g:'World',t:'Elections',k:'election elections vote voting results candidate polls fraud',
+ h:'Elections have many checks. Change after them is slow.',
+ why:'Nonstop poll news makes every night feel like the final one.',
+ s:['Most votes in Europe and the US leave a paper record that can be counted again.','Observers from different parties watch the count.','Big changes need laws, budgets and courts. That takes time.'],
+ d:{t:'layers',l:['Paper ballot','Observers','Machine count','Hand audit'],end:'Result checked'},
+ ex:{st:'Nov 2020 · Georgia, US',h:'Georgia counted 5 million ballots by hand',p:'In 2020 the US state of Georgia recounted about 5 million paper ballots by hand. The result matched the machine count.'},
+ a:'Vote if you can. Then check the result once, not all night.',
+ v:[['Sc2iVJ2vOos','How elections really work','PBS','12 min']],
+ src:'Georgia Secretary of State, Nov 2020'},
+{id:'doom',sp:"Extreme poverty: 4 in 10 to 1.",f:"Is the world getting worse?",n:"4 → 1",hl:"in 10 people in extreme poverty, 1990 to now",g:'World',t:'The news feels like doom',k:'doom news bad world ending everything terrible doomscroll hopeless future',
+ h:'News shows what went wrong today. It skips what slowly got better.',
+ why:'A plane crash is news. 100,000 safe flights a day are not.',
+ s:['In 1990 about 4 in 10 people lived in extreme poverty. Today it is about 1 in 10.','Child deaths under age 5 have more than halved since 1990.','In quizzes, most people guess the world is worse than it is (Gapminder).'],
+ d:{t:'zoom',a:'Today\'s headline',b:'The 30-year trend'},
+ ex:{st:'Gapminder quiz',h:'Hans Rosling\'s quiz',p:'Rosling asked thousands of people simple questions about the world. Most did worse than random guessing, because they assumed things were getting worse.'},
+ a:'For every bad story you read, find one good one. Start with the Feed tab.',
+ v:[['jbkSRLYSojo','200 countries, 200 years, 4 minutes','BBC','5 min'],['Sm5xF-UYgdg','How not to be ignorant about the world','TED','19 min']],
+ src:'World Bank; UN IGME; Gapminder'},
+{id:'economy',sp:"They pass in about 10 months.",f:"Is a recession coming?",n:"10 mo",hl:"average US recession since 1945",g:'Money',t:'Recession and the economy',k:'economy recession inflation prices crash depression cost living',
+ h:'Recessions happen. They also end.',
+ why:'News reports every bad number. "Things slowly got better" is not a headline.',
+ s:['Since 1945, US recessions have lasted about 10 months on average.','The growth periods between them lasted about 5 years on average.','Governments and central banks have tools to soften a recession.'],
+ d:{t:'wave',dip:'Recession',up:'Recovery'},
+ ex:{st:'2008 to 2011 · US',h:'After 2008',p:'The 2008 crisis was the worst in decades. By 2011 the US economy was back to its old size, and it then grew for nearly 10 years.'},
+ a:'Start a small emergency fund. Even one week of spending helps you sleep.',
+ v:[['SwaCg7Gwtzw','What causes a recession?','TED-Ed','5 min']],
+ src:'NBER business cycle dates; US BEA'},
+{id:'bills',sp:"One simple split helps.",f:"Can I pay my bills?",n:"50/30/20",hl:"one simple split that calms money",g:'Money',t:'Paying the bills',k:'bills money rent debt pay afford expensive cost budget broke',
+ h:'You are not alone. And there is usually a way to make it smaller.',
+ why:'Money stress grows in the dark. Seeing the real numbers shrinks it.',
+ s:['In a 2026 US poll, 62% of adults said paying bills made them anxious.','A simple split helps: about 50% needs, 30% wants, 20% savings or debt.','Most energy, phone and loan companies offer payment plans if you call early.'],
+ d:{t:'bars',bars:[['Needs',50],['Wants',30],['Save',20]],unit:'The 50/30/20 split, % of pay'},
+ ex:{st:'Before a missed payment',h:'One call, one plan',p:'Many people who call a provider before missing a payment get a smaller monthly plan. Calling early is the key. Free debt advice services exist in most countries.'},
+ a:'Write your 3 biggest bills on one page. Call one provider and ask about a plan.',
+ v:[['HQzoZfc3GwQ','How to manage money: 50/30/20','WhiteBoard Finance','7 min']],
+ src:'APA Healthy Minds poll 2026'},
+{id:'market',sp:"2020 crash: back in 5 months.",f:"Will I lose my savings?",n:"5 mo",hl:"from the 2020 crash to a new high",g:'Money',t:'Stock market drops',k:'stock market stocks crash shares investments pension retirement savings drop bitcoin crypto',
+ h:'Markets drop most years. History shows they recover.',
+ why:'Checking every day turns normal wobbles into scary news. This is not money advice.',
+ s:['Over the last 20 years, the S&P 500 fell about 14% at some point in an average year.','Yet it ended most years higher, with about 10% average yearly return since 1980.','Every big US crash so far has been followed by a recovery, some fast, some slow.'],
+ d:{t:'wave',dip:'March 2020: -34%',up:'New high by August'},
+ ex:{st:'Mar to Aug 2020 · US',h:'The 2020 crash',p:'When COVID hit, the US market fell 34% in about a month. By August 2020, five months later, it was back at a new high.'},
+ a:'Check your savings once a month, not every day.',
+ v:[['qO3v3F31Vow','What are index funds?','Charles Schwab','5 min'],['TQuxVz52w2w','The stock market always wins','Art of the Problem','27 min']],
+ src:'J.P. Morgan Asset Management; S&P Dow Jones'},
+{id:'layoffs',sp:"Often the start of something.",f:"What if I lose my job?",n:"1985",hl:"Steve Jobs was fired. Then came Pixar.",g:'Money',t:'Losing my job',k:'layoff layoffs fired job loss unemployed redundancy lose',
+ h:'Losing a job is hard. Most people find work again.',
+ why:'Layoff news lists numbers. It never shows the new jobs people get months later.',
+ s:['Layoffs are usually about company money, not about you.','In the US, the typical job search after a layoff takes a few months.','Your skills, friends and past work go with you.'],
+ d:{t:'wave',dip:'Laid off',up:'New start'},
+ ex:{st:'1985 · Apple',h:'Fired, then Pixar',p:'Steve Jobs was pushed out of Apple in 1985. He started NeXT and bought Pixar, which made Toy Story. Later he said it was the best thing that could have happened to him.'},
+ a:'Write down 10 people you could tell you are looking. Most new jobs come through people.',
+ v:[['ZirKYXBmtRw','Coping with job loss','Psych Hub','3 min'],['NWH8N-BvhAw','Three secrets of resilient people','TEDx, Lucy Hone','16 min']],
+ src:'US Bureau of Labor Statistics; Stanford speech 2005'},
+{id:'pandemic',sp:"Vaccine goal: 100 days.",f:"Is another pandemic coming?",n:"100 days",hl:"the new goal for a vaccine",g:'Health',t:'Another pandemic',k:'pandemic virus covid outbreak disease spread lockdown epidemic',
+ h:'The world is much faster at spotting and stopping new viruses.',
+ why:'COVID was a real shock. The memory makes every new virus headline feel like the next one.',
+ s:['Scientists can read a new virus\'s genes within days.','COVID vaccines were ready in less than a year. The tools now exist for the next one.','In May 2025 WHO countries adopted a Pandemic Agreement to share data and vaccines faster.'],
+ d:{t:'radar',lab:'Spotted early',warn:'Days, not months'},
+ ex:{st:'CEPI 100 Days Mission',h:'The 100 Days goal',p:'Health groups (CEPI and others) now plan to have a vaccine ready within 100 days of a new threat. COVID took about 300.'},
+ a:'Wash your hands and keep your vaccines up to date. Simple, and it works.',
+ v:[['v-NEr3KCug8','How COVID vaccines were made so fast','TED-Ed','5 min']],
+ src:'WHO 2025; CEPI'},
+{id:'birdflu',sp:"No spread between people.",f:"Is bird flu next?",n:"0",hl:"ongoing person-to-person spread",g:'Health',t:'Bird flu',k:'bird flu h5n1 avian influenza chickens cows',
+ h:'Bird flu mostly affects birds. Human cases are rare.',
+ why:'"Pandemic risk" headlines skip the part where experts say the public risk is low.',
+ s:['Most human cases came from close contact with sick birds or cows.','There is no ongoing person-to-person spread.','Health agencies test animals and milk, and track the virus closely.'],
+ d:{t:'radar',lab:'Watched closely',warn:'Public risk: low'},
+ ex:{st:'2024 · US dairy farms',h:'Pasteurised milk is safe',p:'When H5N1 was found in US dairy cows in 2024, tests showed that pasteurising milk kills the virus. Shop milk stayed safe.'},
+ a:'Drink pasteurised milk and cook chicken and eggs well.',
+ v:[['GxOwAccONHo','Bird flu: what you need to know','McMaster University','3 min'],['bHB5iiDDJ-s','Why birds spread illness easily','TED-Ed','7 min']],
+ src:'US CDC; US FDA 2024'},
+{id:'lovedone',sp:"Cancer deaths down a third.",f:"What if they get ill?",n:"−34%",hl:"US cancer death rate since 1991",g:'Health',t:'Someone I love getting ill',k:'family parent mum dad love loved one sick ill illness die death',
+ h:'This is one of the most human worries there is.',
+ why:'Worry is love looking into the future. It shows how much they matter.',
+ s:['In a 2026 US survey, about half of adults named it as a top fear.','The US cancer death rate fell 34% from 1991 to 2022, about 4.5 million lives saved.','Many illnesses are found earlier now, when they are easier to treat.'],
+ d:{t:'bars',bars:[['1991',100],['2022',66]],unit:'US cancer death rate, 1991 = 100'},
+ ex:{st:'When someone is ill',h:'Specific help works best',p:'People who are ill say "let me know if you need anything" is hard to answer. "Can I bring dinner on Tuesday?" is easy to say yes to.'},
+ a:'Send someone you love a message today. Offer one specific thing.',
+ v:[['gtDS5rzd6R8','What to say to someone who is sick','TEDx, Kelly Medwick','12 min']],
+ src:'American Cancer Society 2025; Chapman Survey 2026'},
+{id:'health',sp:"Most causes are simple.",f:"Is this symptom serious?",n:"Most",hl:"symptoms have simple, common causes",g:'Health',t:'My own health',k:'health symptoms cancer disease doctor sick body pain google',
+ h:'Searching symptoms often scares more than it helps.',
+ why:'Search results show the rarest, worst cases first. Calm, common answers do not get clicks.',
+ s:['Most symptoms have simple, common causes.','Doctors call the search spiral "cyberchondria". It is common and it can be stopped.','A doctor can check what a search engine cannot.'],
+ d:{t:'zoom',a:'The scary search result',b:'The common, simple causes'},
+ ex:{st:'Page one of a search',h:'The headache search',p:'Search "headache" and rare tumours appear on page one. In real life, almost all headaches are tension or migraine, not anything serious.'},
+ a:'If something worries you, book a check-up instead of searching. No symptom searches after 9 PM.',
+ v:[['i1kyE01D9C0','Health anxiety: what is it?','Maudsley NHS','6 min']],
+ src:'NHS; Maudsley NHS Trust'},
+{id:'kids-screens',sp:"A few rules really help.",f:"Are phones hurting kids?",n:"16",hl:"Australia's minimum age for social media",g:'Health',t:'Kids and social media',k:'kids children teens social media phones screens tiktok instagram',
+ h:'Screens are not all bad. Balance is what matters, and the world is acting.',
+ why:'Stories show the worst cases. Most families find a balance that works.',
+ s:['Problems grow when screens push out sleep, play and time with people.','Many schools now go phone-free during the day.','In December 2025 Australia became the first country to ban social media accounts under 16.'],
+ d:{t:'layers',l:['Phone-free school','No phones at dinner','Phones out of bedrooms','Open talk'],end:'Healthy balance'},
+ ex:{st:'Schools in many countries',h:'Phone-free schools',p:'Schools that collect phones in the morning often report more talking and playing at break time. Several countries have made this a national rule.'},
+ a:'Try one phone-free hour at home tonight, for everyone.',
+ v:[['s2FcFVjE5ZI','How to manage your child\'s screen time','St. Louis Children\'s Hospital','2 min'],['DH9L7vJ03DE','How to give childhood back','TED, Jonathan Haidt','18 min']],
+ src:'eSafety Commissioner Australia, Dec 2025'},
+{id:'superbugs',sp:"New antibiotics are coming.",f:"Will antibiotics stop working?",n:"New",hl:"class of antibiotic found in 2024",g:'Health',t:'Superbugs',k:'superbug superbugs antibiotics resistance bacteria infection',
+ h:'Superbugs are real. So is the fight back, and it is speeding up.',
+ why:'"Post-antibiotic era" headlines skip the new medicines being found.',
+ s:['Some germs have learned to resist old medicines.','In 2020 MIT used AI to find a new antibiotic, halicin. More have followed.','In 2024 scientists announced zosurabalpin, a new class of antibiotic against a hard-to-treat germ.'],
+ d:{t:'timeline',pts:[['1928','Penicillin'],['2020','AI finds halicin'],['2024','New class']],note:'New medicines keep coming'},
+ ex:{st:'2020 · MIT',h:'AI finds new medicines',p:'MIT researchers trained an AI on thousands of molecules. It found halicin, which killed many drug-resistant germs in lab tests.'},
+ a:'Take antibiotics exactly as your doctor says, and do not ask for them for a cold.',
+ v:[['ZvhFeGEDFC8','How can we solve antibiotic resistance?','TED-Ed','6 min'],['XIbIu8cWSgw','How AI is helping find new antibiotics','PBS NewsHour','8 min']],
+ src:'MIT, Cell 2020; Nature 2024'},
+{id:'crime',sp:"Record drop in murders.",f:"Is crime getting worse?",n:"Record",hl:"one-year drop in US murders, 2025",g:'Safety',t:'Crime',k:'crime safe safety robbery violence neighbourhood stealing theft murder',
+ h:'Crime makes the news because it is unusual. It is falling.',
+ why:'Local news gathers crime from a wide area, so it feels like it is on your street.',
+ s:['US murders fell in 2025 by the biggest amount ever recorded in one year.','Violent crime in the US and much of Europe is far below its 1990s peak.','Portugal is one of the safest countries in the world (Global Peace Index).'],
+ d:{t:'zoom',a:'One local story',b:'The falling trend'},
+ ex:{st:'Gallup polls, US',h:'The perception gap',p:'In most years Gallup asked, most Americans said crime was rising, even in the years it was falling.'},
+ a:'Say hello to one neighbour this week. Strong communities are one of the best protections.',
+ v:[['PjZ5IrqP9Og','Why violent crime fell in 2025','CBS News','7 min'],['oMLYiI6Jl-0','Why people think crime is rising','Scientific American','2 min']],
+ src:'ABC News, Dec 2025; NPR, Jun 2026; Gallup'},
+{id:'shootings',sp:"Tips stop many attacks.",f:"Are we safe in public?",n:"Tips",hl:"from friends stop many planned attacks",g:'Safety',t:'Mass shootings',k:'shooting shootings gun guns mass school attack',
+ h:'These events are terrible, and still rare for any one person.',
+ why:'Wall-to-wall coverage replays one event for days, so it feels common.',
+ s:['The coverage is huge because each event is rare.','Schools and police train for them, and many plans are stopped early by tips.','It is okay to step away from the coverage. It does not make anyone safer to watch.'],
+ d:{t:'zoom',a:'Days of coverage',b:'Millions of normal days'},
+ ex:{st:'US Secret Service study',h:'Tips stop attacks',p:'Studies of stopped school attacks find that most were stopped because a friend or classmate told an adult. Speaking up works.'},
+ a:'Turn off breaking-news alerts for a day.',
+ v:[['qTmUx1tGZUk','4 ways to manage news anxiety','Therapy in a Nutshell','11 min']],
+ src:'US Secret Service NTAC, averted attacks study 2021'},
+{id:'terror',sp:"Your drive is 100× riskier.",f:"Is it safe to go out?",n:"100×",hl:"more road deaths than terror deaths",g:'Safety',t:'Terror attacks',k:'terror terrorism terrorist attack bomb',
+ h:'Terror aims to scare. Your daily risk stays very low.',
+ why:'Our brains fear sudden, dramatic risks more than everyday ones.',
+ s:['Everyday things like car travel carry far more risk than terror.','Security services stop many plots you never hear about.','Even in 2016, the worst recent year, EU road deaths were over 100 times higher than terror deaths.'],
+ d:{t:'dots',big:'Road deaths',small:'Terror deaths',ratio:100,lab:'EU, 2016, the worst recent year for terror. Area to scale.'},
+ ex:{st:'2002 · US roads',h:'Why we fear the wrong things',p:'After 9/11 many Americans drove instead of flying. Researcher Gerd Gigerenzer estimated about 1,500 extra road deaths the next year. Fear moved people to a riskier choice.'},
+ a:'Keep your plans. Go to the concert.',
+ v:[['p7EsMIxcN5s','How good are you at judging risk?','TED-Ed','5 min']],
+ src:'Global Terrorism Database; Gigerenzer 2006'},
+{id:'flying',sp:"The safest way to travel.",f:"Is my flight safe?",n:"155/155",hl:"people lived after the Hudson landing",g:'Safety',t:'Flying',k:'flying fly plane planes crash airplane flight turbulence airport',
+ h:'Flying is one of the safest ways to travel.',
+ why:'Crashes are rare, so each one becomes world news for days.',
+ s:['Commercial planes carry millions of people safely every day.','Per mile, flying is far safer than driving.','Every crash is studied, and the lessons go into every plane.'],
+ d:{t:'layers',l:['Pilot training','Two engines','Air traffic control','Checks after each flight'],end:'Safe landing'},
+ ex:{st:'15 Jan 2009 · Hudson River',h:'The Miracle on the Hudson',p:'In 2009 birds knocked out both engines on a plane over New York. The pilots landed it on the Hudson River. All 155 people survived.'},
+ a:'Keep your seatbelt on when seated. Then relax and watch the clouds.',
+ v:[['ccrVMJXMCyE','A pilot on why not to fear flying','News24','4 min'],['Z0tI-Iu6al4','Tips for nervous flyers from a pilot','My Layover Life','4 min']],
+ src:'IATA safety reports; NTSB'},
+{id:'climate',sp:"Renewables passed coal.",f:"Is it too late for the planet?",n:"2025",hl:"renewables passed coal for world power",g:'Nature',t:'Climate change',k:'climate change global warming heat carbon environment planet emissions',
+ h:'Climate change is real. So is the progress, and it is fast.',
+ why:'Climate news shows the damage. The quiet growth of clean power rarely makes headlines.',
+ s:['In the first half of 2025, renewables made more of the world\'s electricity than coal for the first time.','Big solar farms make power about 90% cheaper than in 2010.','Every bit of warming avoided matters. It is not all or nothing.'],
+ d:{t:'timeline',pts:[['2010','Solar costly'],['2021','Portugal ends coal'],['2025','Renewables pass coal']],note:'Clean power keeps growing'},
+ ex:{st:'Nov 2021 · Pego, Portugal',h:'Portugal quit coal',p:'In November 2021 Portugal closed its last coal power plant, at Pego. It was one of the first countries in Europe to do it.'},
+ a:'Pick one small change you like, such as a meat-free day or a train trip.',
+ v:[['Kl3VVrggKz4','The first sustainable generation?','TED, Hannah Ritchie','14 min'],['Z8JFCJP70rg','How cheap clean energy is flattening emissions','Science Magazine','7 min']],
+ src:'Ember, Oct 2025; IRENA; REN'},
+{id:'weather',sp:"2.4 million moved to safety.",f:"Is the weather getting scary?",n:"2.4 M",hl:"people moved to safety before a cyclone",g:'Nature',t:'Extreme weather',k:'weather storm storms hurricane flood floods wildfire fire heatwave earthquake disaster',
+ h:'Warnings have never been better.',
+ why:'Phones show every storm in the world, live. A century ago you heard about almost none.',
+ s:['A 5-day forecast today is about as good as a 1-day forecast was in 1980.','Deaths from natural disasters have fallen a lot over the last 100 years.','Early warnings give people hours or days to get safe.'],
+ d:{t:'radar',lab:'Storm spotted',warn:'Days of warning'},
+ ex:{st:'May 2020 · Bangladesh',h:'Cyclone warnings save lives',p:'In 1970 a cyclone killed about 300,000 people in Bangladesh. In 2020, Cyclone Amphan hit the same coast. The country moved about 2.4 million people to shelters, and deaths were in the tens.'},
+ a:'Turn on weather alerts on your phone.',
+ v:[['fdErsR8_NaU','How are weather forecasts made?','EUMETSAT','3 min']],
+ src:'ECMWF; Our World in Data; Bangladesh government 2020'},
+{id:'solar',sp:"We get days of warning.",f:"Could a solar storm wreck everything?",n:"1–3 days",hl:"of warning before it reaches Earth",g:'Nature',t:'Solar storms',k:'solar storm sun flare geomagnetic space weather',
+ h:'Solar storms are watched closely, and they give warning.',
+ why:'Old stories of the 1859 storm get retold. Today\'s grids are built and run with warnings.',
+ s:['Space weather forecasters watch the sun 24 hours a day.','A big storm usually takes a day or more to reach Earth, so power companies can prepare.','The best-known side effect is a beautiful aurora.'],
+ d:{t:'radar',lab:'Storm leaves the sun',warn:'1-3 days warning'},
+ ex:{st:'May 2024 · worldwide',h:'May 2024: the strongest in 20 years',p:'NOAA warned days ahead. Grids held, and millions saw the northern lights far south, even in Portugal and Spain.'},
+ a:'Sign up for aurora alerts. You might see the northern lights.',
+ v:[['HJfy8acFaOg','Space weather and the aurora','NASA','5 min']],
+ src:'NOAA Space Weather Prediction Center, May 2024'},
+{id:'asteroid',sp:"Tracked years ahead.",f:"Will an asteroid hit us?",n:"3% → 0",hl:"risk from asteroid 2024 YR4, in weeks",g:'Nature',t:'Asteroids hitting Earth',k:'asteroid asteroids meteor comet impact space hit earth',
+ h:'No known large asteroid is a threat for at least 100 years.',
+ why:'"Asteroid could hit" stories appear often. Follow-up stories saying "ruled out" rarely spread.',
+ s:['Astronomers track tens of thousands of space rocks near Earth.','NASA says no known large asteroid poses a significant risk for the next 100 years.','In 2022 NASA\'s DART spacecraft changed an asteroid\'s path on purpose. Defence works.'],
+ d:{t:'radar',lab:'Rock tracked',warn:'Path known years ahead'},
+ ex:{st:'Feb 2025 · telescopes',h:'Asteroid 2024 YR4',p:'In early 2025 this asteroid briefly had about a 3% chance of hitting Earth in 2032. More telescope data came in, and within weeks the risk dropped to almost zero. The system worked.'},
+ a:'Look up at the night sky this week, just for fun.',
+ v:[['vMu5bNadlGo','DART proves we can move an asteroid','NASA','2 min'],['V_eEXScLFBA','The asteroid hunters','NASA JPL','3 min']],
+ src:'NASA CNEOS; NASA DART 2022; ESA 2025'}
+];
+
+/* ================= Make it simple v3: visual first ================= */
+const sec=$('simple'),pick=$('m2Pick'),ansEl=$('m2Ans');
+if(sec&&ansEl){
+const GN={Nature:'Nature',Safety:'Safety'};
+const GROUPS=[...new Set(SIMPLE.map(x=>x.g))];
+const byId=id=>SIMPLE.find(x=>x.id===id);
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
+
+/* ---- drawings: 8 templates ---- */
+const W=320,H=190;
+const L=(d,cls,dl)=>`<path class="${cls} dl" pathLength="1" style="--d:${dl}" d="${d}"/>`;
+const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" class="${o.c||''} df" style="--d:${o.d||0}" text-anchor="${o.a||'middle'}" font-size="${o.fs||12}" font-weight="${o.fw||500}">${esc(s)}</text>`;
+const svg=(b,vb)=>`<svg viewBox="${vb||`0 0 ${W} ${H}`}" role="img" aria-hidden="true">${b}</svg>`;
+const DRAW={
+ timeline(d){const xs=[50,160,270];let b=L('M20 120H300','sk',0);
+  if(d.mode==='calm'){b+=L('M40 120 L50 66 L60 120','sk',.5)+L('M150 120 L160 52 L170 120','sk',.8)+L('M175 116 C215 112 255 110 300 108','sa',1.2)}
+  else b+=L('M24 112 C110 108 180 92 300 40','sa',1);
+  xs.forEach((x,i)=>{const p=d.pts[i];if(!p)return;b+=`<circle class="sk dl dot" pathLength="1" style="--d:${.3+i*.35}" cx="${x}" cy="120" r="6"/>`+T(x,146,p[0],{fw:700,fs:13,d:.4+i*.35})+T(x,164,p[1],{c:'mu',d:.5+i*.35})});
+  if(d.note)b+=T(300,26,d.note,{a:'end',c:'ac',fw:700,fs:12.5,d:1.8});
+  return svg(b)},
+ bars(d){const n=d.bars.length;
+  if(n===2&&d.bars[1][1]<d.bars[0][1]){const [a,z]=d.bars,bw=64,x1=40,x2=150,ha=102,hz=Math.max(6,z[1]/a[1]*ha),base=156,gl=d.gl||(a[1]===100?`${100-z[1]}% fewer`:`${(a[1]-z[1]).toLocaleString('en-US')} gone`);
+   let g=L(`M20 ${base}H300`,'sm',0)+`<rect class="sm dl" pathLength="1" style="--d:.15" x="${x1}" y="${base-ha}" width="${bw}" height="${ha}" rx="3"/>`
+   +T(x1+bw/2,base-ha-10,Number(a[1]).toLocaleString('en-US'),{c:'mu',fw:650,fs:14,d:.4})+T(x1+bw/2,base+20,a[0],{c:'mu',d:.3})
+   +`<rect class="fk bf" style="--d:.55" x="${x2}" y="${base-hz}" width="${bw}" height="${hz}" rx="3"/>`
+   +`<rect class="gn bf" style="--d:1" x="${x2}" y="${base-ha}" width="${bw}" height="${ha-hz-3}" rx="3"/>`
+   +T(x2+bw/2,base+20,z[0],{fw:700,d:.5})+T(x2+bw+12,base-4,Number(z[1]).toLocaleString('en-US')+' left',{a:'start',fw:650,fs:12.5,d:.9})
+   +T(x2+bw+12,base-ha+16,gl,{a:'start',c:'ac',fw:800,fs:15,d:1.5})+T(20,22,d.unit,{a:'start',c:'mu',fw:600,d:.1});
+   return svg(g)}
+  const max=Math.max(...d.bars.map(x=>x[1])),bw=Math.min(60,190/n),gap=(260-bw*n)/(n+1);let b=L('M24 150H300','sm',0);
+  d.bars.forEach((x,i)=>{const h=Math.max(4,x[1]/max*100),bx=30+gap+i*(bw+gap),last=i===n-1;
+   b+=`<rect class="${last?'fa':'fb'} bf" style="--d:${.2+i*.3}" x="${bx}" y="${150-h}" width="${bw}" height="${h}" rx="3"/>`+`<rect class="sk dl" pathLength="1" style="--d:${.2+i*.3}" x="${bx}" y="${150-h}" width="${bw}" height="${h}" rx="3"/>`
+   +T(bx+bw/2,142-h,Number(x[1]).toLocaleString('en-US'),{fw:750,fs:14,d:.7+i*.3,c:last?'ac':''})+T(bx+bw/2,170,x[0],{c:'mu',d:.5+i*.3})});
+  b+=T(24,20,d.unit,{a:'start',c:'mu',fw:600,d:.1});return svg(b)},
+ wave(d){let b=`<path class="sm" stroke-dasharray="4 5" d="M16 95H304"/>`;
+  b+=L('M16 95 L92 95 C118 95 128 152 152 152 C178 152 200 72 232 64 C262 57 284 52 304 47','sk',.1);
+  b+=`<circle class="fa df" style="--d:.6" cx="152" cy="152" r="5"/><circle class="fa df" style="--d:1.1" cx="304" cy="47" r="6"/>`;
+  b+=T(152,178,d.dip,{fw:650,d:.65})+T(300,28,d.up,{a:'end',c:'ac',fw:750,fs:13.5,d:1.15})+T(20,86,'Normal',{a:'start',c:'mu',d:.2});return svg(b)},
+ layers(d){const xs=[86,140,194,248],gaps=[[92,116],[100,124],[58,82],[104,128]];let b='';
+  xs.forEach((x,i)=>{const [g1,g2]=gaps[i];b+=`<rect class="sk dl" pathLength="1" style="--d:${i*.18}" x="${x-6}" y="40" width="12" height="${g1-40}" rx="5"/><rect class="sk dl" pathLength="1" style="--d:${i*.18}" x="${x-6}" y="${g2}" width="12" height="${150-g2}" rx="5"/>`+T(x,30,i+1,{fw:700,c:'mu',d:.2+i*.18})});
+  [[70,80],[96,134],[108,188]].forEach(([y,stop],k)=>{b+=L(`M18 ${y}H${stop-2}`,'sk',.9+k*.25)+`<path class="sa dl" pathLength="1" style="--d:${1.3+k*.25}" d="M${stop-2} ${y-7}V${y+7}"/>`});
+  b+=L('M282 96l8 8 16-18','sa',1.9)+T(294,128,d.end,{a:'middle',c:'ac',fw:750,fs:12.5,d:2});
+  return svg(b)},
+ cut(d){const xs=[50,160,270];let b=`<g class="fo" style="--d:1.9">${L('M105 90H138','sk',.45)}${L('M182 90H248','sk',.75)}<circle class="sk dl" pathLength="1" style="--d:.5" cx="160" cy="90" r="22"/><circle class="sk dl" pathLength="1" style="--d:.8" cx="270" cy="90" r="22"/>${T(160,134,d.s[1],{fw:600,d:.6})}${T(270,134,d.s[2],{fw:600,d:.9})}</g>`;
+  b+=L('M72 90H105','sk',.2)+`<circle class="sk dl" pathLength="1" style="--d:.1" cx="50" cy="90" r="22"/>`+T(50,134,d.s[0],{fw:600,d:.2});
+  xs.forEach((x,i)=>{b+=T(x,95,i+1,{fw:700,fs:14,d:.15+i*.3})});
+  b+=`<path class="sa dl" pathLength="1" stroke-dasharray="1 1" style="--d:1.35" d="M105 52V128"/>`+T(105,42,d.cut,{c:'ac',fw:750,fs:13.5,d:1.5});
+  return svg(b)},
+ dots(d){const R=62,r=Math.max(3,R/Math.sqrt(d.ratio||100));let b=`<circle class="sk dl" pathLength="1" style="--d:0" cx="104" cy="92" r="${R}"/><circle class="fb bf" style="--d:.2" cx="104" cy="92" r="${R}"/>`;
+  b+=T(104,90,d.big,{fw:700,fs:13,d:.6})+T(104,108,'Everyday risk',{c:'mu',fs:11.5,d:.7});
+  b+=`<circle class="fa df" style="--d:1.1" cx="236" cy="${154-r}" r="${r}"/>`+T(250,156,d.small,{a:'start',c:'ac',fw:750,fs:13,d:1.2});
+  b+=L(`M236 ${146-2*r}C236 110 200 96 172 94`,'sm',1.3)+T(160,182,d.lab||'',{c:'mu',fs:11,d:1.5});return svg(b)},
+ radar(d){let b=[28,52,76].map((r,i)=>`<circle class="sm dl" pathLength="1" style="--d:${i*.15}" cx="96" cy="95" r="${r}"/>`).join('')+`<path class="sm" d="M20 95H172M96 19V171"/>`;
+  b+=`<g class="sw"><path class="swl" d="M96 95L96 19"/></g>`;
+  b+=`<circle class="fa df" style="--d:1.3" cx="150" cy="48" r="5.5"/><circle class="sa dl" pathLength="1" style="--d:1.35" cx="150" cy="48" r="11"/>`+L('M150 48 C170 34 186 26 200 18','sa',1.6);
+  b+=`<circle class="fa" cx="96" cy="95" r="4"/>`;
+  return svg(b,'0 0 210 190')},
+ zoom(d){const pts=[];for(let x=10;x<=310;x+=10){let y=118+Math.sin(x*.21)*4+Math.cos(x*.07)*3;if(x===220)y=46;if(x===210||x===230)y=104;pts.push(`${x} ${y.toFixed(1)}`)}
+  let b=`<g class="zm"><path class="sk" d="M${pts.join(' L')}"/><rect class="sa" stroke-dasharray="4 4" x="203" y="36" width="34" height="80" rx="4"/></g>`;
+  b+=`<text x="160" y="24" class="fz" style="--d:1.2" text-anchor="middle" font-size="14" font-weight="750">${esc(d.a)}</text>`;
+  b+=T(160,24,d.b,{fw:750,fs:14,d:2.3,c:'ac'})+T(220,134,d.a,{c:'mu',fs:11,d:2.4})+T(20,172,'Zoomed out: the whole picture',{a:'start',c:'mu',fs:11,d:2.5});
+  return svg(b)}
+};
+function drawing(d){
+ if(d.t==='radar')return `<figure class="m2-draw rd">${DRAW.radar(d)}<figcaption class="m2-rdt"><b>${esc(d.lab)}</b><span>${esc(d.warn)}</span></figcaption></figure>`;
+ const fn=DRAW[d.t];if(!fn)return '';
+ return `<figure class="m2-draw">${fn(d)}</figure>`;
+}
+
+/* ---- v4 landing: colour shutters ---- */
+const GC={World:'#2B3A8A',Tech:'#195870',Money:'#7A2658',Nature:'#1B6646',Safety:'#8F2D2A',Health:'#4E2B85'};
+const col=x=>GC[x.g]||'#2B3A8A';
+const lift=(h,a)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(v+(255-v)*a));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const SIX=['nuclear','bills','ai-jobs','crime','climate','lovedone'];
+const srchI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+const panel=x=>`<button type="button" class="m4-p" data-id="${x.id}" style="--c:${col(x)}"><span class="m4-g">${esc(x.g)}</span><span class="m4-q">${esc(x.f)}</span><span class="m4-sp">${esc(x.sp||x.hl)}</span>${drawing(x.d).replace('class="m2-draw','class="m2-draw st')}<i class="m4-sun" aria-hidden="true"></i></button>`;
+pick.innerHTML=`<div class="m4-bar" id="m4Bar"><div><p class="m2-lab">Make it simple</p><h2 class="m4-h">What's worrying you?</h2></div><button type="button" class="m4-sb" data-all>${srchI}<span>Search all 30</span></button></div>
+<div class="m4-sh" id="m4Sh">${SIX.map(id=>panel(byId(id))).join('')}<button type="button" class="m4-p m4-all" data-all><span class="m4-q">All 30</span><span class="m4-sp">Search or browse every worry</span>${arrow}</button></div>
+<div class="m4-allv" id="m4All" hidden><div class="m4-top"><button type="button" class="m2-back" data-home>${back}Top 6</button><form class="m4-srch" id="m3Form" role="search">${srchI}<input id="m3Q" type="search" placeholder="Search a worry" autocomplete="off" aria-label="Search worries"></form></div>
+${GROUPS.map(g=>`<section class="m4-gb" style="--c:${GC[g]||'#2B3A8A'}"><h3>${esc(g)}</h3><ul>${SIMPLE.filter(x=>x.g===g).map(x=>`<li><button type="button" data-id="${x.id}"><span class="q">${esc(x.f)}</span><span class="sp">${esc(x.sp||x.hl)}</span></button></li>`).join('')}</ul></section>`).join('')}
+<div class="m4-empty" id="m4E" hidden></div></div>`;
+const sh=$('m4Sh'),allv=$('m4All'),q=$('m3Q'),emptyEl=$('m4E'),bar=$('m4Bar');
+function act(c,on){if(c.classList.contains('act')===on)return;c.classList.toggle('act',on);const f=c.querySelector('.m2-draw');if(on&&f){f.classList.remove('st','go');void f.getBoundingClientRect();f.classList.add('go')}}
+const pnl=e=>e.target.closest&&e.target.closest('.m4-p:not(.m4-all)');
+sh.addEventListener('pointerover',e=>{const c=pnl(e);if(c&&e.pointerType==='mouse')act(c,true)});
+sh.addEventListener('pointerout',e=>{const c=pnl(e);if(c&&e.pointerType==='mouse'&&!c.contains(e.relatedTarget))act(c,false)});
+sh.addEventListener('focusin',e=>{const c=pnl(e);if(c)act(c,true)});
+sh.addEventListener('focusout',e=>{const c=pnl(e);if(c)act(c,false)});
+function norm(t){return t.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>1)}
+function find(s){const qs=norm(s);if(!qs.length)return[];
+ return SIMPLE.map(x=>{const keys=norm(x.k+' '+x.t+' '+x.f+' '+x.g);let sc=0;qs.forEach(w=>{if(keys.includes(w))sc+=3;else if(w.length>3&&keys.some(k=>k.startsWith(w)||(w.startsWith(k)&&k.length>3)))sc+=1});return[sc,x]}).filter(r=>r[0]>0).sort((a,b)=>b[0]-a[0]).map(r=>r[1])}
+let sample=null;window.claude?.use?.('sample').then(s=>{sample=s}).catch(()=>{});
+function filterAll(s){const hits=s.length<2?null:new Set(find(s).map(x=>x.id));let n=0;
+ allv.querySelectorAll('.m4-gb').forEach(g=>{let k=0;g.querySelectorAll('li').forEach(li=>{const on=!hits||hits.has(li.firstElementChild.dataset.id);li.hidden=!on;if(on)k++});g.hidden=!k;n+=k});
+ emptyEl.hidden=!!n;if(!n)emptyEl.innerHTML=`<p>Not in our list yet. We add worries with each weekly update.</p>${sample?'<button type="button" data-ai>Ask AI instead</button>':''}`}
+function showAll(on){allv.hidden=!on;sh.hidden=on;bar.hidden=on;sec.scrollTop=0;if(on){q.value='';filterAll('');if(matchMedia('(hover: hover)').matches)setTimeout(()=>q.focus({preventScroll:true}),60)}}
+q.addEventListener('input',()=>filterAll(q.value.trim()));
+$('m3Form').addEventListener('submit',e=>{e.preventDefault();const r=find(q.value);if(r.length)open(r[0])});
+function grow(el,x){if(!x)return;if(reduce){open(x);return}
+ const r=el.getBoundingClientRect(),o=document.createElement('div');o.className='m4-grow';o.setAttribute('aria-hidden','true');
+ o.style.cssText=`--c:${col(x)};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(o);
+ void o.offsetWidth;o.classList.add('on');
+ setTimeout(()=>{open(x);requestAnimationFrame(()=>{o.classList.add('out');setTimeout(()=>o.remove(),500)})},600)}
+pick.addEventListener('click',e=>{
+ if(e.target.closest('[data-all]')){showAll(true);return}
+ if(e.target.closest('[data-home]')){showAll(false);return}
+ const b=e.target.closest('[data-id]');if(b){grow(b,byId(b.dataset.id));return}
+ if(e.target.closest('[data-ai]'))askAI(q.value.trim())});
+
+/* ---- story mode ---- */
+function vid(v,big){const [id,t,ch,len]=v;return `<a class="m2-vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener" data-v="${esc(id)}" aria-label="Play video: ${esc(t)}"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/${big?'maxresdefault':'hqdefault'}.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else this.remove()"><span class="m2-pl" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 1.8v12.4L13.5 8z"/></svg></span><span class="m2-tx"><b>${esc(t)}</b><span>${esc(ch)} · ${esc(len)}</span></span></a>`}
+const numB=s=>String(s).split(/(\d(?:[\d,.]*\d)?%?)/).map((x,i)=>i%2?`<b>${esc(x)}</b>`:esc(x)).join('');
+let io=null,vidOn=false,scrs=[];
+const vidOff=()=>{if(vidOn){vidOn=false;window.dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}))}};
+const ticks=document.createElement('nav');ticks.className='m3-ticks';ticks.setAttribute('aria-label','Answer screens');ticks.hidden=true;$('m2').appendChild(ticks);
+function countUp(el){const raw=el.dataset.n||'',m=raw.match(/\d[\d,.]*/);if(!m||reduce){el.textContent=raw;return}
+ const tgt=parseFloat(m[0].replace(/,/g,'')),dec=(m[0].split('.')[1]||'').length,pre=raw.slice(0,m.index),post=raw.slice(m.index+m[0].length),t0=performance.now(),D=1300;
+ const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3),v=tgt*e;el.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'))+post;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function open(x){
+ if(!x)return;vidOff();
+ const i=SIMPLE.indexOf(x),nx=SIMPLE.filter(y=>y.g===x.g&&y.id!==x.id)[0]||SIMPLE[(i+1)%SIMPLE.length];
+ const nxt=SIMPLE[(i+1)%SIMPLE.length].g===x.g?SIMPLE[(i+1)%SIMPLE.length]:nx;
+ const v1=(x.v||[])[0],v2=(x.v||[])[1];
+ const c=col(x),c2=lift(c,.1),nc=col(nxt);ansEl.style.setProperty('--c',c);
+ ansEl.innerHTML=`
+ <section class="m3-s m3-s1" data-hb="${c}" data-dk="1"><div class="m3-top"><button type="button" class="m2-back" data-back>${back}All worries</button><b>${esc(x.f)}</b></div>${drawing(x.d)}<h2 class="m2-truth">${esc(x.h)}</h2></section>
+ <section class="m3-s m3-s2" style="--bg:${c2}" data-hb="${c2}" data-dk="1"><p class="m2-kick">The real scale</p><p class="m3-big${x.n.length>6?' sm':''}" data-n="${esc(x.n)}">${esc(x.n)}</p><p>${esc(x.hl)}</p><div class="m3-fact" data-k="-1" data-f="${esc(JSON.stringify(x.s||[]))}"><p class="m3-ft" aria-live="polite"></p><button type="button" class="m3-more" data-more>${(x.s||[]).length} quick facts</button></div></section>
+ <section class="m3-s m3-s3" style="--bg:#8E3B5E" data-hb="#8E3B5E" data-dk="1"><p class="m3-st">${esc(x.ex.st||'A real example')}</p><h3>${esc(x.ex.h)}</h3><p>${esc(x.ex.p)}</p></section>
+ ${v1?`<section class="m3-s m3-s4" style="--bg:#D4663E" data-hb="#D4663E" data-dk="0"><p class="m2-kick">Watch · ${esc(v1[3])}</p>${vid(v1,1)}</section>`:''}
+ <section class="m3-s m3-s5" style="--bg:#F8C98A" data-hb="#F8C98A" data-dk="0"><i class="m4-rise" aria-hidden="true"></i><p class="m2-kick">One thing you can do</p><p class="m2-act">${esc(x.a)}</p>
+  <button type="button" class="m3-next" style="--nc:${nc}" data-id="${nxt.id}"><span>Next worry</span><b>${esc(nxt.f)}</b><i>${esc(nxt.sp||nxt.hl)}</i></button>
+  <div class="m3-links">${v2?`<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v2[0])}" target="_blank" rel="noopener">Watch one more: ${esc(v2[1])} (${esc(v2[3])})</a>`:''}<button type="button" data-back>All worries</button></div>
+  <p class="m2-src">Sources: ${esc(x.src||'')}. Facts checked December 2026.</p></section>`;
+ scrs=[...ansEl.querySelectorAll('.m3-s')];
+ ticks.innerHTML=scrs.map((s,k)=>`<button type="button" data-t="${k}" aria-label="Screen ${k+1}"><i></i></button>`).join('');
+ pick.hidden=true;ansEl.hidden=false;ticks.hidden=false;sec.classList.add('story');sec.scrollTop=0;
+ if(io)io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const s=en.target,k=scrs.indexOf(s);
+   sec.style.setProperty('--hb',s.dataset.hb);sec.style.setProperty('--tk',s.dataset.dk==='1'?'#FAF3E6':'#261815');document.documentElement.classList.toggle('hd-sd',s.dataset.dk==='1');s.classList.add('on');ticks.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===k));
+   const f=s.querySelector('.m2-draw');if(f&&!f.classList.contains('go'))f.classList.add('go');
+   const n=s.querySelector('.m3-big');if(n&&!n.dataset.done){n.dataset.done=1;countUp(n)}}),{root:sec,threshold:.55});
+ scrs.forEach(s=>io.observe(s));
+}
+function close(){vidOff();ansEl.hidden=true;ansEl.innerHTML='';ticks.hidden=true;sec.classList.remove('story');pick.hidden=false;sec.style.setProperty('--hb','#FAF3E6');sec.style.setProperty('--tk','#261815');document.documentElement.classList.remove('hd-sd');sec.scrollTop=0}
+ticks.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)scrs[+b.dataset.t]?.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+ansEl.addEventListener('click',e=>{
+ if(e.target.closest('[data-back]')){close();return}
+ const it=e.target.closest('[data-id]');if(it){open(byId(it.dataset.id));return}
+ const m=e.target.closest('[data-more]');if(m){const box=m.parentNode,fs=JSON.parse(box.dataset.f||'[]'),k=(+box.dataset.k+1)%fs.length,p=box.querySelector('.m3-ft');box.dataset.k=k;p.classList.remove('in');void p.offsetWidth;p.innerHTML=numB(fs[k]);p.classList.add('in');m.textContent=`Next fact · ${k+1}/${fs.length}`;return}
+ const v=e.target.closest('[data-v]');
+ if(v&&!window.claude){e.preventDefault();if(!v.querySelector('iframe')){const fr=document.createElement('iframe');fr.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.dataset.v)}?autoplay=1&playsinline=1&rel=0`;fr.title=v.getAttribute('aria-label')||'Video';fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;v.appendChild(fr);vidOn=true;window.dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}))}}
+});
+/* header colour on this light page */
+const syncHd=()=>{document.documentElement.classList.toggle('hd-simple',!sec.hidden);if(sec.hidden)document.documentElement.classList.remove('hd-sd');else if(!ansEl.hidden)document.documentElement.classList.toggle('hd-sd',(scrs.find(x=>x.classList.contains('on'))||scrs[0])?.dataset.dk==='1');if(sec.hidden){ticks.hidden=true;if(vidOn){ansEl.querySelectorAll('.m2-vid iframe').forEach(f=>f.remove());vidOff()}}else if(!ansEl.hidden)ticks.hidden=false};
+new MutationObserver(syncHd).observe(sec,{attributes:true,attributeFilter:['hidden']});syncHd();
+/* AI fallback (Claude preview only) */
+const rules='You explain a topic that worries someone. Calm, kind, plain words. Short sentences. A 12-year-old must understand. Facts only. Do not hide real risks, do not make it sound scary. Maximum 5 short sentences, then one line that starts "What you can do:" with one small, real action. No headings, no lists, no markdown. Topic: ';
+async function askAI(s){if(!sample||!s)return;emptyEl.hidden=false;emptyEl.innerHTML='<p>Thinking...</p>';
+ try{const r=await sample(rules+s,{modelTier:'quick'});const t=r.text||'',k=t.indexOf('What you can do:');
+  emptyEl.innerHTML=`<div class="m4-ai"><p class="m2-kick">Written by AI just now</p><p>${esc(k<0?t:t.slice(0,k))}</p>${k<0?'':`<p class="m2-kick" style="margin-top:18px">One thing you can do</p><p>${esc(t.slice(k+16).trim())}</p>`}</div>`}
+ catch(err){emptyEl.innerHTML='<p>Could not get an answer. Pick a worry instead.</p>'}}
+}
+
+/* ================= Sun clock: weekly countdown ================= */
+const logo=document.querySelector('.top .logo');
+if(logo){
+ const HOUR=9,DAY=864e5;
+ function times(now){const n=new Date(now);n.setHours(HOUR,0,0,0);n.setDate(n.getDate()+((6-n.getDay()+7)%7));if(n<=now)n.setDate(n.getDate()+7);const p=new Date(n);p.setDate(p.getDate()-7);return{next:n,prev:p}}
+ function split(ms){ms=Math.max(0,ms);const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return{d,h,m,s}}
+ const btn=document.createElement('button');btn.type='button';btn.className='sclk';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sstrip');
+ const ticks=[...Array(8)].map((_,i)=>`<line class="tk" data-i="${i}" x1="${(i*66/7).toFixed(1)}" x2="${(i*66/7).toFixed(1)}" y1="13.5" y2="16.5"/>`).join('');
+ btn.innerHTML=`<svg viewBox="0 0 66 18" aria-hidden="true"><defs><radialGradient id="sclkG" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".6" stop-color="#FFB54D"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient></defs><line class="hz" x1="0" x2="66" y1="15" y2="15"/>${ticks}<circle class="sn" cx="0" cy="0" r="3.4"/></svg><span class="sh"><span class="sl">New </span><span class="sv"></span></span>`;
+ logo.appendChild(btn);
+ const sun=btn.querySelector('.sn'),sv=btn.querySelector('.sv');
+ const strip=document.createElement('div');strip.className='sstrip';strip.id='sstrip';strip.hidden=true;strip.setAttribute('role','region');strip.setAttribute('aria-label','Next edition countdown');
+ const DN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ strip.innerHTML=`<i class="bgN"></i><i class="bgD"></i><div class="ss-in"><button type="button" class="ss-x" aria-label="Close countdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="ss-k" id="ssK">Next edition</p><p class="ss-n" id="ssN" aria-live="off"></p><p class="ss-t" id="ssT"></p><svg class="ss-hz" aria-hidden="true"></svg></div>`;
+ document.body.appendChild(strip);
+ const ssN=strip.querySelector('#ssN'),ssT=strip.querySelector('#ssT'),ssK=strip.querySelector('#ssK'),hz=strip.querySelector('.ss-hz');
+ let HW=780,ssSun,ssGhost;
+ const arcY=p=>70-6-Math.pow(p,1.15)*52;
+ function buildHz(){HW=Math.max(260,strip.querySelector('.ss-in').clientWidth||780);hz.setAttribute('viewBox',`0 0 ${HW} 96`);
+  const arc=[...Array(41)].map((_,i)=>{const p=i/40;return `${i?'L':'M'}${(p*HW).toFixed(1)} ${arcY(p).toFixed(1)}`}).join(' ');
+  const small=HW<480;
+  hz.innerHTML=`<defs><radialGradient id="ssG" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".55" stop-color="#FFC56B"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient></defs><path d="${arc}" fill="none" stroke="rgba(255,246,230,.3)" stroke-width="1.2" stroke-dasharray="3 5"/><line x1="0" x2="${HW}" y1="70" y2="70" stroke="#FFF6E6" stroke-width="1.4" opacity=".8"/>`+DN.map((n,i)=>{const x=i*HW/7;return `<line x1="${x}" x2="${x}" y1="64" y2="76" stroke="#FFF6E6" stroke-width="1.2" opacity=".7"/><text x="${x}" y="92" text-anchor="${i===0?'start':i===7?'end':'middle'}" data-i="${i}">${small?n[0]:n}</text>`}).join('')+`<circle id="ssGhost" r="6" fill="none" stroke="#FFF6E6" stroke-width="1.4" opacity=".75"/><circle id="ssSun" r="13" fill="url(#ssG)"/>`;
+  ssSun=hz.querySelector('#ssSun');ssGhost=hz.querySelector('#ssGhost')}
+ const place=(el,p)=>{el.setAttribute('cx',(p*HW).toFixed(1));el.setAttribute('cy',arcY(p).toFixed(1))};
+ let state={};
+ function compute(){const now=new Date(),{next,prev}=times(now),fresh=now-prev<15*36e5,p=Math.min(1,(now-prev)/(next-prev));let di=(now.getDay()+1)%7;if(now.getDay()===6&&now<next&&!fresh)di=7;return{now,next,prev,fresh,p,di}}
+ function tickMini(){state=compute();const {p,di,fresh,next,now}=state;const x=p*66,y=15-3.4-p*9;sun.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+  btn.querySelectorAll('.tk').forEach(t=>t.classList.toggle('now',+t.dataset.i===di));
+  const t=split(next-now);sv.textContent=fresh?'edition out':(t.d>0?`Sat · ${t.d}d ${t.h}h`:`Sat · ${t.h}h ${t.m}m`);
+  btn.setAttribute('aria-label',fresh?'New weekly edition is out. Open countdown to the next one':`Updated weekly. Next edition Saturday 9 AM, in ${t.d} days ${t.h} hours. Open countdown`);
+  if(!strip.hidden)tickStrip()}
+ const pad=n=>String(n).padStart(2,'0');
+ function tickStrip(){const {next,now,fresh}=state,t=split(next-now);
+  ssK.textContent=fresh?'This week\'s edition is out':'Next edition in';
+  const sig=t.d?'d':'h';if(ssN.dataset.sig!==sig){ssN.dataset.sig=sig;ssN.innerHTML=(t.d?'<span><b data-k="d"></b><small>d</small></span>':'')+'<span><b data-k="h"></b><small>h</small></span><span><b data-k="m"></b><small>m</small></span><span class="sec"><b data-k="s"></b><small>s</small></span>'}
+  ssN.querySelectorAll('b').forEach(b=>{const k=b.dataset.k;b.textContent=k==='d'||k==='h'?t[k]:pad(t[k])});
+  ssT.textContent=fresh?'Fresh stories and a new song landed today. Scroll the Feed. The one after comes next Saturday.':'Updated weekly. New stories and a new song every Saturday at 9:00 your time. Come back Saturday!';
+  strip.querySelectorAll('.ss-hz text').forEach(x=>x.classList.toggle('now',+x.dataset.i===state.di))}
+ let anim=0,secT=0;
+ function openStrip(){state=compute();strip.hidden=false;buildHz();document.documentElement.classList.add('ss-open');tickStrip();btn.setAttribute('aria-expanded','true');place(ssGhost,state.p);place(ssSun,state.p);
+  requestAnimationFrame(()=>{strip.classList.add('open');
+   if(reduce){place(ssSun,1);strip.classList.add('lit');return}
+   const p0=state.p,t0=performance.now()+250,D=1200;cancelAnimationFrame(anim);
+   const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;place(ssSun,p0+(1-p0)*e);if(k>.2)strip.classList.add('lit');if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)});
+  clearInterval(secT);secT=setInterval(()=>{state=compute();tickStrip()},1000)}
+ function closeStrip(){strip.classList.remove('open','lit');document.documentElement.classList.remove('ss-open');btn.setAttribute('aria-expanded','false');clearInterval(secT);cancelAnimationFrame(anim);setTimeout(()=>{if(!strip.classList.contains('open'))strip.hidden=true},560)}
+ btn.addEventListener('click',e=>{e.stopPropagation();strip.classList.contains('open')?closeStrip():openStrip()});
+ strip.querySelector('.ss-x').addEventListener('click',closeStrip);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&strip.classList.contains('open'))closeStrip()});
+ document.addEventListener('pointerdown',e=>{if(strip.classList.contains('open')&&!strip.contains(e.target)&&!btn.contains(e.target))closeStrip()});
+ tickMini();setInterval(tickMini,30000);
+ window.happyClock={open:openStrip,close:closeStrip,get next(){return compute().next}};
+}
+})();
+</script>
+<!-- MIS2 END -->
 <!-- SND START: feed sound, auto-scroll, spark game (18 Dec 2026). Songs made with Gemini (Lyria 3.5). Audio in audio/. -->
 <style>
 .snd-sun{position:fixed;left:0;top:0;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;pointer-events:none;z-index:1;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,214,140,.55),rgba(255,183,3,.18) 38%,rgba(255,183,3,0) 68%);opacity:0;transform:translate3d(var(--sx,50vw),var(--sy,50vh),0) scale(var(--ss,1));will-change:transform,opacity}
