@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy</title>
-<meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple has 30 ready, calm answers to common worries such as AI, money, war and health.">
+<meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple has 30 ready, calm answers to common worries such as AI, money, war and health. Watch lists feel-good and funny films with run times, a 2-tap "pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap" rel="stylesheet">
 <style>
@@ -249,7 +249,9 @@ input::placeholder{color:var(--fg2);opacity:.75}
  <div class="logo"><i aria-hidden="true"></i>happy<span class="left" id="left" aria-live="off"></span></div>
  <nav class="tabs" role="tablist" aria-label="Views">
   <button role="tab" id="t-news" aria-selected="true" aria-controls="news">Feed</button>
-  <button role="tab" id="t-simple" aria-selected="false" aria-controls="simple">Make it simple</button>
+  <button role="tab" id="t-simple" aria-selected="false" aria-controls="simple"><span class="lg">Make it simple</span><span class="sm">Simple</span></button>
+  <button role="tab" id="t-movies" aria-selected="false" aria-controls="movies">Watch</button>
+  <button role="tab" id="t-feedfix" aria-selected="false" aria-controls="feedfix">Fix<span class="lg"> your</span> feed</button>
  </nav>
 </header>
 
@@ -275,6 +277,416 @@ input::placeholder{color:var(--fg2);opacity:.75}
   <div class="groups" id="chips"></div>
  </div>
 </section>
+
+<!-- HM-FF START: Happy movies + Fix your feed. Source: happy-web/extras/movies-feed.html. Facts checked Dec 2026. -->
+<style>
+#movies,#feedfix{position:fixed;inset:0;z-index:3;overflow-y:auto;display:grid;place-items:start center;padding:90px 16px 40px}
+.hx h3{margin:0;font:700 clamp(22px,3.6vw,28px)/1.12 var(--fd),sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.hx .seg{display:flex;flex-wrap:wrap;gap:8px}
+.hx .seg button{border:0;background:color-mix(in srgb,var(--fg) 9%,transparent);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;transition:background .3s,color .3s}
+.hx .seg button:hover{background:color-mix(in srgb,var(--fg) 16%,transparent)}
+.hx .seg button[aria-pressed=true]{background:var(--fg);color:var(--inv)}
+.hm-list{list-style:none;margin:4px 0 0;padding:0;width:100%;display:grid}
+.hm-list li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.hm-list li:last-child{border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.hm-t{font:700 clamp(20px,3.2vw,24px)/1.15 var(--fd),sans-serif;letter-spacing:-.02em}
+.hm-m{font-size:14px;color:var(--fg2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hm-p{grid-column:1/-1;margin:0;color:var(--fg2);font-size:16px}
+.hm-w{grid-column:1/-1;justify-self:start;font-size:14px;font-weight:600;text-underline-offset:4px;padding:6px 0}
+.hm-note{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--fg2)}
+@media(prefers-reduced-motion:no-preference){.hm-list li{animation:up .6s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*40ms)}}
+.hx-view{display:grid;gap:14px;justify-items:start;width:100%}
+.hx-views{margin-bottom:6px}
+.hm-pick{width:100%;display:grid;gap:10px;padding:20px 22px;border-radius:22px;background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.hm-q{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--fg2)}
+#hmRes:not(:empty){display:grid;gap:6px;margin-top:8px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+#hmRes .hm-t{font-size:clamp(24px,4.6vw,32px)}
+#hmRes .acts{margin-top:6px}
+.cv-list{list-style:none;margin:4px 0 0;padding:0;width:100%;display:grid}
+.cv-list li{padding:18px 0;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);display:grid;gap:6px}
+.cv-list li:last-child{border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.cv-list .hm-t{font-size:clamp(20px,3.4vw,25px)}
+.cv-list a{font-size:15px;font-weight:600;text-underline-offset:4px;color:var(--fg)}
+.cv-list small{color:var(--fg2);font-size:14px}
+.ff-tags a{background:color-mix(in srgb,var(--fg) 9%,transparent);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.ff-tags a:hover{background:color-mix(in srgb,var(--fg) 16%,transparent)}
+.ff-acc{display:grid;gap:10px;width:100%}
+.ff-acc b{font-size:14px;color:var(--fg)}
+.ff-week{display:flex;flex-wrap:wrap;gap:8px}
+.ff-chart{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;height:110px;width:100%;max-width:420px}
+.ff-chart div{display:grid;grid-template-rows:1fr auto;gap:4px;height:100%;text-align:center;font-size:12px;color:var(--fg2)}
+.ff-chart i{align-self:end;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ffd27a,#ff8a3d);min-height:4px}
+.ff-chart i.no{background:color-mix(in srgb,var(--fg) 10%,transparent)}
+.ff-step{width:100%;display:grid;gap:12px;padding-top:26px;margin-top:8px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.ff-n{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.ff-step p{margin:0;color:var(--fg2);font-size:17px}
+.ff-step ol,.ff-step ul{margin:0;padding-left:1.2em;display:grid;gap:8px;color:var(--fg2);font-size:16px}
+.ff-step li b{color:var(--fg)}
+.ff-stat{display:grid;gap:4px}
+.ff-stat b{font:800 clamp(40px,9vw,64px)/1 var(--fd),sans-serif;letter-spacing:-.04em;color:var(--fg)}
+.ff-stat span{color:var(--fg2);font-size:16px;max-width:30em}
+.ff-step details{font-size:14px;color:var(--fg2)}
+.ff-step summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.ff-step details p,.ff-step details li{font-size:14px}
+.ff-vids{list-style:none!important;padding:0!important;display:grid;gap:0!important}
+.ff-vids li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 10%,transparent)}
+.ff-vids input{flex:none;width:22px;height:22px;min-height:0;padding:0;border-radius:4px;box-shadow:none;background:none;accent-color:#ff8a3d;margin:0;cursor:pointer}
+.ff-vids a{color:var(--fg);font-weight:600;text-underline-offset:4px}
+.ff-vids small{display:block;color:var(--fg2);font-size:13px;font-weight:400}
+.ff-count{font-weight:600;color:var(--fg)!important}
+.ff-tags{display:flex;flex-wrap:wrap;gap:8px}
+.ff-tags span{background:color-mix(in srgb,var(--fg) 9%,transparent);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.ff-prompt{width:100%;margin:0;white-space:pre-wrap;font:15px/1.5 var(--ft),sans-serif;color:var(--fg);background:color-mix(in srgb,var(--fg) 7%,transparent);border-radius:18px;padding:18px 20px}
+.ff-today{font:700 clamp(22px,4vw,30px)/1.15 var(--fd),sans-serif;letter-spacing:-.02em;color:var(--fg)!important}
+.ff-dots{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;width:100%;max-width:420px}
+.ff-dots i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.ff-dots i.on{background:linear-gradient(180deg,#ffd27a,#ff8a3d)}
+.ff-dots i.now{box-shadow:0 0 0 2px var(--fg)}
+@media(max-width:700px){.tabs{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 120px)}.tabs::-webkit-scrollbar{display:none}.tabs button{white-space:nowrap}.tabs .lg{display:none}}
+.tabs .sm{display:none}@media(max-width:700px){.tabs .sm{display:inline}}
+@media(max-width:430px){.top .left{display:none}.tabs button{padding:10px 7px}.tabs button::after{left:7px;right:7px}.tabs{max-width:calc(100vw - 112px)}}
+</style>
+
+<section id="movies" role="tabpanel" aria-labelledby="t-movies" hidden>
+ <div class="panel hx">
+  <div class="seg hx-views" id="wxSeg" role="group" aria-label="What to watch"><button type="button" data-w="m" aria-pressed="true">Movies</button><button type="button" data-w="c" aria-pressed="false">Curious videos</button></div>
+  <div id="wxM" class="hx-view">
+   <span class="lab">Happy movies</span>
+   <h2>Movies that leave you lighter.</h2>
+   <p class="lead">Only films that make you smile or laugh. No sad ones.</p>
+   <div class="hm-pick" id="hmPick">
+    <h3>Pick one for me</h3>
+    <p class="hm-q">How much energy do you have?</p>
+    <div class="seg" id="hmE" role="group" aria-label="Energy"><button type="button" data-e="calm" aria-pressed="false">Low, keep it calm</button><button type="button" data-e="lively" aria-pressed="false">Lots, bring it on</button></div>
+    <p class="hm-q">What do you want?</p>
+    <div class="seg" id="hmF" role="group" aria-label="Feeling"><button type="button" data-f="laugh" aria-pressed="false">To laugh</button><button type="button" data-f="light" aria-pressed="false">To feel warm</button></div>
+    <div id="hmRes" aria-live="polite"></div>
+   </div>
+   <h3 style="margin-top:10px">All movies</h3>
+   <div class="seg" id="hmSeg" role="group" aria-label="Movie mood"></div>
+   <ul class="hm-list" id="hmList"></ul>
+   <p class="small" style="margin:0;font-size:13px;color:var(--fg2)">Years and run times checked on Wikidata, Dec 2026. "Where to watch" opens a web search.</p>
+  </div>
+  <div id="wxC" class="hx-view" hidden>
+   <span class="lab">Curious videos</span>
+   <h2>Wait, what? Small questions, great answers.</h2>
+   <p class="lead">Short videos from science channels. Each one starts with a question you never thought to ask.</p>
+   <ul class="cv-list" id="cvList"></ul>
+   <h3 style="margin-top:10px">Channels worth following</h3>
+   <div class="ff-tags" id="cvCh"></div>
+   <p class="small" style="margin:0;font-size:13px;color:var(--fg2)">All videos checked live on YouTube, 18 Dec 2026. Following these channels also teaches your feed.</p>
+  </div>
+ </div>
+</section>
+
+<section id="feedfix" role="tabpanel" aria-labelledby="t-feedfix" hidden>
+ <div class="panel hx" id="ffPanel">
+  <span class="lab">Fix your feed</span>
+  <h2>Your feed is not random. It learns from you.</h2>
+  <p class="lead">Every pause, replay and comment is a vote. Even angry ones. Here is how to vote for calm, on the apps you already use.</p>
+  <div class="acts"><button class="send" type="button" data-ffshare><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>Send this guide to a friend</button></div>
+
+  <div class="ff-step">
+   <span class="ff-n">Step 1 · Why it looks like this</span>
+   <h3>Apps show what holds your eyes. Bad news holds eyes best.</h3>
+   <div class="ff-stat"><b>+2.3%</b><span>more clicks for each extra negative word in a news headline. Each positive word: 1% fewer.</span></div>
+   <p>The app is not evil. It is a machine that counts what you stop for. Stop for drama, get more drama.</p>
+   <details><summary>Sources</summary><ul>
+    <li>Robertson et al., Nature Human Behaviour, 2023. 105,000 headline tests on Upworthy.</li>
+    <li>Rathje et al., PNAS, 2021. 2.7 million posts: each word attacking the "other side" raised the odds of a share by 67%.</li>
+   </ul></details>
+  </div>
+
+  <div class="ff-step">
+   <span class="ff-n">Step 2 · Who is talking to you</span>
+   <h3>Many creators are not experts. Check before you trust.</h3>
+   <div class="ff-stat"><b>55% vs 3%</b><span>ADHD videos on TikTok with wrong facts: 55% from non-experts, 3% from trained professionals.</span></div>
+   <p>Ask 4 quick questions:</p>
+   <ol>
+    <li><b>Who made it?</b> Look for real training, not follower count.</li>
+    <li><b>What do they sell?</b> Codes, links and #ad mean money is involved.</li>
+    <li><b>Can you find it somewhere else?</b> One trusted second source.</li>
+    <li><b>How do you feel after?</b> Scared or "not enough" is a red flag.</li>
+   </ol>
+   <p>Most life online is edited. Good light, good angles, many takes. You see the best 10 seconds of someone's day.</p>
+   <details><summary>Sources</summary><ul>
+    <li>University of East Anglia review, March 2026. About 5,000 mental health posts studied.</li>
+    <li>UNESCO survey of 500 creators in 45 countries, Nov 2024: 62% do not rigorously fact-check before sharing. 42% judge a source by its likes and shares.</li>
+   </ul></details>
+  </div>
+
+  <div class="ff-step">
+   <span class="ff-n">Step 3 · Reset in 10 minutes</span>
+   <h3>Pick your app. Do these once.</h3>
+   <div class="seg" id="ffSeg" role="group" aria-label="Your app"></div>
+   <ol id="ffSteps"></ol>
+   <p style="font-size:14px">Menus move. If you cannot find a button, type its name into the app's Settings search. Checked Dec 2026.</p>
+  </div>
+
+  <div class="ff-step">
+   <span class="ff-n">Step 4 · Teach it with good things</span>
+   <h3>Watch these to the end. Like them. Follow the channel.</h3>
+   <p>Watching fully and following tells the app: more of this, please. No one can promise a result, but these are strong signals.</p>
+   <ul class="ff-vids" id="ffVids"></ul>
+   <p class="ff-count" id="ffCount"></p>
+   <p>On Instagram or TikTok? Follow a few of these. Each account checked to exist, Dec 2026:</p>
+   <div class="ff-acc" id="ffAcc"></div>
+   <p>Or type these into any app's search, then watch 2 videos fully:</p>
+   <div class="ff-tags"><span>animal rescue</span><span>good news</span><span>acts of kindness</span><span>pottery</span><span>baking</span><span>nature sounds</span><span>stand-up comedy</span><span>wholesome</span></div>
+  </div>
+
+  <div class="ff-step">
+   <span class="ff-n">Step 5 · Ask your AI</span>
+   <h3>Let ChatGPT, Gemini or Claude make you a 7-day plan.</h3>
+   <pre class="ff-prompt" id="ffPrompt"></pre>
+   <div class="acts"><button class="btn" type="button" id="ffCopy">Copy prompt</button></div>
+  </div>
+
+  <div class="ff-step">
+   <span class="ff-n">Step 6 · Make it stick</span>
+   <h3>One tiny fix a day. 60 seconds.</h3>
+   <p>Today's reset:</p>
+   <p class="ff-today" id="ffToday"></p>
+   <div class="acts"><button class="btn" type="button" id="ffDone">Done today</button></div>
+   <div class="ff-dots" id="ffDots" role="img"></div>
+   <p id="ffDays" style="font-size:15px"></p>
+   <p>Missed a day? That is fine. In a UCL study, new habits took about 66 days on average, and missing one day did not break them.</p>
+   <ul>
+    <li><b>Tie it to something you already do.</b> "After my morning coffee, I do my reset."</li>
+    <li><b>Move social apps off your home screen.</b> Put a book or music app in that spot.</li>
+    <li><b>Turn off one notification</b> you do not need.</li>
+    <li><b>Keep a second account</b> just for hobbies, animals and comedy.</li>
+   </ul>
+   <details><summary>Source</summary><p>Lally et al., European Journal of Social Psychology, 2010 (UCL). Saved on this device only.</p></details>
+  </div>
+
+  <div class="ff-step">
+   <span class="ff-n">Step 7 · Sunday check</span>
+   <h3>How did your feeds make you feel this week?</h3>
+   <p id="ffSun">Once a week is enough. Sunday is a good day.</p>
+   <div class="seg ff-week" id="ffWeek" role="group" aria-label="This week"></div>
+   <div class="ff-chart" id="ffChart" role="img"></div>
+   <p id="ffTrend" style="font-size:15px"></p>
+  </div>
+
+  <div class="ff-step">
+   <h3>Know someone whose feed stresses them out?</h3>
+   <div class="acts"><button class="btn" type="button" data-ffshare>Send this guide to a friend</button></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toastEl=$('toast');let tT;function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+
+// ---- Happy movies. [title, year, minutes, group, line, note]
+const MG={light:'Feel warm',laugh:'Laugh'};
+// [title, year, minutes, group, line, energy]
+const MV=[
+ ['Paddington 2',2017,103,'light','A polite bear makes a whole prison kinder. Pure warmth.','lively'],
+ ['Paddington',2014,95,'light','A small bear from Peru finds a family in London.','lively'],
+ ['My Neighbor Totoro',1988,86,'light','Two sisters meet a gentle forest spirit. Slow, calm and kind.','calm'],
+ ['Kiki\u2019s Delivery Service',1989,103,'light','A young witch moves to a seaside town and starts a flying delivery job.','calm'],
+ ['Ponyo',2008,101,'light','A goldfish wants to become a girl. Bright, gentle and sweet.','calm'],
+ ['The Intouchables',2011,112,'light','A rich man and his carer become true friends. Big laughs.','lively'],
+ ['Chef',2014,114,'light','A chef quits, buys a food truck and road-trips with his son.','calm'],
+ ['Sing Street',2016,106,'light','A Dublin teen starts a band to impress a girl. Great songs.','lively'],
+ ['Amélie',2001,122,'light','A shy woman in Paris secretly makes strangers happy.','calm'],
+ ['The Secret Life of Walter Mitty',2013,114,'light','A daydreamer finally goes on a real adventure.','lively'],
+ ['Ratatouille',2007,110,'light','A rat in Paris dreams of being a chef. And he is good.','lively'],
+ ['Singin\u2019 in the Rain',1952,103,'light','Song, dance and pure joy in old Hollywood.','lively'],
+ ['Groundhog Day',1993,101,'laugh','A grumpy weatherman lives the same day until he gets it right.','calm'],
+ ['The Princess Bride',1987,97,'laugh','A fairy tale with sword fights, giants and great jokes.','calm'],
+ ['The Intern',2015,121,'laugh','A 70-year-old intern quietly helps his busy young boss.','calm'],
+ ['Napoleon Dynamite',2004,82,'laugh','An awkward teen helps his friend run for class president.','calm'],
+ ['School of Rock',2003,108,'laugh','A fake substitute teacher turns his class into a rock band.','lively'],
+ ['Elf',2003,97,'laugh','A man raised by elves at the North Pole visits New York.','lively'],
+ ['Ferris Bueller\u2019s Day Off',1986,103,'laugh','One perfect day off school in Chicago.','lively'],
+ ['Hairspray',2007,117,'laugh','A big-hearted teen dances her way onto TV.','lively'],
+ ['Mrs. Doubtfire',1993,125,'laugh','A dad dresses up as a nanny to stay close to his kids.','lively'],
+ ['Zootopia',2016,108,'laugh','A rookie bunny cop and a sly fox solve a case.','lively'],
+ ['Mamma Mia!',2008,108,'laugh','A Greek island, a wedding and a lot of ABBA songs.','lively'],
+ ['Legally Blonde',2001,92,'laugh','Everyone underestimates Elle at law school. Big mistake.','lively'],
+ ['Night at the Museum',2006,105,'laugh','A night guard finds the museum comes alive after dark.','lively'],
+ ['The Lego Movie',2014,101,'laugh','An ordinary Lego worker is mistaken for a hero.','lively']
+];
+let mg=store.get('hm-g','all');if(mg!=='all'&&!MG[mg])mg='all';
+const rt=m=>`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`;
+function drawMovies(){
+ $('hmSeg').innerHTML=[['all','All'],...Object.entries(MG)].map(([k,l])=>`<button type="button" data-g="${k}" aria-pressed="${k===mg}">${esc(l)}</button>`).join('');
+ const list=MV.filter(m=>mg==='all'||m[3]===mg);
+ $('hmList').innerHTML=list.map((m,i)=>`<li style="--i:${i}"><span class="hm-t">${esc(m[0])}</span><span class="hm-m">${m[1]} · ${rt(m[2])}</span><p class="hm-p">${esc(m[4])}</p><a class="hm-w" href="https://www.google.com/search?q=${encodeURIComponent(m[0]+' '+m[1]+' film where to watch')}" target="_blank" rel="noopener">Where to watch ↗</a></li>`).join('');
+}
+$('hmSeg').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;mg=b.dataset.g;store.set('hm-g',mg);drawMovies()});
+drawMovies();
+const where=m=>`https://www.google.com/search?q=${encodeURIComponent(m[0]+' '+m[1]+' film where to watch')}`;
+let pe=null,pf=null,last='';
+function pick(){
+ if(!pe||!pf)return;
+ const pool=MV.filter(m=>m[5]===pe&&m[3]===pf&&m[0]!==last);const m=pool[Math.floor(Math.random()*pool.length)];last=m[0];
+ $('hmRes').innerHTML=`<span class="hm-q" style="margin:0">Tonight, watch:</span><span class="hm-t">${esc(m[0])}</span><span class="hm-m">${m[1]} · ${rt(m[2])}</span><p class="hm-p">${esc(m[4])}</p><div class="acts"><a class="btn" href="${where(m)}" target="_blank" rel="noopener">Where to watch ↗</a><button class="link" type="button" id="hmAgain">Pick another</button></div>`;
+}
+$('hmPick').addEventListener('click',e=>{
+ const b=e.target.closest('[data-e],[data-f]');
+ if(b){if(b.dataset.e){pe=b.dataset.e;$('hmE').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}else{pf=b.dataset.f;$('hmF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}pick();return}
+ if(e.target.closest('#hmAgain'))pick();
+});
+$('wxSeg').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const c=b.dataset.w==='c';$('wxM').hidden=c;$('wxC').hidden=!c;$('wxSeg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));store.set('wx-v',b.dataset.w)});
+if(store.get('wx-v','m')==='c')$('wxSeg').querySelector('[data-w=c]').click();
+
+// ---- Curious videos. All checked live on YouTube (oEmbed), 18 Dec 2026. [id, hook, title, channel]
+const CV=[
+ ['08qlns-fS5o','The cell picture from school is wrong.','Your Cells Don\u2019t Look Like This','Be Smart'],
+ ['c_e1wITe_ig','What is a kilo, really? For 130 years it was one metal lump near Paris.','The kg is dead, long live the kg','Veritasium'],
+ ['ZMByI4s-D-Y','Why did scientists build the roundest ball on Earth?','World\u2019s Roundest Object!','Veritasium'],
+ ['5kWanQjVt9U','Why don\u2019t sleeping birds fall out of trees?','Why don\u2019t sleeping birds fall out of trees?','Be Smart'],
+ ['BsGQNm4Fwe4','Why are humans not furry?','This is why humans aren\u2019t furry','Be Smart'],
+ ['ofQP55eIRmc','Could you be your own twin?','Could you be your own twin?','Be Smart'],
+ ['HZjRoKgDnow','Does helium make a balloon lighter?','Does adding helium reduce a balloon\u2019s mass?','Veritasium'],
+ ['2i-S2N7cENw','Where does most of the oxygen you breathe come from?','What produces most of the oxygen on Earth?','Veritasium'],
+ ['_ak28Nr7JAU','Could a person have two hearts?','Could You Have Two Hearts?','Kurzgesagt'],
+ ['Lz9FwIaCNIE','There is a hidden world under your feet.','There Is a Secret World Beneath Your Feet!','Kurzgesagt'],
+ ['Z-2pTzSZtLU','A material that sorts itself. How?','This Material Sorts Itself','Steve Mould'],
+ ['jt0tjfJuZi0','How many continents are there?','How many continents are there?','SciShow'],
+ ['s2k5dpgfy48','How to never lose at tic-tac-toe.','How To Win Tic-Tac-Toe Every Time','Mark Rober']
+];
+$('cvList').innerHTML=CV.map(([id,h,t,c])=>`<li><span class="hm-t">${esc(h)}</span><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">Watch: ${esc(t)} ↗</a><small>${esc(c)} on YouTube</small></li>`).join('');
+const CH=[['Be Smart','UCH4BNI0-FOK2dMXoFtViWHw'],['Veritasium','UCHnyfMqiRRG1u-2MsSQLbXA'],['Kurzgesagt','UCsXVk37bltHxD1rDPwtNM8Q'],['Vsauce','UC6nSFpj9HTCZ5t-N3Rm3-HA'],['Steve Mould','UCEIwxahdLz7bap-VDs9h35A'],['Tom Scott','UCBa659QWEk1AI4Tg--mrJ2A'],['Mark Rober','UCY1kMZp36IQSyNx_9h4mpCg'],['SciShow','UCZYTClx2T1of7BRZ86-8fow']];
+$('cvCh').innerHTML=CH.map(([n,id])=>`<a href="https://www.youtube.com/channel/${id}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('');
+
+// ---- Fix your feed: per-app steps (feature names from official Meta, TikTok, Google pages, Dec 2026)
+const APPS={
+ Instagram:[
+  '<b>Reset suggested content:</b> Profile, menu (☰), Content preferences, Reset suggested content.',
+  '<b>Your Algorithm:</b> in Reels, tap the icon top right. Pick topics to see more or less of. (Rolling out by country.)',
+  '<b>Not interested:</b> tap ⋯ on any post that drains you. Tap Interested on ones you love.',
+  '<b>Hidden Words:</b> hide posts with words you choose, like "breaking" or "drama".',
+  '<b>Following feed:</b> see only accounts you follow, newest first.'],
+ TikTok:[
+  '<b>Not interested:</b> press and hold on a video, then tap Not interested.',
+  '<b>Manage topics:</b> turn topics up or down. Find it under Content preferences.',
+  '<b>Filter keywords:</b> add words to hide. You can add up to 200.',
+  '<b>Refresh your For You feed:</b> start fresh, as if you were new.'],
+ YouTube:[
+  '<b>Not interested:</b> tap ⋮ next to a video, then Not interested.',
+  '<b>Don\u2019t recommend channel:</b> same menu. Use it on rage and drama channels.',
+  '<b>Watch history:</b> remove the videos that made you feel bad. Your Home feed learns from this list.'],
+ 'Facebook & X':[
+  '<b>Facebook:</b> tap ⋯ on a post and look for Show less or Hide.',
+  '<b>X:</b> tap ⋯ on a post, then Not interested. In Settings, search "Muted words" and add words that stress you.',
+  '<b>Both:</b> unfollow or mute 3 accounts that make you angry or feel behind.']
+};
+let app=store.get('ff-app','Instagram');if(!APPS[app])app='Instagram';
+function drawApp(){
+ $('ffSeg').innerHTML=Object.keys(APPS).map(a=>`<button type="button" data-a="${esc(a)}" aria-pressed="${a===app}">${esc(a)}</button>`).join('');
+ $('ffSteps').innerHTML=APPS[app].map(s=>`<li>${s}</li>`).join('');
+}
+$('ffSeg').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;app=b.dataset.a;store.set('ff-app',app);drawApp()});
+drawApp();
+
+// ---- 10 happy videos. All checked live on YouTube (oEmbed), 18 Dec 2026.
+const VIDS=[
+ ['F5pgG1M_h_U','Some Good News with John Krasinski, Ep. 1','SomeGoodNews · good news'],
+ ['l-gQLqv9f4o','A Pep Talk from Kid President to You','SoulPancake · fun'],
+ ['L-e5Rpt8CAs','Stories about acts of kindness from Steve Hartman','CBS Evening News · good news'],
+ ['YD5bqpvhgB4','Love stories that will make you laugh and cry','CBS Evening News · good news'],
+ ['NTvGxz8euAk','7 mood-boosting, feel-good moments to lift your day','Humankind · good news'],
+ ['4_HcgsL9hhM','Tiny Puppies Were So Scared Until They Got Rescued','The Dodo · animals'],
+ ['wzmiQec6tXY','This Dog Rescue Will Make You Believe In Fate','The Dodo · animals'],
+ ['-z29nEBo3xw','People Come Together To Save A Trapped Leopard','The Dodo · animals'],
+ ['2k9MpD1gM14','Mr Bean: Cup of Coffee','Mr Bean · comedy'],
+ ['nGxaO5E-ZGU','Kid Snippets: "Cat Food" (Imagined by Kids)','Bored Shorts TV · comedy']
+];
+let seen=store.get('ff-seen',[]);
+function drawVids(){
+ $('ffVids').innerHTML=VIDS.map(([id,t,s])=>`<li><input type="checkbox" id="v-${esc(id)}" data-v="${esc(id)}" ${seen.includes(id)?'checked':''} aria-label="Watched: ${esc(t)}"><label for="v-${esc(id)}"><a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">${esc(t)} ↗</a><small>${esc(s)}</small></label></li>`).join('');
+ $('ffCount').textContent=`${seen.length} of ${VIDS.length} watched`+(seen.length===VIDS.length?'. Nice. Your feed got 10 good votes.':'');
+}
+$('ffVids').addEventListener('change',e=>{const c=e.target.closest('[data-v]');if(!c)return;seen=seen.filter(x=>x!==c.dataset.v);if(c.checked)seen.push(c.dataset.v);store.set('ff-seen',seen);$('ffCount').textContent=`${seen.length} of ${VIDS.length} watched`+(seen.length===VIDS.length?'. Nice. Your feed got 10 good votes.':'')});
+drawVids();
+
+// ---- Happy accounts (checked to exist, 18 Dec 2026)
+const ACC={Instagram:['thedodo','upworthy','goodnews_movement','tanksgoodnews','goodgoodgoodco','markrober','veritasium','kurzgesagt','scishow'],TikTok:['thedodo','upworthy','tanksgoodnews','markrober','veritasium','besmartpbs','scishow','stevemould']};
+$('ffAcc').innerHTML=Object.entries(ACC).map(([p,l])=>`<b>${p}</b><div class="ff-tags">${l.map(u=>`<a href="https://www.${p==='TikTok'?'tiktok.com/@':'instagram.com/'}${u}${p==='TikTok'?'':'/'}" target="_blank" rel="noopener">@${esc(u)} ↗</a>`).join('')}</div>`).join('');
+
+// ---- AI prompt
+const PROMPT=`Help me make my social media feeds calmer and happier.
+
+First, ask me 3 short questions: which apps I use most, which topics make me feel bad, and what makes me smile.
+
+Then give me a 7-day plan. Each day: one task that takes under 2 minutes, in plain words, with the exact button or setting name for my app (for example: Not interested, muted words, reset suggested content).
+
+Include: topics and kinds of accounts to search and follow, words to mute, and one habit tip (like moving the app off my home screen). No guilt, no lectures.
+
+On day 7, ask me how my feed feels now and adjust the plan.`;
+$('ffPrompt').textContent=PROMPT;
+$('ffCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PROMPT);toast('Copied. Paste it into your AI app.')}catch(e){const r=document.createRange();r.selectNodeContents($('ffPrompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected. Copy it with your keyboard.')}});
+
+// ---- Daily 60-second reset (rotates by date)
+const RESETS=[
+ 'Mute 3 words that spike your stress.',
+ 'Tap "Not interested" on the first post that annoys you today.',
+ 'Unfollow 3 accounts that make you feel behind or angry.',
+ 'Search a calm craft, like pottery or baking. Watch 2 videos to the end.',
+ 'Like and save 3 posts that made you smile.',
+ 'Scroll straight past one rage-bait post. Do not open the comments.',
+ 'Follow 1 new account about nature, comedy or art.',
+ 'Clear stressful topics from your search history.',
+ 'Turn off one notification you do not need.',
+ 'Close the app the moment you feel tense.',
+ 'Send one funny or kind post to a friend.',
+ 'Watch one video from Step 4 to the end.',
+ 'Move one social app off your home screen.',
+ 'Check one "fact" you saw today in a second, trusted source.'
+];
+const dayKey=d=>d.toISOString().slice(0,10);
+const now=new Date();const today=dayKey(new Date(now.getTime()-now.getTimezoneOffset()*60000));
+const dayNum=Math.floor(Date.parse(today)/864e5);
+$('ffToday').textContent=RESETS[dayNum%RESETS.length];
+let done=store.get('ff-done',[]);
+function drawDays(){
+ const start=store.get('ff-start',null);
+ const s0=start?Math.floor(Date.parse(start)/864e5):dayNum;
+ const doneN=done.map(d=>Math.floor(Date.parse(d)/864e5));
+ let h='';for(let i=0;i<30;i++){const n=s0+i;h+=`<i class="${doneN.includes(n)?'on':''} ${n===dayNum?'now':''}"></i>`}
+ $('ffDots').innerHTML=h;
+ $('ffDots').setAttribute('aria-label',`${done.length} of 30 days done`);
+ $('ffDays').textContent=done.length?`${done.length} of 30 days done.`:'Your 30 days start when you tap Done.';
+ const b=$('ffDone');const d=done.includes(today);b.textContent=d?'Done for today ✓':'Done today';b.disabled=d;b.style.opacity=d?.6:1;
+}
+$('ffDone').addEventListener('click',()=>{if(done.includes(today))return;if(!store.get('ff-start',null)||dayNum-Math.floor(Date.parse(store.get('ff-start'))/864e5)>=30){store.set('ff-start',today);done=[]}done.push(today);store.set('ff-done',done);drawDays();toast('Nice. One small vote for a calmer feed.')});
+drawDays();
+
+// ---- Sunday check (one score per week, Monday-start)
+const WK=['Drained','Meh','Okay','Good','Great'];
+const wkStart=n=>{const d=new Date(n*864e5);return n-((d.getUTCDay()+6)%7)};
+const thisWk=wkStart(dayNum);
+let weeks=store.get('ff-weeks',{});
+if(new Date(dayNum*864e5).getUTCDay()===0)$('ffSun').textContent='It is Sunday. Time for your 10-second check.';
+function drawWeek(){
+ const cur=weeks[thisWk];
+ $('ffWeek').innerHTML=WK.map((w,k)=>`<button type="button" data-s="${k+1}" aria-pressed="${cur===k+1}">${w}</button>`).join('');
+ let h='',got=[];for(let i=7;i>=0;i--){const w=thisWk-i*7,v=weeks[w];if(v)got.push(v);const d=new Date(w*864e5);h+=`<div><i class="${v?'':'no'}" style="height:${v?v*20:4}%"></i><span>${i===0?'Now':(d.getUTCMonth()+1)+'/'+d.getUTCDate()}</span></div>`}
+ $('ffChart').innerHTML=h;$('ffChart').setAttribute('aria-label','Last 8 weeks: '+got.map(v=>WK[v-1]).join(', '));
+ $('ffTrend').textContent=got.length<2?(got.length?'Saved. Come back next week to see your trend.':'Your answers build a simple chart, week by week. Saved on this device only.'):(got[got.length-1]>got[got.length-2]?'Better than last time. Your changes are working.':got[got.length-1]<got[got.length-2]?'A bit lower than last time. Try one more reset from Step 3.':'Same as last time. Steady is good.');
+}
+$('ffWeek').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;weeks[thisWk]=+b.dataset.s;store.set('ff-weeks',weeks);drawWeek()});
+drawWeek();
+
+// ---- Send this guide to a friend
+const SHARE='This helped me make my social media feeds calmer. 10 minutes, free: https://manupratap.com/happy/#feedfix';
+document.getElementById('feedfix').addEventListener('click',async e=>{if(!e.target.closest('[data-ffshare]'))return;
+ if(navigator.share){try{await navigator.share({title:'Fix your feed',text:SHARE});return}catch(err){if(err&&err.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(SHARE);toast('Copied. Paste it to a friend.')}catch(err){toast('Could not copy here.')}});
+addEventListener('claude:export',e=>{e.detail.setRows('#hmList',MV.map(m=>({Movie:m[0],Year:m[1],Runtime:rt(m[2]),Mood:MG[m[3]],Energy:m[5],Why:m[4]})));e.detail.setRows('#cvList',CV.map(([id,h,t,c])=>({Question:h,Video:t,Channel:c,Link:'https://www.youtube.com/watch?v='+id})));e.detail.setRows('#ffVids',VIDS.map(([id,t,s])=>({Video:t,Channel:s,Link:'https://www.youtube.com/watch?v='+id,Watched:seen.includes(id)?'yes':'no'})))});
+}
+</script>
+<!-- HM-FF END -->
+
 
 <script>
 {
@@ -307,6 +719,7 @@ const F=[
  {k:'story',t:'nature',w:'Trees',h:'Women plant *hundreds of thousands* of trees',p:"Indigenous women in Bolivia's Andes restore their water sources.",u:GGG+'bolivian-andes-indigenous-women'},
  {k:'story',t:'people',w:'Help',h:'Vending machines that give *free help*',p:"'BeSeen' machines help people without a home, 24/7. Volunteers run them online.",u:GGG+'be-seen-vending-machines-homeless-help'},
  {k:'story',t:'ideas',w:'Lakota',h:'Avengers actors help save a *Native language*',p:'The cast voiced a Lakota version of the film.',u:GGG+'avengers-doomsday-native-american-lakota-dub'},
+ {k:'guide',pal:'sky'},
  {k:'end',pal:'sun'}
 ];
 F.splice(1,0,{k:'lifts',pal:'gold'});
@@ -373,6 +786,8 @@ function card(f,i){
   col=`<div class="vis"><div class="jk"><button class="flip up" type="button" aria-label="Flip the card"><span class="face f"><span class="lab">Light laugh</span><q>${esc(f.q)}</q><small>Tap to flip</small></span><span class="face b"><span class="lab">Light laugh</span><q>${esc(f.a)}</q><small>Tap to flip back</small></span></button>${send(3)}</div></div>`;}
  else if(f.k==='simple'){
   col=`<div class="pan">${lab('Made simple · '+f.topic)}${head('h2',f.h)}<ol class="ol">${f.l.map((x,k)=>`<li class="up" style="--d:${k+2}">${esc(x)}</li>`).join('')}</ol><div class="act up" style="--d:5"><b>What you can do</b>${esc(f.act)}</div><button class="link up" style="--d:6" type="button" data-simple>Ask about another topic</button></div>`;}
+ else if(f.k==='guide'){
+  col=`<div class="pan">${lab('Your other feeds')}${head('h2','Make your *other* feeds calmer too.')}<p class="up" style="--d:2">A 10-minute guide for Instagram, TikTok, YouTube, Facebook and X. Why your feed looks like it does, and how to change it.</p><div class="acts"><a class="btn up" style="--d:3" href="#feedfix">Open the guide</a></div></div>`;}
  else if(f.k==='breathe'){
   col=`<div class="vis"><div class="orb2"><div class="bw" aria-hidden="true"><span>Breathe in</span><span>Breathe out</span></div></div></div><div class="pan">${lab('Happy moment')}${head('h2','Take one *slow breath* with the circle.')}</div>`;}
  else{
@@ -578,7 +993,7 @@ initGL();size();addEventListener('resize',()=>{size();onScroll()});
 document.addEventListener('visibilitychange',()=>{if(reduce)return;const was=running;running=!document.hidden;if(running&&!was)requestAnimationFrame(loop)});
 
 // tabs
-const tabs=[['t-news','news'],['t-simple','simple']];
+const tabs=[['t-news','news'],['t-simple','simple'],['t-movies','movies'],['t-feedfix','feedfix']];
 function show(id){
  tabs.forEach(([t,p])=>{const on=p===id;$(t).setAttribute('aria-selected',on);$(p).hidden=!on});
  $('rail').hidden=id!=='news';
@@ -588,11 +1003,11 @@ function show(id){
  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
 tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>show(p)));
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='simple'||h==='news')show(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(([,p])=>p===h))show(h)});
 addEventListener('claude:export',e=>e.detail.setRows('#news',F.filter(f=>f.h||f.q||f.lab).map(f=>({Type:f.k,Title:plain(f.h||f.q||f.lab),Detail:f.p||f.a||(f.l||[]).join(' ')||'',Link:f.u||''}))));
 
 onScroll();setActive(0);
-if(location.hash==='#simple')show('simple');
+{const h=location.hash.slice(1);if(h&&h!=='news'&&tabs.some(([,p])=>p===h))show(h)}
 if(running)requestAnimationFrame(loop);else{for(let k=0;k<3;k++)curPal[k]=target[k].slice();draw(0)}
 
 const SIMPLE=[
