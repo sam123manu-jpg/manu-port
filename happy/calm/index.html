@@ -653,13 +653,15 @@ function update(dt){
  if(S.beat===3||S.beat===5){
   S.b3t=(S.b3t||0)+dt;
   const prev=S.cam;
-  if(S.beat===5){S.cam+=.025*dt;S.camT=S.cam;sol.wx+=S.cam-prev}else S.cam=lerp(S.cam,C3,1-Math.exp(-dt*.9));
-  const top=S.beat===5?.9:.74;if(P.down){const off=P.touch?.085:0;sol.tx=toWx(P.x);sol.ty=clamp(1-P.y/V+off,.05,top)}
+  if(S.beat===5){S.cam+=(A<1?0:.025)*dt;S.camT=S.cam;sol.wx+=S.cam-prev}else S.cam=lerp(S.cam,C3,1-Math.exp(-dt*.9));
+  const top=S.beat===5?Math.min(.9,1-118*DPR/V):.74;if(P.down){const off=P.touch?.085:0;sol.tx=toWx(P.x);sol.ty=clamp(1-P.y/V+off,.05,top)}
   else{if(S.beat===5)sol.tx+=S.cam-prev;else sol.ty=lerp(sol.ty,clamp(sol.ty,.08,.6),dt)}
+  // phones, Stay: when left alone, Ember rests in the sky and the friends swim a slow loop below, so the whole line stays in view
+  if(S.beat===5&&A<1){S.idle=P.down?0:(S.idle||0)+dt;if(S.idle>4){S.wt=(S.wt||0)+dt*.11;sol.tx=lerp(sol.tx,S.cam+.1*Math.cos(S.wt*.5),1-Math.exp(-dt*.4));sol.ty=lerp(sol.ty,.64+.03*Math.sin(S.wt*.7),1-Math.exp(-dt*.4))}}
   const lim=.5-.05/A;sol.tx=clamp(sol.tx,S.cam-lim,S.cam+lim);
   sol.wx=lerp(sol.wx,sol.tx,1-Math.exp(-dt*4.5));sol.y=lerp(sol.y,sol.ty,1-Math.exp(-dt*4.5))+Math.sin(t*2)*.0006;
   sol.swell=lerp(sol.swell,0,dt);
-  moteT-=dt;const nM=S.beat===3?6:7;if(moteT<=0&&motes.length<nM){spawnMote(S.beat!==3);moteT=1.4+Math.random()*1.4}
+  moteT-=dt;const nM=S.beat===3?Math.max(4,Math.round(6*DEN())):Math.round(3*DEN()+.4);if(moteT<=0&&motes.length<nM){spawnMote(S.beat!==3);moteT=1.4+Math.random()*1.4}
   if(S.beat===3&&S.b3t<.1&&motes.length<4)for(let i=0;i<4;i++)spawnMote(false);
   // ducks: wake when Ember comes close, then follow in a line
   ducks.forEach((d,i)=>{d.ph+=dt*2.2;
@@ -715,7 +717,7 @@ function update(dt){
  stars2.forEach(s=>s.t+=dt);
  // birds at dawn
  if(AU.birdsOn&&AU.ac){AU.birdT-=dt;if(AU.birdT<0){AU.birdT=1.2+Math.random()*3.5;chirp()}}
- if(S.beat>=4&&birds.length<5&&Math.random()<dt*.5&&S.D>.35)birds.push({wx:S.cam*.3-.6,y:.58+Math.random()*.25,vx:.06+Math.random()*.04,ph:Math.random()*6,s:.5+Math.random()*.6});
+ if(S.beat>=4&&birds.length<Math.round(3*DEN()+.4)&&Math.random()<dt*.3&&S.D>.35)birds.push({wx:S.cam*.3-.6,y:.58+Math.random()*.25,vx:.06+Math.random()*.04,ph:Math.random()*6,s:.5+Math.random()*.6});
  for(let i=birds.length-1;i>=0;i--){const b=birds[i];b.wx+=b.vx*dt;b.ph+=dt*7;if(b.wx>S.cam*.3+.8)birds.splice(i,1)}
  // camera
  if(S.beat<=2&&S.camT!==undefined)S.cam=lerp(S.cam,S.camT,1-Math.exp(-dt*1.1));
@@ -970,7 +972,8 @@ function render(){
 
 /* ---------------- REPLAY: a different day, visitors, rare moments, parade ---------------- */
 const DAYS={clear:{n:'clear skies',tn:[1,1,1]},rain:{n:'soft rain',tn:[.9,.94,1.05]},snow:{n:'light snow',tn:[.95,.99,1.1]},fireflies:{n:'fireflies',tn:[.98,1.03,.95]},autumn:{n:'autumn leaves',tn:[1.07,.98,.88]},blossom:{n:'blossom petals',tn:[1.05,.96,1.02]}};
-const DAYK=['clear','rain','snow','fireflies','autumn','blossom'];
+const DAYK=['clear','rain','snow','fireflies'];
+const DEN=()=>clamp(A/1.6,.5,1); // fewer things on narrow (phone) screens
 const QS=new URLSearchParams(location.search);
 function dayKey(d=new Date()){const q=QS.get('day');if(q&&DAYS[q])return q;const n=d.getFullYear()*372+d.getMonth()*31+d.getDate();return DAYK[Math.floor(hash(n*.731)*DAYK.length)]}
 const DAY=dayKey();
@@ -1005,7 +1008,7 @@ const WP=[];let wpInit=false;
 function wpNew(k,any){const r=Math.random;return{x:r()*1.15-.05,y:any?r()*.95:-.04-r()*.1,ey:.6+r()*.4,s:.6+r()*.8,ph:r()*6.3,rot:r()*6.3,vr:(r()-.5)*3,t:any?r()*8:0,land:-1,c:k==='autumn'?pick([[206,96,44],[232,150,54],[178,64,42],[214,170,70]]):k==='blossom'?pick([[255,196,214],[255,214,226],[250,180,204]]):null}}
 function wxUpdate(dt){
  const k=DAY,sun=S.beat>=4;
- const N={clear:0,rain:sun?0:80,snow:sun?24:60,fireflies:sun?0:16,autumn:12,blossom:20}[k];
+ const N=Math.round(({clear:0,rain:sun?0:70,snow:sun?16:44,fireflies:sun?0:12,autumn:0,blossom:0}[k]||0)*DEN());
  while(WP.length<N){WP.push(wpNew(k,!wpInit))}wpInit=true;
  for(let i=WP.length-1;i>=0;i--){const p=WP[i];p.t+=dt;
   if(p.land>=0){p.land+=dt;p.x+=dt*.006;if(p.land>7){WP.splice(i,1)}continue}
@@ -1057,7 +1060,9 @@ let PLAN=shuffle(POOL).slice(0,4);
 if(PLAN.includes('turtle')){PLAN=['turtle'].concat(PLAN.filter(v=>v!=='turtle'))}
 function visit(slot){const v=PLAN[slot];if(!v)return;if(slot>0&&v==='turtle')return;spawnVisitor(v)}
 const depth=y=>lerp(1.25,.55,clamp(y/.36,0,1));
-function spawnVisitor(k){
+const VQ=[];let vqT=0;
+function spawnVisitor(k,now){
+ if(VIS.length&&!now){VQ.push(k);return}
  const r=Math.random,c=S.cam;
  if(k==='otter'){VIS.push({k,wx:c+(r()-.5)*.5,y:.08+r()*.12,t:0,dur:8,dir:r()<.5?-1:1});return}
  if(k==='swans'){const d=r()<.5?1:-1;VIS.push({k,wx:c-d*.75,y:.29,vx:d*.036,t:0,dur:42,dir:d},{k,wx:c-d*.82,y:.31,vx:d*.036,t:0,dur:42,dir:d,small:1});return}
@@ -1074,15 +1079,17 @@ function visUpdate(dt){
   if(v.k==='frog'){if(!v.cro&&t>1.5){v.cro=1;ribbit()}if(t>3.8&&v.cro===1){v.cro=2;ribbit()}if(t>6.5&&!v.jump){v.jump=1;v.jx=v.wx}if(v.jump&&t>7.3&&!v.splash){v.splash=1;addRipple(v.wx,v.y,.7);plip(.08)}if(v.jump&&t<7.3)v.wx=v.jx+v.dir*(t-6.5)*.06}
   if(v.k==='dragonfly'){v.nt-=dt;if(v.nt<=0){v.nt=.6+Math.random()*1.4;const leave=t>10;v.tx=leave?S.cam-.7:sol.wx+(Math.random()-.5)*.14;v.ty=leave?.5:clamp(sol.y+(Math.random()-.2)*.12,.1,.7)}v.wx=lerp(v.wx,v.tx,1-Math.exp(-dt*3));v.y=lerp(v.y,v.ty,1-Math.exp(-dt*3))}
   if(v.k==='kingfisher'){v.wx+=v.dir*dt*.26;const k=t/6;v.y=.34-(k>.4&&k<.6?Math.sin((k-.4)/.2*Math.PI)*.2:0);if(k>.5&&!v.sp){v.sp=1;addRipple(v.wx,.14,1);plip(.1);for(let j=0;j<10;j++)parts.push({wx:v.wx,y:.14,vx:(Math.random()-.5)*.1,vy:.06+Math.random()*.08,life:1,dec:1.3,r:.002,c:[210,225,255],add:0,g:1})}}
-  if(v.k==='deer'){if(t>11)v.wx+=v.dir*dt*.012}
+  if(v.k==='deer'){if(t<3||t>11)v.wx+=v.dir*dt*.012}
   if(v.k==='turtle'){if(t>11.5&&!v.sl){v.sl=1;setTimeout(()=>{addRipple(v.wx+.02,WL,.6);plip(.05)},600)}}
   if(t>v.dur)VIS.splice(i,1)}
+ if(!VIS.length&&VQ.length){vqT-=dt;if(vqT<=0){vqT=3;spawnVisitor(VQ.shift(),true)}}else if(VIS.length)vqT=3;
 }
 function inClip(v,fn){const y=Y(v.y);g.save();g.beginPath();g.rect(0,0,fx.width,y+1);g.clip();fn();g.restore()}
 function visCol(base,lt){return mixc(mixc(base,[30,28,46],.55),base,lt)}
 function visDraw(far){
- const lt=LT();
+ const lt=LT();g.save();
  VIS.forEach(v=>{const t=v.t;if((v.k==='deer'||v.k==='swans')!==!!far)return;
+  const fade=v.k==='deer'?clamp(Math.min(t/2.5,(v.dur-t)/3),0,1):(v.k==='frog'||v.k==='turtle')?clamp(Math.min(t/1.6,(v.dur-t)/1.6),0,1):1;g.globalAlpha=fade;
   if(v.k==='otter'){const sc=depth(v.y),s=.036*V*sc,x=X(v.wx),y=Y(v.y);const up=t<.8?eout(t/.8):t>7?1-eout(Math.min(1,(t-7)/.8)):1;const bob=Math.sin(t*2.4)*s*.05;
    inClip(v,()=>{g.save();g.translate(x,y+s*(1-up)*1.2+bob);g.scale(v.dir,1);g.fillStyle=rgb(visCol([120,86,62],lt));
     g.beginPath();g.ellipse(-s*.9,s*.15,s*.9,s*.35,0,0,7);g.fill();g.beginPath();g.ellipse(0,-s*.2,s*.48,s*.42,0,0,7);g.fill();
@@ -1106,7 +1113,7 @@ function visDraw(far){
    g.beginPath();g.moveTo(-.1*s,-.1*s);g.lineTo(-.5*s,-s*(.2+.7*f));g.lineTo(.25*s,-.1*s);g.fill();
    g.fillStyle=rgb(visCol([230,130,60],lt));g.beginPath();g.ellipse(.1*s,s*.15,s*.45,s*.16,0,0,7);g.fill();
    g.fillStyle=rgb(visCol([40,40,50],lt));g.beginPath();g.moveTo(.8*s,-.16*s);g.lineTo(1.35*s,-.08*s);g.lineTo(.8*s,-.02*s);g.fill();g.restore();return}
-  if(v.k==='deer'){const x=X(v.wx,.18),y=Y(v.y),s=.045*V,dr=t>3&&t<9?Math.min(1,(t-3)*1.5,(9-t)*1.5):0,walk=t>11?Math.sin(t*6):0;
+  if(v.k==='deer'){const x=X(v.wx,.18),y=Y(v.y),s=.045*V,dr=t>3&&t<9?Math.min(1,(t-3)*1.5,(9-t)*1.5):0,walk=t>11||t<3?Math.sin(t*6):0;
    g.save();g.translate(x,y);g.scale(v.dir,1);g.fillStyle=rgb(mixc(mixc([86,64,58],[20,20,36],.6),[120,92,80],lt));g.strokeStyle=g.fillStyle;g.lineWidth=Math.max(1,s*.08);g.lineCap='round';
    [[-.42,walk],[-.3,-walk],[.28,-walk],[.4,walk]].forEach(([lx,w])=>{g.beginPath();g.moveTo(lx*s,-.55*s);g.lineTo((lx+w*.06)*s,0);g.stroke()});
    g.beginPath();g.ellipse(0,-.72*s,.55*s,.22*s,0,0,7);g.fill();
@@ -1119,7 +1126,7 @@ function visDraw(far){
    g.fillStyle=rgb(c);g.beginPath();g.ellipse(0,-s*.3,s*.85,s*.5,0,Math.PI,0);g.fill();
    g.strokeStyle=rgb(mixc(c,[0,0,0],.35),.7);g.lineWidth=Math.max(1,s*.05);g.beginPath();g.moveTo(-s*.3,-s*.75);g.lineTo(-s*.1,-s*.3);g.moveTo(s*.3,-s*.75);g.lineTo(s*.1,-s*.3);g.stroke();
    g.restore();return}
- });
+ });g.restore();g.globalAlpha=1;
 }
 function drawSwan(wx,y,dir,k,t,lt,ref){
  const sc=depth(y)*k,s=.045*V*sc,x=X(wx),yy=Y(y)+Math.sin(t*1.6+wx*9)*s*.03;
@@ -1137,22 +1144,23 @@ const TRAIN=[],AIR=[];const PQ=shuffle(['swan','butterflies','otter','dragonfly'
 const SV=['kingfisher','deer','frog','swans','otter','dragonfly','turtle'];let stayT=4,stayR=40,stayLast='';
 function paradeUpdate(dt){
  if(S.beat<3)return;
- if(S.beat===5){stayT-=dt;if(stayT<=0){stayT=14+Math.random()*9;let k;do{k=SV[Math.random()*SV.length|0]}while(k===stayLast);stayLast=k;spawnVisitor(k)}
+ if(S.beat===5){stayT-=dt;if(stayT<=0&&!VIS.length&&!VQ.length){stayT=18+Math.random()*10;let k;do{k=SV[Math.random()*SV.length|0]}while(k===stayLast);stayLast=k;spawnVisitor(k)}
+  if(!PQ.length&&TRAIN.length<(A<1?9:12)&&paradeT<=0)PQ.push(['otter','swan','turtle','frog'][Math.random()*4|0]),paradeT=16+Math.random()*8;
   stayR-=dt;if(stayR<=0&&!S.stayRare){S.stayRare=1;if(!S.rare_rainbow){RARE='rainbow';rareStart('rainbow')}}}
  if(S.beat===4)ducks.forEach(d=>d.ph+=dt*2.2);if(S.beat>=4)paradeT-=dt;if(paradeT<=0&&PQ.length){paradeT=10+Math.random()*3.5;const k=PQ.shift();
   const back=TRAIN.length?TRAIN[TRAIN.length-1]:ducks.length?ducks[ducks.length-1]:{wx:sol.wx,y:.2};
   if(k==='butterflies'){for(let i=0;i<2;i++)AIR.push({k:'butterfly',a:Math.random()*6.3,r:.06+i*.03,sp:.9+i*.4,c:i?[255,210,120]:[190,220,255],t:0})}
   else if(k==='dragonfly'){AIR.push({k:'df',a:0,r:.1,sp:1.6,t:0})}
-  else{const wx=S.cam+(Math.random()<.5?-.55:.55);TRAIN.push({k,wx,y:.06+Math.random()*.12,vx:0,vy:0,ph:Math.random()*6,t:0});addRipple(wx,.1,.6)}
+  else{const wx=S.cam+(Math.random()<.5?-.53:.53);TRAIN.push({k,wx,y:.06+Math.random()*.12,vx:0,vy:0,ph:Math.random()*6,t:0});addRipple(wx,.1,.6)}
   if(k==='frog')ribbit();else if(k==='swan')bell(note(4,5),.04,3);else peep();
  }
  // ducks + train follow Ember in one line
  const chain=ducks.concat(TRAIN);
  chain.forEach((d,i)=>{if(i<ducks.length&&!d.fol)return;
-  const lead=i===0?{wx:sol.wx-.05/A,y:clamp(sol.y-.06,.03,.33)}:chain[i-1];const gap=i===0?0:(d.k==='swan'?.07:d.k?.055:.036);
+  const loop=S.beat===5&&A<1&&S.idle>4;const lead=i===0&&loop?{wx:S.cam+.3*Math.cos(S.wt||0),y:.19+.075*Math.sin(S.wt||0)}:i===0?{wx:sol.wx-.05/A,y:clamp(sol.y-.06,S.beat===4&&A<1?.24:.03,A<1?.36:.33)}:chain[i-1];const gap=(i===0?0:(d.k==='swan'?.07:d.k?.055:.036))*(A<1?.68:1);
   const dx=(lead.wx-d.wx)*A,dy=lead.y-d.y,dist=Math.hypot(dx,dy)||1e-6;
-  if(dist>gap){const sp=Math.min(d.k==='turtle'?.09:.16,(dist-gap)*2.4);d.vx=lerp(d.vx,dx/dist*sp,1-Math.exp(-dt*3));d.vy=lerp(d.vy,dy/dist*sp,1-Math.exp(-dt*3))}else{d.vx*=.9;d.vy*=.9}
-  d.wx+=d.vx*dt/A;d.y=clamp(d.y+d.vy*dt,.02,.34);if(d.t!==undefined){d.t+=dt;d.ph=(d.ph||0)+dt*2.2}
+  if(dist>gap){const sp=Math.min(d.k==='turtle'?.045:.075,(dist-gap)*1.5);d.vx=lerp(d.vx,dx/dist*sp,1-Math.exp(-dt*1.6));d.vy=lerp(d.vy,dy/dist*sp,1-Math.exp(-dt*1.6))}else{d.vx*=.9;d.vy*=.9}
+  d.wx+=d.vx*dt/A;d.y=clamp(d.y+d.vy*dt,S.beat===4&&A<1?.23:.02,A<1?.37:.34);if(d.t!==undefined){d.t+=dt;d.ph=(d.ph||0)+dt*2.2}
   if(Math.hypot(d.vx,d.vy)>.04&&Math.random()<dt*1.2)addRipple(d.wx-.01/A,d.y,.3)});
  AIR.forEach(a=>{a.t+=dt;a.a+=dt*a.sp})
 }
@@ -1230,7 +1238,7 @@ setTimeout(()=>hint('Tap to begin. Sound on.'),50);
 (document.fonts&&document.fonts.load?document.fonts.load('600 20px "Schibsted Grotesk"'):Promise.resolve()).finally(()=>{});
 requestAnimationFrame(frame);
 // test hook
-window.__fl={VIS,spawnVisitor,RARE,DAY,PLAN,TRAIN,AIR,rareStart,LG,grabStone,throwStone,autoThrow,pickWord,pickHeavy,step:n=>{for(let i=0;i<n;i++)update(1/60)},S,sol,skip,start,collect:()=>collect(sol.wx,sol.y)};
+window.__fl={VIS,spawnVisitor,RARE,DAY,PLAN,TRAIN,AIR,rareStart,LG,grabStone,throwStone,autoThrow,pickWord,pickHeavy,step:n=>{for(let i=0;i<n;i++)update(1/60)},S,sol,skip,start,collect:()=>collect(sol.wx,sol.y),cnt:()=>{const on=o=>Math.abs((o.wx??0)-S.cam)<.55;return {wx:WP.length,vis:VIS.length,train:TRAIN.filter(on).length,air:AIR.length,motes:motes.length,birds:birds.length,fish:fish.length,ducks:ducks.filter(d=>d.fol).length,ripples:ripples.length}}};
 })();
 </script>
 </body>
