@@ -4568,10 +4568,10 @@ html .tabs button{height:44px!important}
 /* ===== Bottom bar folds on scroll down (iOS 26 tab bar minimize): one circle with the open tab, bottom-left. Scroll up or tap = opens. ===== */
 @media (max-width:600px){
 html .tabs{right:auto!important;width:calc(100% - 2 * var(--mb-gap));transition:width .46s cubic-bezier(.22,1,.36,1),padding .46s cubic-bezier(.22,1,.36,1),background-color .6s,box-shadow .6s,transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s!important}
-html.phn-bar-min .tabs{width:58px;padding:0 7px!important}
-html.phn-bar-min .tabs button{flex:0 0 0!important;padding:0!important;opacity:0;pointer-events:none;overflow:hidden;transition:flex-grow .4s cubic-bezier(.22,1,.36,1),flex-basis .4s cubic-bezier(.22,1,.36,1),opacity .2s,padding .4s!important}
-html.phn-bar-min:not(.ld-open) .tabs [role=tab][aria-selected=true],html.phn-bar-min.ld-open .tabs #t-home{flex:0 0 44px!important;opacity:1;pointer-events:auto;overflow:visible;justify-content:center}
-html.phn-bar-min .tabs button .sm,html.phn-bar-min .tabs button .phn-l{max-width:0!important;opacity:0!important;margin:0!important}
+html.phn-bar-min:not(.phn-doc) .tabs{width:58px;padding:0 7px!important}
+html.phn-bar-min:not(.phn-doc) .tabs button{flex:0 0 0!important;padding:0!important;opacity:0;pointer-events:none;overflow:hidden;transition:flex-grow .4s cubic-bezier(.22,1,.36,1),flex-basis .4s cubic-bezier(.22,1,.36,1),opacity .2s,padding .4s!important}
+html.phn-bar-min:not(.ld-open):not(.phn-doc) .tabs [role=tab][aria-selected=true],html.phn-bar-min.ld-open:not(.phn-doc) .tabs #t-home{flex:0 0 44px!important;opacity:1;pointer-events:auto;overflow:visible;justify-content:center}
+html.phn-bar-min:not(.phn-doc) .tabs button .sm,html.phn-bar-min:not(.phn-doc) .tabs button .phn-l{max-width:0!important;opacity:0!important;margin:0!important}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){html .tabs,html .tabs button{transition:none!important}}
 
@@ -4588,6 +4588,57 @@ html.phn-doc #news.phn-act>.r{height:calc(100svh - var(--mb-off))!important}
 /* 4-item section row (Feel better) fits 320-359px phones */
 @media (max-width:359px){.sp-row:has(button:nth-of-type(4)) button{padding:0 7px!important;font-size:13.5px!important;letter-spacing:-.01em}}
 @media (min-width:360px) and (max-width:389px){.sp-row:has(button:nth-of-type(4)) button{padding:0 10px!important;font-size:14.5px!important}}
+
+
+/* iPhone Safari: nothing pinned at the bottom, so Safari's URL pill floats over the page (like apple.com).
+   The tab bar sits under the header at the top; Overwhelmed and auto-scroll sit in the header row.
+   All of it slides away while you read and comes back when you scroll up. */
+@media (max-width:600px){
+html.phn-doc{--mb-off:20px;--phn-tr:52px}
+html.phn-doc .tabs{top:calc(var(--mb-st,0px) + 48px)!important;bottom:auto!important;left:0!important;right:0!important;width:auto!important;height:var(--phn-tr)!important;border-radius:0!important;padding:0 10px 4px!important;box-shadow:0 1px 0 rgba(127,127,127,.16)!important;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s,background-color .4s!important}
+html.phn-doc.mb-night .tabs{background:#0e101a!important}
+html.phn-doc.mb-day .tabs,html.phn-doc.ld-open .tabs{background:#FCFBF8!important}
+html.phn-doc .tabs button{height:40px!important}
+html.phn-doc .tabs button::after{top:auto!important;bottom:-6px!important}
+html.phn-doc.phn-sp-hide .tabs{transform:translateY(calc(-100% - 48px - var(--mb-st,0px)))!important;opacity:0;visibility:hidden;pointer-events:none;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s,visibility 0s .38s!important}
+html.phn-doc .sp-row{top:calc(var(--mb-st,0px) + 48px + var(--phn-tr) + 4px)!important}
+html.phn-doc.phn-sp-hide.sp-row-on body #feedfix .ffnav{top:calc(var(--mb-st,0px) + 4px)!important}
+html.phn-doc.sp-row-on body #feedfix .ffnav{top:calc(var(--mb-st,0px) + 48px + var(--phn-tr) + 56px)!important}
+/* open screen starts below the tab bar; its own colour fills the space */
+html.phn-doc .phn-act{border-top:var(--phn-tr) solid transparent!important}
+html.phn-doc #news.phn-act{border-top:0!important}
+html.phn-doc #news.phn-act>.r{height:100svh!important;padding-top:calc(66px + var(--phn-tr) + 40px)!important}
+/* header-row buttons */
+html.phn-doc .fl-btn.m{top:calc(var(--mb-st,0px) + 6px)!important;bottom:auto!important;left:118px!important;height:36px!important;min-width:36px!important;width:36px;padding:0!important;border-radius:18px!important;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s!important}
+html.phn-doc .fl-btn.m span{display:none!important}
+html.phn-doc .snd-mp{top:calc(var(--mb-st,0px) + 6px)!important;bottom:auto!important;right:auto!important;left:162px!important;height:36px!important;transform:none;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s!important}
+html.phn-doc .sclk svg{display:none!important}
+@media (max-width:359px){html.phn-doc .fl-btn.m{left:111px!important;width:32px;min-width:32px!important;height:32px!important;top:calc(var(--mb-st,0px) + 8px)!important}html.phn-doc .snd-mp{left:147px!important;height:32px!important;top:calc(var(--mb-st,0px) + 8px)!important}html.phn-doc .snd-mp>*{transform:scale(.9)}}
+/* nothing invisible pinned at the bottom either (Safari counts hidden overlays) */
+html.phn-doc .grain{display:none!important}
+html.phn-doc:not(.phn-feed) #gl{visibility:hidden!important}
+html.phn-doc:not(.phn-feed) #sndGame,html.phn-doc:not(.phn-feed) .snd-sun,html.phn-doc:not(.phn-feed) .snd-mp{display:none!important}
+html.phn-doc.ld-open #news:not(.phn-act){visibility:hidden!important}
+html.phn-doc .toast:not(.on){display:none!important}
+html.phn-doc .hnv-sheet:not(.on){display:none!important}
+@starting-style{html.phn-doc .toast.on{opacity:0;transform:translate(-50%,20px)}html.phn-doc .hnv-sheet.on .hnv-pan{transform:translateY(105%)}html.phn-doc .hnv-sheet.on .dim{opacity:0}}
+html.phn-doc.phn-mov :is(.fl-btn.m,.snd-mp){opacity:1!important;transform:none!important;pointer-events:auto!important}
+html.phn-doc.phn-sp-hide :is(.fl-btn.m,.snd-mp){transform:translateY(-130%)!important;opacity:0!important;pointer-events:none!important}
+}
+
+/* "Where next" at the end of each page (iPhone Safari): the other spaces as part of the page */
+.phn-next{display:none}
+@media (max-width:600px){
+html.phn-doc .phn-next{display:block;grid-column:1/-1;width:100%;box-sizing:border-box;padding:8px 20px calc(36px + env(safe-area-inset-bottom,0px));color:inherit;text-align:left}
+html.phn-doc .phn-next h3{margin:0 0 14px;font:800 22px/1.1 var(--fd,var(--ft)),system-ui,sans-serif;letter-spacing:-.02em}
+html.phn-doc .phn-act>.phn-next button{display:flex!important;align-items:center;gap:14px;width:100%;min-height:68px;margin:0 0 10px;padding:12px 16px!important;border:0!important;border-radius:14px!important;background:rgba(127,127,127,.16)!important;box-shadow:none!important;color:inherit!important;font:inherit;text-align:left;cursor:pointer}
+html.phn-doc .phn-act>.phn-next .phn-ic{display:block!important;visibility:hidden;flex:none;width:26px;height:26px;background:currentColor!important;opacity:1!important;-webkit-mask:var(--mi) center/26px 26px no-repeat;mask:var(--mi) center/26px 26px no-repeat}
+html.phn-doc .phn-act>.phn-next .phn-ic[data-ok]{visibility:visible}
+html.phn-doc .phn-next .phn-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+html.phn-doc .phn-next b{font:700 17px/1.15 var(--ft),system-ui,sans-serif}
+html.phn-doc .phn-next small{font:500 14px/1.3 var(--ft),system-ui,sans-serif;opacity:.65}
+html.phn-doc .phn-next em{flex:none;font-style:normal;font-size:20px;opacity:.6}
+}
 </style>
 <script id="phnJs">
 (()=>{
@@ -4618,10 +4669,11 @@ document.querySelectorAll('.tabs button').forEach(b=>{if(b.querySelector('.sm'))
 /* colour under Safari's bottom bar = colour at the bottom edge of the screen */
 const fl=document.createElement('div');fl.id='phnFloor';fl.setAttribute('aria-hidden','true');document.body.appendChild(fl);
 const solid=c=>{const m=c.match(/[\d.]+/g);return m&&(m.length<4||+m[3]>=.9)};
-let lastBg='',bq=0;
+let lastBg='',bq=0,glBg='';
 function floor(){
  bq=0;let c;
  if(R.classList.contains('fl-open'))c='#060814';
+ else if(R.classList.contains('phn-feed')&&glBg)c=glBg;
  else{
   let el=document.elementFromPoint(3,innerHeight-3);
   while(el&&el!==document.body&&el!==R){const b=getComputedStyle(el).backgroundColor;if(b&&solid(b)&&!/rgba\(0, 0, 0, 0\)/.test(b)){c=b;break}el=el.parentElement}
@@ -4652,8 +4704,25 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
   const pick=()=>{const ld=document.getElementById('ld');if(R.classList.contains('ld-open')&&ld&&shown(ld))return ld;return panels.find(e=>e.id!=='ld'&&shown(e))||null};
   const sync=()=>{const n=pick();if(n===act)return;const old=act;if(old){saved.set(old,lastY);old.classList.remove('phn-act')}
    act=n;R.classList.toggle('phn-feed',!!act&&act.id==='news');
-   if(act){act.classList.add('phn-act');const y=saved.has(act)?saved.get(act):0;saved.delete(act);window.scrollTo(0,y);lastY=scrollY}};
-  R.classList.add('phn-doc');sync();
+   if(act){act.classList.add('phn-act');const y=saved.has(act)?saved.get(act):0;saved.delete(act);window.scrollTo(0,y);lastY=scrollY;setTimeout(()=>{try{nexts()}catch(e){}},50)}};
+  const glc=document.getElementById('gl'),gs=document.createElement('canvas');gs.width=gs.height=1;const gx=gs.getContext('2d',{willReadFrequently:true});
+  const sampleGL=()=>{if(!act||act.id!=='news'||!glc||!glc.width||document.hidden)return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
+  setInterval(()=>requestAnimationFrame(sampleGL),500);
+  /* Where next: the other spaces at the end of the open page */
+  const SP=[['t-home','Home','What would help right now?'],['t-news','Feel better','Good news, First Light, sunrise'],['t-simple','Understand','Scary news, made simple'],['t-movies','Unwind','Something to watch or read'],['t-onestep','Grow','One small step, habits']];
+  const here=()=>{if(R.classList.contains('ld-open'))return 't-home';const b=[...document.querySelectorAll('.tabs [role=tab][aria-selected=true]')].find(b=>b.offsetParent);return b?b.id:''};
+  const nextFor=P=>{let d=P.querySelector(':scope>.phn-next');const h=here();if(d&&d.dataset.h===h){if(P.lastElementChild!==d)P.appendChild(d);return}
+   if(!d){d=document.createElement('nav');d.className='phn-next';d.setAttribute('aria-label','Where next')}
+   d.dataset.h=h;d.innerHTML='<h3>Where next</h3>';
+   SP.filter(x=>x[0]!==h).forEach(([id,name,line])=>{const t=document.getElementById(id);if(!t)return;const b=document.createElement('button');b.type='button';
+    b.innerHTML='<span class="phn-ic" aria-hidden="true"></span><span class="phn-tx"><b></b><small></small></span><em aria-hidden="true">\u2192</em>';b.querySelector('b').textContent=name;b.querySelector('small').textContent=line;
+    b.dataset.t=id;b.addEventListener('click',()=>{saved.set(document.getElementById(t.getAttribute('aria-controls')||'ld'),0);t.click();setTimeout(()=>window.scrollTo(0,0),60)});d.appendChild(b)});
+   P.appendChild(d)};
+  const icon=t=>{const bs=getComputedStyle(t,'::before');let mk=bs.webkitMaskImage||bs.maskImage;if(!mk||mk==='none')mk=getComputedStyle(t).getPropertyValue('--mi').trim();return mk&&mk!=='none'?mk:''};
+  const fillIcons=d=>d.querySelectorAll('button[data-t]').forEach(b=>{const ic=b.querySelector('.phn-ic');if(ic.dataset.ok)return;const mk=icon(document.getElementById(b.dataset.t));if(!mk)return;const st=ic.style;['-webkit-mask','mask'].forEach(k=>{st.setProperty(k+'-image',mk,'important');st.setProperty(k+'-size','26px 26px','important');st.setProperty(k+'-repeat','no-repeat','important');st.setProperty(k+'-position','center','important')});ic.dataset.ok=1});
+  const nexts=()=>{if(act&&act.id!=='news'&&act.id!=='ld'){nextFor(act);const d=act.querySelector(':scope>.phn-next');if(d)fillIcons(d)}};
+  setInterval(nexts,1000);
+  R.classList.add('phn-doc');sync();nexts();
   new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']});
   panels.forEach(P=>new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['hidden','style']}));
   addEventListener('scroll',()=>{if(act&&act.isConnected&&!act.hidden&&act===pick())lastY=scrollY;if(act)act.dispatchEvent(new Event('scroll'))},{passive:true});
