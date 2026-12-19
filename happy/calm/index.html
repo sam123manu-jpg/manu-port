@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap" rel="stylesheet">
 <style>
-:root{--fg:#fbf3e6;--fg2:rgba(251,243,230,.6);--sh:0 0 28px rgba(255,180,110,.22),0 2px 16px rgba(0,0,0,.4)}
-body.day{--fg:#2a1b17;--fg2:rgba(42,27,23,.62);--sh:0 0 22px rgba(255,240,220,.7),0 1px 10px rgba(255,236,214,.6)}
+:root{--fg:#fbf3e6;--fg2:rgba(251,243,230,.6);--halo:0 0 3px rgba(14,12,34,.75),0 0 14px rgba(14,12,34,.7),0 0 30px rgba(14,12,34,.45);--sh:0 0 28px rgba(255,180,110,.22),0 2px 16px rgba(0,0,0,.4)}
+body.day{--fg:#2a1b17;--fg2:rgba(42,27,23,.62);--halo:0 0 3px rgba(255,244,230,.9),0 0 14px rgba(255,240,222,.85),0 0 30px rgba(255,236,214,.6);--sh:0 0 22px rgba(255,240,220,.7),0 1px 10px rgba(255,236,214,.6)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#060814;color:var(--fg);overflow:hidden;font:16px/1.4 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -39,8 +39,8 @@ body.day .track i{background:rgba(42,27,23,.18)}
 .title p{margin:18px 0 0;font-size:clamp(16px,2vw,19px);color:var(--fg2);letter-spacing:-.005em}
 .title.gone{opacity:0;filter:blur(14px)}
 .title p.today{margin-top:8px;font-size:clamp(14px,1.7vw,16px);opacity:.8}
-.hint{position:fixed;left:50%;bottom:calc(8% + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;font-size:16px;font-weight:500;color:var(--fg2);letter-spacing:-.005em;transition:opacity 1.2s,color 2s;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:var(--sh)}
-.hint.on{opacity:1}
+.hint{position:fixed;left:50%;bottom:calc(8% + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;font-size:16px;font-weight:560;color:var(--fg);letter-spacing:-.005em;transition:opacity 1.2s,color 2s;pointer-events:none;opacity:0;white-space:nowrap;text-shadow:var(--halo)}
+.hint.on{opacity:.88}
 .ui{position:fixed;z-index:5;display:flex;gap:2px;top:max(10px,env(safe-area-inset-top))}
 .ui button{background:none;border:0;color:var(--fg2);height:44px;min-width:44px;padding:0 10px;cursor:pointer;font:inherit;font-size:15px;font-weight:550;display:flex;align-items:center;justify-content:center;gap:8px;transition:color .3s}
 .ui button:hover,.ui button:focus-visible{color:var(--fg)}
@@ -64,7 +64,7 @@ body.day .track i{background:rgba(42,27,23,.18)}
 .own small{font-size:14px;color:var(--fg2)}
 .end{position:fixed;left:50%;bottom:calc(13% + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:clamp(20px,5vw,34px);white-space:nowrap;z-index:5;opacity:0;transition:opacity 1.6s;pointer-events:none}
 .end.on{opacity:1;pointer-events:auto}
-.end button{background:none;border:0;color:var(--fg);font:620 18px "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;padding:12px 2px 8px;cursor:pointer;border-bottom:1.5px solid currentColor;opacity:.85;transition:opacity .3s}
+.end button{background:none;border:0;color:var(--fg);font:620 18px "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;padding:12px 2px 8px;cursor:pointer;border-bottom:1.5px solid currentColor;opacity:.92;transition:opacity .3s;text-shadow:var(--halo)}
 .end button:hover,.end button:focus-visible{opacity:1}
 @media(max-width:560px){.end{flex-wrap:wrap;justify-content:center;width:92vw;column-gap:22px;row-gap:2px}.end button{font-size:16.5px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -337,7 +337,7 @@ function start(){
  hint('');
  after(.6,()=>say('This is Ember.',2600));
  after(4.6,()=>say('Ember feels heavy today. Maybe you do too.',3800));
- after(9.4,toBeat1);
+ after(10.4,toBeat1);
 }
 function toBeat1(){if(S.beat!==0)return;{S.beat=1;sol.mode='idle';hint('');$('skip').classList.add('on')}}
 function onDown(){
@@ -378,7 +378,7 @@ function beat2(){
  S.letP=0;LG.round=0;LG.thrown=0;LG.total=0;
  if(!blooms.length)sleepLilies([-.4,-.29,-.17,.12,.25,.37,.46]);
  say('Is something weighing on you?',3600);
- after(2.4,()=>choose(WORDS,pickWord));
+ after(3,()=>choose(WORDS,pickWord));
 }
 const WORDS=['worried','tired','angry','too much','sad','lonely','something else'];
 function choose(list,cb,layout){
@@ -401,7 +401,7 @@ function sleepLilies(xs){xs.forEach((dx,i)=>blooms.push({wx:ISL+dx,y:WL-.035-has
 function pickWord(w){
  $('words').innerHTML='';LG.word=w;S.sub='heavy';
  say('How heavy is it?',2800);
- after(1.4,()=>choose(['a little','a lot','so much'],pickHeavy,'row'));
+ after(2.1,()=>choose(['a little','a lot','so much'],pickHeavy,'row'));
 }
 function pickHeavy(h){
  const n=h==='a little'?3:h==='a lot'?6:9;
@@ -459,7 +459,7 @@ function release(){
  blooms.filter(b=>!b.on).sort((a,b)=>Math.abs(a.wx-ISL)-Math.abs(b.wx-ISL)).forEach((b,i)=>after(.7+i*.28,()=>{b.on=true;addRipple(b.wx,b.y,.6);bell(note(5+i,5),.05,3,clamp((b.wx-ISL)*3,-.8,.8))}));
  after(1.2,()=>say(L1.r1,2600));after(2.2,()=>visit(0));rareStart('meteors');
  after(4.4,()=>say(L1.r2,3600));
- after(9,()=>{if(LG.round>=2){others();return}say('Anything else on your mind?',3200);after(1.4,()=>choose(['yes, something else','no, I feel lighter'],a=>{if(a[0]==='y'){LG.round++;S.sub='ask';say('What else?',2400);after(1.4,()=>choose(WORDS,pickWord))}else others()},'row'))});
+ after(9,()=>{if(LG.round>=2){others();return}say('Anything else on your mind?',3600);after(2.2,()=>choose(['yes, something else','no, I feel lighter'],a=>{if(a[0]==='y'){LG.round++;S.sub='ask';say('What else?',2400);after(1.4,()=>choose(WORDS,pickWord))}else others()},'row'))});
 }
 function others(){
  S.sub='done';
@@ -508,7 +508,7 @@ function wipe(px,py,r){ // screen px
  const k=MIST.w/fx.width,x=px*k,y=py*k,rr=r*k,c=MIST.mc;
  const go=(x,y)=>{const gr=c.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,'rgba(0,0,0,.34)');gr.addColorStop(.55,'rgba(0,0,0,.16)');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.beginPath();c.arc(x,y,rr*.98,0,6.2832);c.fill()};
  c.globalCompositeOperation='destination-out';
- if(MIST.lx!==null){const d=Math.hypot(x-MIST.lx,y-MIST.ly),n=Math.min(12,Math.floor(d/(rr*.3)));for(let i=1;i<=n;i++)go(lerp(MIST.lx,x,i/(n+1)),lerp(MIST.ly,y,i/(n+1)))}
+ if(MIST.lx!==null){const d=Math.hypot(x-MIST.lx,y-MIST.ly);if(d<rr*.12){c.globalCompositeOperation='source-over';return}const n=Math.min(12,Math.floor(d/(rr*.3)));for(let i=1;i<=n;i++)go(lerp(MIST.lx,x,i/(n+1)),lerp(MIST.ly,y,i/(n+1)))}
  go(x,y);c.globalCompositeOperation='source-over';MIST.lx=x;MIST.ly=y;
 }
 function mistMeasure(){
@@ -658,7 +658,7 @@ function update(dt){
   else{if(S.beat===5)sol.tx+=S.cam-prev;else sol.ty=lerp(sol.ty,clamp(sol.ty,.08,.6),dt)}
   // phones, Stay: when left alone, Ember rests in the sky and the friends swim a slow loop below, so the whole line stays in view
   if(S.beat===5&&A<1){S.idle=P.down?0:(S.idle||0)+dt;if(S.idle>4){S.wt=(S.wt||0)+dt*.11;sol.tx=lerp(sol.tx,S.cam+.1*Math.cos(S.wt*.5),1-Math.exp(-dt*.4));sol.ty=lerp(sol.ty,.64+.03*Math.sin(S.wt*.7),1-Math.exp(-dt*.4))}}
-  const lim=.5-.05/A;sol.tx=clamp(sol.tx,S.cam-lim,S.cam+lim);
+  const lim=.5-.05/A,cc=S.beat===3?C3:S.cam;sol.tx=clamp(sol.tx,cc-lim,cc+lim); // clamp to where the camera is going, so Ember isn't left at the edge
   sol.wx=lerp(sol.wx,sol.tx,1-Math.exp(-dt*4.5));sol.y=lerp(sol.y,sol.ty,1-Math.exp(-dt*4.5))+Math.sin(t*2)*.0006;
   sol.swell=lerp(sol.swell,0,dt);
   moteT-=dt;const nM=S.beat===3?Math.max(4,Math.round(6*DEN())):Math.round(3*DEN()+.4);if(moteT<=0&&motes.length<nM){spawnMote(S.beat!==3);moteT=1.4+Math.random()*1.4}
@@ -676,7 +676,7 @@ function update(dt){
   }
   lilies.forEach((l,i)=>{if(!l.on&&Math.abs(sol.wx-l.wx)<.09&&sol.y<.42){l.on=true;shimmer()}if(l.on)l.o=Math.min(1,l.o+dt*.5)});
   if(S.beat===3){
-   MIST.a=Math.min(1,MIST.a+dt*.7);if(Math.abs(S.cam-C3)>=.015)MIST.lx=null;
+   MIST.a=Math.min(1,MIST.a+dt*.33);if(Math.abs(S.cam-C3)>=.015)MIST.lx=null;
    if(MIST.a>.5&&Math.abs(S.cam-C3)<.015)wipe(X(sol.wx),Y(sol.y),(.085+.009*Math.min(collected,12))*V);
    MIST.chk-=dt;if(MIST.chk<=0){MIST.chk=.35;mistMeasure()}
    const q=clamp(MIST.clear/.7,0,1);S.SH=q;S.L=.6+.32*q;
@@ -723,6 +723,8 @@ function update(dt){
  if(S.beat<=2&&S.camT!==undefined)S.cam=lerp(S.cam,S.camT,1-Math.exp(-dt*1.1));
  // heavy visual
  sol.sq=lerp(sol.sq,0,1-Math.exp(-dt*5));
+ // breathing guide: waits until the words above have gone, then fades in over about a second
+ {const act=S.beat===1&&sol.mode!=='idle',want=act||(S.beat===1&&sol.ready&&(!lineBusy||S.hop!==undefined));S.ga=clamp((S.ga||0)+(want?dt*(act?4:1.1):-dt*2.2),0,1)}
 }
 function collect(wx,y){
  collected++;const i=collected;
@@ -932,6 +934,7 @@ function render(){
   g.globalCompositeOperation='source-over'}
  drawSol(sx,sy,sr,false);
  // breathing affordance halo (beat 1 waiting)
+ g.save();g.globalAlpha=S.ga||0; // the breathing guide fades in and out, never pops
  if(S.beat===1&&sol.mode==='idle'&&sol.ready){const rr=sr*(2.4+sol.swell*1.2+.35*Math.sin(S.t*2)),a=.10+.06*Math.sin(S.t*2);const gr=g.createRadialGradient(sx,sy,rr*.7,sx,sy,rr*1.25);gr.addColorStop(0,'rgba(255,200,140,0)');gr.addColorStop(.5,rgb([255,206,150],a));gr.addColorStop(1,'rgba(255,200,140,0)');g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(sx-rr*1.3,sy-rr*1.3,rr*2.6,rr*2.6);g.globalCompositeOperation='source-over'}
  // breath guide: ring + words next to Ember
  if(S.beat===1){
@@ -952,6 +955,7 @@ function render(){
    g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=.02*V;g.fillStyle=rgb([255,244,230],sol.mode==='idle'?.75+.2*Math.sin(S.t*2):.95);
    g.fillText(lab,sx,sy-rr-.022*V);g.shadowBlur=0}
  }
+ g.restore();
  // the pile of stones on Ember + the one in your hand
  if(S.beat===2){
   if(LG.drag&&!LG.drag.snap){const d=LG.drag,dist=Math.hypot((d.wx-d.ox)*A,d.y-d.oy),a=.5*(1-dist/.17);g.strokeStyle=rgb([255,214,170],a);g.lineWidth=Math.max(1,.0024*V);g.beginPath();g.moveTo(sx,sy);g.quadraticCurveTo((sx+X(d.wx))/2,(sy+Y(d.y))/2+.02*V,X(d.wx),Y(d.y));g.stroke()}
