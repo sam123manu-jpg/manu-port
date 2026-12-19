@@ -419,6 +419,14 @@ html.hd-slow .top{color:#111312;--fg:#111312;--fg2:rgba(17,19,18,.72);--tsh:none
 .lb-chip[aria-pressed=true] i svg{opacity:1;transform:none}
 .lb-real{margin:clamp(22px,3vw,34px) 0 0;font-size:clamp(26px,3.2vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.05;max-width:20ch;min-height:2.2em;opacity:0;transform:translateY(10px);transition:opacity .7s,transform .7s cubic-bezier(.22,1,.36,1)}
 .lb-real.on{opacity:1;transform:none}
+.lb-fb{margin:18px 0 0;min-height:1.4em;font-weight:700;font-size:clamp(17px,1.5vw,21px);color:var(--leaf);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.lb-fb::before{content:"";width:22px;height:22px;flex:none;background:var(--sun);border-radius:50%;box-shadow:0 0 0 5px rgba(245,183,0,.25)}
+.lb-fb.on{opacity:1;transform:none}
+.lb-chip{position:relative}
+.lb-chip.pop{animation:lbPop .5s cubic-bezier(.34,1.56,.64,1)}
+.lb-chip.pop::after{content:"";position:absolute;left:31px;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 52%,var(--sun) 54%,var(--sun) 62%,transparent 64%);animation:lbRing .6s ease-out forwards}
+@keyframes lbPop{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes lbRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(3.2);opacity:0}}
 .lb-real span{color:var(--leaf)}
 /* permission slips */
 .lb-stack{position:relative;margin-top:clamp(28px,4vw,48px);height:clamp(260px,30vw,360px);max-width:720px}
@@ -499,7 +507,8 @@ html.hd-slow .top{color:#111312;--fg:#111312;--fg2:rgba(17,19,18,.72);--tsh:none
 }
 @media (prefers-reduced-motion:reduce){
  .ld-grid.in .ld-t,.lb-leaf,.lb-cue::after{animation:none}
- .ld-t img,.lb-sun,.lb-chip,.lb-slip{transition:none}
+ .ld-t img,.lb-sun,.lb-chip,.lb-slip,.lb-fb{transition:none}
+ .lb-chip.pop,.lb-chip.pop::after{animation:none}
  #ld{transition:none}
 }
 </style>
@@ -532,8 +541,9 @@ html.hd-slow .top{color:#111312;--fg:#111312;--fg2:rgba(17,19,18,.72);--tsh:none
  <div class="lb-body">
   <section class="lb-s lb-count" aria-labelledby="lbCountH">
    <h2 id="lbCountH">You did more than you think.</h2>
-   <p class="lb-sub">Tap what's true this week. It all counts.</p>
+   <p class="lb-sub">Tap what's true. Start with the first three, they're true for everyone.</p>
    <div class="lb-chips" id="lbChips" role="group" aria-label="Things you did this week"></div>
+   <p class="lb-fb" id="lbFb" aria-live="polite"></p>
    <p class="lb-real" id="lbReal" aria-live="polite"></p>
   </section>
   <section class="lb-s lb-slips" aria-labelledby="lbSlipH">
@@ -3496,15 +3506,22 @@ const SKP={
 };
 const sk=(n,draw)=>`<svg class="lb-sk${draw?' draw':''}" viewBox="0 0 200 160" aria-hidden="true"><g>${(SKP[n]||'').replace(/<(path|circle|rect|line|ellipse) /g,'<$1 pathLength="1" ')}</g></svg>`;
 /* what counts */
-const CHIPS=['Kept going on a hard week','Made someone laugh','Showed up anyway','Still learning','Took care of a small thing','Rested when I needed to','Helped someone','Said no to something'];
+const UNI=['Got through every hard day so far','Came here to be kinder to yourself','Rested, and rest counts'];
+const CHIPS=['Kept going on a hard week','Made someone laugh','Showed up anyway','Still learning','Took care of a small thing','Helped someone','Said no to something'];
 const ck0='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const chips=$('lbChips'),real=$('lbReal');
-chips.innerHTML=CHIPS.map(t=>`<button type="button" class="lb-chip" aria-pressed="false"><i aria-hidden="true">${ck0}</i>${esc2(t)}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('.lb-chip');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+const FB={'Got through every hard day so far':'Every single one. That\'s a perfect record.','Came here to be kinder to yourself':'That\'s self-care. You just did it.','Rested, and rest counts':'Rest is how you repair. Good call.'};
+const FBX=['Yes. That counts.','That matters more than you think.','Look at you.','That\'s real. Keep it.'];let fx=0;
+const chipB=t=>`<button type="button" class="lb-chip" aria-pressed="false"><i aria-hidden="true">${ck0}</i>${esc2(t)}</button>`;
+chips.innerHTML=UNI.map(chipB).join('')+CHIPS.map(chipB).join('');
+const fb=$('lbFb');let fbT;
+chips.addEventListener('click',e=>{const b=e.target.closest('.lb-chip');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
  const n=chips.querySelectorAll('[aria-pressed=true]').length;
- if(n>=2){real.innerHTML="You're not behind. You're <span>in the middle of a real life.</span>";real.classList.add('on')}
- else if(n===1){real.innerHTML='That counts. <span>Tap one more.</span>';real.classList.add('on')}
- else real.classList.remove('on')});
+ if(on){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  fb.textContent=FB[b.textContent.trim()]||FBX[fx++%FBX.length];fb.classList.remove('on');void fb.offsetWidth;fb.classList.add('on');
+  clearTimeout(fbT);fbT=setTimeout(()=>fb.classList.remove('on'),2600)}
+ if(n>0){real.innerHTML="You're not behind. You're <span>in the middle of a real life.</span>";real.classList.add('on')}
+ else{real.innerHTML="Some days are just for getting through. <span>That's part of every life.</span>";real.classList.add('on')}});
 /* permission slips */
 const SLIPS=[["You're allowed to rest today.",'sun'],['Slow is still forward.','walk'],["You don't have to earn a nap.",'heart'],['Doing less is not failing.','tree'],['Your timeline is yours.','bridge'],['Nobody is keeping score.','star'],['You can start at any age.','flower'],["It's okay not to have it figured out.",'mountain'],['Rest is part of the work.','rec'],["You're doing better than you think.",'heart']];
 const SC=['#FFE169','#BFE3A0','#FFC9D6','#BFE0FF','#FFD8A8'];
