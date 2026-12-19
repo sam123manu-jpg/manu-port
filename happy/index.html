@@ -4617,6 +4617,17 @@ html.phn-doc .sclk svg{display:none!important}
 /* nothing invisible pinned at the bottom either (Safari counts hidden overlays) */
 html.phn-doc body{background-color:var(--phn-bg,#0b0d14)!important}
 html.phn-doc :is(#ld,#news,#simple,#slow,#habits,#read,#movies,#feedfix,#onestep):not(.phn-act){visibility:hidden!important;pointer-events:none!important}
+/* No pinned full-screen layers (same fix as the root site): Sunrise and Shake it off sit in the page at 100lvh,
+   so they run under Safari's bars; controls stay above the small-viewport line. */
+html.phn-doc :is(#sunrise,#shake):not([hidden]){position:relative!important;inset:auto!important;height:100lvh!important;z-index:3}
+html.phn-doc #sunrise{--sr-b:calc(100lvh - 100svh + 24px)!important}
+html.phn-doc #shake{--sk-b:calc(100lvh - 100svh + 24px)!important}
+/* Feed sky: sticky 100lvh layers inside the page in place of fixed ones (JS moves the canvases in). */
+html.phn-doc .phn-sky{position:sticky;top:0;left:0;width:100%;height:100lvh;margin-bottom:-100lvh;overflow:hidden;pointer-events:none;z-index:0}
+html.phn-doc .phn-sky.f{z-index:4}
+html.phn-doc:not(.phn-feed) .phn-sky{visibility:hidden}
+html.phn-doc .phn-sky>#gl,html.phn-doc .phn-sky>#sndGame,html.phn-doc .phn-sky>.snd-sun{position:absolute!important}
+html.phn-doc .phn-sky>#gl,html.phn-doc .phn-sky>#sndGame{inset:0!important;width:100%!important;height:100%!important}
 html.phn-doc .grain{display:none!important}
 html.phn-doc:not(.phn-feed) #gl{visibility:hidden!important}
 html.phn-doc:not(.phn-feed) #sndGame,html.phn-doc:not(.phn-feed) .snd-sun,html.phn-doc:not(.phn-feed) .snd-mp{display:none!important}
@@ -4704,9 +4715,16 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
   });
   const shown=e=>!e.hidden&&getComputedStyle(e).display!=='none';
   const pick=()=>{const ld=document.getElementById('ld');if(R.classList.contains('ld-open')&&ld&&shown(ld))return ld;return panels.find(e=>e.id!=='ld'&&shown(e))||null};
-  const sync=()=>{const n=pick();if(n===act)return;const old=act;if(old){saved.set(old,lastY);old.classList.remove('phn-act')}
+  const sync=()=>{const n=pick();if(n===act)return;R.classList.remove('phn-sp-hide','phn-bar-min');const old=act;if(old){saved.set(old,lastY);old.classList.remove('phn-act')}
    act=n;R.classList.toggle('phn-feed',!!act&&act.id==='news');
+   if(!act&&[...document.querySelectorAll('#sunrise,#shake')].some(shown))window.scrollTo(0,0);
    if(act){act.classList.add('phn-act');const y=saved.has(act)?saved.get(act):0;saved.delete(act);window.scrollTo(0,y);lastY=scrollY;setTimeout(()=>{try{nexts()}catch(e){}},50)}};
+  /* Feed sky: move the fixed canvases into two sticky 100lvh layers at the top of the page (back: sky + sun, front: spark game). */
+  {const gl=document.getElementById('gl');if(gl&&gl.parentElement===document.body){const bk=document.createElement('div');bk.className='phn-sky';bk.setAttribute('aria-hidden','true');
+    const fr=document.createElement('div');fr.className='phn-sky f';fr.setAttribute('aria-hidden','true');
+    document.body.insertBefore(bk,gl);bk.appendChild(gl);bk.after(fr);
+    const mv=()=>{const sun=document.getElementById('sndSun'),g=document.getElementById('sndGame');if(sun&&sun.parentElement!==bk)bk.appendChild(sun);if(g&&g.parentElement!==fr)fr.appendChild(g);return sun&&g};
+    if(!mv()){let n=0;const t=setInterval(()=>{if(mv()||++n>40)clearInterval(t)},250)}}}
   const glc=document.getElementById('gl'),gs=document.createElement('canvas');gs.width=gs.height=1;const gx=gs.getContext('2d',{willReadFrequently:true});
   const sampleGL=()=>{if(!act||act.id!=='news'||!glc||!glc.width||document.hidden)return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
   setInterval(()=>requestAnimationFrame(sampleGL),500);
@@ -4785,6 +4803,12 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
  .snd-mp{right:calc(var(--lap-bl) + 4px)!important}
  .ld-grid{gap:14px}
 }
+/* ---- 1b Tab switch: whole screen cross-fades, colours blend (View Transitions) ---- */
+::view-transition-old(root){animation:lapVtOut .28s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:lapVtIn .42s .08s cubic-bezier(.23,1,.32,1) both}
+@keyframes lapVtOut{to{opacity:0}}
+@keyframes lapVtIn{from{opacity:0}}
+html.lap-vt{cursor:progress}
 </style>
 <script id="lapJs">
 (()=>{
@@ -4805,6 +4829,32 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
  new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(m.oldValue!==null&&!el.hidden&&el.matches&&el.matches(WATCH))reveal(el)}})
   .observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
 
+
+ /* ---- 1b Tab switch: replay nav taps inside a View Transition so the old screen
+    cross-fades into the new one (light to dark blends, no snap). Ends when a screen
+    actually changes, or after 260ms if nothing changed. ---- */
+ const NAV='.tabs button,#spRow button,[data-hnv],.hnv-go[data-to],.hnv-ff,.phn-next button';
+ let vtBusy=false,replay=false;
+ const panels=()=>[...document.querySelectorAll('[role=tabpanel]')];
+ const shown=()=>panels().filter(p=>!p.hidden).map(p=>p.id).join();
+ addEventListener('click',e=>{
+  if(replay||!e.isTrusted||!document.startViewTransition||RM.matches)return;
+  const el=e.target.closest&&e.target.closest(NAV);
+  if(!el||el.disabled||el.closest('#ld')||el.getAttribute('aria-selected')==='true'||el.getAttribute('aria-current')==='true')return;
+  if(vtBusy)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const before=shown();vtBusy=true;document.documentElement.classList.add('lap-vt');
+  let vt;
+  try{
+   vt=document.startViewTransition(()=>new Promise(res=>{
+    replay=true;try{el.click()}finally{replay=false}
+    const t0=performance.now();
+    const wait=()=>{if(shown()!==before)setTimeout(res,110);else if(performance.now()-t0>260)res();else setTimeout(wait,16)};
+    wait();
+   }));
+  }catch(err){replay=true;el.click();replay=false;vtBusy=false;document.documentElement.classList.remove('lap-vt');return}
+  vt.ready.catch(()=>{});vt.updateCallbackDone.catch(()=>{});vt.finished.catch(()=>{}).finally(()=>{vtBusy=false;document.documentElement.classList.remove('lap-vt')});
+ },true);
  /* ---- 5 Press: every tappable thing presses in (100-160ms) ---- */
  const TAP='button,a[href],[role=button],[role=tab],summary,label[for],.ld-t,.wmini,.m4-p,.tk,.mc,.rc,.post';
  let own=[];
