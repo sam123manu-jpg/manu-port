@@ -434,6 +434,26 @@ function drawBrush(t) {
 }
 
 // ---------- the transition ----------
+// iPhone Safari (window.__under, set in the page's head): the picture carries on behind the status bar and the toolbar
+// as its own mirror image, so there are no solid bars. Two small canvases, drawn only while the film is up.
+if (window.__under) {
+  const u = window.__under, strips = [['t', u.SKY], ['b', u.SEA]].map(([k, h]) => { const c = document.createElement('canvas'); c.className = 'pi-strip ' + k; c.width = 1; film.appendChild(c); return { k, h, c, x: c.getContext('2d') }; });
+  const paint = (src, sw, sh) => { if (!sw || !sh) return; const W = innerWidth, H = innerHeight, cover = POR || W > H, s = cover ? Math.max(W / sw, H / sh) : Math.min(W / sw, H / sh);
+    for (const { k, h, c, x } of strips) {
+      const w = Math.round(W / 2), ch = Math.round(h / 2); if (c.width !== w || c.height !== ch) { c.width = w; c.height = ch; }
+      if (!cover) { x.fillStyle = '#f3efe6'; x.fillRect(0, 0, w, ch); continue; } // the picture is a strip in the middle: only its paper carries on
+      const vw = W / s, vh = H / s, x0 = (sw - vw) / 2, y0 = (sh - vh) / 2, n = h / s;
+      x.setTransform(1, 0, 0, -1, 0, ch); x.drawImage(src, x0, k === 't' ? y0 : y0 + vh - n, vw, n, 0, 0, w, ch); x.setTransform(1, 0, 0, 1, 0, 0);
+      if (k === 'b' && scroller.classList.contains('on')) { x.fillStyle = 'rgba(6,18,40,.72)'; x.fillRect(0, 0, w, ch); } // .pi-shade, carried on
+    } };
+  let n = 0;
+  const tick = () => {
+    if (!film.classList.contains('on')) { n = 0; return; }
+    if (n++ % 2 === 0) { const hd = film.querySelector('.sk-hd.on'); try { if (hd && hd.complete) paint(hd, hd.naturalWidth, hd.naturalHeight); else if (video.readyState >= 2) paint(video, video.videoWidth, video.videoHeight); } catch (e) { /* the next frame tries again */ } }
+    requestAnimationFrame(tick);
+  };
+  new MutationObserver(() => { if (film.classList.contains('on') && !n) tick(); }).observe(film, { attributes: true, attributeFilter: ['class'] });
+}
 let busy = false, mode = 'site', t0 = 0, dur = 3.6, raf = 0, sfxDone = {};
 function grabCity() {
   const cv = document.querySelector('canvas:not(.pi-gl):not(.pi-brush)'); if (!cv || !cv.width) return null;
