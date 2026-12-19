@@ -4079,6 +4079,204 @@ addEventListener('claude:export',e=>{if(S)e.detail.setRows('#habits',Object.keys
 })();
 </script>
 <!-- SPC END -->
+<!-- PHN START: phone polish from the 19 Dec phone audit. Layout rules for phones only (max-width 600px); Home header colour fix and Fix feed dot tap areas at all sizes. Source: happy-web/extras/phone/ (phn.html, splice.py). Owner: "Audit and polish the phone experience" thread. Order before MOB: SPC, PHN, LAP, MOB. Site-wide motion/press/hover belong to LAP. -->
+<style id="phnCss">
+/* Home opened from a dark tab kept the dark header (white logo on cream). Home is always day. All sizes. */
+html.ld-open.hd-dark .top{color:#111312;--fg:#111312;--fg2:rgba(17,19,18,.62);--tsh:none}
+
+/* Fix feed chapter dots: 44px tap areas on touch, same look. */
+@media (pointer:coarse) and (min-width:601px){.ffnav{gap:0!important}.ffnav button{width:44px!important;height:40px!important}}
+
+@media (max-width:600px){
+/* Fix feed dots: 32x44 tap areas, bar stays in the same place */
+#feedfix .ffnav button{width:36px!important;height:44px!important}
+#feedfix .ffnav{margin-top:-9px}
+
+/* header hit areas: logo and sun clock reach 44px tall */
+.top .logo{padding:11px 0;margin:-11px 0}
+.sclk{padding:13px 2px!important;top:calc(var(--mb-st,0px) + 11px)!important}
+
+/* Home: header gets a solid paper backdrop, so cards never show behind the logo */
+html.ld-open .top::before{opacity:1!important;inset:0 0 -18px!important;background:linear-gradient(180deg,#FCFBF8 0,#FCFBF8 calc(100% - 18px),rgba(252,251,248,0) 100%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask:none!important;mask:none!important}
+/* Home is always day: bar stays paper */
+html.ld-open .tabs{--mb-bg:#FFFCF6!important;--mb-ic:rgba(24,24,27,.5)!important;--mb-on:#18181B!important;--mb-sh:0 16px 38px -16px rgba(60,40,20,.45),0 2px 8px -4px rgba(60,40,20,.18)!important}
+
+/* "Overwhelmed?" folds to a glowing orb; the word shows for a moment when a screen opens */
+.fl-btn.m{gap:0!important;padding:0 16px!important;min-width:46px;justify-content:center}
+.fl-btn.m i{width:14px;height:14px;flex:none}
+.fl-btn.m span{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .55s cubic-bezier(.22,1,.36,1),opacity .3s,margin .55s cubic-bezier(.22,1,.36,1)}
+html.phn-flx .fl-btn.m span{max-width:130px;opacity:1;margin-left:8px}
+
+/* both pills step aside while you scroll, and come back softly once you stop */
+html.phn-mov .fl-btn.m,html.phn-mov .snd-mp{opacity:0!important;transform:translateY(14px)!important;pointer-events:none!important}
+html.uix-pills-off:not(.phn-mov) .fl-btn.m,html.uix-pills-off:not(.phn-mov) .snd-mp{opacity:1;transform:none;pointer-events:auto}
+
+/* feed opening card: its content sits clear of the pill row */
+.r.intro{padding-bottom:calc(54px + 56px)!important}
+
+
+/* Make it simple story: each slide's words sit above the pill row */
+.m3-s{padding-bottom:calc(var(--mb-off,80px) + 60px)!important}
+
+/* bottom bar labels never touch on small phones */
+.tabs button .sm{max-width:100%;overflow:hidden;text-overflow:clip}
+}
+@media (max-width:600px) and (max-height:700px){.r.intro h1{font-size:min(13vw,50px)!important}.r.intro .stack>p.up{font-size:16px!important}}
+@media (max-width:600px) and (max-height:620px){.r.intro .hint,.r.intro .small{display:none}}
+@media (max-width:379px){.tabs button{font-size:10px!important;letter-spacing:-.015em!important}}
+@media (max-width:359px){.ld-doors{gap:12px!important;flex-wrap:nowrap!important}.ld-doors button{font-size:18px!important}}
+
+@media (max-width:600px){
+/* song lyrics: a calm caption band under the header, never over a video or text */
+.snd-lyr{--dk:0!important;top:calc(var(--mb-top,58px) + 2px)!important;left:12px!important;right:12px!important;width:auto!important;min-width:0!important;transform:none!important;padding:8px 14px 9px!important;border-radius:14px;background:rgba(20,22,34,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.snd-lyr p{text-shadow:none!important}
+.snd-lyr .cur{font-size:16px!important;line-height:1.25!important;color:#F4EFE6!important}
+.snd-lyr .nxt{display:none!important}
+.snd-lyr button{margin-top:6px}
+html.phn-lyr .r{padding-top:calc(var(--mb-top,58px) + 64px)!important}
+html.phn-lyr .r.intro .hint,html.phn-lyr .r.intro .small{display:none!important}
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){.fl-btn.m span{transition:none}}
+</style>
+<script id="phnJs">
+(()=>{
+const R=document.documentElement,mq=matchMedia('(max-width:600px)');
+/* pills: hide while scrolling, back 450ms after the scroll stops */
+let t=0;
+document.addEventListener('scroll',()=>{if(!mq.matches)return;R.classList.add('phn-mov');clearTimeout(t);t=setTimeout(()=>R.classList.remove('phn-mov'),450)},{capture:true,passive:true});
+/* "Overwhelmed?" word shows for 2.6s when a screen opens, then folds to the orb */
+let f=0;
+const flash=()=>{if(!mq.matches)return;R.classList.add('phn-flx');clearTimeout(f);f=setTimeout(()=>R.classList.remove('phn-flx'),2600)};
+document.addEventListener('click',e=>{if(e.target.closest('.tabs [role=tab],.sp-row button,#ld [data-go]'))setTimeout(flash,350)},true);
+addEventListener('hashchange',()=>setTimeout(flash,350));
+setTimeout(flash,900);
+/* lyrics band: views make room while it shows */
+const ly=document.getElementById('sndLyr');
+if(ly){const s=()=>R.classList.toggle('phn-lyr',!ly.hidden);new MutationObserver(s).observe(ly,{attributes:true,attributeFilter:['hidden']});s()}
+})();
+</script>
+<!-- PHN END -->
+<!-- LAP START: laptop + iPad polish (19 Dec 2026). Motion on screen change, press feedback, hover for mouse only (all sizes); layout fixes 700px and up. Source: happy-web/extras/lap/ (lap.html, splice.py). -->
+<style id="lapCss">
+/* ---- 5 Press feedback: JS adds .lap-press; "scale" composes with any existing transform ---- */
+.lap-press{scale:var(--lap-s,.97)}
+/* ---- 8 Not behind: "Scroll" cue sits on its own chip, off the white line ---- */
+.lb-cue{padding:8px 16px 10px;border-radius:24px;background:#B84A31;display:flex;flex-direction:column;align-items:center;gap:7px;line-height:1;font-size:14px!important}
+.lb-cue::after{content:"";background:none!important;position:static!important;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);animation:lapCue 2.4s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes lapCue{0%,100%{translate:0 0}50%{translate:0 3px}}
+@media (prefers-reduced-motion:reduce){.lb-cue::after{animation:none}}
+
+/* ---- 6 Floating Play pill never covers the last line ---- */
+@media (min-width:821px){
+ #movies .note{padding-bottom:84px}
+ #onestep>:last-child,#habits .hb-wrap:last-child{margin-bottom:96px}
+}
+/* ---- 7 Header: sun clock sits beside the logo on wide screens, not under it ---- */
+@media (min-width:1600px){
+ .sclk{left:calc(100% + 22px);top:50%;transform:translateY(-50%);padding:6px 0 6px 18px}
+ .sclk::before{content:"";position:absolute;left:0;top:50%;width:1px;height:18px;margin-top:-9px;background:currentColor;opacity:.22}
+}
+@media (min-width:821px) and (max-width:1599px){.sclk{left:0}}
+
+/* ---- 2 + 10 Big screens and iPad Pro: screens fill the height ---- */
+@media (min-width:900px){
+ .m4-sh{height:clamp(460px,calc(100svh - 280px),1100px)}
+}
+@media (min-width:1200px){
+ .hb-wrap{width:min(100%,1320px)}
+ .hb-pick{min-height:min(62svh,640px)}
+}
+@media (min-width:1600px){
+ .hb-wrap{width:min(100%,1480px)}
+}
+@media (min-width:821px) and (orientation:portrait){
+ .hb-pick{min-height:min(48svh,620px)}
+}
+
+/* ---- 9 iPad (touch, header tabs): 44px tap areas ---- */
+@media (min-width:821px) and (pointer:coarse){
+ .tabs button,.sp-row button,.sp-row a{min-height:44px}
+ .sclk{min-height:44px}
+ .fl-btn{min-height:44px}
+}
+
+/* ---- 3 iPad portrait (700-820px): a compact dock, not a stretched phone bar ---- */
+@media (min-width:700px) and (max-width:820px){
+ :root{--lap-bw:min(560px,calc(100vw - 20px));--lap-bl:calc((100vw - var(--lap-bw))/2)}
+ .tabs{left:var(--lap-bl)!important;right:auto!important;width:var(--lap-bw)}
+ .tabs button{font-size:12.5px!important}
+ .fl-btn.m{left:calc(var(--lap-bl) + 4px)!important}
+ .snd-mp{right:calc(var(--lap-bl) + 4px)!important}
+ .ld-grid{gap:14px}
+}
+</style>
+<script id="lapJs">
+(()=>{
+ const RM=matchMedia('(prefers-reduced-motion: reduce)');
+ const E='cubic-bezier(.23,1,.32,1)';
+
+ /* ---- 1 Screen change: new screens fade and rise in, never pop ---- */
+ const WATCH='[role=tabpanel],.hb-step,.hb-main,.hb-setup,#m2Ans';
+ const stay=el=>{const p=getComputedStyle(el).position;return p==='fixed'||p==='sticky'};
+ function reveal(el){
+  if(el.id==='ld'||el.offsetHeight<120)return;
+  const rm=RM.matches;
+  el.animate([{opacity:0},{opacity:1}],{duration:rm?180:300,easing:E});
+  if(rm)return;
+  const kids=[...el.children].filter(k=>k.offsetHeight>0&&!stay(k)&&k.tagName!=='SCRIPT'&&k.tagName!=='STYLE').slice(0,5);
+  kids.forEach((k,i)=>k.animate([{translate:'0 14px',opacity:0},{translate:'0 0',opacity:1}],{duration:420,delay:i*45,easing:E,fill:'backwards'}));
+ }
+ new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(m.oldValue!==null&&!el.hidden&&el.matches&&el.matches(WATCH))reveal(el)}})
+  .observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
+
+ /* ---- 5 Press: every tappable thing presses in (100-160ms) ---- */
+ const TAP='button,a[href],[role=button],[role=tab],summary,label[for],.ld-t,.wmini,.m4-p,.tk,.mc,.rc,.post';
+ let own=[];
+ function scan(){ // skip things that already have their own :active press
+  const sel=[];const walk=rs=>{for(const r of rs){if(r.media&&!matchMedia(r.media.mediaText).matches)continue;if(r.cssRules&&!r.selectorText){walk(r.cssRules);continue}const s=r.selectorText;if(s&&s.includes(':active'))s.split(',').forEach(x=>{if(x.includes(':active'))sel.push(x.replace(/:active/g,'').trim())})}};
+  for(const sh of document.styleSheets){try{walk(sh.cssRules)}catch(e){}}
+  own=sel.filter(s=>{try{document.querySelector(s);return true}catch(e){return false}});
+ }
+ const hasOwn=el=>own.some(s=>{try{return el.matches(s)}catch(e){return false}});
+ const ready=new WeakSet();
+ function prep(el){
+  if(ready.has(el))return;ready.add(el);
+  const cs=getComputedStyle(el);
+  if(/\bscale\b/.test(cs.transitionProperty))return;
+  const add=`scale .14s ${E}`;
+  el.style.transition=(cs.transitionProperty==='all'&&cs.transitionDuration==='0s')?add:cs.transition+', '+add;
+  const b=el.getBoundingClientRect();
+  if(b.width*b.height>60000)el.style.setProperty('--lap-s','.985');
+ }
+ let cur=null;
+ const up=()=>{if(cur){const c=cur;cur=null;setTimeout(()=>c.classList.remove('lap-press'),60)}};
+ addEventListener('pointerdown',e=>{
+  if(e.button)return;
+  const el=e.target.closest&&e.target.closest(TAP);
+  if(!el||el.disabled||el.getAttribute('aria-disabled')==='true'||hasOwn(el))return;
+  prep(el);cur=el;el.classList.add('lap-press');
+ },{passive:true,capture:true});
+ ['pointerup','pointercancel','dragstart','scroll'].forEach(t=>addEventListener(t,up,{passive:true,capture:true}));
+ addEventListener('pointerleave',up,{passive:true});
+
+ /* ---- 4 Hover for mouse only: on touch screens, drop :hover looks so taps don't stick ---- */
+ function noHover(){
+  if(!matchMedia('(hover: none)').matches)return;
+  const fix=(list,parent)=>{for(let i=list.length-1;i>=0;i--){const r=list[i];
+   if(r.media){if(/hover\s*:\s*hover|pointer\s*:\s*fine/.test(r.media.mediaText))continue;fix(r.cssRules,r);continue}
+   if(r.cssRules&&!r.selectorText){fix(r.cssRules,r);continue}
+   const s=r.selectorText;if(!s||!s.includes(':hover'))continue;
+   const keep=s.split(',').filter(x=>!x.includes(':hover'));
+   const body=r.cssText.slice(r.cssText.indexOf('{'));
+   try{parent.deleteRule(i);if(keep.length)parent.insertRule(keep.join(',')+body,i)}catch(e){}
+  }};
+  for(const sh of document.styleSheets){try{fix(sh.cssRules,sh)}catch(e){}}
+ }
+ function boot(){scan();noHover();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(scan,300)})}
+ if(document.readyState==='complete')boot();else addEventListener('load',boot);
+})();
+</script>
+<!-- LAP END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
