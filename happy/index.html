@@ -3143,244 +3143,6 @@ window.firstLight={open,close,preview,today,get isOpen(){return isOpen}};
 
 
 
-<!-- UIX START: audit fixes + tester feedback (18 Dec 2026): soft focus ring, header backdrop, compact laptop menu, tap cues, phone pills hide on scroll, sharp clip pictures, hand-drawn sketches behind text. Source: happy-web/extras/uix/ (uix.html, sketches.js, splice.py). Must stay BEFORE the MOB block. -->
-<style>
-/* 1. No dark "black box": soft gold ring for keyboard users only, no grey tap flash */
-html{-webkit-tap-highlight-color:transparent}
-:focus-visible,*:focus-visible{outline-color:#F5B700!important;outline-style:solid!important;outline-width:2.5px!important}
-.uix-nr:focus,.uix-nr:focus-visible,.uix-nr:focus-visible::-webkit-slider-thumb{outline:none!important;box-shadow:none}
-button:not(:disabled),[role=button],summary,label[for]{cursor:pointer}
-
-/* 2. Header backdrop when the page scrolls under it (laptop; phones have their own) */
-@media(min-width:821px){
- .top::before{content:"";position:absolute;inset:0 0 -44px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(180deg,var(--uix-hbg,rgba(14,15,22,.9)) 70%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
- html.uix-scr .top::before{opacity:1}
- html.ld-open .top::before{opacity:0}
-}
-/* 3. Laptop menu fits on one line under 1280 px: short names, one timer */
-@media(min-width:821px) and (max-width:1279px){
- .tabs .lg{display:none!important}.tabs .sm{display:inline!important}
- .tabs button{white-space:nowrap;padding:10px 10px}
- .tabs button::after{left:10px;right:10px}
-}
-@media(min-width:821px){.top .left{display:none!important}}
-
-/* 4. Tap cues: one rule, everything you can tap shows a mark and lifts */
-.uix-arw{--ab:#FAF3E6;--af:#18181B}
-#simple .m4-p:not(.m4-all)::after{content:"";position:absolute;top:18px;right:max(14px,calc(var(--pp) - 6px));width:38px;height:38px;border-radius:50%;background:#FAF3E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/17px no-repeat;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:2}
-#simple .m4-p:not(.m4-all):hover::after,#simple .m4-p.act::after{transform:translateX(4px)}
-@media(min-width:821px) and (max-width:1199px){#simple .m4-q{font-size:clamp(17px,1.9vw,22px)!important}#simple .m4-p:not(.m4-all)::after{width:32px;height:32px;background-size:15px;top:14px}}
-#feedfix .post,#feedfix .mc{position:relative;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .3s,box-shadow .3s;padding-right:52px!important}
-#feedfix .post:hover,#feedfix .mc:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(0,0,0,.6)}
-#feedfix .post::after,#feedfix .mc::after{content:"";position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14) var(--uix-ic) center/15px no-repeat;transition:transform .3s,background-color .3s}
-#feedfix .post{--uix-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE6' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
-#feedfix .post[aria-pressed=true]{--uix-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181B' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
-#feedfix .post[aria-pressed=true]::after{background-color:#F5B700}
-#feedfix .mc{--uix-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5'/%3E%3C/svg%3E")}
-#feedfix .mc[aria-pressed=true]::after{transform:rotate(-180deg);background-color:#F5B700}
-#feedfix .mc .q{opacity:.75}
-#osLadB{display:inline-flex;align-items:center;gap:10px}
-#osLadB::after{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s}
-#osLadB[aria-expanded=true]::after{transform:rotate(180deg)}
-.flip small{display:inline-flex;align-items:center;gap:8px}
-.flip small::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5'/%3E%3C/svg%3E") center/contain no-repeat}
-#movies .card .cimg .pb{opacity:1!important;transform:none!important}
-
-/* 5. Small fixes */
-#onestep .ost h2{margin-bottom:.28em}
-.ph figcaption{left:auto;max-width:58%;text-align:right;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-@media(max-width:820px){
- html.uix-pills-off .fl-btn.m,html.uix-pills-off .snd-mp{opacity:0;transform:translateY(14px);pointer-events:none}
- .fl-btn.m,.snd-mp{transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),background-color .6s!important}
-}
-
-/* 6. Hand-drawn sketches behind text */
-.uix-sk{display:block;pointer-events:none;color:currentColor}
-.uix-sk svg{display:block;width:100%;height:auto;overflow:visible}
-.uix-sk path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.uix-sk path.a{stroke:var(--uix-ac,#FFD166);stroke-width:3}
-.uix-sk g{filter:url(#uixRough)}
-@media(prefers-reduced-motion:no-preference){
- .uix-sk path{stroke-dasharray:1;stroke-dashoffset:1}
- .uix-sk.in path{animation:uixDraw 1.5s cubic-bezier(.45,0,.2,1) forwards;animation-delay:calc(var(--k,0)*.12s)}
-}
-@keyframes uixDraw{to{stroke-dashoffset:0}}
-/* Fix your feed: one sketch on top of each chapter's big number */
-#feedfix .kn .uix-sk{width:clamp(110px,13vw,170px);margin:0 0 6px -6px;opacity:.95}
-#feedfix .ch.c1 .kn .uix-sk{margin-bottom:10px}
-/* Not behind: one sketch per fact */
-/* One step: stairs behind the title, one sketch per reason */
-#onestep .ost>div:first-child{position:relative}
-#onestep .uix-hero{position:absolute;right:-2%;top:-40px;width:min(46%,260px);opacity:.32;z-index:0}
-#onestep .ost h2,#onestep .rung,#onestep .lad{position:relative;z-index:1}
-#onestep .why li .uix-sk{width:72px;margin-bottom:6px}
-/* Make it simple: big sketch on the empty half of the story screens */
-#simple .m3-s2,#simple .m3-s3{position:relative;isolation:isolate}
-#simple .uix-ms{position:absolute;z-index:-1;right:clamp(16px,6vw,110px);top:50%;transform:translateY(-50%);width:min(40vw,500px);opacity:.42;color:#FAF3E6}
-@media(max-width:820px){
- #simple .uix-ms{right:-8%;top:auto;bottom:8%;transform:none;width:70vw;opacity:.16}
- #onestep .uix-hero{position:static;width:92px;opacity:.6;margin:0 0 6px -6px}
- #feedfix .kn .uix-sk{width:108px}
-}
-/* 7. Phone player: cover + round Play/Pause, 40 px targets */
-@media(max-width:820px){
- html .snd-mp{height:46px!important;padding:3px!important;gap:3px!important}
- html .snd-mp .snd-disc{width:40px!important;height:40px!important;opacity:1!important}
- html .snd-mp .snd-disc .art{width:34px!important;height:34px!important}
- html .snd-mp .snd-ring{width:40px!important;height:40px!important}
- html .snd-mp .snd-pp{width:40px;height:40px;padding:0!important;justify-content:center;border-radius:50%;box-shadow:none}
- html .snd-mp .snd-pp span{display:none}
- html .snd-mp .snd-auto{width:40px!important;height:40px!important}
- html .snd-mp .snd-txt{display:none!important}
- html .fl-btn.m{height:46px!important;border-radius:23px!important}
-}
-/* 8. Desktop mini player: no cream ring around the pill */
-@media(min-width:821px){html .snd-mp.mini{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
-/* 9. Fix feed reset deck: phone sketch with the spot to tap + one step + Done/Skip */
-#feedfix .rd{margin-top:14px;max-width:640px}
-.rd-apps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.rd-apps button{border:0;border-radius:999px;min-height:40px;padding:8px 16px;font:700 14px/1 var(--fd),sans-serif;background:var(--sf);color:var(--fgc);cursor:pointer}
-.rd-apps button[aria-current=true]{background:var(--fgc);color:var(--bg)}
-#ffSeg button{min-height:44px;height:auto;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:10px 18px}
-#ffSeg svg{width:16px;height:16px;flex:none}
-.rd-apps small,.fchips small{opacity:.7;font-weight:600;margin-left:4px}
-.rd-card{display:grid;grid-template-columns:clamp(96px,22%,140px) 1fr;gap:clamp(14px,3vw,28px);align-items:center;padding:clamp(16px,2.6vw,26px);border-radius:22px;background:var(--sf);color:var(--fgc);animation:rdIn .45s cubic-bezier(.22,1,.36,1)}
-@keyframes rdIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.rd-ph svg{display:block;width:100%;height:auto;overflow:visible}
-.rd-rough{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;filter:url(#uixRough)}
-.rd-dot{fill:#F5B700}
-.rd-pulse{fill:none;stroke:#F5B700;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:rdP 1.6s ease-out infinite}
-@keyframes rdP{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
-.rd-hand{fill:none;stroke:#F5B700;stroke-width:3;stroke-linecap:round}
-.rd-n{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.02em;opacity:.65}
-.rd-tx h4{margin:0 0 6px;font:800 clamp(20px,2.2vw,26px)/1.15 var(--fd),sans-serif;letter-spacing:-.015em}
-.rd-tx>p:not(.rd-n){margin:0 0 14px;font-size:15px;line-height:1.45;opacity:.85;max-width:38ch}
-.rd-b{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-.rd-b .sq{border-radius:999px;background:var(--fgc);color:var(--bg);cursor:pointer}
-.rd-b .sq:hover{transform:translateY(-2px)}
-.rd-b .lnk{font-weight:700;min-height:44px}
-.rd-fin .rd-dot{fill:#2E9E5B}.rd-fin .rd-pulse{stroke:#2E9E5B}
-.rd-dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.rd-dots button{width:36px;height:36px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font:700 13px/1 var(--fd),sans-serif;opacity:.55;cursor:pointer;display:grid;place-items:center;padding:0}
-.rd-dots button.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff;opacity:1}
-.rd-dots button[aria-current=true]{opacity:1;box-shadow:0 0 0 3px #F5B700}
-.rd-dots svg{width:16px;height:16px}
-@media(max-width:520px){.rd-card{grid-template-columns:84px 1fr;gap:14px;padding:16px}.rd-tx h4{font-size:19px}}
-@media(prefers-reduced-motion:reduce){.rd-pulse,.rd-card{animation:none}}
-/* 10. One step: night line, words live in the button, undo + start over */
-#osHint{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.os-when{margin:4px 0 0;font-size:15px;font-weight:600;opacity:.8;max-width:34ch;min-height:0}
-.os-when:empty{display:none}
-#osHoldT{position:relative;z-index:1;text-align:center;padding:0 18px}
-#osHoldT small{display:block;margin-top:6px;font-size:14px;line-height:1.25;font-weight:600;letter-spacing:0;opacity:.7}
-.os-hold .hold{transform:scale(.97)}
-.os-yay #osHoldT{font-size:.86em}
-.os-yay .hold::before{content:"";position:absolute;inset:-34px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(245,183,0,.55) 0 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(circle closest-side,transparent 80%,#000 83%,#000 95%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 80%,#000 83%,#000 95%,transparent 100%);animation:osSun 3.2s ease-out both}
-@keyframes osSun{0%{transform:scale(.7) rotate(0);opacity:0}20%{opacity:1}100%{transform:scale(1.08) rotate(40deg);opacity:0}}
-.os-undo{margin-left:12px;font-weight:700;min-height:40px}
-.os-reset{list-style:none;margin-top:6px}
-.os-reset button{font-weight:700;opacity:.75}
-@media(prefers-reduced-motion:reduce){.os-yay .hold::before{animation:none;opacity:.6}}
-</style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="uixRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
-<script>
-{
-const R=document.documentElement,$=id=>document.getElementById(id);
-/* --- 1. focus moved by script after a tap or click: no ring --- */
-let ptr=false;
-addEventListener('pointerdown',()=>{ptr=true},true);
-addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Escape'||e.key==='Enter'||e.key===' '||e.key.startsWith('Arrow'))ptr=false},true);
-document.addEventListener('focusin',e=>{if(ptr&&e.target.classList)e.target.classList.add('uix-nr')},true);
-document.addEventListener('focusout',e=>{e.target.classList&&e.target.classList.remove('uix-nr')},true);
-
-/* --- 2. header backdrop + 5. phone pills hide while scrolling down --- */
-const PAGES=['simple','movies','feedfix','onestep','slow'];
-const cur=()=>PAGES.map($).find(el=>el&&!el.hidden);
-const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 1;const [r,g,b]=m.map(Number);return (r*299+g*587+b*114)/255000};
-function hdr(){
- const el=cur(),y=el?el.scrollTop:0;
- R.classList.toggle('uix-scr',!!el&&y>8);
- hbg();clearTimeout(hT);hT=setTimeout(hbg,520);
-}
-let hT=0;
-function hbg(){const tc=getComputedStyle(document.querySelector('.top')).color;
- R.style.setProperty('--uix-hbg',lum(tc)>.6?'rgba(14,15,22,.9)':'rgba(252,250,245,.93)')}
-document.querySelector('.top')?.addEventListener('transitionend',e=>{if(e.propertyName==='color')hbg()});
-new MutationObserver(()=>{clearTimeout(hT);hT=setTimeout(hbg,520)}).observe(R,{attributes:true,attributeFilter:['class']});
-let lastY=0,lastEl=null;
-function pills(e){
- const el=e&&e.target;if(!el||!PAGES.includes(el.id))return;
- const y=el.scrollTop;if(el!==lastEl){lastEl=el;lastY=y}
- if(y<40)R.classList.remove('uix-pills-off');
- else if(y>lastY+6)R.classList.add('uix-pills-off');
- else if(y<lastY-6)R.classList.remove('uix-pills-off');
- lastY=y;
-}
-document.addEventListener('scroll',e=>{hdr();pills(e)},{capture:true,passive:true});
-addEventListener('hashchange',()=>{R.classList.remove('uix-pills-off');setTimeout(hdr,60)});
-document.addEventListener('click',e=>{if(e.target.closest('.tabs'))setTimeout(()=>{R.classList.remove('uix-pills-off');hdr()},60)},true);
-setTimeout(hdr,300);
-
-/* --- 5. sharp clip pictures in the feed (YouTube 1280 px, falls back to 480 px) --- */
-function sharpen(root){
- (root||document).querySelectorAll('.vframe img:not([data-uix])').forEach(im=>{
-  im.dataset.uix=1;const m=im.src.match(/\/vi\/([^/]+)\/hqdefault/);if(!m)return;
-  const hi=new Image();hi.onload=()=>{if(hi.naturalWidth>200)im.src=hi.src};hi.src=`https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg`;
- });
-}
-const news=$('news');if(news){sharpen(news);new MutationObserver(()=>sharpen(news)).observe(news,{childList:true,subtree:true})}
-
-/* --- 6. sketches --- */
-/* Hand-drawn line sketches (own work, 18 Dec 2026). viewBox 0 0 200 160. "a:" prefix = gold accent stroke. */
-const SK={
-mirror:['M80 20h40a10 10 0 0 1 10 10v90a10 10 0 0 1-10 10H80a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10z','M86 38h28M86 48h20','a:M100 104c-9-7-15-12-15-19a7 7 0 0 1 15-4a7 7 0 0 1 15 4c0 7-6 12-15 19z','M52 62c-18 2-24 18-14 30s26 8 28-4','M48 96l-6-6 9-3','M148 62c18 2 24 18 14 30s-26 8-28-4','M152 96l6-6-9-3'],
-voice:['M36 68l42-18v58L36 92z','M36 68v24','M78 58c12 8 12 36 0 44','M90 62l9-5M92 80h11M90 98l9 5','a:M126 72l32-13 32 13-32 13z','M142 78v15c0 7 32 7 32 0V78','M190 72v18'],
-reset:['M100 34a44 44 0 1 1-38 22','a:M56 44l6 13 14-4','M78 72h44M78 90h44M78 108h44','a:M98 72a5 5 0 1 1-10 0a5 5 0 1 1 10 0z','a:M118 90a5 5 0 1 1-10 0a5 5 0 1 1 10 0z','a:M90 108a5 5 0 1 1-10 0a5 5 0 1 1 10 0z'],
-screen:['M48 40h104a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10H48a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z','a:M90 62v32l26-16z','M84 134h32M100 116v18','a:M168 36c-6-5-10-8-10-12a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-4 7-10 12z'],
-plan:['M36 34h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H66l-16 14V84H36a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10z','M50 59h1M71 59h1M92 59h1','M122 78h58v56h-58z','M122 92h58','M136 72v12M166 72v12','a:M138 114l9 9 18-18'],
-watch:['M100 48a44 44 0 1 1 0 88a44 44 0 1 1 0-88z','a:M100 92V64','M100 92l16 10','M90 36h20M100 36v12','M140 58l8-8'],
-sunup:['M36 112h128','a:M70 112a30 30 0 0 1 60 0','a:M100 66V50M68 80L57 69M132 80l11-11M54 104H40M146 104h14','M84 136l10 10 22-22'],
-sprout:['M100 132V82','a:M100 98c-22 0-32-13-32-32 22 0 32 13 32 32z','a:M100 88c0-22 13-34 34-34 0 22-13 34-34 34z','M58 132h84','M70 140h60'],
-clock:['M100 38a44 44 0 1 1 0 88a44 44 0 1 1 0-88z','M100 82V58','M100 82l20 12','a:M150 46c4-6 12-6 14 0M156 34c6-8 18-8 22 0'],
-tree:['M100 134V96','M100 110l-12-10M100 104l12-12','a:M100 98c-28 0-38-26-20-40-2-20 24-28 34-12 18-8 34 10 22 26 10 18-8 28-36 26z','M54 134h92','a:M160 46a10 10 0 1 1-.1 0'],
-week:['M44 46h112v84H44z','M44 64h112','M72 64v66M100 64v66M128 64v66','M66 38v14M134 38v14','a:M53 84l6 6 9-12M81 84l6 6 9-12M109 84l6 6 9-12M137 84l6 6 9-12'],
-hourglass:['M66 34h44M66 134h44','M72 34c0 32 32 30 32 50s-32 18-32 50','M104 34c0 32-32 30-32 50s32 18 32 50','a:M80 124h16','a:M150 72c-9-7-15-12-15-19a7 7 0 0 1 15-4a7 7 0 0 1 15 4c0 7-6 12-15 19z'],
-stairs:['M30 136h32v-24h32V88h32V64h32V40h12','a:M168 22a10 10 0 1 1-.1 0','a:M168 4v6M184 22h6M180 10l4-4M156 10l-4-4','M78 112v-12M110 88V76'],
-papers:['M58 62h72v74H58z','M66 54h72v74','M74 46h72v74','M70 80h40M70 96h30','a:M86 112l10 10 24-24'],
-book:['M100 58c-20-12-46-12-62-4v74c16-8 42-8 62 4 20-12 46-12 62-4V54c-16-8-42-8-62 4z','M100 58v74','M50 76h36M50 90h30M114 76h36M114 90h30','a:M128 106l6 6 12-14'],
-world:['M100 36a46 46 0 1 1 0 92a46 46 0 1 1 0-92z','M54 82h92','M100 36c-22 22-22 70 0 92M100 36c22 22 22 70 0 92','a:M150 28c12 10 16 24 12 38','a:M152 40c7-3 12-1 14 4M158 54c7-3 12-1 14 4'],
-money:['M66 58h68v12H66z','M70 70v58c0 8 60 8 60 0V70','a:M84 112a16 6 0 1 0 32 0a16 6 0 1 0-32 0z','a:M84 100a16 6 0 1 0 32 0a16 6 0 1 0-32 0z','M100 58c0-16 10-26 26-26','M118 40c6-4 12-2 14 4'],
-tech:['M54 52h92v60H54z','M38 124h124l-12-12H50z','a:M100 102V80','a:M100 90c-11 0-16-6-16-16 11 0 16 6 16 16z','a:M100 86c0-11 6-16 16-16 0 11-6 16-16 16z'],
-safety:['M52 86l46-40 46 40','M62 78v56h72V78','a:M88 98h20v20H88z','M168 134V58','M168 58h-14','a:M154 58l-7 11h14z'],
-nature:['a:M44 64a22 22 0 1 0 44 0a22 22 0 1 0-44 0z','a:M66 30v-8M38 64h-8M66 98v8M94 64h8','M116 124c0-42 30-62 62-62 0 42-30 62-62 62z','M116 124l44-44','M24 140c16-9 32 9 48 0s32 9 48 0 32 9 48 0'],
-health:['M100 130c-32-23-52-40-52-62a25 25 0 0 1 52-10a25 25 0 0 1 52 10c0 22-20 39-52 62z','a:M58 86h22l8-15 13 30 8-15h33'],
-road:['M30 146c44-10 12-42 56-52s32-42 64-52','M54 146c40-12 14-40 54-48s34-40 62-48','a:M156 46V12','a:M156 12l20 7-20 7']
-};
-const svg=k=>{const ps=SK[k];if(!ps)return '';return `<svg viewBox="0 0 200 160" aria-hidden="true" focusable="false"><g>${ps.map((d,i)=>{const a=d.startsWith('a:');return `<path pathLength="1" style="--k:${i}"${a?' class="a"':''} d="${a?d.slice(2):d}"/>`}).join('')}</g></svg>`};
-window.uixSK=SK;
-const mk=(k,cls)=>{const s=document.createElement('span');s.className='uix-sk'+(cls?' '+cls:'');s.setAttribute('aria-hidden','true');s.innerHTML=svg(k);watch(s);return s};
-window.uixSketch=mk;
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.35}):null;
-function watch(s){if(io)io.observe(s);else s.classList.add('in')}
-// Fix your feed chapters
-['mirror','voice','reset','screen','plan','watch','sunup'].forEach((k,i)=>{const kn=document.querySelector(`#feedfix .ch.c${i+1} .kn`);if(kn&&!kn.querySelector('.uix-sk'))kn.prepend(mk(k))});
-// Not behind facts
-// One step
-{const h=document.querySelector('#onestep .ost>div:first-child');if(h&&!h.querySelector('.uix-hero'))h.prepend(mk('stairs','uix-hero'))}
-document.querySelectorAll('#onestep .why li').forEach((li,i)=>{const k=['watch','papers','book'][i];if(k&&!li.querySelector('.uix-sk'))li.prepend(mk(k))});
-// Make it simple story screens: group sketch on "the real scale", a path on "a real example"
-const GROUP={'#2B3A8A':'world','#195870':'tech','#7A2658':'money','#1B6646':'nature','#8F2D2A':'safety','#4E2B85':'health'};
-function simple(){
- const ans=$('m2Ans');if(!ans||ans.hidden)return;
- const s1=ans.querySelector('.m3-s1');const g=s1&&GROUP[(s1.dataset.hb||'').toUpperCase()];
- const s2=ans.querySelector('.m3-s2'),s3=ans.querySelector('.m3-s3');
- if(s2&&!s2.querySelector('.uix-ms'))s2.append(mk(g||'nature','uix-ms'));
- if(s3&&!s3.querySelector('.uix-ms'))s3.append(mk('road','uix-ms'));
-}
-{const ans=$('m2Ans');if(ans){new MutationObserver(simple).observe(ans,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});simple()}}
-}
-</script>
-<!-- UIX END -->
 <!-- LDS START: Landing + Not behind logic (18 Dec 2026). Source: happy-web/extras/landing-slow/block.js -->
 <script>
 {
@@ -3625,6 +3387,262 @@ if(!sec.hidden){loadPath();tick()}
 }
 </script>
 <!-- LDS END -->
+<!-- UIX START: audit fixes + tester feedback (18 Dec 2026): soft focus ring, header backdrop, compact laptop menu, tap cues, phone pills hide on scroll, sharp clip pictures, hand-drawn sketches behind text. Source: happy-web/extras/uix/ (uix.html, sketches.js, splice.py). Must stay BEFORE the MOB block. -->
+<style>
+/* 1. No dark "black box": soft gold ring for keyboard users only, no grey tap flash */
+html{-webkit-tap-highlight-color:transparent}
+:focus-visible,*:focus-visible{outline-color:#F5B700!important;outline-style:solid!important;outline-width:2.5px!important}
+.uix-nr:focus,.uix-nr:focus-visible,.uix-nr:focus-visible::-webkit-slider-thumb{outline:none!important;box-shadow:none}
+button:not(:disabled),[role=button],summary,label[for]{cursor:pointer}
+
+/* 2. Header backdrop when the page scrolls under it (laptop; phones have their own) */
+@media(min-width:821px){
+ .top::before{content:"";position:absolute;inset:0 0 -44px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:linear-gradient(180deg,var(--uix-hbg,rgba(14,15,22,.9)) 70%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
+ html.uix-scr .top::before{opacity:1}
+ html.ld-open .top::before{opacity:0}
+}
+/* 3. Laptop menu fits on one line under 1280 px: short names, one timer */
+@media(min-width:821px) and (max-width:1279px){
+ .tabs .lg{display:none!important}.tabs .sm{display:inline!important}
+ .tabs button{white-space:nowrap;padding:10px 10px}
+ .tabs button::after{left:10px;right:10px}
+}
+@media(min-width:821px){.top .left{display:none!important}}
+
+/* 4. Tap cues: one rule, everything you can tap shows a mark and lifts */
+.uix-arw{--ab:#FAF3E6;--af:#18181B}
+#simple .m4-p:not(.m4-all)::after{content:"";position:absolute;top:18px;right:max(14px,calc(var(--pp) - 6px));width:38px;height:38px;border-radius:50%;background:#FAF3E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/17px no-repeat;box-shadow:0 6px 16px -8px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:2}
+#simple .m4-p:not(.m4-all):hover::after,#simple .m4-p.act::after{transform:translateX(4px)}
+@media(min-width:821px) and (max-width:1199px){#simple .m4-q{font-size:clamp(17px,1.9vw,22px)!important}#simple .m4-p:not(.m4-all)::after{width:32px;height:32px;background-size:15px;top:14px}}
+#feedfix .post,#feedfix .mc{position:relative;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .3s,box-shadow .3s;padding-right:52px!important}
+#feedfix .post:hover,#feedfix .mc:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(0,0,0,.6)}
+#feedfix .post::after,#feedfix .mc::after{content:"";position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14) var(--uix-ic) center/15px no-repeat;transition:transform .3s,background-color .3s}
+#feedfix .post{--uix-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE6' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+#feedfix .post[aria-pressed=true]{--uix-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181B' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
+#feedfix .post[aria-pressed=true]::after{background-color:#F5B700}
+#feedfix .mc{--uix-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5'/%3E%3C/svg%3E")}
+#feedfix .mc[aria-pressed=true]::after{transform:rotate(-180deg);background-color:#F5B700}
+#feedfix .mc .q{opacity:.75}
+#osLadB{display:inline-flex;align-items:center;gap:10px}
+#osLadB::after{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4EFE6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s}
+#osLadB[aria-expanded=true]::after{transform:rotate(180deg)}
+.flip small{display:inline-flex;align-items:center;gap:8px}
+.flip small::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5'/%3E%3C/svg%3E") center/contain no-repeat}
+#movies .card .cimg .pb{opacity:1!important;transform:none!important}
+
+/* 5. Small fixes */
+#onestep .ost h2{margin-bottom:.28em}
+.ph figcaption{left:auto;max-width:58%;text-align:right;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@media(max-width:820px){
+ html.uix-pills-off .fl-btn.m,html.uix-pills-off .snd-mp{opacity:0;transform:translateY(14px);pointer-events:none}
+ .fl-btn.m,.snd-mp{transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),background-color .6s!important}
+}
+
+/* 6. Hand-drawn sketches behind text */
+.uix-sk{display:block;pointer-events:none;color:currentColor}
+.uix-sk svg{display:block;width:100%;height:auto;overflow:visible}
+.uix-sk path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.uix-sk path.a{stroke:var(--uix-ac,#FFD166);stroke-width:3}
+.uix-sk g{filter:url(#uixRough)}
+@media(prefers-reduced-motion:no-preference){
+ .uix-sk path{stroke-dasharray:1;stroke-dashoffset:1}
+ .uix-sk.in path{animation:uixDraw 1.5s cubic-bezier(.45,0,.2,1) forwards;animation-delay:calc(var(--k,0)*.12s)}
+}
+@keyframes uixDraw{to{stroke-dashoffset:0}}
+/* Fix your feed: one sketch on top of each chapter's big number */
+#feedfix .kn .uix-sk{width:clamp(110px,13vw,170px);margin:0 0 6px -6px;opacity:.95}
+#feedfix .ch.c1 .kn .uix-sk{margin-bottom:10px}
+/* Not behind: one sketch per fact */
+/* One step: stairs behind the title, one sketch per reason */
+#onestep .ost>div:first-child{position:relative}
+#onestep .uix-hero{position:absolute;right:-2%;top:-40px;width:min(46%,260px);opacity:.32;z-index:0}
+#onestep .ost h2,#onestep .rung,#onestep .lad{position:relative;z-index:1}
+#onestep .why li .uix-sk{width:72px;margin-bottom:6px}
+/* Make it simple: big sketch on the empty half of the story screens */
+#simple .m3-s2,#simple .m3-s3{position:relative;isolation:isolate}
+#simple .uix-ms{position:absolute;z-index:-1;right:clamp(16px,6vw,110px);top:50%;transform:translateY(-50%);width:min(40vw,500px);opacity:.42;color:#FAF3E6}
+@media(max-width:820px){
+ #simple .uix-ms{right:-8%;top:auto;bottom:8%;transform:none;width:70vw;opacity:.16}
+ #onestep .uix-hero{position:static;width:92px;opacity:.6;margin:0 0 6px -6px}
+ #feedfix .kn .uix-sk{width:108px}
+}
+/* 7. Phone player: cover + round Play/Pause, 40 px targets */
+@media(max-width:820px){
+ html .snd-mp{height:46px!important;padding:3px!important;gap:3px!important}
+ html .snd-mp .snd-disc{width:40px!important;height:40px!important;opacity:1!important}
+ html .snd-mp .snd-disc .art{width:34px!important;height:34px!important}
+ html .snd-mp .snd-ring{width:40px!important;height:40px!important}
+ html .snd-mp .snd-pp{width:40px;height:40px;padding:0!important;justify-content:center;border-radius:50%;box-shadow:none}
+ html .snd-mp .snd-pp span{display:none}
+ html .snd-mp .snd-auto{width:40px!important;height:40px!important}
+ html .snd-mp .snd-txt{display:none!important}
+ html .fl-btn.m{height:46px!important;border-radius:23px!important}
+}
+/* 8. Desktop mini player: no cream ring around the pill */
+@media(min-width:821px){html .snd-mp.mini{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* 9. Fix feed reset deck: phone sketch with the spot to tap + one step + Done/Skip */
+#feedfix .rd{margin-top:14px;max-width:640px}
+.rd-apps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.rd-apps button{border:0;border-radius:999px;min-height:40px;padding:8px 16px;font:700 14px/1 var(--fd),sans-serif;background:var(--sf);color:var(--fgc);cursor:pointer}
+.rd-apps button[aria-current=true]{background:var(--fgc);color:var(--bg)}
+#ffSeg button{min-height:44px;height:auto;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:10px 18px}
+#ffSeg svg{width:16px;height:16px;flex:none}
+.rd-apps small,.fchips small{opacity:.7;font-weight:600;margin-left:4px}
+.rd-card{display:grid;grid-template-columns:clamp(96px,22%,140px) 1fr;gap:clamp(14px,3vw,28px);align-items:center;padding:clamp(16px,2.6vw,26px);border-radius:22px;background:var(--sf);color:var(--fgc);animation:rdIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes rdIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rd-ph svg{display:block;width:100%;height:auto;overflow:visible}
+.rd-rough{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75;filter:url(#uixRough)}
+.rd-dot{fill:#F5B700}
+.rd-pulse{fill:none;stroke:#F5B700;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:rdP 1.6s ease-out infinite}
+@keyframes rdP{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.rd-hand{fill:none;stroke:#F5B700;stroke-width:3;stroke-linecap:round}
+.rd-n{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.02em;opacity:.65}
+.rd-tx h4{margin:0 0 6px;font:800 clamp(20px,2.2vw,26px)/1.15 var(--fd),sans-serif;letter-spacing:-.015em}
+.rd-tx>p:not(.rd-n){margin:0 0 14px;font-size:15px;line-height:1.45;opacity:.85;max-width:38ch}
+.rd-b{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.rd-b .sq{border-radius:999px;background:var(--fgc);color:var(--bg);cursor:pointer}
+.rd-b .sq:hover{transform:translateY(-2px)}
+.rd-b .lnk{font-weight:700;min-height:44px}
+.rd-fin .rd-dot{fill:#2E9E5B}.rd-fin .rd-pulse{stroke:#2E9E5B}
+.rd-dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rd-dots button{width:36px;height:36px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font:700 13px/1 var(--fd),sans-serif;opacity:.55;cursor:pointer;display:grid;place-items:center;padding:0}
+.rd-dots button.ok{background:#2E9E5B;border-color:#2E9E5B;color:#fff;opacity:1}
+.rd-dots button[aria-current=true]{opacity:1;box-shadow:0 0 0 3px #F5B700}
+.rd-dots svg{width:16px;height:16px}
+@media(max-width:520px){.rd-card{grid-template-columns:84px 1fr;gap:14px;padding:16px}.rd-tx h4{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.rd-pulse,.rd-card{animation:none}}
+/* 10. One step: night line, words live in the button, undo + start over */
+#osHint{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.os-when{margin:4px 0 0;font-size:15px;font-weight:600;opacity:.8;max-width:34ch;min-height:0}
+.os-when:empty{display:none}
+#osHoldT{position:relative;z-index:1;text-align:center;padding:0 18px}
+#osHoldT small{display:block;margin-top:6px;font-size:14px;line-height:1.25;font-weight:600;letter-spacing:0;opacity:.7}
+.os-hold .hold{transform:scale(.97)}
+.os-yay #osHoldT{font-size:.86em}
+.os-yay .hold::before{content:"";position:absolute;inset:-34px;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(245,183,0,.55) 0 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(circle closest-side,transparent 80%,#000 83%,#000 95%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 80%,#000 83%,#000 95%,transparent 100%);animation:osSun 3.2s ease-out both}
+@keyframes osSun{0%{transform:scale(.7) rotate(0);opacity:0}20%{opacity:1}100%{transform:scale(1.08) rotate(40deg);opacity:0}}
+.os-undo{margin-left:12px;font-weight:700;min-height:40px}
+.os-reset{list-style:none;margin-top:6px}
+.os-reset button{font-weight:700;opacity:.75}
+@media(prefers-reduced-motion:reduce){.os-yay .hold::before{animation:none;opacity:.6}}
+/* 11. One clickable look, site-wide: tappable things lift on hover, press in on tap, and carry an arrow or pill */
+:where(.sq,.fchips button,[data-mood],.rd-apps button,.rd-dots button,.m4-sb,.m2-back,.card,.rd-b .sq,#sndPP,.snd-mp button){transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .2s,background-color .2s,filter .2s}
+@media(hover:hover){
+ :where(.sq,.fchips button,[data-mood],.rd-apps button,.m4-sb,.m2-back,#sndPP):not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(0,0,0,.45);filter:brightness(1.06)}
+ .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+}
+:where(.sq,.fchips button,[data-mood],.rd-apps button,.rd-dots button,.m4-sb,.m2-back,.card,#sndPP,.m4-gb li button,.lnk):not(:disabled):active{transform:scale(.96);transition-duration:.06s}
+[data-mood]{border-radius:999px}
+/* All 30 list: each worry row gets an arrow circle */
+.m2 .m4-gb li button{grid-template-columns:1fr auto;column-gap:14px;align-items:center;cursor:pointer}
+.m2 .m4-gb li button .q,.m2 .m4-gb li button .sp{grid-column:1}
+.m2 .m4-gb li button::after{content:"";grid-column:2;grid-row:1/span 2;width:34px;height:34px;border-radius:50%;background:var(--cream,#FAF3E6) center/16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23261815' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");transition:transform .2s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.m2 .m4-gb li button:hover::after{transform:translateX(4px)}}
+/* Flip cards: the hint is a visible pill, not small grey text */
+.flip small{align-self:flex-start;width:max-content;max-width:100%;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:700;opacity:1}
+@media(hover:hover){.flip:hover small{background:rgba(255,255,255,.28)}}
+/* Text buttons: clear underline so they read as links */
+.lnk{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="uixRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<script>
+{
+const R=document.documentElement,$=id=>document.getElementById(id);
+/* --- 1. focus moved by script after a tap or click: no ring --- */
+let ptr=false;
+addEventListener('pointerdown',()=>{ptr=true},true);
+addEventListener('keydown',e=>{if(e.key==='Tab'||e.key==='Escape'||e.key==='Enter'||e.key===' '||e.key.startsWith('Arrow'))ptr=false},true);
+document.addEventListener('focusin',e=>{if(ptr&&e.target.classList)e.target.classList.add('uix-nr')},true);
+document.addEventListener('focusout',e=>{e.target.classList&&e.target.classList.remove('uix-nr')},true);
+
+/* --- 2. header backdrop + 5. phone pills hide while scrolling down --- */
+const PAGES=['simple','movies','feedfix','onestep','slow'];
+const cur=()=>PAGES.map($).find(el=>el&&!el.hidden);
+const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 1;const [r,g,b]=m.map(Number);return (r*299+g*587+b*114)/255000};
+function hdr(){
+ const el=cur(),y=el?el.scrollTop:0;
+ R.classList.toggle('uix-scr',!!el&&y>8);
+ hbg();clearTimeout(hT);hT=setTimeout(hbg,520);
+}
+let hT=0;
+function hbg(){const tc=getComputedStyle(document.querySelector('.top')).color;
+ R.style.setProperty('--uix-hbg',lum(tc)>.6?'rgba(14,15,22,.9)':'rgba(252,250,245,.93)')}
+document.querySelector('.top')?.addEventListener('transitionend',e=>{if(e.propertyName==='color')hbg()});
+new MutationObserver(()=>{clearTimeout(hT);hT=setTimeout(hbg,520)}).observe(R,{attributes:true,attributeFilter:['class']});
+let lastY=0,lastEl=null;
+function pills(e){
+ const el=e&&e.target;if(!el||!PAGES.includes(el.id))return;
+ const y=el.scrollTop;if(el!==lastEl){lastEl=el;lastY=y}
+ if(y<40)R.classList.remove('uix-pills-off');
+ else if(y>lastY+6)R.classList.add('uix-pills-off');
+ else if(y<lastY-6)R.classList.remove('uix-pills-off');
+ lastY=y;
+}
+document.addEventListener('scroll',e=>{hdr();pills(e)},{capture:true,passive:true});
+addEventListener('hashchange',()=>{R.classList.remove('uix-pills-off');setTimeout(hdr,60)});
+document.addEventListener('click',e=>{if(e.target.closest('.tabs'))setTimeout(()=>{R.classList.remove('uix-pills-off');hdr()},60)},true);
+setTimeout(hdr,300);
+
+/* --- 5. sharp clip pictures in the feed (YouTube 1280 px, falls back to 480 px) --- */
+function sharpen(root){
+ (root||document).querySelectorAll('.vframe img:not([data-uix])').forEach(im=>{
+  im.dataset.uix=1;const m=im.src.match(/\/vi\/([^/]+)\/hqdefault/);if(!m)return;
+  const hi=new Image();hi.onload=()=>{if(hi.naturalWidth>200)im.src=hi.src};hi.src=`https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg`;
+ });
+}
+const news=$('news');if(news){sharpen(news);new MutationObserver(()=>sharpen(news)).observe(news,{childList:true,subtree:true})}
+
+/* --- 6. sketches --- */
+/* Hand-drawn line sketches (own work, 18 Dec 2026). viewBox 0 0 200 160. "a:" prefix = gold accent stroke. */
+const SK={
+mirror:['M80 20h40a10 10 0 0 1 10 10v90a10 10 0 0 1-10 10H80a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10z','M86 38h28M86 48h20','a:M100 104c-9-7-15-12-15-19a7 7 0 0 1 15-4a7 7 0 0 1 15 4c0 7-6 12-15 19z','M52 62c-18 2-24 18-14 30s26 8 28-4','M48 96l-6-6 9-3','M148 62c18 2 24 18 14 30s-26 8-28-4','M152 96l6-6-9-3'],
+voice:['M36 68l42-18v58L36 92z','M36 68v24','M78 58c12 8 12 36 0 44','M90 62l9-5M92 80h11M90 98l9 5','a:M126 72l32-13 32 13-32 13z','M142 78v15c0 7 32 7 32 0V78','M190 72v18'],
+reset:['M100 34a44 44 0 1 1-38 22','a:M56 44l6 13 14-4','M78 72h44M78 90h44M78 108h44','a:M98 72a5 5 0 1 1-10 0a5 5 0 1 1 10 0z','a:M118 90a5 5 0 1 1-10 0a5 5 0 1 1 10 0z','a:M90 108a5 5 0 1 1-10 0a5 5 0 1 1 10 0z'],
+screen:['M48 40h104a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10H48a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z','a:M90 62v32l26-16z','M84 134h32M100 116v18','a:M168 36c-6-5-10-8-10-12a5 5 0 0 1 10-2a5 5 0 0 1 10 2c0 4-4 7-10 12z'],
+plan:['M36 34h70a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H66l-16 14V84H36a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10z','M50 59h1M71 59h1M92 59h1','M122 78h58v56h-58z','M122 92h58','M136 72v12M166 72v12','a:M138 114l9 9 18-18'],
+watch:['M100 48a44 44 0 1 1 0 88a44 44 0 1 1 0-88z','a:M100 92V64','M100 92l16 10','M90 36h20M100 36v12','M140 58l8-8'],
+sunup:['M36 112h128','a:M70 112a30 30 0 0 1 60 0','a:M100 66V50M68 80L57 69M132 80l11-11M54 104H40M146 104h14','M84 136l10 10 22-22'],
+sprout:['M100 132V82','a:M100 98c-22 0-32-13-32-32 22 0 32 13 32 32z','a:M100 88c0-22 13-34 34-34 0 22-13 34-34 34z','M58 132h84','M70 140h60'],
+clock:['M100 38a44 44 0 1 1 0 88a44 44 0 1 1 0-88z','M100 82V58','M100 82l20 12','a:M150 46c4-6 12-6 14 0M156 34c6-8 18-8 22 0'],
+tree:['M100 134V96','M100 110l-12-10M100 104l12-12','a:M100 98c-28 0-38-26-20-40-2-20 24-28 34-12 18-8 34 10 22 26 10 18-8 28-36 26z','M54 134h92','a:M160 46a10 10 0 1 1-.1 0'],
+week:['M44 46h112v84H44z','M44 64h112','M72 64v66M100 64v66M128 64v66','M66 38v14M134 38v14','a:M53 84l6 6 9-12M81 84l6 6 9-12M109 84l6 6 9-12M137 84l6 6 9-12'],
+hourglass:['M66 34h44M66 134h44','M72 34c0 32 32 30 32 50s-32 18-32 50','M104 34c0 32-32 30-32 50s32 18 32 50','a:M80 124h16','a:M150 72c-9-7-15-12-15-19a7 7 0 0 1 15-4a7 7 0 0 1 15 4c0 7-6 12-15 19z'],
+stairs:['M30 136h32v-24h32V88h32V64h32V40h12','a:M168 22a10 10 0 1 1-.1 0','a:M168 4v6M184 22h6M180 10l4-4M156 10l-4-4','M78 112v-12M110 88V76'],
+papers:['M58 62h72v74H58z','M66 54h72v74','M74 46h72v74','M70 80h40M70 96h30','a:M86 112l10 10 24-24'],
+book:['M100 58c-20-12-46-12-62-4v74c16-8 42-8 62 4 20-12 46-12 62-4V54c-16-8-42-8-62 4z','M100 58v74','M50 76h36M50 90h30M114 76h36M114 90h30','a:M128 106l6 6 12-14'],
+world:['M100 36a46 46 0 1 1 0 92a46 46 0 1 1 0-92z','M54 82h92','M100 36c-22 22-22 70 0 92M100 36c22 22 22 70 0 92','a:M150 28c12 10 16 24 12 38','a:M152 40c7-3 12-1 14 4M158 54c7-3 12-1 14 4'],
+money:['M66 58h68v12H66z','M70 70v58c0 8 60 8 60 0V70','a:M84 112a16 6 0 1 0 32 0a16 6 0 1 0-32 0z','a:M84 100a16 6 0 1 0 32 0a16 6 0 1 0-32 0z','M100 58c0-16 10-26 26-26','M118 40c6-4 12-2 14 4'],
+tech:['M54 52h92v60H54z','M38 124h124l-12-12H50z','a:M100 102V80','a:M100 90c-11 0-16-6-16-16 11 0 16 6 16 16z','a:M100 86c0-11 6-16 16-16 0 11-6 16-16 16z'],
+safety:['M52 86l46-40 46 40','M62 78v56h72V78','a:M88 98h20v20H88z','M168 134V58','M168 58h-14','a:M154 58l-7 11h14z'],
+nature:['a:M44 64a22 22 0 1 0 44 0a22 22 0 1 0-44 0z','a:M66 30v-8M38 64h-8M66 98v8M94 64h8','M116 124c0-42 30-62 62-62 0 42-30 62-62 62z','M116 124l44-44','M24 140c16-9 32 9 48 0s32 9 48 0 32 9 48 0'],
+health:['M100 130c-32-23-52-40-52-62a25 25 0 0 1 52-10a25 25 0 0 1 52 10c0 22-20 39-52 62z','a:M58 86h22l8-15 13 30 8-15h33'],
+road:['M30 146c44-10 12-42 56-52s32-42 64-52','M54 146c40-12 14-40 54-48s34-40 62-48','a:M156 46V12','a:M156 12l20 7-20 7']
+};
+const svg=k=>{const ps=SK[k];if(!ps)return '';return `<svg viewBox="0 0 200 160" aria-hidden="true" focusable="false"><g>${ps.map((d,i)=>{const a=d.startsWith('a:');return `<path pathLength="1" style="--k:${i}"${a?' class="a"':''} d="${a?d.slice(2):d}"/>`}).join('')}</g></svg>`};
+window.uixSK=SK;
+const mk=(k,cls)=>{const s=document.createElement('span');s.className='uix-sk'+(cls?' '+cls:'');s.setAttribute('aria-hidden','true');s.innerHTML=svg(k);watch(s);return s};
+window.uixSketch=mk;
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.35}):null;
+function watch(s){if(io)io.observe(s);else s.classList.add('in')}
+// Fix your feed chapters
+['mirror','voice','reset','screen','plan','watch','sunup'].forEach((k,i)=>{const kn=document.querySelector(`#feedfix .ch.c${i+1} .kn`);if(kn&&!kn.querySelector('.uix-sk'))kn.prepend(mk(k))});
+// Not behind facts
+// One step
+{const h=document.querySelector('#onestep .ost>div:first-child');if(h&&!h.querySelector('.uix-hero'))h.prepend(mk('stairs','uix-hero'))}
+document.querySelectorAll('#onestep .why li').forEach((li,i)=>{const k=['watch','papers','book'][i];if(k&&!li.querySelector('.uix-sk'))li.prepend(mk(k))});
+// Make it simple story screens: group sketch on "the real scale", a path on "a real example"
+const GROUP={'#2B3A8A':'world','#195870':'tech','#7A2658':'money','#1B6646':'nature','#8F2D2A':'safety','#4E2B85':'health'};
+function simple(){
+ const ans=$('m2Ans');if(!ans||ans.hidden)return;
+ const s1=ans.querySelector('.m3-s1');const g=s1&&GROUP[(s1.dataset.hb||'').toUpperCase()];
+ const s2=ans.querySelector('.m3-s2'),s3=ans.querySelector('.m3-s3');
+ if(s2&&!s2.querySelector('.uix-ms'))s2.append(mk(g||'nature','uix-ms'));
+ if(s3&&!s3.querySelector('.uix-ms'))s3.append(mk('road','uix-ms'));
+}
+{const ans=$('m2Ans');if(ans){new MutationObserver(simple).observe(ans,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});simple()}}
+}
+</script>
+<!-- UIX END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
