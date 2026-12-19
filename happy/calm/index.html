@@ -50,6 +50,8 @@ body.day .track i{background:rgba(42,27,23,.18)}
 #tr{right:max(6px,env(safe-area-inset-right))}
 #skip{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;background:none;border:0;color:var(--fg2);font:550 14px "Schibsted Grotesk",sans-serif;height:44px;padding:0 10px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s,color .3s}
 #skip.on{opacity:.8;pointer-events:auto}#skip:hover{color:var(--fg)}
+#again2{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;background:none;border:0;color:var(--fg2);font:550 14px "Schibsted Grotesk",sans-serif;height:44px;padding:0 10px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s}
+#again2.on{opacity:.85;pointer-events:auto}#again2:hover{color:var(--fg)}
 .words{position:fixed;inset:0;z-index:4;pointer-events:none}
 .words button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:none;border:0;color:var(--fg);font:560 clamp(21px,3.1vw,32px)/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.025em;padding:12px 14px;cursor:pointer;opacity:0;filter:blur(8px);transition:opacity 1.4s,filter 1.4s,color .3s;text-shadow:var(--sh)}
 .words.on button{opacity:.66;filter:none}
@@ -64,6 +66,7 @@ body.day .track i{background:rgba(42,27,23,.18)}
 .end.on{opacity:1;pointer-events:auto}
 .end button{background:none;border:0;color:var(--fg);font:620 18px "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;padding:12px 2px 8px;cursor:pointer;border-bottom:1.5px solid currentColor;opacity:.85;transition:opacity .3s}
 .end button:hover,.end button:focus-visible{opacity:1}
+@media(max-width:560px){.end{flex-wrap:wrap;justify-content:center;width:92vw;column-gap:22px;row-gap:2px}.end button{font-size:16.5px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -84,8 +87,8 @@ body.day .track i{background:rgba(42,27,23,.18)}
 <div class="hint" id="hint"></div>
 <div class="words" id="words"></div>
 <div class="own" id="own"><input id="ownIn" maxlength="24" placeholder="Name it in a word or two" autocomplete="off" enterkeyhint="done"><small>Press Enter. It stays on this device.</small></div>
-<button id="skip">Skip</button>
-<div class="end" id="end"><button id="stay">Stay a while</button><button id="home">Back to the feed</button></div>
+<button id="skip">Skip</button><button id="again2">Play again</button>
+<div class="end" id="end"><button id="stay">Stay a while</button><button id="home">Back to the feed</button><button id="again">Play again</button></div>
 
 <script>
 (()=>{
@@ -496,14 +499,14 @@ function mistTex(w,h){
 }
 function mistInit(){
  const w=200,h=Math.max(60,Math.round(200/A));const old=MIST.m;
- MIST.w=w;MIST.h=h;MIST.m=document.createElement('canvas');MIST.m.width=w;MIST.m.height=h;MIST.mc=MIST.m.getContext('2d');
+ MIST.w=w;MIST.h=h;MIST.m=document.createElement('canvas');MIST.m.width=w;MIST.m.height=h;MIST.mc=MIST.m.getContext('2d',{willReadFrequently:true});
  if(old)MIST.mc.drawImage(old,0,0,w,h);else{MIST.mc.fillStyle='#fff';MIST.mc.fillRect(0,0,w,h)}
  MIST.t=document.createElement('canvas');MIST.t.width=w;MIST.t.height=h;MIST.tc=MIST.t.getContext('2d');
  MIST.tex=mistTex(w,h);MIST.pat=null;
 }
 function wipe(px,py,r){ // screen px
  const k=MIST.w/fx.width,x=px*k,y=py*k,rr=r*k,c=MIST.mc;
- const go=(x,y)=>{const gr=c.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,'rgba(0,0,0,.34)');gr.addColorStop(.55,'rgba(0,0,0,.16)');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(x-rr,y-rr,rr*2,rr*2)};
+ const go=(x,y)=>{const gr=c.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,'rgba(0,0,0,.34)');gr.addColorStop(.55,'rgba(0,0,0,.16)');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.beginPath();c.arc(x,y,rr*.98,0,6.2832);c.fill()};
  c.globalCompositeOperation='destination-out';
  if(MIST.lx!==null){const d=Math.hypot(x-MIST.lx,y-MIST.ly),n=Math.min(12,Math.floor(d/(rr*.3)));for(let i=1;i<=n;i++)go(lerp(MIST.lx,x,i/(n+1)),lerp(MIST.ly,y,i/(n+1)))}
  go(x,y);c.globalCompositeOperation='source-over';MIST.lx=x;MIST.ly=y;
@@ -530,7 +533,7 @@ function beat4(){
 }
 function showEnd(){$('end').classList.add('on')}
 function stay(){
- $('end').classList.remove('on');S.beat=5;sol.mode='free';hint('Drag Ember anywhere');after(3.5,()=>hint(''));
+ $('end').classList.remove('on');S.beat=5;sol.mode='free';hint('Drag Ember anywhere');after(3.5,()=>hint(''));$('again2').classList.add('on');
 }
 function closeGame(){
  try{if(AU.music)AU.music.pause();if(AU.ac)AU.ac.close()}catch(e){}
@@ -583,6 +586,7 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(e.target.tagName==='INPUT')return;if(e.key===' '||e.key==='Enter'){if(S.beat===2&&S.sub==='throw')autoThrow();onUp()}});
 addEventListener('contextmenu',e=>e.preventDefault());
 $('back').addEventListener('click',closeGame);$('home').addEventListener('click',closeGame);$('stay').addEventListener('click',stay);
+const again=()=>{try{if(AU.music)AU.music.pause()}catch(e){}location.reload()};$('again').addEventListener('click',again);$('again2').addEventListener('click',again);
 $('skip').addEventListener('click',skip);
 $('snd').addEventListener('click',()=>{audioInit();setMute(!S.muted)});
 $('mic').addEventListener('click',micToggle);
@@ -650,8 +654,8 @@ function update(dt){
   S.b3t=(S.b3t||0)+dt;
   const prev=S.cam;
   if(S.beat===5){S.cam+=.025*dt;S.camT=S.cam;sol.wx+=S.cam-prev}else S.cam=lerp(S.cam,C3,1-Math.exp(-dt*.9));
-  if(P.down){const off=P.touch?.085:0;sol.tx=toWx(P.x);sol.ty=clamp(1-P.y/V+off,.05,.74)}
-  else{if(S.beat===5)sol.tx+=S.cam-prev;sol.ty=lerp(sol.ty,clamp(sol.ty,.08,.6),dt)}
+  const top=S.beat===5?.9:.74;if(P.down){const off=P.touch?.085:0;sol.tx=toWx(P.x);sol.ty=clamp(1-P.y/V+off,.05,top)}
+  else{if(S.beat===5)sol.tx+=S.cam-prev;else sol.ty=lerp(sol.ty,clamp(sol.ty,.08,.6),dt)}
   const lim=.5-.05/A;sol.tx=clamp(sol.tx,S.cam-lim,S.cam+lim);
   sol.wx=lerp(sol.wx,sol.tx,1-Math.exp(-dt*4.5));sol.y=lerp(sol.y,sol.ty,1-Math.exp(-dt*4.5))+Math.sin(t*2)*.0006;
   sol.swell=lerp(sol.swell,0,dt);
@@ -1130,8 +1134,11 @@ function drawSwan(wx,y,dir,k,t,lt,ref){
 
 /* ---- ending parade: visitors join the line behind Ember at sunrise ---- */
 const TRAIN=[],AIR=[];const PQ=shuffle(['swan','butterflies','otter','dragonfly','turtle','frog']);let paradeT=8;
+const SV=['kingfisher','deer','frog','swans','otter','dragonfly','turtle'];let stayT=4,stayR=40,stayLast='';
 function paradeUpdate(dt){
  if(S.beat<3)return;
+ if(S.beat===5){stayT-=dt;if(stayT<=0){stayT=14+Math.random()*9;let k;do{k=SV[Math.random()*SV.length|0]}while(k===stayLast);stayLast=k;spawnVisitor(k)}
+  stayR-=dt;if(stayR<=0&&!S.stayRare){S.stayRare=1;if(!S.rare_rainbow){RARE='rainbow';rareStart('rainbow')}}}
  if(S.beat===4)ducks.forEach(d=>d.ph+=dt*2.2);if(S.beat>=4)paradeT-=dt;if(paradeT<=0&&PQ.length){paradeT=10+Math.random()*3.5;const k=PQ.shift();
   const back=TRAIN.length?TRAIN[TRAIN.length-1]:ducks.length?ducks[ducks.length-1]:{wx:sol.wx,y:.2};
   if(k==='butterflies'){for(let i=0;i<2;i++)AIR.push({k:'butterfly',a:Math.random()*6.3,r:.06+i*.03,sp:.9+i*.4,c:i?[255,210,120]:[190,220,255],t:0})}
