@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy</title>
+<meta name="description" content="Only happy things: real good news, feel-good clips, calm explainers and small daily habits.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FBF3E6%22/%3E%3Cpath d=%22M14 42a18 18 0 0 1 36 0z%22 fill=%22%23FF9A3D%22/%3E%3Crect x=%2210%22 y=%2245%22 width=%2244%22 height=%225%22 rx=%222.5%22 fill=%22%23261815%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FBF3E6">
+<meta property="og:title" content="Happy">
+<meta property="og:description" content="Only happy things: real good news, feel-good clips and calm explainers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manupratap.com/happy/">
+<meta property="og:image" content="https://manupratap.com/happy/img/home/sunrise.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple opens on one big self-drawing chart of a weekly worry with its calm headline number, then a hairline grid of top worries (all 30, such as AI, money, war and health), each with a big number; an answer plays as five full screens: chart and truth, a counting number, a real example, a video, one thing to do. A small sun on a horizon under the logo counts down to the weekly Saturday update and opens a sunrise countdown strip. Watch shows feel-good and funny films as colourful posters that flip, a 2-tap spinner that picks one for you, and curious science question cards that flip to a short video. Fix your feed is a 7-chapter swipe guide: a tap-to-try feed simulator, animated bars on creator accuracy, tap-to-check reset steps per app, 10 happy videos to tick off, a prompt for your AI, a 60-second daily fix and a Sunday mood check."pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap" rel="stylesheet">
@@ -1998,7 +2007,7 @@ function show(id){
  dayT=id==='news'?dayOf(feed.scrollTop/(secs[0].offsetHeight||feed.clientHeight)):.8;if(reduce){day=dayT}
  (id==='news'?PAL[(ORDER[Math.max(0,active)]||ORDER[0]).pal]:PAL.sea).forEach((h,k)=>target[k]=hex(h));
  if(reduce){for(let k=0;k<3;k++)curPal[k]=target[k].slice();day=dayT;draw(0)}
- if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
 }
 tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>show(p)));
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(([,p])=>p===h))show(h)});
@@ -2841,7 +2850,7 @@ async function askAI(s){if(!sample||!s)return;emptyEl.hidden=false;emptyEl.inner
 /* ================= Sun clock: weekly countdown ================= */
 const logo=document.querySelector('.top .logo');
 if(logo){
- const HOUR=9,DAY=864e5;
+ const HOUR=9,DAY=864e5;const EDITION='2026-12-18T09:00:00Z',ED=new Date(EDITION);/* time the feed edition went live: extras/feed-next/splice.py sets it */
  function times(now){const n=new Date(now);n.setHours(HOUR,0,0,0);n.setDate(n.getDate()+((6-n.getDay()+7)%7));if(n<=now)n.setDate(n.getDate()+7);const p=new Date(n);p.setDate(p.getDate()-7);return{next:n,prev:p}}
  function split(ms){ms=Math.max(0,ms);const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return{d,h,m,s}}
  const btn=document.createElement('button');btn.type='button';btn.className='sclk';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sstrip');
@@ -2863,7 +2872,7 @@ if(logo){
   ssSun=hz.querySelector('#ssSun');ssGhost=hz.querySelector('#ssGhost')}
  const place=(el,p)=>{el.setAttribute('cx',(p*HW).toFixed(1));el.setAttribute('cy',arcY(p).toFixed(1))};
  let state={};
- function compute(){const now=new Date(),{next,prev}=times(now),fresh=now-prev<15*36e5,p=Math.min(1,(now-prev)/(next-prev));let di=(now.getDay()+1)%7;if(now.getDay()===6&&now<next&&!fresh)di=7;return{now,next,prev,fresh,p,di}}
+ function compute(){const now=new Date(),{next,prev}=times(now),fresh=now>=ED&&now-ED<15*36e5,p=Math.min(1,(now-prev)/(next-prev));let di=(now.getDay()+1)%7;if(now.getDay()===6&&now<next&&!fresh)di=7;return{now,next,prev,fresh,p,di}}
  function tickMini(){state=compute();const {p,di,fresh,next,now}=state;const x=p*66,y=15-3.4-p*9;sun.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
   btn.querySelectorAll('.tk').forEach(t=>t.classList.toggle('now',+t.dataset.i===di));
   const t=split(next-now);sv.textContent=fresh?'edition out':(t.d>0?`Sat · ${t.d}d ${t.h}h`:`Sat · ${t.h}h ${t.m}m`);
@@ -2874,7 +2883,7 @@ if(logo){
   ssK.textContent=fresh?'This week\'s edition is out':'Next edition in';
   const sig=t.d?'d':'h';if(ssN.dataset.sig!==sig){ssN.dataset.sig=sig;ssN.innerHTML=(t.d?'<span><b data-k="d"></b><small>d</small></span>':'')+'<span><b data-k="h"></b><small>h</small></span><span><b data-k="m"></b><small>m</small></span><span class="sec"><b data-k="s"></b><small>s</small></span>'}
   ssN.querySelectorAll('b').forEach(b=>{const k=b.dataset.k;b.textContent=k==='d'||k==='h'?t[k]:pad(t[k])});
-  ssT.textContent=fresh?'Fresh stories and a new song landed today. Scroll the Feed. The one after comes next Saturday.':'Updated weekly. New stories and a new song every Saturday at 9:00 your time. Come back Saturday!';
+  ssT.textContent=fresh?'New stories are in. Scroll the Feed. The next ones come Saturday.':'Updated weekly. New stories and a new song every Saturday at 9:00 your time. Come back Saturday!';
   strip.querySelectorAll('.ss-hz text').forEach(x=>x.classList.toggle('now',+x.dataset.i===state.di))}
  let anim=0,secT=0;
  function openStrip(){state=compute();strip.hidden=false;buildHz();document.documentElement.classList.add('ss-open');tickStrip();btn.setAttribute('aria-expanded','true');place(ssGhost,state.p);place(ssSun,state.p);
@@ -3031,11 +3040,12 @@ function stopSrc(fade){
  if(!src)return;const s=src,g=srcGain;src=null;srcGain=null;
  try{g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,fade/4);s.stop(ctx.currentTime+fade+.05)}catch(e){}
 }
+let playTok=0;
 async function play(k){
- ensureCtx();if(ctx.state==='suspended')await ctx.resume();
+ const tok=++playTok;ensureCtx();if(ctx.state==='suspended')await ctx.resume();
  const tile=sheet.querySelector(`[data-k="${k}"]`);tile&&tile.classList.add('ld');
  let b;try{b=await load(k)}catch(e){tile&&tile.classList.remove('ld');tipMsg('Could not load this sound here.');return}
- tile&&tile.classList.remove('ld');
+ tile&&tile.classList.remove('ld');if(tok!==playTok)return;
  stopSrc(.8);
  const s=ctx.createBufferSource();s.buffer=b;s.loop=k!=='rap';
  const g=ctx.createGain();g.gain.value=0;s.connect(g);g.connect(lp);
@@ -3048,7 +3058,7 @@ async function play(k){
  chorusOn();ui();
 }
 function setMode(k,fromEnd){
- if(k==='off'){pz=false;if(ctx&&ctx.state==='suspended'&&!duck)ctx.resume();stopSrc(fromEnd?.1:.6);mode='off';lyr.hidden=true;follow=false;if(chorusSrc){try{chorusSrc.stop()}catch(e){}chorusSrc=null}ui();return}
+ if(k==='off'){playTok++;pz=false;if(ctx&&ctx.state==='suspended'&&!duck)ctx.resume();stopSrc(fromEnd?.1:.6);mode='off';lyr.hidden=true;follow=false;if(chorusSrc){try{chorusSrc.stop()}catch(e){}chorusSrc=null}ui();return}
  play(k);
 }
 // dawn chorus: every 5 sparks layers soft birdsong (the Nature track) under the music
@@ -3310,7 +3320,7 @@ function open(){
  dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}));
  requestAnimationFrame(()=>requestAnimationFrame(()=>wrap.classList.add('on')));
  f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}});
- if(location.hash!=='#calm'){prevHash=location.hash;history.pushState(null,'','#calm')}
+ if(location.hash!=='#calm'){prevHash=location.hash;history.pushState({fl:1},'','#calm')}
 }
 function close(fromHash){
  if(!isOpen)return;isOpen=false;
@@ -3319,7 +3329,7 @@ function close(fromHash){
  setTimeout(()=>w.remove(),900);
  document.documentElement.classList.remove('fl-open','mob-hide-bar');
  dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}));
- if(!fromHash&&location.hash==='#calm')history.replaceState(null,'',location.pathname+location.search+(prevHash||''));
+ if(!fromHash&&location.hash==='#calm'){if(history.state&&history.state.fl)history.back();else history.replaceState(null,'',location.pathname+location.search+(prevHash||''))}
 }
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.happy==='calm-close')close()});
 addEventListener('hashchange',()=>{if(location.hash==='#calm')open();else if(isOpen)close(true)});
@@ -3984,7 +3994,7 @@ $('hbWhen').innerHTML=WHEN.map(([k,t])=>`<button type="button" data-w="${k}">${t
 $('hbPicks').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;chosen=b.dataset.l;if(chosen==='sleep'){start(null);return}$('hbStep1').hidden=true;$('hbStep2').hidden=false;sec.scrollTo({top:0})});
 $('hbWhen').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)start(b.dataset.w)});
 $('hbBack').addEventListener('click',()=>{$('hbStep2').hidden=true;$('hbStep1').hidden=false});
-function start(w){const old=S;S={l:chosen,r:0,w,s:old&&old.s||today(),rs:today(),d:old&&old.d||{}};save();render(true);sec.scrollTo({top:0})}
+function start(w){const old=S,H=(old&&old.h)||{};if(old)H[old.l]={s:old.s,d:old.d};const b=H[chosen];delete H[chosen];S={l:chosen,r:0,w,s:b&&b.s||today(),rs:today(),d:b&&b.d||{},h:H};save();render(true);sec.scrollTo({top:0})}
 $('hbChange').addEventListener('click',()=>{$('hbMain').hidden=true;$('hbSetup').hidden=false;$('hbStep1').hidden=false;$('hbStep2').hidden=true;sec.scrollTo({top:0})});
 
 /* main */
@@ -4121,9 +4131,9 @@ html.uix-pills-off:not(.phn-mov) .fl-btn.m,html.uix-pills-off:not(.phn-mov) .snd
 /* bottom bar labels never touch on small phones */
 .tabs button .sm{max-width:100%;overflow:hidden;text-overflow:clip}
 }
+@media (max-width:600px){html.ld-open .prog,body:has(#t-news[aria-selected=false]) .prog{opacity:0!important}}
 @media (max-width:600px) and (max-height:700px){.r.intro h1{font-size:min(13vw,50px)!important}.r.intro .stack>p.up{font-size:16px!important}}
 @media (max-width:600px) and (max-height:620px){.r.intro .hint,.r.intro .small{display:none}}
-@media (max-width:379px){.tabs button{font-size:10px!important;letter-spacing:-.015em!important}}
 @media (max-width:359px){.ld-doors{gap:12px!important;flex-wrap:nowrap!important}.ld-doors button{font-size:18px!important}}
 
 @media (max-width:600px){
@@ -4137,6 +4147,138 @@ html.phn-lyr .r{padding-top:calc(var(--mb-top,58px) + 64px)!important}
 html.phn-lyr .r.intro .hint,html.phn-lyr .r.intro .small{display:none!important}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){.fl-btn.m span{transition:none}}
+
+/* iOS 26 Safari colours the strip under its floating bar from what touches the page edge
+   (full-width fixed elements, else the html background). Keep both solid and matched to the screen. */
+html{background-color:var(--phn-bg,#0b0d14)}
+html.fl-open{--phn-bg:#060814}
+@media (max-width:600px){
+#phnFloor{position:fixed;left:0;right:0;bottom:0;height:calc(max(var(--mb-sb,0px),6px) + 3px);background:var(--phn-bg,#0b0d14);z-index:9;pointer-events:none;transition:background-color .35s}
+html.fl-open #phnFloor,html.fl-open .tabs{display:none!important}
+html.mb-night .top{background-color:#0e101a}
+html.mb-day .top{background-color:#fffbf4}
+html.ld-open .top{background-color:#FCFBF8}
+}
+
+/* ===== Phone redesign v2 (19 Dec): same look, sized for a phone. 17px reading text, 20px margins, real buttons ===== */
+@media (max-width:600px){
+/* margins */
+:is(.w4,.f4,.o4){width:calc(100% - 40px)!important}
+.hb-wrap{padding-left:20px!important;padding-right:20px!important}
+
+/* bottom bar: icons only; the open tab grows into a soft pill with its name */
+html .tabs{display:flex!important;align-items:center;padding:0 7px!important;height:64px!important}
+html .tabs button{flex:1 1 0;min-width:0;flex-direction:row!important;gap:0!important;height:48px!important;padding:0 6px!important;border-radius:24px;font:650 14px/1 var(--ft),system-ui,sans-serif!important;letter-spacing:-.01em!important;transition:flex-grow .42s cubic-bezier(.22,1,.36,1),background-color .3s,color .25s!important}
+.tabs button::before{width:26px!important;height:26px!important;-webkit-mask-size:26px 26px!important;mask-size:26px 26px!important;transform:none!important}
+.tabs button .sm,.tabs button .phn-l{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .42s cubic-bezier(.22,1,.36,1),opacity .25s,margin .42s cubic-bezier(.22,1,.36,1)}
+html:not(.ld-open) .tabs [role=tab][aria-selected=true],html.ld-open .tabs #t-home{flex:0 0 auto;padding:0 16px 0 14px!important;background:color-mix(in srgb,var(--mb-on) 11%,transparent);color:var(--mb-on)!important}
+html:not(.ld-open) .tabs [role=tab][aria-selected=true] :is(.sm,.phn-l),html.ld-open .tabs #t-home .sm{max-width:120px;opacity:1;margin-left:7px}
+.tabs button::after{top:-4px!important}
+:root{--mb-h:64px}
+
+/* header and Home greeting: readable small text */
+.sclk{font-size:13px!important}
+.sclk .sl{font-size:13px!important}
+#ldHi{font-size:15px!important}
+
+/* top section tabs: real buttons on a solid track, the open one filled */
+.sp-row{padding:4px!important;gap:4px!important;border-radius:16px;top:calc(var(--mb-top,58px) + 2px)!important}
+html.mb-night .sp-row{background:#262A3D;box-shadow:0 8px 24px -12px rgba(0,0,0,.6)}
+html.mb-day .sp-row{background:#EDE7DB;box-shadow:0 8px 24px -14px rgba(60,40,20,.35)}
+/* the row steps out of the way while you read (scroll down) and comes back when you scroll up */
+.sp-row{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .25s,background-color .4s!important}
+html.phn-sp-hide .sp-row{transform:translate(-50%,-120%)!important;opacity:0;pointer-events:none}
+html.phn-sp-hide.sp-row-on body #feedfix .ffnav{top:calc(var(--mb-top,58px) - 4px)!important}
+#feedfix .ffnav{transition:top .38s cubic-bezier(.22,1,.36,1)}
+.sp-row button{height:40px!important;padding:0 16px!important;border-radius:12px!important;font:650 16px/1 var(--ft),system-ui,sans-serif!important;opacity:1!important;transition:background-color .3s,color .3s!important}
+.sp-row button::after{display:none!important}
+html.sp-row-on body #feedfix .ffnav{top:calc(var(--mb-top,58px) + 52px)!important}
+html.sp-row-on #feedfix .f4{padding-top:28px}
+html.mb-night .sp-row button{color:rgba(244,239,230,.75)}
+html.mb-day .sp-row button{color:rgba(23,24,28,.66)}
+html.mb-night .sp-row button[aria-current=true]{background:#F4EFE6;color:#18181B}
+html.mb-day .sp-row button[aria-current=true]{background:#18181B;color:#FFF8EE}
+
+/* "Overwhelmed?" orb: a clear button in the bar's colours */
+.fl-btn.m{min-width:48px;height:48px!important;border-radius:24px!important}
+.fl-btn.m i{width:16px!important;height:16px!important;box-shadow:0 0 14px 3px rgba(255,170,90,.6)!important}
+
+/* Feed */
+#news .face small{font-size:15px}
+#news .lab{font-size:13px}
+#news .ph figcaption{font-size:12px}
+#news :is(.send,.btn){font-size:16px!important;min-height:50px}
+#news .vmeta{font-size:15px}
+#news .fact .in span{font-size:14px}
+#news .small{font-size:13px}
+
+/* Make it simple */
+#simple .m4-sp{font-size:16px}
+#simple .m4-g{font-size:13px}
+#simple .m2-lab{font-size:13px}
+
+/* Watch: tiny 3-up tiles become a swipe row of bigger posters */
+#movies .tmini{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:64%;gap:10px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+#movies .tmini::-webkit-scrollbar{display:none}
+#movies .wmini{scroll-snap-align:start;border-radius:14px!important}
+#movies .wmini span.mn{font-size:15px!important;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:10px 12px 12px!important;line-height:1.25!important}
+#movies .wmini .mt::after{width:40px!important;height:40px!important;margin:-20px 0 0 -20px!important}
+#movies .w4 .note{font-size:15px}
+
+/* Fix your feed: one column, readable text */
+#feedfix :is(.sim,.vt,.checks){grid-template-columns:1fr!important}
+#feedfix pre.bub{font-size:16px}
+#feedfix .ia li{font-size:16px}
+#feedfix .fsmall{font-size:15px}
+#feedfix .acc a{font-size:16px}
+#feedfix .post b,#feedfix .tt{font-size:15px}
+#feedfix .tt small{font-size:13px}
+#feedfix .fold p{font-size:16px}
+#feedfix .mc .q{font-size:15px}
+#feedfix .rd-tx{font-size:16px}
+
+/* Grow: Today + Habits */
+#onestep .rt2 small,#onestep li small{font-size:15px}
+#onestep .celeb,#onestep .os-when{font-size:17px}
+#onestep .o4>p{font-size:16px}
+#habits .hb-pick em{font-size:12px}
+#habits .hb-pick span{font-size:16px}
+#habits .hb-lab{font-size:13px}
+
+/* Not behind */
+#slow .lb-cue{bottom:calc(var(--mb-off,80px) + 8px)!important}
+#slow .ag small,#slow .lb-slip small{font-size:15px}
+#slow .lb-g p{font-size:16px}
+#slow .lb-g small{font-size:14px}
+#slow .lb-chip{font-size:16px}
+#slow .lb-t p{font-size:17px}
+#slow .lb-t a.cr{font-size:12px}
+#slow .st span,#slow .lb-src{font-size:15px}
+}
+@media (max-width:359px){.sp-row button{padding:0 11px!important;font-size:15px!important}.sclk .sl,.sclk{font-size:12px!important}.sclk svg{width:30px!important}html:not(.ld-open) .tabs [role=tab][aria-selected=true],html.ld-open .tabs #t-home{padding:0 12px 0 10px!important}.tabs button{font-size:13px!important}}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){.tabs button,.tabs button .sm{transition:none!important}}
+
+/* ===== Slim, partly hiding header (NN/g: smallest readable header; hide on scroll down, back on scroll up) ===== */
+@media (max-width:600px){
+:root{--mb-top:calc(var(--mb-st,0px) + 48px)!important}
+.top{padding:calc(var(--mb-st,0px) + 4px) 14px 4px!important;min-height:var(--mb-top)!important;transition:background-color .38s}
+.top::before{inset:0!important}
+.top .logo{font-size:22px!important}
+.sclk{top:calc(var(--mb-st,0px) + 2px)!important}
+.top>:not(.tabs),.sclk{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .25s}
+html.phn-sp-hide .top{background-color:transparent!important}
+html.phn-sp-hide .top::before{opacity:0!important}
+html.phn-sp-hide .top>:not(.tabs),html.phn-sp-hide .sclk{transform:translateY(-130%);opacity:0;pointer-events:none}
+html.phn-sp-hide .sp-row{transform:translate(-50%,-220%)!important}
+html.phn-sp-hide.sp-row-on body #feedfix .ffnav{top:calc(var(--mb-st,0px) + 4px)!important}
+/* each screen's own top fade: no taller than the header, and gone while the header is away */
+:is(#simple,#slow,#habits,#movies,#onestep,#feedfix)::before{height:var(--mb-top)!important;transition:opacity .3s}
+html.phn-sp-hide :is(#simple,#slow,#habits,#movies,#onestep,#feedfix)::before{opacity:0!important}
+/* bottom bar a little slimmer */
+html .tabs{height:58px!important}
+html .tabs button{height:44px!important}
+:root{--mb-h:58px}
+}
 </style>
 <script id="phnJs">
 (()=>{
@@ -4153,6 +4295,35 @@ setTimeout(flash,900);
 /* lyrics band: views make room while it shows */
 const ly=document.getElementById('sndLyr');
 if(ly){const s=()=>R.classList.toggle('phn-lyr',!ly.hidden);new MutationObserver(s).observe(ly,{attributes:true,attributeFilter:['hidden']});s()}
+
+
+
+/* section row: hide on scroll down, back on scroll up or near the top */
+let sy=0,sel=null;
+document.addEventListener('scroll',e=>{if(!mq.matches)return;const el=e.target===document?document.scrollingElement:e.target;if(!el||!el.closest||!el.closest('[role=tabpanel],#ld'))return;const y=el.scrollTop;if(el!==sel){sel=el;sy=0}
+ if(y<60)R.classList.remove('phn-sp-hide');else if(y>sy+8)R.classList.add('phn-sp-hide');else if(y<sy-12)R.classList.remove('phn-sp-hide');
+ if(y>sy||y<sy-12)sy=y},{capture:true,passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('.tabs,.sp-row'))R.classList.remove('phn-sp-hide')},true);
+/* bar labels that are bare text (e.g. Watch) get a wrapper so only the open tab shows its name */
+document.querySelectorAll('.tabs button').forEach(b=>{if(b.querySelector('.sm'))return;[...b.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const sp=document.createElement('span');sp.className='phn-l';sp.textContent=n.textContent;n.replaceWith(sp)}})});
+/* colour under Safari's bottom bar = colour at the bottom edge of the screen */
+const fl=document.createElement('div');fl.id='phnFloor';fl.setAttribute('aria-hidden','true');document.body.appendChild(fl);
+const solid=c=>{const m=c.match(/[\d.]+/g);return m&&(m.length<4||+m[3]>=.9)};
+let lastBg='',bq=0;
+function floor(){
+ bq=0;let c;
+ if(R.classList.contains('fl-open'))c='#060814';
+ else{
+  let el=document.elementFromPoint(3,innerHeight-3);
+  while(el&&el!==document.body&&el!==R){const b=getComputedStyle(el).backgroundColor;if(b&&solid(b)&&!/rgba\(0, 0, 0, 0\)/.test(b)){c=b;break}el=el.parentElement}
+  if(!c)c=R.classList.contains('mb-day')||R.classList.contains('ld-open')?'#FCFAF5':'#11131D';
+ }
+ if(c!==lastBg){lastBg=c;R.style.setProperty('--phn-bg',c)}
+}
+const fq=()=>{if(!bq)bq=requestAnimationFrame(floor)};
+document.addEventListener('scroll',fq,{capture:true,passive:true});
+new MutationObserver(fq).observe(R,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600);floor();
 })();
 </script>
 <!-- PHN END -->
@@ -4277,6 +4448,60 @@ if(ly){const s=()=>R.classList.toggle('phn-lyr',!ly.hidden);new MutationObserver
 })();
 </script>
 <!-- LAP END -->
+<!-- BUGS START: bug-hunt fixes 19 Dec (source happy-web/extras/bugs/bugs.html, apply with extras/bugs/patch.py) -->
+<style>
+/* 8: header clock stays inside the header at 821-1599px (it hung 10px below) */
+@media (min-width:821px) and (max-width:1599px){.sclk{top:100%;margin-top:-3px;padding:2px 2px}}
+/* 10: photo credit moves to the top-left corner, so the fact chip can not cover it */
+.ph figcaption,#news .ph figcaption{top:10px;bottom:auto;left:12px;right:auto;max-width:72%;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+@media (max-width:600px){.ph figcaption,#news .ph figcaption{right:12px;max-width:none;line-height:1.25}}
+.ph::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.38),transparent)}
+</style>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),R=document.documentElement;
+const vid=on=>dispatchEvent(new CustomEvent('happy:video',{detail:{playing:on}}));
+
+/* 2: a feed clip stops when you leave the Feed (other tab, Home, calm game) */
+const news=$('news');
+function stopClips(tell){let n=0;news&&news.querySelectorAll('.vframe iframe').forEach(f=>{f.remove();n++});if(n&&tell)vid(false)}
+if(news){
+ new MutationObserver(()=>{if(news.hidden)stopClips(true)}).observe(news,{attributes:true,attributeFilter:['hidden']});
+ let was=R.className;
+ new MutationObserver(()=>{const c=R.classList,old=' '+was+' ';was=R.className;
+  if(c.contains('ld-open')&&!old.includes(' ld-open '))stopClips(true);
+  if(c.contains('fl-open')&&!old.includes(' fl-open '))stopClips(false);   /* calm game keeps the music down itself */
+ }).observe(R,{attributes:true,attributeFilter:['class']});
+}
+
+/* 3: Watch and Grow players turn the music down while a video plays */
+['wPl','osPl'].forEach(id=>{const d=$(id);if(!d)return;
+ new MutationObserver(()=>vid(d.open)).observe(d,{attributes:true,attributeFilter:['open']})});
+
+/* 5: Back button. Players, answers and the countdown close on Back; an empty address opens Home */
+const strip=()=>$('sstrip');
+const L=[
+ {k:'wpl',el:()=>$('wPl'),open:()=>$('wPl')?.open,close:()=>$('wPl').close()},
+ {k:'ospl',el:()=>$('osPl'),open:()=>$('osPl')?.open,close:()=>$('osPl').close()},
+ {k:'ans',el:()=>$('m2Ans'),open:()=>{const a=$('m2Ans');return !!a&&!a.hidden},close:()=>{const b=$('m2Ans').querySelector('[data-back]');b&&b.click()}},
+ {k:'clk',el:strip,open:()=>!!strip()&&strip().classList.contains('open'),close:()=>window.happyClock&&window.happyClock.close()}
+];
+let skip=0;
+function sync(l){const o=!!l.open();
+ if(o&&!l.on){l.on=true;history.pushState({hx:l.k},'',location.href)}
+ else if(!o&&l.on){l.on=false;if(history.state&&history.state.hx===l.k){skip++;history.back()}}}
+function watch(){L.forEach(l=>{const el=l.el();if(!el||l.w)return;l.w=1;new MutationObserver(()=>sync(l)).observe(el,{attributes:true,attributeFilter:['open','hidden','class']})})}
+watch();addEventListener('load',watch);setTimeout(watch,1500);
+addEventListener('popstate',e=>{if(skip){skip--;return}
+ const k=e.state&&e.state.hx;L.forEach(l=>{if(l.on&&l.k!==k&&l.open()){l.on=false;l.close()}})});
+/* Home gets its own history entry, so Back from a space goes Home, and Back from Home goes to the space */
+let ldWas=R.classList.contains('ld-open');
+new MutationObserver(()=>{const now=R.classList.contains('ld-open');
+ if(now&&!ldWas&&location.hash&&location.hash!=='#home')history.pushState(null,'','#home');ldWas=now}).observe(R,{attributes:true,attributeFilter:['class']});
+addEventListener('hashchange',()=>{if(!location.hash&&window.happyHome&&!window.happyHome.isOpen)window.happyHome.open()});
+})();
+</script>
+<!-- BUGS END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
