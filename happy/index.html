@@ -4564,6 +4564,30 @@ html .tabs{height:58px!important}
 html .tabs button{height:44px!important}
 :root{--mb-h:58px}
 }
+
+/* ===== Bottom bar folds on scroll down (iOS 26 tab bar minimize): one circle with the open tab, bottom-left. Scroll up or tap = opens. ===== */
+@media (max-width:600px){
+html .tabs{right:auto!important;width:calc(100% - 2 * var(--mb-gap));transition:width .46s cubic-bezier(.22,1,.36,1),padding .46s cubic-bezier(.22,1,.36,1),background-color .6s,box-shadow .6s,transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s!important}
+html.phn-bar-min .tabs{width:58px;padding:0 7px!important}
+html.phn-bar-min .tabs button{flex:0 0 0!important;padding:0!important;opacity:0;pointer-events:none;overflow:hidden;transition:flex-grow .4s cubic-bezier(.22,1,.36,1),flex-basis .4s cubic-bezier(.22,1,.36,1),opacity .2s,padding .4s!important}
+html.phn-bar-min:not(.ld-open) .tabs [role=tab][aria-selected=true],html.phn-bar-min.ld-open .tabs #t-home{flex:0 0 44px!important;opacity:1;pointer-events:auto;overflow:visible;justify-content:center}
+html.phn-bar-min .tabs button .sm,html.phn-bar-min .tabs button .phn-l{max-width:0!important;opacity:0!important;margin:0!important}
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){html .tabs,html .tabs button{transition:none!important}}
+
+/* ===== iPhone Safari (iOS 26/27): the PAGE scrolls, not a box inside it. Then Safari shrinks its bottom bar on
+   scroll and shows the page under it, like any normal site. The open screen joins the page flow (html.phn-doc). ===== */
+@media (max-width:600px){
+html.phn-doc,html.phn-doc body{overflow:visible!important;height:auto!important;overscroll-behavior-y:auto!important}
+html.phn-doc :is(#ld,#news,#simple,#slow,#habits,#read,#movies,#feedfix,#onestep,[role=tabpanel]).phn-act{position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;height:auto!important;min-height:100lvh;overflow:visible!important}
+html.phn-doc #phnFloor{display:none!important}
+html.phn-doc.phn-feed{scroll-snap-type:y mandatory}
+html.phn-doc #news.phn-act>.r{height:calc(100svh - var(--mb-off))!important}
+}
+
+/* 4-item section row (Feel better) fits 320-359px phones */
+@media (max-width:359px){.sp-row:has(button:nth-of-type(4)) button{padding:0 7px!important;font-size:13.5px!important;letter-spacing:-.01em}}
+@media (min-width:360px) and (max-width:389px){.sp-row:has(button:nth-of-type(4)) button{padding:0 10px!important;font-size:14.5px!important}}
 </style>
 <script id="phnJs">
 (()=>{
@@ -4586,9 +4610,9 @@ if(ly){const s=()=>R.classList.toggle('phn-lyr',!ly.hidden);new MutationObserver
 /* section row: hide on scroll down, back on scroll up or near the top */
 let sy=0,sel=null;
 document.addEventListener('scroll',e=>{if(!mq.matches)return;const el=e.target===document?document.scrollingElement:e.target;if(!el||!el.closest||!el.closest('[role=tabpanel],#ld'))return;const y=el.scrollTop;if(el!==sel){sel=el;sy=0}
- if(y<60)R.classList.remove('phn-sp-hide');else if(y>sy+8)R.classList.add('phn-sp-hide');else if(y<sy-12)R.classList.remove('phn-sp-hide');
+ if(y<60)R.classList.remove('phn-sp-hide','phn-bar-min');else if(y>sy+8)R.classList.add('phn-sp-hide','phn-bar-min');else if(y<sy-12)R.classList.remove('phn-sp-hide','phn-bar-min');
  if(y>sy||y<sy-12)sy=y},{capture:true,passive:true});
-document.addEventListener('click',e=>{if(e.target.closest('.tabs,.sp-row'))R.classList.remove('phn-sp-hide')},true);
+document.addEventListener('click',e=>{if(e.isTrusted&&R.classList.contains('phn-bar-min')&&e.target.closest('.tabs')){e.preventDefault();e.stopImmediatePropagation();R.classList.remove('phn-bar-min');return}if(e.target.closest('.tabs,.sp-row'))R.classList.remove('phn-sp-hide','phn-bar-min')},true);
 /* bar labels that are bare text (e.g. Watch) get a wrapper so only the open tab shows its name */
 document.querySelectorAll('.tabs button').forEach(b=>{if(b.querySelector('.sm'))return;[...b.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){const sp=document.createElement('span');sp.className='phn-l';sp.textContent=n.textContent;n.replaceWith(sp)}})});
 /* colour under Safari's bottom bar = colour at the bottom edge of the screen */
@@ -4609,6 +4633,31 @@ const fq=()=>{if(!bq)bq=requestAnimationFrame(floor)};
 document.addEventListener('scroll',fq,{capture:true,passive:true});
 new MutationObserver(fq).observe(R,{attributes:true,attributeFilter:['class']});
 addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600);floor();
+/* iPhone Safari: the open screen scrolls the page itself (so Safari can shrink its bar). Old code still reads
+   screen.scrollTop / scrollTo / clientHeight, so those are mapped to the page scroll for the open screen. */
+{const ios=window.__phnIOS||((/iP(hone|od)/.test(navigator.userAgent))&&!navigator.standalone);
+ if(ios&&mq.matches){
+  const ST=Object.getOwnPropertyDescriptor(Element.prototype,'scrollTop'),CH=Object.getOwnPropertyDescriptor(Element.prototype,'clientHeight');
+  const SKIP=['sunrise','shake'];
+  const panels=[...document.body.children].filter(e=>(e.id==='ld'||e.getAttribute('role')==='tabpanel')&&!SKIP.includes(e.id));
+  const saved=new Map();let act=null,lastY=0;
+  const toWin=(o,y,by)=>{if(o&&typeof o==='object'){const t=o.top==null?(by?0:scrollY):o.top;(by?window.scrollBy:window.scrollTo).call(window,{top:t,left:0,behavior:o.behavior||'auto'})}else (by?window.scrollBy:window.scrollTo).call(window,0,y||0)};
+  panels.forEach(P=>{
+   Object.defineProperty(P,'scrollTop',{configurable:true,get(){return P===act?scrollY:(saved.has(P)?saved.get(P):ST.get.call(P))},set(v){if(P===act)window.scrollTo(0,v);else{saved.set(P,v);ST.set.call(P,v)}}});
+   Object.defineProperty(P,'clientHeight',{configurable:true,get(){if(P!==act)return CH.get.call(P);if(P.id==='news'){const r=P.querySelector('.r');if(r)return r.offsetHeight}return innerHeight}});
+   P.scrollTo=function(a,b){if(P!==act)return Element.prototype.scrollTo.apply(P,arguments);toWin(a,b,false)};
+   P.scrollBy=function(a,b){if(P!==act)return Element.prototype.scrollBy.apply(P,arguments);toWin(a,b,true)};
+  });
+  const shown=e=>!e.hidden&&getComputedStyle(e).display!=='none';
+  const pick=()=>{const ld=document.getElementById('ld');if(R.classList.contains('ld-open')&&ld&&shown(ld))return ld;return panels.find(e=>e.id!=='ld'&&shown(e))||null};
+  const sync=()=>{const n=pick();if(n===act)return;const old=act;if(old){saved.set(old,lastY);old.classList.remove('phn-act')}
+   act=n;R.classList.toggle('phn-feed',!!act&&act.id==='news');
+   if(act){act.classList.add('phn-act');const y=saved.has(act)?saved.get(act):0;saved.delete(act);window.scrollTo(0,y);lastY=scrollY}};
+  R.classList.add('phn-doc');sync();
+  new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']});
+  panels.forEach(P=>new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['hidden','style']}));
+  addEventListener('scroll',()=>{if(act&&act.isConnected&&!act.hidden&&act===pick())lastY=scrollY;if(act)act.dispatchEvent(new Event('scroll'))},{passive:true});
+ }}
 })();
 </script>
 <!-- PHN END -->
