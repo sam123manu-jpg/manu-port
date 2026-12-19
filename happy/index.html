@@ -4759,6 +4759,18 @@ if(news){
  }).observe(R,{attributes:true,attributeFilter:['class']});
 }
 
+/* 11 (Manu 19 Dec): feed music pauses when you leave the Feed (other tab or Home) and plays again when you come back */
+let musicAway=false;
+const musicOn=()=>{const t=$('sndPPt');return !!t&&t.textContent.trim()==='Pause'};
+const onFeed=()=>news&&!news.hidden&&!R.classList.contains('ld-open');
+let wasFeed=onFeed();
+function musicCheck(){const pp=$('sndPP'),f=onFeed();if(!pp||f===wasFeed)return;wasFeed=f;   /* act only when you enter or leave the Feed */
+ if(!f){if(musicOn()){us=1;pp.click();us=0;musicAway=true}}
+ else if(musicAway){musicAway=false;if(!musicOn()){us=1;pp.click();us=0}}}
+let us=0;$('sndPP')&&$('sndPP').addEventListener('click',()=>{if(!us)musicAway=false});   /* you pressed Play or Pause yourself: your choice wins */
+if(news){new MutationObserver(musicCheck).observe(news,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(musicCheck).observe(R,{attributes:true,attributeFilter:['class']})}
+
 /* 3: Watch and Grow players turn the music down while a video plays */
 ['wPl','osPl'].forEach(id=>{const d=$(id);if(!d)return;
  new MutationObserver(()=>vid(d.open)).observe(d,{attributes:true,attributeFilter:['open']})});
