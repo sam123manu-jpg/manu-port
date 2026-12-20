@@ -2048,7 +2048,7 @@ const lab=s=>`<span class="lab up">${esc(s)}</span>`;
 const odo=n=>{let d=0;return `<div class="big" role="img" aria-label="${n.toLocaleString('en-US')}">${[...n.toLocaleString('en-US')].map(c=>/\d/.test(c)?`<span class="od" aria-hidden="true"><span class="st" style="--v:${c};--d:${d++}">${[...'0123456789'].map(x=>`<span>${x}</span>`).join('')}</span></span>`:`<span aria-hidden="true">${c}</span>`).join('')}</div>`};
 const moodRow=(w,q)=>`<div class="mood up" style="--d:2"><span>${q}</span><div class="scale" role="group" aria-label="${q}">${MOODS.map((l,k)=>`<button type="button" data-mood="${w}" data-v="${k+1}" aria-pressed="false">${l}</button>`).join('')}</div></div>`;
 const sendIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
-const send=d=>`<button class="send up" style="--d:${d}" type="button" data-send>${sendIco}Send to a friend</button>`;
+const send=d=>`<span class="kep-pair"><button class="send up" style="--d:${d}" type="button" data-send>${sendIco}Send to a friend</button><button class="keep up" style="--d:${d}" type="button" data-keep aria-pressed="false" aria-label="Keep this"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></button></span>`;
 const photo=k=>{const x=PHOTO[k];if(!x)return '';const f=encodeURIComponent(x[0].replace(/ /g,'_'));return `<figure class="ph"><img alt="" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=900"><figcaption><a href="https://commons.wikimedia.org/wiki/File:${f}" target="_blank" rel="noopener">Photo for illustration: ${esc(x[1])} · ${esc(x[2])}</a></figcaption></figure>`};
 const read=u=>`<a class="btn up" style="--d:3" href="${esc(u)}" target="_blank" rel="noopener">Read the story ${arrow}</a>`;
 
@@ -2128,7 +2128,7 @@ feed.addEventListener('click',e=>{
  if(e.target.closest('[data-simple]'))show('simple');
  if(e.target.closest('[data-curious]')){show('movies');document.querySelector('#wxSeg [data-w=c]')?.click()}
  const yt=e.target.closest('[data-yt]');if(yt&&!window.claude){e.preventDefault();if(!yt.querySelector('iframe')){const fr=document.createElement('iframe');fr.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.dataset.yt)}?autoplay=1&playsinline=1&rel=0`;fr.title=yt.getAttribute('aria-label');fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;yt.appendChild(fr)}return}
- const sd=e.target.closest('[data-send]');if(sd)share(ORDER[+sd.closest('.r').dataset.i]);
+ const sd=e.target.closest('[data-send]');if(sd)share(ORDER[+sd.closest('.r').dataset.i]);/*KEP-CLICK*/const kp=e.target.closest('[data-keep]');if(kp&&window.happyKeep){happyKeep.tap(kp);try{navigator.vibrate&&navigator.vibrate(12)}catch(err){}return}
  const md=e.target.closest('[data-mood]');if(md)mood(md);
  const lf=e.target.closest('[data-lift]');if(lf)lift(lf);
  const tb=e.target.closest('[data-mood],[data-lift],[data-send],[data-next],.btn');if(tb)tap(tb,e);
@@ -2149,7 +2149,7 @@ async function share(f){
  const text=`${lead} ${plain(f.k==='num'?f.lab:(f.h||f.q||''))}`;
  if(navigator.share&&!window.claude){try{await navigator.share({text,url});return}catch(err){if(err&&err.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Copied. Paste it to a friend.')}catch(err){toast('Could not copy here.')}
-}/*SHR END*/
+}/*SHR END*//*KEP-HOOK*/window.happySlugOf=i=>{const f=ORDER[i];if(!f)return null;const slug=shareSlug(f);return slug?{slug,kind:f.k,title:plain(String(f.k==='num'?(f.n?f.n.toLocaleString('en-US')+' '+f.lab:f.lab):(f.h||f.q||f.topic||'')))}:null};/*KEP-HOOK END*/
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function mood(b){
  const w=b.dataset.mood,v=+b.dataset.v;
@@ -5745,6 +5745,205 @@ addEventListener('resize',band);all();setTimeout(all,600);
 })();
 </script>
 <!-- HNV END -->
+<!-- KEP START: Kept shelf + sign-in (20 Dec 2026, thread "Build share links, then login"). Heart on feed cards keeps a card; "Kept" row on Home opens a pull-up sheet; optional email + password sign-in (Supabase) syncs Kept across devices; Face ID passkey after sign-in. Source: extras/kept/ (kep.html + patch.py). Keep this block in every push. -->
+<style>
+.kep-pair{display:inline-flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.keep{border:0;width:48px;height:48px;min-width:48px;border-radius:999px;display:inline-grid;place-items:center;cursor:pointer;background:color-mix(in srgb,var(--fg) 13%,transparent);color:var(--fg);padding:0;transition:transform .3s,background-color .3s}
+.keep svg{width:22px;height:22px;overflow:visible}
+.keep svg path{fill:transparent;stroke:currentColor;stroke-width:2;transition:fill .18s,stroke .18s}
+.keep.on svg path{fill:#FFB54D;stroke:#E8912D}
+.keep.pop svg{animation:kepPop .42s cubic-bezier(.2,1.7,.4,1)}
+@keyframes kepPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (hover:hover){.keep:hover{transform:translateY(-2px)}}
+.story .keep{background:rgba(24,24,27,.08);color:#18181B}
+
+/* Home row */
+.kep-row{display:flex;align-items:center;gap:14px;width:100%;margin:22px 0 4px;padding:14px 16px;border:0;border-radius:18px;background:#F4EFE6;color:#18181B;font:inherit;text-align:left;cursor:pointer;transition:transform .3s}
+.kep-row .st{display:flex!important;flex-direction:row!important;align-items:center;flex:none}
+.kep-row .st i{width:40px;height:40px;border-radius:11px;background:#E7DFD1 center/cover no-repeat;box-shadow:0 0 0 2px #F4EFE6;margin-left:-14px}
+.kep-row .st i:first-child{margin-left:0}
+.kep-row .st .h{display:grid;place-items:center;background:#FFE7C2;color:#C9731B}
+.kep-row .st .h svg{width:20px;height:20px}
+.kep-row .st .h svg path{fill:#E8912D}
+.kep-row .tx{display:block;min-width:0}
+.kep-row .tx b{display:block;font-size:16px;font-weight:750;letter-spacing:-.01em;color:#18181B}
+.kep-row .tx .sub{display:block;font-size:13.5px;color:rgba(24,24,27,.62);margin-top:2px}
+.kep-row .go{margin-left:auto;flex:none;width:22px;height:22px;opacity:.5}
+@media (hover:hover){.kep-row:hover{transform:translateY(-2px)}}
+
+/* Sheet */
+.kep-sh{position:fixed;inset:0;z-index:70;visibility:hidden;font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.kep-sh.on{visibility:visible}
+.kep-sh .dim{position:absolute;inset:0;background:rgba(17,17,20,.42);opacity:0;transition:opacity .35s}
+.kep-sh.on .dim{opacity:1}
+.kep-pan{position:absolute;left:0;right:0;bottom:0;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:#FFFCF6;color:#18181B;border-radius:26px 26px 0 0;padding:10px 20px calc(28px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .45s cubic-bezier(.22,1,.36,1);box-shadow:0 -20px 60px -30px rgba(0,0,0,.45)}
+.kep-sh.on .kep-pan{transform:none}
+@media(min-width:821px){.kep-pan{left:50%;right:auto;width:540px;bottom:auto;top:50%;max-height:84vh;border-radius:26px;transform:translate(-50%,-46%);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}.kep-sh.on .kep-pan{transform:translate(-50%,-50%);opacity:1}}
+.kep-pan .grab{width:40px;height:5px;border-radius:9px;background:rgba(24,24,27,.16);margin:0 auto 14px}
+.kep-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.kep-hd h2{margin:0;font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.kep-hd p{margin:6px 0 0;font-size:14.5px;color:rgba(24,24,27,.6)}
+.kep-x{flex:none;width:38px;height:38px;border:0;border-radius:999px;background:#F4EFE6;color:#18181B;font-size:22px;line-height:1;cursor:pointer}
+.kep-acc{margin:18px 0 6px;padding:14px 16px;border-radius:16px;background:#F4EFE6;font-size:14.5px;line-height:1.4}
+.kep-acc .ln{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kep-acc .ln span{color:rgba(24,24,27,.66)}
+.kep-lk{border:0;background:none;padding:6px 0;text-align:right;font-weight:700;font-size:14.5px;line-height:1.2;font-family:inherit;color:#18181B;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.kep-acc form{display:grid;gap:10px;margin-top:12px}
+.kep-acc label{display:grid;gap:5px;font-size:13px;font-weight:650;color:rgba(24,24,27,.7)}
+.kep-acc input{font-weight:500;font-size:16px;line-height:1.2;font-family:inherit;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(24,24,27,.14);background:#FFFCF6;color:#18181B;width:100%;box-sizing:border-box}
+.kep-acc input:focus{outline:none;border-color:#18181B}
+.kep-acc .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.kep-pri{border:0;border-radius:999px;background:#18181B;color:#FFFCF6;font-weight:700;font-size:15.5px;line-height:1;font-family:inherit;padding:14px 20px;min-height:48px;cursor:pointer}
+.kep-pri[disabled]{opacity:.55;cursor:default}
+.kep-sec{border:0;border-radius:999px;background:#FFFCF6;color:#18181B;font-weight:700;font-size:14.5px;line-height:1;font-family:inherit;padding:12px 16px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(24,24,27,.14)}
+.kep-msg{margin:0;font-size:13.5px;color:#B4441F;min-height:0}
+.kep-msg:empty{display:none}
+.kep-pk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(24,24,27,.08)}
+.kep-g{margin:22px 0 8px;font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:rgba(24,24,27,.5)}
+.kep-it{display:flex;align-items:center;gap:14px;padding:8px 0;transition:opacity .3s,transform .3s}
+.kep-it.gone{opacity:0;transform:translateX(16px)}
+.kep-it a{display:flex;align-items:center;gap:14px;flex:1;min-width:0;color:inherit;text-decoration:none}
+.kep-it .th{flex:none;width:76px;height:57px;border-radius:13px;background:#E7DFD1 center/cover no-repeat}
+.kep-it .tx{min-width:0}
+.kep-it small{display:block;font-size:11.5px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:rgba(24,24,27,.48)}
+.kep-it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:15.5px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.kep-it .keep{flex:none;width:44px;height:44px;min-width:44px;background:transparent;color:#18181B}
+.kep-empty{margin:26px 0 10px;font-size:17px;line-height:1.45;color:rgba(24,24,27,.62);font-style:italic}
+.kep-undo{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:71;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;background:#18181B;color:#FFFCF6;border-radius:999px;padding:8px 8px 8px 18px;font:600 14.5px/1 var(--ft),system-ui,sans-serif;transition:opacity .3s,transform .3s}
+.kep-undo.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.kep-undo button{border:0;border-radius:999px;background:#FFFCF6;color:#18181B;font-weight:700;font-size:14px;line-height:1;font-family:inherit;padding:10px 14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.kep-pan,.kep-it,.kep-sh .dim{transition:none}.keep.pop svg{animation:none}}
+</style>
+<script>
+(function(){
+'use strict';
+var SB_URL='https://wjkqnuhoptscpxlwirwf.supabase.co',SB_KEY='sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',SB_JS='vendor/supabase-2.120.1.js';
+var LS='happy-kept',DEL='happy-kept-del',SEEN='happy-kept-seen',PKF='happy-kept-pk',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token';
+var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>';
+var KIND={story:'Story',clip:'Clip',joke:'Laugh',smart:'Quiz',gold:'Golden card',num:'Big number',simple:'Make it simple'};
+var isApple=/iPhone|iPad|Macintosh/.test(navigator.userAgent);
+function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function safeImg(u){u=String(u||'');return /^(https:\/\/(upload\.wikimedia\.org|i\.ytimg\.com|manupratap\.com)\/|s\/img\/)/.test(u)?u:''}
+function cssUrl(u){return u?'url("'+u.replace(/["\\\n]/g,'')+'")':'none'}
+var items=rd(LS,[]);if(!Array.isArray(items))items=[];
+function has(slug){for(var i=0;i<items.length;i++)if(items[i].slug===slug)return true;return false}
+function save(){wr(LS,items);paintHearts();paintRow();if(sh.classList.contains('on'))renderList()}
+
+/* ---------- cloud (optional, only after sign-in) ---------- */
+var sb=null,user=null,loading=null;
+function loadSb(){if(sb)return Promise.resolve(sb);if(loading)return loading;loading=new Promise(function(ok,no){
+ var s=document.createElement('script');s.src=SB_JS;s.async=true;s.onload=function(){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}});
+  sb.auth.onAuthStateChange(function(ev,ses){user=ses&&ses.user||null;paintAcc()});ok(sb)}catch(e){no(e)}};s.onerror=function(){loading=null;no(new Error('load'))};document.head.appendChild(s)});return loading}
+function row(it){return{slug:it.slug,kind:it.kind,title:String(it.title||'').slice(0,200),img:it.img||null}}
+function push(it){if(!user)return;sb.from('saves').upsert(row(it),{onConflict:'user_id,slug',ignoreDuplicates:true}).then(function(r){if(r.error)dirty()})}
+function drop(slug){if(!user)return;sb.from('saves').delete().eq('slug',slug).then(function(r){if(r.error){var d=rd(DEL,[]);d.push(slug);wr(DEL,d)}})}
+function dirty(){wr('happy-kept-dirty',1)}
+function sync(){if(!user)return Promise.resolve();
+ var dels=rd(DEL,[]),p=Promise.resolve();
+ if(dels.length)p=sb.from('saves').delete().in('slug',dels).then(function(r){if(!r.error)wr(DEL,[])});
+ return p.then(function(){return items.length?sb.rpc('merge_saves',{items:items.map(function(it){return{slug:it.slug,kind:it.kind,title:it.title,img:it.img||null,at:new Date(it.at||Date.now()).toISOString()}})}):null})
+ .then(function(r){if(r&&r.error)throw r.error;return sb.from('saves').select('slug,kind,title,img,created_at').order('created_at',{ascending:false}).limit(500)})
+ .then(function(r){if(r.error)throw r.error;var dl=rd(DEL,[]);items=r.data.filter(function(x){return dl.indexOf(x.slug)<0}).map(function(x){return{slug:x.slug,kind:x.kind,title:x.title,img:x.img||'',at:Date.parse(x.created_at)||Date.now()}});wr('happy-kept-dirty',0);save()})
+ .catch(function(){dirty()})}
+
+/* ---------- keep / unkeep ---------- */
+function keep(it,btn){if(!it||!it.slug)return;
+ if(has(it.slug)){unkeep(it.slug,true);return}
+ it.at=Date.now();items.unshift(it);save();push(it);
+ if(btn){btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}
+ if(!rd(SEEN,0)){wr(SEEN,1);var t=document.getElementById('toast');if(t){t.textContent='Kept. Find it on Home.';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2600)}}
+}
+var undoT=0,undoIt=null,undoEl=document.createElement('div');undoEl.className='kep-undo';undoEl.setAttribute('role','status');undoEl.innerHTML='<span>Removed</span><button type="button">Undo</button>';document.body.appendChild(undoEl);
+undoEl.querySelector('button').addEventListener('click',function(){if(undoIt){var it=undoIt;undoIt=null;items.unshift(it);items.sort(function(a,b){return(b.at||0)-(a.at||0)});save();push(it)}undoEl.classList.remove('on')});
+function unkeep(slug,withUndo){var it=null;items=items.filter(function(x){if(x.slug===slug){it=x;return false}return true});save();drop(slug);
+ if(withUndo&&it){undoIt=it;undoEl.classList.add('on');clearTimeout(undoT);undoT=setTimeout(function(){undoEl.classList.remove('on');undoIt=null},4000)}}
+
+/* ---------- feed hearts ---------- */
+var feed=document.getElementById('news');
+function cardInfo(btn){var r=btn.closest('.r');if(!r||!window.happySlugOf)return null;var f=window.happySlugOf(+r.dataset.i);if(!f||!f.slug)return null;
+ var im=r.querySelector('.vis img,.stage img,.ph img,img');var src=im&&im.currentSrc||im&&im.src||'';
+ if(!/^https:\/\/(upload\.wikimedia\.org|i\.ytimg\.com)\//.test(src))src='s/img/'+f.slug+'.jpg';
+ return{slug:f.slug,kind:f.kind,title:f.title,img:src}}
+function paintHearts(){if(!feed||!window.happySlugOf)return;var bs=feed.querySelectorAll('[data-keep]');for(var i=0;i<bs.length;i++){var r=bs[i].closest('.r'),f=r&&window.happySlugOf(+r.dataset.i);var on=!!(f&&has(f.slug));bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on);bs[i].setAttribute('aria-label',on?'Kept. Tap to remove':'Keep this')}}
+window.happyKeep={tap:function(btn){keep(cardInfo(btn),btn)},has:has,open:open};
+if(feed){var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(paintHearts,30)});mo.observe(feed,{childList:true});paintHearts()}
+
+/* ---------- Home row ---------- */
+var rowEl=document.createElement('button');rowEl.type='button';rowEl.className='kep-row';rowEl.setAttribute('aria-haspopup','dialog');
+var grid=document.getElementById('ldGrid');if(grid&&grid.parentNode)grid.parentNode.insertBefore(rowEl,grid.nextSibling);
+rowEl.addEventListener('click',open);
+function paintRow(){var n=items.length,st='';
+ if(!n)st='<i class="h">'+HEART+'</i>';else for(var i=0;i<Math.min(3,n);i++)st+='<i style="background-image:'+esc(cssUrl(safeImg(items[i].img)))+'"></i>';
+ rowEl.innerHTML='<span class="st">'+st+'</span><span class="tx"><b>Kept</b><span class="sub">'+(n?(n===1?'1 thing that made you smile':n+' things that made you smile'):'Tap the heart on any card to keep it here.')+'</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+ rowEl.setAttribute('aria-label','Kept: '+(n||'nothing yet'))}
+paintRow();
+
+/* ---------- Sheet ---------- */
+var sh=document.createElement('div');sh.className='kep-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-labelledby','kepH');
+sh.innerHTML='<div class="dim"></div><div class="kep-pan"><div class="grab" aria-hidden="true"></div><div class="kep-hd"><div><h2 id="kepH">Kept</h2><p id="kepSub"></p></div><button type="button" class="kep-x" aria-label="Close">\u00d7</button></div><div class="kep-acc" id="kepAcc"></div><div id="kepList"></div></div>';
+document.body.appendChild(sh);
+var lastFocus=null;
+function open(){lastFocus=document.activeElement;renderList();paintAcc();sh.classList.add('on');setTimeout(function(){sh.querySelector('.kep-x').focus()},60);if(localStorage.getItem(TOK))loadSb().then(function(){return sb.auth.getSession()}).then(function(r){user=r.data.session&&r.data.session.user||null;paintAcc();return sync()}).catch(function(){})}
+function close(){sh.classList.remove('on');if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+sh.querySelector('.dim').addEventListener('click',close);sh.querySelector('.kep-x').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('on'))close()});
+var y0=null;sh.querySelector('.kep-pan').addEventListener('touchstart',function(e){var p=e.currentTarget;y0=p.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+sh.querySelector('.kep-pan').addEventListener('touchend',function(e){if(y0!=null&&e.changedTouches[0].clientY-y0>90)close();y0=null},{passive:true});
+function wk(t){return Date.now()-t<7*864e5}
+function itemHtml(it){var img=safeImg(it.img)||('s/img/'+it.slug+'.jpg');
+ return '<div class="kep-it" data-slug="'+esc(it.slug)+'"><a href="s/'+encodeURIComponent(it.slug)+'/?kept=1"><span class="th" style="background-image:'+esc(cssUrl(img))+'"></span><span class="tx"><small>'+esc(KIND[it.kind]||'Kept')+'</small><b>'+esc(it.title)+'</b></span></a><button type="button" class="keep on" aria-pressed="true" aria-label="Remove from Kept">'+HEART+'</button></div>'}
+function renderList(){var L=document.getElementById('kepList'),n=items.length;
+ document.getElementById('kepSub').textContent=n?(n===1?'1 thing that made you smile.':n+' things that made you smile.'):'';
+ if(!n){L.innerHTML='<p class="kep-empty">Tap the heart on anything worth coming back to. It\u2019ll wait here.</p>';return}
+ var a=items.filter(function(x){return wk(x.at||0)}),b=items.filter(function(x){return!wk(x.at||0)}),h='';
+ if(a.length)h+='<p class="kep-g">This week</p>'+a.map(itemHtml).join('');
+ if(b.length)h+='<p class="kep-g">Earlier</p>'+b.map(itemHtml).join('');
+ L.innerHTML=h}
+document.getElementById('kepList').addEventListener('click',function(e){var b=e.target.closest('.keep');if(!b)return;var it=b.closest('.kep-it');it.classList.add('gone');setTimeout(function(){unkeep(it.dataset.slug,true)},260)});
+
+/* ---------- Account ---------- */
+var mode='in',formOpen=false,busy=false;
+function maskEmail(m){m=String(m||'');var p=m.split('@');return p.length<2?m:(p[0].slice(0,2)+'\u2026@'+p[1])}
+function paintAcc(){var A=document.getElementById('kepAcc');if(!A)return;
+ if(user){var pk=window.PublicKeyCredential&&!rd(PKF,0);
+  A.innerHTML='<div class="ln"><span>Synced on every device as <b>'+esc(maskEmail(user.email))+'</b></span><button type="button" class="kep-lk" data-a="out">Sign out</button></div>'+(pk?'<div class="kep-pk"><span>'+(isApple?'Sign in next time with Face ID.':'Sign in next time with a passkey.')+'</span><button type="button" class="kep-sec" data-a="pk">Turn on</button></div>':'')+'<p class="kep-msg" id="kepMsg"></p>';return}
+ if(!formOpen){A.innerHTML='<div class="ln"><span>Kept on this phone only.</span><button type="button" class="kep-lk" data-a="form">Keep on all your devices</button></div>';return}
+ var neu=mode==='up';
+ A.innerHTML='<form id="kepF" novalidate><label>Email<input type="email" name="email" autocomplete="username webauthn" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>Password<input type="password" name="password" autocomplete="'+(neu?'new-password':'current-password')+'" minlength="6" required></label><p class="kep-msg" id="kepMsg"></p><div class="row2"><button class="kep-pri" type="submit">'+(neu?'Create account':'Sign in')+'</button><button type="button" class="kep-lk" data-a="mode">'+(neu?'Have an account? Sign in':'New here? Create account')+'</button></div>'+(!neu&&window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before?</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'</form>'}
+function msg(t){var m=document.getElementById('kepMsg');if(m)m.textContent=t||''}
+function errText(e){var c=e&&(e.code||'')||'',s=String(e&&e.message||'');
+ if(c==='invalid_credentials'||/invalid login/i.test(s))return 'That email and password don\u2019t match.';
+ if(c==='weak_password'||/password/i.test(s)&&/least|short|weak/i.test(s))return 'Use at least 6 characters for the password.';
+ if(c==='validation_failed'||/email/i.test(s)&&/invalid/i.test(s))return 'Check the email address.';
+ if(c==='over_request_rate_limit'||/rate/i.test(s))return 'Too many tries. Wait a minute and try again.';
+ if(/fetch|network|load/i.test(s))return 'No connection. Try again when you\u2019re online.';
+ return 'That didn\u2019t work. Try again.'}
+function afterIn(){formOpen=false;mode='in';paintAcc();return sync()}
+document.getElementById('kepAcc').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||busy)return;var a=b.dataset.a;
+ if(a==='form'){formOpen=true;paintAcc();loadSb().catch(function(){});var i=document.querySelector('#kepF input');if(i)i.focus();return}
+ if(a==='mode'){var em=(document.querySelector('#kepF [name=email]')||{}).value||'';mode=mode==='in'?'up':'in';paintAcc();var f=document.querySelector('#kepF [name=email]');if(f){f.value=em;(em?document.querySelector('#kepF [name=password]'):f).focus()}return}
+ if(a==='out'){loadSb().then(function(){return sb.auth.signOut()}).then(function(){user=null;paintAcc()});return}
+ if(a==='pk'){busy=true;loadSb().then(function(){return sb.auth.registerPasskey()}).then(function(r){busy=false;if(r.error)throw r.error;wr(PKF,1);paintAcc()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('Couldn\u2019t turn it on here. You can still use your password.')});return}
+ if(a==='pkin'){busy=true;loadSb().then(function(){return sb.auth.signInWithPasskey()}).then(function(r){busy=false;if(r.error)throw r.error;user=r.data.user;wr(PKF,1);return afterIn()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('No passkey found here. Use your email and password.')})}
+});
+document.getElementById('kepAcc').addEventListener('submit',function(e){e.preventDefault();if(busy)return;var f=e.target,em=f.email.value.trim(),pw=f.password.value,btn=f.querySelector('.kep-pri');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg('Check the email address.');f.email.focus();return}
+ if(pw.length<6){msg('Use at least 6 characters for the password.');f.password.focus();return}
+ busy=true;btn.disabled=true;msg('');
+ loadSb().then(function(){return mode==='up'?sb.auth.signUp({email:em,password:pw}):sb.auth.signInWithPassword({email:em,password:pw})})
+ .then(function(r){busy=false;btn.disabled=false;
+  if(r.error){var c=r.error.code||'';if(mode==='up'&&(c==='user_already_exists'||/already/i.test(r.error.message))){mode='in';paintAcc();var g=document.querySelector('#kepF');g.email.value=em;g.password.focus();msg('');var m=document.getElementById('kepMsg');m.style.color='#18181B';m.textContent='You already have a box with this email. Sign in below.';return}throw r.error}
+  if(mode==='up'&&r.data.user&&!r.data.session){msg('Account made. Now sign in.');mode='in';return}
+  user=r.data.user||(r.data.session&&r.data.session.user);return afterIn()})
+ .catch(function(err){busy=false;btn.disabled=false;msg(errText(err))})});
+
+/* returning signed-in visitor: refresh quietly in the background */
+if(localStorage.getItem(TOK)){var go=function(){loadSb().then(function(){return sb.auth.getSession()}).then(function(r){user=r.data.session&&r.data.session.user||null;if(user)return sync()}).catch(function(){})};('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:4000}):setTimeout(go,2500)}
+})();
+</script>
+<!-- KEP END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){

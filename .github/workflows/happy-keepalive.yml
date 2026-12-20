@@ -1,0 +1,18 @@
+# Happy: keep the free Supabase project awake (it pauses after 7 days with no traffic).
+# Calls a tiny public function (returns 1, reads no user data) every 3 days.
+name: Happy keep-alive
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -fsS -X POST "https://wjkqnuhoptscpxlwirwf.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F" \
+            -H "Content-Type: application/json" -d '{}'
