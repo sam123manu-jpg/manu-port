@@ -2138,11 +2138,14 @@ function tap(b,e){
 }
 const toastEl=$('toast');let toastT;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+/*SHR START*/const shareSlug=f=>{const w=s=>String(s).toLowerCase().replace(/[*'’]/g,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(x=>x&&!['a','an','the','and','of','to','is','his','her','its','i','my','me','on','in','for','with','that','this','what','which','how','when','who','it','be','are','was','does'].includes(x)).slice(0,4).join('-');if(f.k==='story')return w(f.w);if(f.k==='clip')return 'clip-'+w(f.h);if(f.k==='joke'||f.k==='smart'||f.k==='gold')return (f.k==='smart'?'quiz-':f.k==='gold'?'gold-':'laugh-')+w(f.q);if(f.k==='num')return 'number-'+w(f.lab);if(f.k==='simple')return 'simple-'+w(f.topic);return ''};
 async function share(f){
- const text=f.k==='clip'?`A happy clip: ${plain(f.h)} ${f.u}`:(f.k==='joke'||f.k==='gold'||f.k==='smart')?`${f.q} ${f.a}\n\nFrom Happy, a feed of only good things.`:`Some good news: ${plain(f.h||f.lab)} ${f.u}`;
- if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(text);toast('Copied. Paste it to a friend.')}catch(err){toast('Could not copy here. Try the Read the story link.')}
-}
+ const sl=shareSlug(f),url=sl?`https://manupratap.com/happy/s/${sl}/`:'https://manupratap.com/happy/';
+ const lead={clip:'This made me smile:',joke:'This made me laugh:',smart:'Can you guess this one?',gold:'Guess what:',simple:'This calmed me down:'}[f.k]||'Some good news:';
+ const text=`${lead} ${plain(f.k==='num'?f.lab:(f.h||f.q||''))}`;
+ if(navigator.share&&!window.claude){try{await navigator.share({text,url});return}catch(err){if(err&&err.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+'\n'+url);toast('Copied. Paste it to a friend.')}catch(err){toast('Could not copy here.')}
+}/*SHR END*/
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function mood(b){
  const w=b.dataset.mood,v=+b.dataset.v;
