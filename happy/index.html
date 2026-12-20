@@ -5752,10 +5752,17 @@ addEventListener('resize',band);all();setTimeout(all,600);
 .keep svg{width:22px;height:22px;overflow:visible}
 .keep svg path{fill:transparent;stroke:currentColor;stroke-width:2;transition:fill .18s,stroke .18s}
 .keep.on svg path{fill:#FFB54D;stroke:#E8912D}
-.keep.pop svg{animation:kepPop .42s cubic-bezier(.2,1.7,.4,1)}
+.keep.kep-bump svg{animation:kepPop .42s cubic-bezier(.2,1.7,.4,1)}
 @keyframes kepPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (hover:hover){.keep:hover{transform:translateY(-2px)}}
 .story .keep{background:rgba(24,24,27,.08);color:#18181B}
+
+/* Kept in the tab bar (phone) and header (laptop) */
+#t-kept{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z'/%3E%3C/svg%3E");--dk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z'/%3E%3C/svg%3E")}
+@media(min-width:821px){.tabs #t-kept{display:inline-flex;align-items:center;gap:7px}.tabs #t-kept::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--dk) center/17px 17px no-repeat;mask:var(--dk) center/17px 17px no-repeat}}
+#t-kept.kep-ping::before{animation:kepPing .7s cubic-bezier(.2,1.6,.4,1);background:#E8912D}
+@keyframes kepPing{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#t-kept.kep-ping::before{animation:none}}
 
 /* Home row */
 .kep-row{display:flex;align-items:center;gap:14px;width:100%;margin:22px 0 4px;padding:14px 16px;border:0;border-radius:18px;background:#F4EFE6;color:#18181B;font:inherit;text-align:left;cursor:pointer;transition:transform .3s}
@@ -5811,8 +5818,11 @@ addEventListener('resize',band);all();setTimeout(all,600);
 .kep-empty{margin:26px 0 10px;font-size:17px;line-height:1.45;color:rgba(24,24,27,.62);font-style:italic}
 .kep-undo{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:71;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;background:#18181B;color:#FFFCF6;border-radius:999px;padding:8px 8px 8px 18px;font:600 14.5px/1 var(--ft),system-ui,sans-serif;transition:opacity .3s,transform .3s}
 .kep-undo.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.kep-undo .kep-op{background:#FFB54D}
+.kep-undo [hidden]{display:none}
+@media (max-width:820px){html:not(.phn-doc) .kep-undo{bottom:calc(86px + env(safe-area-inset-bottom))}}
 .kep-undo button{border:0;border-radius:999px;background:#FFFCF6;color:#18181B;font-weight:700;font-size:14px;line-height:1;font-family:inherit;padding:10px 14px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.kep-pan,.kep-it,.kep-sh .dim{transition:none}.keep.pop svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.kep-pan,.kep-it,.kep-sh .dim{transition:none}.keep.kep-bump svg{animation:none}}
 </style>
 <script>
 (function(){
@@ -5850,15 +5860,20 @@ function sync(){if(!user)return Promise.resolve();
 
 /* ---------- keep / unkeep ---------- */
 function keep(it,btn){if(!it||!it.slug)return;
- if(has(it.slug)){unkeep(it.slug,true);return}
+ if(has(it.slug)){unkeep(it.slug,false);return}
  it.at=Date.now();items.unshift(it);save();push(it);
- if(btn){btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}
- if(!rd(SEEN,0)){wr(SEEN,1);var t=document.getElementById('toast');if(t){t.textContent='Kept. Find it on Home.';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2600)}}
+ ping();if(btn){btn.classList.remove('kep-bump');void btn.offsetWidth;btn.classList.add('kep-bump')}
+ if(!rd(SEEN,0)){wr(SEEN,1);note('Kept',{open:1},3000)}
 }
-var undoT=0,undoIt=null,undoEl=document.createElement('div');undoEl.className='kep-undo';undoEl.setAttribute('role','status');undoEl.innerHTML='<span>Removed</span><button type="button">Undo</button>';document.body.appendChild(undoEl);
-undoEl.querySelector('button').addEventListener('click',function(){if(undoIt){var it=undoIt;undoIt=null;items.unshift(it);items.sort(function(a,b){return(b.at||0)-(a.at||0)});save();push(it)}undoEl.classList.remove('on')});
+var undoT=0,undoIt=null,undoEl=document.createElement('div');undoEl.className='kep-undo';undoEl.setAttribute('role','status');undoEl.innerHTML='<span></span><button type="button" class="kep-op">Open Kept</button><button type="button" class="kep-ud">Undo</button>';document.body.appendChild(undoEl);
+var noteTx=undoEl.querySelector('span'),opB=undoEl.querySelector('.kep-op'),udB=undoEl.querySelector('.kep-ud');
+function note(txt,o,ms){noteTx.textContent=txt;opB.hidden=!o.open;udB.hidden=!o.undo;undoEl.classList.add('on');noteAt=Date.now();clearTimeout(undoT);undoT=setTimeout(function(){undoEl.classList.remove('on');undoIt=null},ms)}
+opB.addEventListener('click',function(){undoEl.classList.remove('on');open()});
+var noteAt=0;function noteOff(){if(undoEl.classList.contains('on')&&udB.hidden&&Date.now()-noteAt>500){undoEl.classList.remove('on')}}
+addEventListener('scroll',noteOff,{capture:true,passive:true});
+udB.addEventListener('click',function(){if(undoIt){var it=undoIt;undoIt=null;items.unshift(it);items.sort(function(a,b){return(b.at||0)-(a.at||0)});save();push(it);paintHearts()}undoEl.classList.remove('on')});
 function unkeep(slug,withUndo){var it=null;items=items.filter(function(x){if(x.slug===slug){it=x;return false}return true});save();drop(slug);
- if(withUndo&&it){undoIt=it;undoEl.classList.add('on');clearTimeout(undoT);undoT=setTimeout(function(){undoEl.classList.remove('on');undoIt=null},4000)}}
+ if(withUndo&&it){note('Removed',{undo:1},4000);undoIt=it}}
 
 /* ---------- feed hearts ---------- */
 var feed=document.getElementById('news');
@@ -5869,6 +5884,12 @@ function cardInfo(btn){var r=btn.closest('.r');if(!r||!window.happySlugOf)return
 function paintHearts(){if(!feed||!window.happySlugOf)return;var bs=feed.querySelectorAll('[data-keep]');for(var i=0;i<bs.length;i++){var r=bs[i].closest('.r'),f=r&&window.happySlugOf(+r.dataset.i);var on=!!(f&&has(f.slug));bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on);bs[i].setAttribute('aria-label',on?'Kept. Tap to remove':'Keep this')}}
 window.happyKeep={tap:function(btn){keep(cardInfo(btn),btn)},has:has,open:open};
 if(feed){var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(paintHearts,30)});mo.observe(feed,{childList:true});paintHearts()}
+
+/* ---------- Kept in tab bar / header ---------- */
+var nav=document.querySelector('nav.tabs'),tabEl=null;
+if(nav&&!document.getElementById('t-kept')){tabEl=document.createElement('button');tabEl.type='button';tabEl.id='t-kept';tabEl.setAttribute('aria-haspopup','dialog');tabEl.setAttribute('aria-label','Kept');tabEl.innerHTML='<span class="lg">Kept</span><span class="sm">Kept</span>';nav.appendChild(tabEl);
+ tabEl.addEventListener('click',function(e){e.stopPropagation();open()})}
+function ping(){if(!tabEl)return;tabEl.classList.remove('kep-ping');void tabEl.offsetWidth;tabEl.classList.add('kep-ping')}
 
 /* ---------- Home row ---------- */
 var rowEl=document.createElement('button');rowEl.type='button';rowEl.className='kep-row';rowEl.setAttribute('aria-haspopup','dialog');
