@@ -5885,7 +5885,7 @@ function cardInfo(btn){var r=btn.closest('.r');if(!r||!window.happySlugOf)return
  if(!/^https:\/\/(upload\.wikimedia\.org|i\.ytimg\.com)\//.test(src))src='s/img/'+f.slug+'.jpg';
  return{slug:f.slug,kind:f.kind,title:f.title,img:src}}
 function paintHearts(){if(!feed||!window.happySlugOf)return;var bs=feed.querySelectorAll('[data-keep]');for(var i=0;i<bs.length;i++){var r=bs[i].closest('.r'),f=r&&window.happySlugOf(+r.dataset.i);var on=!!(f&&has(f.slug));bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on);bs[i].setAttribute('aria-label',on?'Kept. Tap to remove':'Keep this')}}
-window.happyKeep={tap:function(btn){keep(cardInfo(btn),btn)},has:has,open:open};
+window.happyKeep={tap:function(btn){keep(cardInfo(btn),btn)},has:has,open:open,client:loadSb};
 if(feed){var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(paintHearts,30)});mo.observe(feed,{childList:true});paintHearts()}
 
 /* ---------- Kept in tab bar / header ---------- */
@@ -5903,15 +5903,18 @@ function paintRow(){var n=items.length,st='';
  rowEl.innerHTML='<span class="st">'+st+'</span><span class="tx"><b>Kept</b><span class="sub">'+(n?(n===1?'1 thing that made you smile':n+' things that made you smile'):'Tap the heart on any card to keep it here.')+'</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
  rowEl.setAttribute('aria-label','Kept: '+(n||'nothing yet'))}
 paintRow();
+try{var qk=new URLSearchParams(location.search);if(qk.get('kept')){qk.delete('kept');history.replaceState(history.state,'',location.pathname+(qk.toString()?'?'+qk:'')+location.hash);setTimeout(function(){open()},400)}}catch(e){}
 
 /* ---------- Sheet ---------- */
 var sh=document.createElement('div');sh.className='kep-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-labelledby','kepH');
 sh.innerHTML='<div class="dim"></div><div class="kep-pan"><div class="grab" aria-hidden="true"></div><div class="kep-hd"><div><h2 id="kepH">Kept</h2><p id="kepSub"></p></div><button type="button" class="kep-x" aria-label="Close">\u00d7</button></div><div class="kep-acc" id="kepAcc"></div><div id="kepList"></div></div>';
 document.body.appendChild(sh);
 var lastFocus=null;
-function open(){lastFocus=document.activeElement;renderList();paintAcc();sh.classList.add('on');setTimeout(function(){sh.querySelector('.kep-x').focus()},60);if(localStorage.getItem(TOK))loadSb().then(function(){return sb.auth.getSession()}).then(function(r){user=r.data.session&&r.data.session.user||null;paintAcc();return sync()}).catch(function(){})}
-function close(){sh.classList.remove('on');if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
-sh.querySelector('.dim').addEventListener('click',close);sh.querySelector('.kep-x').addEventListener('click',close);
+var kepH=false;
+function open(){if(!kepH){kepH=true;try{history.pushState({hx:'kep'},'',location.href)}catch(e){}}lastFocus=document.activeElement;renderList();paintAcc();sh.classList.add('on');setTimeout(function(){sh.querySelector('.kep-x').focus()},60);if(localStorage.getItem(TOK))loadSb().then(function(){return sb.auth.getSession()}).then(function(r){user=r.data.session&&r.data.session.user||null;paintAcc();return sync()}).catch(function(){})}
+function close(fromPop){sh.classList.remove('on');if(kepH){kepH=false;if(fromPop!==true&&history.state&&history.state.hx==='kep')history.back()}if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+sh.querySelector('.dim').addEventListener('click',function(){close()});sh.querySelector('.kep-x').addEventListener('click',function(){close()});
+addEventListener('popstate',function(e){if(kepH&&!(e.state&&e.state.hx==='kep'))close(true)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('on'))close()});
 var y0=null;sh.querySelector('.kep-pan').addEventListener('touchstart',function(e){var p=e.currentTarget;y0=p.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 sh.querySelector('.kep-pan').addEventListener('touchend',function(e){if(y0!=null&&e.changedTouches[0].clientY-y0>90)close();y0=null},{passive:true});
@@ -5925,6 +5928,9 @@ function renderList(){var L=document.getElementById('kepList'),n=items.length;
  if(a.length)h+='<p class="kep-g">This week</p>'+a.map(itemHtml).join('');
  if(b.length)h+='<p class="kep-g">Earlier</p>'+b.map(itemHtml).join('');
  L.innerHTML=h}
+function feedRow(slug){if(!feed||!window.happySlugOf)return null;var rs=feed.querySelectorAll('.r[data-i]');for(var i=0;i<rs.length;i++){var f=window.happySlugOf(+rs[i].dataset.i);if(f&&f.slug===slug)return rs[i]}return null}
+document.getElementById('kepList').addEventListener('click',function(e){var a=e.target.closest('.kep-it a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;var row=feedRow(a.closest('.kep-it').dataset.slug);if(!row)return;
+ e.preventDefault();close();var go=function(){if(window.happyHome&&window.happyHome.isOpen)window.happyHome.close();var t=document.getElementById('t-news');if(t&&feed.hidden)t.click();setTimeout(function(){row.scrollIntoView({block:'start'})},350)};setTimeout(go,250)});
 document.getElementById('kepList').addEventListener('click',function(e){var b=e.target.closest('.keep');if(!b)return;var it=b.closest('.kep-it');it.classList.add('gone');setTimeout(function(){unkeep(it.dataset.slug,true)},260)});
 
 /* ---------- Account ---------- */
