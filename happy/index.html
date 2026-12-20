@@ -1007,7 +1007,7 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
  </div>
 </section>
 <!-- BKS-SEC END -->
-<!-- SUN-SEC START: "Somewhere the sun is rising" + "Shake it off" (19 Dec 2026). Two sections inside Feel better. Source: happy-web/extras/sunshake/ (sun.html, splice.py). Prefixes: sr- (sunrise), sk- (shake). -->
+<!-- SUN-SEC START: "Somewhere the sun is rising" (+ sunsets, 20 Dec) + "Shake it off" (19 Dec 2026). Two sections inside Feel better. Source: happy-web/extras/sunshake/ (sun.html, splice.py). Prefixes: sr- (sunrise), sk- (shake). -->
 <style id="sunCss">
 .tabs #t-sunrise,.tabs #t-shake{display:none!important}
 /* ---------- Somewhere the sun is rising ---------- */
@@ -1032,6 +1032,10 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
 .sr-note{margin:0;font:500 13px/1.3 var(--ft),system-ui,sans-serif;color:rgba(252,251,248,.66);max-width:16em}
 .sr-next{flex:none;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px 0 28px;border:0;border-radius:999px;background:#FCFBF8;color:#111312;font:700 17px/1 var(--ft),system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 34px -14px rgba(0,0,0,.55)}
 .sr-next svg{width:20px;height:20px}
+.sr-btns{display:flex;gap:10px;flex:none}
+.sr-next.alt{background:rgba(252,251,248,.14);color:#FCFBF8;box-shadow:inset 0 0 0 1.5px rgba(252,251,248,.5)}
+@media (max-width:600px){.sr-note{display:none}.sr-foot{justify-content:flex-start}.sr-btns{width:100%}.sr-next{flex:1;justify-content:center;padding:0 14px;gap:8px;font-size:16px}.sr-next svg{width:18px;height:18px}}
+@media (max-width:359px){.sr-next{font-size:15px;padding:0 10px}.sr-next svg{display:none}}
 .sr-next:focus-visible{outline:3px solid #FFE2A8;outline-offset:3px}
 #sunrise{--sr-b:0px}
 /* ---------- Shake it off ---------- */
@@ -1085,7 +1089,7 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
  </div>
  <div class="sr-foot">
   <p class="sr-note">Live sky, drawn from the real sun.</p>
-  <button type="button" class="sr-next" id="srNext">Next sunrise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <div class="sr-btns"><button type="button" class="sr-next" id="srNext" data-m="rise">Next sunrise <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="sr-next" id="srNextSet" data-m="set">Next sunset <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
  </div>
 </section>
 <section id="shake" role="tabpanel" aria-labelledby="t-shake" hidden>
@@ -4192,7 +4196,7 @@ const $=id=>document.getElementById(id),R=document.documentElement,mq=matchMedia
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ================= spaces ================= */
 const SP=[
- {k:'feel',b:'t-news',secs:[['news','Feed'],['slow','Not behind'],['sunrise','Sunrise'],['shake','Shake it off']]},
+ {k:'feel',b:'t-news',secs:[['news','Feed'],['slow','Not behind'],['sunrise','Sky'],['shake','Shake it off']]},
  {k:'und',b:'t-simple',secs:[['simple','Make it simple'],['feedfix','Fix your feed']]},
  {k:'watch',b:'t-movies',secs:[['movies','Watch'],['read','Read']]},
  {k:'grow',b:'t-onestep',secs:[['onestep','Today'],['habits','Habits']]}
@@ -4746,7 +4750,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
   const sampleGL=()=>{if(!act||act.id!=='news'||!glc||!glc.width||document.hidden)return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
   setInterval(()=>requestAnimationFrame(sampleGL),500);
   /* Where next: the other spaces at the end of the open page */
-  const SP=[['t-home','Home','What would help right now?'],['t-news','Feel better','Good news, First Light, sunrise'],['t-simple','Understand','Scary news, made simple'],['t-movies','Unwind','Something to watch or read'],['t-onestep','Grow','One small step, habits']];
+  const SP=[['t-home','Home','What would help right now?'],['t-news','Feel better','Good news, First Light, sunrise, sunset'],['t-simple','Understand','Scary news, made simple'],['t-movies','Unwind','Something to watch or read'],['t-onestep','Grow','One small step, habits']];
   const here=()=>{if(R.classList.contains('ld-open'))return 't-home';const b=[...document.querySelectorAll('.tabs [role=tab][aria-selected=true]')].find(b=>b.offsetParent);return b?b.id:''};
   const nextFor=P=>{let d=P.querySelector(':scope>.phn-next');const h=here();if(d&&d.dataset.h===h){if(P.lastElementChild!==d)P.appendChild(d);return}
    if(!d){d=document.createElement('nav');d.className='phn-next';d.setAttribute('aria-label','Where next')}
@@ -5035,28 +5039,43 @@ function sunEl(lat,lon,t){ /* sun height above the horizon in degrees (NOAA shor
  return Math.asin(Math.sin(lat*RAD)*Math.sin(dec)+Math.cos(lat*RAD)*Math.cos(dec)*Math.cos(ha))/RAD;
 }
 const H0=-.833;
-function riseNear(p,now){ /* first sunrise from 90 min ago onwards, within 25 h */
- let t=now-54e5,prev=sunEl(p[2],p[3],t);
+function eventNear(p,now,set){ /* first sunrise (or sunset) from 90 min ago onwards, within 25 h */
+ const up=e=>set?e<H0:e>=H0;let t=now-54e5,prev=sunEl(p[2],p[3],t);
  for(let k=0;k<375;k++){const t2=t+24e4,e2=sunEl(p[2],p[3],t2);
-  if(prev<H0&&e2>=H0){let a=t,b=t2;for(let j=0;j<14;j++){const m=(a+b)/2;if(sunEl(p[2],p[3],m)<H0)a=m;else b=m}return b}
+  if(!up(prev)&&up(e2)){let a=t,b=t2;for(let j=0;j<14;j++){const m=(a+b)/2;if(up(sunEl(p[2],p[3],m)))b=m;else a=m}return b}
   t=t2;prev=e2}
  return null;
 }
+const riseNear=(p,now)=>eventNear(p,now,false);
 const fmtCache={};
 function localHM(tz,t){let f=fmtCache[tz];if(!f){try{f=fmtCache[tz]=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}catch(e){f=fmtCache[tz]=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}}
  return f.format(new Date(t)).replace(/^0(\d)/,'$1')}
+/* mode: sunrise or sunset. Evening for you (2 pm to 4 am) starts on a sunset. */
+let SET=(h=>h>=14||h<4)(new Date().getHours());
 let list=[],idx=0,cur=null,pickedAt=0;
 function build(){
  const now=Date.now();
- list=P.map(p=>({p,r:riseNear(p,now)})).filter(x=>x.r).sort((a,b)=>a.r-b.r);
- /* start at the place where the sun came up most recently (up to 40 min ago), else the next one to come up */
- let i=-1;for(let k=0;k<list.length;k++){const m=(now-list[k].r)/6e4;if(m>=0&&m<=40)i=k}
+ list=P.map(p=>({p,r:eventNear(p,now,SET)})).filter(x=>x.r).sort((a,b)=>a.r-b.r);
+ let i=-1;
+ if(SET){ /* sunset: the place where the sun goes down next (within 45 min, still golden), else the one that just set */
+  for(let k=list.length-1;k>=0;k--){const m=(list[k].r-now)/6e4;if(m>=0&&m<=45)i=k}
+  if(i<0)for(let k=0;k<list.length;k++){const m=(now-list[k].r)/6e4;if(m>=0&&m<=40)i=k}
+ }else{ /* sunrise: the place where the sun came up most recently (up to 40 min ago) */
+  for(let k=0;k<list.length;k++){const m=(now-list[k].r)/6e4;if(m>=0&&m<=40)i=k}
+ }
  if(i<0)i=Math.max(0,list.findIndex(x=>x.r>now));
  idx=i;pickedAt=now;
 }
 function sentence(x,now){
- const m=Math.round((now-x.r)/6e4),hm=localHM(x.p[4],now);
+ const m=Math.round((now-x.r)/6e4),hm=localHM(x.p[4],now),pl=n=>n+' minute'+(n===1?'':'s');
  let s;
+ if(SET){
+  if(m>=-3&&m<=3)s='The sun is going down.';
+  else if(m>3)s='The sun set '+pl(m)+' ago.';
+  else if(m>-90)s='The sun sets in '+pl(-m)+'.';
+  else s='The sun sets at '+localHM(x.p[4],x.r)+'.';
+  return ['It is <b>'+hm+'</b>.',s];
+ }
  if(m>=-3&&m<=20)s='The sun is coming up.';
  else if(m>20)s='The sun came up '+m+' minutes ago.';
  else if(m>-90)s='The sun rises in '+(-m)+' minute'+(m===-1?'':'s')+'.';
@@ -5070,7 +5089,10 @@ function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Hh=cv.clien
 const ST=[ /* elevation, top, middle, horizon, glow */
  [-12,'#060818','#0E1433','#232A50',.05],[-7,'#0B1232','#232758','#5E4672',.25],[-4,'#141E4A','#4A3F78','#C8737A',.5],
  [-1.5,'#22346E','#8A5F92','#F59A78',.8],[1,'#36599A','#C98A9E','#FFBE8A',1],[4,'#4D7FC2','#E6A9A2','#FFD8A0',.95],[9,'#6FA3DD','#F2C7B4','#FFEBC2',.8]];
-function pal(e){let i=0;while(i<ST.length-2&&e>ST[i+1][0])i++;const a=ST[i],b=ST[i+1];const t=clamp((e-a[0])/(b[0]-a[0]),0,1);
+const SS=[ /* sunset: deeper reds and magenta, first stars sooner */
+ [-12,'#05061A','#120F33','#2A1F4A',.05],[-7,'#0D0E30','#33245A','#7A3B62',.28],[-4,'#18184A','#6A3A78','#D9605E',.55],
+ [-1.5,'#2A2A66','#A84E80','#FF7A4E',.85],[1,'#3A4C8E','#D66E82','#FF9A55',1],[4,'#4F74B8','#EC9A88','#FFC27A',.95],[9,'#6C9BD6','#F4BFA4','#FFE0AE',.8]];
+function pal(e){const ST_=SET?SS:ST;let i=0;while(i<ST_.length-2&&e>ST_[i+1][0])i++;const a=ST_[i],b=ST_[i+1];const t=clamp((e-a[0])/(b[0]-a[0]),0,1);
  return{top:mix(hex(a[1]),hex(b[1]),t),mid:mix(hex(a[2]),hex(b[2]),t),hor:mix(hex(a[3]),hex(b[3]),t),glow:lerp(a[4],b[4],t)}}
 function rnd(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 function seedOf(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
@@ -5087,7 +5109,7 @@ function draw(t,e){
  const g=c.createLinearGradient(0,0,0,hy);g.addColorStop(0,rgb(C.top));g.addColorStop(.62,rgb(C.mid));g.addColorStop(1,rgb(C.hor));c.fillStyle=g;c.fillRect(0,0,W,Hh);
  /* stars before dawn */
  const sa=clamp((-e-3)/6,0,1);if(sa>0){c.fillStyle='#fff';land.stars.forEach(s=>{c.globalAlpha=sa*(.35+.35*Math.sin(t/900+s[3]));c.beginPath();c.arc(s[0]*W,s[1]*hy,s[2],0,6.29);c.fill()});c.globalAlpha=1}
- const sx=W*(W>Hh?.62:.6)+px*8,sy=hy-e*Hh*.032,sr=Math.min(W,Hh)*.062;
+ const sx=W*(SET?(W>Hh?.4:.36):(W>Hh?.62:.6))+px*8,sy=hy-e*Hh*.032,sr=Math.min(W,Hh)*.062;
  /* glow over the horizon */
  const gr=c.createRadialGradient(sx,Math.max(sy,hy-sr),0,sx,hy,Math.max(W,Hh)*.75);
  gr.addColorStop(0,rgb(mix(C.hor,[255,240,205],.5),.9*C.glow));gr.addColorStop(.35,rgb(C.hor,.35*C.glow));gr.addColorStop(1,rgb(C.hor,0));
@@ -5103,7 +5125,7 @@ function draw(t,e){
  if(sy<hy+sr){const core=mix([255,138,80],[255,246,224],clamp((e+1)/7,0,1));
   const halo=c.createRadialGradient(sx,sy,sr*.6,sx,sy,sr*5);halo.addColorStop(0,'rgba(255,250,232,.95)');halo.addColorStop(.18,rgb(mix(core,[255,244,214],.5),.55));halo.addColorStop(.5,rgb(core,.18));halo.addColorStop(1,rgb(core,0));
   c.save();c.beginPath();c.rect(0,0,W,hy);c.clip();c.fillStyle=halo;c.fillRect(sx-sr*5,sy-sr*5,sr*10,sr*10);
-  const disc=c.createRadialGradient(sx,sy,0,sx,sy,sr);disc.addColorStop(0,'#FFFFFF');disc.addColorStop(.85,'#FFFCF2');disc.addColorStop(1,'#FFF1D2');
+  const disc=c.createRadialGradient(sx,sy,0,sx,sy,sr);if(SET){const w=clamp((e+1)/6,0,1);disc.addColorStop(0,'#FFF8E8');disc.addColorStop(.6,rgb(mix([255,196,120],[255,240,214],w)));disc.addColorStop(1,rgb(mix([255,120,64],[255,214,160],w)))}else{disc.addColorStop(0,'#FFFFFF');disc.addColorStop(.85,'#FFFCF2');disc.addColorStop(1,'#FFF1D2');}
   c.fillStyle=disc;c.beginPath();c.arc(sx,sy,sr,0,6.29);c.fill();c.restore()}
  const dark=[12,12,24];
  if(land.sea){
@@ -5137,7 +5159,14 @@ let tick=0;
 function start(){if(on)return;on=true;size();if(!list.length||Date.now()-pickedAt>15*6e4){build();show(idx,false)}else{draw(performance.now(),eNow());dot();text()}
  if(!reduce&&!raf)raf=requestAnimationFrame(loop);clearInterval(tick);tick=setInterval(()=>{text();if(reduce)draw(0,eNow())},15e3)}
 function stop(){on=false;clearInterval(tick);if(raf){cancelAnimationFrame(raf);raf=0}}
-$('srNext').addEventListener('click',()=>{if(!list.length)build();idx=(idx+1)%list.length;show(idx,true)});
+function btns(){$('srNext').classList.toggle('alt',SET);$('srNextSet').classList.toggle('alt',!SET)}
+function next(set){if(set!==SET){SET=set;build();btns();show(idx,true);return}if(!list.length)build();idx=(idx+1)%list.length;show(idx,true)}
+$('srNext').addEventListener('click',()=>next(false));
+$('srNextSet').addEventListener('click',()=>next(true));
+/* #sunset opens the same screen on a sunset */
+function hashSet(){if(location.hash==='#sunset'){if(!SET){SET=true;list=[];btns()}const b=$('t-sunrise');b&&b.click()}}
+addEventListener('hashchange',hashSet);hashSet();
+btns();
 $('sunrise').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;pxT=(e.clientX/innerWidth-.5)*2;pyT=(e.clientY/innerHeight-.5)*2});
 addEventListener('resize',()=>{if(on){size();draw(performance.now(),eNow());dot()}});
 new MutationObserver(()=>{$('sunrise').hidden?stop():start()}).observe($('sunrise'),{attributes:true,attributeFilter:['hidden']});
@@ -5220,7 +5249,7 @@ new MutationObserver(()=>{if(sk.hidden){reset()}else{skSize();kick()}}).observe(
 if(!sk.hidden)requestAnimationFrame(()=>{skSize();kick()});
 if(!$('shake').hidden||!$('sunrise').hidden){wasOn=true;requestAnimationFrame(hd)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)reset()});
-window.happySun={sunEl,riseNear,list:()=>list.map(x=>[x.p[0],new Date(x.r).toISOString()]),get cur(){return cur&&cur.p[0]}};
+window.happySun={sunEl,riseNear,eventNear,get set(){return SET},list:()=>list.map(x=>[x.p[0],new Date(x.r).toISOString()]),get cur(){return cur&&cur.p[0]}};
 })();
 </script>
 <!-- SUN END -->
@@ -5587,7 +5616,7 @@ const PIC=id=>ART[id]?artUri(id):IMG(P[id][1]);
 const P={
  news:['Feed','pup','Happy stories, laughs and real clips.'],
  slow:['Not behind','path','You are not late. Here is proof.'],
- sunrise:['Sunrise','sunrise','Watch the sun come up somewhere now.'],
+ sunrise:['Sky','sunset','Watch the sun rise or set somewhere right now.'],
  shake:['Shake it off','sunfl','60 seconds of dancing to this week\u2019s song.'],
  simple:['Make it simple','sky','Calm facts about a worry.'],
  feedfix:['Fix your feed','poppy','Make your phone show better things.'],
