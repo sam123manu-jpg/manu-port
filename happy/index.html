@@ -1083,7 +1083,7 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
  <svg class="sr-arc" id="srArc" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 68 Q500 -40 1020 68"/></svg>
  <i class="sr-dot" id="srDot" aria-hidden="true"></i>
  <div class="sr-txt" id="srTxt" aria-live="polite">
-  <p class="sr-place" id="srPlace">Finding the sunrise</p>
+  <p class="sr-place" id="srPlace">Finding the sun</p>
   <h2 class="sr-line" id="srLine">Somewhere</h2>
   <p class="sr-sub" id="srSub">the sun is rising.</p>
  </div>
@@ -2157,7 +2157,7 @@ function mood(b){
  if(w==='in'){store.set('moodIn',{v,d:today()});const r=$('mresIn');
   r.innerHTML=`${esc(['Thanks for telling us. Let\'s make it lighter.','Okay. Let\'s find some good things.','Nice. Let\'s make it a good day.','Great. Let\'s keep it going.','Love that. Let\'s add more sunshine.'][v-1])} <span class="nx">Taking you in ↓</span>`;
   r.classList.remove('on');void r.offsetWidth;r.classList.add('on');
-  clearTimeout(mood.t);mood.t=setTimeout(()=>{if(active===0)go(1)},1700);return}
+  clearTimeout(mood.t);if(v<=2&&window.fixGentle){window.fixGentle(r);return}mood.t=setTimeout(()=>{if(active===0)go(1)},1700);return}
  const mi=store.get('moodIn',null),inV=mi&&mi.d===today()?mi.v:null,res=$('moodRes');
  if(inV==null)res.textContent=`You feel ${MOODS[v-1].toLowerCase()}. Thanks for telling us.`;
  else if(v>inV)res.textContent=`You came in ${MOODS[inV-1].toLowerCase()} and leave ${MOODS[v-1].toLowerCase()}. Lighter.`;
@@ -3164,7 +3164,7 @@ if(logo){
  const place=(el,p)=>{el.setAttribute('cx',(p*HW).toFixed(1));el.setAttribute('cy',arcY(p).toFixed(1))};
  let state={};
  function compute(){const now=new Date(),{next,prev}=times(now),fresh=now>=ED&&now-ED<15*36e5,p=Math.min(1,(now-prev)/(next-prev));let di=(now.getDay()+1)%7;if(now.getDay()===6&&now<next&&!fresh)di=7;return{now,next,prev,fresh,p,di}}
- function tickMini(){state=compute();const {p,di,fresh,next,now}=state;const x=p*66,y=15-3.4-p*9;sun.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+ function tickMini(){state=compute();const {p,di,fresh,next,now,prev}=state;if(prev>ED&&now-prev>6*36e5){btn.hidden=true;strip.hidden=true;return}btn.hidden=false;const x=p*66,y=15-3.4-p*9;sun.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
   btn.querySelectorAll('.tk').forEach(t=>t.classList.toggle('now',+t.dataset.i===di));
   const t=split(next-now);sv.textContent=fresh?'edition out':(t.d>0?`Sat · ${t.d}d ${t.h}h`:`Sat · ${t.h}h ${t.m}m`);
   btn.setAttribute('aria-label',fresh?'New weekly edition is out. Open countdown to the next one':`Updated weekly. Next edition Saturday 9 AM, in ${t.d} days ${t.h} hours. Open countdown`);
@@ -3419,7 +3419,7 @@ function tipMsg(html,act){tip.innerHTML=html;tip.hidden=false;clearTimeout(tipT)
 function hideTip(){tip.hidden=true}
 // mood check suggests a sound, never plays by itself
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-mood="in"]');if(!b||mode!=='off')return;
+ const b=e.target.closest('[data-mood="in"]');if(!b||mode!=='off'||(+b.dataset.v<=2&&window.fixGentle))return;
  const v=+b.dataset.v,k=v<=2?'nature':v>=4?'energy':'calm';
  setTimeout(()=>tipMsg(`<span>${v<=2?'Something gentle?':v>=4?'Keep the good mood going?':'A little background music?'}</span><button type="button" data-play>Play ${TR[k].n}</button><button type="button" class="x" aria-label="No thanks">×</button>`,k),900);
 });
@@ -3718,12 +3718,15 @@ const D={
  onestep:{n:'One step',h:'One tiny action. Done in under a minute.',p:'sunfl'},
  calm:{n:'First Light',h:'A 3-minute breathing game. Sound on.',p:'sunrise'},
  slow:{n:'Not behind',h:'You are not late. Here is proof.',p:'path'},
- habits:{n:'Habits',h:'Build one small habit, slowly.',p:'leaves'}
+ habits:{n:'Habits',h:'Build one small habit, slowly.',p:'leaves'},
+ shake:{n:'Shake it off',h:'60 seconds of this week\'s song.',p:'sunfl'},
+ read:{n:'Read',h:'A happy book for the time you have.',p:'park'},
+ sunrise:{n:'Sky',h:'Watch the sun rise somewhere right now.',p:'sunrise'}
 };
 const DOORS=[
  {w:'I feel',c:'#E6396B',o:[['behind','slow'],['worried by news','simple'],["like it's too much",'calm'],['stuck on my phone','feedfix'],['bored','news'],['pretty good','habits']]},
- {w:'I have',c:'#1E88E5',o:[['a minute','onestep'],['three minutes','calm'],['five minutes','slow'],['ten minutes','news'],['fifteen minutes','simple'],['all evening','movies']]},
- {w:'I want to',c:'#228B44',o:[['laugh','news'],['understand a worry','simple'],['watch something','movies'],['breathe','calm'],['do one small thing','onestep'],['slow down','slow']]}
+ {w:'I have',c:'#1E88E5',o:[['a minute','shake'],['three minutes','calm'],['five minutes','slow'],['ten minutes','news'],['fifteen minutes','simple'],['all evening','read']]},
+ {w:'I want to',c:'#228B44',o:[['laugh','news'],['understand a worry','simple'],['watch something','movies'],['breathe','calm'],['do one small thing','onestep'],['see the sun rise','sunrise']]}
 ];
 /* ---------- Landing ---------- */
 const ld=$('ld');
@@ -5965,6 +5968,45 @@ if(localStorage.getItem(TOK)){var go=function(){loadSb().then(function(){return 
 })();
 </script>
 <!-- KEP END -->
+<!-- FIX20 START: whole-platform fix pass (20 Dec 2026, thread "Audit the whole platform with Neon"). Feed Heavy/Low offers gentler places, no second mood question right after Home, one quiet next step at some section ends. Source: happy-web/extras/fix20/ (fix20.html + patch.py, idempotent). Prefix fx-. -->
+<style id="fixCss">
+html.fx-nomood #news .stack>.mood{display:none}
+.fx-g{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.fx-g button{border:0;border-radius:999px;padding:13px 18px;font:650 15px/1 var(--ft),system-ui,sans-serif;background:#FFFCF6;color:#18181B;cursor:pointer}
+.fx-g button.fx-k{background:rgba(255,255,255,.14);color:inherit}
+.fx-next{display:flex;flex-direction:column;align-items:center;gap:2px;padding:40px 20px 0;text-align:center}
+.fx-next small{font:650 12px/1.2 var(--ft),system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
+@media (max-width:600px){html .snd-tip{bottom:calc(var(--mb-off,0px) + 74px)!important}}
+.fx-next button{border:0;background:none;color:inherit;font:700 18px/1.3 var(--ft),system-ui,sans-serif;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;padding:12px 8px;cursor:pointer}
+</style>
+<script id="fixJs">
+(()=>{
+const $=i=>document.getElementById(i),R=document.documentElement;
+/* 1. Feed: Heavy or Low offers something gentler first (called from the mood check) */
+window.fixGentle=r=>{
+ r.innerHTML='Thanks for telling us. Want something gentler first?<div class="fx-g"><button type="button" data-fx="calm">Breathe with Ember</button><button type="button" data-fx="slow">You\u2019re not behind</button><button type="button" class="fx-k" data-fx="feed">Keep scrolling \u2193</button></div>';
+ r.classList.remove('on');void r.offsetWidth;r.classList.add('on');
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const w=b.dataset.fx;
+ if(w==='calm'){if(window.firstLight)window.firstLight.open();else location.hash='slow'}
+ else if(w==='slow')location.hash='slow';
+ else if(window.happyFeed)window.happyFeed.go(1);
+});
+/* sound tip: never left behind on another screen */
+addEventListener('hashchange',()=>{const t=$('sndTip');if(t)t.hidden=true});
+/* 2. no second "how do you feel" right after a Home choice */
+document.addEventListener('click',e=>{if(e.target.closest('#ld [data-go],#hnvIdk [data-to]'))R.classList.add('fx-nomood')},true);
+/* 3. one quiet next step at the end of some sections (above Back to top) */
+const NEXT={simple:['Worry came from your feed?','Fix your feed','feedfix'],feedfix:['Now fill it with good things','Open the Feed','news'],onestep:['Want it to stick?','Make it a habit','habits']};
+function add(){for(const id in NEXT){const s=$(id);if(!s||s.querySelector('.fx-next'))continue;const [k,t,to]=NEXT[id];
+ const d=document.createElement('div');d.className='fx-next';d.innerHTML=`<small>${k}</small><button type="button" data-fxto="${to}">${t} \u2192</button>`;
+ const top=s.querySelector('.hnv-top');if(top&&top.parentNode)top.parentNode.insertBefore(d,top);else (s.querySelector('.sk-in,.sh-in')||s).appendChild(d)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fxto]');if(b)location.hash=b.dataset.fxto});
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(add,0));else setTimeout(add,0);
+addEventListener('load',()=>setTimeout(add,300));
+})();
+</script>
+<!-- FIX20 END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
