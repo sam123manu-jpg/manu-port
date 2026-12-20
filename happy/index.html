@@ -5806,6 +5806,10 @@ addEventListener('resize',band);all();setTimeout(all,600);
 .kep-pri{border:0;border-radius:999px;background:#18181B;color:#FFFCF6;font-weight:700;font-size:15.5px;line-height:1;font-family:inherit;padding:14px 20px;min-height:48px;cursor:pointer}
 .kep-pri[disabled]{opacity:.55;cursor:default}
 .kep-sec{border:0;border-radius:999px;background:#FFFCF6;color:#18181B;font-weight:700;font-size:14.5px;line-height:1;font-family:inherit;padding:12px 16px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(24,24,27,.14)}
+.kep-fgt{justify-self:start;text-align:left;font-weight:600;font-size:13.5px;color:rgba(24,24,27,.7)}
+.kep-fp{margin:0;font-size:14.5px;line-height:1.4;color:#18181B}
+.kep-fp2{font-size:13px;color:rgba(24,24,27,.6)}
+.kep-pwl{justify-content:flex-end}
 .kep-msg{margin:0;font-size:13.5px;color:#B4441F;min-height:0}
 .kep-msg:empty{display:none}
 .kep-pk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(24,24,27,.08)}
@@ -5831,6 +5835,7 @@ addEventListener('resize',band);all();setTimeout(all,600);
 (function(){
 'use strict';
 var SB_URL='https://wjkqnuhoptscpxlwirwf.supabase.co',SB_KEY='sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',SB_JS='vendor/supabase-2.120.1.js';
+var EMAIL_RESET=true,RESET_URL='https://manupratap.com/happy/reset/',pwOpen=false;
 var LS='happy-kept',DEL='happy-kept-del',SEEN='happy-kept-seen',PKF='happy-kept-pk',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token';
 var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>';
 var KIND={story:'Story',clip:'Clip',joke:'Laugh',smart:'Quiz',gold:'Golden card',num:'Big number',simple:'Make it simple'};
@@ -5938,10 +5943,11 @@ var mode='in',formOpen=false,busy=false;
 function maskEmail(m){m=String(m||'');var p=m.split('@');return p.length<2?m:(p[0].slice(0,2)+'\u2026@'+p[1])}
 function paintAcc(){var A=document.getElementById('kepAcc');if(!A)return;
  if(user){var pk=window.PublicKeyCredential&&!rd(PKF,0);
-  A.innerHTML='<div class="ln"><span>Synced on every device as <b>'+esc(maskEmail(user.email))+'</b></span><button type="button" class="kep-lk" data-a="out">Sign out</button></div>'+(pk?'<div class="kep-pk"><span>'+(isApple?'Sign in next time with Face ID.':'Sign in next time with a passkey.')+'</span><button type="button" class="kep-sec" data-a="pk">Turn on</button></div>':'')+'<p class="kep-msg" id="kepMsg"></p>';return}
+  A.innerHTML='<div class="ln"><span>Synced on every device as <b>'+esc(maskEmail(user.email))+'</b></span><button type="button" class="kep-lk" data-a="out">Sign out</button></div>'+(pk?'<div class="kep-pk"><span>'+(isApple?'Sign in next time with Face ID.':'Sign in next time with a passkey.')+'</span><button type="button" class="kep-sec" data-a="pk">Turn on</button></div>':'')+(pwOpen?'<form id="kepPw" novalidate><input type="email" name="email" autocomplete="username" value="'+esc(user.email||'')+'" hidden><label>New password<input type="password" name="password" autocomplete="new-password" minlength="6" required></label><div class="row2"><button class="kep-pri" type="submit">Save password</button><button type="button" class="kep-lk" data-a="pwx">Cancel</button></div></form>':'<div class="ln kep-pwl"><span></span><button type="button" class="kep-lk" data-a="pw">Change password</button></div>')+'<p class="kep-msg" id="kepMsg"></p>';return}
  if(!formOpen){A.innerHTML='<div class="ln"><span>Kept on this phone only.</span><button type="button" class="kep-lk" data-a="form">Keep on all your devices</button></div>';return}
+ if(mode==='fp'){A.innerHTML='<form id="kepF" novalidate data-fp="1"><p class="kep-fp">'+(EMAIL_RESET?'Type your email. We\u2019ll send a link to set a new password.':'No problem.')+'</p>'+(EMAIL_RESET?'<label>Email<input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>':'')+'<p class="kep-msg" id="kepMsg"></p><div class="row2">'+(EMAIL_RESET?'<button class="kep-pri" type="submit">Send reset link</button>':'')+'<button type="button" class="kep-lk" data-a="back">Back to sign in</button></div>'+(window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before? Sign in with it, then change your password.</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'<p class="kep-fp kep-fp2">'+(EMAIL_RESET?'No email? ':'')+'Ask Manu to reset it for you.</p></form>';return}
  var neu=mode==='up';
- A.innerHTML='<form id="kepF" novalidate><label>Email<input type="email" name="email" autocomplete="username webauthn" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>Password<input type="password" name="password" autocomplete="'+(neu?'new-password':'current-password')+'" minlength="6" required></label><p class="kep-msg" id="kepMsg"></p><div class="row2"><button class="kep-pri" type="submit">'+(neu?'Create account':'Sign in')+'</button><button type="button" class="kep-lk" data-a="mode">'+(neu?'Have an account? Sign in':'New here? Create account')+'</button></div>'+(!neu&&window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before?</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'</form>'}
+ A.innerHTML='<form id="kepF" novalidate><label>Email<input type="email" name="email" autocomplete="username webauthn" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>Password<input type="password" name="password" autocomplete="'+(neu?'new-password':'current-password')+'" minlength="6" required></label><p class="kep-msg" id="kepMsg"></p><div class="row2"><button class="kep-pri" type="submit">'+(neu?'Create account':'Sign in')+'</button><button type="button" class="kep-lk" data-a="mode">'+(neu?'Have an account? Sign in':'New here? Create account')+'</button></div>'+(!neu?'<button type="button" class="kep-lk kep-fgt" data-a="forgot">Forgot password?</button>':'')+(!neu&&window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before?</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'</form>'}
 function msg(t){var m=document.getElementById('kepMsg');if(m)m.textContent=t||''}
 function errText(e){var c=e&&(e.code||'')||'',s=String(e&&e.message||'');
  if(c==='invalid_credentials'||/invalid login/i.test(s))return 'That email and password don\u2019t match.';
@@ -5954,11 +5960,18 @@ function afterIn(){formOpen=false;mode='in';paintAcc();return sync()}
 document.getElementById('kepAcc').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||busy)return;var a=b.dataset.a;
  if(a==='form'){formOpen=true;paintAcc();loadSb().catch(function(){});var i=document.querySelector('#kepF input');if(i)i.focus();return}
  if(a==='mode'){var em=(document.querySelector('#kepF [name=email]')||{}).value||'';mode=mode==='in'?'up':'in';paintAcc();var f=document.querySelector('#kepF [name=email]');if(f){f.value=em;(em?document.querySelector('#kepF [name=password]'):f).focus()}return}
+ if(a==='forgot'||a==='back'){var em2=(document.querySelector('#kepF [name=email]')||{}).value||'';mode=a==='forgot'?'fp':'in';paintAcc();var f2=document.querySelector('#kepF [name=email]');if(f2){f2.value=em2;f2.focus()}return}
+ if(a==='pw'||a==='pwx'){pwOpen=a==='pw';paintAcc();var p2=document.querySelector('#kepPw [name=password]');if(p2)p2.focus();return}
  if(a==='out'){loadSb().then(function(){return sb.auth.signOut()}).then(function(){user=null;paintAcc()});return}
  if(a==='pk'){busy=true;loadSb().then(function(){return sb.auth.registerPasskey()}).then(function(r){busy=false;if(r.error)throw r.error;wr(PKF,1);paintAcc()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('Couldn\u2019t turn it on here. You can still use your password.')});return}
  if(a==='pkin'){busy=true;loadSb().then(function(){return sb.auth.signInWithPasskey()}).then(function(r){busy=false;if(r.error)throw r.error;user=r.data.user;wr(PKF,1);return afterIn()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('No passkey found here. Use your email and password.')})}
 });
-document.getElementById('kepAcc').addEventListener('submit',function(e){e.preventDefault();if(busy)return;var f=e.target,em=f.email.value.trim(),pw=f.password.value,btn=f.querySelector('.kep-pri');
+document.getElementById('kepAcc').addEventListener('submit',function(e){e.preventDefault();if(busy)return;var f=e.target,btn=f.querySelector('.kep-pri');
+ if(f.id==='kepPw'){var np=f.password.value;if(np.length<6){msg('Use at least 6 characters for the password.');f.password.focus();return}busy=true;btn.disabled=true;msg('');
+  loadSb().then(function(){return sb.auth.updateUser({password:np})}).then(function(r){busy=false;if(r.error)throw r.error;pwOpen=false;paintAcc();var m=document.getElementById('kepMsg');if(m){m.style.color='#18181B';m.textContent='Password changed.'}}).catch(function(err){busy=false;btn.disabled=false;var c=err&&err.code||'';msg(c==='same_password'?'That\u2019s your current password. Pick a new one.':errText(err))});return}
+ if(f.dataset.fp){var fe=f.email.value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe)){msg('Check the email address.');f.email.focus();return}busy=true;btn.disabled=true;msg('');
+  loadSb().then(function(){return sb.auth.resetPasswordForEmail(fe,{redirectTo:RESET_URL})}).then(function(r){busy=false;btn.disabled=false;if(r.error)throw r.error;var m=document.getElementById('kepMsg');m.style.color='#18181B';m.textContent='If that email has a box here, a link is on its way. Check your inbox and spam.';btn.textContent='Send again'}).catch(function(err){busy=false;btn.disabled=false;msg(errText(err))});return}
+ var em=f.email.value.trim(),pw=f.password.value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg('Check the email address.');f.email.focus();return}
  if(pw.length<6){msg('Use at least 6 characters for the password.');f.password.focus();return}
  busy=true;btn.disabled=true;msg('');

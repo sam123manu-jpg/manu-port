@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set a new password · happy</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FBF3E6%22/%3E%3Cpath d=%22M14 42a18 18 0 0 1 36 0z%22 fill=%22%23FF9A3D%22/%3E%3Crect x=%2210%22 y=%2245%22 width=%2244%22 height=%225%22 rx=%222.5%22 fill=%22%23261815%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFCF6;--sand:#F4EFE6;--ink:#18181B;--mute:#6B6460}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);min-height:100svh;background:var(--paper);
+ padding:max(18px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:420px}
+.logo{display:inline-flex;align-items:flex-end;gap:9px;font-weight:800;font-size:25px;line-height:1;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+.logo i{width:20px;height:10px;border-radius:20px 20px 0 0;background:linear-gradient(180deg,#ffd27a,#ff8a3d);position:relative;margin-bottom:6px}
+.logo i::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-3px;height:1.5px;background:var(--ink);opacity:.85}
+.card{margin-top:40px;background:var(--sand);border-radius:24px;padding:26px 22px}
+h1{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+p{margin-top:10px;font-size:16px;line-height:1.45;color:var(--mute)}
+form{display:grid;gap:12px;margin-top:20px}
+label{display:grid;gap:6px;font-size:13.5px;font-weight:650;color:rgba(24,24,27,.7)}
+input{font:500 16px/1.2 inherit;font-family:inherit;padding:14px;border-radius:12px;border:1.5px solid rgba(24,24,27,.14);background:var(--paper);color:var(--ink);width:100%}
+input:focus{outline:none;border-color:var(--ink)}
+.pri{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;line-height:1;font-family:inherit;padding:15px 22px;min-height:50px;cursor:pointer;text-decoration:none}
+.pri:disabled{opacity:.5}
+.msg{font-size:14px;color:#B4441F;margin:0}
+.msg:empty{display:none}
+.done .pri{margin-top:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <a class="logo" href="../"><i></i>happy</a>
+ <div class="card" id="wait"><h1>One moment…</h1></div>
+ <div class="card" id="set" hidden>
+  <h1>Set a new password</h1>
+  <p id="who"></p>
+  <form id="f" novalidate>
+   <input type="email" name="email" autocomplete="username" hidden>
+   <label>New password<input type="password" name="password" autocomplete="new-password" minlength="6" required></label>
+   <p class="msg" id="msg"></p>
+   <button class="pri" type="submit">Save password</button>
+  </form>
+ </div>
+ <div class="card done" id="ok" hidden>
+  <h1>All set.</h1>
+  <p>Your new password works now. If you use happy from your Home Screen, sign in there with it too.</p>
+  <a class="pri" href="../?kept=1">Back to your Kept</a>
+ </div>
+ <div class="card done" id="bad" hidden>
+  <h1>This link has run out.</h1>
+  <p>Reset links work once, for one hour. Ask for a new one: open Kept, tap Keep on all your devices, then Forgot password.</p>
+  <a class="pri" href="../?kept=1">Open Kept</a>
+ </div>
+</div>
+<script src="../vendor/supabase-2.120.1.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function show(id){['wait','set','ok','bad'].forEach(function(k){$(k).hidden=k!==id})}
+var hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);
+var linkErr=hash.get('error')||query.get('error');
+var sb;try{sb=window.supabase.createClient('https://wjkqnuhoptscpxlwirwf.supabase.co','sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}})}catch(e){show('bad');return}
+var shown=false;
+function ready(user){if(shown)return;shown=true;history.replaceState(null,'',location.pathname);
+ $('f').email.value=user&&user.email||'';$('who').textContent=user&&user.email?'For '+user.email+'.':'';show('set');$('f').password.focus()}
+sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'&&ses)ready(ses.user)});
+if(linkErr){history.replaceState(null,'',location.pathname);show('bad')}
+else setTimeout(function(){if(shown)return;
+ sb.auth.getSession().then(function(r){var ses=r.data&&r.data.session;
+  /* opened from the reset email: the link carried type=recovery */
+  if(ses&&hash.get('type')==='recovery')ready(ses.user);else if(!shown){history.replaceState(null,'',location.pathname);show('bad')}})},900);
+$('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,pw=f.password.value,b=f.querySelector('.pri'),m=$('msg');
+ if(pw.length<6){m.textContent='Use at least 6 characters.';f.password.focus();return}
+ b.disabled=true;m.textContent='';
+ sb.auth.updateUser({password:pw}).then(function(r){b.disabled=false;if(r.error)throw r.error;show('ok')})
+ .catch(function(err){b.disabled=false;var c=err&&err.code||'';
+  m.textContent=c==='same_password'?'That\u2019s your old password. Pick a new one.':c==='weak_password'?'Use at least 6 characters.':/fetch|network/i.test(String(err&&err.message))?'No connection. Try again when you\u2019re online.':'That didn\u2019t work. Ask for a new link in Kept.'})});
+})();
+</script>
+</body>
+</html>
