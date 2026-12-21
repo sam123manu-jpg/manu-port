@@ -3837,7 +3837,7 @@ function route(id){
  if(id==='news'&&window.happyFeed)window.happyFeed.feed.scrollTop=0;
  if(location.hash!=='#'+id)location.hash=id;
 }
-function go(id){ld.classList.add('ld-go-out');setTimeout(()=>{close();route(id)},reduce?0:240)}
+function go(id){if(document.documentElement.classList.contains('fel-vt')){close();route(id);return}ld.classList.add('ld-go-out');setTimeout(()=>{close();route(id)},reduce?0:240)}
 $('ldSkip').addEventListener('click',()=>go('news'));
 $('ldSur').addEventListener('click',()=>{const ids=Object.keys(D).filter(k=>k!=='calm'||window.firstLight);go(ids[Math.floor(Math.random()*ids.length)])});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!ld.hidden&&!ld.classList.contains('ld-out'))go(location.hash&&location.hash!=='#home'?location.hash.slice(1):'news')});
@@ -4326,7 +4326,7 @@ let t0=null;
 function hScroller(el,stop){for(let n=el;n&&n!==stop;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return true}}return false}
 document.addEventListener('touchstart',e=>{t0=null;if(!mq.matches||row.hidden||e.touches.length>1||R.classList.contains('ld-open')||R.classList.contains('fl-open'))return;const t=e.target;const cur=visible(),panel=$(cur);if(!panel||!panel.contains(t))return;if(t.closest('input,textarea,select,[contenteditable],iframe,dialog,.hb-hold,.hold,[data-noswipe]')||hScroller(t,panel))return;t0={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),cur}},{passive:true});
 document.addEventListener('touchend',e=>{if(!t0)return;const c=e.changedTouches[0],dx=c.clientX-t0.x,dy=c.clientY-t0.y,dt=Date.now()-t0.t;const s=t0;t0=null;if(dt>700||Math.abs(dx)<64||Math.abs(dx)<Math.abs(dy)*1.7)return;const sp=spaceOf(s.cur);if(!sp)return;const ids=sp.secs.map(([x])=>x).filter(x=>$(x));const i=ids.indexOf(s.cur)+(dx<0?1:-1);if(i<0||i>=ids.length)return;go(ids[i],dx<0?1:-1)},{passive:true});
-sync();
+sync();window.happySpacesSync=sync;
 
 /* ================= habits ================= */
 const sec=$('habits');if(!sec)return;
@@ -4915,12 +4915,12 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
  const WATCH='[role=tabpanel],.hb-step,.hb-main,.hb-setup,#m2Ans';
  const stay=el=>{const p=getComputedStyle(el).position;return p==='fixed'||p==='sticky'};
  function reveal(el){
-  if(el.id==='ld'||el.offsetHeight<120)return;
+  if(el.id==='ld'||el.offsetHeight<120||document.documentElement.classList.contains('fel-vt'))return;
   const rm=RM.matches;
-  el.animate([{opacity:0},{opacity:1}],{duration:rm?180:300,easing:E});
+  el.animate([{opacity:.3},{opacity:1}],{duration:rm?180:220,easing:E});
   if(rm)return;
   const kids=[...el.children].filter(k=>k.offsetHeight>0&&!stay(k)&&k.tagName!=='SCRIPT'&&k.tagName!=='STYLE').slice(0,5);
-  kids.forEach((k,i)=>k.animate([{translate:'0 14px',opacity:0},{translate:'0 0',opacity:1}],{duration:420,delay:i*45,easing:E,fill:'backwards'}));
+  kids.forEach((k,i)=>k.animate([{translate:'0 14px',opacity:0},{translate:'0 0',opacity:1}],{duration:280,delay:i*22,easing:E,fill:'backwards'}));
  }
  new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(m.oldValue!==null&&!el.hidden&&el.matches&&el.matches(WATCH))reveal(el)}})
   .observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true});
@@ -4934,7 +4934,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
  const panels=()=>[...document.querySelectorAll('[role=tabpanel]')];
  const shown=()=>panels().filter(p=>!p.hidden).map(p=>p.id).join();
  addEventListener('click',e=>{
-  if(replay||!e.isTrusted||!document.startViewTransition||RM.matches)return;
+  if(window.happyFeel||replay||!e.isTrusted||!document.startViewTransition||RM.matches)return;
   const el=e.target.closest&&e.target.closest(NAV);
   if(!el||el.disabled||el.closest('#ld')||el.getAttribute('aria-selected')==='true'||el.getAttribute('aria-current')==='true')return;
   if(vtBusy)return;
@@ -4973,7 +4973,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
  let cur=null;
  const up=()=>{if(cur){const c=cur;cur=null;setTimeout(()=>c.classList.remove('lap-press'),60)}};
  addEventListener('pointerdown',e=>{
-  if(e.button)return;
+  if(window.happyFeel||e.button)return;
   const el=e.target.closest&&e.target.closest(TAP);
   if(!el||el.disabled||el.getAttribute('aria-disabled')==='true'||hasOwn(el))return;
   prep(el);cur=el;el.classList.add('lap-press');
@@ -8750,6 +8750,197 @@ const c=document.getElementById('skCv');if(c&&!document.querySelector('.vsp-cl')
 })();
 </script>
 <!-- VSP END -->
+<!-- FEL START: how taps and screen changes feel (21 Dec 2026). One press for every button, one transition for every screen, sheets that close the way they opened. Replaces the press + tab parts of LAP (they stand down when window.happyFeel exists). Source: happy-web/extras/feel/ (fel.html, splice.py). -->
+<style id="felCss">
+/* ---- 1 Press: a soft warm light where the finger lands ---- */
+.fel-glow{position:absolute;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict;background:radial-gradient(circle var(--gr) at var(--gx) var(--gy),rgba(255,190,96,.5),rgba(255,176,84,.18) 46%,rgba(255,176,84,0) 72%)}
+
+/* ---- 2 Screen change: one move for every tab. Header, section row and Ember stay put; only the page moves ---- */
+html.fel-vt:not(.fel-tile) .top{view-transition-name:fel-top}
+html.fel-vt:not(.ld-open):not(.fel-tile) .sp-row:not([hidden]){view-transition-name:fel-row}
+html.fel-vt:not(.ld-open):not(.fel-tile) .sp-row:not([hidden]) [aria-current=true]{view-transition-name:fel-seg}
+html.fel-vt:not(.fel-tile) .fel-sun{view-transition-name:fel-sun}
+html.fel-vt #embCv{view-transition-name:fel-emb}
+html.fel-vt.phn-doc:not(.fel-tile) .tabs{view-transition-name:fel-tabs}
+html.fel-vt.phn-doc:not(.fel-tile):not(.ld-open) .fl-btn.m{view-transition-name:fel-br}
+html.fel-vt.phn-doc:not(.fel-tile):not(.ld-open) .hnv-vibe{view-transition-name:fel-mu}
+html.fel-vt .tabs button::after{opacity:0!important;transition:none!important}
+html.fel-vt .sp-in-r,html.fel-vt .sp-in-l{animation:none!important}
+html.fel-vt #ld.ld-out{display:none!important}
+.fel-sun{position:absolute;left:0;top:0;width:14px;height:7px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,#ffd27a,#ff8a3d);pointer-events:none;visibility:hidden}
+html.fel-vt .fel-sun{visibility:visible}
+html.fel-vt::view-transition{pointer-events:none;background:var(--fel-bg,transparent)}
+html.fel-vt::view-transition-group(*){animation-duration:.3s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+html.fel-vt::view-transition-group(fel-sun){animation-duration:.42s;z-index:3}
+html.fel-vt::view-transition-group(fel-top),html.fel-vt::view-transition-group(fel-tabs),html.fel-vt::view-transition-group(fel-row),html.fel-vt::view-transition-group(fel-br),html.fel-vt::view-transition-group(fel-mu){z-index:2}
+html.fel-vt::view-transition-group(fel-seg){z-index:3}
+html.fel-vt::view-transition-group(fel-emb){z-index:4}
+html.fel-vt::view-transition-old(*),html.fel-vt::view-transition-new(*){animation-duration:.15s}
+html.fel-vt::view-transition-old(fel-emb){display:none}
+html.fel-vt::view-transition-new(fel-emb){animation:none}
+html.fel-vt::view-transition-old(root){animation:felOut .11s cubic-bezier(.4,0,1,1) both}
+html.fel-vt::view-transition-new(root){animation:felIn .3s .05s cubic-bezier(.22,1,.36,1) both}
+@keyframes felOut{to{opacity:0;transform:translateX(calc(var(--fel-d,0)*-14px))}}
+@keyframes felIn{from{opacity:0;transform:translateX(calc(var(--fel-d,0)*26px))}}
+/* Home tile: the tile itself opens into the screen, and closes back into the tile */
+html.fel-vt.fel-tile::view-transition{background:none}
+html.fel-vt.fel-tile::view-transition-old(root),html.fel-vt.fel-tile::view-transition-new(root){animation:none}
+html.fel-vt.fel-back::view-transition-old(root){z-index:1}
+
+/* small changes inside a screen: a quick clean blend, nothing slides */
+html.fel-vt.fel-soft::view-transition{background:none}
+html.fel-vt.fel-soft::view-transition-old(root),html.fel-vt.fel-soft::view-transition-new(root){animation-name:-ua-view-transition-fade-out;animation-duration:.2s;animation-delay:0s}
+html.fel-vt.fel-soft::view-transition-new(root){animation-name:-ua-view-transition-fade-in}
+
+/* ---- 3 Nothing pushes the page sideways on a phone ---- */
+@media (max-width:820px){html.phn-doc body{overflow-x:clip}}
+
+/* ---- 4 Sheets leave the way they came ---- */
+.kep-sh{transition:visibility 0s .26s}
+.kep-sh.on{transition-delay:0s}
+.kep-sh:not(.on) .kep-pan{transition-duration:.26s;transition-timing-function:cubic-bezier(.4,0,.7,.2)}
+.kep-sh:not(.on) .dim{transition-duration:.24s}
+.kep-sh:not(.on){pointer-events:none}
+html.phn-doc .hnv-sheet:not(.on){transition:display .26s allow-discrete;pointer-events:none}
+.snd-sheet{transition:translate .26s cubic-bezier(.4,0,.7,.2),opacity .2s,display .26s allow-discrete,transform .32s cubic-bezier(.2,.8,.2,1)!important}
+.snd-sheet[hidden]{translate:0 24px;opacity:0;pointer-events:none;animation:none!important}
+@media (max-width:820px){.snd-sheet[hidden]{translate:0 104%;opacity:1}}
+.snd-sheet .hd{gap:14px}
+.snd-sheet .hd [data-off]{margin-left:auto}
+.fel-x{flex:none;width:40px;height:40px;margin:-8px -6px -8px 0;border:0!important;border-radius:50%!important;background:rgba(24,24,27,.08)!important;color:inherit;font:500 22px/1 system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;padding:0!important;text-decoration:none!important}
+/* trailer: grows out of the poster you tapped */
+#wPl{transition:opacity .2s,display .2s allow-discrete,overlay .2s allow-discrete}
+#wPl:not([open]){opacity:0}
+#wPl::backdrop{transition:opacity .24s,display .24s allow-discrete,overlay .24s allow-discrete}
+#wPl:not([open])::backdrop{opacity:0}
+@starting-style{#wPl[open]::backdrop{opacity:0}}
+/* reader: the book page stays until the reader has covered it (it used to flash the shelf) */
+html.rd-on .bk-open{transition:visibility 0s .56s}
+
+/* ---- 5 One button shape, and back buttons where the thumb looks for them ---- */
+.sq:not(.x),.lb-t button,.hnv-top button,.lb-endb>button,.lb-go,#lbSend,#lbNext{border-radius:999px!important}
+#hbStep2{display:flex;flex-direction:column}
+#hbStep2[hidden]{display:none}
+#hbStep2 .hb-back{order:-1;align-self:flex-start;margin:0 0 10px!important}
+@media (min-width:821px){#hbWhen{margin-left:auto!important;margin-right:auto!important}}
+.wx-more,.fru-lnk{position:relative}
+.wx-more::after,.fru-lnk::after{content:"";position:absolute;inset:-9px -8px}
+.hnv-vibe::after{content:"";position:absolute;inset:-6px -2px}
+@media (prefers-reduced-motion:reduce){.kep-sh,.kep-sh *,.snd-sheet,#wPl,#wPl::backdrop,html.rd-on .bk-open{transition:none!important}}
+</style>
+<script id="felJs">
+(()=>{
+const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)'),$=i=>document.getElementById(i);
+const OUT='cubic-bezier(.22,1,.36,1)';
+let SPR='linear(0,.32 12%,.86 28%,1.04 42%,1.055 50%,1.01 68%,.996 80%,1)';
+try{document.createElement('i').animate([{opacity:0},{opacity:1}],{easing:SPR,duration:1})}catch(e){SPR='cubic-bezier(.34,1.4,.64,1)'}
+
+/* ================= 1 Press ================= */
+const TAP='button,a[href],[role=button],[role=tab],summary,label[for],.ld-t,.wmini,.m4-p,.tk,.mc,.rc,.post';
+const OWN='#embHit,.hold,.hb-hold,.bk-sp,.pc-main,.fru-hb,.fru-sun,.jar-glass';           /* these have a press of their own */
+/* drop the 20-odd different ":active" shrinks, so every button presses the same way */
+function unify(){const walk=rs=>{for(const r of rs){if(r.cssRules&&!r.selectorText){walk(r.cssRules);continue}const s=r.selectorText;if(!s||!s.includes(':active')||!r.style)continue;const t=r.style.getPropertyValue('transform').trim();if(/^scale\([^)]*\)$/.test(t)&&!/fru-sun/.test(s))r.style.removeProperty('transform')}};
+ for(const sh of document.styleSheets){try{walk(sh.cssRules)}catch(e){}}}
+if(document.readyState==='complete')unify();else addEventListener('load',unify);
+/* same shrink in pixels for every size (about 6px): a small icon gives .92, a wide card .985 */
+const amount=r=>Math.max(.92,Math.min(.986,1-6/Math.max(r.width,40)));
+let P=null;
+function press(p){if(p.on||p.dead)return;p.on=true;p.t=performance.now();const r=p.r;
+ if(!RM.matches)p.a=p.el.animate([{scale:1},{scale:p.s}],{duration:90,easing:OUT,fill:'forwards'});
+ const g=document.createElement('i');g.className='fel-glow';g.setAttribute('aria-hidden','true');
+ g.style.cssText=`left:${r.left+scrollX}px;top:${r.top+scrollY}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(p.el).borderRadius};--gx:${p.x-r.left}px;--gy:${p.y-r.top}px;--gr:${Math.max(56,Math.min(150,r.width*.6))}px`;
+ if(!p.el.closest('dialog')){document.body.appendChild(g);p.g=g;p.ga=g.animate([{opacity:0,scale:1},{opacity:1,scale:RM.matches?1:p.s}],{duration:90,easing:OUT,fill:'forwards'})}}
+function release(p,cancel){if(!p||p.done)return;p.done=true;clearTimeout(p.w);if(cancel&&!p.on){p.dead=true;return}
+ press(p);const left=cancel?0:Math.max(0,95-(performance.now()-p.t));                    /* a quick tap still shows a full press */
+ setTimeout(()=>{if(p.a){const s=p.s;p.a.cancel();p.el.isConnected&&p.el.animate([{scale:s},{scale:1}],{duration:cancel?160:340,easing:cancel?OUT:SPR})}
+  if(p.g){const g=p.g;g.animate([{opacity:1},{opacity:0}],{duration:cancel?120:220,easing:'ease-out',fill:'forwards'}).onfinish=()=>g.remove()}},left)}
+addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary)return;const el=e.target.closest&&e.target.closest(TAP);if(P)release(P,true);P=null;
+ if(!el||el.disabled||el.getAttribute('aria-disabled')==='true'||el.matches(OWN)||el.closest('.fl-wrap'))return;
+ const r=el.getBoundingClientRect();if(r.width>innerWidth*.98&&r.height>innerHeight*.8)return;
+ const p=P={el,r,s:amount(r),x:e.clientX,y:e.clientY};lastRect=rectFor(e.target);
+ if(e.pointerType==='touch')p.w=setTimeout(()=>press(p),45);else press(p)},{passive:true,capture:true}); /* 45 ms: a scroll does not make cards flinch */
+addEventListener('pointerup',()=>{release(P);P=null},{passive:true,capture:true});
+['pointercancel','dragstart','scroll'].forEach(t=>addEventListener(t,()=>{if(P){release(P,true);P=null}},{passive:true,capture:true}));
+
+/* ================= 2 Screen change ================= */
+let lastRect=null,lastPic='';const rectFor=t=>{const c=t.closest&&t.closest('[data-yt],.wmini,.mc');if(!c)return null;const im=c.querySelector('img');lastPic=im?im.currentSrc||im.src:'';return (im&&im.offsetWidth?im:c).getBoundingClientRect()};
+const NAV='.tabs button:not([aria-haspopup]),#spRow button,[data-hnv],.hnv-go[data-to],.hnv-ff,.phn-next button,.logo';
+const TILE='#ldGrid [data-go]:not([data-go=calm])';
+const STEP='.m2-back,#hbPicks .hb-pick,#hbWhen button,#hbBack,#hbChange',SOFT='.wx-more,#tntCard.ftu-mini';
+const ORDER=['ld','news','slow','sunrise','shake','simple','feedfix','movies','read','onestep','habits'];
+const panels=()=>[...document.querySelectorAll('[role=tabpanel]:not(#ldGrid)')];
+const now=()=>R.classList.contains('ld-open')?'ld':(panels().find(p=>!p.hidden)||{}).id||'';
+const BG={news:'#1f2338',sunrise:'#2a2136',shake:'#c9cdd2',slow:'#e98a5b',ld:'#fcfbf8'};
+function bgOf(id){if(id==='news'){const v=getComputedStyle(R).getPropertyValue('--phn-bg').trim();if(R.classList.contains('phn-feed')&&v)return v}
+ if(BG[id])return BG[id];const c=$(id)&&getComputedStyle($(id)).backgroundColor;return c&&!/^rgba\(.*, 0\)$/.test(c)&&c!=='transparent'?c:(R.classList.contains('mb-day')?'#fcfaf5':'#11131d')}
+/* the little half sun under the open tab travels to the tab you tapped */
+const tabs=document.querySelector('.tabs'),sun=document.createElement('i');sun.className='fel-sun';sun.setAttribute('aria-hidden','true');tabs&&tabs.appendChild(sun);
+function sunTo(){if(!tabs)return;const b=R.classList.contains('ld-open')?$('t-home'):[...tabs.querySelectorAll('[role=tab][aria-selected=true]')].find(x=>x.offsetParent!==null&&x.offsetWidth);
+ if(!b){sun.style.visibility='hidden';return}
+ const c=getComputedStyle(b,'::after'),w=parseFloat(c.width)||14,h=parseFloat(c.height)||7,phone=innerWidth<=820;
+ const left=b.offsetLeft+(phone?b.offsetWidth/2-w/2:(parseFloat(c.left)||0)),bot=parseFloat(c.bottom),top=b.offsetTop+b.offsetHeight-(isNaN(bot)?0:bot)-h;
+ sun.style.cssText=`left:${left}px;top:${top}px;width:${w}px;height:${h}px;border-radius:${c.borderRadius};background:${c.backgroundImage!=='none'?c.backgroundImage:c.backgroundColor}`}
+let vt=null,replay=false,from=null; /* from: which tile opened this screen */
+const clip=(r,rad)=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round ${rad}px)`;
+const pseudo=(n,k,o)=>R.animate(k,{pseudoElement:`::view-transition-${n}(root)`,fill:'both',...o});
+function change(run,opt){
+ if(vt){try{vt.skipTransition()}catch(e){}}
+ const a=now(),tile=opt&&opt.tile,tr=tile&&tile.getBoundingClientRect();let mode='',back=null;const step=opt&&opt.step;
+ sunTo();R.classList.add('fel-vt');if(step==='soft')R.classList.add('fel-soft');if(tile){R.classList.add('fel-tile');mode='in'}
+ const me=vt=document.startViewTransition(()=>new Promise(res=>{
+  replay=true;try{run()}finally{replay=false}
+  const t0=performance.now();let last=a,same=0;
+  const end=()=>{const b=now();if(step){R.style.setProperty('--fel-d',step==='soft'?0:step);R.style.setProperty('--fel-bg',bgOf(b));res();return}
+   R.style.setProperty('--fel-d',tile?0:Math.sign(ORDER.indexOf(b)-ORDER.indexOf(a)));R.style.setProperty('--fel-bg',bgOf(b));
+   if(!tile&&b==='ld'&&from&&from.to===a){const t=document.querySelector(`#ldGrid [data-go="${from.go}"]`),q=t&&t.getBoundingClientRect();if(q&&q.width&&q.bottom>60&&q.top<innerHeight-20){back=q;mode='back';R.classList.add('fel-tile','fel-back')}}
+   from=tile&&b!=='ld'?{to:b,go:tile.dataset.go}:null;
+   requestSync();sunTo();res()};
+  /* ready as soon as the new screen is up and has not changed again for one check */
+  const wait=()=>{const b=now(),el=performance.now()-t0;same=b===last?same+1:0;last=b;const ok=step?el>=16:tile?b!=='ld':b!==a;if((ok&&same>=1)||el>(ok?160:120))end();else setTimeout(wait,8)};
+  setTimeout(wait,0)}));
+ me.ready.then(()=>{
+  if(mode==='in'){pseudo('old',[{opacity:1},{opacity:1}],{duration:380});pseudo('new',[{clipPath:clip(tr,22),opacity:0},{opacity:1,offset:.22},{clipPath:clip({top:0,left:0,right:innerWidth,bottom:innerHeight},0),opacity:1}],{duration:380,easing:'cubic-bezier(.32,.72,0,1)'})}
+  else if(mode==='back'){pseudo('new',[{opacity:1},{opacity:1}],{duration:340});pseudo('old',[{clipPath:clip({top:0,left:0,right:innerWidth,bottom:innerHeight},0),opacity:1},{opacity:1,offset:.7},{clipPath:clip(back,22),opacity:0}],{duration:340,easing:'cubic-bezier(.32,.72,0,1)'})}
+ }).catch(()=>{});
+ me.updateCallbackDone.catch(()=>{});
+ me.finished.catch(()=>{}).finally(()=>{if(vt===me){vt=null;R.classList.remove('fel-vt','fel-tile','fel-back','fel-soft')}})}
+/* section row + marker are normally redrawn a frame later; draw them inside the change so they move with it */
+function requestSync(){const s=window.happySpacesSync;if(s)try{s()}catch(e){}}
+addEventListener('click',e=>{
+ if(replay||!e.isTrusted||!document.startViewTransition||RM.matches)return;
+ const q=s=>e.target.closest?e.target.closest(s):null,t=q(TILE),st=t?null:q(STEP)||q(SOFT),el=t||st||q(NAV);if(!el||el.disabled)return;
+ if(!t&&!st){if(el.id==='t-home'||el.classList.contains('logo')){if(R.classList.contains('ld-open'))return}
+  else if(!R.classList.contains('ld-open')&&(el.getAttribute('aria-selected')==='true'||el.getAttribute('aria-current')==='true'))return;
+  if(R.classList.contains('phn-bar-min')&&el.closest('.tabs'))return;
+  if(R.classList.contains('fl-open'))return}
+ e.preventDefault();e.stopImmediatePropagation();
+ try{const g=st&&!st.matches(SOFT)?st:el,x=st&&st.matches('#tntCard')?e.target:g;change(()=>x.click?x.click():x.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})),{tile:t,step:st?(st.matches(SOFT)?'soft':st.matches('.m2-back,#hbBack,#hbChange')?-1:1):0})}catch(err){R.classList.remove('fel-vt','fel-tile','fel-soft');replay=true;el.click();replay=false}
+},true);
+
+/* a second tap while a screen is still changing: the browser reports it on the whole page, so find the button under the finger and go there */
+let dn=null;
+addEventListener('pointerdown',e=>{dn=vt?{x:e.clientX,y:e.clientY}:null},{passive:true,capture:true});
+addEventListener('pointerup',e=>{if(!vt||e.target!==R||!dn||Math.hypot(e.clientX-dn.x,e.clientY-dn.y)>10)return;const x=e.clientX,y=e.clientY,me=vt;
+ const hit=l=>[...document.querySelectorAll(l)].find(b=>{const r=b.getBoundingClientRect();return r.width&&b.checkVisibility()&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom});
+ const after=()=>{const el=hit('.tabs button,#spRow button')||(R.classList.contains('ld-open')?hit(TILE):null);if(!el||el.getAttribute('aria-current')==='true'||(el.getAttribute('aria-selected')==='true'&&!R.classList.contains('ld-open')))return;
+  if(el.getAttribute('aria-haspopup')){el.click();return}change(()=>el.click(),{tile:el.matches(TILE)?el:null})};
+ try{me.skipTransition()}catch(err){}
+ me.finished.catch(()=>{}).then(()=>setTimeout(after,0))},{passive:true,capture:true});
+
+/* ================= 4 Trailer out of its poster ================= */
+{const d=$('wPl');if(d)new MutationObserver(()=>{if(!d.open||RM.matches)return;const f=$('wPlF')||d;f.style.background=lastPic?`#000 url("${lastPic}") center/cover`:'';const q=f.getBoundingClientRect(),r=lastRect;if(!r||!q.width)return d.animate([{opacity:0},{opacity:1}],{duration:200});
+ f.animate([{transform:`translate(${r.left+r.width/2-q.left-q.width/2}px,${r.top+r.height/2-q.top-q.height/2}px) scale(${r.width/q.width},${r.height/q.height})`,borderRadius:'14px',opacity:.2},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.32,.72,0,1)'})}).observe(d,{attributes:true,attributeFilter:['open']})}
+/* music sheet: a real close button; "Sound off" used to sit where people reach to close */
+{const s=$('sndSheet');if(s){const add=()=>{const h=s.querySelector('.hd');if(!h||h.querySelector('.fel-x'))return;const b=document.createElement('button');b.type='button';b.className='fel-x';b.setAttribute('aria-label','Close');b.textContent='\u00d7';b.addEventListener('click',e=>{e.stopPropagation();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))});h.appendChild(b)};
+ new MutationObserver(add).observe(s,{childList:true});add()}}
+/* small parts that open in place (ladder, why it works, pickers) unfold instead of popping */
+{const seen=el=>{if(RM.matches||R.classList.contains('fel-vt')||el.matches('[role=tabpanel],[role=dialog],dialog,.hb-step,.hb-main,.hb-setup,#m2Ans,.snd-sheet,.toast,.sp-row,.phn-next,.hnv-top')||!el.closest('[role=tabpanel],#ld'))return;const h=el.offsetHeight;if(h<30||h>innerHeight*3)return;
+  el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)',translate:'0 -6px'},{opacity:1,clipPath:'inset(0 0 0 0)',translate:'0 0'}],{duration:260,easing:OUT})};
+ new MutationObserver(ms=>{for(const m of ms)if(m.oldValue!==null&&!m.target.hidden)seen(m.target)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true})}
+window.happyFeel={change};
+})();
+</script>
+<!-- FEL END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
