@@ -5836,7 +5836,7 @@ addEventListener('resize',band);all();setTimeout(all,600);
 'use strict';
 var SB_URL='https://wjkqnuhoptscpxlwirwf.supabase.co',SB_KEY='sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',SB_JS='vendor/supabase-2.120.1.js';
 var EMAIL_RESET=true,RESET_URL='https://manupratap.com/happy/reset/',pwOpen=false;
-var LS='happy-kept',DEL='happy-kept-del',SEEN='happy-kept-seen',PKF='happy-kept-pk',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token';
+var LS='happy-kept',DEL='happy-kept-del',PEND='happy-kept-pend',SEEN='happy-kept-seen',PKF='happy-kept-pk',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token';
 var HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>';
 var KIND={story:'Story',clip:'Clip',joke:'Laugh',smart:'Quiz',gold:'Golden card',num:'Big number',simple:'Make it simple'};
 var isApple=/iPhone|iPad|Macintosh/.test(navigator.userAgent);
@@ -5855,15 +5855,19 @@ function loadSb(){if(sb)return Promise.resolve(sb);if(loading)return loading;loa
  var s=document.createElement('script');s.src=SB_JS;s.async=true;s.onload=function(){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}});
   sb.auth.onAuthStateChange(function(ev,ses){user=ses&&ses.user||null;paintAcc()});ok(sb)}catch(e){no(e)}};s.onerror=function(){loading=null;no(new Error('load'))};document.head.appendChild(s)});return loading}
 function row(it){return{slug:it.slug,kind:it.kind,title:String(it.title||'').slice(0,200),img:it.img||null}}
-function push(it){if(!user)return;sb.from('saves').upsert(row(it),{onConflict:'user_id,slug',ignoreDuplicates:true}).then(function(r){if(r.error)dirty()})}
+function pend(slug,on){var q=rd(PEND,[]);if(!Array.isArray(q))q=[];q=q.filter(function(x){return x!==slug});if(on)q.push(slug);wr(PEND,q)}
+function push(it){pend(it.slug,1);if(!user)return;sb.from('saves').upsert(row(it),{onConflict:'user_id,slug',ignoreDuplicates:true}).then(function(r){if(r.error)dirty();else pend(it.slug,0)})}
 function drop(slug){if(!user)return;sb.from('saves').delete().eq('slug',slug).then(function(r){if(r.error){var d=rd(DEL,[]);d.push(slug);wr(DEL,d)}})}
 function dirty(){wr('happy-kept-dirty',1)}
-function sync(){if(!user)return Promise.resolve();
- var dels=rd(DEL,[]),p=Promise.resolve();
+/* full=true only right after sign-in (merge this phone's list into the account). Other visits upload only
+   items kept while offline, so a card removed on another device does not come back from this one. */
+function sync(full){if(!user)return Promise.resolve();
+ var dels=rd(DEL,[]),p=Promise.resolve(),q=rd(PEND,[]);if(!Array.isArray(q))q=[];
+ var up=items.filter(function(it){return full||q.indexOf(it.slug)>=0});
  if(dels.length)p=sb.from('saves').delete().in('slug',dels).then(function(r){if(!r.error)wr(DEL,[])});
- return p.then(function(){return items.length?sb.rpc('merge_saves',{items:items.map(function(it){return{slug:it.slug,kind:it.kind,title:it.title,img:it.img||null,at:new Date(it.at||Date.now()).toISOString()}})}):null})
+ return p.then(function(){return up.length?sb.rpc('merge_saves',{items:up.map(function(it){return{slug:it.slug,kind:it.kind,title:it.title,img:it.img||null,at:new Date(it.at||Date.now()).toISOString()}})}):null})
  .then(function(r){if(r&&r.error)throw r.error;return sb.from('saves').select('slug,kind,title,img,created_at').order('created_at',{ascending:false}).limit(500)})
- .then(function(r){if(r.error)throw r.error;var dl=rd(DEL,[]);items=r.data.filter(function(x){return dl.indexOf(x.slug)<0}).map(function(x){return{slug:x.slug,kind:x.kind,title:x.title,img:x.img||'',at:Date.parse(x.created_at)||Date.now()}});wr('happy-kept-dirty',0);save()})
+ .then(function(r){if(r.error)throw r.error;var dl=rd(DEL,[]);items=r.data.filter(function(x){return dl.indexOf(x.slug)<0}).map(function(x){return{slug:x.slug,kind:x.kind,title:x.title,img:x.img||'',at:Date.parse(x.created_at)||Date.now()}});wr('happy-kept-dirty',0);wr(PEND,[]);save()})
  .catch(function(){dirty()})}
 
 /* ---------- keep / unkeep ---------- */
@@ -5871,7 +5875,7 @@ function keep(it,btn){if(!it||!it.slug)return;
  if(has(it.slug)){unkeep(it.slug,false);return}
  it.at=Date.now();items.unshift(it);save();push(it);
  ping();if(btn){btn.classList.remove('kep-bump');void btn.offsetWidth;btn.classList.add('kep-bump')}
- if(!rd(SEEN,0)){wr(SEEN,1);note('Kept',{open:1},3000)}
+ if(!rd(SEEN,0)){wr(SEEN,1);note('Kept',{open:1},3000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 }
 var undoT=0,undoIt=null,undoEl=document.createElement('div');undoEl.className='kep-undo';undoEl.setAttribute('role','status');undoEl.innerHTML='<span></span><button type="button" class="kep-op">Open Kept</button><button type="button" class="kep-ud">Undo</button>';document.body.appendChild(undoEl);
 var noteTx=undoEl.querySelector('span'),opB=undoEl.querySelector('.kep-op'),udB=undoEl.querySelector('.kep-ud');
@@ -5880,7 +5884,7 @@ opB.addEventListener('click',function(){undoEl.classList.remove('on');open()});
 var noteAt=0;function noteOff(){if(undoEl.classList.contains('on')&&udB.hidden&&Date.now()-noteAt>500){undoEl.classList.remove('on')}}
 addEventListener('scroll',noteOff,{capture:true,passive:true});
 udB.addEventListener('click',function(){if(undoIt){var it=undoIt;undoIt=null;items.unshift(it);items.sort(function(a,b){return(b.at||0)-(a.at||0)});save();push(it);paintHearts()}undoEl.classList.remove('on')});
-function unkeep(slug,withUndo){var it=null;items=items.filter(function(x){if(x.slug===slug){it=x;return false}return true});save();drop(slug);
+function unkeep(slug,withUndo){var it=null;pend(slug,0);items=items.filter(function(x){if(x.slug===slug){it=x;return false}return true});save();drop(slug);
  if(withUndo&&it){note('Removed',{undo:1},4000);undoIt=it}}
 
 /* ---------- feed hearts ---------- */
@@ -5944,8 +5948,9 @@ function maskEmail(m){m=String(m||'');var p=m.split('@');return p.length<2?m:(p[
 function paintAcc(){var A=document.getElementById('kepAcc');if(!A)return;
  if(user){var pk=window.PublicKeyCredential&&!rd(PKF,0);
   A.innerHTML='<div class="ln"><span>Synced on every device as <b>'+esc(maskEmail(user.email))+'</b></span><button type="button" class="kep-lk" data-a="out">Sign out</button></div>'+(pk?'<div class="kep-pk"><span>'+(isApple?'Sign in next time with Face ID.':'Sign in next time with a passkey.')+'</span><button type="button" class="kep-sec" data-a="pk">Turn on</button></div>':'')+(pwOpen?'<form id="kepPw" novalidate><input type="email" name="email" autocomplete="username" value="'+esc(user.email||'')+'" hidden><label>New password<input type="password" name="password" autocomplete="new-password" minlength="6" required></label><div class="row2"><button class="kep-pri" type="submit">Save password</button><button type="button" class="kep-lk" data-a="pwx">Cancel</button></div></form>':'<div class="ln kep-pwl"><span></span><button type="button" class="kep-lk" data-a="pw">Change password</button></div>')+'<p class="kep-msg" id="kepMsg"></p>';return}
- if(!formOpen){A.innerHTML='<div class="ln"><span>Kept on this phone only.</span><button type="button" class="kep-lk" data-a="form">Keep on all your devices</button></div>';return}
- if(mode==='fp'){A.innerHTML='<form id="kepF" novalidate data-fp="1"><p class="kep-fp">'+(EMAIL_RESET?'Type your email. We\u2019ll send a link to set a new password.':'No problem.')+'</p>'+(EMAIL_RESET?'<label>Email<input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>':'')+'<p class="kep-msg" id="kepMsg"></p><div class="row2">'+(EMAIL_RESET?'<button class="kep-pri" type="submit">Send reset link</button>':'')+'<button type="button" class="kep-lk" data-a="back">Back to sign in</button></div>'+(window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before? Sign in with it, then change your password.</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'<p class="kep-fp kep-fp2">'+(EMAIL_RESET?'No email? ':'')+'Ask Manu to reset it for you.</p></form>';return}
+ if(!formOpen){var sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  A.innerHTML='<div class="ln"><span>'+(items.length&&isApple&&!/Chrome\/|Firefox\//.test(navigator.userAgent)&&!sa?'Only on this phone. Safari may clear it after a week away.':'Kept on this phone only.')+'</span><button type="button" class="kep-lk" data-a="form">Keep on all your devices</button></div>';return}
+ if(mode==='fp'){A.innerHTML='<form id="kepF" novalidate data-fp="1"><p class="kep-fp">'+(EMAIL_RESET?'Type your email. We\u2019ll send a link to set a new password.':'No problem.')+'</p>'+(EMAIL_RESET?'<label>Email<input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>':'')+'<p class="kep-msg" id="kepMsg"></p><div class="row2">'+(EMAIL_RESET?'<button class="kep-pri" type="submit">Send reset link</button>':'')+'<button type="button" class="kep-lk" data-a="back">Back to sign in</button></div>'+(window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before? Sign in with it, then change your password.</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'<p class="kep-fp kep-fp2">'+(EMAIL_RESET?'No email after a minute? Check your spam folder.':'Ask Manu to reset it for you.')+'</p></form>';return}
  var neu=mode==='up';
  A.innerHTML='<form id="kepF" novalidate><label>Email<input type="email" name="email" autocomplete="username webauthn" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>Password<input type="password" name="password" autocomplete="'+(neu?'new-password':'current-password')+'" minlength="6" required></label><p class="kep-msg" id="kepMsg"></p><div class="row2"><button class="kep-pri" type="submit">'+(neu?'Create account':'Sign in')+'</button><button type="button" class="kep-lk" data-a="mode">'+(neu?'Have an account? Sign in':'New here? Create account')+'</button></div>'+(!neu?'<button type="button" class="kep-lk kep-fgt" data-a="forgot">Forgot password?</button>':'')+(!neu&&window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before?</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'</form>'}
 function msg(t){var m=document.getElementById('kepMsg');if(m)m.textContent=t||''}
@@ -5953,16 +5958,19 @@ function errText(e){var c=e&&(e.code||'')||'',s=String(e&&e.message||'');
  if(c==='invalid_credentials'||/invalid login/i.test(s))return 'That email and password don\u2019t match.';
  if(c==='weak_password'||/password/i.test(s)&&/least|short|weak/i.test(s))return 'Use at least 6 characters for the password.';
  if(c==='validation_failed'||/email/i.test(s)&&/invalid/i.test(s))return 'Check the email address.';
+ if(c==='over_email_send_rate_limit'||/after \d+ seconds/i.test(s))return 'Wait a minute, then send again.';
  if(c==='over_request_rate_limit'||/rate/i.test(s))return 'Too many tries. Wait a minute and try again.';
  if(/fetch|network|load/i.test(s))return 'No connection. Try again when you\u2019re online.';
  return 'That didn\u2019t work. Try again.'}
-function afterIn(){formOpen=false;mode='in';paintAcc();return sync()}
+function afterIn(){formOpen=false;mode='in';paintAcc();return sync(true)}
 document.getElementById('kepAcc').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b||busy)return;var a=b.dataset.a;
  if(a==='form'){formOpen=true;paintAcc();loadSb().catch(function(){});var i=document.querySelector('#kepF input');if(i)i.focus();return}
  if(a==='mode'){var em=(document.querySelector('#kepF [name=email]')||{}).value||'';mode=mode==='in'?'up':'in';paintAcc();var f=document.querySelector('#kepF [name=email]');if(f){f.value=em;(em?document.querySelector('#kepF [name=password]'):f).focus()}return}
  if(a==='forgot'||a==='back'){var em2=(document.querySelector('#kepF [name=email]')||{}).value||'';mode=a==='forgot'?'fp':'in';paintAcc();var f2=document.querySelector('#kepF [name=email]');if(f2){f2.value=em2;f2.focus()}return}
  if(a==='pw'||a==='pwx'){pwOpen=a==='pw';paintAcc();var p2=document.querySelector('#kepPw [name=password]');if(p2)p2.focus();return}
- if(a==='out'){loadSb().then(function(){return sb.auth.signOut()}).then(function(){user=null;paintAcc()});return}
+ if(a==='out'){busy=true;loadSb().then(function(){return sync(false)}).then(function(){return sb.auth.signOut({scope:'local'})}).then(function(r){busy=false;
+  if(r&&r.error){note(errText(r.error),{},3500);return}
+  user=null;items=[];wr(PEND,[]);wr(DEL,[]);save();paintAcc();note('Signed out. Your Kept is safe in your account.',{},3500)}).catch(function(err){busy=false;note(errText(err),{},3500)});return}
  if(a==='pk'){busy=true;loadSb().then(function(){return sb.auth.registerPasskey()}).then(function(r){busy=false;if(r.error)throw r.error;wr(PKF,1);paintAcc()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('Couldn\u2019t turn it on here. You can still use your password.')});return}
  if(a==='pkin'){busy=true;loadSb().then(function(){return sb.auth.signInWithPasskey()}).then(function(r){busy=false;if(r.error)throw r.error;user=r.data.user;wr(PKF,1);return afterIn()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('No passkey found here. Use your email and password.')})}
 });
