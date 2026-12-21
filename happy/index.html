@@ -8573,6 +8573,82 @@ new MutationObserver(()=>{const sh=document.getElementById('frsSh');sh&&dress(sh
 })();
 </script>
 <!-- GLN END -->
+<!-- FTU START: first-time user fixes (21 Dec 2026, thread "Test Happy as a first-time user"). 1) Sunday postcard = small sealed envelope above the Home question (opens the full postcard), so the I feel/I have tabs sit right on their tiles. 2) Home "I have... all evening" opens Read on the evening shelf. 3) Phone tabs show names until every space was opened once (or 5 visits). Source: happy-web/extras/ftu/ftu.html + splice.py -->
+<style id="ftuCss">
+#ld #gftCard{display:none!important}
+/* postcard full view: the date stamp sat on top of the close button, so a tap on the x did nothing */
+.pcv .pcv-x{z-index:3}.pcv .pc-k{padding-right:46px}
+.ftu-env{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 18px;padding:12px 14px 12px 12px;border:0;border-radius:20px;cursor:pointer;text-align:left;isolation:isolate;
+ background:linear-gradient(165deg,#FCF7EE 0%,#F4E9D6 100%);color:#2B1B10;font-family:var(--ft),system-ui,sans-serif;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 16px 32px -26px rgba(70,45,15,.6);transition:transform .35s cubic-bezier(.22,1.2,.36,1)}
+.ftu-env:active{transform:scale(.985)}
+@media (hover:hover){.ftu-env:hover{transform:translateY(-2px)}}
+.ftu-art{position:relative;flex:none;width:66px;height:48px;transform:rotate(-6deg);perspective:300px}
+.ftu-bk{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#F2E7D5,#E2CFB1);box-shadow:0 8px 14px -8px rgba(60,40,20,.6)}
+.ftu-pc{position:absolute;left:6px;right:6px;top:5px;height:36px;border-radius:3px;background:#fff center/cover no-repeat;box-shadow:0 1px 2px rgba(40,25,10,.2);transition:transform .5s cubic-bezier(.22,1,.36,1) .15s}
+.ftu-fr{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#EFE2CB,#E6D5BA);clip-path:polygon(0 18%,50% 62%,100% 18%,100% 100%,0 100%)}
+.ftu-fl{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:50% 0;background:#EADCC4;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:6px 6px 0 0;transition:transform .45s cubic-bezier(.5,0,.2,1)}
+.ftu-seal{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-10px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E8794A,#B5512E);box-shadow:0 2px 4px -1px rgba(120,40,10,.5);transition:transform .3s,opacity .3s}
+.ftu-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ftu-k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B5512E}
+.ftu-t{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.ftu-s{font-size:13px;color:#6B5240;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftu-go{flex:none;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;background:#2B1B10;color:#FBF4E8}
+.ftu-env.ftu-seen .ftu-go{background:none;color:#6B5240;padding:10px 4px;font-size:20px;font-weight:400}
+.ftu-env.ftu-seen .ftu-fl,.ftu-env.ftu-seen .ftu-seal{display:none}
+.ftu-env.ftu-seen .ftu-pc{top:-4px;transform:rotate(4deg)}
+.ftu-env.ftu-open .ftu-fl{transform:rotateX(180deg)}
+.ftu-env.ftu-open .ftu-seal{transform:scale(.3);opacity:0}
+.ftu-env.ftu-open .ftu-pc{transform:translateY(-16px) rotate(3deg)}
+@media (min-width:900px){.ftu-env{max-width:560px;margin:0 auto 22px}}
+@media (prefers-reduced-motion:reduce){.ftu-env,.ftu-fl,.ftu-pc,.ftu-seal{transition:none}}
+/* phone tabs: names under the icons while you are new */
+@media (max-width:600px){
+ html.ftu-lab nav.tabs>button:not([hidden]){flex:1 1 0!important;min-width:0!important;height:48px!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;padding:0 1px!important;background-color:transparent!important}
+ html.ftu-lab nav.tabs>button:not([hidden])::before{width:21px!important;height:21px!important;margin:0!important}
+ html.ftu-lab nav.tabs>button .sm{max-width:none!important;opacity:1!important;font-size:10px!important;line-height:1.1!important;font-weight:600!important;letter-spacing:-.01em!important;white-space:nowrap;margin:0!important;padding:0!important}
+ html.ftu-lab nav.tabs>button[aria-selected="true"] .sm,html.ftu-lab nav.tabs>button.on .sm{font-weight:800!important}
+}
+</style>
+<script id="ftuJs">
+(()=>{
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 1) Sunday postcard as an envelope above the question */
+const key=p=>(p.body||'').slice(0,60)+'|'+(p.img||'');
+function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)return;const p=happyPostcard.current();if(!p||!p.body)return;
+ let el=$('ftuEnv');if(!el){el=document.createElement('button');el.type='button';el.id='ftuEnv';el.className='ftu-env';el.addEventListener('click',openEnv)}
+ if(el.nextElementSibling!==q)q.before(el);
+ const seen=LS.get('happy.ftu.pc','')===key(p),from=p.by==='manu'?'from Manu':'picked by Happy';
+ const k=key(p)+seen;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
+ el.setAttribute('aria-label',seen?'Open this week\u2019s postcard again':'A postcard came for you. Open it');
+ el.innerHTML=`<span class="ftu-art" aria-hidden="true"><span class="ftu-bk"></span><span class="ftu-pc" style="background-image:url('${esc(p.img||'img/home/sunrise.jpg')}')"></span><span class="ftu-fr"></span><span class="ftu-fl"></span><span class="ftu-seal"></span></span>
+ <span class="ftu-tx"><span class="ftu-k">Sunday postcard</span><span class="ftu-t">${seen?'This week\u2019s postcard':'A postcard came'}</span><span class="ftu-s">${esc(seen?from+' \u00b7 and a quiet chapter':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'Open'}</span>`}
+function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!el.classList.contains('ftu-seen');
+ LS.set('happy.ftu.pc',key(p));
+ if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},620)}else{happyPostcard.open();setTimeout(env,500)}}
+function boot(){env();const ld=$('ld');if(ld)new MutationObserver(()=>{if(!$('ftuEnv')||!$('ftuEnv').isConnected)env()}).observe(ld,{childList:true,subtree:true})}
+/* the postcard script paints after load and may refresh from the server: repaint our envelope after it */
+setTimeout(boot,300);setTimeout(env,1600);setTimeout(env,4000);
+/* 2) Home "I have ... all evening" -> Read opens on the evening shelf */
+let wantEve=0;
+document.addEventListener('click',e=>{const t=e.target.closest('#ldGrid .ld-t[data-go="read"]');if(!t)return;
+ const d=document.querySelector('#ldDoors [aria-selected="true"]');if(d&&/have/i.test(d.textContent))wantEve=Date.now()},true);
+addEventListener('hashchange',()=>{if(location.hash!=='#read'||Date.now()-wantEve>4000)return;wantEve=0;
+ setTimeout(()=>{const g=$('bkTime');if(!g||g.querySelector('[aria-pressed="true"]'))return;const b=g.querySelector('[data-g="eve"]');if(b)b.click()},500)});
+/* 3) phone tab names until each space was opened once (or after 5 visits) */
+const SP=['t-news','t-simple','t-movies','t-onestep','t-kept'];
+const st=LS.get('happy.ftu.lab',{seen:[],v:0,last:0});
+if(Date.now()-(st.last||0)>18e5){st.v=(st.v||0)+1;st.last=Date.now();LS.set('happy.ftu.lab',st)}
+const done=()=>st.v>5||SP.every(id=>st.seen.includes(id)||!$(id));
+if(!done())document.documentElement.classList.add('ftu-lab');
+document.addEventListener('click',e=>{const b=e.target.closest('nav.tabs>button');if(!b||!b.id||st.seen.includes(b.id))return;st.seen.push(b.id);LS.set('happy.ftu.lab',st);
+ if(done())document.documentElement.classList.remove('ftu-lab')},true);
+window.happyFtu={env};
+})();
+</script>
+<!-- FTU END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
