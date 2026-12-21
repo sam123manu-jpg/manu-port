@@ -8580,6 +8580,7 @@ new MutationObserver(()=>{const sh=document.getElementById('frsSh');sh&&dress(sh
 .pcv .pcv-x{z-index:3}.pcv .pc-k{padding-right:46px}
 .ftu-env{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin:2px 0 18px;padding:12px 14px 12px 12px;border:0;border-radius:20px;cursor:pointer;text-align:left;isolation:isolate;
  background:linear-gradient(165deg,#FCF7EE 0%,#F4E9D6 100%);color:#2B1B10;font-family:var(--ft),system-ui,sans-serif;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 16px 32px -26px rgba(70,45,15,.6);transition:transform .35s cubic-bezier(.22,1.2,.36,1)}
+.ftu-own{display:block;margin:-8px auto 18px;border:0;background:none;cursor:pointer;padding:8px 4px;font:600 14px var(--ft),system-ui,sans-serif;color:#B5512E;text-decoration:underline;text-underline-offset:4px}
 .ftu-env:active{transform:scale(.985)}
 @media (hover:hover){.ftu-env:hover{transform:translateY(-2px)}}
 .ftu-art{position:relative;flex:none;width:66px;height:48px;transform:rotate(-6deg);perspective:300px}
@@ -8633,8 +8634,11 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const key=p=>(p.body||'').slice(0,60)+'|'+(p.img||'');
 function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)return;const p=happyPostcard.current();if(!p||!p.body)return;
  let el=$('ftuEnv');if(!el){el=document.createElement('button');el.type='button';el.id='ftuEnv';el.className='ftu-env';el.addEventListener('click',openEnv)}
- if(el.nextElementSibling!==q)q.before(el);
  const seen=LS.get('happy.ftu.pc','')===key(p),from=p.by==='manu'?'from Manu':'picked by Happy';
+ /* Manu's accounts: the postcard script puts "Write this week's postcard" in the old box we hide, so show it under the envelope */
+ const own=$('gftCard')&&$('gftCard').querySelector('.pc-own');let ob=$('ftuOwn');
+ if(own){if(!ob){ob=document.createElement('button');ob.type='button';ob.id='ftuOwn';ob.className='ftu-own';ob.addEventListener('click',()=>{const o=$('gftCard')&&$('gftCard').querySelector('.pc-own');if(o)o.click()})}if(ob.textContent!==own.textContent)ob.textContent=own.textContent}else if(ob){ob.remove();ob=null}
+ if(!el.isConnected)q.before(el);if(ob&&!ob.isConnected)el.after(ob);order();
  const k=key(p)+seen;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
  el.setAttribute('aria-label',seen?'Open this week\u2019s postcard again':'A postcard came for you. Open it');
  el.innerHTML=`<span class="ftu-art" aria-hidden="true"><span class="ftu-bk"></span><span class="ftu-pc" style="background-image:url('${esc(p.img||'img/home/sunrise.jpg')}')"></span><span class="ftu-fr"></span><span class="ftu-fl"></span><span class="ftu-seal"></span></span>
@@ -8643,12 +8647,16 @@ function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!e
  LS.set('happy.ftu.pc',key(p));
  if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},620)}else{happyPostcard.open();setTimeout(env,500)}}
 /* the evening Tonight card also goes above the question (Manu 21 Dec), so the tabs stay on their tiles */
+/* keep: envelope, owner link, Tonight strip, then the question. Move nodes only when out of order (no observer loop). */
+function order(){const q=$('ldQ');if(!q)return;const want=[$('ftuEnv'),$('ftuOwn'),$('tntCard')].filter(Boolean);
+ let ok=true,n=q;for(let i=want.length-1;i>=0;i--){if(n.previousElementSibling!==want[i]){ok=false;break}n=want[i]}
+ if(!ok)want.forEach(x=>q.before(x))}
 function tnt(){const t=$('tntCard'),q=$('ldQ');if(!t||!q)return;
  if(!t.dataset.ftu){t.dataset.ftu='1';t.classList.add('ftu-mini');t.tabIndex=0;t.setAttribute('aria-expanded','false');
   const grow=e=>{if(!t.classList.contains('ftu-mini'))return;e.preventDefault();e.stopPropagation();t.classList.remove('ftu-mini');t.classList.add('ftu-grow');t.setAttribute('aria-expanded','true');t.removeAttribute('tabindex')};
   t.addEventListener('click',grow,true);t.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===t)grow(e)})}
- if(t.nextElementSibling!==q)q.before(t)}
-function boot(){env();tnt();const ld=$('ld');if(ld)new MutationObserver(()=>{if(!$('ftuEnv')||!$('ftuEnv').isConnected)env();tnt()}).observe(ld,{childList:true,subtree:true})}
+ order()}
+function boot(){env();tnt();const ld=$('ld');if(ld)new MutationObserver(()=>{const o=!!($('gftCard')&&$('gftCard').querySelector('.pc-own'));if(!$('ftuEnv')||!$('ftuEnv').isConnected||o!==!!$('ftuOwn'))env();tnt()}).observe(ld,{childList:true,subtree:true})}
 /* the postcard script paints after load and may refresh from the server: repaint our envelope after it */
 setTimeout(boot,300);setTimeout(env,1600);setTimeout(env,4000);
 /* 2) Home "I have ... all evening" -> Read opens on the evening shelf */
