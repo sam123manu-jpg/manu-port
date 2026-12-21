@@ -2150,7 +2150,7 @@ function dayOf(c){const N=Math.max(6,secs.length-1);if(c<=1)return .08*Math.max(
 function onScroll(){
  tick=false;const h=feed.clientHeight,y=feed.scrollTop;
  if(feed.hidden||!h)return;
- if(!feed.hidden)dayT=dayOf(y/(secs[0].offsetHeight||h));
+ if(!feed.hidden){dayT=dayOf(y/(secs[0].offsetHeight||h));goldT=sm(9,secs.length-3,y/(secs[0].offsetHeight||h));if(reduce)gold=goldT}
  if(reduce&&!feed.hidden){day=dayT;draw(0)}
  setActive(Math.round(y/(secs[0].offsetHeight||h)));
  secs.forEach(s=>{const p=(s.offsetTop-y)/h;if(Math.abs(p)<1.6){s.style.setProperty('--p',p.toFixed(3));s.style.setProperty('--ap',Math.min(1,Math.abs(p)).toFixed(3))}});
@@ -2230,9 +2230,9 @@ if(fine&&!reduce){
 }
 // WebGL: Sunbreak. Fog and night at the top of the feed; each card thins the fog and lifts the sun.
 const cv=$('gl');const gl=cv.getContext('webgl',{antialias:false,alpha:false});
-let U={},mouse=[0,0],mT=[0,0],clr=0,clrT=0,day=0,dayT=0,t0=performance.now(),running=!reduce;
+let gold=0,goldT=0,U={},mouse=[0,0],mT=[0,0],clr=0,clrT=0,day=0,dayT=0,t0=performance.now(),running=!reduce;
 const FS=`precision mediump float;
-uniform vec2 R;uniform float T,D,V,CL;uniform vec2 M;uniform vec3 A;
+uniform vec2 R;uniform float T,D,V,CL,G;uniform vec2 M;uniform vec3 A;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
@@ -2240,12 +2240,14 @@ vec3 k3(vec3 a,vec3 b,vec3 c,float t){return t<.5?mix(a,b,t*2.):mix(b,c,t*2.-1.)
 void main(){
  vec2 p=(gl_FragCoord.xy-.5*R)/R.y;float asp=R.x/R.y;
  float d=clamp(D,0.,1.),hz=-.14;
- vec2 sun=vec2(asp>1.2?-.55*asp*.5-.08:-.12,mix(-.36,.27,smoothstep(0.,1.,d)));
+ float sx=asp>1.2?-.55*asp*.5-.08:-.12;
+ vec2 sun=vec2(mix(sx,-sx,G),mix(-.36,.27,smoothstep(0.,1.,d))-.3*G*G);/* VSP sky: G = morning to golden hour */
  vec3 top=k3(vec3(.03,.04,.08),vec3(.12,.16,.34),vec3(.18,.46,.92),d);
  vec3 hor=k3(vec3(.19,.15,.17),vec3(1.,.5,.34),vec3(.74,.88,1.),d);
+ top=mix(top,vec3(.36,.42,.72),G);hor=mix(hor,vec3(1.,.70,.46),G);
  float y=clamp((p.y-hz)/(.55-hz),0.,1.);
  vec3 sky=mix(hor,top,pow(y,.75));
- vec3 sc=mix(vec3(1.,.45,.22),vec3(1.,.94,.8),smoothstep(.3,1.,d));
+ vec3 sc=mix(mix(vec3(1.,.45,.22),vec3(1.,.94,.8),smoothstep(.3,1.,d)),vec3(1.,.64,.34),G);
  float sd=length(p-sun);
  float up=smoothstep(hz-.08,hz+.06,sun.y);
  sky+=sc*(.55*exp(-sd*6.)+.28*exp(-sd*1.7))*(.25+.75*up);
@@ -2274,7 +2276,7 @@ void main(){
  float md=length((p-M)*vec2(1.,1.15));
  float hole=CL*(1.-smoothstep(.06,.3,md+(fg-.5)*.12));
  float fog=clamp(fogA*(.55+.6*fg)-hole,0.,1.);
- vec3 fogC=mix(vec3(.13,.15,.25),vec3(.85,.88,.92),d)+sc*.08*up;
+ vec3 fogC=mix(vec3(.13,.15,.25),mix(vec3(.85,.88,.92),vec3(.95,.76,.62),G),d)+sc*.08*up;
  col=mix(col,fogC,fog);
  col+=A*.05*exp(-md*md*20.)*CL;
  col*=1.-.28*dot(p,p);
@@ -2290,7 +2292,7 @@ function initGL(){
  gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const loc=gl.getAttribLocation(pr,'q');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- ['R','T','M','A','D','V','CL'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+ ['R','T','M','A','D','V','CL','G'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
 }
 function size(){if(!U.R)return;const s=Math.min(devicePixelRatio||1,1.5)*.6;cv.width=Math.round(innerWidth*s);cv.height=Math.round(innerHeight*s);gl.viewport(0,0,cv.width,cv.height);if(reduce)draw(0)}
 const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -2312,7 +2314,7 @@ function draw(t){
  polarity(day);
  if(!U.R)return;
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,mouse[0],mouse[1]);
- gl.uniform3fv(U.A,curPal[0]);gl.uniform1f(U.D,day);gl.uniform1f(U.V,vel);gl.uniform1f(U.CL,clr);
+ gl.uniform3fv(U.A,curPal[0]);gl.uniform1f(U.D,day);gl.uniform1f(U.V,vel);gl.uniform1f(U.CL,clr);gl.uniform1f(U.G,gold);
  gl.drawArrays(gl.TRIANGLES,0,3);
 }
 const toP=(x,y)=>[(x-innerWidth/2)/innerHeight,(innerHeight/2-y)/innerHeight];
@@ -2332,7 +2334,7 @@ function loop(now){
  const t=(now-t0)/1000;
  for(let k=0;k<3;k++)for(let j=0;j<3;j++)curPal[k][j]+=(target[k][j]-curPal[k][j])*.035;
  const y=feed.scrollTop,dv=Math.min(1,Math.abs(y-lastY)/40);lastY=y;vel+=(dv-vel)*.08;
- day+=(dayT-day)*.03;
+ day+=(dayT-day)*.03;gold+=(goldT-gold)*.05;
  mouse[0]+=(mT[0]-mouse[0])*.1;mouse[1]+=(mT[1]-mouse[1])*.1;clr+=(clrT-clr)*.06;
  draw(t);skyRaf=requestAnimationFrame(loop);
 }
@@ -8677,6 +8679,77 @@ window.happyFtu={env};
 })();
 </script>
 <!-- FTU END -->
+<!-- VSP START: visual pass from the Opus 5.6 audit, 21 Dec 2026. Source: happy-web/extras/vision/ (vsp.html, splice.py). Prefix: vsp-. -->
+<style id="vspCss">
+/* 1. Fix your feed: the content column was 40px narrower than the phone, which left a dark strip on the right */
+@media(max-width:600px){#feedfix .f4{width:100%!important}}
+/* 2. Keep heart: dark ink on a dark card or dark sea could not be seen */
+#news .r.clip .keep{background:rgba(246,243,238,.16);color:#F6F3EE}
+#news .r:is(.joke,.smart,.gold) .kep-pair .keep{background:#FFFDF9;color:#18181B;box-shadow:0 8px 20px -12px rgba(8,12,30,.7)}
+/* 3. Clip card: solid, so the sea line no longer runs through the words */
+#news .r.clip .pan{background:#14161F!important}
+/* 4. Clip label: the length only, bottom right. Channel logos sit bottom left */
+#news .vmeta.vsp-len{left:auto;right:12px;bottom:12px;padding:5px 9px;border-radius:8px;background:rgba(10,12,20,.82);color:#fff;font-size:14px;line-height:1;text-shadow:none}
+/* 5. Watch: the title sits under the picture, not on top of the poster's own title */
+#movies #wTime .wmini{background:none!important;border-radius:0!important;overflow:visible!important;align-content:start}
+#movies #wTime .wmini .mt{border-radius:18px}
+#movies #wTime .wmini span.mn{position:static!important;background:none!important;padding:10px 2px 0!important;font-size:16px!important;color:#F4EFE6}
+/* 6. Real people reel: whole picture on top (no black bars), words under it */
+#osReel .rc:not(.num){aspect-ratio:auto;display:flex;flex-direction:column;height:100%;border-radius:18px}
+#osReel .rc:not(.num) img{position:static;height:auto;flex:none;aspect-ratio:16/9;object-fit:cover}
+#osReel .rc:not(.num)::after{display:none}
+#osReel .rc:not(.num) .rt2{position:static;padding:14px 14px 18px}
+#osReel .rc.num{height:100%;aspect-ratio:auto;border-radius:18px}
+#osReel .rc:not(.num) .rt2{align-content:start}
+/* 7. Habits photo rows: a soft shade behind the words, so they no longer sit on the bare sun */
+@media(max-width:900px){.hb-pick::after{background:linear-gradient(90deg,rgba(10,12,24,.74) 0%,rgba(10,12,24,.5) 42%,rgba(10,12,24,0) 82%)}.hb-pick em{opacity:.8;font-size:11px}#habits .hb-picks{margin-bottom:34px}}
+/* 8. Permission slips: the back cards lay on top of the buttons */
+.lb-stack{margin-bottom:56px}
+/* 9. Book spines: long titles lost their last letters */
+@media(max-width:700px){.bk-sp .st{max-height:calc(100% - 24px)}}
+/* 10. Laptop section tabs: the orange line starts and ends with the word */
+@media(min-width:700px){.sp-row button[aria-current=true]::after{width:auto!important;margin:0!important}}
+/* 11. Postcard envelope: the flap now closes over the picture */
+.ftu-fl{height:74%;background:linear-gradient(180deg,#F1E5CF,#E3D0B0);clip-path:polygon(0 0,100% 0,100% 25%,50% 100%,0 25%)}
+.ftu-fr{background:linear-gradient(160deg,#F6ECDA,#EADBC2)}
+.ftu-art{filter:drop-shadow(0 1px 0 rgba(120,85,45,.18))}
+/* 12. Phone header: Breathe lines up with the buttons beside it */
+html.phn-doc body .fl-btn.m{min-height:36px!important}
+html.phn-doc body .fl-btn.m::before{content:"";position:absolute;inset:-4px 0}
+/* 13. First Light card: the real Ember, not a yellow smiley */
+#flHero .fl-hero{background-color:#F8D9C6!important;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%20150%22%20xmlns%3Ac2pa%3D%22http%3A%2F%2Fc2pa.org%2Fmanifest%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFD98A%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F58A45%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22w%22%20cx%3D%22.5%22%20cy%3D%220%22%20r%3D%22.5%22%20gradientTransform%3D%22matrix%28.98%200%200%201.9%20.01%200%29%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E8967A%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23EDAA8E%22%20stop-opacity%3D%22.8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F3C3AB%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFB45C%22%20stop-opacity%3D%22.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFB45C%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22h2%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%22206%22%20cy%3D%2278%22%20r%3D%2250%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFE2A8%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFE2A8%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F2602A%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23FF9A3F%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFD07A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M156%2078a50%2050%200%200%201%20100%200z%22%20fill%3D%22url%28%23h2%29%22%2F%3E%3Cpath%20d%3D%22M172%2078a34%2034%200%200%201%2068%200z%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Cpath%20d%3D%22M0%2078h260v72H0z%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cg%20fill%3D%22%23FFE9C4%22%20opacity%3D%22.85%22%3E%3Crect%20x%3D%22178%22%20y%3D%2284%22%20width%3D%2256%22%20height%3D%223%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%22186%22%20y%3D%2293%22%20width%3D%2242%22%20height%3D%223%22%20rx%3D%221.5%22%20opacity%3D%22.7%22%2F%3E%3Crect%20x%3D%22193%22%20y%3D%22102%22%20width%3D%2228%22%20height%3D%223%22%20rx%3D%221.5%22%20opacity%3D%22.5%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23C9704F%22%20opacity%3D%22.55%22%3E%3Cellipse%20cx%3D%2284%22%20cy%3D%2290%22%20rx%3D%2217%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22126%22%20cy%3D%2290%22%20rx%3D%2217%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22164%22%20cy%3D%2288%22%20rx%3D%2212%22%20ry%3D%223%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M84%2082C88%2048%20112%2040%20122%2050%22%20fill%3D%22none%22%20stroke%3D%22%23C9704F%22%20stroke-width%3D%222.4%22%20stroke-dasharray%3D%221%206.5%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%22126%22%20cy%3D%2260%22%20r%3D%2234%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M127%2028c1%2011%2015%2017%2015%2032a16%2016%200%200%201-32%200c0-13%2013-17%2017-32z%22%20fill%3D%22url%28%23f%29%22%2F%3E%3Cpath%20d%3D%22M126%2050c1%206%209%209%209%2016a9%209%200%200%201-18%200c0-7%207-9%209-16z%22%20fill%3D%22%23FFE3A3%22%20opacity%3D%22.55%22%2F%3E%3Cg%20fill%3D%22%233A1C10%22%3E%3Cellipse%20cx%3D%22120.5%22%20cy%3D%2262%22%20rx%3D%222.9%22%20ry%3D%223.6%22%2F%3E%3Cellipse%20cx%3D%22131.5%22%20cy%3D%2262%22%20rx%3D%222.9%22%20ry%3D%223.6%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%22121.6%22%20cy%3D%2260.6%22%20r%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%22132.6%22%20cy%3D%2260.6%22%20r%3D%221.1%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M124.4%2067.4c1%201.1%202.2%201.1%203.2%200%22%20fill%3D%22none%22%20stroke%3D%22%233A1C10%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%2F%3E%3Cmetadata%3E%3Cc2pa%3Amanifest%3EAAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjODJjNWZkNS1hNTJhLTQ1ZDYtYmEyYS04MTlmYTZiMGRlZWEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNH5rReJMs5QZE%2FesB9R0%2FYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0ODZlOTA1NS1jMDY5LTRjYmYtOTlmZi0wY2RmMWE4ZGZkYmFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoBjNHZK9GYvDdhS81sJ%2BUrAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggRqWBJLJb4ItSvk6mghn%2BN7%2Bn%2FNS%2Fa5YuPYTuCkS6efakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBi7Icn14a3OY4ENQ13n1loAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIH1aNcnRXGRLJKoz%2Bwedrl23%2FI1P6%2FwpemdfgPLOPswKZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQkSZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmM4MmM1ZmQ1LWE1MmEtNDVkNi1iYTJhLTgxOWZhNmIwZGVlYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjM0YjEwZWRlLTZkNmUtNDQ0ZC1iMDMzLTM3YTc2ZGQ4YzFhMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBGpYEkslvgi1K%2BTqaCGf43v6f81L9rli49hO4KRLp59qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggeNHn6n0dkdGGZNIgl1lzRm6f%2Bol5RKxWVGONWVjUbeOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggaPLb7wnE83zMBbSqdT8szklN9JAw1Th5RyhCNcIZru90Y2xhaW1fZ2VuZXJhdG9yX2luZm%2BjZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g%2FoGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd%2F3cyjxFA3Qo5S46fX0%2FihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB%2FwQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB%2FwQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj%2BOPEz5o%2BnMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn%2FaArXyTwFAZfKrPzxF2vPoJNf1%2BUCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9%2B1rdDwSPLMOPOjKuiXjoU%2FpUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBGcLZbm0iX98J9SvSmYYWdFeqS2Pz22OTj7779XURFkeYHwc3ddd6xdKME0bcMjHYGSU2GyWU%2FtTkgTqJavlpo%3D%3C%2Fc2pa%3Amanifest%3E%3C%2Fmetadata%3E%3C%2Fsvg%3E")!important;background-position:right 184px bottom 0!important;background-size:auto 100%!important}
+@media(max-width:700px){#flHero .fl-hero{background-position:right -4px top -6px!important;background-size:auto 88%!important}}
+
+/* 14. Not behind: the tilted cards made the page 10px wider than the phone, so the top bar slid off the right edge */
+.lb-body{overflow-x:clip}
+@media(max-width:379px){#flHero .fl-hero{background-size:auto 74%!important}}
+
+/* A. Not behind: the words stand on the horizon, the lanes run out from under them and widen as they come closer */
+#slow{--vsp-h:58%}
+.lb-stick::before{background:linear-gradient(180deg,#D8603F 0%,#EE8A5E calc(var(--vsp-h) - 34%),#F8AE7D calc(var(--vsp-h) - 14%),#FFD9A8 var(--vsp-h),#CF5C3B var(--vsp-h),#B84930 100%)}
+.lb-track{top:var(--vsp-h);bottom:auto;height:calc(100% - var(--vsp-h));transform-origin:50% 0}
+.lb-ht{top:var(--vsp-h);transform:translateY(-100%)}
+.lb-ht>*{align-self:end}
+.lb-a{color:#3B150C;text-shadow:none;line-height:.86!important;padding-bottom:.06em;letter-spacing:-.06em!important}
+.lb-stick .vsp-sh{position:absolute;left:0;right:0;top:var(--vsp-h);height:13%;z-index:1;pointer-events:none;opacity:clamp(0,calc(1 - var(--p)*2.2),1);background:linear-gradient(180deg,rgba(80,20,8,.42),rgba(80,20,8,0))}
+@media(max-width:700px){.lb-a{font-size:clamp(56px,20vw,96px)}}
+/* B. Shake it off: the sun sits behind real clouds and breaks out as you move */
+.vsp-cl{position:absolute;inset:-4%;pointer-events:none;background:url("img/home/clouds.webp") center/cover no-repeat;filter:grayscale(calc(1 - var(--b))) brightness(calc(.88 + .16*var(--b)));transform:translateY(calc(var(--b)*20% - 3%)) scale(calc(-1.12 + .06*var(--b)),calc(1.12 - .06*var(--b)))}
+</style>
+<script id="vspJs">
+(()=>{
+/* 4. clip label: "The Dodo · 1:46" becomes "1:46" (the channel is already named under the title) */
+const len=()=>document.querySelectorAll('#news .vmeta:not(.vsp-len)').forEach(e=>{const m=e.textContent.match(/\d+:\d\d(?::\d\d)?\s*$/);if(m){e.textContent=m[0].trim();e.classList.add('vsp-len')}});
+len();const f=document.getElementById('news');if(f)new MutationObserver(len).observe(f,{childList:true,subtree:true});
+/* A. lanes as real perspective shapes: a point at the horizon, wide at your feet */
+const tr=document.querySelector('.lb-track');if(tr){tr.setAttribute('viewBox','0 0 1000 460');tr.setAttribute('preserveAspectRatio','xMidYMin slice');
+ const P=[-900,-420,-80,240,500,760,1080,1420,1900],w=13;tr.innerHTML='<g fill="#FCFBF8">'+P.map(x=>`<path d="M500 0L${x-w} 460H${x+w}z"/>`).join('')+'</g><g fill="#FCFBF8" opacity=".5"><path d="M-900 118h2800v3h-2800zM-900 262h2800v6h-2800z"/></g>';
+ const sh=document.createElement('i');sh.className='vsp-sh';sh.setAttribute('aria-hidden','true');tr.after(sh)}
+/* B. cloud layer in front of the sun */
+const c=document.getElementById('skCv');if(c&&!document.querySelector('.vsp-cl')){const d=document.createElement('div');d.className='vsp-cl';d.setAttribute('aria-hidden','true');c.after(d)}
+})();
+</script>
+<!-- VSP END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
