@@ -973,6 +973,26 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
  .bk-ai{padding:20px}
  .bk .note{font-size:14px;padding-bottom:84px}
 }
+.bk-wf{margin:46px 0 10px}
+.bk-wfh h3{font:700 clamp(24px,3vw,32px)/1.1 var(--fd),sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.bk-wfh p{opacity:.66;font-size:15px;margin:0 0 18px;max-width:46ch}
+.bk-slips{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 20px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bk-slips::-webkit-scrollbar{display:none}
+.bk-slip{flex:none;width:236px;scroll-snap-align:start;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;text-align:left;border:0;cursor:pointer;
+ background:#F4EDE1;color:#2B2620;border-radius:8px;padding:18px 16px 16px;position:relative;font:inherit;
+ box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 12px 26px -18px rgba(60,40,10,.55);transition:transform .25s cubic-bezier(.2,1.4,.3,1)}
+.bk-slip::before{content:"";position:absolute;left:16px;right:16px;top:9px;border-top:1px dashed rgba(80,60,30,.25)}
+.bk-slip:active{transform:scale(.97)}
+@media (hover:hover){.bk-slip:hover{transform:translateY(-4px) rotate(-.6deg)}}
+.bk-slip .bk-sc{position:relative;width:64px;height:96px;border-radius:2px 4px 4px 2px;background:var(--bkc);color:var(--bkt);overflow:hidden;
+ display:flex;align-items:flex-end;padding:6px;font:700 10px/1.1 var(--fd),sans-serif;box-shadow:inset 4px 0 6px -4px rgba(0,0,0,.4),0 6px 12px -8px rgba(0,0,0,.5)}
+.bk-slip .bk-sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk-slip b{display:block;font:700 16px/1.2 var(--fd),sans-serif;letter-spacing:-.01em}
+.bk-slip em{display:block;font-style:normal;opacity:.62;font-size:13px;margin:3px 0 8px}
+.bk-slip p{font-size:13.5px;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bk-slip small{grid-column:1/-1;font-size:12px;opacity:.6;letter-spacing:.02em}
+.bk-sp .bk-rb{display:none;position:absolute;top:-1px;right:5px;width:7px;height:20px;background:#C4623A;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);transform:translateY(-9px);pointer-events:none}
+.bk-sp.bk-rd .bk-rb{display:block}
 @media (prefers-reduced-motion:reduce){.bk-sp,.bk-time button{transition:none}.bk-shelf.in .bk-sp,.bk-info.rise>*{animation:none}}
 </style>
 <section id="read" role="tabpanel" aria-labelledby="t-read" hidden>
@@ -988,10 +1008,14 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
   <div class="bk-shelves" id="bkShelf"></div>
   <div class="bk-row">
    <button type="button" class="wluck" id="bkLuck"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Pick one for me</button>
-   <span class="bk-c" id="bkCount">30 books. Thin spine = quick read.</span>
+   <span class="bk-c" id="bkCount">30 books to read here. Thin spine = quick read.</span>
+  </div>
+  <div class="bk-wf" id="bkWf">
+   <div class="bk-wfh"><h3>Worth finding</h3><p>Out in the world. Modern books we love, kept by libraries and bookshops.</p></div>
+   <div class="bk-slips" id="bkSlips" role="list"></div>
   </div>
   <div class="bk-ai" id="bkAi" data-k="read"></div>
-  <p class="note">Only happy reads, no sad endings. Reading times at about 250 words a minute. Free classics open on Project Gutenberg. Covers from Open Library.</p>
+  <p class="note">Only happy reads, no sad endings. All 30 open right here, free. Reading times at about 250 words a minute. Texts from Standard Ebooks and Project Gutenberg (public domain).</p>
  </div>
  <div class="bk-open" id="bkOpen" role="dialog" aria-modal="true" aria-labelledby="bkT" hidden>
   <button type="button" class="bk-x" id="bkX" aria-label="Put the book back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1663,7 +1687,7 @@ const W=[
 ].map(a=>({t:a[0],k:a[1],l:a[2],y:a[3],m:a[4],r:a[5],yt:a[6],s:a[7]}));
 // mood tags (Claude's judgement from each title's tone)
 const MOOD={'Paddington 2':'cosy','Paddington':'cosy','My Neighbor Totoro':'cosy','Kiki\u2019s Delivery Service':'cosy','Ponyo':'cosy','The Intouchables':'lift','Chef':'cosy','Sing Street':'lift','Amélie':'cosy','The Secret Life of Walter Mitty':'lift','Ratatouille':'lift','Singin\u2019 in the Rain':'lift','Groundhog Day':'laugh','The Princess Bride':'laugh','The Intern':'cosy','Napoleon Dynamite':'laugh','School of Rock':'laugh','Elf':'laugh','Ferris Bueller\u2019s Day Off':'laugh','Hairspray':'lift','Mrs. Doubtfire':'laugh','Zootopia':'laugh','Mamma Mia!':'lift','Legally Blonde':'lift','Night at the Museum':'laugh','The Lego Movie':'laugh','Bluey':'cosy','Gullak':'cosy','Yeh Meri Family':'cosy','Ted Lasso':'lift','Parks and Recreation':'laugh','Schitt\u2019s Creek':'laugh','Derry Girls':'laugh','Brooklyn Nine-Nine':'laugh','Call My Agent!':'laugh','Welcome to Waikiki':'laugh','Abbott Elementary':'laugh','The Good Place':'laugh','Business Proposal':'laugh','Maamla Legal Hai':'laugh','Paquita Salas':'laugh','The Makanai':'cosy','Haikyu!!':'lift','Kaguya-sama: Love Is War':'laugh','The Disastrous Life of Saiki K.':'laugh','Nichijou':'laugh','Spy x Family':'laugh','Barakamon':'cosy','Delicious in Dungeon':'cosy','Laid-Back Camp':'cosy','K-On!':'cosy','Skip and Loafer':'cosy'};
-W.forEach(w=>w.mo=w.k==='curious'?'curious':(MOOD[w.t]||'laugh'));
+W.forEach(w=>w.mo=w.k==='curious'?'curious':(MOOD[w.t]||'laugh'));window.happyWatch={get list(){return W}};
 const MC={laugh:'#FFB703',cosy:'#2EC4B6',lift:'#FF5D8F',curious:'#9BB8FF'};
 const MN={laugh:'Laugh',cosy:'Cosy',lift:'Lift',curious:'Curious'};
 const TN={20:'20 min',60:'1 hour',120:'2 hours'};
@@ -5256,180 +5280,6 @@ window.happySun={sunEl,riseNear,eventNear,get set(){return SET},list:()=>list.ma
 })();
 </script>
 <!-- SUN END -->
-<!-- BKS START: Read shelf logic. Source: happy-web/extras/books/bks.html -->
-<script id="bksJs">
-(()=>{
-const $=id=>document.getElementById(id),R=document.documentElement;
-const sec=$('read');if(!sec)return;
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GB='https://www.gutenberg.org/ebooks/',OL='https://openlibrary.org/isbn/';
-/* id, title, short spine title, author, year, kind, minutes, group, colour, text colour, height, hook, praise, free Gutenberg id or ISBN. Facts checked 19 Dec 2026 (Wikipedia, Project Gutenberg, publisher pages). */
-const B=[
- {k:'gift',t:'The Gift of the Magi',s:'The Gift of the Magi',a:'O. Henry',y:1905,kd:'Short story',m:10,c:'#8E2C2C',x:'#F6E7D2',h:236,hook:'A broke young couple. One secret Christmas present each. A twist that makes you smile.',pr:'A classic for over 100 years.',gb:7256},
- {k:'red',t:'The Ransom of Red Chief',s:'The Ransom of Red Chief',a:'O. Henry',y:1907,kd:'Short story',m:20,c:'#E4572E',x:'#1E1A17',h:262,hook:'Two crooks kidnap a boy. He is so wild that they pay his dad to take him back.',pr:'Made into films more than once. In the book Whirligigs.',gb:1595},
- {k:'jeeves',t:'Jeeves Takes Charge',s:'Jeeves Takes Charge',a:'P. G. Wodehouse',y:1916,kd:'Short story',m:30,c:'#1F3A5F',x:'#F2D27A',h:250,hook:'A lazy young gentleman hires a valet who is much, much cleverer than him.',pr:'The first Jeeves and Wooster story. In the book Carry On, Jeeves.',gb:65974},
- {k:'mole',t:'The Boy, the Mole, the Fox and the Horse',s:'The Boy & the Mole',a:'Charlie Mackesy',y:2019,kd:'Drawings + words',m:20,c:'#EDE5D6',x:'#2B2A28',h:286,hook:'Four friends, soft ink drawings and short, kind lines about being brave.',pr:'Barnes & Noble Book of the Year, 2019.',isbn:'9780062976581'},
- {k:'pooh',t:'Winnie-the-Pooh',s:'Winnie-the-Pooh',a:'A. A. Milne',y:1926,kd:'Stories',m:90,c:'#F2B33D',x:'#3A2A12',h:270,hook:'A bear of very little brain, a lot of honey, and friends who always turn up.',pr:'Turned 100 years old in 2026.',gb:67098},
- {k:'psalm',t:'A Psalm for the Wild-Built',s:'Psalm for the Wild-Built',a:'Becky Chambers',y:2021,kd:'Short novel',m:120,c:'#5B9A68',x:'#F4F0E4',h:246,hook:'A tea monk meets a robot in the woods. Together they ask what a good life needs.',pr:'Hugo Award, Best Novella, 2022.',isbn:'9781250236210'},
- {k:'mori',t:'Days at the Morisaki Bookshop',s:'Morisaki Bookshop',a:'Satoshi Yagisawa',y:2010,kd:'Short novel',m:150,c:'#355C7D',x:'#F7E9C8',h:258,hook:'A young woman moves above her uncle\u2019s tiny Tokyo bookshop and slowly feels at home.',pr:'An international bestseller.',isbn:'9780063278677'},
- {k:'boat',t:'Three Men in a Boat',s:'Three Men in a Boat',a:'Jerome K. Jerome',y:1889,kd:'Funny novel',m:300,c:'#2E7F8C',x:'#F4EFE6',h:276,hook:'Three friends and a dog row up the Thames. Almost everything goes wrong.',pr:'Never out of print since 1889.',gb:308},
- {k:'rosie',t:'The Rosie Project',s:'The Rosie Project',a:'Graeme Simsion',y:2013,kd:'Novel',m:360,c:'#D9443A',x:'#FFF4E6',h:300,hook:'A very logical professor writes a long survey to find a wife. Then he meets Rosie.',pr:'More than 3.5 million copies sold. Australian Book of the Year, 2014.',isbn:'9781476729091'},
- {k:'latte',t:'Legends & Lattes',s:'Legends & Lattes',a:'Travis Baldree',y:2022,kd:'Cosy fantasy',m:360,c:'#6E4B3A',x:'#F3DFC1',h:292,hook:'A tired orc warrior puts down her sword and opens a coffee shop.',pr:'Hugo and Nebula Award finalist, 2023.',isbn:'9781250886088'},
- {k:'sea',t:'The House in the Cerulean Sea',s:'House in the Cerulean Sea',a:'TJ Klune',y:2020,kd:'Novel',m:480,c:'#3FA7B5',x:'#0F2A33',h:306,hook:'A lonely rule-follower visits an island home for magical kids, and finds a family.',pr:'Alex Award and Mythopoeic Award, 2021.',isbn:'9781250217288'},
- {k:'human',t:'Humankind: A Hopeful History',s:'Humankind',a:'Rutger Bregman',y:2020,kd:'True stories',m:600,c:'#F0E6D2',x:'#C2410C',h:296,hook:'Real stories that show most people are kind. A calm answer to scary news.',pr:'Sunday Times and New York Times bestseller.',isbn:'9780316418539'},
- {k:'open',t:'The Open Window',s:'The Open Window',a:'Saki',y:1914,kd:'Short story',m:10,c:'#2F4858',x:'#F2E8CF',h:228,hook:'A nervous man visits a quiet country house. A girl of fifteen tells him a story. Do not trust her.',pr:'One of Saki\u2019s best-known stories. In the book Beasts and Super-Beasts.',gb:269},
- {k:'frog',t:'The Celebrated Jumping Frog of Calaveras County',s:'The Jumping Frog',a:'Mark Twain',y:1865,kd:'Short story',m:15,c:'#7A9E3F',x:'#1C2410',h:246,hook:'A man who bets on anything, even a frog that out-jumps every frog in the county.',pr:'The story that made Mark Twain famous. In The Best American Humorous Short Stories.',gb:10947},
- {k:'whale',t:'How the Whale Got His Throat',s:"The Whale's Throat",a:'Rudyard Kipling',y:1902,kd:'Short story',m:10,c:'#1C6E8C',x:'#F7E7B4',h:222,hook:'A hungry whale swallows a clever sailor. The sailor has a plan. Silly, and fun to read out loud.',pr:'From Just So Stories, 1902.',gb:2781},
- {k:'pigs',t:'Pigs Is Pigs',s:'Pigs Is Pigs',a:'Ellis Parker Butler',y:1905,kd:'Short story',m:15,c:'#E89AA9',x:'#3A1820',h:236,hook:'A railway clerk says guinea pigs are pigs and must pay the pig rate. Then they keep having babies.',pr:'Made into a Disney cartoon in 1954.',gb:2004},
- {k:'panda',t:'Big Panda and Tiny Dragon',s:'Big Panda & Tiny Dragon',a:'James Norbury',y:2021,kd:'Drawings + words',m:20,c:'#F4F1EA',x:'#1F2A24',h:276,hook:'Two friends walk through the seasons. Short, kind thoughts with soft ink drawings.',pr:'Went in at No. 3 on the Sunday Times bestseller chart.',isbn:'9780241529324'},
- {k:'dragon',t:'The Reluctant Dragon',s:'The Reluctant Dragon',a:'Kenneth Grahame',y:1898,kd:'Short story',m:40,c:'#3E7C59',x:'#F4E9C9',h:264,hook:'A dragon who would rather write poems, and a boy who helps him skip a fight he does not want.',pr:'Made into a Disney film in 1941. By the author of The Wind in the Willows.',gb:21588},
- {k:'carol',t:'A Christmas Carol',s:'A Christmas Carol',a:'Charles Dickens',y:1843,kd:'Short novel',m:120,c:'#2C4A3E',x:'#E9C46A',h:262,hook:'A grumpy old man gets one night with three ghosts, and wakes up kind.',pr:'Never out of print since 1843.',gb:46},
- {k:'alice',t:'Alice\u2019s Adventures in Wonderland',s:'Alice in Wonderland',a:'Lewis Carroll',y:1865,kd:'Novel',m:120,c:'#6FA8DC',x:'#10233A',h:254,hook:'A girl falls down a rabbit hole into a world of talking cats, tea parties and happy nonsense.',pr:'A classic since 1865.',gb:11},
- {k:'crown',t:'A Prayer for the Crown-Shy',s:'Prayer for the Crown-Shy',a:'Becky Chambers',y:2022,kd:'Short novel',m:120,c:'#C98B3B',x:'#241708',h:244,hook:'The tea monk and the robot keep travelling. More kind talks, more good tea.',pr:'The follow-up to the Hugo-winning Psalm.',isbn:'9781250236234'},
- {k:'harris',t:'Mrs Harris Goes to Paris',s:'Mrs Harris Goes to Paris',a:'Paul Gallico',y:1958,kd:'Short novel',m:120,c:'#D8A7B1',x:'#2A1418',h:250,hook:'A London cleaner saves for years to buy one Dior dress. Paris is not ready for her.',pr:'Made into a film in 2022.',isbn:'9781408808566'},
- {k:'oz',t:'The Wonderful Wizard of Oz',s:'The Wizard of Oz',a:'L. Frank Baum',y:1900,kd:'Novel',m:150,c:'#2A9D8F',x:'#F6E27A',h:268,hook:'A girl, a scarecrow, a tin man and a lion walk the yellow brick road together.',pr:'The book behind the 1939 film.',gb:55},
- {k:'toll',t:'The Phantom Tollbooth',s:'The Phantom Tollbooth',a:'Norton Juster',y:1961,kd:'Novel',m:180,c:'#E76F51',x:'#1D1A2F',h:258,hook:'A bored boy drives through a toy tollbooth into a land of word jokes and number games.',pr:'A classic since 1961.',isbn:'9780394820378'},
- {k:'kiki',t:'Kiki\u2019s Delivery Service',s:"Kiki's Delivery Service",a:'Eiko Kadono',y:1985,kd:'Novel',m:180,c:'#2B3A67',x:'#F6D6A8',h:252,hook:'A 13-year-old witch moves to a seaside town and starts a flying delivery service.',pr:'The book behind the Studio Ghibli film.',isbn:'9781984896667'},
- {k:'willows',t:'The Wind in the Willows',s:'The Wind in the Willows',a:'Kenneth Grahame',y:1908,kd:'Novel',m:240,c:'#556B2F',x:'#F1E3B5',h:284,hook:'Mole, Rat, Badger and the very silly Toad, messing about on the river.',pr:'A classic since 1908.',gb:289},
- {k:'april',t:'The Enchanted April',s:'The Enchanted April',a:'Elizabeth von Arnim',y:1922,kd:'Novel',m:300,c:'#B79CD9',x:'#241A33',h:278,hook:'Four tired women rent an Italian castle for April. The sun and the flowers slowly change them.',pr:'Made into a film in 1992.',gb:16389},
- {k:'durrell',t:'My Family and Other Animals',s:'My Family and Other Animals',a:'Gerald Durrell',y:1956,kd:'True story',m:420,c:'#F4A261',x:'#2B1A0E',h:302,hook:'A boy, his chaotic family and a house full of animals on the Greek island of Corfu.',pr:'Made into the TV series The Durrells, 2016.',isbn:'9780241951460'},
- {k:'witches',t:'The Very Secret Society of Irregular Witches',s:'Irregular Witches',a:'Sangu Mandanna',y:2022,kd:'Cosy fantasy',m:420,c:'#5E3A8C',x:'#F7D9A6',h:288,hook:'A lonely witch is asked to teach three young witches, and finds friends and a home.',pr:'The New York Times called it \u201can effervescent stunner\u201d.',isbn:'9780593439357'},
- {k:'pride',t:'Pride and Prejudice',s:'Pride and Prejudice',a:'Jane Austen',y:1813,kd:'Novel',m:480,c:'#A23B4C',x:'#F5E6D3',h:298,hook:'Clever Elizabeth and proud Mr Darcy really do not like each other. At first.',pr:'Loved for over 200 years.',gb:1342}
-];
-const G={tea:b=>b.m<=45,eve:b=>b.m>45&&b.m<=180,wk:b=>b.m>180};
-const TIER=[['tea','A cup of tea','under 45 min'],['eve','An evening','1.5 to 3 hours'],['wk','A weekend','4 hours or more']];
-B.sort((p,q)=>p.m-q.m);
-const len=m=>m<60?m+' min':(m%60?(m/60).toFixed(1).replace('.0',''):m/60)+' h';
-const sw=m=>Math.round(34+13.5*Math.log2(m/10+1));
-/* spine title size: fit the title to the spine height */
-const fs=b=>Math.max(11,Math.min(17,Math.floor((b.h-58)/(b.s.length*.56))));
-const shelf=$('bkShelf');
-const spine=(b,i)=>`<div role="listitem" style="display:contents"><button type="button" class="bk-sp" data-k="${b.k}" style="--i:${i};--bkc:${b.c};--bkt:${b.x};--bkw:${sw(b.m)}px;--bkh:${b.h}px;--bkf:${fs(b)}px" aria-label="${esc(b.t)} by ${esc(b.a)}, ${len(b.m)}${b.gb?', free':''}"><span class="st">${esc(b.s)}</span>${sw(b.m)>=50?`<span class="sa">${esc(b.a.split(' ').pop())}</span>`:'<span class="sa"></span>'}<span class="sf">${len(b.m)}</span></button></div>`;
-shelf.innerHTML=TIER.map(([k,n,d])=>`<div class="bk-tier" data-g="${k}"><p class="bk-tl"><b>${n}</b><span>${d}</span></p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${n}, ${d}">${B.filter(G[k]).map(spine).join('')}</div></div></div>`).join('');
-/* time filter: matching books lift, others step back */
-let g='';
-const time=$('bkTime');
-function filt(ng,quiet){g=ng;sec.dataset.g=g;time.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
- let n=0;shelf.querySelectorAll('.bk-sp').forEach(el=>{const b=B.find(x=>x.k===el.dataset.k),ok=!g||G[g](b);if(ok)n++;el.classList.toggle('on',!!g&&ok)});
- shelf.querySelectorAll('.bk-tier').forEach(t=>{t.classList.toggle('off',!!g&&t.dataset.g!==g);t.classList.toggle('on',t.dataset.g===g)});
- $('bkCount').textContent=g?n+' books fit. Tap one.':B.length+' books. Thin spine = quick read.';
- if(g&&!quiet){const t=shelf.querySelector('.bk-tier.on');t&&t.getBoundingClientRect().top>innerHeight*.55&&t.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
- try{localStorage.setItem('happy.bk.g',g)}catch(e){}}
-time.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)filt(g===b.dataset.g?'':b.dataset.g)});
-try{const s=localStorage.getItem('happy.bk.g');if(s&&G[s])filt(s,1)}catch(e){}
-/* shelf rises in the first time Read opens */
-new MutationObserver(()=>{if(!sec.hidden&&!shelf.dataset.in){shelf.dataset.in=1;if(!reduce){shelf.classList.add('in');setTimeout(()=>shelf.classList.remove('in'),1400)}}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
-/* opened book */
-const ov=$('bkOpen'),bk=$('bk3d'),info=$('bkInfo');document.body.appendChild(ov);
-let cur=null,anim=null,pushed=false;
-function cover(b){
- const tc=`<div class="bk-tc"><span class="o"></span><span class="k">${esc(b.kd)} · ${b.y}</span><span class="n">${esc(b.t)}</span><span class="a">${esc(b.a)}</span></div>`;
- return b.isbn?tc+`<img alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-L.jpg?default=false" onerror="this.remove()" loading="eager" decoding="async">`:tc;
-}
-const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-function fill(b){
- cur=b;
- if(!ov.hidden){shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));const o=spineOf(b);o&&o.classList.add('out')}
- bk.style.setProperty('--bkc',b.c);bk.style.setProperty('--bkt',b.x);
- const d=Math.max(26,Math.round(sw(b.m)*(innerWidth<=760?.62:.8)));bk.style.setProperty('--d',d+'px');
- bk.querySelector('.bk-front').innerHTML=cover(b);
- bk.querySelector('.bk-side span').textContent=b.s;
- $('bkMeta').innerHTML=`<span>${len(b.m)}</span><span>${esc(b.kd)}</span><span>${b.y}</span>${b.gb?'<span>Free</span>':''}`;
- $('bkT').textContent=b.t;$('bkBy').textContent='by '+b.a;$('bkHook').textContent=b.hook;$('bkPr').textContent=b.pr;
- info.style.setProperty('--c2',b.c==='#EDE5D6'||b.c==='#F0E6D2'?'#FFB703':b.c);
- const go=$('bkGo');go.href=b.gb?GB+b.gb:OL+b.isbn;go.innerHTML=(b.gb?'Read it free':'Find it: library or shop')+arrow;
- info.classList.remove('rise');void info.offsetWidth;if(!reduce)info.classList.add('rise');
-}
-const END='rotateY(14deg) rotateX(2deg)';
-function fromSpine(el){
- const s=el.getBoundingClientRect(),t=bk.getBoundingClientRect();
- const dx=(s.left+s.width/2)-(t.left+t.width/2),dy=(s.top+s.height/2)-(t.top+t.height/2),sc=s.height/t.height;
- return [`translate(${dx}px,${dy}px) scale(${sc}) rotateY(90deg)`,`translate(${dx}px,${dy-40*sc}px) scale(${sc}) rotateY(90deg)`];
-}
-function spineOf(b){return shelf.querySelector(`.bk-sp[data-k="${b.k}"]`)}
-function open(b,el){
- fill(b);ov.hidden=false;ov.classList.remove('shut');R.classList.add('bk-on');
- shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));
- if(!pushed){history.pushState({hx:'bk'},'',location.href);pushed=true}
- el=el||spineOf(b);
- if(reduce||!el||!bk.animate){ov.classList.add('fade');bk.style.transform=END}
- else{
-  ov.classList.remove('fade');
-  const [a,up]=fromSpine(el);el.classList.add('out');
-  anim&&anim.cancel();
-  anim=bk.animate([{transform:a},{transform:up,offset:.22},{transform:'rotateY(32deg) rotateX(2deg) scale(1.03)',offset:.75},{transform:END}],{duration:1000,easing:'cubic-bezier(.3,.7,.2,1)'});
-  ov.animate([{backgroundColor:'rgba(11,12,18,0)'},{backgroundColor:'rgba(11,12,18,.9)'}],{duration:450,easing:'ease-out'});
- }
- setTimeout(()=>$('bkX').focus({preventScroll:true}),reduce?0:350);
-}
-function close(fromPop){
- if(ov.hidden)return;
- const b=cur,el=b&&spineOf(b);
- const done=()=>{ov.hidden=true;ov.classList.remove('shut');R.classList.remove('bk-on');shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));el&&el.focus({preventScroll:true})};
- if(pushed){pushed=false;if(!fromPop&&history.state&&history.state.hx==='bk')history.back()}
- if(reduce||!el||!bk.animate||!el.offsetParent){ov.classList.add('shut');setTimeout(done,280);return}
- const [a,up]=fromSpine(el);
- anim&&anim.cancel();
- anim=bk.animate([{transform:END},{transform:up,offset:.6},{transform:a}],{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
- info.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
- ov.animate([{backgroundColor:'rgba(11,12,18,.9)'},{backgroundColor:'rgba(11,12,18,0)'}],{duration:620,fill:'forwards'});
- anim.onfinish=()=>{done();anim.cancel();info.getAnimations().forEach(x=>x.cancel());ov.getAnimations().forEach(x=>x.cancel())};
-}
-addEventListener('popstate',()=>{if(pushed){pushed=false;close(true)}});
-shelf.addEventListener('click',e=>{const el=e.target.closest('.bk-sp');if(!el)return;open(B.find(x=>x.k===el.dataset.k),el)});
-$('bkX').addEventListener('click',()=>close());
-ov.addEventListener('click',e=>{if(e.target===ov)close()});
-function next(dir){const L=B.filter(b=>!g||G[g](b));const i=L.indexOf(cur);const n=L[(i+dir+L.length)%L.length];
- if(reduce||!bk.animate){fill(n);return}
- bk.animate([{transform:END},{transform:'rotateY(-80deg) translateX(-60px)',opacity:0}],{duration:240,easing:'ease-in'}).onfinish=()=>{fill(n);bk.animate([{transform:'rotateY(90deg) translateX(60px)',opacity:0},{transform:END,opacity:1}],{duration:520,easing:'cubic-bezier(.2,1.2,.3,1)'})};
-}
-$('bkNx').addEventListener('click',()=>next(1));
-document.addEventListener('keydown',e=>{if(ov.hidden)return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight')next(1);else if(e.key==='ArrowLeft')next(-1);
- else if(e.key==='Tab'){const f=[...ov.querySelectorAll('a[href],button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
-/* leaving Read (tab, Home) puts the book back */
-new MutationObserver(()=>{if(sec.hidden&&!ov.hidden){ov.hidden=true;R.classList.remove('bk-on');shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));if(pushed){pushed=false;if(history.state&&history.state.hx==='bk')history.back()}}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
-$('bkLuck').addEventListener('click',()=>{const L=B.filter(b=>!g||G[g](b));let n;do{n=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&n===cur);open(n)});
-
-/* ---------- "Read them all? / Seen them all?" copy-paste AI prompts ---------- */
-const P={
- read:{h:'Read them all?',p:'Copy this into ChatGPT, Gemini or Claude. Add books you loved where it says so.',
-  q:`I want a feel-good book that leaves me happy and calm.
-
-Books I have read and loved: [add yours here], ${['sea','latte','psalm','mori','rosie','boat','pooh','durrell'].map(k=>B.find(b=>b.k===k).t).join(', ')}.
-
-Suggest 5 books or short stories like these.
-Rules: warm, funny or hopeful, with a happy ending. No death of a main character, no abuse, no war, nothing that will make me cry.
-
-For each one give: title, author, year, about how long it takes to read, and one line on why it feels good. Mix short and long reads, and include at least one book first written in another language.`},
- watch:{h:'Seen them all?',p:'Copy this into ChatGPT, Gemini or Claude. Add films and shows you loved where it says so.',
-  q:`I want a feel-good film or series that leaves me happy.
-
-Ones I have seen and loved: [add yours here], Paddington 2, My Neighbor Totoro, The Intouchables, Amélie, Ted Lasso, Schitt's Creek, Gullak.
-
-Suggest 5 more like these.
-Rules: warm, funny or uplifting, with a happy ending. No death of a main character, no abuse, no war, no horror, nothing that will make me cry.
-
-For each one give: title, year, country and language, length (film minutes, or episode length and number of seasons), where it is usually streamed, and one line on why it feels good. Mix countries and languages.`}
-};
-const toastEl=$('toast');let tT=0;
-const toast=t=>{if(!toastEl)return;toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)};
-function box(el,k){
- const d=P[k];el.dataset.k=k;
- el.innerHTML=`<div><h3>${d.h}</h3><p>${d.p}</p></div><div><pre>${esc(d.q)}</pre><div class="bk-aib"><button type="button" class="bk-cp">Copy the prompt</button><button type="button" class="bk-more" aria-expanded="false">Read the whole prompt</button></div></div>`;
- const pre=el.querySelector('pre');
- el.querySelector('.bk-more').addEventListener('click',e=>{const o=pre.classList.toggle('full');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Show less':'Read the whole prompt'});
- el.querySelector('.bk-cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d.q);toast('Copied. Paste it into your AI app.')}catch(err){pre.classList.add('full');const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected. Copy it with your keyboard or long-press.')}});
-}
-box($('bkAi'),'read');
-{const w=document.querySelector('#movies .w4'),note=w&&w.querySelector(':scope>.note');
- if(w&&!w.querySelector('.bk-ai')){const el=document.createElement('div');el.className='bk-ai';box(el,'watch');note?w.insertBefore(el,note):w.appendChild(el)}}
-
-addEventListener('claude:export',e=>e.detail.setRows('#bkShelf',B.map(b=>({Title:b.t,Author:b.a,Year:b.y,Type:b.kd,Time:len(b.m),Why:b.hook,Praise:b.pr,Link:b.gb?GB+b.gb:OL+b.isbn}))));
-window.happyBooks={open:k=>open(B.find(b=>b.k===k)),close:()=>close(),get list(){return B}};
-})();
-</script>
-<!-- BKS END -->
 <!-- HNV START: Home calmer + navigation pass (19 Dec 2026, thread "Improve Fix your feed and site content"). Home tiles with words under photos + warm grade, "I don't know" door, First Light game card, phone sticky section label + sheet, laptop solid section band + hover panel, Unwind (film+book icon), "Set the vibe" music button, back-to-top at section ends. Source: happy-web/extras/hnv/ (hnv.html + apply.py). -->
 <style id="hnvCss">
 /* ---------- Home: calmer ---------- */
@@ -6813,10 +6663,1385 @@ const ld=$('ld');if(ld)new MutationObserver(()=>{const b=$('fruBox'),d=$('ldDoor
 addEventListener('storage',e=>{if(e.key===TOK){me=null;start()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)fetchNotes().catch(()=>{})});
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
-window.happyFromUs={open:()=>openLayer(false),notes:v=>openArchive(v),compose:()=>me&&openCompose(),get member(){return !!me}};
+window.happyFromUs={open:()=>openLayer(false),notes:v=>openArchive(v),compose:()=>me&&openCompose(),get member(){return !!me},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>openJoin('up',true)};
 })();
 </script>
 <!-- FRU END -->
+<!-- BKS START: Read shelf logic. Source: happy-web/extras/books/bks.html -->
+<script id="bksJs">
+(()=>{
+const $=id=>document.getElementById(id),R=document.documentElement;
+const sec=$('read');if(!sec)return;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GB='https://www.gutenberg.org/ebooks/',OL='https://openlibrary.org/isbn/';
+/* id, title, short spine title, author, year, kind, minutes, group, colour, text colour, height, hook, praise, free Gutenberg id or ISBN. Facts checked 19 Dec 2026 (Wikipedia, Project Gutenberg, publisher pages). */
+const B=[
+ {k:'gift',t:'The Gift of the Magi',s:'The Gift of the Magi',a:'O. Henry',y:1905,kd:'Short story',m:10,c:'#8E2C2C',x:'#F6E7D2',h:236,hook:'A broke young couple. One secret Christmas present each. A twist that makes you smile.',pr:'A classic for over 100 years.',gb:7256,r:1},
+ {k:'red',t:'The Ransom of Red Chief',s:'The Ransom of Red Chief',a:'O. Henry',y:1907,kd:'Short story',m:15,c:'#E4572E',x:'#1E1A17',h:262,hook:'Two crooks kidnap a boy. He is so wild that they pay his dad to take him back.',pr:'Made into films more than once. In the book Whirligigs.',gb:1595,r:1},
+ {k:'jeeves',t:'Jeeves Takes Charge',s:'Jeeves Takes Charge',a:'P. G. Wodehouse',y:1916,kd:'Short story',m:30,c:'#1F3A5F',x:'#F2D27A',h:250,hook:'A lazy young gentleman hires a valet who is much, much cleverer than him.',pr:'The first Jeeves and Wooster story. In the book Carry On, Jeeves.',gb:65974,r:1},
+ {k:'pooh',t:'Winnie-the-Pooh',s:'Winnie-the-Pooh',a:'A. A. Milne',y:1926,kd:'Stories',m:90,c:'#F2B33D',x:'#3A2A12',h:270,hook:'A bear of very little brain, a lot of honey, and friends who always turn up.',pr:'Turned 100 years old in 2026.',gb:67098,r:1},
+ {k:'boat',t:'Three Men in a Boat',s:'Three Men in a Boat',a:'Jerome K. Jerome',y:1889,kd:'Funny novel',m:260,c:'#2E7F8C',x:'#F4EFE6',h:276,hook:'Three friends and a dog row up the Thames. Almost everything goes wrong.',pr:'Never out of print since 1889.',gb:308,r:1},
+ {k:'open',t:'The Open Window',s:'The Open Window',a:'Saki',y:1914,kd:'Short story',m:5,c:'#2F4858',x:'#F2E8CF',h:228,hook:'A nervous man visits a quiet country house. A girl of fifteen tells him a story. Do not trust her.',pr:'One of Saki\u2019s best-known stories. In the book Beasts and Super-Beasts.',gb:269,r:1},
+ {k:'frog',t:'The Celebrated Jumping Frog of Calaveras County',s:'The Jumping Frog',a:'Mark Twain',y:1865,kd:'Short story',m:10,c:'#7A9E3F',x:'#1C2410',h:246,hook:'A man who bets on anything, even a frog that out-jumps every frog in the county.',pr:'The story that made Mark Twain famous. In The Best American Humorous Short Stories.',gb:10947,r:1},
+ {k:'whale',t:'How the Whale Got His Throat',s:"The Whale's Throat",a:'Rudyard Kipling',y:1902,kd:'Short story',m:5,c:'#1C6E8C',x:'#F7E7B4',h:222,hook:'A hungry whale swallows a clever sailor. The sailor has a plan. Silly, and fun to read out loud.',pr:'From Just So Stories, 1902.',gb:2781,r:1},
+ {k:'pigs',t:'Pigs Is Pigs',s:'Pigs Is Pigs',a:'Ellis Parker Butler',y:1905,kd:'Short story',m:15,c:'#E89AA9',x:'#3A1820',h:236,hook:'A railway clerk says guinea pigs are pigs and must pay the pig rate. Then they keep having babies.',pr:'Made into a Disney cartoon in 1954.',gb:2004,r:1},
+ {k:'dragon',t:'The Reluctant Dragon',s:'The Reluctant Dragon',a:'Kenneth Grahame',y:1898,kd:'Short story',m:40,c:'#3E7C59',x:'#F4E9C9',h:264,hook:'A dragon who would rather write poems, and a boy who helps him skip a fight he does not want.',pr:'Made into a Disney film in 1941. By the author of The Wind in the Willows.',gb:21588,r:1},
+ {k:'carol',t:'A Christmas Carol',s:'A Christmas Carol',a:'Charles Dickens',y:1843,kd:'Short novel',m:110,c:'#2C4A3E',x:'#E9C46A',h:262,hook:'A grumpy old man gets one night with three ghosts, and wakes up kind.',pr:'Never out of print since 1843.',gb:46,r:1},
+ {k:'alice',t:'Alice\u2019s Adventures in Wonderland',s:'Alice in Wonderland',a:'Lewis Carroll',y:1865,kd:'Novel',m:110,c:'#6FA8DC',x:'#10233A',h:254,hook:'A girl falls down a rabbit hole into a world of talking cats, tea parties and happy nonsense.',pr:'A classic since 1865.',gb:11,r:1},
+ {k:'oz',t:'The Wonderful Wizard of Oz',s:'The Wizard of Oz',a:'L. Frank Baum',y:1900,kd:'Novel',m:160,c:'#2A9D8F',x:'#F6E27A',h:268,hook:'A girl, a scarecrow, a tin man and a lion walk the yellow brick road together.',pr:'The book behind the 1939 film.',gb:55,r:1},
+ {k:'willows',t:'The Wind in the Willows',s:'The Wind in the Willows',a:'Kenneth Grahame',y:1908,kd:'Novel',m:230,c:'#556B2F',x:'#F1E3B5',h:284,hook:'Mole, Rat, Badger and the very silly Toad, messing about on the river.',pr:'A classic since 1908.',gb:289,r:1},
+ {k:'april',t:'The Enchanted April',s:'The Enchanted April',a:'Elizabeth von Arnim',y:1922,kd:'Novel',m:310,c:'#B79CD9',x:'#241A33',h:278,hook:'Four tired women rent an Italian castle for April. The sun and the flowers slowly change them.',pr:'Made into a film in 1992.',gb:16389,r:1},
+ {k:'pride',t:'Pride and Prejudice',s:'Pride and Prejudice',a:'Jane Austen',y:1813,kd:'Novel',m:490,c:'#A23B4C',x:'#F5E6D3',h:298,hook:'Clever Elizabeth and proud Mr Darcy really do not like each other. At first.',pr:'Loved for over 200 years.',gb:1342,r:1},
+ {k:'psmith',t:'Leave It to Psmith',s:'Leave It to Psmith',a:'P. G. Wodehouse',y:1923,kd:'Funny novel',m:350,c:'#E9C46A',x:'#2A2111',h:280,hook:'A cheerful young man who will do anything takes a job at a castle full of fake poets and a stolen necklace.',pr:'Wodehouse at his best, set at Blandings Castle.',r:1},
+ {k:'lucia',t:'Queen Lucia',s:'Queen Lucia',a:'E. F. Benson',y:1920,kd:'Funny novel',m:340,c:'#7B3F61',x:'#F6E4D8',h:286,hook:'The queen of a tiny English village fights to stay on top with tea parties, fake Italian and yoga.',pr:'First of the Mapp and Lucia books. TV series in 1985 and 2014.',r:1},
+ {k:'emma',t:'Emma',s:'Emma',a:'Jane Austen',y:1815,kd:'Novel',m:630,c:'#3E4A6B',x:'#F3E9D6',h:300,hook:'A clever young woman plays matchmaker for her whole village. She gets almost everything wrong.',pr:'Made into a film in 2020.',r:1},
+ {k:'five',t:'Five Children and It',s:'Five Children and It',a:'E. Nesbit',y:1902,kd:'Novel',m:210,c:'#D98E3A',x:'#2B1606',h:262,hook:'Five children dig up a grumpy sand fairy. He grants one wish a day, and every wish goes funny.',pr:'Read by children for over 120 years.',r:1},
+ {k:'banknote',t:'The £1,000,000 Bank-Note',s:'The Million Pound Note',a:'Mark Twain',y:1893,kd:'Short story',m:35,c:'#2F5D50',x:'#EAD9A8',h:244,hook:'A poor man is handed a one-million-pound note that nobody can change. London goes mad for him.',pr:'Made into a film with Gregory Peck in 1954.',r:1},
+ {k:'career',t:'My Financial Career',s:'My Financial Career',a:'Stephen Leacock',y:1910,kd:'Short story',m:5,c:'#C7B299',x:'#2A2018',h:220,hook:'A nervous man walks into a bank to open an account. It goes very, very badly.',pr:'From Literary Lapses, 1910.',r:1},
+ {k:'earnest',t:'The Importance of Being Earnest',s:'Being Earnest',a:'Oscar Wilde',y:1895,kd:'Play',m:80,c:'#1E2A3A',x:'#E8C9A0',h:258,hook:'Two young men invent fake people to skip boring duties. Then their stories crash into each other.',pr:'One of the funniest plays in English. Film in 2002.',r:1},
+ {k:'garden',t:'Elizabeth and Her German Garden',s:'Her German Garden',a:'Elizabeth von Arnim',y:1898,kd:'Diary novel',m:190,c:'#8FB573',x:'#1E2A14',h:266,hook:'A woman escapes busy life into her garden and writes about roses, snow and her funny husband.',pr:'A surprise bestseller in 1898.',r:1},
+ {k:'bummel',t:'Three Men on the Bummel',s:'Three Men on the Bummel',a:'Jerome K. Jerome',y:1900,kd:'Funny novel',m:270,c:'#B5523B',x:'#F7EADB',h:274,hook:'The three friends from the boat are back, this time on bicycles through Germany.',pr:'The follow-up to Three Men in a Boat.',r:1},
+ {k:'rabbit',t:'The Tale of Peter Rabbit',s:'Peter Rabbit',a:'Beatrix Potter',y:1902,kd:'Picture story',m:5,c:'#7FA7C9',x:'#14243A',h:226,hook:'A naughty little rabbit sneaks into Mr McGregor’s garden. With the original drawings.',pr:'More than 45 million copies sold.',r:1},
+ {k:'carbuncle',t:'The Adventure of the Blue Carbuncle',s:'The Blue Carbuncle',a:'Arthur Conan Doyle',y:1892,kd:'Short story',m:30,c:'#2B2D42',x:'#E5B8A8',h:252,hook:'Sherlock Holmes, a lost Christmas goose and a jewel inside it. No murder, just a clever puzzle.',pr:'A Sherlock Holmes Christmas story.',r:1},
+ {k:'lecks',t:'The Casting Away of Mrs. Lecks and Mrs. Aleshine',s:'Mrs. Lecks & Mrs. Aleshine',a:'Frank R. Stockton',y:1886,kd:'Funny novel',m:240,c:'#4F8FA6',x:'#F4EAD3',h:270,hook:'Two calm, practical widows are shipwrecked on an island and run it like their kitchen at home.',pr:'A bestseller in 1886.',r:1},
+ {k:'ruggles',t:'Ruggles of Red Gap',s:'Ruggles of Red Gap',a:'Harry Leon Wilson',y:1915,kd:'Funny novel',m:420,c:'#9C2F2F',x:'#F3E2C4',h:296,hook:'A very proper English butler is lost in a card game and sent to a wild town in the American West.',pr:'Made into a film with Charles Laughton in 1935.',r:1},
+ {k:'peterkin',t:'The Peterkin Papers',s:'The Peterkin Papers',a:'Lucretia P. Hale',y:1880,kd:'Stories',m:170,c:'#E6B8A2',x:'#3A1E14',h:262,hook:'A very muddled family solves every small problem the wrong way, until the lady from Philadelphia helps.',pr:'Loved since 1880.',r:1}
+];
+/* Worth finding: modern feel-good books, out in the world (library or shop). */
+const W=[
+ {k:'mole',t:'The Boy, the Mole, the Fox and the Horse',s:'The Boy & the Mole',a:'Charlie Mackesy',y:2019,kd:'Drawings + words',m:20,c:'#EDE5D6',x:'#2B2A28',h:286,hook:'Four friends, soft ink drawings and short, kind lines about being brave.',pr:'Barnes & Noble Book of the Year, 2019.',isbn:'9780062976581'},
+ {k:'psalm',t:'A Psalm for the Wild-Built',s:'Psalm for the Wild-Built',a:'Becky Chambers',y:2021,kd:'Short novel',m:120,c:'#5B9A68',x:'#F4F0E4',h:246,hook:'A tea monk meets a robot in the woods. Together they ask what a good life needs.',pr:'Hugo Award, Best Novella, 2022.',isbn:'9781250236210'},
+ {k:'mori',t:'Days at the Morisaki Bookshop',s:'Morisaki Bookshop',a:'Satoshi Yagisawa',y:2010,kd:'Short novel',m:150,c:'#355C7D',x:'#F7E9C8',h:258,hook:'A young woman moves above her uncle\u2019s tiny Tokyo bookshop and slowly feels at home.',pr:'An international bestseller.',isbn:'9780063278677'},
+ {k:'rosie',t:'The Rosie Project',s:'The Rosie Project',a:'Graeme Simsion',y:2013,kd:'Novel',m:360,c:'#D9443A',x:'#FFF4E6',h:300,hook:'A very logical professor writes a long survey to find a wife. Then he meets Rosie.',pr:'More than 3.5 million copies sold. Australian Book of the Year, 2014.',isbn:'9781476729091'},
+ {k:'latte',t:'Legends & Lattes',s:'Legends & Lattes',a:'Travis Baldree',y:2022,kd:'Cosy fantasy',m:360,c:'#6E4B3A',x:'#F3DFC1',h:292,hook:'A tired orc warrior puts down her sword and opens a coffee shop.',pr:'Hugo and Nebula Award finalist, 2023.',isbn:'9781250886088'},
+ {k:'sea',t:'The House in the Cerulean Sea',s:'House in the Cerulean Sea',a:'TJ Klune',y:2020,kd:'Novel',m:480,c:'#3FA7B5',x:'#0F2A33',h:306,hook:'A lonely rule-follower visits an island home for magical kids, and finds a family.',pr:'Alex Award and Mythopoeic Award, 2021.',isbn:'9781250217288'},
+ {k:'human',t:'Humankind: A Hopeful History',s:'Humankind',a:'Rutger Bregman',y:2020,kd:'True stories',m:600,c:'#F0E6D2',x:'#C2410C',h:296,hook:'Real stories that show most people are kind. A calm answer to scary news.',pr:'Sunday Times and New York Times bestseller.',isbn:'9780316418539'},
+ {k:'panda',t:'Big Panda and Tiny Dragon',s:'Big Panda & Tiny Dragon',a:'James Norbury',y:2021,kd:'Drawings + words',m:20,c:'#F4F1EA',x:'#1F2A24',h:276,hook:'Two friends walk through the seasons. Short, kind thoughts with soft ink drawings.',pr:'Went in at No. 3 on the Sunday Times bestseller chart.',isbn:'9780241529324'},
+ {k:'crown',t:'A Prayer for the Crown-Shy',s:'Prayer for the Crown-Shy',a:'Becky Chambers',y:2022,kd:'Short novel',m:120,c:'#C98B3B',x:'#241708',h:244,hook:'The tea monk and the robot keep travelling. More kind talks, more good tea.',pr:'The follow-up to the Hugo-winning Psalm.',isbn:'9781250236234'},
+ {k:'harris',t:'Mrs Harris Goes to Paris',s:'Mrs Harris Goes to Paris',a:'Paul Gallico',y:1958,kd:'Short novel',m:120,c:'#D8A7B1',x:'#2A1418',h:250,hook:'A London cleaner saves for years to buy one Dior dress. Paris is not ready for her.',pr:'Made into a film in 2022.',isbn:'9781408808566'},
+ {k:'toll',t:'The Phantom Tollbooth',s:'The Phantom Tollbooth',a:'Norton Juster',y:1961,kd:'Novel',m:180,c:'#E76F51',x:'#1D1A2F',h:258,hook:'A bored boy drives through a toy tollbooth into a land of word jokes and number games.',pr:'A classic since 1961.',isbn:'9780394820378'},
+ {k:'kiki',t:'Kiki\u2019s Delivery Service',s:"Kiki's Delivery Service",a:'Eiko Kadono',y:1985,kd:'Novel',m:180,c:'#2B3A67',x:'#F6D6A8',h:252,hook:'A 13-year-old witch moves to a seaside town and starts a flying delivery service.',pr:'The book behind the Studio Ghibli film.',isbn:'9781984896667'},
+ {k:'durrell',t:'My Family and Other Animals',s:'My Family and Other Animals',a:'Gerald Durrell',y:1956,kd:'True story',m:420,c:'#F4A261',x:'#2B1A0E',h:302,hook:'A boy, his chaotic family and a house full of animals on the Greek island of Corfu.',pr:'Made into the TV series The Durrells, 2016.',isbn:'9780241951460'},
+ {k:'witches',t:'The Very Secret Society of Irregular Witches',s:'Irregular Witches',a:'Sangu Mandanna',y:2022,kd:'Cosy fantasy',m:420,c:'#5E3A8C',x:'#F7D9A6',h:288,hook:'A lonely witch is asked to teach three young witches, and finds friends and a home.',pr:'The New York Times called it \u201can effervescent stunner\u201d.',isbn:'9780593439357'}
+];
+const G={tea:b=>b.m<=45,eve:b=>b.m>45&&b.m<=180,wk:b=>b.m>180};
+const TIER=[['tea','A cup of tea','under 45 min'],['eve','An evening','1.5 to 3 hours'],['wk','A weekend','4 hours or more']];
+B.sort((p,q)=>p.m-q.m);
+const len=m=>m<60?m+' min':(m%60?(m/60).toFixed(1).replace('.0',''):m/60)+' h';
+const sw=m=>Math.round(34+13.5*Math.log2(m/10+1));
+/* spine title size: fit the title to the spine height */
+const fs=b=>Math.max(11,Math.min(17,Math.floor((b.h-58)/(b.s.length*.56))));
+const shelf=$('bkShelf');
+const spine=(b,i)=>`<div role="listitem" style="display:contents"><button type="button" class="bk-sp" data-k="${b.k}" style="--i:${i};--bkc:${b.c};--bkt:${b.x};--bkw:${sw(b.m)}px;--bkh:${b.h}px;--bkf:${fs(b)}px" aria-label="${esc(b.t)} by ${esc(b.a)}, ${len(b.m)}, read here"><span class="st">${esc(b.s)}</span>${sw(b.m)>=50?`<span class="sa">${esc(b.a.split(' ').pop())}</span>`:'<span class="sa"></span>'}<span class="sf">${len(b.m)}</span><i class="bk-rb"></i></button></div>`;
+shelf.innerHTML=TIER.map(([k,n,d])=>`<div class="bk-tier" data-g="${k}"><p class="bk-tl"><b>${n}</b><span>${d}</span></p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${n}, ${d}">${B.filter(G[k]).map(spine).join('')}</div></div></div>`).join('');
+/* Worth finding slips */
+$('bkSlips').innerHTML=W.map(b=>`<button type="button" role="listitem" class="bk-slip" data-w="${b.k}" style="--bkc:${b.c};--bkt:${b.x}"><span class="bk-sc">${esc(b.s)}<img alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false" onerror="this.remove()" loading="lazy" decoding="async"></span><span><b>${esc(b.t)}</b><em>${esc(b.a)}</em><p>${esc(b.hook)}</p></span><small>Library or bookshop \u2197</small></button>`).join('');
+$('bkSlips').addEventListener('click',e=>{const el=e.target.closest('.bk-slip');if(el)open(W.find(x=>x.k===el.dataset.w))});
+/* started books wear a ribbon */
+function marks(){let P={};try{P=JSON.parse(localStorage.getItem('happy.rd.pos')||'{}')}catch(e){}shelf.querySelectorAll('.bk-sp').forEach(el=>el.classList.toggle('bk-rd',!!P[el.dataset.k]))}
+marks();addEventListener('happy:reader',()=>{marks();cur&&!ov.hidden&&goLab(cur)});
+/* time filter: matching books lift, others step back */
+let g='';
+const time=$('bkTime');
+function filt(ng,quiet){g=ng;sec.dataset.g=g;time.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
+ let n=0;shelf.querySelectorAll('.bk-sp').forEach(el=>{const b=B.find(x=>x.k===el.dataset.k),ok=!g||G[g](b);if(ok)n++;el.classList.toggle('on',!!g&&ok)});
+ shelf.querySelectorAll('.bk-tier').forEach(t=>{t.classList.toggle('off',!!g&&t.dataset.g!==g);t.classList.toggle('on',t.dataset.g===g)});
+ $('bkCount').textContent=g?n+' books fit. Tap one.':B.length+' books to read here. Thin spine = quick read.';
+ if(g&&!quiet){const t=shelf.querySelector('.bk-tier.on');t&&t.getBoundingClientRect().top>innerHeight*.55&&t.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+ try{localStorage.setItem('happy.bk.g',g)}catch(e){}}
+time.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)filt(g===b.dataset.g?'':b.dataset.g)});
+try{const s=localStorage.getItem('happy.bk.g');if(s&&G[s])filt(s,1)}catch(e){}
+/* shelf rises in the first time Read opens */
+new MutationObserver(()=>{if(!sec.hidden&&!shelf.dataset.in){shelf.dataset.in=1;if(!reduce){shelf.classList.add('in');setTimeout(()=>shelf.classList.remove('in'),1400)}}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+/* opened book */
+const ov=$('bkOpen'),bk=$('bk3d'),info=$('bkInfo');document.body.appendChild(ov);
+let cur=null,anim=null,pushed=false;
+function cover(b){
+ const tc=`<div class="bk-tc"><span class="o"></span><span class="k">${esc(b.kd)} · ${b.y}</span><span class="n">${esc(b.t)}</span><span class="a">${esc(b.a)}</span></div>`;
+ return b.isbn?tc+`<img alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-L.jpg?default=false" onerror="this.remove()" loading="eager" decoding="async">`:tc;
+}
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function fill(b){
+ cur=b;
+ if(!ov.hidden){shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));const o=spineOf(b);o&&o.classList.add('out')}
+ bk.style.setProperty('--bkc',b.c);bk.style.setProperty('--bkt',b.x);
+ const d=Math.max(26,Math.round(sw(b.m)*(innerWidth<=760?.62:.8)));bk.style.setProperty('--d',d+'px');
+ bk.querySelector('.bk-front').innerHTML=cover(b);
+ bk.querySelector('.bk-side span').textContent=b.s;
+ $('bkMeta').innerHTML=`<span>${len(b.m)}</span><span>${esc(b.kd)}</span><span>${b.y}</span>${b.r?'<span>Read here</span>':''}`;
+ $('bkT').textContent=b.t;$('bkBy').textContent='by '+b.a;$('bkHook').textContent=b.hook;$('bkPr').textContent=b.pr;
+ info.style.setProperty('--c2',b.c==='#EDE5D6'||b.c==='#F0E6D2'?'#FFB703':b.c);
+ goLab(b);
+ info.classList.remove('rise');void info.offsetWidth;if(!reduce)info.classList.add('rise');
+}
+function goLab(b){const go=$('bkGo');
+ if(b.r){go.removeAttribute('href');go.removeAttribute('target');go.setAttribute('role','button');go.tabIndex=0;let P={};try{P=JSON.parse(localStorage.getItem('happy.rd.pos')||'{}')}catch(e){}
+  go.innerHTML=(P[b.k]?'Keep reading':'Read it here')+arrow}
+ else{go.href=OL+b.isbn;go.target='_blank';go.removeAttribute('role');go.innerHTML='Find it: library or shop'+arrow}
+}
+const END='rotateY(14deg) rotateX(2deg)';
+function fromSpine(el){
+ const s=el.getBoundingClientRect(),t=bk.getBoundingClientRect();
+ const dx=(s.left+s.width/2)-(t.left+t.width/2),dy=(s.top+s.height/2)-(t.top+t.height/2),sc=s.height/t.height;
+ return [`translate(${dx}px,${dy}px) scale(${sc}) rotateY(90deg)`,`translate(${dx}px,${dy-40*sc}px) scale(${sc}) rotateY(90deg)`];
+}
+function spineOf(b){return shelf.querySelector(`.bk-sp[data-k="${b.k}"]`)}
+function open(b,el){
+ fill(b);ov.hidden=false;ov.classList.remove('shut');R.classList.add('bk-on');
+ shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));
+ if(!pushed){history.pushState({hx:'bk'},'',location.href);pushed=true}
+ el=el||spineOf(b);
+ if(reduce||!el||!bk.animate){ov.classList.add('fade');bk.style.transform=END}
+ else{
+  ov.classList.remove('fade');
+  const [a,up]=fromSpine(el);el.classList.add('out');
+  anim&&anim.cancel();
+  anim=bk.animate([{transform:a},{transform:up,offset:.22},{transform:'rotateY(32deg) rotateX(2deg) scale(1.03)',offset:.75},{transform:END}],{duration:1000,easing:'cubic-bezier(.3,.7,.2,1)'});
+  ov.animate([{backgroundColor:'rgba(11,12,18,0)'},{backgroundColor:'rgba(11,12,18,.9)'}],{duration:450,easing:'ease-out'});
+ }
+ setTimeout(()=>$('bkX').focus({preventScroll:true}),reduce?0:350);
+}
+function close(fromPop){
+ if(ov.hidden)return;
+ const b=cur,el=b&&spineOf(b);
+ const done=()=>{ov.hidden=true;ov.classList.remove('shut');R.classList.remove('bk-on');shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));el&&el.focus({preventScroll:true})};
+ if(pushed){pushed=false;if(!fromPop&&history.state&&history.state.hx==='bk')history.back()}
+ if(reduce||!el||!bk.animate||!el.offsetParent){ov.classList.add('shut');setTimeout(done,280);return}
+ const [a,up]=fromSpine(el);
+ anim&&anim.cancel();
+ anim=bk.animate([{transform:END},{transform:up,offset:.6},{transform:a}],{duration:620,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
+ info.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
+ ov.animate([{backgroundColor:'rgba(11,12,18,.9)'},{backgroundColor:'rgba(11,12,18,0)'}],{duration:620,fill:'forwards'});
+ anim.onfinish=()=>{done();anim.cancel();info.getAnimations().forEach(x=>x.cancel());ov.getAnimations().forEach(x=>x.cancel())};
+}
+addEventListener('popstate',()=>{if(pushed&&!(history.state&&history.state.hx==='bk')){pushed=false;close(true)}});
+shelf.addEventListener('click',e=>{const el=e.target.closest('.bk-sp');if(!el)return;open(B.find(x=>x.k===el.dataset.k),el)});
+$('bkX').addEventListener('click',()=>close());
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+function next(dir){const L=B.includes(cur)?B.filter(b=>!g||G[g](b)):W;const i=L.indexOf(cur);const n=L[(i+dir+L.length)%L.length];
+ if(reduce||!bk.animate){fill(n);return}
+ bk.animate([{transform:END},{transform:'rotateY(-80deg) translateX(-60px)',opacity:0}],{duration:240,easing:'ease-in'}).onfinish=()=>{fill(n);bk.animate([{transform:'rotateY(90deg) translateX(60px)',opacity:0},{transform:END,opacity:1}],{duration:520,easing:'cubic-bezier(.2,1.2,.3,1)'})};
+}
+$('bkNx').addEventListener('click',()=>next(1));
+$('bkGo').addEventListener('click',e=>{if(!cur||!cur.r)return;e.preventDefault();window.happyReader&&happyReader.open(cur.k,{from:bk,book:cur})});
+$('bkGo').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&cur&&cur.r){e.preventDefault();e.currentTarget.click()}});
+document.addEventListener('keydown',e=>{if(ov.hidden||R.classList.contains('rd-on'))return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight')next(1);else if(e.key==='ArrowLeft')next(-1);
+ else if(e.key==='Tab'){const f=[...ov.querySelectorAll('a[href],button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+/* leaving Read (tab, Home) puts the book back */
+new MutationObserver(()=>{if(sec.hidden&&!ov.hidden){ov.hidden=true;R.classList.remove('bk-on');shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));if(pushed){pushed=false;if(history.state&&history.state.hx==='bk')history.back()}}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+$('bkLuck').addEventListener('click',()=>{const L=B.filter(b=>!g||G[g](b));let n;do{n=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&n===cur);open(n)});
+
+/* ---------- "Read them all? / Seen them all?" copy-paste AI prompts ---------- */
+const P={
+ read:{h:'Read them all?',p:'Copy this into ChatGPT, Gemini or Claude. Add books you loved where it says so.',
+  q:`I want a feel-good book that leaves me happy and calm.
+
+Books I have read and loved: [add yours here], ${['sea','latte','psalm','mori','rosie','boat','pooh','durrell'].map(k=>B.concat(W).find(b=>b.k===k).t).join(', ')}.
+
+Suggest 5 books or short stories like these.
+Rules: warm, funny or hopeful, with a happy ending. No death of a main character, no abuse, no war, nothing that will make me cry.
+
+For each one give: title, author, year, about how long it takes to read, and one line on why it feels good. Mix short and long reads, and include at least one book first written in another language.`},
+ watch:{h:'Seen them all?',p:'Copy this into ChatGPT, Gemini or Claude. Add films and shows you loved where it says so.',
+  q:`I want a feel-good film or series that leaves me happy.
+
+Ones I have seen and loved: [add yours here], Paddington 2, My Neighbor Totoro, The Intouchables, Amélie, Ted Lasso, Schitt's Creek, Gullak.
+
+Suggest 5 more like these.
+Rules: warm, funny or uplifting, with a happy ending. No death of a main character, no abuse, no war, no horror, nothing that will make me cry.
+
+For each one give: title, year, country and language, length (film minutes, or episode length and number of seasons), where it is usually streamed, and one line on why it feels good. Mix countries and languages.`}
+};
+const toastEl=$('toast');let tT=0;
+const toast=t=>{if(!toastEl)return;toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('on'),2600)};
+function box(el,k){
+ const d=P[k];el.dataset.k=k;
+ el.innerHTML=`<div><h3>${d.h}</h3><p>${d.p}</p></div><div><pre>${esc(d.q)}</pre><div class="bk-aib"><button type="button" class="bk-cp">Copy the prompt</button><button type="button" class="bk-more" aria-expanded="false">Read the whole prompt</button></div></div>`;
+ const pre=el.querySelector('pre');
+ el.querySelector('.bk-more').addEventListener('click',e=>{const o=pre.classList.toggle('full');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Show less':'Read the whole prompt'});
+ el.querySelector('.bk-cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d.q);toast('Copied. Paste it into your AI app.')}catch(err){pre.classList.add('full');const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected. Copy it with your keyboard or long-press.')}});
+}
+box($('bkAi'),'read');
+{const w=document.querySelector('#movies .w4'),note=w&&w.querySelector(':scope>.note');
+ if(w&&!w.querySelector('.bk-ai')){const el=document.createElement('div');el.className='bk-ai';box(el,'watch');note?w.insertBefore(el,note):w.appendChild(el)}}
+
+addEventListener('claude:export',e=>e.detail.setRows('#bkShelf',B.map(b=>({Title:b.t,Author:b.a,Year:b.y,Type:b.kd,Time:len(b.m),Why:b.hook,Praise:b.pr,Link:b.r?'Read in happy':OL+b.isbn}))));
+window.happyBooks={open:k=>open(B.find(b=>b.k===k)),close:()=>close(),get list(){return B},get worth(){return W},get current(){return ov.hidden?null:cur}};
+})();
+</script>
+<!-- BKS END -->
+<!-- RDR START: in-app book reader (page curl). Source: happy-web/extras/reader/rdr.html -->
+<style id="rdCss">
+@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(books/fonts/Literata-normal-1.woff2) format('woff2')}
+@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(books/fonts/Literata-italic-0.woff2) format('woff2')}
+@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(books/fonts/Literata-normal-2.woff2) format('woff2')}
+#rdR{position:fixed;inset:0;z-index:220;visibility:hidden;background:var(--rbg);color:var(--rtx);font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+ --rbg:#F6F1E7;--rtx:#25221E;--rtx2:rgba(37,34,30,.55);--rrib:#C4623A;--rser:'Literata',Georgia,serif;--rez:cubic-bezier(.22,1,.36,1);transition:background .6s ease,color .6s ease;overflow:hidden}
+#rdR.rd-on{visibility:visible}
+#rdR[data-tint="sepia"]{--rbg:#EAE0CE;--rtx:#2E2720;--rtx2:rgba(46,39,32,.55)}
+#rdR[data-tint="night"]{--rbg:#141210;--rtx:#C8BEB0;--rtx2:rgba(200,190,176,.5)}
+#rdR *{box-sizing:border-box}
+#rdR button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;margin:0}
+#rdR::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.035;mix-blend-mode:multiply;z-index:1;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#rdR[data-tint="night"]::before{opacity:0}
+.rd-vp{position:absolute;left:0;right:0;top:max(44px,env(safe-area-inset-top));bottom:max(44px,env(safe-area-inset-bottom));overflow:hidden;
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rd-flow{position:absolute;top:0;left:0;height:100%;width:var(--rV);padding:0 var(--rm);column-width:var(--rc);column-gap:var(--rG);column-fill:auto;
+ font-family:var(--rser);font-size:var(--rfs);line-height:1.68;hyphens:auto;-webkit-hyphens:auto;text-align:justify;color:var(--rtx);
+ font-variant-numeric:oldstyle-nums;font-optical-sizing:auto;overflow-wrap:break-word;will-change:transform}
+.rd-flow p{margin:0;text-indent:1.4em;orphans:2;widows:2}
+.rd-flow em,.rd-flow i{font-style:italic}
+.rd-flow b,.rd-flow strong{font-weight:600}
+@media (max-width:560px){.rd-flow{text-align:left}}
+.rd-flow .rd-ch>p:first-of-type,.rd-flow blockquote p,.rd-flow hr+p{text-indent:0}
+.rd-flow .rd-ch>p:first-of-type::first-line{font-variant:small-caps;letter-spacing:.04em}
+.rd-flow blockquote{margin:1em 0 1em 1.4em;text-align:left}
+.rd-flow hr{border:0;height:1.4em;margin:.6em 0;text-align:center;overflow:visible}
+.rd-flow hr::after{content:"\2042";font-size:.9em;color:var(--rtx2)}
+.rd-flow img{display:block;max-width:100%;max-height:calc(var(--rH) - 3em);margin:.6em auto 1em;border-radius:2px;break-inside:avoid}
+#rdR[data-tint="night"] .rd-flow img{filter:brightness(.82)}
+.rd-flow p.rd-pl{margin:.55em 0;text-indent:0}
+.rd-flow p.rd-pl .rd-sp{font-family:var(--ft),system-ui,sans-serif;font-weight:700;font-size:.72em;letter-spacing:.1em;text-transform:uppercase;margin-right:.5em;color:var(--rtx2)}
+.rd-flow .rd-ch{break-before:column}
+.rd-flow .rd-ch:first-child{break-before:auto}
+.rd-chh{padding-top:16vh;margin-bottom:2.2em;text-align:left;break-inside:avoid;position:relative;text-indent:0}
+.rd-chh .rd-num{position:absolute;top:calc(16vh - .98em);left:-.04em;font-size:min(9.5em,170px);line-height:1;opacity:.09;letter-spacing:-.04em;pointer-events:none}
+.rd-chh .rd-tt{position:relative;font-size:1.3em;font-style:italic;line-height:1.25}
+.rd-chh .rd-lb{position:relative;font-family:var(--ft),system-ui,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rtx2);margin-bottom:.8em}
+.rd-chh.rd-one{padding-top:20vh;text-align:center}
+.rd-chh.rd-one .rd-tt{font-size:1.7em;letter-spacing:-.01em}
+.rd-chh.rd-one .rd-lb{margin:1.2em 0 0}
+.rd-end{break-before:column;padding-top:14vh;text-align:center;text-indent:0;font-family:var(--rser)}
+.rd-end .rd-the{font-size:2.2em;font-style:italic;letter-spacing:-.01em}
+.rd-end .rd-q{font-family:var(--ft),system-ui,sans-serif;font-size:14px;color:var(--rtx2);margin:3em 0 1em;letter-spacing:.02em;text-indent:0}
+#rdR .rd-end button.rd-ln{display:block;width:100%;text-align:left;font-family:var(--rser);font-size:.92em;line-height:1.45;padding:.9em 1em;margin:.55em 0;
+ border-radius:10px;background:color-mix(in srgb,var(--rtx) 6%,transparent);transition:background .3s;pointer-events:auto}
+#rdR .rd-end button.rd-ln small{display:block;font-family:var(--ft),system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rtx2);margin-bottom:.4em}
+#rdR .rd-end button.rd-ln.rd-kept{background:color-mix(in srgb,#E9A23B 24%,transparent)}
+#rdR .rd-end .rd-own{display:block;margin:1.2em auto 0;font-family:var(--ft),system-ui,sans-serif;font-size:14px;color:var(--rtx2);text-decoration:underline;text-underline-offset:3px}
+.rd-gend{margin:2.4em 0 0;text-align:center;text-indent:0;break-inside:avoid;font-style:italic;color:var(--rtx2)}
+.rd-gend span{display:block;font-style:normal;font-size:1.2em;margin-bottom:.6em}
+.rd-gend p{text-indent:0!important;margin:.2em 0}
+.rd-glow{animation:rdGlow 2.2s ease-out}
+@keyframes rdGlow{0%,30%{background:color-mix(in srgb,#E9A23B 26%,transparent)}100%{background:transparent}}
+/* curl layers */
+.rd-cl{position:absolute;inset:0;visibility:hidden;pointer-events:none;z-index:3;overflow:hidden}
+.rd-cl.rd-v{visibility:visible}
+.rd-cl.rd-under{background:var(--rbg)}
+.rd-bw{position:absolute;inset:0;transform-origin:0 0;background:var(--rbg)}
+.rd-faint .rd-bw .rd-flow{opacity:.12}
+.rd-band{position:absolute;left:0;top:0;transform-origin:0 50%;pointer-events:none}
+.rd-ush{background:linear-gradient(90deg,rgba(40,25,10,.28),rgba(40,25,10,.08) 40%,transparent)}
+.rd-bsh{background:linear-gradient(90deg,rgba(40,25,10,.16),rgba(255,255,255,.22) 14%,rgba(255,255,255,.06) 45%,rgba(40,25,10,.10))}
+#rdR[data-tint="night"] .rd-ush{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.2) 40%,transparent)}
+#rdR[data-tint="night"] .rd-bsh{background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.06) 14%,transparent 45%,rgba(0,0,0,.25))}
+.rd-gut{position:absolute;top:0;bottom:0;left:50%;width:46px;transform:translateX(-50%);pointer-events:none;z-index:4;display:none;
+ background:linear-gradient(90deg,transparent,rgba(40,25,10,.07) 45%,rgba(40,25,10,.11) 50%,rgba(40,25,10,.07) 55%,transparent)}
+#rdR.rd-spread .rd-gut{display:block}
+#rdR[data-tint="night"] .rd-gut{background:linear-gradient(90deg,transparent,rgba(0,0,0,.25) 50%,transparent)}
+.rd-foot{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:.06em;color:var(--rtx2);
+ font-variant-numeric:tabular-nums;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:2}
+.rd-rib{position:absolute;top:0;right:max(28px,calc(var(--rm) - 8px));width:13px;height:0;background:var(--rrib);z-index:6;
+ clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%);transition:height .24s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.rd-rib.rd-v{height:74px}
+/* title page while the book loads */
+.rd-title{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 30px;
+ background:var(--rbg);font-family:var(--rser);transition:opacity .5s ease}
+.rd-title .rd-tb{font-size:clamp(30px,7vw,52px);line-height:1.05;letter-spacing:-.02em;font-style:italic;max-width:16ch}
+.rd-title .rd-ta{margin-top:18px;font-family:var(--ft),system-ui,sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--rtx2)}
+.rd-title hr{width:44px;border:0;border-top:1px solid currentColor;opacity:.3;margin:22px 0 0}
+.rd-title.rd-gone{opacity:0;pointer-events:none}
+/* controls */
+.rd-bar{position:absolute;left:0;right:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;
+ font-size:14px;color:var(--rtx);background:color-mix(in srgb,var(--rbg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ transition:transform .32s var(--rez),opacity .32s;opacity:0;pointer-events:none}
+.rd-bar.rd-top{top:0;padding-top:max(10px,env(safe-area-inset-top));transform:translateY(-100%)}
+.rd-bar.rd-bot{bottom:0;padding-bottom:max(12px,env(safe-area-inset-bottom));transform:translateY(100%)}
+#rdR.rd-ctl .rd-bar{transform:none;opacity:1;pointer-events:auto}
+#rdR .rd-bar button{padding:9px 12px;border-radius:999px;transition:background .2s;white-space:nowrap}
+#rdR .rd-bar button:active{transform:scale(.96)}
+@media (hover:hover){#rdR .rd-bar button:hover{background:color-mix(in srgb,var(--rtx) 8%,transparent)}}
+.rd-bar .rd-t{font-family:var(--rser);font-style:italic;color:var(--rtx2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1;text-align:center}
+.rd-tints{display:flex;gap:8px}
+#rdR .rd-tints button{width:30px;height:30px;padding:0;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+#rdR .rd-tints button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--rtx)}
+.rd-chs{position:absolute;z-index:9;top:calc(max(10px,env(safe-area-inset-top)) + 48px);left:12px;right:12px;max-width:360px;max-height:62vh;overflow-y:auto;background:var(--rbg);border-radius:12px;padding:8px;
+ box-shadow:0 20px 50px -20px rgba(0,0,0,.45);display:none;overscroll-behavior:contain}
+.rd-chs.rd-v{display:block}
+#rdR .rd-chs button{display:flex;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;font-family:var(--rser);line-height:1.3}
+#rdR .rd-chs button[aria-current="true"]{background:color-mix(in srgb,var(--rtx) 7%,transparent)}
+.rd-chs small{flex:none;min-width:2.4em;font-family:var(--ft),system-ui,sans-serif;color:var(--rtx2);font-size:12px;letter-spacing:.1em;padding-top:2px}
+/* bedtime: Ember keeps a small lamp on */
+.rd-lamp{position:absolute;z-index:5;top:-250px;right:-250px;width:560px;height:560px;border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(closest-side,rgba(255,176,88,.16),rgba(255,150,70,.07) 45%,transparent 72%);transition:opacity 1.4s ease}
+.rd-lamp::after{content:"";position:absolute;left:calc(50% - 22px);top:calc(50% + 22px);width:16px;height:16px;margin:-8px;border-radius:50%;
+ background:radial-gradient(circle,#FFE2B0 0,#FFB35C 45%,rgba(255,140,60,0) 75%);filter:blur(.5px);animation:rdBr 6s ease-in-out infinite}
+@keyframes rdBr{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.25);opacity:1}}
+#rdR.rd-bed .rd-lamp{opacity:1}
+#rdR.rd-bed{--rtx:#CDBFAE}
+.rd-flare{position:fixed;z-index:240;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,#FFE7BF,#FFB35C 50%,transparent 72%)}
+.rd-toast{position:absolute;z-index:9;left:50%;bottom:64px;transform:translate(-50%,10px);opacity:0;font-size:14px;padding:10px 16px;border-radius:999px;
+ background:var(--rtx);color:var(--rbg);transition:all .35s var(--rez);pointer-events:none;white-space:nowrap}
+.rd-toast.rd-v{opacity:1;transform:translate(-50%,0)}
+.rd-write{position:absolute;z-index:10;left:0;right:0;bottom:0;padding:18px 18px max(18px,env(safe-area-inset-bottom));background:var(--rbg);
+ box-shadow:0 -20px 40px -20px rgba(0,0,0,.35);border-radius:18px 18px 0 0;transform:translateY(110%);transition:transform .35s var(--rez)}
+.rd-write.rd-v{transform:none}
+.rd-write textarea{width:100%;min-height:84px;resize:none;border:0;outline:0;border-radius:10px;padding:12px 14px;font:17px/1.45 var(--rser);
+ background:color-mix(in srgb,var(--rtx) 6%,transparent);color:var(--rtx)}
+.rd-write div{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+#rdR .rd-write button{padding:10px 16px;border-radius:999px;font-weight:600}
+#rdR .rd-write .rd-keep{background:var(--rtx);color:var(--rbg)}
+html.rd-on .bk-open{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#rdR *{transition-duration:.01ms!important;animation:none!important}}
+</style>
+<div id="rdR" data-tint="paper" role="dialog" aria-modal="true" aria-label="Reader">
+ <div class="rd-lamp"></div>
+ <div class="rd-vp" id="rdVp"><div class="rd-flow" id="rdFl"></div><div class="rd-gut"></div></div>
+ <div class="rd-rib" id="rdRib"></div>
+ <div class="rd-foot" id="rdFoot" aria-live="polite"></div>
+ <div class="rd-title" id="rdTitle"><div class="rd-tb"></div><hr><div class="rd-ta"></div></div>
+ <div class="rd-bar rd-top">
+  <button type="button" id="rdBack">&larr; Shelf</button>
+  <span class="rd-t" id="rdBt"></span>
+  <span><button type="button" id="rdChB">Chapters</button><button type="button" id="rdRibB">Ribbon</button></span>
+ </div>
+ <div class="rd-chs" id="rdChs"></div>
+ <div class="rd-bar rd-bot">
+  <span><button type="button" id="rdAm" aria-label="Smaller text">A&minus;</button><button type="button" id="rdAp" aria-label="Larger text">A+</button></span>
+  <span class="rd-tints" id="rdTints">
+   <button type="button" data-t="paper" style="background:#F6F1E7" aria-label="Paper"></button>
+   <button type="button" data-t="sepia" style="background:#EAE0CE" aria-label="Sepia"></button>
+   <button type="button" data-t="night" style="background:#141210" aria-label="Night"></button>
+  </span>
+  <button type="button" id="rdBedB">Bedtime</button>
+ </div>
+ <div class="rd-write" id="rdWrite"><textarea id="rdWt" maxlength="280" placeholder="A line you liked, or how it made you feel"></textarea><div><button type="button" id="rdWx">Not now</button><button type="button" class="rd-keep" id="rdWk">Keep it</button></div></div>
+ <div class="rd-toast" id="rdToast"></div>
+</div>
+<script id="rdJs">
+(()=>{
+const $=id=>document.getElementById(id),D=document.documentElement;
+const R=$('rdR'),VP=$('rdVp'),FL=$('rdFl');if(!R)return;
+document.body.appendChild(R);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+let BOOK=null,META=null,win=[0,0],page=0,pages=1,perView=1,chStarts=[],chIdx=[],busy=false,T=null,pushed=false;
+let fs=LS.get('happy.rd.fs',innerWidth<600?18:20);
+const L={};
+const cache={};
+function load(k){return cache[k]||(cache[k]=fetch('books/'+k+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete cache[k];throw e}))}
+
+/* ---------- render a window of chapters ---------- */
+function label(c,i){if(!c.n&&BOOK.ch.length===1)return '';return (c.lb||'Chapter')+(c.n?' '+c.n:'')}
+let GIFT=null;
+function chHtml(i){const c=BOOK.ch[i],one=BOOK.ch.length===1;
+ const head=one?`<div class="rd-chh rd-one"><div class="rd-tt">${esc(c.t||BOOK.title)}</div><div class="rd-lb">${esc(BOOK.author)}</div></div>`
+  :`<div class="rd-chh">${c.n?`<div class="rd-num">${esc(c.n)}</div>`:''}<div class="rd-lb">${esc(label(c,i))}</div>${c.t?`<div class="rd-tt">${esc(c.t)}</div>`:''}</div>`;
+ const gend=GIFT&&GIFT.k===META.k&&GIFT.c===i&&i<BOOK.ch.length-1?`<div class="rd-gend"><span>\u2042</span><p>That was this week\u2019s gift.</p><p>Turn the page to keep reading. Your place is saved.</p></div>`:'';
+ return `<div class="rd-ch" data-c="${i}">${head}${c.h.replace(/class="pl"/g,'class="rd-pl"').replace(/class="sp"/g,'class="rd-sp"')}${gend}</div>`}
+function endHtml(){const L1=firstLine(0),L2=lastLine();
+ return `<div class="rd-end"><div class="rd-the">The end</div><p class="rd-q">Keep a line from it? It goes in your Smile jar.</p>`+
+ (L1?`<button type="button" class="rd-ln" data-l="${esc(L1)}"><small>The first line</small>${esc(L1)}</button>`:'')+
+ (L2&&L2!==L1?`<button type="button" class="rd-ln" data-l="${esc(L2)}"><small>The last line</small>${esc(L2)}</button>`:'')+
+ `<button type="button" class="rd-own">Write my own line</button></div>`}
+function txt(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()}
+function sent(t,last){const m=t.match(/[^.!?\u201d]+[.!?]+[\u201d\u2019"]?/g)||[t];let s=last?m[m.length-1]:m[0];if(!last&&s.length<40&&m[1])s+=m[1];if(last&&s.length<40&&m.length>1)s=m[m.length-2]+s;s=s.trim();return s.length>240?s.slice(0,237).replace(/\s+\S*$/,'')+'\u2026':s}
+function firstLine(i){const m=BOOK.ch[i].h.match(/<p(?![^>]*class="pl")[^>]*>([\s\S]*?)<\/p>/);return m?sent(txt(m[1]),false):''}
+function lastLine(){const h=BOOK.ch[BOOK.ch.length-1].h,ps=[...h.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)];for(let j=ps.length-1;j>=0;j--){const t=txt(ps[j][1]);if(t.length>25&&!/^the end\.?$/i.test(t))return sent(t,true)}return ''}
+function render(a,b){win=[a,b];let h='';for(let i=a;i<=b;i++)h+=chHtml(i);if(b===BOOK.ch.length-1)h+=endHtml();FL.innerHTML=h;FL.style.transform='translateX(0)';page=0;
+ FL.querySelectorAll('.rd-ln').forEach(el=>el.addEventListener('click',e=>{if(el.classList.contains('rd-kept'))return;el.classList.add('rd-kept');keep(el.dataset.l);flare(e)}));
+ const own=FL.querySelector('.rd-own');own&&own.addEventListener('click',()=>openWrite());
+ FL.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',relayout,{once:true})})}
+let rlT;function relayout(){clearTimeout(rlT);rlT=setTimeout(()=>{if(!BOOK||T)return;const a=anchor();layout();goAnchor(a)},120)}
+
+/* ---------- layout + pages ---------- */
+function layout(){
+ const V=VP.clientWidth,H=VP.clientHeight;
+ const spread=V>=900&&innerWidth>innerHeight;perView=spread?2:1;R.classList.toggle('rd-spread',spread);
+ const S=V/perView,m=spread?Math.max(48,Math.min(84,(S-560)/2+40)):Math.max(24,Math.min(80,(V-640)/2)),G=2*m;
+ const st=FL.style;st.setProperty('--rV',V+'px');st.setProperty('--rm',m+'px');st.setProperty('--rG',G+'px');st.setProperty('--rc',(S-G)+'px');st.setProperty('--rfs',fs+'px');st.setProperty('--rH',H+'px');
+ R.style.setProperty('--rm',m+'px');
+ const last=FL.lastElementChild;if(!last)return;
+ const fr=FL.getBoundingClientRect(),col=el=>Math.round((el.getBoundingClientRect().left-fr.left-m)/S);
+ /* last column = right edge of the last fragment of the last block */
+ let rmax=0;for(const r of last.getClientRects())rmax=Math.max(rmax,r.right);
+ const cols=Math.max(1,Math.round((rmax-fr.left-m+G)/S));
+ pages=Math.max(1,Math.ceil(cols/perView));
+ const secs=[...FL.querySelectorAll('.rd-ch')];chIdx=secs.map(s=>+s.dataset.c);chStarts=secs.map(s=>Math.floor(col(s)/perView));
+ const e=FL.querySelector('.rd-end');if(e){chIdx.push(-1);chStarts.push(Math.floor(col(e)/perView))}
+ mkLayers()}
+function colOf(el){const fr=FL.getBoundingClientRect(),V=VP.clientWidth,S=V/perView,m=parseFloat(FL.style.getPropertyValue('--rm'))||0;
+ return Math.floor(Math.round((el.getBoundingClientRect().left-fr.left-m)/S)/perView)}
+function show(p){page=Math.max(0,Math.min(pages-1,p));FL.style.transform=`translateX(${-page*VP.clientWidth}px)`;foot();$('rdRib').classList.toggle('rd-v',isMarked())}
+function curSec(){let c=0;chStarts.forEach((s,i)=>{if(page>=s)c=i});return c}
+function curCh(){const c=chIdx[curSec()];return c<0?BOOK.ch.length-1:c}
+function foot(){if(!BOOK)return;const s=curSec();if(chIdx[s]===-1){$('rdFoot').textContent='';return}
+ const end=(chStarts[s+1]??pages)-1,n=page-chStarts[s]+1,tot=end-chStarts[s]+1;$('rdFoot').textContent=`${n} of ${tot}`}
+const BLK='.rd-ch>p,.rd-ch>blockquote,.rd-ch>img';
+function anchor(){const en=FL.querySelector('.rd-end');if(en&&colOf(en)<=page)return{c:BOOK.ch.length-1,i:-1,o:0};
+ const ps=[...FL.querySelectorAll(BLK)];if(!ps.length)return{c:win[0],i:0,o:0};
+ /* the block showing at the top of this page, and how many pages into it we are */
+ let p=null,pc=0;for(const x of ps){const c=colOf(x);if(c>page)break;p=x;pc=c}
+ if(!p){const sec=FL.querySelector('.rd-ch');return{c:sec?+sec.dataset.c:win[0],i:0,o:0}}
+ const sec=p.closest('.rd-ch');return{c:+sec.dataset.c,i:[...sec.querySelectorAll(':scope>p,:scope>blockquote,:scope>img')].indexOf(p),o:page-pc}}
+function findEl(a){if(a.i===-1)return FL.querySelector('.rd-end');const sec=FL.querySelector(`.rd-ch[data-c="${a.c}"]`);if(!sec)return null;
+ const ps=sec.querySelectorAll(':scope>p,:scope>blockquote,:scope>img');return a.i>0?ps[Math.min(a.i,ps.length-1)]:sec}
+function goAnchor(a,glow){const el=findEl(a);if(!el){show(0);return}show(colOf(el)+(a.o&&a.i>0?Math.min(a.o,3):0));
+ if(glow&&a.i>0&&el.tagName==='P'){el.classList.remove('rd-glow');void el.offsetWidth;el.classList.add('rd-glow')}}
+/* keep a 3-chapter window around the reader */
+function rewin(c,a){const n=BOOK.ch.length,lo=Math.max(0,c-1),hi=Math.min(n-1,c+1);if(lo===win[0]&&hi===win[1])return false;
+ render(lo,hi);layout();goAnchor(a||{c,i:0});return true}
+function edge(){const c=curCh();if((c===win[0]&&c>0)||(c===win[1]&&c<BOOK.ch.length-1)){rewin(c,anchor())}}
+/* saving */
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{if(!META)return;const P=LS.get('happy.rd.pos',{}),a=anchor();
+ P[META.k]={c:a.c,i:a.i,o:a.o||0,at:Date.now()};LS.set('happy.rd.pos',P);dispatchEvent(new CustomEvent('happy:reader',{detail:{k:META.k}}))},350)}
+function mkey(){const a=anchor();return a.c+':'+a.i}
+function isMarked(){if(!META)return false;return (LS.get('happy.rd.marks',{})[META.k]||[]).includes(mkey())}
+
+/* ---------- page curl ---------- */
+function mkLayers(){
+ VP.querySelectorAll('.rd-cl').forEach(n=>n.remove());
+ const div=c=>{const d=document.createElement('div');d.className=c;return d};
+ const cl=()=>{const f=FL.cloneNode(true);f.removeAttribute('id');f.setAttribute('aria-hidden','true');f.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return f};
+ L.under=div('rd-cl rd-under');L.uf=cl();L.ush=div('rd-band rd-ush');L.under.append(L.uf,L.ush);
+ L.back=div('rd-cl rd-back');L.bw=div('rd-bw');L.bf=cl();L.bw.appendChild(L.bf);L.bsh=div('rd-band rd-bsh');L.back.append(L.bw,L.bsh);
+ VP.append(L.under,L.back)}
+function clipHalf(ps,n,M){const f=p=>(p[0]-M.x)*n.x+(p[1]-M.y)*n.y,out=[];
+ for(let i=0;i<ps.length;i++){const p=ps[i],q=ps[(i+1)%ps.length],fp=f(p),fq=f(q);if(fp>=0)out.push(p);
+  if((fp>=0)!==(fq>=0)){const k=fp/(fp-fq);out.push([p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k])}}return out}
+const poly=ps=>ps.length<3?'polygon(0 0,0 0,0 0)':'polygon('+ps.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
+function startTurn(dir,cy){
+ const to=page+dir;if(to<0||to>=pages)return null;
+ const V=VP.clientWidth,H=VP.clientHeight,sp=perView===2,x0=sp?V/2:0,x1=V,w=x1-x0;
+ const from=page,front=dir>0?from:to,under=dir>0?to:from,backIdx=sp?(dir>0?to:from):front;
+ T={dir,from,to,V,H,x0,x1,w,cy,C:{x:x1,y:cy},F:{x:2*x0-x1,y:cy}};
+ T.start=dir>0?T.C:T.F;T.end=dir>0?T.F:T.C;
+ if(front!==page){page=front;FL.style.transform=`translateX(${-page*V}px)`}
+ L.uf.style.transform=`translateX(${-under*V}px)`;L.bf.style.transform=`translateX(${-backIdx*V}px)`;
+ L.back.classList.toggle('rd-faint',!sp);
+ setP({...T.start});L.under.classList.add('rd-v');L.back.classList.add('rd-v');busy=true;return T}
+function setP(P){const t=T;
+ let A={x:t.x0,y:t.cy},dx=P.x-A.x,dy=P.y-A.y,dd=Math.hypot(dx,dy);if(dd>t.w)P={x:A.x+dx*t.w/dd,y:A.y+dy*t.w/dd};
+ const A2={x:t.x0,y:t.H-t.cy},dg=Math.hypot(t.w,t.H);dx=P.x-A2.x;dy=P.y-A2.y;dd=Math.hypot(dx,dy);if(dd>dg)P={x:A2.x+dx*dg/dd,y:A2.y+dy*dg/dd};
+ t.P=P;const cx=t.C.x-P.x,cyy=t.C.y-P.y,len=Math.hypot(cx,cyy);
+ if(len<.5){L.under.style.clipPath=L.back.style.clipPath=poly([]);return}
+ const n={x:cx/len,y:cyy/len},M={x:(t.C.x+P.x)/2,y:(t.C.y+P.y)/2};
+ const bey=clipHalf([[t.x0,0],[t.x1,0],[t.x1,t.H],[t.x0,t.H]],n,M);
+ const d={x:-n.y,y:n.x},a=d.x*d.x-d.y*d.y,b=2*d.x*d.y;
+ const refl=([x,y])=>{const px=x-M.x,py=y-M.y;return[M.x+a*px+b*py,M.y+b*px-a*py]};
+ L.under.style.clipPath=poly(bey);L.back.style.clipPath=poly(bey.map(refl));
+ const tx=M.x-(a*M.x+b*M.y),ty=M.y-(b*M.x-a*M.y);
+ L.bw.style.transform=perView===2?`matrix(${-a},${-b},${b},${-a},${tx+2*t.x0*a},${ty+2*t.x0*b})`:`matrix(${a},${b},${b},${-a},${tx},${ty})`;
+ const th=Math.atan2(n.y,n.x),Lh=3*Math.hypot(t.w,t.H),prog=Math.min(1,len/(2*t.w)),s=Math.sin(Math.PI*prog);
+ const uw=Math.min(90,len*.6)+6,bw=Math.max(6,Math.min(len*.5,t.w));
+ L.ush.style.cssText=`width:${uw}px;height:${Lh}px;transform:translate(${M.x}px,${M.y-Lh/2}px) rotate(${th}rad);opacity:${(.25+.75*s).toFixed(3)}`;
+ L.bsh.style.cssText=`width:${bw}px;height:${Lh}px;transform:translate(${M.x}px,${M.y-Lh/2}px) rotate(${th+Math.PI}rad)`}
+function endTurn(go){const t=T;if(!t)return;cancelAnimationFrame(t.raf);T=null;
+ show(go?t.to:t.from);L.under.classList.remove('rd-v');L.back.classList.remove('rd-v');busy=false;
+ if(go){save();edge()}}
+function animP(to,dur,ease,arc,done){const t=T,from={...t.P},t0=performance.now(),sg=t.cy>t.H/2?-1:1;
+ const step=now=>{if(T!==t)return;const k=Math.min(1,(now-t0)/dur),e=ease(k);
+  setP({x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e+sg*arc*Math.sin(Math.PI*e)});
+  if(k<1)t.raf=requestAnimationFrame(step);else done()};
+ t.raf=requestAnimationFrame(step)}
+const inOut=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,out3=k=>1-Math.pow(1-k,3);
+function turn(dir){
+ if(T)endTurn(true);
+ if(page+dir<0||page+dir>=pages){nudge(dir);return}
+ if(RM.matches){show(page+dir);save();edge();FL.animate([{opacity:.4},{opacity:1}],{duration:180});return}
+ const t=startTurn(dir,VP.clientHeight);
+ animP(t.end,perView===2?620:560,inOut,t.H*.14,()=>endTurn(true))}
+function nudge(d){FL.animate([{transform:FL.style.transform},{transform:`translateX(${-page*VP.clientWidth-d*14}px)`},{transform:FL.style.transform}],{duration:300,easing:'ease-out'})}
+
+/* gestures: tap zones + drag anywhere (the corner follows the finger) */
+let px=null,py,drag=null,samp=[];
+VP.addEventListener('pointerdown',e=>{if(e.button>0||!BOOK)return;if(e.target.closest('button'))return;if(T)endTurn(true);px=e.clientX;py=e.clientY;drag=null;samp=[[e.clientX,performance.now()]]});
+VP.addEventListener('pointermove',e=>{if(px===null)return;const dx=e.clientX-px,dy=e.clientY-py;
+ samp.push([e.clientX,performance.now()]);if(samp.length>6)samp.shift();
+ if(!drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)&&px>24){
+  const dir=dx<0?1:-1,top=VP.getBoundingClientRect().top;
+  if(page+dir<0||page+dir>=pages||RM.matches){drag='none';return}
+  ctl(false);try{VP.setPointerCapture(e.pointerId)}catch(_){}
+  drag=startTurn(dir,(py-top)>VP.clientHeight*.5?VP.clientHeight:0);
+  drag.k=dir>0?(perView===2?1.1:1.2):2*drag.w/(VP.clientWidth*.8)}
+ if(drag&&drag!=='none'){const t=drag,lift=Math.min(t.H*.1,Math.abs(dx)*.14),sg=t.cy>t.H/2?-1:1;
+  setP({x:t.start.x+t.k*dx,y:t.cy+sg*lift+dy*.45})}});
+function release(e,cancel){if(px===null)return;const dx=e.clientX-px,x=px,W=VP.clientWidth;px=null;
+ if(drag&&drag!=='none'){const t=drag;drag=null;
+  const [ax,at]=samp[0]||[e.clientX,0],v=(e.clientX-ax)/Math.max(1,performance.now()-at);
+  const along=-t.dir*dx,vel=-t.dir*v;
+  const go=!cancel&&(vel>.35||(along>W*.28&&vel>-.2));
+  const target=go?t.end:t.start,rem=Math.hypot(target.x-t.P.x,target.y-t.P.y)/(2*t.w);
+  animP(target,Math.max(140,(go&&vel>.6?260:380)*rem+90),out3,0,()=>endTurn(go));return}
+ drag=null;if(cancel||Math.abs(dx)>12)return;
+ const vr=VP.getBoundingClientRect();if(x-vr.left<24)return;const r=(x-vr.left)/W;
+ if(R.classList.contains('rd-ctl')){ctl(false);return}
+ if(r>.62)turn(1);else if(r<.28)turn(-1);else ctl(true)}
+addEventListener('pointerup',e=>release(e,false));addEventListener('pointercancel',e=>release(e,true));
+addEventListener('keydown',e=>{if(!R.classList.contains('rd-on')||e.target.tagName==='TEXTAREA')return;
+ if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();turn(1)}else if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}else if(e.key==='Escape'){e.preventDefault();close()}});
+function ctl(on){R.classList.toggle('rd-ctl',on);if(!on)$('rdChs').classList.remove('rd-v')}
+
+/* ---------- controls ---------- */
+$('rdBack').onclick=()=>close();
+$('rdChB').onclick=()=>{const c=$('rdChs'),on=!c.classList.contains('rd-v');c.classList.toggle('rd-v',on);
+ if(on){const cc=curCh();c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.c===cc));const a=c.querySelector('[aria-current="true"]');a&&a.scrollIntoView({block:'center'})}};
+$('rdChs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;if(!rewin(c,{c,i:0}))goAnchor({c,i:0});save();ctl(false)};
+$('rdRibB').onclick=()=>{if(!META)return;const M=LS.get('happy.rd.marks',{}),k=mkey(),a=M[META.k]||[];const i=a.indexOf(k);i>=0?a.splice(i,1):a.push(k);M[META.k]=a;LS.set('happy.rd.marks',M);
+ $('rdRib').classList.toggle('rd-v',i<0);toast(i<0?'Ribbon placed':'Ribbon lifted')};
+function refont(d){const a=anchor();fs=Math.max(15,Math.min(26,fs+d));LS.set('happy.rd.fs',fs);layout();goAnchor(a)}
+$('rdAm').onclick=()=>refont(-1);$('rdAp').onclick=()=>refont(1);
+$('rdTints').onclick=e=>{const b=e.target.closest('button');if(b)setTint(b.dataset.t)};
+function setTint(t){R.dataset.tint=t;LS.set('happy.rd.tint',t);$('rdTints').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t))}
+setTint(LS.get('happy.rd.tint','paper'));
+$('rdBedB').onclick=()=>bed(!R.classList.contains('rd-bed'));
+function bed(on,quiet){R.classList.toggle('rd-bed',on);
+ if(on){R._prev=R.dataset.tint==='night'?R._prev||'paper':R.dataset.tint;setTint('night');quiet||toast('Bedtime. Ember keeps a small light on')}else if(R._prev)setTint(R._prev);
+ $('rdBedB').textContent=on?'Morning':'Bedtime';ctl(false)}
+let rzT;addEventListener('resize',()=>{if(!R.classList.contains('rd-on'))return;clearTimeout(rzT);rzT=setTimeout(()=>{if(T)endTurn(false);const a=anchor();layout();goAnchor(a)},150)});
+
+/* Smile jar: keep a line */
+function keep(t){t=(t||'').trim();if(!t)return;const it={t,src:META?META.t:'',by:META?META.a:'',k:META?META.k:'',kind:'line',at:Date.now()};
+ if(window.happyJar&&happyJar.add)happyJar.add(it);else{const J=LS.get('happy.jar',[]);J.push(it);LS.set('happy.jar',J)}
+ toast('Kept in your Smile jar')}
+function openWrite(){$('rdWrite').classList.add('rd-v');setTimeout(()=>$('rdWt').focus(),200)}
+$('rdWx').onclick=()=>{$('rdWrite').classList.remove('rd-v');$('rdWt').blur()};
+$('rdWk').onclick=e=>{const v=$('rdWt').value;if(!v.trim()){$('rdWt').focus();return}keep(v);$('rdWt').value='';$('rdWrite').classList.remove('rd-v');flare(e)};
+
+let tt;function toast(m){const t=$('rdToast');t.textContent=m;t.classList.add('rd-v');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('rd-v'),1900)}
+function flare(e){if(RM.matches)return;const f=document.createElement('div');f.className='rd-flare';f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';document.body.appendChild(f);
+ f.animate([{transform:'scale(1)',opacity:1},{transform:'scale(14)',opacity:0}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>f.remove()}
+
+/* ---------- open / close ---------- */
+async function open(k,o){o=o||{};
+ if(R.classList.contains('rd-on'))return;
+ const list=(window.happyBooks&&happyBooks.list)||[];META=o.book||list.find(b=>b.k===k)||{k,t:'',a:''};
+ BOOK=null;FL.innerHTML='';$('rdFoot').textContent='';ctl(false);$('rdWrite').classList.remove('rd-v');
+ const ti=$('rdTitle');ti.classList.remove('rd-gone');ti.querySelector('.rd-tb').textContent=META.t||'';ti.querySelector('.rd-ta').textContent=META.a||'';
+ $('rdBt').textContent=META.t||'';
+ const h=new Date().getHours();if(h>=21||h<5)bed(true,true);else if(R.classList.contains('rd-bed'))bed(false,true);
+ R.classList.add('rd-on');D.classList.add('rd-on');
+ if(!pushed){history.pushState({hx:'rd'},'',location.href);pushed=true}
+ const fr=o.from&&o.from.getBoundingClientRect&&o.from.getBoundingClientRect();
+ if(fr&&fr.width&&!RM.matches&&R.animate){const ins=`inset(${fr.top}px ${innerWidth-fr.right}px ${innerHeight-fr.bottom}px ${fr.left}px round 6px)`;
+  R.animate([{clipPath:ins,opacity:.6},{clipPath:'inset(0 0 0 0 round 0)',opacity:1}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'})}
+ else R.animate&&R.animate([{opacity:0},{opacity:1}],{duration:240});
+ const t0=performance.now();
+ try{BOOK=await load(k)}catch(e){ti.querySelector('.rd-ta').textContent='Could not open this book. Check your connection and try again.';return}
+ if(META.k!==k||!R.classList.contains('rd-on'))return;
+ $('rdChs').innerHTML=BOOK.ch.length>1?BOOK.ch.map((c,i)=>`<button type="button" data-c="${i}"><small>${esc(c.n||i+1)}</small><span>${esc(c.t||label(c,i))}</span></button>`).join(''):'';
+ $('rdChB').hidden=BOOK.ch.length<2;
+ GIFT=o.ch!=null&&o.gift?{k,c:o.ch}:null;
+ const pos=o.ch!=null&&BOOK.ch[o.ch]?{c:o.ch,i:0,o:0,fresh:1}:LS.get('happy.rd.pos',{})[k];
+ const c=pos&&BOOK.ch[pos.c]?pos.c:0;
+ render(Math.max(0,c-1),Math.min(BOOK.ch.length-1,c+1));
+ if(document.fonts&&document.fonts.load){try{await Promise.race([document.fonts.load(`${fs}px Literata`),new Promise(r=>setTimeout(r,900))])}catch(e){}}
+ layout();goAnchor(pos?{c,i:pos.i,o:pos.o||0}:{c:0,i:0},false);
+ const wait=Math.max(0,700-(performance.now()-t0));
+ setTimeout(()=>{ti.classList.add('rd-gone');if(pos&&pos.i>0&&!pos.fresh){const el=findEl({c,i:pos.i});el&&el.tagName==='P'&&(el.classList.remove('rd-glow'),void el.offsetWidth,el.classList.add('rd-glow'));toast('Back where you left off')}},wait);
+ if(!pos)save()}
+function close(fromPop){if(!R.classList.contains('rd-on'))return;if(T)endTurn(false);ctl(false);save();
+ if(pushed){pushed=false;if(!fromPop&&history.state&&history.state.hx==='rd')history.back()}
+ const done=()=>{R.classList.remove('rd-on');D.classList.remove('rd-on');FL.innerHTML='';VP.querySelectorAll('.rd-cl').forEach(n=>n.remove());BOOK=null;dispatchEvent(new CustomEvent('happy:reader',{detail:{closed:1}}))};
+ if(RM.matches||!R.animate){done();return}
+ R.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.97)'}],{duration:300,easing:'ease-in'}).onfinish=done}
+addEventListener('popstate',()=>{if(pushed&&!(history.state&&history.state.hx==='rd')){pushed=false;close(true)}});
+window.happyReader={open,close,get book(){return META}};
+})();
+</script>
+<!-- RDR END -->
+<!-- JAR START: Smile jar. Keep a line, it comes back one day. Source: happy-web/extras/jar/jar.html -->
+<style id="jarCss">
+.jar-sh{position:fixed;inset:0;z-index:71;visibility:hidden;opacity:0;transition:opacity .45s,visibility .45s;color:#F6EBDD;font-family:var(--ft),system-ui,sans-serif;
+ background:radial-gradient(120% 80% at 50% 38%,#3A2416 0%,#1C120C 55%,#0E0907 100%);overflow-y:auto;overscroll-behavior:contain;-webkit-font-smoothing:antialiased}
+.jar-sh.jar-on{visibility:visible;opacity:1}
+.jar-in{min-height:100%;max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.jar-top{display:flex;justify-content:space-between;align-items:center}
+.jar-top button,.jar-x{border:0;background:rgba(255,255,255,.08);color:inherit;width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.jar-top svg{width:18px;height:18px}
+.jar-h{font:700 clamp(34px,9vw,52px)/1 var(--ft),system-ui,sans-serif;letter-spacing:-.035em;margin:18px 0 6px;color:#FFF4E6}
+.jar-s{opacity:.66;font-size:15px;margin:0 0 6px;max-width:34ch}
+.jar-stage{position:relative;flex:1;min-height:340px;display:grid;place-items:center;margin:8px 0}
+.jar-glass{position:relative;width:min(62vw,250px);aspect-ratio:.78;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.jar-glass .jar-body{position:absolute;inset:14% 0 0 0;border-radius:26% 26% 22% 22%/18% 18% 14% 14%;overflow:hidden;
+ background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 30%,rgba(255,255,255,.0) 60%,rgba(255,255,255,.06));
+ box-shadow:inset 0 0 0 1.5px rgba(255,236,210,.22),inset 10px 0 24px -12px rgba(255,255,255,.25),inset -14px 0 30px -16px rgba(255,200,140,.25),0 40px 80px -30px rgba(0,0,0,.7)}
+.jar-glass .jar-body::after{content:"";position:absolute;left:13%;top:8%;width:9%;height:70%;border-radius:40px;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0));filter:blur(1px)}
+.jar-glass .jar-neck{position:absolute;left:14%;right:14%;top:7%;height:10%;border-radius:10px 10px 4px 4px;background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1.5px rgba(255,236,210,.2)}
+.jar-glass .jar-lid{position:absolute;left:10%;right:10%;top:0;height:9%;border-radius:8px;background:linear-gradient(#B98A5E,#7A5534);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 6px 12px -6px rgba(0,0,0,.6)}
+.jar-glow{position:absolute;inset:30% 10% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,90,.38),rgba(255,140,60,.12) 55%,transparent);filter:blur(6px);pointer-events:none;transition:opacity .6s;animation:jarBr 6s ease-in-out infinite}
+@keyframes jarBr{0%,100%{opacity:.75}50%{opacity:1}}
+.jar-slip{position:absolute;width:30%;height:9%;border-radius:2px;background:linear-gradient(#FFF3DD,#F1DDBB);box-shadow:0 2px 4px rgba(0,0,0,.35),0 0 14px rgba(255,190,110,.35);transform:rotate(var(--r));left:var(--x);bottom:var(--y)}
+.jar-slip::after{content:"";position:absolute;left:12%;right:12%;top:46%;border-top:1px solid rgba(120,80,40,.25)}
+.jar-slip.jar-mine{background:linear-gradient(#FFE7C2,#F5C98C)}
+.jar-slip.jar-drop{animation:jarDrop .9s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes jarDrop{0%{transform:translateY(-260%) rotate(calc(var(--r) + 40deg));opacity:0}30%{opacity:1}100%{transform:rotate(var(--r))}}
+.jar-tap{position:absolute;bottom:-8px;left:0;right:0;text-align:center;font-size:14px;opacity:.6}
+.jar-card{position:fixed;left:50%;top:50%;z-index:2;width:min(86vw,380px);transform:translate(-50%,-50%) scale(.6) rotate(-4deg);opacity:0;pointer-events:none;
+ background:linear-gradient(#FFF6E6,#F6E4C6);color:#2B1B10;border-radius:6px;padding:26px 24px 20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 0 60px rgba(255,180,100,.25);transition:transform .6s cubic-bezier(.22,1.2,.36,1),opacity .35s}
+.jar-card.jar-on{transform:translate(-50%,-50%) scale(1) rotate(-1deg);opacity:1;pointer-events:auto}
+.jar-card small{display:block;font:600 12px var(--ft),system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9A6E4C;margin-bottom:12px}
+.jar-card p{font:400 21px/1.42 'Literata',Georgia,serif;margin:0;color:#2B1B10}
+.jar-card em{display:block;font:italic 14px 'Literata',Georgia,serif;color:#7A5A44;margin-top:12px}
+.jar-veil{position:relative;cursor:pointer}
+.jar-veil .jar-vt{font:italic 19px/1.4 'Literata',Georgia,serif;color:#5A3E2A}
+.jar-veil .jar-vo{display:inline-block;margin-top:14px;font:600 14px var(--ft),system-ui,sans-serif;padding:10px 16px;border-radius:999px;background:#2B1B10;color:#FFF6E6}
+.jar-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jar-acts button{border:0;cursor:pointer;font:600 14px var(--ft),system-ui,sans-serif;padding:10px 14px;border-radius:999px;background:rgba(43,27,16,.08);color:#2B1B10}
+.jar-acts button.jar-k{background:#2B1B10;color:#FFF6E6}
+.jar-acts button.jar-rm{background:none;text-decoration:underline;text-underline-offset:3px;color:#7A5A44;margin-left:auto}
+.jar-add{display:flex;gap:8px;margin-top:10px}
+.jar-add input{flex:1;min-width:0;font:17px 'Literata',Georgia,serif;padding:15px 16px;border-radius:16px;border:0;background:rgba(255,255,255,.09);color:#FFF4E6;outline:none}
+.jar-add input::placeholder{color:rgba(255,244,230,.5)}
+.jar-add button{border:0;cursor:pointer;padding:0 18px;border-radius:999px;background:#FFB25A;color:#2B1B10;font:700 15px var(--ft),system-ui,sans-serif}
+.jar-ideas{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.jar-ideas button{border:0;cursor:pointer;font:500 13px var(--ft),system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:rgba(255,244,230,.8)}
+.jar-dim{position:fixed;inset:0;z-index:1;background:rgba(8,5,3,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.jar-dim.jar-on{opacity:1;pointer-events:auto}
+/* a moment comes back: small slip on Home */
+.jar-back{margin:0 0 18px;border-radius:22px;padding:20px 20px 18px;background:linear-gradient(135deg,#3A2416,#1C120C);color:#FFF4E6;position:relative;overflow:hidden;cursor:pointer;border:0;width:100%;text-align:left;font-family:var(--ft),system-ui,sans-serif}
+.jar-back::before{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,90,.35),transparent);pointer-events:none}
+.jar-back small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFB25A;margin-bottom:8px}
+.jar-back b{display:block;font:italic 400 21px/1.3 'Literata',Georgia,serif}
+.jar-back span{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;opacity:.8}
+@media (prefers-reduced-motion:reduce){.jar-sh,.jar-card,.jar-dim{transition:none}.jar-glow{animation:none}.jar-slip.jar-drop{animation:none}}
+</style>
+<section class="jar-sh" id="jarSh" role="dialog" aria-modal="true" aria-labelledby="jarH" hidden>
+ <div class="jar-in">
+  <div class="jar-top"><span></span><button type="button" id="jarX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <h2 class="jar-h" id="jarH">Smile jar</h2>
+  <p class="jar-s" id="jarS">Small good things you kept. One comes back to you, some day when you need it.</p>
+  <div class="jar-stage"><button type="button" class="jar-glass" id="jarG" aria-label="Take one out"><span class="jar-glow"></span><span class="jar-lid"></span><span class="jar-neck"></span><span class="jar-body" id="jarB"></span></button><span class="jar-tap" id="jarTap">Tap the jar to take one out</span></div>
+  <div class="jar-add"><input id="jarIn" maxlength="280" placeholder="Something good from today" autocomplete="off" enterkeyhint="done"><button type="button" id="jarAdd">Keep</button></div>
+  <div class="jar-ideas" id="jarIdeas"></div>
+ </div>
+ <div class="jar-dim" id="jarDim"></div>
+ <div class="jar-card" id="jarCard" role="dialog" aria-live="polite"></div>
+</section>
+<script id="jarJs">
+(()=>{
+const $=id=>document.getElementById(id),D=document.documentElement;
+const sh=$('jarSh');if(!sh)return;document.body.appendChild(sh);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DAY=864e5;
+/* Until yours fill it: warm lines from the shelf (public domain) */
+const HAPPY=[
+ {t:'There is nothing, absolutely nothing, half so much worth doing as simply messing about in boats.',src:'The Wind in the Willows',by:'Kenneth Grahame',k:'willows',happy:1},
+ {t:'I am a Bear of Very Little Brain, and long words Bother me.',src:'Winnie-the-Pooh',by:'A. A. Milne',k:'pooh',happy:1},
+ {t:'I will honour Christmas in my heart, and try to keep it all the year.',src:'A Christmas Carol',by:'Charles Dickens',k:'carol',happy:1}];
+const IDEAS=['Someone made me laugh','A good cup of tea','I did one small thing','The sky looked nice'];
+let J=load();
+function load(){const a=LS.get('happy.jar',[]);let ch=false;a.forEach((x,i)=>{if(!x.id){x.id='j'+(x.at||Date.now())+'_'+i;ch=true}});if(ch)LS.set('happy.jar',a);return a}
+function save(){LS.set('happy.jar',J)}
+const mine=()=>J.filter(x=>!x.gone);
+const fmt=at=>new Date(at).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+function pos(i){const cols=3,row=Math.floor(i/cols),c=i%cols,jit=((i*37)%11-5);return{x:(8+c*28+((row%2)*12)+jit*.6)+'%',y:(4+row*8.2)+'%',r:((i*53)%41-20)+'deg'}}
+function draw(drop){const B=$('jarB'),L=mine(),show=L.length?L:HAPPY,n=Math.min(show.length,27);
+ B.innerHTML=show.slice(-n).map((x,i)=>{const p=pos(i);return `<span class="jar-slip${x.happy?'':' jar-mine'}${drop&&i===n-1?' jar-drop':''}" style="--x:${p.x};--y:${p.y};--r:${p.r}"></span>`}).join('');
+ $('jarS').textContent=L.length?'Small good things you kept. One comes back to you, some day when you need it.':'Small good things you keep land here. Until yours fill it, Happy left you three.';
+ $('jarIdeas').innerHTML=L.length<3?IDEAS.map(t=>`<button type="button">${esc(t)}</button>`).join(''):''}
+function add(it,o){o=o||{};it=Object.assign({kind:'line',at:Date.now()},it);it.t=String(it.t||'').trim().slice(0,280);if(!it.t)return null;it.id='j'+it.at+'_'+Math.floor(Math.random()*1e4);
+ J=load();J.push(it);save();dispatchEvent(new CustomEvent('happy:jar',{detail:it}));if(!sh.hidden)draw(true);return it}
+/* pick one to bring back: old first, never the same twice in a row, skip tucked ones for 30 days */
+function pick(){const now=Date.now(),L=mine().filter(x=>!(x.tuck&&now-x.tuck<30*DAY));if(!L.length)return HAPPY[Math.floor(Math.random()*HAPPY.length)];
+ const last=LS.get('happy.jar.last','');const w=L.map(x=>(x.id===last&&L.length>1)?0:1+Math.min(6,(now-(x.seen||x.at))/(14*DAY))+(x.close?1.5:0));
+ let s=w.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<L.length;i++){s-=w[i];if(s<=0)return L[i]}return L[L.length-1]}
+function card(x,veil){const c=$('jarCard');
+ const when=x.happy?'From Happy, until yours fill it':(Date.now()-x.at<2*DAY?'Kept just now':'A moment from '+fmt(x.at));
+ const src=x.src?`<em>${esc(x.src)}${x.by?', '+esc(x.by):''}</em>`:'';
+ if(veil&&!x.happy){c.innerHTML=`<div class="jar-veil" id="jarVeil"><small>${when}</small><div class="jar-vt">Open it?</div><span class="jar-vo">Open</span></div>`;
+  $('jarVeil').onclick=()=>card(x,false)}
+ else{c.innerHTML=`<small>${when}</small><p>${esc(x.t)}</p>${src}<div class="jar-acts">${x.happy?(x.k?'<button type="button" class="jar-k" data-a="read">Read it</button>':''):`<button type="button" class="jar-k" data-a="close">${x.close?'Kept close':'Keep close'}</button><button type="button" data-a="tuck">Tuck away for now</button>`}${x.k&&!x.happy?'<button type="button" data-a="read">Open the book</button>':''}${x.happy?'':'<button type="button" class="jar-rm" data-a="rm">Remove</button>'}</div>`;
+  if(!x.happy){x.seen=Date.now();save();LS.set('happy.jar.last',x.id)}
+  c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+   if(a==='close'){x.close=!x.close;save();b.textContent=x.close?'Kept close':'Keep close';window.happyEmber&&happyEmber.express('happy',1.2)}
+   else if(a==='tuck'){x.tuck=Date.now();save();hideCard()}
+   else if(a==='rm'){J=load().filter(y=>y.id!==x.id);save();hideCard();draw();paintRow()}
+   else if(a==='read'){const k=x.k;close();setTimeout(()=>window.happyReader&&happyReader.open(k),350)}})}
+ c.classList.add('jar-on');$('jarDim').classList.add('jar-on')}
+function hideCard(){$('jarCard').classList.remove('jar-on');$('jarDim').classList.remove('jar-on')}
+$('jarDim').onclick=hideCard;
+$('jarG').onclick=()=>{const x=pick();const g=$('jarG');if(!RM&&g.animate)g.animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:520,easing:'ease-in-out'});setTimeout(()=>card(x,!x.happy&&Date.now()-x.at>7*DAY),RM?0:380)};
+function keepIn(){const i=$('jarIn'),v=i.value.trim();if(!v){i.focus();return}add({t:v,kind:'line',src:''});i.value='';i.blur()}
+$('jarAdd').onclick=keepIn;$('jarIn').onkeydown=e=>{if(e.key==='Enter')keepIn()};
+$('jarIdeas').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('jarIn').value=b.textContent+': ';$('jarIn').focus()};
+let pushed=false;
+function open(){J=load();draw(false);sh.hidden=false;void sh.offsetWidth;sh.classList.add('jar-on');D.classList.add('jar-open');
+ if(!pushed){history.pushState({hx:'jar'},'',location.href);pushed=true}setTimeout(()=>$('jarX').focus({preventScroll:true}),300)}
+function close(fromPop){if(sh.hidden)return;hideCard();sh.classList.remove('jar-on');D.classList.remove('jar-open');setTimeout(()=>{if(!sh.classList.contains('jar-on'))sh.hidden=true},450);
+ if(pushed){pushed=false;if(!fromPop&&history.state&&history.state.hx==='jar')history.back()}}
+addEventListener('popstate',()=>{if(pushed&&!(history.state&&history.state.hx==='jar')){pushed=false;close(true)}});
+$('jarX').onclick=()=>close();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden){e.preventDefault();$('jarCard').classList.contains('jar-on')?hideCard():close()}});
+function show(){open();setTimeout(()=>{const x=pick();card(x,false)},RM?0:500)}
+
+/* a moment comes back on Home: only items 30+ days old, at most once a week */
+function backCard(){const ld=$('ld');if(!ld||document.getElementById('jarBack'))return;
+ const now=Date.now(),force=/[?&]jar=back/.test(location.search),lastB=LS.get('happy.jar.back',0);
+ if(!force&&now-lastB<7*DAY)return;
+ const old=mine().filter(x=>now-x.at>30*DAY&&!(x.tuck&&now-x.tuck<30*DAY)&&now-(x.seen||0)>30*DAY);
+ if(!old.length&&!force)return;const x=old.length?old[Math.floor(Math.random()*old.length)]:(mine()[0]||null);if(!x)return;
+ const anchor=$('fruBox')||$('ldDoors');if(!anchor)return;
+ const b=document.createElement('button');b.type='button';b.id='jarBack';b.className='jar-back';
+ b.innerHTML=`<small>From your Smile jar</small><b>A moment from ${esc(fmt(x.at))}</b><span>Open it</span>`;
+ b.onclick=()=>{LS.set('happy.jar.back',Date.now());open();setTimeout(()=>card(x,false),RM?0:450);b.remove()};
+ anchor.parentNode.insertBefore(b,anchor.nextSibling)}
+setTimeout(backCard,1200);
+/* a row on Home, under Kept, so the jar is always easy to find */
+const JARI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z" fill="#B98A5E"/><path d="M7.5 6h9c1.4 1.3 2 3 2 5v7.5A2.5 2.5 0 0 1 16 21H8a2.5 2.5 0 0 1-2.5-2.5V11c0-2 .6-3.7 2-5z" fill="#FFE7C2" stroke="#E8912D" stroke-width="1.4"/><rect x="8.5" y="15" width="4" height="1.6" rx=".4" fill="#E8912D"/><rect x="12" y="12.6" width="3.6" height="1.6" rx=".4" fill="#F2B35E" transform="rotate(-14 13.8 13.4)"/></svg>';
+function homeRow(){const ld=$('ld');if(!ld||$('jarRow'))return;const kr=ld.querySelector('.kep-row'),grid=$('ldGrid');const after=kr||grid;if(!after)return;
+ const b=document.createElement('button');b.type='button';b.id='jarRow';b.className='kep-row';b.setAttribute('aria-haspopup','dialog');b.style.marginTop=kr?'10px':'';
+ b.onclick=()=>open();after.parentNode.insertBefore(b,after.nextSibling);paintRow()}
+function paintRow(){const b=$('jarRow');if(!b)return;const n=mine().length;
+ b.innerHTML=`<span class="st"><i class="h">${JARI}</i></span><span class="tx"><b>Smile jar</b><span class="sub">${n?'Small good things you kept. Take one out.':'Keep one small good thing. It comes back one day.'}</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`}
+setTimeout(homeRow,900);setTimeout(homeRow,2500);addEventListener('happy:jar',paintRow);
+
+window.happyJar={add,show,open,close,list:()=>load()};
+})();
+</script>
+<!-- JAR END -->
+<!-- EMB START: Ember, the little flame that stays with you on every page. Source: happy-web/extras/ember/emb.html -->
+<style id="embCss">
+#embCv{position:fixed;left:0;top:0;z-index:45;pointer-events:none;will-change:transform}
+#embHit{position:fixed;left:0;top:0;z-index:46;width:60px;height:72px;border-radius:40%;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:none;border:0;padding:0}
+#embHit:focus-visible{outline:2px solid #FF9A3A;outline-offset:4px}
+html.emb-hide #embCv,html.emb-hide #embHit{visibility:hidden}
+html.emb-up #embCv{z-index:76}html.emb-up #embHit{z-index:77}
+.emb-wm{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:var(--wm,0);border-radius:inherit;
+ background:radial-gradient(240px circle at var(--ex,50%) var(--ey,50%),rgba(255,176,96,.5),rgba(255,140,60,.16) 45%,transparent 70%)}
+.emb-scr{position:fixed;inset:0;z-index:72;background:rgba(10,8,6,.3);opacity:0;pointer-events:none;transition:opacity .45s}
+.emb-scr.emb-on{opacity:1;pointer-events:auto}
+.emb-sh{position:fixed;left:50%;bottom:0;z-index:73;width:min(560px,100%);transform:translate(-50%,105%);transition:transform .5s cubic-bezier(.22,1,.36,1);visibility:hidden;
+ background:#FFFCF6;color:#18181B;border-radius:26px 26px 0 0;padding:30px 22px max(24px,env(safe-area-inset-bottom));box-shadow:0 -24px 60px -24px rgba(0,0,0,.4);font-family:var(--ft),system-ui,sans-serif}
+.emb-sh.emb-on{transform:translate(-50%,0);visibility:visible}
+.emb-sh h2{font:700 28px/1.05 var(--ft),system-ui,sans-serif;letter-spacing:-.03em;margin:0;color:#18181B}
+.emb-sh .emb-s{color:#6E6A64;font-size:15px;margin:6px 0 18px}
+.emb-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.emb-doors button{border:0;padding:0;cursor:pointer;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:.82;text-align:left;color:#fff;font:500 13px/1.25 var(--ft),system-ui,sans-serif;background:#333;transition:box-shadow .3s,transform .2s}
+.emb-doors button:active{transform:scale(.97)}
+.emb-doors img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.emb-doors button::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.6));z-index:1}
+.emb-doors span{position:absolute;left:10px;right:10px;bottom:10px;z-index:2}
+.emb-doors b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em;margin-bottom:2px}
+.emb-doors button.emb-hint{box-shadow:0 0 0 3px #FFB25A}
+.emb-feel{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 6px}
+.emb-feel button{border:0;background:none;padding:4px 0;cursor:pointer;font:500 15px var(--ft),system-ui,sans-serif;color:#6E6A64}
+.emb-feel button[aria-pressed="true"]{color:#18181B;text-decoration:underline;text-decoration-color:#FF9A3A;text-decoration-thickness:3px;text-underline-offset:6px}
+.emb-jar{display:flex;gap:8px;margin-top:14px}
+.emb-jar input{flex:1;font:17px 'Literata',Georgia,serif;padding:15px 16px;border-radius:16px;border:0;background:#F3EEE5;color:#18181B;outline:none;min-width:0}
+.emb-jar button{border:0;cursor:pointer;padding:0 18px;border-radius:999px;background:#18181B;color:#FFFCF6;font:600 15px var(--ft),system-ui,sans-serif}
+.emb-rest{display:block;margin:16px auto 0;border:0;background:none;cursor:pointer;font:500 13px var(--ft),system-ui,sans-serif;color:#8A857E;text-decoration:underline;text-underline-offset:3px}
+.emb-fly{position:fixed;z-index:78;font:italic 17px 'Literata',Georgia,serif;pointer-events:none;white-space:nowrap;color:#18181B;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
+.emb-br{position:fixed;inset:0;z-index:74;background:radial-gradient(circle at 50% 46%,#2A170D,#0E0907 70%);opacity:0;pointer-events:none;transition:opacity 1.1s;font-family:var(--ft),system-ui,sans-serif}
+.emb-br.emb-on{opacity:1;pointer-events:auto}
+.emb-br .emb-w{position:absolute;left:0;right:0;top:calc(46% + 130px);text-align:center;color:#F4E4CE;font:italic 22px 'Literata',Georgia,serif;padding:0 24px}
+.emb-br .emb-sub{position:absolute;left:0;right:0;bottom:max(36px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
+.emb-br .emb-sub button{border:0;cursor:pointer;color:#F4E4CE;font:500 14px var(--ft),system-ui,sans-serif;padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.08)}
+.emb-br .emb-tp{position:absolute;inset:0}
+.emb-toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:79;background:#18181B;color:#FFFCF6;padding:11px 16px;border-radius:999px;font:500 14px var(--ft),system-ui,sans-serif;transition:opacity .3s;opacity:0;pointer-events:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.emb-sh,.emb-scr,.emb-br{transition:none}}
+</style>
+<canvas id="embCv" aria-hidden="true"></canvas>
+<button type="button" id="embHit" aria-label="Ember. Tap on a heavy day. Hold to breathe together."></button>
+<div class="emb-br" id="embBr"><div class="emb-tp" id="embTp"></div><div class="emb-w" id="embBw">Breathe in</div>
+ <div class="emb-sub"><button type="button" id="embPace">Tap your pace</button><button type="button" id="embDone">I'm done</button></div></div>
+<div class="emb-scr" id="embScr"></div>
+<section class="emb-sh" id="embSh" role="dialog" aria-modal="true" aria-label="Ember"></section>
+<div class="emb-toast" id="embToast" role="status"></div>
+<script id="embJs">
+(()=>{
+const $=id=>document.getElementById(id),D=document.documentElement;
+const cv=$('embCv');if(!cv)return;
+[cv,$('embHit'),$('embBr'),$('embScr'),$('embSh'),$('embToast')].forEach(n=>document.body.appendChild(n));
+let g=cv.getContext('2d');const HIT=$('embHit'),S=$('embSh'),SC=$('embScr');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lap=()=>innerWidth>=1000;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let DPR=Math.min(2,devicePixelRatio||1),VW=innerWidth,VH=innerHeight,CW=0,CH=0,AX=0,AY=0;
+/* small canvas that travels with Ember; full screen only while breathing */
+function sizeCv(big){const w=big?VW:240,h=big?VH:340;if(w===CW&&h===CH)return;CW=w;CH=h;AX=big?0:120;AY=big?0:232;cv.width=w*DPR;cv.height=h*DPR;cv.style.width=w+'px';cv.style.height=h+'px'}
+sizeCv(false);addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;DPR=Math.min(2,devicePixelRatio||1);const b=CW>240;CW=0;sizeCv(b)});
+
+/* ---------- state ---------- */
+const E={x:VW-60,y:VH-80,s:.2,ts:1,r:16,a:0,ta:1,lookX:0,lookY:0,tlx:0,tly:0,blink:1,expr:'open',flare:0,hop:0,lean:0,mode:'seat',t:0,breath:0};
+let sheetOn=false,breathing=false,resting=LS.get('happy.ember.rest',false),lastInput=performance.now(),hidden=false;
+const night=()=>{const h=new Date().getHours();return h>=22||h<5};
+const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<VH};
+function homeOpen(){const ld=$('ld');return ld&&!ld.hidden&&!ld.classList.contains('ld-out')}
+function textRect(el){const rg=document.createRange();rg.selectNodeContents(el);let L=1e9,R=-1e9,T=1e9,B=-1e9;for(const r of rg.getClientRects()){if(!r.width)continue;L=Math.min(L,r.left);R=Math.max(R,r.right);T=Math.min(T,r.top);B=Math.max(B,r.bottom)}return R<0?null:{left:L,right:R,top:T,bottom:B}}
+/* floating controls Ember must never cover (music button, Overwhelmed pill, music player) */
+const CLEAR='.hnv-vibe,#sndMp,.fl-btn.m,.top .fl-btn';
+function hits(s){const bx={l:s.x-s.r*1.7,r:s.x+s.r*1.7,t:s.y-s.r*3.8,b:s.y+s.r*1.4};
+ for(const el of document.querySelectorAll(CLEAR)){const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<.05)continue;
+  if(r.left<bx.r&&r.right>bx.l&&r.top<bx.b&&r.bottom>bx.t)return true}return false}
+let seatCache=null,seatAt=0;
+function homeSeat(){if(!homeOpen())return null;const q=$('ldQ');if(!q)return null;const tr=textRect(q);if(!tr||tr.bottom<110||tr.top>VH*.6)return null;const rr=resting?.42:1;
+ if(lap())return {x:Math.min(VW-50,tr.right+54),y:tr.top+(tr.bottom-tr.top)*.62,r:26*rr,k:'home'};
+ return {x:Math.min(VW-38,Math.max(tr.right+36,VW-56)),y:tr.top+(tr.bottom-tr.top)*.6,r:21*rr,k:'home'}}
+const BAND='.top .logo,.sclk,#sndMp,.fl-btn.m,.top .fl-btn,.hnv-vibe';let bandAt=0,bandX=0;
+function barSeat(){const top=document.querySelector('header.top');const rr=resting?.55:1,r=(lap()?10.5:9.5)*rr;
+ const hb=top?top.getBoundingClientRect():{top:0,bottom:48,height:48};const lg=document.querySelector('.top .logo'),lr=lg&&lg.getBoundingClientRect();
+ const now=performance.now();if(now-bandAt>300||!bandX){bandAt=now;let x=(lr&&lr.width?lr.right:110)+(lap()?24:80);
+  const occ=[...document.querySelectorAll(BAND)].map(e=>{const b=e.getBoundingClientRect(),cs=getComputedStyle(e);return b.width&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05&&b.bottom>0&&b.top<hb.bottom+4?b:null}).filter(Boolean);
+  for(let i=0;i<40;i++){const hit=occ.find(b=>x+18>b.left&&x-18<b.right);if(!hit)break;x=hit.right+24}bandX=Math.min(VW-28,x)}
+ const cy=lr&&lr.height?lr.top+lr.height*.5:hb.top+hb.height*.5;/* the logo slides away with the bar on scroll: Ember goes with it */
+ return {x:bandX,y:cy+r*.9,r,k:'bar'}}
+function seatList(){
+ if(breathing)return[{x:VW/2,y:VH*.46,r:22,k:'br'}];
+ if(sheetOn)return[{x:VW/2,y:VH-S.offsetHeight-34,r:17,k:'sh'}];
+ const h=homeSeat();return h?[h]:[barSeat()]}
+function seatTarget(){return seatList()[0]}
+/* Ember steps aside where it would get in the way */
+function shouldHide(){const c=D.classList;if(c.contains('fl-open')||c.contains('rd-on')||c.contains('bk-on'))return true;
+ if(document.querySelector('.fru-ly.on,.kep-sh.on'))return true;
+ return false}
+
+/* ---------- grain ---------- */
+const gn=document.createElement('canvas');gn.width=gn.height=64;{const c=gn.getContext('2d'),d=c.createImageData(64,64);
+ for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}c.putImageData(d,0,0)}
+
+/* ---------- the flame ---------- */
+const tongues=[],sparks=[];let nextTongue=0,nextSpark=0;
+function profile(r,hTip,y,t,side){if(y>=0)return Math.sqrt(Math.max(0,r*r-y*y));
+ const u=Math.min(1,-y/hTip),base=r*Math.pow(1-u,1.3);
+ const wob=RM?0:.13*u*Math.sin(t*(side>0?7.1:6.3)+y*.22+(side>0?0:2.1))+.06*u*Math.sin(t*13.7+y*.5);return Math.max(0,base*(1+wob))}
+function swayAt(r,hTip,y,t){if(y>=0)return 0;const u=Math.min(1,-y/hTip);return (RM?0:1)*u*u*(r*.32*Math.sin(t*1.9)+r*.12*Math.sin(t*4.7+1))+E.lean*u*r*.5}
+function flamePath(cx,cy,r,hTip,t){g.beginPath();const N=26;
+ for(let i=0;i<=N;i++){const y=r-(r+hTip)*i/N,x=cx+swayAt(r,hTip,y,t)+profile(r,hTip,y,t,1);i?g.lineTo(x,cy+y):g.moveTo(x,cy+y)}
+ for(let i=N;i>=0;i--){const y=r-(r+hTip)*i/N;g.lineTo(cx+swayAt(r,hTip,y,t)-profile(r,hTip,y,t,-1),cy+y)}g.closePath()}
+const OC=document.createElement('canvas'),og=OC.getContext('2d');let ogGrain=null;
+function drawEmber(dt){
+ const t=E.t,r=E.r*E.s,cx=E.x,cy=E.y-E.hop-(RM?0:Math.sin(t*2.1)*r*.05);if(r<1||E.a<.01)return null;
+ const coal=resting&&!sheetOn&&!breathing;
+ const hTip=r*((coal?1.2:2.15)+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9))+E.flare*r*1.1;
+ const ow=Math.ceil(r*7),oh=Math.ceil(r*8.6),ox=ow/2,oy=oh*.7;
+ if(OC.width!==Math.ceil(ow*DPR)||OC.height!==Math.ceil(oh*DPR)){OC.width=Math.ceil(ow*DPR);OC.height=Math.ceil(oh*DPR)}
+ og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,OC.width,OC.height);og.setTransform(DPR,0,0,DPR,0,0);
+ const G=g;g=og;
+ if(!RM&&!coal&&t>nextTongue){nextTongue=t+.22+Math.random()*.35;tongues.push({x:(Math.random()-.5)*r*.5,life:0,max:.38+Math.random()*.22,sz:.34+Math.random()*.16})}
+ const nt=night();
+ og.shadowBlur=r*.55*DPR;og.shadowColor=nt?'rgba(240,90,30,.9)':'rgba(255,110,40,.85)';
+ flamePath(ox,oy,r,hTip,t);
+ let gr=og.createLinearGradient(0,oy+r,0,oy-hTip);
+ gr.addColorStop(0,nt?'#D8451E':'#EF5527');gr.addColorStop(.42,nt?'#F2672B':'#FF7B31');gr.addColorStop(.8,'rgba(255,150,70,.75)');gr.addColorStop(1,'rgba(255,175,90,.25)');
+ og.fillStyle=gr;og.fill();
+ for(let i=tongues.length-1;i>=0;i--){const k=tongues[i];k.life+=dt;const p=k.life/k.max;if(p>=1){tongues.splice(i,1);continue}
+  const tr=r*k.sz*(1-p*.6),y0=-hTip*.55-p*hTip*.55,tx=ox+swayAt(r,hTip,y0,t)+k.x*(1-p);
+  og.globalAlpha=(1-p)*(p<.15?p/.15:1)*.85;flamePath(tx,oy+y0,tr,tr*2.4,t*1.3+i);og.fillStyle='rgba(255,128,52,1)';og.fill()}
+ og.globalAlpha=1;
+ og.shadowBlur=r*.4*DPR;og.shadowColor='rgba(255,196,100,.9)';
+ flamePath(ox,oy+r*.14,r*.72,hTip*.6,t+.7);
+ gr=og.createRadialGradient(ox,oy+r*.28,0,ox,oy+r*.05,r*1.15);
+ gr.addColorStop(0,'#FFFBEC');gr.addColorStop(.38,'#FFE6A6');gr.addColorStop(.72,'#FFB650');gr.addColorStop(1,'rgba(255,150,60,.0)');
+ og.fillStyle=gr;og.fill();og.shadowBlur=0;
+ og.globalCompositeOperation='source-atop';og.globalAlpha=.035;og.fillStyle=ogGrain||(ogGrain=og.createPattern(gn,'repeat'));og.fillRect(0,0,ow,oh);
+ og.globalCompositeOperation='source-over';og.globalAlpha=1;
+ if(!coal)drawEyes(ox,oy,r,t);
+ g=G;
+ g.save();g.globalAlpha=E.a;
+ gr=g.createRadialGradient(cx,cy-r*.4,r*.3,cx,cy-r*.4,r*3.2);gr.addColorStop(0,nt?'rgba(255,140,60,.34)':'rgba(255,150,70,.22)');gr.addColorStop(1,'rgba(255,150,70,0)');
+ g.fillStyle=gr;g.fillRect(cx-r*3.4,cy-r*3.8,r*6.8,r*6.8);
+ g.drawImage(OC,cx-ox,cy-oy,ow,oh);
+ g.restore();
+ return{cx,cy,r,hTip}}
+/* cute face: big low-set smiling eyes, tiny smile, soft cheeks, gentle head tilt. Never a flat stare. */
+function drawEyes(cx,cy,r,t){
+ const ey=cy+r*.1,lx=E.lookX*r*.13,ly=E.lookY*r*.09,w=r*.4,h=r*.48*E.blink,gap=r*.36,ink='rgba(62,26,8,.9)';
+ g.save();g.translate(cx,ey);g.rotate((RM?0:Math.sin(t*.9)*.07)+E.lookX*.05);g.translate(-cx,-ey);
+ for(const s of[-1,1]){const bx=cx+s*r*.6+lx*.4,by=ey+r*.28;const gr=g.createRadialGradient(bx,by,0,bx,by,r*.2);
+  gr.addColorStop(0,'rgba(255,112,96,.38)');gr.addColorStop(1,'rgba(255,112,96,0)');g.fillStyle=gr;g.fillRect(bx-r*.2,by-r*.2,r*.4,r*.4)}
+ g.fillStyle=g.strokeStyle=ink;g.lineCap='round';
+ for(const s of[-1,1]){const x=cx+s*gap+lx,y=ey+ly;
+  if(E.expr==='happy'){g.lineWidth=r*.1;g.beginPath();g.arc(x,y+r*.1,w*.48,Math.PI*1.1,Math.PI*1.9);g.stroke();continue}
+  if(E.expr==='sleep'||E.expr==='sleepy'){g.lineWidth=r*(E.expr==='sleep'?.08:.09);g.beginPath();g.arc(x,y-r*.06,w*.44,Math.PI*.15,Math.PI*.85);g.stroke();continue}
+  const rx=w/2,ry=Math.max(r*.03,h/2);
+  g.beginPath();g.ellipse(x,y,rx,ry,0,Math.PI,0);g.quadraticCurveTo(x,y+ry*1.55,x-rx,y);g.closePath();g.fill();
+  if(ry>r*.09){g.fillStyle='rgba(255,248,236,.95)';g.beginPath();g.arc(x-rx*.28,y-ry*.38,rx*.3,0,7);g.fill();
+   g.beginPath();g.arc(x+rx*.3,y+ry*.22,rx*.12,0,7);g.fill();g.fillStyle=ink}}
+ g.lineWidth=r*.055;g.beginPath();
+ if(E.expr==='happy')g.arc(cx+lx*.5,ey+r*.28,r*.11,Math.PI*.1,Math.PI*.9);else g.arc(cx+lx*.5,ey+r*.3,r*.075,Math.PI*.15,Math.PI*.85);
+ g.stroke();g.restore()}
+function drawSparks(dt,f){
+ if(f&&!RM&&!(resting&&!sheetOn&&!breathing)&&E.t>nextSpark){nextSpark=E.t+(breathing?.25:.55)+Math.random()*(breathing?.4:1.1);
+  sparks.push({x:f.cx+(Math.random()-.5)*f.r*.6,y:f.cy-f.hTip*.8,vx:(Math.random()-.5)*14,vy:-(26+Math.random()*30)*(f.r/20),life:0,max:1+Math.random()*.8,s:.9+Math.random()})}
+ for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.life+=dt;const k=p.life/p.max;if(k>=1){sparks.splice(i,1);continue}
+  p.x+=(p.vx+Math.sin(E.t*3+i)*8)*dt;p.y+=p.vy*dt;g.globalAlpha=(1-k)*Math.max(E.a,.6);g.fillStyle=k<.4?'#FFE2A6':'#FF9A48';g.beginPath();g.arc(p.x,p.y,p.s*(1-k*.5),0,7);g.fill()}
+ g.globalAlpha=1}
+
+/* ---------- life: blinks, glances, smiles, sleep ---------- */
+let nextBlink=1.5,blinkT=-1,nextGlance=2,glanceEnd=0,exprEnd=0,nextSmile=4;
+function life(dt){
+ E.t+=dt;
+ if(blinkT<0&&E.t>nextBlink){blinkT=0;nextBlink=E.t+1.8+Math.random()*2.8;if(Math.random()<.15)nextBlink=E.t+.3}
+ if(blinkT>=0){blinkT+=dt;const k=blinkT/.16;E.blink=k<.5?1-k*1.8:Math.min(1,.1+(k-.5)*1.8);if(k>=1){blinkT=-1;E.blink=1}}
+ if(!breathing&&E.expr!=='happy'){if(E.t>nextGlance){E.tlx=(Math.random()*2-1)*.9;E.tly=(Math.random()*2-1)*.5;glanceEnd=E.t+.6+Math.random()*.9;nextGlance=E.t+2+Math.random()*3}
+  if(glanceEnd&&E.t>glanceEnd){E.tlx=(Math.random()<.5?-1:1)*.35;E.tly=.3;glanceEnd=0}}
+ if(exprEnd&&E.t>exprEnd){E.expr=night()?'sleepy':'open';exprEnd=0}
+ if(!night()&&!breathing&&E.expr==='open'&&E.t>nextSmile){express('happy',1.1+Math.random()*1.2);nextSmile=E.t+5+Math.random()*6}
+ if(night()&&!breathing&&!sheetOn&&E.expr!=='happy'){const idle=(performance.now()-lastInput)/1000;if(idle>14)E.expr='sleep';else if(E.expr!=='sleepy'&&!exprEnd)E.expr='sleepy'}
+ if(!night()&&(E.expr==='sleepy'||E.expr==='sleep')&&!breathing&&!exprEnd)E.expr='open';
+ const k=1-Math.exp(-dt*22);E.lookX+=(E.tlx-E.lookX)*k;E.lookY+=(E.tly-E.lookY)*k;
+ E.flare*=Math.exp(-dt*2.2);E.hop*=Math.exp(-dt*5);E.lean*=Math.exp(-dt*3)}
+function express(x,dur){E.expr=x;exprEnd=E.t+dur}
+function lookAt(px,py,dur=1.2){const dx=px-E.x,dy=py-E.y,d=Math.hypot(dx,dy)||1;E.tlx=dx/d;E.tly=Math.max(-1,Math.min(1,dy/d));glanceEnd=E.t+dur;nextGlance=E.t+dur+2}
+function wake(){lastInput=performance.now();if((E.expr==='sleep'||E.expr==='sleepy')&&!breathing&&!exprEnd){express('open',2.2);blinkT=0}}
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+
+/* ---------- warm light on the Home photos ---------- */
+let tiles=[],tilesAt=0;
+function getTiles(){const now=performance.now();if(now-tilesAt<1500)return tiles;tilesAt=now;
+ tiles=[...document.querySelectorAll('#ld .ld-t')];tiles.forEach(t=>{if(!t.querySelector(':scope>.emb-wm')){const i=document.createElement('i');i.className='emb-wm';t.appendChild(i)}});return tiles}
+
+/* ---------- frame loop (pauses when the tab is hidden or Ember steps aside) ---------- */
+let last=performance.now(),raf=0;
+/* Ember's places: big beside the Home heading while it is in view, otherwise one fixed spot in the top bar.
+   It only moves when its place changes (a smooth 0.6 s glide); a page change makes it glance that way and bounce in place. */
+let TW=null,lastK=null,scrKey=null,scrAt=0,scrIdx=-1;
+function screenKey(){if(homeOpen())return 'home';const t=document.querySelector('nav.tabs > [aria-selected="true"]');return t?t.id:''}
+function watchScreen(now){if(now-scrAt<120)return;scrAt=now;const k=screenKey();if(scrKey===null){scrKey=k;return}if(k===scrKey)return;scrKey=k;
+ const tabs=[...document.querySelectorAll('nav.tabs > *')],i=k==='home'?0:tabs.findIndex(t=>t.id===k),dir=i>scrIdx?1:-1;scrIdx=i;
+ if(hidden||breathing||sheetOn)return;E.tlx=dir*.9;E.tly=-.1;glanceEnd=E.t+.9;E.hop=Math.max(E.hop,5);E.lean=dir*.5}
+const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+function frame(now){raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
+ watchScreen(now); const hide=shouldHide();if(hide!==hidden){hidden=hide;D.classList.toggle('emb-hide',hide);if(!hide){const tg=seatTarget();TW=null;lastK=tg.k;E.x=tg.x;E.y=tg.y+14;E.r=tg.r;E.a=0;E.s=.45;E.hop=5}}
+ if(hidden)return;
+ life(dt);
+ if(E.mode==='seat'){const tg=seatTarget();
+  if(lastK===null)lastK=tg.k;
+  if(tg.k!==lastK){lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:RM?1:(tg.k==='br'||tg.k==='sh'?480:620)}}
+  else if(!TW&&Math.abs(tg.x-E.x)>30)TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:RM?1:520};
+  if(TW){const u=Math.min(1,(now-TW.t0)/TW.d),e=ease(u);E.x=TW.x0+(tg.x-TW.x0)*e;E.y=TW.y0+(tg.y-TW.y0)*e;E.r=TW.r0+(tg.r-TW.r0)*e;if(u>=1)TW=null}
+  else{E.x=tg.x;E.y=tg.y;E.r=tg.r}}
+ if(breathing)E.s=E.breath;else E.s+=(E.ts-E.s)*(1-Math.exp(-dt*(E.mode==='rise'?2.2:7)));
+ E.a+=(E.ta-E.a)*(1-Math.exp(-dt*3));
+ sizeCv(breathing);
+ const ox=Math.round(E.x-AX),oy=Math.round(E.y-AY);
+ cv.style.transform=`translate(${breathing?0:ox}px,${breathing?0:oy}px)`;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+ g.setTransform(DPR,0,0,DPR,breathing?0:-ox*DPR,breathing?0:-oy*DPR);
+ const f=drawEmber(dt);drawSparks(dt,f);
+ const hs=Math.max(52,E.r*E.s*2.6);HIT.style.width=hs+'px';HIT.style.height=hs*1.2+'px';
+ HIT.style.transform=`translate(${E.x-hs/2}px,${E.y-hs*.75}px)`;
+ if(homeOpen()){for(const t of getTiles()){const b=t.getBoundingClientRect();if(b.bottom<-50||b.top>VH+50)continue;
+  const nx=Math.max(b.left,Math.min(E.x,b.right)),ny=Math.max(b.top,Math.min(E.y,b.bottom)),d=Math.hypot(E.x-nx,E.y-ny);
+  const w=breathing||resting?0:Math.max(0,1-d/(lap()?260:190))*E.a*(night()?1:.75)*(1+E.flare*.6);
+  const wm=t.querySelector(':scope>.emb-wm');if(!wm)continue;wm.style.setProperty('--wm',w.toFixed(3));if(w>0){wm.style.setProperty('--ex',(E.x-b.left)+'px');wm.style.setProperty('--ey',(E.y-b.top)+'px')}}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}});
+
+/* ---------- 1. hello: Ember rises and wakes up (once a visit) ---------- */
+function rise(){const tg=seatTarget();E.mode='rise';E.x=tg.x;E.y=tg.y+60;E.r=tg.r;E.s=.15;E.ts=1;E.a=0;E.ta=1;E.expr='sleep';
+ const t0=performance.now();(function up(){const k=Math.min(1,(performance.now()-t0)/1500),e=1-Math.pow(1-k,3),tg2=seatTarget();E.x=tg2.x;E.y=tg2.y+60*(1-e);E.r=tg2.r;
+  if(k<1)requestAnimationFrame(up);else{E.mode='seat';setTimeout(()=>{E.expr=night()?'sleepy':'open';blinkT=0;setTimeout(()=>{blinkT=0;E.hop=7;E.flare=.35;E.tlx=-.2;E.tly=.35;glanceEnd=E.t+1.4},380)},250)}})()}
+
+/* ---------- sound: soft fire crackle while you hold Ember ---------- */
+let ac,master;
+function audio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+ const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
+ const bed=ac.createBufferSource();bed.buffer=b;bed.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=480;bed.connect(lp);lp.connect(master);bed.start();
+ const pb=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),pd=pb.getChannelData(0);for(let i=0;i<pd.length;i++)pd[i]=(Math.random()*2-1)*Math.exp(-i/(pd.length*.12));
+ const crk=()=>{if(master.gain.value>.01){const s=ac.createBufferSource();s.buffer=pb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*2600;bp.Q.value=1.2;
+  const gg=ac.createGain();gg.gain.value=.15+Math.random()*.5;s.connect(bp);bp.connect(gg);gg.connect(master);s.start()}setTimeout(crk,40+Math.random()*Math.random()*700)};crk()}
+function sound(v,t=1.2){try{audio();ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(v,ac.currentTime,t/3);if(!v)setTimeout(()=>{if(master.gain.value<.01&&!breathing)ac.suspend()},t*1500)}catch(_){}}
+
+/* ---------- 2. tap = heavy-day sheet, hold = breathe together ---------- */
+let holdT,downAt=0;
+HIT.addEventListener('pointerdown',e=>{if(breathing)return;e.preventDefault();lastInput=performance.now();
+ if(resting){resting=false;LS.set('happy.ember.rest',false);E.hop=8;E.flare=.6;express('happy',1.4);downAt=0;return}
+ downAt=performance.now();E.ts=1.25;E.tlx=0;E.tly=-.3;glanceEnd=E.t+1.5;sound(.3,.6);holdT=setTimeout(()=>{downAt=0;startBreath()},1400)});
+const up=()=>{clearTimeout(holdT);if(breathing)return;E.ts=1;sound(0,.8);if(downAt&&performance.now()-downAt<450){E.hop=8;openSheet()}downAt=0};
+HIT.addEventListener('pointerup',up);HIT.addEventListener('pointercancel',up);
+HIT.addEventListener('pointerleave',()=>{if(downAt){clearTimeout(holdT);E.ts=1;sound(0,.8);downAt=0}});
+HIT.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resting?(resting=false,LS.set('happy.ember.rest',false)):openSheet()}});
+HIT.addEventListener('contextmenu',e=>e.preventDefault());
+
+let braf,period=10.9,targetP=10.9,phase=0,lastB=0,breathEnd=0,taps=[];
+function startBreath(){breathing=true;D.classList.add('emb-up');E.ts=1;E.breath=E.s;E.expr='sleep';exprEnd=0;$('embBr').classList.add('emb-on');period=targetP=10.9;phase=0;lastB=performance.now();breathEnd=lastB+60000;$('embBw').dataset.k='';sound(.32,2);bloop()}
+function stopBreath(){breathing=false;cancelAnimationFrame(braf);$('embBr').classList.remove('emb-on');E.breath=0;sound(0,2);express('happy',1.4);setTimeout(()=>{if(!breathing&&!sheetOn)D.classList.remove('emb-up')},900)}
+function bloop(){braf=requestAnimationFrame(bloop);const t=performance.now(),dt=(t-lastB)/1000;lastB=t;
+ period+=(targetP-period)*(1-Math.exp(-dt/15));phase=(phase+dt/period)%1;const inh=.4;
+ const k=phase<inh?.5-.5*Math.cos(Math.PI*phase/inh):.5+.5*Math.cos(Math.PI*(phase-inh)/(1-inh));
+ E.breath+=(2.2+2*k-E.breath)*Math.min(1,dt*6);
+ const w=$('embBw');if(breathEnd!==Infinity&&w.dataset.k!=='pace')w.textContent=phase<inh?'Breathe in':'Let go';
+ if(t>breathEnd){w.textContent='That was a minute. Stay as long as you like.';breathEnd=Infinity}}
+$('embDone').onclick=stopBreath;
+$('embPace').onclick=e=>{e.stopPropagation();taps=[];const w=$('embBw');w.dataset.k='pace';w.textContent='Tap anywhere, at your own pace';$('embTp').onclick=tap};
+function tap(){taps.push(performance.now());E.flare=.5;if(taps.length>=4){const iv=(taps[3]-taps[0])/3/1000;period=Math.max(1.2,iv*2);targetP=10.9;phase=0;$('embTp').onclick=null;
+ const w=$('embBw');w.textContent='Ember found your pace';setTimeout(()=>{w.dataset.k=''},2200)}}
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(breathing)stopBreath();else if(sheetOn)closeSheet()});
+
+/* ---------- 3. catches what you keep (hearts anywhere) ---------- */
+function burst(n){for(let i=0;i<n;i++)sparks.push({x:E.x,y:E.y-E.r,vx:(Math.random()-.5)*90,vy:-40-Math.random()*70,life:0,max:.8+Math.random()*.5,s:1.4})}
+function catchFrom(sx,sy){if(hidden||RM){E.flare=1;express('happy',1.3);return}lookAt(sx,sy,.6);
+ const t0=performance.now(),dur=800;(function fly(){const p=Math.min(1,(performance.now()-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+  const x=E.x,y=E.y-E.r*.3,mx=(sx+x)/2+(x>sx?-70:70),my=Math.min(sy,y)-90,u=1-e,px=u*u*sx+2*u*e*mx+e*e*x,py=u*u*sy+2*u*e*my+e*e*y;
+  sparks.push({x:px,y:py,vx:0,vy:0,life:0,max:.35,s:2.2});if(p<.75)lookAt(px,py,.3);
+  if(p<1)requestAnimationFrame(fly);else{E.flare=1;E.hop=9;express('happy',1.3);burst(9)}})()}
+document.addEventListener('click',e=>{const k=e.target.closest('.keep');if(!k)return;setTimeout(()=>{if(k.getAttribute('aria-pressed')==='true'||k.classList.contains('on')){const a=k.getBoundingClientRect();catchFrom(a.left+a.width/2,a.top+a.height/2)}},30)},true);
+addEventListener('happy:jar',()=>{E.flare=Math.max(E.flare,.8);E.hop=6;express('happy',1.2)});
+
+/* ---------- 4. heavy-day sheet: one doorway ---------- */
+const SHORT=['whale','gift','rabbit','pigs','career','open','frog','red','banknote','carbuncle','jeeves','dragon'];
+function story(){const P=LS.get('happy.rd.pos',{}),fresh=SHORT.filter(k=>!P[k]);const L=fresh.length?fresh:SHORT;return L[Math.floor(Math.random()*L.length)]}
+function openSheet(){
+ const nt=night(),J=LS.get('happy.jar',[]);
+ S.innerHTML=`<h2>${nt?'Still up with you.':'I\u2019m here.'}</h2><p class="emb-s">Pick one, or just sit with me a bit.</p>
+ <div class="emb-doors"><button type="button" data-d="story"><img src="img/home/sunrise.jpg" alt=""><span><b>A story</b>five quiet minutes</span></button><button type="button" data-d="kept"><img src="img/home/pup.jpg" alt=""><span><b>${J.length?'Your jar':'Kept'}</b>${J.length?'something you saved':'things you loved'}</span></button><button type="button" data-d="breathe"><img src="img/home/sky.jpg" alt=""><span><b>Breathe</b>one slow minute</span></button></div>
+ <div class="emb-feel">${['Heavy','Lonely','Noisy mind','Just tired'].map(f=>`<button type="button" aria-pressed="false">${f}</button>`).join('')}</div>
+ <div class="emb-jar"><input id="embJl" placeholder="One line for your Smile jar" autocomplete="off" enterkeyhint="done" maxlength="280"><button type="button" id="embJk">Keep</button></div>
+ <button type="button" class="emb-rest" id="embRest">Let Ember rest</button>`;
+ S.classList.add('emb-on');SC.classList.add('emb-on');sheetOn=true;D.classList.add('emb-up');E.tlx=0;E.tly=.4;glanceEnd=E.t+1.5;
+ if(E.expr==='sleep'||E.expr==='sleepy')E.expr='open';
+ if(!history.state||history.state.hx!=='emb')history.pushState({hx:'emb'},'',location.href);
+ S.querySelectorAll('.emb-feel button').forEach(b=>b.onclick=()=>{S.querySelectorAll('.emb-feel button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const map={Heavy:'breathe',Lonely:'kept','Noisy mind':'breathe','Just tired':'story'};S.querySelectorAll('.emb-doors button').forEach(d=>d.classList.toggle('emb-hint',d.dataset.d===map[b.textContent]));
+  const r=b.getBoundingClientRect();lookAt(r.left+r.width/2,r.top,1);E.hop=4});
+ const jl=$('embJl');jl.oninput=()=>{const r=jl.getBoundingClientRect();lookAt(r.left+Math.min(r.width-20,30+jl.value.length*8),r.top+r.height/2,2.5);E.lean=Math.max(-1,Math.min(1,(r.left+40-E.x)/150))*.5;E.flare=Math.max(E.flare,.15)};
+ $("embJk").onclick=keepLine;jl.onkeydown=e=>{if(e.key==='Enter')keepLine()};
+ $('embRest').onclick=()=>{resting=true;LS.set('happy.ember.rest',true);closeSheet();toast('Ember will rest. Tap the little coal to wake it.')};
+ S.querySelector('[data-d="breathe"]').onclick=()=>{closeSheet();setTimeout(startBreath,450)};
+ S.querySelector('[data-d="story"]').onclick=()=>{closeSheet();const k=story();setTimeout(()=>window.happyReader?happyReader.open(k):toast('Stories live in Unwind, Read'),350)};
+ S.querySelector('[data-d="kept"]').onclick=()=>{closeSheet();setTimeout(()=>{if(J.length&&window.happyJar&&happyJar.show)happyJar.show();else if(window.happyKeep&&happyKeep.open)happyKeep.open();},350)}}
+function closeSheet(fromPop){if(!sheetOn)return;S.classList.remove('emb-on');SC.classList.remove('emb-on');sheetOn=false;setTimeout(()=>{if(!breathing&&!sheetOn)D.classList.remove('emb-up')},500);
+ if(!fromPop&&history.state&&history.state.hx==='emb')history.back()}
+addEventListener('popstate',()=>{if(sheetOn&&!(history.state&&history.state.hx==='emb'))closeSheet(true)});
+/* close only on a tap that starts on the scrim (not the click left over from the tap that opened the sheet) */
+let scDown=false;SC.addEventListener('pointerdown',()=>{scDown=true});SC.onclick=()=>{if(scDown)closeSheet();scDown=false};
+function keepLine(){const i=$('embJl'),v=i.value.trim();if(!v){i.focus();return}
+ const it={t:v,kind:'line',src:'',at:Date.now()};if(window.happyJar&&happyJar.add)happyJar.add(it,{quiet:true});else{const J=LS.get('happy.jar',[]);J.push(it);LS.set('happy.jar',J)}
+ const r=i.getBoundingClientRect(),f=document.createElement('div');f.className='emb-fly';f.textContent=v;f.style.left=r.left+16+'px';f.style.top=r.top+14+'px';document.body.appendChild(f);i.value='';i.blur();
+ const tx=E.x-r.left-16,ty=E.y-r.top-14-E.r*.3;lookAt(r.left+40,r.top,.5);
+ const end=()=>{f.remove();E.flare=1.1;E.hop=8;express('happy',1.6);burst(10);setTimeout(()=>{closeSheet();toast('Kept. It will come back to you one day.')},900)};
+ if(RM||!f.animate){end();return}
+ f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${tx*.5}px,${ty*.6-30}px) scale(.6)`,opacity:.9,offset:.55},{transform:`translate(${tx}px,${ty}px) scale(.05)`,opacity:0}],{duration:1100,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=end}
+let tt;function toast(m){const t=$('embToast');t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2400)}
+
+/* look at what you hover (laptop) */
+if(matchMedia('(hover:hover)').matches)document.addEventListener('pointerover',e=>{if(breathing||sheetOn||hidden)return;const t=e.target.closest&&e.target.closest('.ld-t,.bk-sp,.keep');if(!t)return;const b=t.getBoundingClientRect();lookAt(b.left+b.width/2,b.top+b.height/2,1.4)});
+
+raf=requestAnimationFrame(frame);
+let said=false;try{said=sessionStorage.getItem('happy.ember.hi')}catch(e){}
+if(!said){try{sessionStorage.setItem('happy.ember.hi','1')}catch(e){}setTimeout(rise,500)}else{const tg=seatTarget();E.x=tg.x;E.y=tg.y;E.r=tg.r;E.s=1;E.a=1}
+window.happyEmber={E,openSheet,closeSheet,startBreath,stopBreath,express,catchFrom,toast,get resting(){return resting}};
+})();
+</script>
+<!-- EMB END -->
+<!-- TNT START: Tonight pick + always-works list (evening card on Home). Source: happy-web/extras/tonight/tnt.html -->
+<style id="tntCss">
+.tnt{position:relative;margin:0 0 20px;border-radius:24px;overflow:hidden;color:#F6EEE2;font-family:var(--ft),system-ui,sans-serif;isolation:isolate;
+ background:radial-gradient(130% 120% at 85% 0%,#2C3566 0%,#161A33 45%,#0D0F1E 100%);box-shadow:0 24px 50px -30px rgba(13,15,30,.8);text-align:left}
+.tnt::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 12%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 58% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 16%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 38%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 44%,#fff 50%,transparent 51%)}
+.tnt-in{display:grid;grid-template-columns:96px 1fr;gap:16px 18px;padding:20px 20px 18px;align-items:center}
+.tnt-pv{position:relative;width:96px;aspect-ratio:2/3;border-radius:4px 8px 8px 4px;overflow:hidden;background:var(--tc,#2F5141);color:var(--tx,#F4EBDA);
+ box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.5),0 16px 30px -14px rgba(0,0,0,.8);display:flex;flex-direction:column;justify-content:flex-end;padding:10px 9px;transition:transform .5s cubic-bezier(.22,1.2,.36,1),opacity .3s}
+.tnt-pv.tnt-film{aspect-ratio:2/3;border-radius:8px;padding:0;background:#000}
+.tnt-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tnt-pv b{position:relative;font:italic 400 15px/1.1 'Literata',Georgia,serif}
+.tnt-pv small{position:relative;font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.tnt-pv.tnt-swap{transform:rotateY(70deg) scale(.9);opacity:0}
+.tnt-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FFC46B;margin:0 0 6px}
+.tnt-t{font:700 clamp(22px,5.4vw,30px)/1.05 var(--ft),system-ui,sans-serif;letter-spacing:-.03em;margin:0;color:#FFF7EC}
+.tnt-w{font-size:14.5px;line-height:1.4;opacity:.8;margin:8px 0 0;max-width:42ch}
+.tnt-m{font-size:12.5px;opacity:.55;margin-top:6px}
+.tnt-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tnt-acts button,.tnt-acts a{border:0;cursor:pointer;text-decoration:none;font:700 14px var(--ft),system-ui,sans-serif;padding:11px 15px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;min-height:42px}
+.tnt-go{background:#FFB703;color:#12131A!important}
+.tnt-again{background:rgba(255,255,255,.1);color:#F6EEE2!important}
+.tnt-aw{background:none;color:rgba(246,238,226,.75)!important;padding-left:6px!important;padding-right:6px!important;font-weight:600!important}
+.tnt-aw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.tnt-aw[aria-pressed="true"]{color:#FFC46B!important}.tnt-aw[aria-pressed="true"] svg{fill:#FFC46B;stroke:#FFC46B}
+.tnt-list{border-top:1px solid rgba(255,255,255,.08);padding:12px 20px 16px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tnt-list::-webkit-scrollbar{display:none}
+.tnt-list>span{flex:none;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.tnt-list button.tnt-it{flex:none;border:0;cursor:pointer;font:600 13px var(--ft),system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#F6EEE2;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnt-add{flex:1;min-width:200px;display:flex;gap:6px}
+.tnt-add input{flex:1;min-width:0;border:0;outline:0;border-radius:999px;padding:9px 14px;background:rgba(255,255,255,.07);color:#FFF7EC;font:14px var(--ft),system-ui,sans-serif}
+.tnt-add input::placeholder{color:rgba(246,238,226,.5)}
+.tnt-add button{border:0;cursor:pointer;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.14);color:#FFF7EC;font:700 13px var(--ft),system-ui,sans-serif}
+.tnt-x{position:absolute;right:10px;top:10px;border:0;background:none;color:rgba(246,238,226,.45);cursor:pointer;width:36px;height:36px;border-radius:50%;font-size:18px;line-height:1}
+@media (min-width:900px){.tnt-in{grid-template-columns:140px 1fr;gap:18px 26px;padding:24px 28px 22px}.tnt-pv{width:140px;grid-row:span 2}.tnt-acts{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.tnt-pv{transition:none}}
+/* always works toggle on a book cover */
+.tnt-bk{border:0;background:none;cursor:pointer;color:rgba(244,239,230,.75);font:600 14px var(--ft),system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;padding:10px 6px;min-height:44px}
+.tnt-bk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.tnt-bk[aria-pressed="true"]{color:#FFC46B}.tnt-bk[aria-pressed="true"] svg{fill:#FFC46B;stroke:#FFC46B}
+</style>
+<script id="tntJs">
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+const books=()=>(window.happyBooks&&happyBooks.list)||[];
+const films=()=>((window.happyWatch&&happyWatch.list)||[]).filter(w=>w.k==='film'||w.k==='series'||w.k==='anime');
+const AW=()=>LS.get('happy.always',[]);
+const setAW=a=>{LS.set('happy.always',a.slice(-5));dispatchEvent(new CustomEvent('happy:always'))};
+const keyOf=x=>x.type+':'+(x.k||x.t);
+function isAW(x){return AW().some(a=>keyOf(a)===keyOf(x))}
+function toggleAW(x){let a=AW();const k=keyOf(x);if(a.some(y=>keyOf(y)===k))a=a.filter(y=>keyOf(y)!==k);else a.push({type:x.type,k:x.k||'',t:x.t,at:Date.now()});setAW(a)}
+const evening=()=>{const h=new Date().getHours();return h>=17||h<4};
+const today=()=>{const d=new Date();if(d.getHours()<4)d.setDate(d.getDate()-1);return d.toISOString().slice(0,10)};
+function gift(){return (window.happySunday&&happySunday.current&&happySunday.current())||null}
+/* the pool: your always-works first, a book you started, then the shelf and the films */
+function pool(){const P=LS.get('happy.rd.pos',{}),B=books(),g=gift(),out=[];
+ AW().forEach(a=>{if(a.type==='book'){const b=B.find(x=>x.k===a.k);b&&out.push({type:'book',k:b.k,t:b.t,b,w:3,why:'From your always-works list.'})}
+  else{const f=films().find(x=>x.t===a.t);out.push({type:'film',t:a.t,f,w:3,why:f?f.s:'From your always-works list.'})}});
+ B.filter(b=>P[b.k]&&Date.now()-P[b.k].at<21*864e5).forEach(b=>out.push({type:'book',k:b.k,t:b.t,b,w:2.5,why:'You started this one. Your place is saved.',cont:1}));
+ B.filter(b=>b.m<=180&&(!g||g.k!==b.k)).forEach(b=>out.push({type:'book',k:b.k,t:b.t,b,w:1,why:b.hook}));
+ films().forEach(f=>out.push({type:'film',t:f.t,f,w:1,why:f.s}));
+ const seen=new Set();return out.filter(x=>{const k=keyOf(x);if(seen.has(k))return false;seen.add(k);return true})}
+function choose(avoid){const L=pool().filter(x=>keyOf(x)!==avoid);if(!L.length)return null;let s=L.reduce((a,x)=>a+x.w,0)*Math.random();for(const x of L){s-=x.w;if(s<=0)return x}return L[0]}
+function current(){const st=LS.get('happy.tonight',null),L=pool();if(st&&st.d===today()){const x=L.find(y=>keyOf(y)===st.id);if(x)return x}
+ const x=choose('');if(x)LS.set('happy.tonight',{d:today(),id:keyOf(x)});return x}
+const len=m=>m<60?m+' min':(m%60?(m/60).toFixed(1).replace('.0',''):m/60)+' h';
+function pv(x){if(x.type==='book'){const b=x.b;return `<div class="tnt-pv" id="tntPv" style="--tc:${b.c};--tx:${b.x}"><b>${esc(b.t)}</b><small>${esc(b.a)}</small></div>`}
+ const f=x.f;return f?`<div class="tnt-pv tnt-film" id="tntPv"><img alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(f.yt)}/hqdefault.jpg" onerror="this.remove()"></div>`:`<div class="tnt-pv" id="tntPv" style="--tc:#2B2F55"><b>${esc(x.t)}</b><small>Film</small></div>`}
+function meta(x){if(x.type==='book'){const b=x.b;return `${len(b.m)} · ${esc(b.kd)} · read it here`}const f=x.f;return f?`${f.y||''}${f.m?' · '+len(f.m):''}${f.l&&f.l!=='English'?' · '+esc(f.l):''} · opens outside Happy`:'Your own pick'}
+function paint(x,swap){const el=$('tntCard');if(!el||!x)return;
+ const go=x.type==='book'?`<button type="button" class="tnt-go" data-a="read">${x.cont?'Keep reading':'Read it here'}</button>`:(x.f?`<a class="tnt-go" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.f.yt)}" target="_blank" rel="noopener">Watch the trailer \u2197</a>`:'');
+ const A=AW();
+ el.innerHTML=`<div class="tnt-in">${pv(x)}<div><p class="tnt-k">Tonight</p><h3 class="tnt-t">${esc(x.t)}</h3><p class="tnt-w">${esc(x.why||'')}</p><p class="tnt-m">${meta(x)}</p></div>
+ <div class="tnt-acts">${go}<button type="button" class="tnt-again" data-a="again">Try another</button><button type="button" class="tnt-aw" data-a="aw" aria-pressed="${isAW(x)}">${STAR}Always works</button>${x.type==='book'||x.f?'<button type="button" class="tnt-aw" data-a="send"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-linecap:round;stroke-linejoin:round"><path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/></svg>Share</button>':''}</div></div>
+ <div class="tnt-list">${A.length?'<span>Always works</span>'+A.map((a,i)=>`<button type="button" class="tnt-it" data-i="${i}">${esc(a.t)}</button>`).join(''):''}${A.length<5?`<div class="tnt-add"><input id="tntIn" maxlength="80" placeholder="${A.length?'Add one more':'Know a film that always works? Tuck it here'}" enterkeyhint="done" autocomplete="off"><button type="button" data-a="add">Add</button></div>`:''}</div>
+ <button type="button" class="tnt-x" data-a="hide" aria-label="Hide for tonight">\u00d7</button>`;
+ el._x=x;
+ if(swap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const p=$('tntPv');p.classList.add('tnt-swap');requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('tnt-swap')))}}
+function onClick(e){const b=e.target.closest('[data-a],.tnt-it');if(!b)return;const el=$('tntCard'),x=el._x,a=b.dataset.a;
+ if(a==='read'){window.happyReader&&happyReader.open(x.k,{from:$('tntPv'),book:x.b})}
+ else if(a==='again'){const n=choose(keyOf(x));if(n){LS.set('happy.tonight',{d:today(),id:keyOf(n)});paint(n,true)}}
+ else if(a==='aw'){toggleAW(x);paint(x);if(isAW(x)&&window.happyEmber)happyEmber.express('happy',1.2)}
+ else if(a==='add'){const i=$('tntIn'),v=i.value.trim();if(!v){i.focus();return}const f=films().find(w=>w.t.toLowerCase()===v.toLowerCase());const bk=books().find(w=>w.t.toLowerCase()===v.toLowerCase());
+  toggleAW(bk?{type:'book',k:bk.k,t:bk.t}:{type:'film',t:f?f.t:v});paint(x)}
+ else if(a==='hide'){LS.set('happy.tonight.hide',today());el.remove()}
+ else if(b.classList.contains('tnt-it')){const it=AW()[+b.dataset.i];if(!it)return;const L=pool(),m=L.find(y=>keyOf(y)===keyOf(it));if(m){LS.set('happy.tonight',{d:today(),id:keyOf(m)});paint(m,true)}}}
+function mount(){const ld=$('ld');if(!ld||$('tntCard'))return;const force=/[?&]tonight/.test(location.search);
+ if(!force&&(!evening()||LS.get('happy.tonight.hide','')===today()))return;
+ const x=current();if(!x)return;const anchor=$('fruBox')||$('ldDoors');if(!anchor)return;
+ const el=document.createElement('section');el.className='tnt';el.id='tntCard';el.setAttribute('aria-label','Tonight');el.addEventListener('click',onClick);
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='tntIn'){e.preventDefault();el.querySelector('[data-a="add"]').click()}});
+ const jb=$('jarBack');(jb||anchor).after(el);paint(x)}
+setTimeout(mount,900);
+/* re-check when the evening starts while the page is open */
+setInterval(()=>{if(!$('tntCard'))mount()},10*60*1000);
+/* "Always works" on the open book cover */
+function bkBtn(){const act=document.querySelector('#bkOpen .bk-act');if(!act||$('tntBk'))return;const b=document.createElement('button');b.type='button';b.id='tntBk';b.className='tnt-bk';b.innerHTML=STAR+'Always works';act.appendChild(b);
+ b.onclick=()=>{const c=window.happyBooks&&happyBooks.current;if(!c)return;toggleAW({type:'book',k:c.k,t:c.t});sync()}}
+function sync(){const b=$('tntBk'),c=window.happyBooks&&happyBooks.current;if(!b||!c)return;const h=!c.r,p=String(isAW({type:'book',k:c.k,t:c.t}));if(b.hidden!==h)b.hidden=h;if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p)}
+bkBtn();const ov=$('bkOpen');if(ov)new MutationObserver(sync).observe(ov,{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true,characterData:true});
+addEventListener('happy:always',()=>{sync();const el=$('tntCard');if(el&&el._x)paint(el._x)});
+window.happyTonight={pick:current,always:AW,toggle:toggleAW};
+})();
+</script>
+<!-- TNT END -->
+<!-- GFT START: Sunday gift on Home (one short story or chapter, read here). Source: happy-web/extras/sunday/gft.html -->
+<style id="gftCss">
+.gft{position:relative;margin:20px 0 20px;border:0;width:100%;text-align:left;cursor:pointer;border-radius:24px;overflow:hidden;isolation:isolate;font-family:var(--ft),system-ui,sans-serif;
+ background:linear-gradient(160deg,#FBF4E8 0%,#F3E6D1 100%);color:#2B1B10;padding:24px 22px 22px 22px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 22px 44px -30px rgba(70,45,15,.55);transition:transform .35s cubic-bezier(.22,1.2,.36,1)}
+.gft:active{transform:scale(.985)}
+@media (hover:hover){.gft:hover{transform:translateY(-3px)}}
+.gft::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.05;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gft-rb{position:absolute;top:0;bottom:0;right:58px;width:14px;background:linear-gradient(90deg,#B5512E,#D06A40 50%,#B5512E);box-shadow:0 0 0 1px rgba(120,40,10,.12)}
+.gft-rb::after{content:"";position:absolute;left:-12px;top:22px;width:38px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#E07B4E,#B5512E 70%);box-shadow:0 4px 8px -3px rgba(120,40,10,.5)}
+.gft-k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#B5512E;margin:0 0 10px;padding-right:90px}
+.gft-t{font:italic 400 clamp(26px,6.2vw,36px)/1.08 'Literata',Georgia,serif;letter-spacing:-.015em;margin:0;padding-right:84px;color:#2B1B10}
+.gft-b{font-size:14px;opacity:.65;margin:6px 0 0;padding-right:84px}
+.gft-w{font:400 16px/1.5 'Literata',Georgia,serif;margin:14px 0 0;padding-right:84px;color:#4A3424}
+.gft-go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:15px;font-weight:700;padding:12px 18px;border-radius:999px;background:#2B1B10;color:#FBF4E8}
+.gft-m{display:inline-block;margin-left:12px;font-size:13px;opacity:.6}
+@media (min-width:900px){.gft{padding:30px 34px 28px}.gft-rb{right:90px}.gft-k,.gft-t,.gft-b,.gft-w{padding-right:130px}}
+@media (prefers-reduced-motion:reduce){.gft{transition:none}}
+</style>
+<script id="gftJs">
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* One gift a week: a whole short story, or one chapter that stands on its own. All read here.
+   [book, chapter index or null, why line]. The weekly job may replace this list; order = week number. */
+const G=[
+ ['willows',0,'Mole throws down his brush and finds the river for the first time. The perfect Sunday chapter.'],
+ ['gift',null,'A broke young couple, one secret present each. Ten minutes, and you will smile at the end.'],
+ ['pooh',5,'Eeyore thinks everyone forgot his birthday. His friends did not, in their own muddled way.'],
+ ['boat',2,'Uncle Podger hangs one picture, and the whole house helps. One of the funniest chapters ever written.'],
+ ['whale',null,'A hungry whale, a clever sailor and a plan. Silly, short, and lovely to read out loud.'],
+ ['carbuncle',null,'Sherlock Holmes, a lost Christmas goose and a jewel inside it. No murder, just a puzzle.'],
+ ['peterkin',0,'Mrs Peterkin puts salt in her coffee. The whole family tries to fix it, all wrong.'],
+ ['alice',6,'The Mad Tea-Party. Riddles with no answers and tea that never ends.'],
+ ['jeeves',null,'The first time Jeeves saves Bertie from himself. Light as a feather.'],
+ ['willows',4,'Mole finds his old home again, and the field mice sing carols at the door.'],
+ ['pigs',null,'A railway clerk says guinea pigs are pigs. Then they keep having babies.'],
+ ['five',0,'Five children dig up a grumpy sand fairy. The first wish goes very wrong.'],
+ ['career',null,'A nervous man tries to open a bank account. Four minutes of pure panic, and very funny.'],
+ ['red',null,'Two crooks kidnap a boy who is far too much for them.'],
+ ['garden',0,'A woman runs into her garden in May and never wants to come back inside.'],
+ ['dragon',null,'A dragon who would rather write poems, and a boy who helps him skip a fight.'],
+ ['banknote',null,'A poor man with a million-pound note nobody can change. London goes mad for him.'],
+ ['rabbit',null,'Peter sneaks into Mr McGregor\u2019s garden. With Beatrix Potter\u2019s own drawings.'],
+ ['pooh',0,'Pooh tries to get honey with a balloon. Where it all began.'],
+ ['open',null,'A quiet country house, a girl of fifteen and a story. Do not trust her.'],
+ ['frog',null,'A man who bets on anything, even a frog. The story that made Mark Twain famous.'],
+ ['peterkin',9,'The Peterkins get a Christmas tree that is much too tall for the room.']
+];
+/* the week turns on Sunday at 17:00 local time */
+function weekIdx(){const d=new Date();const s=new Date(d);s.setHours(17,0,0,0);s.setDate(s.getDate()-s.getDay());if(d<s)s.setDate(s.getDate()-7);
+ const ep=new Date(2026,11,20,17);return Math.floor(Math.round((s-ep)/864e5)/7)}
+function current(){const n=((weekIdx()%G.length)+G.length)%G.length,[k,c,w]=G[n];const B=(window.happyBooks&&happyBooks.list)||[],b=B.find(x=>x.k===k);if(!b)return null;return{k,c,why:w,b}}
+async function chTitle(x){if(x.c==null)return x.b.t;try{const r=await fetch('books/'+x.k+'.json');const j=await r.json();const ch=j.ch[x.c];return ch.t||((ch.lb||'Chapter')+' '+ch.n)}catch(e){return x.b.t}}
+async function mount(){const ld=$('ld');if(!ld||$('gftCard'))return;const x=current();if(!x)return;const before=$('ldGrid');if(!before)return;
+ const sun=new Date().getDay()===0;const t=x.c==null?x.b.t:await chTitle(x);
+ const el=document.createElement('button');el.type='button';el.className='gft';el.id='gftCard';
+ el.innerHTML=`<span class="gft-rb" aria-hidden="true"></span><p class="gft-k">${sun?'This Sunday':'This week\u2019s quiet gift'}</p><h3 class="gft-t">${esc(t)}</h3><p class="gft-b">${x.c==null?'by '+esc(x.b.a):'From '+esc(x.b.t)+' \u00b7 '+esc(x.b.a)}</p><p class="gft-w">${esc(x.why)}</p><span class="gft-go">Open it</span><span class="gft-m">${x.c==null?(x.b.m<60?x.b.m+' min':''):'one chapter'} \u00b7 read here</span>`;
+ el.onclick=()=>window.happyReader&&happyReader.open(x.k,{from:el,book:x.b,ch:x.c==null?null:x.c,gift:1});
+ before.parentNode.insertBefore(el,before)}
+setTimeout(mount,1000);
+window.happySunday={current};
+})();
+</script>
+<!-- GFT END -->
+<!-- FRS START: send a book or film inside a From us note (uses FRU's link field, no new tables). Source: happy-web/extras/fromus/frs.html -->
+<style id="frsCss">
+.frs-card{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;text-align:left;border-radius:14px;padding:10px;background:rgba(24,24,27,.06);color:inherit;margin:6px 0 2px;font-family:var(--ft),system-ui,sans-serif;position:relative}
+.frs-cv{width:54px;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;background:var(--fc,#2F5141);color:var(--ft2,#F4EBDA);display:flex;align-items:flex-end;padding:5px;overflow:hidden;position:relative;
+ font:italic 9px/1.1 'Literata',Georgia,serif;box-shadow:inset 3px 0 5px -3px rgba(0,0,0,.45),0 6px 12px -8px rgba(0,0,0,.6)}
+.frs-cv.frs-f{aspect-ratio:16/10;width:54px;border-radius:6px;padding:0;background:#000}
+.frs-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frs-card b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.frs-card small{display:block;font-size:12.5px;opacity:.65;margin-top:2px}
+.frs-card .frs-go{display:inline-flex;margin-top:8px;border:0;cursor:pointer;text-decoration:none;font:700 13px var(--ft),system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:#18181B;color:#FFFCF6!important}
+.frs-card .frs-rm{position:absolute;right:6px;top:6px;border:0;background:none;cursor:pointer;font-size:18px;line-height:1;opacity:.5;width:30px;height:30px;color:inherit}
+.frs-nr{display:block;font-size:12px;opacity:.6;margin-top:8px;font-family:var(--ft),system-ui,sans-serif}
+.frs-send{border:0;background:none;cursor:pointer;color:rgba(244,239,230,.75);font:600 14px var(--ft),system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;padding:10px 6px;min-height:44px}
+.frs-send svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.frs-sh{position:fixed;inset:0;z-index:210;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.frs-sh.on{pointer-events:auto}
+.frs-dim{position:absolute;inset:0;background:rgba(12,12,14,.42);opacity:0;transition:opacity .28s}
+.frs-sh.on .frs-dim{opacity:1}
+.frs-pan{position:relative;width:min(560px,100%);background:#FFFCF6;color:#18181B;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .36s cubic-bezier(.2,.9,.25,1);font-family:var(--ft),system-ui,sans-serif;box-shadow:0 -20px 60px -30px rgba(0,0,0,.5)}
+.frs-sh.on .frs-pan{transform:none}
+@media (min-width:900px){.frs-sh{align-items:center}.frs-pan{border-radius:26px;padding:12px 22px 22px;transform:translateY(24px) scale(.97);opacity:0;transition:transform .32s cubic-bezier(.2,.9,.25,1),opacity .2s}.frs-sh.on .frs-pan{transform:none;opacity:1}}
+.frs-grab{width:38px;height:5px;border-radius:9px;background:rgba(24,24,27,.18);margin:0 auto 12px}
+.frs-hd{display:grid;grid-template-columns:46px 1fr 40px;gap:12px;align-items:center;margin-bottom:14px}
+.frs-hd .frs-cv{width:46px}.frs-hd .frs-cv.frs-f{width:46px}
+.frs-hd p{margin:0;font-size:12.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.frs-hd h3{margin:2px 0 0;font-size:19px;line-height:1.2;font-weight:750;letter-spacing:-.015em}
+.frs-x{border:0;background:rgba(24,24,27,.07);width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:inherit}
+.frs-op{display:grid;grid-template-columns:48px 1fr 18px;gap:14px;align-items:center;width:100%;text-align:left;border:0;cursor:pointer;color:inherit;background:#fff;border-radius:18px;padding:14px;margin-top:10px;box-shadow:0 1px 0 rgba(24,24,27,.06),0 10px 26px -20px rgba(24,24,27,.45);font-family:inherit;transition:transform .15s}
+.frs-op:active{transform:scale(.98)}
+.frs-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#FFB86B,#FF7A45);color:#fff}
+.frs-op.frs-lk .frs-ic{background:#18181B}
+.frs-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.frs-op b{display:block;font-size:16.5px;font-weight:720;letter-spacing:-.01em}
+.frs-op small{display:block;font-size:13.5px;line-height:1.35;opacity:.62;margin-top:2px}
+.frs-chev{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;opacity:.35}
+.frs-inv{display:flex;align-items:center;gap:12px;margin:12px 4px 2px;cursor:pointer;font-size:14.5px;font-weight:600}
+.frs-inv input{position:absolute;opacity:0;width:1px;height:1px}
+.frs-sw{flex:none;width:46px;height:28px;border-radius:99px;background:rgba(24,24,27,.16);position:relative;transition:background .2s}
+.frs-sw::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.2,.9,.25,1)}
+.frs-inv input:checked+.frs-sw{background:#FF8A45}.frs-inv input:checked+.frs-sw::after{transform:translateX(18px)}
+.frs-inv input:focus-visible+.frs-sw{outline:2px solid #18181B;outline-offset:2px}
+.frs-inv span small{display:block;font-weight:500;font-size:12.5px;opacity:.6}
+.frs-wel{margin:14px 0 4px}
+.frs-wel .frs-card{background:#FFFCF6;color:#18181B;box-shadow:0 16px 36px -22px rgba(0,0,0,.7)}.frs-wel .frs-card small{opacity:.62}
+.frs-toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:230;background:#18181B;color:#FFFCF6;padding:11px 16px;border-radius:999px;font:500 14px var(--ft),system-ui,sans-serif;transition:opacity .3s;opacity:0;pointer-events:none;white-space:nowrap}
+</style>
+<script id="frsJs">
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/></svg>';
+const BASE=location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'https://manupratap.com/happy/';
+const books=()=>(window.happyBooks&&happyBooks.list)||[];
+const films=()=>(window.happyWatch&&happyWatch.list)||[];
+const linkOf=x=>x.type==='book'?BASE+'?read='+encodeURIComponent(x.k):'https://www.youtube.com/watch?v='+encodeURIComponent(x.yt);
+function parse(u){try{const url=new URL(u);const r=url.searchParams.get('read');if(r&&(/\/happy\/?$/.test(url.pathname.replace(/index\.html$/,''))||url.hostname==='localhost'||url.hostname===location.hostname)){const b=books().find(x=>x.k===r);return b?{type:'book',k:b.k,b}:null}
+ if(/(^|\.)youtube\.com$/.test(url.hostname)){const v=url.searchParams.get('v'),f=films().find(x=>x.yt===v);return f?{type:'film',yt:v,f}:null}}catch(e){}return null}
+function cardHtml(x,ctx){if(x.type==='book'){const b=x.b;return `<div class="frs-cv" style="--fc:${b.c};--ft2:${b.x}">${esc(b.s)}</div><div><b>${esc(b.t)}</b><small>${esc(b.a)} \u00b7 ${b.m<60?b.m+' min':Math.round(b.m/60)+' h'} \u00b7 read it in Happy</small>${ctx==='note'?`<button type="button" class="frs-go" data-read="${esc(b.k)}">Read it here</button>`:''}</div>`}
+ const f=x.f;return `<div class="frs-cv frs-f"><img alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(f.yt)}/mqdefault.jpg" onerror="this.remove()"></div><div><b>${esc(f.t)}</b><small>${f.y||''}${f.l&&f.l!=='English'?' \u00b7 '+esc(f.l):''} \u00b7 opens outside Happy</small>${ctx==='note'?`<a class="frs-go" href="${esc(linkOf({type:'film',yt:f.yt}))}" target="_blank" rel="noopener noreferrer">Watch the trailer \u2197</a>`:''}</div>`}
+let tt;function toast(m){let t=$('frsToast');if(!t){t=document.createElement('div');t.id='frsToast';t.className='frs-toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2600)}
+
+/* share: one button, a small sheet with two clear choices */
+const ICS={circle:'<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circle cx="16.5" cy="10" r="2.6"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M15 14.6c2.6-.3 4.8 1 5.5 3.9"/></svg>',
+ link:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><circle cx="10" cy="9" r="3.4"/><path d="M3.5 19c.6-3 3-4.6 6.5-4.6"/><path d="M18 13v6M15 16h6"/></svg>'};
+const CHEV='<svg class="frs-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const titleOf=x=>x.type==='book'?x.b.t:x.f.t;
+const list=a=>a.length<=1?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function shareLink(x,inv){const F=window.happyFromUs,t=titleOf(x),code=inv&&F&&F.code,from=F&&F.myName||'';
+ const join=code?'&join='+encodeURIComponent(code)+(from?'&from='+encodeURIComponent(from):''):'';
+ let url,text;
+ if(x.type==='book'){url=BASE+'?read='+encodeURIComponent(x.k)+join;text=`Thought of you. ${t} by ${x.b.a}, a happy read. Free to read here${code?', and I saved you a spot in my circle':''}:`}
+ else if(code){url=BASE+'?'+join.slice(1);text=`Thought of you. ${t} always makes me smile. Trailer: ${linkOf(x)} \u00b7 I also saved you a spot in my circle on happy:`}
+ else{url=linkOf(x);text=`Thought of you. ${t} always makes me smile. Here is the trailer:`}
+ return {t,url,text}}
+async function shareOut(x,inv){const {t,url,text}=shareLink(x,inv);
+ if(navigator.share){try{await navigator.share({title:t,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+' '+url);toast(inv?'Link with your invite copied.':'Link copied. Paste it to someone you love.')}catch(e){prompt('Copy this link',url)}}
+function toCircle(x){const F=window.happyFromUs;if(!F||!F.member)return;
+ if(window.happyBooks&&happyBooks.close&&happyBooks.current)happyBooks.close();
+ setTimeout(()=>{F.compose();let n=0;(function wait(){const s=$('fruNote'),tool=s&&s.querySelector('.fru-tools button[data-k="link"]');if(!tool){if(++n<40)setTimeout(wait,60);return}
+  tool.click();const inp=s.querySelector('#fruLn');if(!inp)return;inp.value=linkOf(x);inp.dispatchEvent(new Event('input',{bubbles:true}));
+  const att=inp.closest('.fru-att');if(att){inp.style.display='none';const c=document.createElement('div');c.className='frs-card';c.innerHTML=cardHtml(x,'compose')+'<button type="button" class="frs-rm" aria-label="Remove">\u00d7</button>';att.prepend(c);
+   c.querySelector('.frs-rm').onclick=()=>{inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));c.remove();inp.style.display=''}}
+  const tx=s.querySelector('#fruTx');if(tx){tx.placeholder=x.type==='book'?'Why this made you think of them\u2026':'Why this one is for them\u2026';setTimeout(()=>tx.focus(),350)}})()},300)}
+let sh=null,downOn=null;
+function closeShare(fromPop){if(!sh||!sh.classList.contains('on'))return;sh.classList.remove('on');if(!fromPop&&history.state&&history.state.hx==='frs')history.back()}
+addEventListener('popstate',()=>{if(sh&&sh.classList.contains('on')&&!(history.state&&history.state.hx==='frs'))closeShare(true)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sh&&sh.classList.contains('on')){e.stopPropagation();closeShare()}},true);
+function then(fn){closeShare();setTimeout(fn,180)}
+function send(x){const F=window.happyFromUs,mem=!!(F&&F.member),names=mem&&F.names?F.names:[];
+ if(!sh){sh=document.createElement('div');sh.id='frsSh';sh.className='frs-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Share');document.body.appendChild(sh);
+  sh.addEventListener('pointerdown',e=>{downOn=e.target});sh.addEventListener('click',e=>{if(e.target.classList.contains('frs-dim')&&downOn===e.target)closeShare()})}
+ const sub=x.type==='book'?'Opens the book in Happy. No account needed.':'Sends the trailer.';
+ const circleRow=mem?`<button type="button" class="frs-op" data-o="circle"><span class="frs-ic">${ICS.circle}</span><span><b>Send to your circle</b><small>${names.length?'A private note for '+esc(list(names.slice(0,3)))+(names.length>3?' and others':''):'A private note, only for your people'}</small></span>${CHEV}</button>`
+  :`<button type="button" class="frs-op" data-o="start"><span class="frs-ic">${ICS.plus}</span><span><b>Start a circle</b><small>A private space for notes with the people closest to you. Send things there anytime.</small></span>${CHEV}</button>`;
+ sh.innerHTML=`<div class="frs-dim"></div><div class="frs-pan"><div class="frs-grab"></div>
+  <div class="frs-hd">${x.type==='book'?`<div class="frs-cv" style="--fc:${x.b.c};--ft2:${x.b.x}">${esc(x.b.s||'')}</div>`:`<div class="frs-cv frs-f"><img alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(x.f.yt)}/mqdefault.jpg" onerror="this.remove()"></div>`}<div><p>Share</p><h3>${esc(titleOf(x))}</h3></div><button type="button" class="frs-x" aria-label="Close">\u00d7</button></div>
+${mem?circleRow:''}
+  <button type="button" class="frs-op frs-lk" data-o="link"><span class="frs-ic">${ICS.link}</span><span><b>Share a link</b><small>To anyone, by message or any app. ${sub}</small></span>${CHEV}</button>
+  ${mem&&F.code?`<label class="frs-inv"><input type="checkbox" id="frsInv"><i class="frs-sw" aria-hidden="true"></i><span>Invite them to my circle too<small>They still choose to join. Nobody is added on their own.</small></span></label>`:''}
+  ${mem?'':circleRow}</div>`;
+ sh.querySelector('.frs-x').onclick=()=>closeShare();
+ sh.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o,inv=!!(sh.querySelector('#frsInv')||{}).checked;
+  if(o==='link')then(()=>shareOut(x,inv));
+  else if(o==='circle')then(()=>toCircle(x));
+  else then(()=>{if(window.happyBooks&&happyBooks.current)happyBooks.close();setTimeout(()=>F&&F.start?F.start():toast('Open From us on Home to start a circle.'),320)})});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('on')));
+ history.pushState({hx:'frs'},'');setTimeout(()=>sh.querySelector('.frs-op').focus({preventScroll:true}),380)}
+
+/* notes: a link to a shelf book or a Watch film becomes a small card */
+function upgrade(root){(root.querySelectorAll?root:document).querySelectorAll('.fru-note a.l:not([data-frs])').forEach(a=>{a.dataset.frs=1;const x=parse(a.getAttribute('href'));if(!x)return;
+ const c=document.createElement('div');c.className='frs-card';c.innerHTML=cardHtml(x,'note');a.replaceWith(c);
+ const nr=document.createElement('span');nr.className='frs-nr';nr.textContent=x.type==='book'?'No need to read it or reply.':'No need to watch or reply.';c.after(nr)})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches&&n.matches('.fru-note,.fru-note *')||n.querySelector&&n.querySelector('.fru-note a.l'))){upgrade(n.closest?n.closest('.fru-ly,.fru-sh,body')||document:document)}}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('.frs-go[data-read]');if(!b)return;e.preventDefault();window.happyReader&&happyReader.open(b.dataset.read)});
+
+/* "Send to someone" on the open book cover */
+function bkBtn(){const act=document.querySelector('#bkOpen .bk-act');if(!act||$('frsBk'))return;const b=document.createElement('button');b.type='button';b.id='frsBk';b.className='frs-send';b.setAttribute('aria-label','Share this book');b.innerHTML=SEND+'Share';act.appendChild(b);
+ b.onclick=()=>{const c=window.happyBooks&&happyBooks.current;if(!c)return;if(c.r)send({type:'book',k:c.k,b:c});else toast('This one lives outside Happy. Share it from the library link.')}}
+bkBtn();
+/* the Tonight card gets a Send link too */
+document.addEventListener('click',e=>{const b=e.target.closest('#tntCard [data-a="send"]');if(!b)return;const el=$('tntCard'),x=el&&el._x;if(!x)return;
+ if(x.type==='book')send({type:'book',k:x.k,b:x.b});else if(x.f)send({type:'film',yt:x.f.yt,f:x.f});else toast('Add it from Watch to send it.')});
+
+/* deep link: ?read=<book> opens that book's cover. With an invite (&join=) the book sits on the welcome page instead. */
+const QS=new URLSearchParams(location.search),q=QS.get('read'),qj=QS.get('join');
+function dropRead(){try{const u=new URL(location.href);u.searchParams.delete('read');history.replaceState(history.state,'',u)}catch(e){}}
+function openCover(){if(window.happyBooks&&happyBooks.list.some(b=>b.k===q)){const t=$('t-read');t&&t.click();setTimeout(()=>happyBooks.open(q),500)}}
+if(q&&qj){let n=0;(function wait(){const w=$('fruJoin'),txt=w&&w.querySelector('.fru-txt'),b=books().find(x=>x.k===q);
+  if(!txt||!b){if(++n<30)setTimeout(wait,150);else{openCover();dropRead()}return}
+  const h=txt.querySelector('h2'),from=(QS.get('from')||'').replace(/[^\p{L}\p{M} '\-]/gu,'').trim().slice(0,24);
+  if(h)h.textContent=(from||'A friend')+' sent you a book.';const lead=txt.querySelector('.fru-lead');if(lead)lead.textContent='And saved you a spot in their circle: small happy notes, private, no likes. Join if you like.';
+  const c=document.createElement('div');c.className='frs-wel';c.innerHTML='<div class="frs-card">'+cardHtml({type:'book',k:b.k,b},'note')+'</div>';(lead||h).after(c);dropRead()})()}
+else if(q)setTimeout(()=>{openCover();dropRead()},1200);
+window.happySend={send,parse};
+})();
+</script>
+<!-- FRS END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
