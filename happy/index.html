@@ -8573,7 +8573,7 @@ new MutationObserver(()=>{const sh=document.getElementById('frsSh');sh&&dress(sh
 })();
 </script>
 <!-- GLN END -->
-<!-- FTU START: first-time user fixes (21 Dec 2026, thread "Test Happy as a first-time user"). 1) Sunday postcard = small sealed envelope above the Home question (opens the full postcard), so the I feel/I have tabs sit right on their tiles. 2) Home "I have... all evening" opens Read on the evening shelf. 3) Phone tabs show names until every space was opened once (or 5 visits). Source: happy-web/extras/ftu/ftu.html + splice.py -->
+<!-- FTU START: first-time user fixes (21 Dec 2026, thread "Test Happy as a first-time user"). 1) Sunday postcard = small sealed envelope above the Home question (opens the full postcard), so the I feel/I have tabs sit right on their tiles. 2) Home "I have... all evening" opens Read on the evening shelf. Evening Tonight card sits above the question too. 3) Phone tabs show names until every space was opened once (or 5 visits). Source: happy-web/extras/ftu/ftu.html + splice.py -->
 <style id="ftuCss">
 #ld #gftCard{display:none!important}
 /* postcard full view: the date stamp sat on top of the close button, so a tap on the x did nothing */
@@ -8599,7 +8599,7 @@ new MutationObserver(()=>{const sh=document.getElementById('frsSh');sh&&dress(sh
 .ftu-env.ftu-open .ftu-fl{transform:rotateX(180deg)}
 .ftu-env.ftu-open .ftu-seal{transform:scale(.3);opacity:0}
 .ftu-env.ftu-open .ftu-pc{transform:translateY(-16px) rotate(3deg)}
-@media (min-width:900px){.ftu-env{max-width:560px;margin:0 auto 22px}}
+@media (min-width:900px){.ftu-env{max-width:560px;margin:0 auto 22px}#ld #tntCard{max-width:760px;margin-left:auto;margin-right:auto}}
 @media (prefers-reduced-motion:reduce){.ftu-env,.ftu-fl,.ftu-pc,.ftu-seal{transition:none}}
 /* phone tabs: names under the icons while you are new */
 @media (max-width:600px){
@@ -8628,7 +8628,9 @@ function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)ret
 function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!el.classList.contains('ftu-seen');
  LS.set('happy.ftu.pc',key(p));
  if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},620)}else{happyPostcard.open();setTimeout(env,500)}}
-function boot(){env();const ld=$('ld');if(ld)new MutationObserver(()=>{if(!$('ftuEnv')||!$('ftuEnv').isConnected)env()}).observe(ld,{childList:true,subtree:true})}
+/* the evening Tonight card also goes above the question (Manu 21 Dec), so the tabs stay on their tiles */
+function tnt(){const t=$('tntCard'),q=$('ldQ');if(!t||!q||t.nextElementSibling===q)return;q.before(t)}
+function boot(){env();tnt();const ld=$('ld');if(ld)new MutationObserver(()=>{if(!$('ftuEnv')||!$('ftuEnv').isConnected)env();tnt()}).observe(ld,{childList:true,subtree:true})}
 /* the postcard script paints after load and may refresh from the server: repaint our envelope after it */
 setTimeout(boot,300);setTimeout(env,1600);setTimeout(env,4000);
 /* 2) Home "I have ... all evening" -> Read opens on the evening shelf */
