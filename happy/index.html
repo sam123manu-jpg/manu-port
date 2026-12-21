@@ -8601,6 +8601,20 @@ new MutationObserver(()=>{const sh=document.getElementById('frsSh');sh&&dress(sh
 .ftu-env.ftu-open .ftu-pc{transform:translateY(-16px) rotate(3deg)}
 @media (min-width:900px){.ftu-env{max-width:560px;margin:0 auto 22px}#ld #tntCard{max-width:760px;margin-left:auto;margin-right:auto}}
 @media (prefers-reduced-motion:reduce){.ftu-env,.ftu-fl,.ftu-pc,.ftu-seal{transition:none}}
+/* Tonight above the question = a short strip; tap opens the full card (Manu 21 Dec) */
+#tntCard.ftu-mini{cursor:pointer;margin-bottom:18px;border-radius:20px}
+#tntCard.ftu-mini .tnt-in{grid-template-columns:44px minmax(0,1fr) auto;gap:0 14px;padding:12px 14px 12px 12px}
+#tntCard.ftu-mini .tnt-pv{width:44px;border-radius:5px}
+#tntCard.ftu-mini .tnt-pv b,#tntCard.ftu-mini .tnt-pv small{display:none}
+#tntCard.ftu-mini .tnt-k{font-size:11px;margin:0 0 2px}
+#tntCard.ftu-mini .tnt-t{font-size:17px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tntCard.ftu-mini .tnt-m{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tntCard.ftu-mini .tnt-w,#tntCard.ftu-mini .tnt-acts,#tntCard.ftu-mini .tnt-list,#tntCard.ftu-mini .tnt-x{display:none!important}
+#tntCard.ftu-mini .tnt-in::after{content:"Open";align-self:center;font:700 14px var(--ft),system-ui,sans-serif;padding:10px 16px;border-radius:999px;background:#FFB703;color:#12131A}
+#tntCard.ftu-grow .tnt-w,#tntCard.ftu-grow .tnt-acts,#tntCard.ftu-grow .tnt-list{animation:ftuIn .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes ftuIn{from{opacity:0;transform:translateY(6px)}}
+@media (min-width:900px){#ld #tntCard.ftu-mini{max-width:560px}}
+@media (prefers-reduced-motion:reduce){#tntCard.ftu-grow *{animation:none!important}}
 /* phone tabs: names under the icons while you are new */
 @media (max-width:600px){
  html.ftu-lab nav.tabs>button:not([hidden]){flex:1 1 0!important;min-width:0!important;height:48px!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;padding:0 1px!important;background-color:transparent!important}
@@ -8629,7 +8643,11 @@ function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!e
  LS.set('happy.ftu.pc',key(p));
  if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},620)}else{happyPostcard.open();setTimeout(env,500)}}
 /* the evening Tonight card also goes above the question (Manu 21 Dec), so the tabs stay on their tiles */
-function tnt(){const t=$('tntCard'),q=$('ldQ');if(!t||!q||t.nextElementSibling===q)return;q.before(t)}
+function tnt(){const t=$('tntCard'),q=$('ldQ');if(!t||!q)return;
+ if(!t.dataset.ftu){t.dataset.ftu='1';t.classList.add('ftu-mini');t.tabIndex=0;t.setAttribute('aria-expanded','false');
+  const grow=e=>{if(!t.classList.contains('ftu-mini'))return;e.preventDefault();e.stopPropagation();t.classList.remove('ftu-mini');t.classList.add('ftu-grow');t.setAttribute('aria-expanded','true');t.removeAttribute('tabindex')};
+  t.addEventListener('click',grow,true);t.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===t)grow(e)})}
+ if(t.nextElementSibling!==q)q.before(t)}
 function boot(){env();tnt();const ld=$('ld');if(ld)new MutationObserver(()=>{if(!$('ftuEnv')||!$('ftuEnv').isConnected)env();tnt()}).observe(ld,{childList:true,subtree:true})}
 /* the postcard script paints after load and may refresh from the server: repaint our envelope after it */
 setTimeout(boot,300);setTimeout(env,1600);setTimeout(env,4000);
