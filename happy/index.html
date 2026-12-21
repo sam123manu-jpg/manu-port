@@ -7601,6 +7601,9 @@ html.emb-up #embHit .emh-dot{opacity:0}
 .emh-game .emh-bl{margin-top:-56px}
 @media (prefers-reduced-motion:reduce){.emh-bw{display:none}}
 .emh-bw{height:14px;bottom:12px}.emh-bw span{top:0}
+.emh-env{position:absolute;left:14px;top:12px;width:70px;height:48px;border-radius:5px;background:#F2E3C9;box-shadow:0 8px 16px -6px rgba(0,0,0,.7);transform:rotate(-5deg)}
+.emh-env::before{content:"";position:absolute;inset:0 0 40% 0;background:#E6D0AD;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:5px 5px 0 0}
+.emh-env::after{content:"";position:absolute;left:50%;top:42%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFB46A,#D2601E);box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .emb-go{position:absolute;left:14px;bottom:14px;z-index:2;border:0;cursor:pointer;padding:14px 22px;border-radius:999px;background:#FFFCF6;color:#18181B;font:700 16px var(--ft),system-ui,sans-serif}
 .emb-go:active{transform:scale(.97)}
 .emb-row{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
@@ -7893,6 +7896,7 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
  ${past?`<button type="button" class="emh-row" data-d="past"><div class="emh-art"><div class="emh-sl" style="top:22px;transform:rotate(-3deg)">For a day like this</div></div><div class="emh-tx"><b>A note from you</b><span>You wrote it for today</span></div></button>`:''}
  <button type="button" class="emh-row" data-d="kept"><div class="emh-art">${keptArt}</div><div class="emh-tx"><b>Kept</b><span>${K.length?(K.length===1?'1 thing you loved':K.length+' things you loved'):'Tap \u2665 on anything. It lands here.'}</span></div>${K.length?`<div class="emh-n${kn?' new':''}">${kn?'+'+kn:K.length}</div>`:''}</button>
  <button type="button" class="emh-row" data-d="jar"><div class="emh-art">${slips}</div><div class="emh-tx"><b>Smile jar</b>${last?`<q>\u201c${emhEsc(last)}\u201d</q>`:'<span>Keep one small good thing</span>'}</div>${J.length?`<div class="emh-n${jn?' new':''}">${jn?'+'+jn:J.length}</div>`:''}</button>
+ ${(()=>{const F=window.happyFromUs;if(!F)return '';const nm=F.member&&F.names?F.names:[];return `<button type="button" class="emh-row" data-d="fru"><div class="emh-art"><div class="emh-env"></div></div><div class="emh-tx"><b>From us</b><span>${F.member?(nm.length?'Notes from '+emhEsc(nm.slice(0,2).join(' and '))+(nm.length>2?' and more':''):'Your circle\u2019s notes'):'Notes from people you love'}</span></div></button>`})()}
  <button type="button" class="emb-rest" id="embRest">Keep Ember small</button>`;
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
  on('lot',()=>{E.hop=8;express('happy',1.4);closeSheet();setTimeout(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
@@ -7901,6 +7905,7 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
  on('past',()=>{closeSheet();setTimeout(()=>happyFuture.openLow(),350)});
  on('kept',()=>{closeSheet();setTimeout(()=>window.happyKeep&&happyKeep.open&&happyKeep.open(),350)});
  on('jar',()=>{closeSheet();setTimeout(()=>{if(!window.happyJar)return;if(J.length&&happyJar.show)happyJar.show();else happyJar.open()},350)});
+ on('fru',()=>{closeSheet();setTimeout(()=>{const F=window.happyFromUs;if(!F)return;if(F.member)F.open();else F.start()},350)});
  on('sit',()=>{E.hop=9;E.flare=.8;express('happy',2.2);burst(10);
   S.innerHTML=`<h2>Then let\u2019s just<br>hang out.</h2><p class="emb-s emb-line emb-in">Stay as long as you like.</p><button type="button" class="emb-lnk" data-back="1" style="margin:8px auto 0">Back</button><button type="button" class="emb-rest" id="embRest">Keep Ember small</button>`;
   bindCommon();lastTouch=performance.now()-6000});
