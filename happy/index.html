@@ -8438,6 +8438,141 @@ window.happySend={send,parse};
 })();
 </script>
 <!-- FRS END -->
+<!-- GLN START: glance pass (21 Dec 2026): Home tiles show a moving preview of where they go, Understand lightbulb icon, share rows show a text bubble vs your circle, Kept tab icons, mood chips as a fog-to-sun scale. Source: happy-web/extras/glance/ (build.py -> gln.html, splice.py). Prefixes: pv-, gs-. -->
+<style id="glnCss">
+/* PRV: mini live previews on Home tiles. Each tile shows what is inside. */
+html #ld .ld-grid .ld-t.pv{background:var(--pb)!important}
+html #ld .ld-grid .ld-t.pv img{display:none!important}
+html #ld .ld-grid .ld-t.pv::after{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.22))!important}
+html #ld .ld-grid .ld-t.pv .emb-wm{display:none}
+.pv-s{position:absolute;top:12px;right:10px;width:64%;height:38%;z-index:1;display:flex;align-items:center;justify-content:flex-end;pointer-events:none}
+html #ld .ld-grid .ld-t .pv-s svg{display:block!important;position:static!important;width:auto!important;height:100%!important;max-width:100%;padding:0!important;background:none!important;border-radius:0!important;color:inherit;transform:none!important;overflow:visible}
+html #ld .ld-grid .ld-t.pv:first-child .pv-s,html #ld .ld-grid:not(.n5) .ld-t.pv:last-child .pv-s{top:12%;right:4%;width:42%;height:72%;justify-content:center}
+@media (max-width:360px){html #ld .ld-grid .ld-t.pv .pv-s{height:30%;top:10px}html #ld .ld-grid .ld-t.pv:first-child .pv-s,html #ld .ld-grid:not(.n5) .ld-t.pv:last-child .pv-s{width:36%;height:64%}}
+@media (min-width:761px){html #ld .ld-grid .ld-t.pv .pv-s{top:8%;right:4%;width:70%;height:58%}}
+.pv-s *{animation-play-state:paused}
+.pv-on .ld-t.pv-play .pv-s *{animation-play-state:running}
+@media (hover:hover){.pv-on .ld-t.pv:hover .pv-s *{animation-play-state:running}}
+@media (prefers-reduced-motion:reduce){.pv-s *{animation:none!important}}
+/* feed: card stack scrolls up, heart pops */
+.pv-feed .st{animation:pvFeed 3.6s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes pvFeed{0%,30%{transform:translateY(0)}45%,75%{transform:translateY(-34px)}90%,100%{transform:translateY(-68px)}}
+.pv-feed .ht{transform-origin:84px 22px;animation:pvHeart 3.6s ease-out infinite}
+@keyframes pvHeart{0%,12%{transform:scale(0);opacity:0}20%{transform:scale(1.25);opacity:1}28%,40%{transform:scale(1);opacity:1}48%,100%{transform:scale(0);opacity:0}}
+/* simple: big scary bar shrinks, ? becomes tick */
+.pv-simple .bar{transform-origin:0 70px;animation:pvBar 4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes pvBar{0%,25%{transform:scaleY(1)}50%,85%{transform:scaleY(.28)}100%{transform:scaleY(1)}}
+.pv-simple .q{animation:pvQ 4s infinite}.pv-simple .ok{animation:pvOk 4s infinite}
+@keyframes pvQ{0%,30%{opacity:1}40%,90%{opacity:0}100%{opacity:1}}
+@keyframes pvOk{0%,38%{opacity:0;transform:scale(.6)}48%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
+.pv-simple .ok{transform-origin:86px 22px}
+/* calm: Ember glides over the lake, breath ring */
+.pv-calm .em{animation:pvGlide 6s ease-in-out infinite}
+@keyframes pvGlide{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
+.pv-calm .ring{transform-origin:60px 40px;animation:pvBreathe 6s ease-in-out infinite}
+@keyframes pvBreathe{0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.15);opacity:.8}}
+.pv-calm .wv{animation:pvWave 3s linear infinite}
+@keyframes pvWave{to{transform:translateX(-20px)}}
+/* slow: three walkers, own speed, same flag */
+.pv-slow .w1{animation:pvWalk 3.2s ease-in-out infinite}
+.pv-slow .w2{animation:pvWalk 5s ease-in-out infinite}
+.pv-slow .w3{animation:pvWalk 7s ease-in-out infinite}
+@keyframes pvWalk{0%{transform:translateX(0)}80%,100%{transform:translateX(70px)}}
+/* feedfix: phone, grey card slides out, bright card in, toggle flips */
+.pv-fix .bad{animation:pvOut 4s cubic-bezier(.6,0,.2,1) infinite}
+.pv-fix .good{animation:pvIn 4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes pvOut{0%,30%{transform:translateX(0);opacity:1}50%,100%{transform:translateX(-46px);opacity:0}}
+@keyframes pvIn{0%,40%{transform:translateX(46px);opacity:0}60%,92%{transform:translateX(0);opacity:1}100%{opacity:0}}
+.pv-fix .knob{animation:pvKnob 4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes pvKnob{0%,20%{transform:translateX(0)}32%,92%{transform:translateX(10px)}100%{transform:translateX(0)}}
+.pv-fix .trk{animation:pvTrk 4s infinite}
+@keyframes pvTrk{0%,20%{fill:rgba(255,255,255,.25)}32%,92%{fill:#7BE39A}100%{fill:rgba(255,255,255,.25)}}
+/* habits: week dots fill one by one */
+.pv-hab .d{animation:pvDot 5s infinite both}
+.pv-hab .d:nth-child(2){animation-delay:.45s}.pv-hab .d:nth-child(3){animation-delay:.9s}.pv-hab .d:nth-child(4){animation-delay:1.35s}.pv-hab .d:nth-child(5){animation-delay:1.8s}.pv-hab .d:nth-child(6){animation-delay:2.25s}.pv-hab .d:nth-child(7){animation-delay:2.7s}
+@keyframes pvDot{0%,8%{fill:rgba(255,255,255,.22)}14%,88%{fill:#FFD27A}100%{fill:rgba(255,255,255,.22)}}
+/* onestep: dot hops up one step */
+.pv-one .hop{animation:pvHop 2.8s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes pvHop{0%,30%{transform:translate(0,0)}45%{transform:translate(14px,-22px)}55%,90%{transform:translate(28px,-16px)}100%{transform:translate(0,0)}}
+/* shake: equaliser bars bounce */
+.pv-shk rect{transform-origin:center 60px;animation:pvEq .9s ease-in-out infinite alternate}
+.pv-shk rect:nth-child(2){animation-delay:-.3s}.pv-shk rect:nth-child(3){animation-delay:-.6s}.pv-shk rect:nth-child(4){animation-delay:-.15s}.pv-shk rect:nth-child(5){animation-delay:-.45s}
+@keyframes pvEq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+/* watch: posters slide by, play button */
+.pv-wat .row{animation:pvRow 6s linear infinite}
+@keyframes pvRow{to{transform:translateX(-46px)}}
+/* read: page turns */
+.pv-red .pg{transform-origin:60px 0;animation:pvPage 3.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes pvPage{0%,35%{transform:scaleX(1)}65%,100%{transform:scaleX(-1)}}
+/* sky: sun rises */
+.pv-sky .sun{animation:pvSun 5s ease-in-out infinite}
+@keyframes pvSun{0%{transform:translateY(26px)}60%,100%{transform:translateY(0)}}
+.pv-sky .glow{animation:pvGlow 5s ease-in-out infinite}
+@keyframes pvGlow{0%{opacity:0}60%,100%{opacity:.55}}
+/* GBAR: keep the icon-only bar (Manu's choice 19-20 Dec); Understand gets a lightbulb so it no longer looks like Feel better's horizon */
+#t-simple{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E")!important;--dk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4'/%3E%3Cpath d='M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E")!important}
+/* GSHR: share choices show what happens (message bubble vs your circle) */
+.frs-op.gs{grid-template-columns:76px 1fr auto!important;padding:12px 14px!important;min-height:92px}
+.frs-op.gs .frs-ic{width:76px!important;height:64px!important;border-radius:14px!important;background:none!important;display:flex;align-items:center;justify-content:center}
+.frs-op.gs .frs-ic svg{width:76px!important;height:64px!important}
+.frs-op.gs b{font-size:17px!important}
+.frs-op.gs small{font-size:13.5px!important;opacity:.6}
+.frs-op.gs .gs-b{animation:gsPop 2.4s cubic-bezier(.2,1.4,.4,1) infinite;transform-origin:20px 50px}
+@keyframes gsPop{0%,10%{transform:scale(.6);opacity:0}25%,85%{transform:scale(1);opacity:1}100%{opacity:0}}
+.frs-op.gs .gs-r{animation:gsSpin 9s linear infinite;transform-origin:38px 32px}
+@keyframes gsSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.frs-op.gs *{animation:none!important}}
+/* GMISC: mood chips read as a scale (fog to sun); Kept tabs get icons */
+.mood .scale button:not([aria-pressed=true]){background:color-mix(in srgb,var(--mc) 28%,rgba(255,255,255,.07))!important;border-color:transparent!important}
+.mood .scale button:nth-child(1){--mc:#4A5266}
+.mood .scale button:nth-child(2){--mc:#7C7F99}
+.mood .scale button:nth-child(3){--mc:#B49F7E}
+.mood .scale button:nth-child(4){--mc:#F0A040}
+.mood .scale button:nth-child(5){--mc:#FFE08A}
+.mood .scale button:nth-child(5):not([aria-pressed=true]){background:color-mix(in srgb,#FFE08A 40%,rgba(255,255,255,.07))!important}
+.fru-seg button{display:inline-flex;align-items:center;gap:7px}
+.fru-seg button::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--si) center/16px no-repeat;mask:var(--si) center/16px no-repeat}
+.fru-seg button:first-child{--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z'/%3E%3C/svg%3E")}
+.fru-seg button:last-child{--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2.5'/%3E%3Cpath d='M3.5 7l8.5 6.5L20.5 7'/%3E%3C/svg%3E")}
+</style>
+<script id="glnJs">
+/* PRV: swap Home tile photos for mini live previews of the place each tile opens. */
+(function(){
+const W='rgba(255,255,255,', S={
+news:['#E8553A','pv-feed',`<svg viewBox="0 0 100 70"><defs><clipPath id="pvc1"><rect x="18" y="4" width="64" height="62" rx="8"/></clipPath></defs><g clip-path="url(#pvc1)"><g class="st">${[0,34,68,102].map(y=>`<g transform="translate(22 ${y+6})"><rect width="56" height="28" rx="5" fill="${W}.95)"/><rect x="4" y="4" width="20" height="20" rx="3" fill="${['#FFC25C','#7CC4FF','#9BE08A','#FFC25C'][y/34]}"/><rect x="28" y="7" width="22" height="4" rx="2" fill="#2B2B2B" opacity=".75"/><rect x="28" y="15" width="16" height="3" rx="1.5" fill="#2B2B2B" opacity=".35"/></g>`).join('')}</g></g><path class="ht" d="M84 26c-5-3-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 9z" fill="#fff"/></svg>`],
+simple:['#3B40D6','pv-simple',`<svg viewBox="0 0 100 70"><rect x="14" y="66" width="72" height="2" rx="1" fill="${W}.5)"/><rect x="22" y="40" width="14" height="26" rx="2" fill="${W}.45)"/><g class="bar"><rect x="44" y="6" width="18" height="60" rx="2" fill="#FFD27A"/></g><rect x="70" y="30" width="14" height="36" rx="2" fill="${W}.45)"/><text class="q" x="86" y="28" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui">?</text><path class="ok" d="M79 22l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`],
+calm:['#0F5E6E','pv-calm',`<svg viewBox="0 0 120 70"><circle class="ring" cx="60" cy="40" r="22" fill="none" stroke="#FFD27A" stroke-width="2"/><g class="wv"><path d="M0 54q5-3 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" stroke="${W}.55)" stroke-width="2" fill="none"/><path d="M0 62q5-3 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0 10 0" stroke="${W}.3)" stroke-width="2" fill="none"/></g><g class="em"><path d="M60 28c6 6 8 10 8 14a8 8 0 0 1-16 0c0-4 2-8 8-14z" fill="#FF9A3C"/><circle cx="57" cy="42" r="1.6" fill="#3a1d0a"/><circle cx="63" cy="42" r="1.6" fill="#3a1d0a"/></g></svg>`],
+slow:['#2E7D4F','pv-slow',`<svg viewBox="0 0 110 70"><path d="M10 50h86" stroke="${W}.4)" stroke-width="2" stroke-dasharray="3 4"/><path d="M96 50V22" stroke="#fff" stroke-width="2.5"/><path d="M96 22h14l-4 6 4 6H96z" fill="#FFD27A"/><circle class="w1" cx="14" cy="30" r="4.5" fill="#fff"/><circle class="w2" cx="14" cy="42" r="4.5" fill="#FFD27A"/><circle class="w3" cx="14" cy="54" r="4.5" fill="${W}.7)"/></svg>`],
+feedfix:['#22252B','pv-fix',`<svg viewBox="0 0 100 70"><rect x="30" y="2" width="40" height="66" rx="8" fill="none" stroke="${W}.7)" stroke-width="2.5"/><defs><clipPath id="pvc2"><rect x="33" y="6" width="34" height="58" rx="5"/></clipPath></defs><g clip-path="url(#pvc2)"><g class="bad"><rect x="36" y="12" width="28" height="24" rx="3" fill="#6B6F78"/><rect x="36" y="40" width="20" height="3" rx="1.5" fill="#6B6F78"/></g><g class="good"><rect x="36" y="12" width="28" height="24" rx="3" fill="#FFC25C"/><circle cx="56" cy="20" r="4" fill="#fff"/><rect x="36" y="40" width="20" height="3" rx="1.5" fill="#fff"/></g></g><rect class="trk" x="74" y="48" width="20" height="10" rx="5"/><circle class="knob" cx="79" cy="53" r="4" fill="#fff"/></svg>`],
+habits:['#6A3FC8','pv-hab',`<svg viewBox="0 0 110 70"><g>${[0,1,2,3,4,5,6].map(i=>`<circle class="d" cx="${13+i*14}" cy="36" r="5.5"/>`).join('')}</g><text x="55" y="62" font-size="9" fill="${W}.7)" text-anchor="middle" font-family="system-ui" font-weight="700" letter-spacing="2">M T W T F S S</text></svg>`],
+onestep:['#C98A00','pv-one',`<svg viewBox="0 0 100 70"><path d="M14 60h30V40h30v-12h14" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><circle class="hop" cx="34" cy="52" r="6" fill="#fff"/></svg>`],
+shake:['#D9336A','pv-shk',`<svg viewBox="0 0 100 70"><g fill="#fff">${[0,1,2,3,4].map(i=>`<rect x="${22+i*12}" y="14" width="7" height="46" rx="3.5"/>`).join('')}</g></svg>`],
+movies:['#17171A','pv-wat',`<svg viewBox="0 0 100 70"><defs><clipPath id="pvc3"><rect x="4" y="4" width="92" height="62" rx="6"/></clipPath></defs><g clip-path="url(#pvc3)"><g class="row">${[0,1,2,3,4].map(i=>`<rect x="${6+i*46}" y="8" width="40" height="54" rx="5" fill="${['#E8553A','#3B40D6','#2E7D4F','#C98A00','#E8553A'][i]}"/>`).join('')}</g></g><circle cx="50" cy="35" r="12" fill="#fff"/><path d="M46 29v12l10-6z" fill="#17171A"/></svg>`],
+read:['#7E4A2E','pv-red',`<svg viewBox="0 0 120 70"><g transform="translate(0 6)"><path d="M14 4h44v54H14z" fill="#F4EBDA"/><path d="M62 4h44v54H62z" fill="#F4EBDA"/>${[12,20,28,36].map(y=>`<rect x="20" y="${y}" width="32" height="2.5" rx="1" fill="#7E4A2E" opacity=".35"/><rect x="68" y="${y}" width="32" height="2.5" rx="1" fill="#7E4A2E" opacity=".35"/>`).join('')}<g class="pg"><path d="M60 4h44v54H60z" fill="#FFF8EA" stroke="#d9c9a8" stroke-width=".6"/></g><path d="M60 2v58" stroke="#5a3420" stroke-width="2"/></g></svg>`],
+sunrise:['#2B3A67','pv-sky',`<svg viewBox="0 0 100 70"><defs><clipPath id="pvc4"><rect x="0" y="0" width="100" height="50"/></clipPath><radialGradient id="pvg"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="50" cy="46" r="40" fill="url(#pvg)"/><g clip-path="url(#pvc4)"><circle class="sun" cx="50" cy="40" r="14" fill="#FFC25C"/></g><path d="M6 50h88" stroke="#fff" stroke-width="2.5"/><path d="M20 58h60M34 65h32" stroke="${W}.45)" stroke-width="2"/></svg>`]
+};
+let n=0;function dress(grid){grid.querySelectorAll('.ld-t[data-go]').forEach(t=>{const s=S[t.dataset.go];if(!s||t.querySelector('.pv-s'))return;t.classList.add('pv');t.style.setProperty('--pb',s[0]);const d=document.createElement('div');d.className='pv-s '+s[1];d.setAttribute('aria-hidden','true');d.innerHTML=s[2].replace(/pvc(\d)/g,'pvc$1_'+(++n)).replace(/pvg\b/g,'pvg_'+n);t.prepend(d)})}
+const grid=document.getElementById('ldGrid');if(!grid)return;
+dress(grid);new MutationObserver(()=>dress(grid)).observe(grid,{childList:true});
+/* calm: one tile plays at a time, in turn, so the grid never moves all at once */
+let k=0,tm=0;function step(){const ts=[...grid.querySelectorAll('.ld-t.pv')];if(!ts.length)return;ts.forEach(t=>t.classList.remove('pv-play'));ts[k%ts.length].classList.add('pv-play');k++}
+function run(on){grid.classList.toggle('pv-on',on);clearInterval(tm);if(on){step();tm=setInterval(step,3600)}}
+const io=new IntersectionObserver(es=>es.forEach(e=>run(e.isIntersecting)));io.observe(grid);
+document.addEventListener('visibilitychange',()=>run(!document.hidden&&!!grid.offsetParent));
+})();
+(function(){
+const LINK=c=>`<svg viewBox="0 0 76 64"><rect x="2" y="6" width="58" height="44" rx="12" fill="#2F7BF6"/><path d="M12 50l-6 10 14-10z" fill="#2F7BF6"/><g class="gs-b"><rect x="9" y="13" width="18" height="27" rx="2" fill="${c}"/><rect x="31" y="17" width="23" height="4" rx="2" fill="#fff"/><rect x="31" y="25" width="16" height="3" rx="1.5" fill="#fff" opacity=".7"/><path d="M33 34h6m3 0h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="64" cy="48" r="10" fill="#18181B"/><path d="M60 48h8m-3-3 3 3-3 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CIRC=(n)=>{const F=['#E8553A','#2E7D4F','#3B40D6','#C98A00','#D9336A'];const k=Math.max(3,Math.min(5,n||3));let g='';for(let i=0;i<k;i++){const a=i/k*Math.PI*2-Math.PI/2;g+=`<circle cx="${38+24*Math.cos(a)}" cy="${32+24*Math.sin(a)}" r="8" fill="${F[i]}" stroke="#FFFCF6" stroke-width="2"/>`}
+ return `<svg viewBox="0 0 76 64"><circle cx="38" cy="32" r="24" fill="none" stroke="rgba(24,24,27,.15)" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M38 40c-6-4-10-7-10-11a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-4 7-10 11z" fill="#E8912D"/><g class="gs-r">${g}</g></svg>`};
+function dress(sh){const cv=sh.querySelector('.frs-hd .frs-cv'),c=cv?getComputedStyle(cv).backgroundColor:'#2F5141';
+ sh.querySelectorAll('.frs-op').forEach(b=>{if(b.classList.contains('gs'))return;b.classList.add('gs');const o=b.dataset.o,ic=b.querySelector('.frs-ic'),sm=b.querySelector('small');
+  if(o==='link'){ic.innerHTML=LINK(c);sm.textContent='Text it to anyone. No account needed.'}
+  else if(o==='circle'){ic.innerHTML=CIRC((window.happyFromUs&&happyFromUs.names||[]).length);b.querySelector('b').textContent='Send to your circle';sm.textContent='A private note for your people.'}
+  else{ic.innerHTML=CIRC(3);sm.textContent='A private space for your closest people.'}})}
+new MutationObserver(()=>{const sh=document.getElementById('frsSh');sh&&dress(sh)}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!-- GLN END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
