@@ -7905,7 +7905,7 @@ html.pet-on #embCv{z-index:76}html.pet-on #embHit{pointer-events:none}
 .emb-pet canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 .pet-say{position:absolute;left:50%;top:max(15%,92px);transform:translateX(-50%);width:min(88vw,720px);margin:0;text-align:center;pointer-events:none;font-weight:600;font-size:clamp(28px,5vw,50px);line-height:1.08;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 2px 26px rgba(6,8,34,.75);opacity:0;transition:opacity .8s}
 .pet-hint{position:absolute;left:50%;bottom:calc(6% + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;white-space:nowrap;pointer-events:none;text-shadow:0 1px 14px rgba(6,8,34,.9);opacity:0;transition:opacity .8s}
-.pet-say.on{opacity:1}.pet-hint.on{opacity:.94}
+.pet-say.qk{transition-duration:.25s}.pet-say.on{opacity:1}.pet-hint.on{opacity:.94}
 .emb-pet button{appearance:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;min-height:48px;padding:0;touch-action:manipulation}
 .emb-pet button:focus-visible{outline:2px solid #FFD9A0;outline-offset:3px;border-radius:8px}
 .emb-pet svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -8313,6 +8313,7 @@ function drawEmber(dt,P=REST){
  g.restore();return{cx:bx,cy:by,r,hTip}}
 /* cute face: big low-set smiling eyes, tiny smile, soft cheeks, gentle head tilt. Never a flat stare. */
 function drawEyes(cx,cy,r,t){
+ if(E.expr==='breath'&&pet){breathFace(cx,cy,r,t);return}
  const ey=cy+r*.1,lx=E.lookX*r*.13,ly=E.lookY*r*.09,w=r*.4,h=r*(E.expr==='lively'?.53:.48)*E.blink,gap=r*.36,ink='rgba(62,26,8,.9)';
  g.save();g.translate(cx,ey);g.rotate((RM?0:Math.sin(t*.9)*.07)+E.lookX*.05);g.translate(-cx,-ey);
  for(const s of[-1,1]){const bx=cx+s*r*.6+lx*.4,by=ey+r*.28;const gr=g.createRadialGradient(bx,by,0,bx,by,r*.2);
@@ -8611,7 +8612,9 @@ function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p
  setTimeout(()=>{if(pet!==p)return;pet=null;PE.hidden=true;dispatchEvent(new Event('happy:petend'));PE.style.transitionDelay='';D.classList.remove('pet-on');lower();express('happy',2);const f=openPet.f;if(f&&f.isConnected&&f!==document.body)try{f.focus({preventScroll:true})}catch(_){}},Math.max(d,p.from?1080:720));
  if(!fromPop&&history.state&&history.state.hx==='pet')history.back()}
 addEventListener('popstate',()=>{if(pet&&!pet.end&&!(history.state&&history.state.hx==='pet'))closePet(true)});
-function petSay(s,ms){clearTimeout(petSayT);const put=()=>{PSAY.textContent=s;PSAY.classList.add('on');if(ms)petSayT=setTimeout(()=>PSAY.classList.remove('on'),ms)};if(PSAY.classList.contains('on')&&PSAY.textContent!==s){PSAY.classList.remove('on');petSayT=setTimeout(put,600)}else put()}
+function petSay(s,ms){clearTimeout(petSayT);PSAY.classList.remove('qk');const put=()=>{PSAY.textContent=s;PSAY.classList.add('on');if(ms)petSayT=setTimeout(()=>PSAY.classList.remove('on'),ms)};if(PSAY.classList.contains('on')&&PSAY.textContent!==s){PSAY.classList.remove('on');petSayT=setTimeout(put,600)}else put()}
+/* the breath words change at once, so the word is there when she does it */
+function petWord(w){clearTimeout(petSayT);PSAY.classList.add('qk','on');PSAY.textContent=w;if(!RM&&PSAY.animate)PSAY.animate([{opacity:0,filter:'blur(5px)'},{opacity:1,filter:'none'}],{duration:320,easing:'ease-out'})}
 const petHint=s=>{if(s)PHI.textContent=s;PHI.classList.toggle('on',!!s)};
 /* sound: her heartbeat, a soft fire, small bells */
 function petBed(){if(!petOn)return;sound(.1,1.5);try{if(!pout){pout=ac.createGain();pout.connect(ac.destination)}pout.gain.cancelScheduledValues(ac.currentTime);pout.gain.setTargetAtTime(1,ac.currentTime,.1)}catch(_){}}
@@ -8619,7 +8622,7 @@ function petThump(v,w,f){if(!pout||!petOn||ac.state!=='running')return;const t=a
 function petBell(f,v=.05,w=0){if(!pout||!petOn||ac.state!=='running')return;const t=ac.currentTime+w;[1,2.01].forEach((m,i)=>{const o=ac.createOscillator(),k=ac.createGain();o.frequency.value=f*m;k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(v/(1+i*2.4),t+.012);k.gain.exponentialRampToValueAtTime(.0001,t+2.8);o.connect(k).connect(pout);o.start(t);o.stop(t+3)})}
 PQ('.pet-s').onclick=()=>{petOn=!petOn;PQ('.pet-s').setAttribute('aria-pressed',petOn);if(petOn)petBed();else{if(pout)pout.gain.setTargetAtTime(0,ac.currentTime,.06);sound(0,.4)}};
 PQ('.pet-x').onclick=()=>closePet();
-PQ('.pet-e button').onclick=()=>{Object.assign(pet,{calm:0,done:0,stay:0,said:0,touched:false,exprEnd:0,t:0,b0:null,bw:'',sa:0,hintOff:0});PP.hov=-9;PEND.classList.remove('on');petHint('');PE.focus({preventScroll:true});petHello()};
+PQ('.pet-e button').onclick=()=>{Object.assign(pet,{calm:0,done:0,stay:0,said:0,touched:false,exprEnd:0,t:0,b0:null,bw:'',sa:0,hintOff:0,sung:0,act:0});PP.hov=-9;PEND.classList.remove('on');petHint('');PE.focus({preventScroll:true});petHello()};
 document.addEventListener('visibilitychange',()=>{if(pet&&ac)document.hidden?ac.suspend():petOn&&ac.resume()});
 /* touch: the same hand works on the night meadow and, before that, on her stone at Home */
 const petNear=(x,y)=>Math.abs(x-E.x)<E.r*1.65&&y>E.y-E.r*3&&y<E.y+E.r*1.5;
@@ -8643,7 +8646,34 @@ addEventListener('keyup',e=>{if(e.key===' ')petKey=false});
 const petFace=(x,s)=>{pet.expr=x;pet.exprEnd=pet.t+s};
 function petTap(){burst(pet.shown>.5?9:4);if(pet.shown<.35&&!pet.done){pet.vh=2.1;E.flare=.35;petHint('Now pet me slowly');return}
  const k=pet.tr++%3;petFace('joy',1.3);petBell([523,587,659][k],.035);if(k===0){pet.vh=4.4;pet.sq=-.16}else if(k===1){pet.wig=1;pet.vh=1.4}else{if(!RM)pet.spin=.001;pet.vh=3}}
-const PLINE=[[.10,'That helps.'],[.5,'Breathe with me.']];
+const PLINE=[[.10,'That helps.'],[.5,'Breathe with me.',3000]];
+/* the breath she acts out (Manu, 22 Dec): a big breath in, full cheeks while she holds it, then she blows it all out.
+   4 s in, 1.5 s hold (short on purpose: a long hold is hard when you are anxious), 6 s out. Four breaths, then she just rests. */
+const BIN=4,BHO=1.5,BOU=6,BCY=BIN+BHO+BOU,sm=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)};
+function breathAt(c){const h=c-BIN,o=h-BHO;
+ if(h<0)return{w:'in',b:sm(0,BIN,c),st:sm(.2,1.6,c)*(1-sm(3.2,4,c)),eye:1+.07*sm(.3,2.4,c),up:sm(.2,1.2,c),m:sm(.1,.7,c)*(1-sm(3.5,3.95,c)),ch:.75*sm(1.6,3.9,c),pr:sm(3.6,4,c)};
+ if(o<0){const q=h/BHO;return{w:'hold',b:1,st:-.5*sm(0,.25,h),eye:1.07*(1-sm(.05,.2,h)),up:1-sm(0,.4,h),m:0,ch:.75+.25*sm(0,.3,h),pr:1,sq:sm(.1,.25,h),wob:Math.sin(h*26)*sm(.2,1,q)}}
+ return{w:'out',b:1-sm(0,BOU*.86,o),st:.18*sm(0,.3,o)*(1-sm(.5,3,o)),eye:0,up:0,m:1.25*sm(0,.18,o)*(1-.55*sm(.4,4.4,o))*(1-sm(4.4,5,o)),ch:1-sm(.05,1.1,o),pr:0,sq:1-sm(0,.35,o),smile:sm(4.7,5.4,o),blow:sm(0,.2,o)*(1-sm(3.8,5,o))}}
+/* her face for it: same eyes, same cheeks, same mouth colours as always */
+function breathFace(cx,cy,r,t){const f=pet&&pet.bf||{eye:0,ch:0,m:0,smile:1},ey=cy+r*.1,ink='rgba(62,26,8,.9)',gap=r*.36,ly=-f.up*r*.05,w=r*.4,c=f.ch;
+ g.save();g.translate(cx,ey);g.rotate(RM?0:(f.wob||0)*.012);g.translate(-cx,-ey);
+ /* cheeks: the usual blush, and they fill up like two little balloons */
+ for(const s of[-1,1]){const bx=cx+s*r*(.6-.13*c),by=ey+r*(.28+.05*c),R=r*(.2+.12*c);let q=g.createRadialGradient(bx,by,0,bx,by,R);q.addColorStop(0,`rgba(255,112,96,${.38+.3*c})`);q.addColorStop(.72,`rgba(255,122,92,${.12+.34*c})`);q.addColorStop(1,'rgba(255,112,96,0)');g.fillStyle=q;g.fillRect(bx-R,by-R,R*2,R*2);
+  if(c>.05){g.globalAlpha=c*.85*E.a;q=g.createRadialGradient(bx-R*.3,by-R*.36,0,bx-R*.3,by-R*.36,R*.5);q.addColorStop(0,'rgba(255,250,232,.95)');q.addColorStop(1,'rgba(255,240,210,0)');g.fillStyle=q;g.fillRect(bx-R,by-R,R*2,R*2);g.lineWidth=r*.034;g.lineCap='round';g.strokeStyle='rgba(206,84,44,.34)';g.beginPath();g.arc(bx,by,R*.8,s>0?Math.PI*.16:Math.PI*.36,s>0?Math.PI*.64:Math.PI*.84);g.stroke();g.globalAlpha=E.a}}
+ g.fillStyle=g.strokeStyle=ink;g.lineCap='round';
+ for(const s of[-1,1]){const x=cx+s*gap,y=ey+ly-c*r*.035,ry=r*.24*f.eye,rx=w/2;
+  if(ry<r*.05){g.lineWidth=r*.095;g.beginPath();if(f.sq>.5)g.arc(x,y+r*.1,w*.42,Math.PI*1.14,Math.PI*1.86);else g.arc(x,y-r*.06,w*.44,Math.PI*.15,Math.PI*.85);g.stroke();continue}
+  g.beginPath();g.ellipse(x,y,rx,ry,0,Math.PI,0);g.quadraticCurveTo(x,y+ry*1.55,x-rx,y);g.closePath();g.fill();
+  if(ry>r*.09){g.fillStyle='rgba(255,248,236,.95)';g.beginPath();g.arc(x-rx*.28,y-ry*.44,rx*.3,0,7);g.fill();g.beginPath();g.arc(x+rx*.3,y+ry*.2,rx*.12,0,7);g.fill();g.fillStyle=ink}}
+ const mx=cx,my=ey+r*.33;
+ if(f.m>.06){const a=r*.075*(.55+.6*f.m),b=r*.085*(.45+.75*f.m);g.fillStyle='rgba(92,24,10,.92)';g.beginPath();g.ellipse(mx,my,a,b,0,0,7);g.fill();if(f.m>.5){g.save();g.clip();g.fillStyle='#FF7A5E';g.beginPath();g.ellipse(mx,my+b*.85,a*.8,b*.5,0,0,7);g.fill();g.restore()}}
+ else{g.lineWidth=r*.055;g.beginPath();if(f.pr>.5){g.arc(mx-r*.034,my-r*.01,r*.036,Math.PI*.06,Math.PI*.94);g.moveTo(mx+r*.07,my-r*.006);g.arc(mx+r*.034,my-r*.01,r*.036,Math.PI*.06,Math.PI*.94)}else g.arc(mx,my-r*.045,r*.095,Math.PI*.14,Math.PI*.86);g.stroke()}
+ g.restore()}
+/* the air: small lights drift in to her mouth, and a warm breath rolls out again */
+function breathAir(x,y,r,a){const f=pet.bf,c=pet.bc;if(!f||a<.02)return;g.save();g.globalCompositeOperation='lighter';
+ if(f.w==='in')for(let i=0;i<14;i++){const h=i*2.39996,t0=(i%7)*.4,u=clamp((c-t0)/1.5,0,1);if(u<=0||u>=1)continue;const d=(1-u*u)*r*(2.5+.6*Math.sin(i*5)),w=r*(.36-.2*u)*(.75+.25*Math.cos(i*3)),X=x+Math.cos(h+u*.7)*d,Y=y+Math.sin(h+u*.7)*d*.72;g.globalAlpha=a*Math.min(1,u*5)*sm(.45,1.15,d/r);g.drawImage(PWARM,X-w,Y-w,w*2,w*2);const k=w*.34;g.drawImage(PWARM,X-k,Y-k,k*2,k*2)}
+ else if(f.w==='out'){const o=c-BIN-BHO;for(let i=0;i<14;i++){const t0=i*.27,u=clamp((o-t0)/2.7,0,1);if(u<=0||u>=1)continue;const s=i%2?1:-1,sp=(i*.618%1-.5),e=1-Math.pow(1-u,2.2),X=x+s*r*e*(2+1.1*Math.abs(sp)),Y=y+r*(.05+.5*e*sp)-r*.75*u*u,w=r*(.18+.7*e);g.globalAlpha=a*Math.min(1,u*7)*Math.pow(1-u,1.1);g.drawImage(PWARM,X-w,Y-w,w*2,w*2)}}
+ g.restore();g.globalAlpha=1}
 function petTick(now,dt){const p=pet,S1=p.shown,R=E.r;
  if(p.end){petCam(1-ease(clamp((now-p.t0)/p.d,0,1)));p.beatK=0;return REST}
  if(p.G.VW!==VW||p.G.VH!==VH){p.G=petStage();p.from=null;petScene()}
@@ -8670,23 +8700,26 @@ function petTick(now,dt){const p=pet,S1=p.shown,R=E.r;
  if(p.spin){p.spin+=dt*9.5;if(p.spin>TAU)p.spin=0}
  /* heart and breath */
  p.beat+=dt*mix(100,44,S1)/60;if(p.beat>=1){p.beat-=1;p.beatK=1;const v=mix(.32,.15,S1)*(p.done?mix(1,.3,clamp((p.t-p.doneT)/24,0,1)):1);p.beats=(p.beats||[]).concat(+p.t.toFixed(2)).slice(-60);petThump(v,0,mix(62,50,S1));petThump(v*mix(.7,.35,S1),mix(.17,.3,S1),mix(54,44,S1))}p.beatK*=Math.exp(-dt*mix(7,3.4,S1));
- if(p.calm>=.5&&p.b0==null)p.b0=p.t;const c=(p.t-(p.b0||0))%10;p.breath=near(p.breath,c<4?.5-.5*Math.cos(c/4*Math.PI):.5+.5*Math.cos((c-4)/6*Math.PI),5,dt);E.ts=RM?1:1+.11*p.breath*S1;
- if(p.b0!=null&&!p.stay&&!p.hintOff){const w=c<3.6?'Breathe in':c<4?'':c<9.4?'Let go':'';if(p.bw!==w){p.bw=w;petHint(w)}}
+ if(p.calm>=.5&&p.b0==null&&!p.stay){p.b0=p.t+3.4;petHint('')}
+ const bt=p.b0==null?-1:p.t-p.b0,act=bt>=0&&!p.stay&&bt<BCY*4,c=bt>=0?bt%BCY:(p.t%BCY),f=breathAt(c);p.act=near(p.act||0,act?1:0,5,dt);p.bc=c;p.bf=f;
+ p.breath=near(p.breath,f.b,9,dt);E.ts=RM?1:1+(.08*(1-p.act)*S1+.21*p.act)*p.breath;const bsy=RM?0:p.act*(.075*f.st+(f.wob||0)*.004);
+ if(act){if(p.t>p.exprEnd||p.expr!=='joy')E.expr='breath';E.tlx=E.tly=0;const w=f.w==='in'?'Breathe in':f.w==='hold'?'Hold\u2026':c<BCY-.7?'Let go':'';if(p.bw!==w){p.bw=w;w?petWord(w):PSAY.classList.remove('on');if(f.w==='out'&&w)petBell(294,.03)}}
+ if(p.b0!=null&&!p.stay&&!p.sung&&bt>=BCY*4){p.sung=1;p.sungT=p.t;p.bw='';petSay('Ahh. That was lovely.',4600);[392,294].forEach((f,i)=>petBell(f,.035,i*.7))}
  if(petOn&&ac&&ac.state==='running'&&p.t-(p.sa||0)>.25){p.sa=p.t;master.gain.setTargetAtTime(mix(.1,.025+.1*p.breath,S1),ac.currentTime,.35)}
- for(const[k,l]of PLINE)if(p.calm>=k&&p.said<k){p.said=k;petSay(l,3600);petBell(392*(1+k),.04)}
- if(p.calm>=1&&!p.done){p.done=1;p.doneT=p.t;petSay('Ahh. That was lovely.',5200);[392,294].forEach((f,i)=>petBell(f,.035,i*.7))}
- if(p.done&&!p.stay&&p.t-p.doneT>18){p.stay=1;p.next=p.t+17;petHint('');petSay('Stay as long as you like.',4600);PEND.classList.add('on')}
+ for(const[k,l,ms]of PLINE)if(p.calm>=k&&p.said<k){p.said=k;petSay(l,ms||3600);petBell(392*(1+k),.04)}
+ if(p.calm>=1&&!p.done){p.done=1;p.doneT=p.t}
+ if(p.done&&p.sung&&!p.stay&&p.t-p.sungT>6.2){p.stay=1;p.next=p.t+17;petHint('');petSay('Stay as long as you like.',4600);PEND.classList.add('on')}
  if(p.stay&&p.t>p.next){p.next=p.t+17;lineI=(lineI+1)%KIND.length;petSay(KIND[lineI],6200);if(/spark/.test(KIND[lineI]))E.flare=.35}
  const co=(.42*(1-p.shown)).toFixed(2);if(p.co!==co){p.co=co;PCO.style.opacity=co}
- const jit=RM?0:(1-S1)*.018;return{...REST,x:(Math.sin(p.t*31)+Math.sin(p.t*23+1))*jit,j:p.hop,rot,sy:(1+p.sq)*(1+p.beatK*.025*(1-S1)),th:p.spin}}
+ const jit=RM?0:(1-S1)*.018;return{...REST,x:(Math.sin(p.t*31)+Math.sin(p.t*23+1))*jit,j:p.hop,rot,sy:(1+p.sq)*(1+p.beatK*.025*(1-S1))*(1+bsy),th:p.spin}}
 /* warm light inside her, where your finger is */
 function petLight(r,h,t,bx,by){if(pet.touch<.02)return;g.save();flamePath(0,0,r,h,t);g.clip();g.globalAlpha=E.a*pet.touch*.75;const w=r*1.9;g.drawImage(PWARM,PP.x-bx-w/2,PP.y-by-w/2,w,w);g.restore();g.globalAlpha=E.a}
 /* a ghost fingertip shows the slow stroke until you do it */
 function petGhost(x0,y0,r,t){const c=t%3.4,k=clamp(c/2.4,0,1),e=k*k*(3-2*k),a=Math.min(1,c/.4)*clamp((2.8-c)/.5,0,1),x=x0+Math.sin(e*3.1)*r*.34,y=y0-r*1.25+e*r*1.75;g.globalAlpha=a*.9;g.fillStyle='rgba(255,255,255,.34)';g.beginPath();g.arc(x,y,Math.max(7,r*.27),0,7);g.fill();g.lineWidth=r>50?2:1.5;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.globalAlpha=1}
-function petSky(now,dt,P,f){const p=pet,r=E.r*E.s,x=E.x+P.x*r,b=p.beatK*.4*(1-p.shown)+(p.breath-.5)*.4*p.shown;
+function petSky(now,dt,P,f){const p=pet,r=E.r*E.s,x=E.x+P.x*r,b=p.beatK*.4*(1-p.shown)+(p.breath-.5)*.5*p.shown;
  if(!p.touched&&!PP.on&&!p.end&&p.t>2.2)petGhost(f?f.cx:E.x,E.y,r,p.t-2.2);
  PHA.style.transform=`translate(${x.toFixed(1)}px,${(E.y-P.j*r).toFixed(1)}px) scale(${(r/100*(1+.12*p.shown)).toFixed(3)})`;PHA.style.opacity=Math.min(1,.8+b*.5).toFixed(2);PFL.style.transform=`translate(${x.toFixed(1)}px,${(E.y+r*.92).toFixed(1)}px) scale(${(r/100).toFixed(3)})`;PFL.style.opacity=Math.min(1,(.8+b*.5)/(1+P.j*.6)).toFixed(2);
- if(PCV.width!==VW||PCV.height!==VH){PCV.width=VW;PCV.height=VH}const G=g;g=pg;g.clearRect(0,0,VW,VH);
+ if(PCV.width!==VW||PCV.height!==VH){PCV.width=VW;PCV.height=VH}const G=g;if(p.act>.02&&f&&p.bf.w==='in')breathAir(f.cx,f.cy+f.r*.43,f.r,p.act);g=pg;g.clearRect(0,0,VW,VH);if(p.act>.02&&f&&p.bf.w==='out')breathAir(f.cx,f.cy+f.r*.43,f.r,p.act);
  const F=p.flies,want=Math.round(p.shown*p.shown*(VW>800?26:16));if(F.length<want)F.push({x:Math.random()*VW,y:VH*(.42+Math.random()*.42),p:Math.random()*6.3,s:.5+Math.random()*.8,a:0,v:.4+Math.random()*.6});if(F.length>want)F.pop();
  g.globalCompositeOperation='lighter';F.forEach((q,i)=>{q.a=Math.min(1,q.a+dt*.5);const a=q.a*Math.pow(Math.max(0,Math.sin(p.t*q.v+q.p)),2),w=26*q.s;if(a>.02){g.globalAlpha=a;g.drawImage(PFLY,q.x+Math.sin(p.t*.31*q.v+q.p)*46-w/2,q.y+Math.sin(p.t*.47*q.v+i)*22-w/2,w,w)}});g.globalCompositeOperation='source-over';g.globalAlpha=1;
  drawSparks(dt,f);g=G}
