@@ -3993,11 +3993,11 @@ sec.addEventListener('click',e=>{
 /* hero: running track turns into a real path as you scroll */
 const hero=$('lbHero'),pimg=$('lbPathImg');let pLoaded=false;
 function loadPath(){if(pLoaded)return;pLoaded=true;pimg.src=loc('path');pimg.onerror=()=>pimg.remove()}
-let raf=0;
-function tick(){raf=0;const h=hero.offsetHeight-sec.clientHeight,p=Math.max(0,Math.min(1,sec.scrollTop/(h||1)));sec.style.setProperty('--p',p.toFixed(3));
- R.classList.toggle('hd-slow',!sec.hidden&&sec.scrollTop>h+40);
- R.classList.toggle('hd-slowhero',!sec.hidden&&sec.scrollTop<=h+40);
- const end=sec.querySelector('.lb-end');if(end&&!end.classList.contains('in')&&end.getBoundingClientRect().top<innerHeight*.85)end.classList.add('in')}
+let raf=0,hh=0,pw='';const stick=hero.querySelector('.lb-stick');addEventListener('resize',()=>{hh=0});
+function tick(){raf=0;const y=sec.scrollTop;if(!hh)hh=hero.offsetHeight-sec.clientHeight;const h=hh,p=Math.max(0,Math.min(1,y/(h||1)));if(pw!==(pw=p.toFixed(3)))stick.style.setProperty('--p',pw);
+ R.classList.toggle('hd-slow',!sec.hidden&&y>h+40);
+ R.classList.toggle('hd-slowhero',!sec.hidden&&y<=h+40);
+ const end=y>h&&sec.querySelector('.lb-end');if(end&&!end.classList.contains('in')&&end.getBoundingClientRect().top<innerHeight*.85)end.classList.add('in')}
 sec.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
 new MutationObserver(()=>{if(!sec.hidden){loadPath();tick()}else{R.classList.remove('hd-slow','hd-slowhero');stopSongs()}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
 if(!sec.hidden){loadPath();tick()}
@@ -7649,7 +7649,7 @@ function hits(s){const bx={l:s.x-s.r*1.7,r:s.x+s.r*1.7,t:s.y-s.r*3.8,b:s.y+s.r*1
  for(const el of document.querySelectorAll(CLEAR)){const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<.05)continue;
   if(r.left<bx.r&&r.right>bx.l&&r.top<bx.b&&r.bottom>bx.t)return true}return false}
 let seatCache=null,seatAt=0;
-function homeSeat(){if(!homeOpen())return null;const q=$('ldQ');if(!q)return null;const tr=textRect(q);if(!tr||tr.bottom<110||tr.top>VH*.6)return null;const rr=resting?.42:1;
+function homeSeat(){if(!homeOpen())return null;if(window.happyStone){const s=happyStone();if(s){const r=(lap()?30:25)*(resting?.6:1);return s.y<120||s.y>VH-30?null:{x:s.x,y:s.y-r*.92,r,k:'home'}}}const q=$('ldQ');if(!q)return null;const tr=textRect(q);if(!tr||tr.bottom<110||tr.top>VH*.6)return null;const rr=resting?.42:1;
  if(lap())return {x:Math.min(VW-50,tr.right+54),y:tr.top+(tr.bottom-tr.top)*.62,r:26*rr,k:'home'};
  return {x:Math.min(VW-38,Math.max(tr.right+36,VW-56)),y:tr.top+(tr.bottom-tr.top)*.6,r:21*rr,k:'home'}}
 const BAND='.top .logo,.sclk,#sndMp,.fl-btn.m,.top .fl-btn,.hnv-vibe';let bandAt=0,bandX=0;
@@ -8724,6 +8724,11 @@ html.phn-doc body .fl-btn.m::before{content:"";position:absolute;inset:-4px 0}
 .lb-body{overflow-x:clip}
 @media(max-width:379px){#flHero .fl-hero{background-size:auto 74%!important}}
 
+/* 15. Not behind scrolled in steps: the lanes, sky and leaf shade were redrawn on every scroll step. They are now ready-made layers that only move and fade */
+.lb-stick{contain:layout paint style}
+.lb-stick::before,.lb-track,.lb-path,.lb-path img,.lb-a,.lb-b,.vsp-sh{will-change:transform,opacity;backface-visibility:hidden}
+.lb-leaf{mix-blend-mode:normal!important;filter:none!important;opacity:.22!important;will-change:transform}
+
 /* A. Not behind: the words stand on the horizon, the lanes run out from under them and widen as they come closer */
 #slow{--vsp-h:58%}
 .lb-stick::before{background:linear-gradient(180deg,#D8603F 0%,#EE8A5E calc(var(--vsp-h) - 34%),#F8AE7D calc(var(--vsp-h) - 14%),#FFD9A8 var(--vsp-h),#CF5C3B var(--vsp-h),#B84930 100%)}
@@ -8941,6 +8946,315 @@ window.happyFeel={change};
 })();
 </script>
 <!-- FEL END -->
+<!-- WLD START: Small worlds (21 Dec 2026, Opus 5.6): every place in Happy is one small real 3D scene in the same light. Home stands at a lake that follows your real time of day, Ember sits on the stone. Pictures and loops: happy/img/worlds/. Source: happy-web/extras/worlds/ (kit.py + scenes.py render, wld.html, splice.py). Prefix: wld-. -->
+<style id="wldCss">
+/* ---------- Home: the lake ---------- */
+#ld .ld-in{position:relative}
+#ld .ld-in>*{order:5}
+#ld #ftuEnv,#ld #ftuOwn,#ld #tntCard,#ld #ldQ{order:0}
+#ld #wldLake{order:1}#ld #flHero{order:2}#ld #ldDoors{order:3}#ld #ldGrid{order:4}
+.wld-sky{position:absolute;top:0;left:0;right:0;height:var(--wh,640px);overflow:hidden;pointer-events:none;background:linear-gradient(var(--ws),var(--ws)) 0 0/100% calc(100% - 3px) no-repeat;contain:strict}
+.wld-sky i{position:absolute;left:0;right:0;bottom:var(--wb,48px);aspect-ratio:var(--wa,1200/1100);background:var(--wi) center bottom/100% 100% no-repeat;-webkit-mask:linear-gradient(180deg,transparent 0,#000 22%);mask:linear-gradient(180deg,transparent 0,#000 22%)}
+.wld-sky b{position:absolute;left:0;right:0;bottom:3px;height:calc(var(--wb,48px) + 74px);background:linear-gradient(180deg,transparent,var(--ww) 88px)}
+.wld-sky::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:27px;border-radius:26px 26px 0 0;background:var(--pg,#FCFBF8)}
+#ld.wld .ld-in{z-index:1}
+#ld.wld{--wt:#fff}
+#ld.wld[data-tod=day]{--wt:#0E2C46}
+#ld.wld #ldQ{color:var(--wt)!important;margin-top:26px!important}
+#ld.wld #ldQ #ldHi{color:inherit!important;opacity:.86}
+#ld.wld #wldLake{height:var(--wl,196px);flex:none}
+html #ld.wld #flHero{margin:0!important;position:relative}
+html #ld.wld #flHero .fl-hero{background:none!important;height:62px!important;border-radius:20px!important;color:#fff!important;overflow:visible!important}
+html #ld.wld #flHero .fl-hero-t{left:2px!important;max-width:64%!important;top:50%;gap:1px!important}
+html #ld.wld #flHero .fl-hero-t .hnv-ey{color:#fff!important;opacity:.8!important;font-size:12.5px;letter-spacing:0;text-transform:none!important;font-weight:600;margin:0;order:2}
+html #ld.wld #flHero .fl-hero-t b{font-size:22px!important}html #ld.wld #flHero .fl-hero-t{text-shadow:0 1px 10px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4)}
+html #ld.wld #flHero .fl-hero-t span{display:none!important}
+html #ld.wld #flHero .fl-hero-go{right:0!important;bottom:auto!important;top:50%;transform:translateY(-50%);height:44px!important;padding:0 20px!important;border-radius:22px!important;background:#FFC24A!important;color:#2A1606!important;font-size:15px!important;box-shadow:0 8px 28px -8px rgba(255,170,60,.7)}
+html #ld.wld #ldDoors{margin-top:30px!important;border:0!important;box-shadow:none!important}
+html #ld.wld #ldDoors::before,html #ld.wld #ldDoors::after{display:none!important}
+#ld.wld #ldGrid{margin-top:14px!important}
+@media(max-width:760px){html #ld.wld #flHero .fl-hero-go{width:52px;height:52px!important;padding:0!important;border-radius:50%!important;font-size:0!important;justify-content:center}
+html #ld.wld #flHero .fl-hero-go::before{content:"";width:0;height:0;margin-left:4px;border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#2A1606}html #ld.wld #flHero .fl-hero-go svg{display:none}}
+/* the picture runs up behind the menu; the menu turns solid again as soon as you scroll */
+header.top,header.top .tabs{transition:background-color .35s,transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s!important}
+html.wld-clear header.top,html.wld-clear.wld-tt header.top .tabs{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+html.wld-clear header.top::before,html.wld-clear header.top::after{opacity:0!important}
+html.wld-clear #feedfix .ffnav button i{background:#fff!important}
+html.wld-clear header.top .logo{color:var(--ct,#fff)!important}
+html.wld-clear header.top .logo i{border-bottom-color:var(--ct,#fff)!important}
+html.wld-clear.wld-tt header.top .tabs button{color:var(--ct,#fff)!important;opacity:.82}
+html.wld-clear.wld-tt header.top .tabs button:is([aria-selected=true],.on,[aria-current]){opacity:1}
+html.wld-clear :is(#ld,main,section)::before{opacity:0!important}
+html.wld-clear.wld-tt header.top .tabs button:is([aria-selected=true],.on,[aria-current]){color:var(--ct,#fff)!important}
+html.ld-open.wld-clear.wld-tt header.top .tabs #t-home{color:var(--ct,#fff)!important}
+html.wld-clear.wld-tt header.top .tabs button{opacity:.86!important;text-shadow:0 1px 10px rgba(0,0,0,.28)}
+html.wld-clear header.top .logo{text-shadow:0 1px 12px rgba(0,0,0,.22)}
+html.wld-clear.wld-lt{--ct:#13243A}html.wld-clear.wld-lt header.top :is(.logo,.tabs button,.fl-btn){text-shadow:none}
+/* section switch: one piece of glass over the picture */
+html.wld-clear #spRow.sp-row{background:rgba(255,255,255,.2)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 10px 30px -14px rgba(0,0,0,.4)!important;border-color:transparent!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+html.wld-clear #spRow.sp-row button:not([aria-selected=true]):not(.on):not([aria-current=true]):not([aria-pressed=true]){color:#fff!important}
+@media(min-width:1001px){html.wld-clear #spRow.sp-row{background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.wld-clear #spRow.sp-row button,html.wld-clear #spRow.sp-row button:not([aria-selected=true]):not(.on):not([aria-current=true]):not([aria-pressed=true]){color:var(--ct,#fff)!important;opacity:.8}html.wld-clear #spRow.sp-row button[aria-current=true]{opacity:1;font-weight:750}}
+/* two small glass cards share one row */
+#ld.wld #ftuEnv,#ld.wld #tntCard{order:-1}
+#ld.wld #tntCard.ftu-mini{background:rgba(22,18,44,.56)!important;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 14px 34px -18px rgba(20,16,50,.55)!important}
+#ld.wld #tntCard.ftu-mini .tnt-in{background:none!important}
+@media(max-width:760px){
+ html #ld.wld.wld-two #ftuEnv{width:calc(50% - 5px)!important;height:78px;margin:0 auto 0 0!important;padding:0 9px!important;gap:9px!important;border-radius:20px!important;box-sizing:border-box}
+ html #ld.wld.wld-two #tntCard.ftu-mini{width:calc(50% - 5px)!important;height:78px;margin:-78px 0 0 auto!important;border-radius:20px!important}
+ html #ld.wld.wld-two #tntCard.ftu-mini .tnt-in{height:78px;box-sizing:border-box;align-items:center;grid-template-columns:36px minmax(0,1fr)!important;gap:0 10px!important;padding:0 10px!important}
+ html #ld.wld.wld-two #tntCard.ftu-mini .tnt-pv{width:36px!important}
+ html #ld.wld.wld-two #ftuEnv :is(.ftu-go,.ftu-s){display:none!important}
+ html #ld.wld.wld-two #ftuEnv .ftu-art{width:42px;height:31px}html #ld.wld.wld-two #ftuEnv .ftu-pc{height:26px}html #ld.wld.wld-two #ftuEnv .ftu-seal{width:12px;height:12px;margin:-7px 0 0 -6px}
+ html #ld.wld.wld-two #ftuEnv .ftu-k{font-size:9.5px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:clip}html #ld.wld.wld-two #ftuEnv .ftu-t{font-size:15px;line-height:1.15}
+ html #ld.wld.wld-two #tntCard.ftu-mini .tnt-k{font-size:10.5px!important;letter-spacing:.06em!important}
+ html #ld.wld.wld-two #tntCard.ftu-mini .tnt-in::after,html #ld.wld.wld-two #tntCard.ftu-mini .tnt-m{display:none!important}
+ html #ld.wld.wld-two #tntCard.ftu-mini .tnt-t{font-size:15px!important;line-height:1.15;white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+/* strips in the sky */
+#ld.wld #ftuEnv{background:rgba(255,250,242,.8)!important;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 14px 34px -18px rgba(20,16,50,.55)!important}
+/* ---------- Home: tiles are the places ---------- */
+html #ld .ld-grid .ld-t.wld-t{background:var(--wc)!important;border-radius:22px!important}
+html #ld .ld-grid .ld-t.wld-t .pv-s{display:none!important}
+.wld-p{position:absolute;inset:0;z-index:0;background:var(--wp) center/cover no-repeat;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.wld-p video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.wld-p video.on{opacity:1}
+html #ld .ld-grid .ld-t.wld-t::after{background:linear-gradient(180deg,transparent 42%,color-mix(in srgb,var(--wc) 72%,transparent) 74%,color-mix(in srgb,var(--wc) 94%,transparent) 100%)!important}
+@media(hover:hover){.ld-t.wld-t:hover .wld-p{transform:scale(1.045)}}
+html #ld .ld-grid .ld-t.wld-t b{font-size:21px!important;left:15px;right:12px;bottom:31px;line-height:1.02!important}
+html #ld .ld-grid .ld-t.wld-t small{left:15px;bottom:12px;font-size:13.5px!important;opacity:.92!important}
+@media(max-width:760px){
+ html #ld .ld-grid.wld-g{grid-auto-rows:auto!important;gap:10px!important}
+ .wld-p{inset:-9% 0 9% 0;-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent)}.ld-grid.n5 .ld-t:first-child .wld-p{inset:0;-webkit-mask:none;mask:none}
+ html #ld .ld-grid.wld-g .ld-t.wld-t{aspect-ratio:1/1.02;grid-column:auto!important}
+ html #ld .ld-grid.wld-g.n5 .ld-t.wld-t:first-child{grid-column:span 2!important;aspect-ratio:2.05/1}
+}
+@media(min-width:761px){
+ html #ld .ld-grid.wld-g,html #ld .ld-grid.wld-g.n5{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:16px!important}
+ html #ld .ld-grid.wld-g .ld-t.wld-t,html #ld .ld-grid.wld-g:not(.n5) .ld-t.wld-t:nth-child(2),html #ld .ld-grid.wld-g .ld-t.wld-t:first-child{grid-row:auto!important;grid-column:auto!important;aspect-ratio:var(--ar,1.42/1);border-radius:26px!important}
+ html #ld .ld-grid .ld-t.wld-t b,html #ld .ld-grid .ld-t.wld-t:first-child b{font-size:30px!important;left:22px;bottom:44px}
+ html #ld .ld-grid .ld-t.wld-t small{left:22px;bottom:20px;font-size:15.5px!important}
+ .wld-sky i{aspect-ratio:var(--wa,1800/637);-webkit-mask:linear-gradient(180deg,transparent 13%,#000 34%);mask:linear-gradient(180deg,transparent 13%,#000 34%)}
+}
+@media(max-width:360px){html #ld.wld.wld-two #ftuEnv .ftu-k{display:none!important}html #ld.wld.wld-two #ftuEnv .ftu-t{font-size:14px}}
+@media(min-width:1001px){#ld .ld-grid.wld-g{--ar:1.9/1}html #ld.wld #ldDoors{margin-top:24px!important}}
+@media(min-width:900px){
+ #ld.wld .ld-in{padding-top:92px!important}
+ #ld.wld #ftuEnv{margin-bottom:12px!important}
+ html #ld.wld.wld-two #ftuEnv{width:440px!important;height:88px;margin:0 calc(50% + 8px) 0 auto!important}
+ html #ld.wld.wld-two #tntCard.ftu-mini .tnt-in{height:88px;box-sizing:border-box;align-items:center}
+ html #ld.wld.wld-two #tntCard.ftu-mini{width:440px!important;max-width:440px!important;height:88px;margin:-88px auto 0 calc(50% + 8px)!important}
+ #ld.wld #ldQ{margin-top:26px!important;font-size:52px!important;max-width:none!important;width:auto!important}
+ #ld.wld #ldQ #ldHi{display:block;font-size:19px!important;font-weight:600!important;letter-spacing:-.01em!important;margin-bottom:6px;opacity:1}
+ html #ld.wld #flHero .fl-hero-t b{font-size:28px!important}
+ html #ld.wld #flHero .fl-hero{height:72px!important}
+}
+@media(prefers-reduced-motion:reduce){.wld-p,.wld-p video{transition:none}}
+/* ---------- every page opens with its place ---------- */
+.wld-pg{isolation:isolate}
+.wld-hh{position:absolute;top:0;left:0;right:0;height:var(--hh,520px);z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(var(--hc),var(--hc)) 0 0/100% calc(100% - 3px) no-repeat}
+.wld-hh i{position:absolute;left:0;right:0;top:var(--ht,0);height:var(--hp);background:var(--hi) var(--hx,50%) 50%/cover no-repeat;-webkit-mask:linear-gradient(180deg,#000 72%,transparent);mask:linear-gradient(180deg,#000 72%,transparent)}
+.wld-hh i video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.wld-hh i video.on{opacity:1}
+@media(min-width:600px){.wld-hh i video{display:none}}
+.wld-hh b{position:absolute;inset:auto 0 3px 0;height:47%;background:linear-gradient(180deg,transparent,var(--hc) 86%)}
+.wld-hh::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:27px;border-radius:26px 26px 0 0;background:var(--pg)}
+@media(min-width:900px){.wld-hh[data-w=simple] i{background-size:113%!important;background-position:0 38%!important}.wld-sky b{height:calc(var(--wb,48px) + 128px)}.wld-hh b{height:26%}html.wld-clear header.top .fl-btn{color:var(--ct,#fff)!important}}
+.wld-o{display:block;background:var(--oi) center/contain no-repeat;pointer-events:none}
+/* titles sit in the picture */
+.wld-pg .wld-ti{color:#fff!important}
+#onestep .wld-ti,#onestep .wld-ti *{color:#2B1405!important}
+@media(max-width:899px){
+ #movies.wld-pg #wQ1>h2,#read.wld-pg .bk-hd>h2,#habits.wld-pg #hbStep1>h2{margin-top:176px!important}
+ #onestep.wld-pg .ost h2{margin-top:192px!important}
+ #simple.wld-pg .m4-bar{padding-top:262px!important;padding-bottom:40px!important}
+ #feedfix .ch.c1 .kn h2{margin-top:186px!important}
+}
+@media(min-width:900px){
+ #movies.wld-pg #wQ1>h2,#read.wld-pg .bk-hd>h2,#habits.wld-pg #hbStep1>h2,#habits.wld-pg #hbStep1>.hb-lead{text-align:left!important;margin-left:0!important;justify-self:start!important;max-width:620px!important}
+ #movies.wld-pg #wLuck,#read.wld-pg #bkTime{justify-self:start!important;margin-left:0!important}
+ #movies.wld-pg #wQ1>h2{margin-top:56px!important}#read.wld-pg .bk-hd>h2{margin-top:24px!important}#habits.wld-pg #hbStep1>h2{margin-top:70px!important}
+ #simple.wld-pg .m4-bar{padding-top:200px!important;padding-bottom:96px!important}
+ #simple.wld-pg .m4-h{font-size:64px!important}
+}
+/* room between the picture and what follows */
+#movies.wld-pg #wTime{margin-top:44px!important}
+#read.wld-pg #bkShelf{margin-top:42px!important}
+#feedfix .ch.c1 .kn>b{margin-top:52px!important}
+#onestep.wld-pg .lad{margin-top:52px!important}
+#habits.wld-pg #hbPicks{margin-top:62px!important}
+@media(min-width:900px){#feedfix .ch.c1 .kn>b{margin-top:0!important}#onestep.wld-pg .lad{margin-top:16px!important}#onestep.wld-pg .lad>button,#onestep.wld-pg .lad>summary,#onestep.wld-pg .lad>*{color:#2B1405}#habits.wld-pg #hbPicks{margin-top:44px!important}#onestep.wld-pg .proof{margin-top:20px}}
+/* Make it simple: a thing you can picture, not a chart */
+#simple .m4-p .m2-draw{display:none!important}
+.m4-p .wld-o{position:absolute;z-index:0;right:-2px;bottom:-6px;width:136px;height:136px;transition:transform .6s cubic-bezier(.2,1.2,.3,1)}
+.m2 .m4-p .m4-q{max-width:64%}.m2 .m4-p .m4-sp{max-width:56%}
+.m4-p.m4-all .m4-q,.m4-p.m4-all .m4-sp{max-width:none}
+#simple.wld-pg .m4-bar .m2-lab{display:none}
+#simple.wld-pg .m4-sb{color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+@media(max-width:899px){#simple .m4-sh>.m4-p{border-radius:0}#simple .m4-sh{border-radius:26px 26px 0 0;overflow:hidden;margin-top:-26px;position:relative}}
+@media(min-width:900px){
+ #simple .m4-sh{padding:0 max(20px,3vw);gap:12px;margin-top:-58px;position:relative}
+ #simple .m4-sh>.m4-p{border-radius:24px!important}
+ .m2 .m4-p .m4-q,.m2 .m4-p .m4-sp{max-width:none}
+ .m4-p .wld-o{right:auto;left:50%;bottom:3%;width:min(118%,300px);height:auto;aspect-ratio:1;transform:translateX(-50%)}
+ .m4-p:hover .wld-o,.m4-p.act .wld-o{transform:translateX(-50%) scale(1.09) translateY(-8px)}
+}
+/* Fix your feed: real things for each step */
+#feedfix .kn .uix-sk{display:none!important}
+#feedfix .kn>.wld-o{width:170px;height:170px;margin:0 0 4px -18px}
+#feedfix .ch.c1 .kn>.wld-o{display:none}
+@media(min-width:900px){#feedfix .kn>.wld-o{width:250px;height:250px;margin:0 0 0 -28px}
+ #feedfix .ch.c1 .kn>.wld-bed{display:block;width:100%;height:225px;margin:18px 0 24px;border-radius:26px;background-size:cover;background-position:50% 46%}}
+@media(max-width:899px){#feedfix .ch.c1 .kn>.wld-bed{display:none}}
+/* One step: the hold button is the ball from the stairs */
+#onestep .uix-hero{display:none!important}
+#onestep .hold:not(:disabled){background:url(img/worlds/o-redball.webp) center/118% no-repeat!important;color:#fff!important;box-shadow:0 26px 36px -18px rgba(0,0,0,.55)}
+#onestep .hold small{opacity:.95}
+@media(min-width:900px){
+ #onestep .ost{grid-template-columns:minmax(0,560px)!important;min-height:0!important;gap:26px!important;align-content:start!important;padding-top:44px!important}
+ #onestep .ost h2{font-size:68px!important;white-space:nowrap}
+ #onestep .holdw{justify-items:start!important;text-align:left!important}
+ #onestep .hold{width:190px!important;font-size:20px!important}
+}
+/* Habits: the three choices are the three places */
+#habits .hb-pick{border-radius:24px!important}
+#habits .hb-pick em{display:none!important}
+#habits .hb-pick[data-l=move]::before{background-image:url(img/worlds/slow.webp)!important}
+#habits .hb-pick[data-l=sleep]::before{background-image:url(img/worlds/feedfix.webp)!important;background-position:50% 30%!important}
+#habits .hb-pick[data-l=read]::before{background-image:url(img/worlds/read.webp)!important}
+@media(max-width:899px){#habits .hb-pick{min-height:168px!important}}
+/* Not behind: the running track becomes a path */
+#lbHero .lb-leaf{display:none!important}
+#lbPathImg{content:url(img/worlds/path-p.webp);object-fit:cover!important;object-position:50% 100%!important;filter:none!important}
+@media(orientation:landscape){#lbPathImg{content:url(img/worlds/path-l.webp);object-position:50% 60%!important}}
+/* Feed: your mood is the weather, topics are things */
+.mood .scale button[data-mood]{display:flex!important;flex-direction:column;align-items:center;gap:0;width:66px;min-width:0;padding:6px 2px 9px!important;border-radius:20px!important;font-size:13.5px!important}
+.mood .scale button[data-mood]::before{content:"";width:50px;height:50px;background:var(--wm) center/contain no-repeat}
+.mood .scale button[data-v="1"]{--wm:url(img/worlds/o-mood1.webp)}.mood .scale button[data-v="2"]{--wm:url(img/worlds/o-mood2.webp)}.mood .scale button[data-v="3"]{--wm:url(img/worlds/o-mood3.webp)}.mood .scale button[data-v="4"]{--wm:url(img/worlds/o-mood4.webp)}.mood .scale button[data-v="5"]{--wm:url(img/worlds/o-mood5.webp)}
+@media(max-width:380px){.mood .scale:has([data-mood]){flex-wrap:nowrap!important;gap:4px!important}.mood .scale button[data-mood]{width:auto;flex:1 1 0;min-width:52px!important}.mood .scale button[data-mood]::before{width:42px;height:42px}}
+@media(min-width:900px){.mood .scale button[data-mood]{width:92px;padding:10px 4px 12px!important;font-size:15px!important}.mood .scale button[data-mood]::before{width:68px;height:68px}}
+.chips2 button[data-lift]{padding-left:6px!important;gap:4px!important}
+.chips2 button[data-lift]::before{content:"";flex:none;width:40px;height:40px;margin:-4px 0;background:var(--wm) center/150% no-repeat}
+/* Where next: small windows into each place */
+html.phn-doc .phn-act>.phn-next button{padding:8px 16px 8px 8px!important;border-radius:20px!important;min-height:80px}
+html.phn-doc .phn-act>.phn-next .phn-ic{display:none!important}
+html.phn-doc .phn-act>.phn-next button::before{content:"";flex:none;width:64px;height:64px;border-radius:14px;background:var(--wn) center/cover no-repeat}
+/* tablet: the wide picture, with the words beside it */
+@media(min-width:600px) and (max-width:899px){
+ .wld-pg:not(#simple) .wld-ti:is(h2){max-width:400px!important;font-size:44px!important}
+ #movies.wld-pg #wQ1>h2,#read.wld-pg .bk-hd>h2,#habits.wld-pg #hbStep1>h2{margin-top:70px!important}
+ #onestep.wld-pg .ost h2{margin-top:70px!important}
+ #onestep.wld-pg #osRung{max-width:420px}
+ #feedfix .ch.c1 .kn h2{margin-top:150px!important}
+ #habits.wld-pg #hbStep1>.hb-lead{max-width:330px}
+ #simple.wld-pg .m4-bar{padding-top:210px!important}
+ #simple.wld-pg .m4-h{font-size:44px!important}
+ #habits .hb-pick{min-height:210px!important}
+ #spRow.sp-row{padding:4px!important;border-radius:16px!important;background:rgba(22,20,32,.62)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ #spRow.sp-row button{color:#fff!important;text-shadow:none!important}
+ html #spRow.sp-row button[aria-current=true]{background:#F6F1E4!important;color:#17171B!important;border-radius:12px!important}html #spRow.sp-row button[aria-current=true]::after{display:none!important}
+}
+@media(min-width:900px){
+ #read.wld-pg .bk-time button{border-radius:18px!important}
+ /* the music pill was covering words on most pages: a round button now, the words come back on hover */
+ html .snd-mp.mini .snd-pp{padding:0 14px!important;gap:0!important}
+ html .snd-mp.mini .snd-pp span{max-width:0;overflow:hidden;opacity:0;white-space:nowrap;transition:max-width .35s cubic-bezier(.2,.8,.2,1),opacity .2s,margin .35s;margin:0}
+ html .snd-mp.mini:is(:hover,:focus-within) .snd-pp span{max-width:110px;opacity:1;margin-left:8px}
+}
+#read .bk-time button{border-radius:16px!important}
+html:is(.mb-day,.mb-night):not(.mb-feed) #sndMp{display:none!important}
+/* Kept, still empty */
+.kep-empty{font-style:normal!important;text-align:center;padding:0 24px 18px!important}
+.kep-empty::before{content:"";display:block;width:150px;height:150px;margin:0 auto 2px;background:url(img/worlds/o-heart.webp) center/contain no-repeat}
+/* Kept and Smile jar rows */
+.kep-row .st .h.wld-r{background:none!important;width:58px!important;height:58px!important;overflow:visible!important}
+.kep-row .st .h.wld-r svg{display:none!important}
+.kep-row .st .h.wld-r .wld-o{width:100%;height:100%;background:var(--oi) center/contain no-repeat!important;box-shadow:none!important;border-radius:0!important}
+@media(prefers-reduced-motion:reduce){.m4-p .wld-o{transition:none}}
+</style>
+<script id="wldJs">
+(()=>{
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,D='img/worlds/';
+const ld=$('ld'),q=$('ldQ');if(!ld||!q)return;const inn=ld.querySelector('.ld-in');
+/* ---------- the lake ---------- */
+const TOD={dawn:['#A9B0C8','#39421C'],day:['#86B2DA','#2F4A1C'],dusk:['#A583B2','#33300F'],night:['#0A3D83','#141F17']};
+const tod=()=>{const h=new Date().getHours();return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<21?'dusk':'night'};
+const wide=()=>innerWidth>760;
+/* where the big stone is inside each picture (share of width, share of height) */
+const STONE={p:[.683,.757],w:[.7328,.7345]};
+const sky=document.createElement('div');sky.className='wld-sky';sky.setAttribute('aria-hidden','true');sky.innerHTML='<i></i><b></b>';ld.prepend(sky);
+const lake=document.createElement('div');lake.id='wldLake';lake.setAttribute('aria-hidden','true');q.after(lake);
+ld.classList.add('wld');let last='';
+function paint(){const t=tod(),w=wide(),k=t+w;if(k===last)return;last=k;ld.dataset.tod=t;const c=TOD[t],s=sky.style;
+ s.setProperty('--ws',c[0]);s.setProperty('--ww',c[1]);s.setProperty('--wa',w?'1800/637':'1200/1100');s.setProperty('--wi',`url(${D}lake-${t}${w?'-w':''}.webp)`)}
+function size(){sky.style.setProperty('--pg',getComputedStyle(ld).backgroundColor);const fl=$('flHero');{const t=$('tntCard'),e=$('ftuEnv');ld.classList.toggle('wld-two',!!(t&&e&&t.classList.contains('ftu-mini')&&t.offsetHeight&&e.offsetHeight&&(innerWidth>1000||innerWidth<=760)))}if(!fl||!ld.offsetParent&&getComputedStyle(ld).position!=='fixed')return;
+ const W=ld.clientWidth,w=wide(),ph=W*(w?.354:.9167);
+ /* the hills start right under the question */
+ const top=w?.34:.225,over=w?(innerWidth>1000?96:78):82;/* short on purpose: the answers must be readable on the first screen */lake.style.height=Math.max(120,Math.round(ph*(1-top)-over+8))+'px';
+ sky.style.top=-ld.clientTop+'px';const a=sky.getBoundingClientRect().top,b=fl.getBoundingClientRect().bottom;
+ const H=Math.round(b-a+34);sky.style.setProperty('--wh',H+'px');sky.style.setProperty('--wb',(34+fl.offsetHeight-over)+'px')}
+paint();size();
+/* clear menu over a picture */
+{const R=document.documentElement;const clear=()=>{const home=R.classList.contains('ld-open'),fx=getComputedStyle(ld).position==='fixed',y=home?(fx?ld.scrollTop:scrollY):scrollY;let on=y<20,dark=0;
+ if(home)dark=ld.dataset.tod==='day';else{const h=[...document.querySelectorAll('.wld-hh')].find(e=>e.offsetHeight&&e.getBoundingClientRect().bottom>150);on=on&&!!h;dark=h&&h.dataset.w==='onestep'}
+ R.classList.toggle('wld-clear',!!on);{const t=document.querySelector('header.top .tabs');R.classList.toggle('wld-tt',!!t&&t.getBoundingClientRect().top<150)}/* iPad keeps its tabs at the bottom: those stay solid */R.classList.toggle('wld-lt',!!(on&&dark))};
+ let k=0;const ask=()=>{if(!k)k=requestAnimationFrame(()=>{k=0;clear()})};addEventListener('scroll',ask,{passive:true,capture:true});addEventListener('resize',ask);new MutationObserver(ask).observe(R,{attributes:true,attributeFilter:['class']});window.wldClear=ask;ask();setTimeout(ask,900)}
+const ro=new ResizeObserver(()=>{paint();size()});ro.observe(ld);inn&&[...inn.children].forEach(c=>c.id!=='wldLake'&&['ftuEnv','tntCard','ldQ','flHero'].includes(c.id)&&ro.observe(c));
+new MutationObserver(()=>{['ftuEnv','ftuOwn','tntCard'].forEach(i=>{const e=$(i);if(e&&!e.dataset.wro){e.dataset.wro=1;ro.observe(e)}});size()}).observe(inn,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint();size()}});setInterval(paint,60000);
+/* Ember stands on the lit stone (the Ember script asks for the seat) */
+window.happyStone=()=>{const r=sky.firstChild.getBoundingClientRect();if(!r.width)return null;const s=wide()?STONE.w:STONE.p;
+ return{x:r.left+r.width*s[0],y:r.top+r.height*s[1],w:r.width}};
+/* ---------- tiles ---------- */
+const C={news:'#6B3A22',simple:'#123F7A',calm:'#1D2F55',slow:'#1F4A33',feedfix:'#141A3A',habits:'#2C3F2A',onestep:'#7A3F12',shake:'#4A1147',movies:'#5A1F1A',read:'#4A2A18',sunrise:'#6E3A5A'};
+const LOOP=new Set([]);
+const g=$('ldGrid');
+function dress(){if(!g)return;g.classList.add('wld-g');g.querySelectorAll('.ld-t[data-go]').forEach(t=>{const n=t.dataset.go;if(!C[n]||t.querySelector('.wld-p'))return;t.classList.add('wld-t');t.style.setProperty('--wc',C[n]);
+ const d=document.createElement('div');d.className='wld-p';d.setAttribute('aria-hidden','true');d.style.setProperty('--wp',`url(${D}${n}.webp)`);t.prepend(d)})}
+if(g){dress();new MutationObserver(dress).observe(g,{childList:true})}
+/* loops: short silent films, loaded only when a picture is on screen. One tile moves at a time so Home stays calm. */
+const save=navigator.connection&&navigator.connection.saveData;
+function film(box,n){if(RM||save||!LOOP.has(n)||!box)return null;let v=box.querySelector('video');if(!v){v=document.createElement('video');v.muted=v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';v.disableRemotePlayback=true;v.src=D+n+'.mp4';v.addEventListener('playing',()=>v.classList.add('on'));box.append(v)}
+ const p=v.play();p&&p.catch(()=>{});return v}
+const halt=v=>{if(v){v.pause()}};
+if(g){let k=0,tm=0,cur=null,seen=false;const turn=()=>{const T=[...g.querySelectorAll('.wld-t')].filter(t=>LOOP.has(t.dataset.go));if(!T.length)return;const V=T.filter(t=>{const r=t.getBoundingClientRect();return r.top>40&&r.bottom<innerHeight+40});const L=V.length?V:T;const t=L[k++%L.length];halt(cur);cur=film(t.querySelector('.wld-p'),t.dataset.go)};
+ const run=on=>{clearInterval(tm);tm=0;if(on){turn();tm=setInterval(turn,4000)}else{halt(cur);cur=null}};
+ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;run(seen&&!document.hidden)}).observe(g);document.addEventListener('visibilitychange',()=>run(seen&&!document.hidden));
+ if(matchMedia('(hover:hover)').matches)g.addEventListener('pointerover',e=>{const t=e.target.closest('.wld-t');if(t){clearInterval(tm);tm=setInterval(turn,4000);if(cur&&t.contains(cur))return;halt(cur);cur=film(t.querySelector('.wld-p'),t.dataset.go)}})}
+/* ---------- every page opens with its place ---------- */
+const ob=(n,c)=>{const e=document.createElement('i');e.className='wld-o'+(c?' '+c:'');e.setAttribute('aria-hidden','true');e.style.setProperty('--oi',`url(${D}o-${n}.webp)`);return e};
+/* id: [picture colour at the bottom edge, page colour, title parts, last part inside the picture, where it lives, x on wide] */
+const P={simple:['#0B3F92','#FAF3E6','.m4-h,.m4-sb','#m4Bar','',78],feedfix:['#231F66','#12131A','.c1 .kn>h2','.c1 .kn>h2','.ch.c1',50],movies:['#0A1550','#12131A','#wQ1>h2','#wLuck','',80],read:['#0E4A3C','#12131A','.bk-hd>h2','#bkTime','',80],onestep:['#D97F22','#22263F','.ost h2,#osRung,#osWhen','#osWhen','',80],habits:['#5B3BA6','#11142A','#hbStep1>h2,#hbStep1>.hb-lead','#hbStep1>.hb-lead','',80]};
+const done=[];
+Object.entries(P).forEach(([id,[c,pg,ti,last,host,x]])=>{const s=$(id);if(!s)return;const h=host?s.querySelector(host):s;if(!h)return;s.classList.add('wld-pg');h.classList.add('wld-pg');
+ const e=document.createElement('div');e.className='wld-hh';e.dataset.w=id;e.setAttribute('aria-hidden','true');e.innerHTML='<i></i><b></b>';e.style.setProperty('--hc',c);e.style.setProperty('--pg',pg);h.prepend(e);
+ const fit=()=>{if(!h.offsetHeight)return;const w=innerWidth>=900;if(w&&host){e.style.display='none';return}e.style.display='';s.querySelectorAll(ti).forEach(t=>t.classList.add('wld-ti'));
+  const l=id==='onestep'?(w?s.querySelector('.holdw'):$('osWhen').offsetHeight?$('osWhen'):$('osRung')):s.querySelector(last);if(!l||!l.offsetHeight){e.style.display='none';return}const W=h.clientWidth,md=!w&&W>=600,top=0,ph=w?Math.round(W*.38):md?Math.round(W*.5):Math.round(W*1.2);
+  e.style.top='0';const off=Math.round(e.getBoundingClientRect().top+scrollY);e.style.top=off>0&&off<190?-off+'px':'0';
+  const lb=l.getBoundingClientRect().bottom-e.getBoundingClientRect().top;const H=Math.round(w?lb+({simple:0,habits:130}[id]??66):lb+(id==='simple'?0:44));const q=e.style;
+  if(e.dataset.h!==H+'|'+W){e.dataset.h=H+'|'+W;q.setProperty('--hh',H+'px');q.setProperty('--ht',top+'px');q.setProperty('--hp',(w||md?Math.max(ph,H-top):ph)+'px');q.setProperty('--hx',w?x+'%':md?'84%':'50%');q.setProperty('--hi',`url(${D}${id}${w||md?'-w':'-p'}.webp)`)}};
+ const tint=()=>{const c=getComputedStyle(h).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)')e.style.setProperty('--pg',c)};
+ const r=new ResizeObserver(()=>{fit();tint()});r.observe(s);{const o=new MutationObserver(()=>{[0,150,350,700,1100].forEach(t=>setTimeout(()=>{tint();fit();wldClear()},t))});o.observe(s,{attributes:true,attributeFilter:['class']});id==='onestep'&&[document.body,document.documentElement].forEach(x=>o.observe(x,{attributes:true,attributeFilter:['class']}))}const l=s.querySelector(last);l&&r.observe(l);done.push(fit)});
+addEventListener('resize',()=>done.forEach(f=>f()));
+/* phone: the opening picture moves while you see it */
+document.querySelectorAll('.wld-hh').forEach(e=>{const id=e.dataset.w;let on=false;const go=()=>{const w=innerWidth>=600,v=e.querySelector('video');if(on&&!w&&!document.hidden)film(e.querySelector('i'),id);else halt(v)};new IntersectionObserver(x=>{on=x[x.length-1].isIntersecting;go()}).observe(e);document.addEventListener('visibilitychange',go)});
+/* Make it simple: objects */
+const SM={nuclear:'globe',bills:'pig','ai-jobs':'robot',crime:'house',climate:'wind',lovedone:'heal'};
+const simp=()=>document.querySelectorAll('#m4Sh .m4-p[data-id]').forEach(b=>{if(SM[b.dataset.id]&&!b.querySelector('.wld-o'))b.append(ob(SM[b.dataset.id]))});
+simp();{const m=$('m2');m&&new MutationObserver(simp).observe(m,{childList:true,subtree:true})}
+/* Fix your feed: objects */
+Object.entries({c2:'bubble',c3:'hourglass',c4:'tvo',c5:'robot',c6:'watch',c7:'sunup'}).forEach(([c,o])=>{const k=document.querySelector(`#feedfix .ch.${c} .kn`);k&&k.prepend(ob(o))});
+{const k=document.querySelector('#feedfix .ch.c1 .kn');if(k){const e=ob('x','wld-bed');e.style.setProperty('--oi',`url(${D}feedfix.webp)`);k.prepend(e)}}
+/* Feed topics */
+const LF={people:'people',nature:'tree',animals:'chick',ideas:'bulb',laughs:'laugh'};
+const lift=()=>document.querySelectorAll('.chips2 button[data-lift]').forEach(b=>{if(b.dataset.w)return;const t=b.textContent.toLowerCase(),k=Object.keys(LF).find(x=>t.includes(x));if(k){b.dataset.w=1;b.style.setProperty('--wm',`url(${D}o-${LF[k]}.webp)`)}});
+/* Where next */
+const NX={'t-home':'lake-'+tod(),'t-news':'news','t-simple':'simple','t-movies':'movies','t-onestep':'habits'};
+const next=()=>document.querySelectorAll('.phn-next button[data-t]').forEach(b=>{if(!b.dataset.w&&NX[b.dataset.t]){b.dataset.w=1;b.style.setProperty('--wn',`url(${D}${NX[b.dataset.t]}.webp)`)}});
+/* Kept and Smile jar */
+const rows=()=>document.querySelectorAll('#ld .kep-row .st .h:not(.wld-r)').forEach(h=>{h.classList.add('wld-r');h.append(ob(h.closest('#jarRow')?'jar':'heart'))});
+let tk=0;const sweep=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;lift();next();rows()})};sweep();new MutationObserver(sweep).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!-- WLD END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
