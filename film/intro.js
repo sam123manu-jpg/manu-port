@@ -18,6 +18,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = `
 html.pi-calm #app>:not(#scene){opacity:0!important;pointer-events:none!important;transition:opacity .35s}
 html.pi-calm #scene{pointer-events:none}
+.lw-wait{position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));z-index:9;translate:-50% 0;margin:0;padding:12px 24px 16px;white-space:nowrap;font:600 26px/1.15 Caveat,cursive;color:#28233c;background:#fffdf6;border:2px solid #28233c;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;opacity:0;animation:lw-in .35s .5s forwards}@keyframes lw-in{to{opacity:1}}
+html.lw-on body>:not(#app,#scene,.lw){opacity:0!important;pointer-events:none!important;transition:opacity .35s}
 .pi-btn{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:40;font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:#fff;
   background:#0071e3;border:0;border-radius:999px;padding:14px 22px 14px 18px;min-height:48px;display:flex;align-items:center;gap:10px;cursor:pointer;
   box-shadow:0 10px 30px rgba(0,60,140,.35),inset 0 1px 0 rgba(255,255,255,.35);opacity:0;transition:opacity .6s,scale .2s;overflow:hidden;isolation:isolate}
@@ -239,8 +241,51 @@ function fetchFilm() {
   }).catch(() => (filmURL = SRC));
   return filmP;
 }
-const film0 = new Image(); film0.src = BASE + (POR ? 'film0-p.jpg' : 'film0.jpg');
-if (POR) film0.addEventListener('error', () => { landscape(); film0.src = BASE + 'film0.jpg'; }, { once: true });
+const film0 = new Image();
+function poster() { if (film0.src) return; if (POR) film0.addEventListener('error', () => { landscape(); film0.src = BASE + 'film0.jpg'; }, { once: true }); film0.src = BASE + (POR ? 'film0-p.jpg' : 'film0.jpg'); }
+if (NSV || !window.__look || window.__pitch) poster();   // everyone else gets the live walk (below); the film is then only the way out if it can't run
+
+// ---------- the live walk: the same story drawn live in watercolour (film/walk/, built from walk/) ----------
+// It starts from the city's own last picture, so it needs the new look. A company's ending (?for=) is still only in the film.
+const WALK = '/film/walk/'; let walkOff = false, walkJs = null, walkEl = null;
+const walkBase = () => new URL(WALK, document.baseURI).href;
+const canWalk = () => !walkOff && !NSV && !!window.__look && !window.__pitch && !!window.__perf && typeof DecompressionStream === 'function' && (c => c.contains('city-ready') && !c.contains('no-city'))(document.documentElement.classList);
+const walkCode = () => (walkJs = walkJs || import(walkBase() + 'walk.js').catch(e => { walkJs = null; throw e; }));
+// the city as it looks right now, and the camera it was drawn with. The city stops drawing at that same frame.
+// Asked again (the phone was turned), it first waits until the city has flown to its view for the new shape.
+async function cityShot(again) {
+  const d = document.documentElement, P = window.__perf, r = P.renderer, draw = r.render, t0 = performance.now(); let c = P.camera, was = null, calm = 0;
+  d.classList.remove('pi-film-on');
+  await new Promise(done => { const late = setTimeout(done, 4500);
+    r.render = function (scene, cam) { const out = draw.apply(this, arguments); if (scene === P.scene && cam.isPerspectiveCamera && !r.getRenderTarget()) { c = cam; calm = was && was.distanceTo(cam.position) < .5 ? calm + 1 : 0; was = cam.position.clone();
+        if (calm < 2 || (again && performance.now() - t0 < 700)) return out; r.render = draw; d.classList.add('pi-film-on'); clearTimeout(late); setTimeout(done); } return out; }; });
+  r.render = draw; d.classList.add('pi-film-on');
+  const canvas = grabCity(), pos = c.position.clone(), turn = c.quaternion.clone(), m = c.projectionMatrix.toArray(), boats = []; if (!canvas) throw new Error('no picture of the city');
+  c.matrixWorld.decompose(pos, turn, c.scale.clone());
+  P.scene.traverse(o => { if (o.userData.x0 !== undefined && o.userData.phase !== undefined && o.visible) { const b = o.getWorldPosition(pos.clone()); boats.push([b.x, b.z, .6, o.rotation.y]); } });
+  return { canvas, p: pos.toArray(), q: turn.toArray(), m, boats };
+}
+async function openWalk() {
+  busy = true; mode = 'walk'; const d = document.documentElement; let api = null, over = false; const from = document.activeElement;
+  quiet(); d.classList.add('pi-calm', 'pi-lock', 'lw-on');
+  const el = document.createElement('div'); el.className = 'lw' + (window.__under ? ' under' : ''); if (window.__under) el.style.setProperty('--walk-top', window.__under.SKY + 'px'); document.body.append(el); walkEl = el;
+  // closed while it was still loading: the picture of the city may come after that, and must not leave the city stopped
+  const shot = again => cityShot(again).finally(() => { if (over && walkEl === el) d.classList.remove('pi-film-on'); });
+  // the page underneath takes no keys, taps or wheel turns while the walk is open
+  const still = [...document.body.children].filter(e => e !== el && !e.inert); still.forEach(e => { e.inert = true; });
+  ['wheel', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointermove', 'pointerup', 'mousedown', 'click'].forEach(e => el.addEventListener(e, ev => ev.stopPropagation(), { passive: true }));
+  const shut = (wait, then) => { if (over) return; over = true; removeEventListener('keydown', esc); still.forEach(e => { e.inert = false; }); d.classList.remove('pi-film-on', 'pi-calm', 'pi-lock', 'lw-on'); el.style.opacity = '0'; el.style.pointerEvents = 'none';
+    setTimeout(() => { if (api) api.close(); el.remove(); busy = false; mode = 'site'; if (then) then(); else if (from && from.focus) from.focus({ preventScroll: true }); }, wait); };
+  // until the walk's code is here (then its own box, with the bar and the way back, covers this)
+  el.innerHTML = '<p class="lw-wait" role="status">Sharpening the pencils</p>'; const esc = e => { if (e.key === 'Escape' && !el.shadowRoot) shut(0); }; addEventListener('keydown', esc);
+  const film = e => { console.warn('live walk:', e && e.message || e); walkOff = true; shut(0, start); };   // can't run here: the film plays instead, now and next time
+  try {
+    const title = q('title'); if (title && title.hidden) { q('btn-home')?.click(); await new Promise(f => setTimeout(f, reduce ? 300 : 1500)); }   // it starts from the title's view
+    const js = await walkCode(); if (over) return;
+    api = js.open({ el, base: walkBase(), shot, leave: () => shut(500), lost: () => { walkOff = true; shut(300); }, fps: /[?&]fps=1/.test(location.search) });
+    const bar = el.shadowRoot.querySelector('#bar i'); await api.start(k => { bar.style.width = (k * 100).toFixed(0) + '%'; });
+  } catch (e) { if (!over) film(e); }
+}
 
 // ---------- the button: sits in the title card, right under Start the journey / View CV ----------
 // The card's markup comes from the city's own script, so keep re-seating the button if the card is redrawn.
@@ -253,7 +298,7 @@ function seat() { const row = document.querySelector('#title .title-actions'); i
   if (window.__cityReady || n > 120) { btn.hidden = false; requestAnimationFrame(() => btn.classList.add('on')); if (!window.__next) setTimeout(fetchFilm, 2500); return; }   // /test/city/: the film downloads only when asked for
   setTimeout(() => waitCity(n + 1), 250);
 })(0);
-btn.addEventListener('pointerenter', fetchFilm, { once: true });
+btn.addEventListener('pointerenter', () => { if (canWalk()) walkCode().then(m => m.warm(walkBase())).catch(() => {}); else fetchFilm(); }, { once: true });
 
 // ---------- sound: the film's generated score (same engine as the film page) ----------
 // ---------- sound: generated music + effects, synced to the frame being shown ----------
@@ -488,14 +533,15 @@ function shotFor() {
 }
 let back = null;
 const q = id => document.getElementById(id);
+function quiet() { const hr = q('btn-rock'); if (hr && hr.getAttribute('aria-pressed') === 'true') hr.click(); }
 function start() {
-  if (busy || mode !== 'site') return; busy = true; mode = 'in';
-  fetchFilm(); Snd.setOn(true); sndBtn(true); btn.classList.remove('on');
+  if (busy || mode !== 'site') return; if (canWalk()) return openWalk(); busy = true; mode = 'in';
+  poster(); fetchFilm(); Snd.setOn(true); sndBtn(true); btn.classList.remove('on');
   // Safari lets a video play later from script only if it was started inside a tap or click: start it here, while this
   // click is still the user's (it has no film yet, so nothing shows; the promise just fails quietly once the film is set)
   { video.muted = true; const p = video.play(); if (p && p.catch) p.catch(() => {}); }
   // the homepage's own Rock on (Make the Call) stops so the film's sound and its walk song don't play over it
-  { const hr = q('btn-rock'); if (hr && hr.getAttribute('aria-pressed') === 'true') hr.click(); }
+  quiet();
   const title = q('title'), modeB = q('btn-mode'), reset = q('btn-reset');
   const exploring = !!modeB && /story/i.test(modeB.textContent);
   back = title && !title.hidden ? 'title' : exploring ? null : 'story';
@@ -669,7 +715,7 @@ document.querySelectorAll('.pi-hold button[data-d]').forEach(b => {
 // While the intro is up, a sideways trackpad swipe must not become the browser's Back (which left the
 // film for the site): swallow sideways wheel, and send it down the road instead.
 addEventListener('wheel', e => {
-  if (mode === 'site') return;
+  if (mode === 'site' || mode === 'walk') return;
   if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); if (mode === 'film') scroller.scrollTop += e.deltaX; }
   else if (mode !== 'film') e.preventDefault(); // during the brush nothing underneath should move
 }, { passive: false, capture: true });
