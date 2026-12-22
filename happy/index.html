@@ -16,6 +16,8 @@
 <meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple opens on one big self-drawing chart of a weekly worry with its calm headline number, then a hairline grid of top worries (all 30, such as AI, money, war and health), each with a big number; an answer plays as five full screens: chart and truth, a counting number, a real example, a video, one thing to do. A small sun on a horizon under the logo counts down to the weekly Saturday update and opens a sunrise countdown strip. Watch shows feel-good and funny films as colourful posters that flip, a 2-tap spinner that picks one for you, and curious science question cards that flip to a short video. Fix your feed is a 7-chapter swipe guide: a tap-to-try feed simulator, animated bars on creator accuracy, tap-to-check reset steps per app, 10 happy videos to tick off, a prompt for your AI, a 60-second daily fix and a Sunday mood check."pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
 <!-- SMO: Schibsted Grotesk served from this site (same files as Google Fonts, no render-blocking request) -->
 <link rel="preload" href="fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* SMO: the old photos on the Home tiles are always covered by the drawn tiles (GLN .pv), so they are hidden from the start and, being lazy, never downloaded */html #ld .ld-grid .ld-t img{display:none!important}</style>
+<script>/* SMO: Ember's menu doors (Kept, postcard) use two of those photos; fetch them once the page is calm, so her menu still opens with its pictures ready */addEventListener('load',()=>setTimeout(()=>{const go=()=>['pup','path'].forEach(k=>{const i=new Image();i.src='img/home/'+k+'.jpg'});window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):go()},4000));</script>
 <style>@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <script>/* SMO: start loading the Home picture for this hour right away */
@@ -4011,7 +4013,7 @@ const W=()=>innerWidth<=760?500:960;
 function drawDoors(){doors.innerHTML=DOORS.map((d,i)=>`<button type="button" role="tab" aria-selected="${i===door}" style="--dc:${d.c}" data-door="${i}">${d.w}...</button>`).join('')}
 function drawGrid(anim){
  const d=DOORS[door];
- grid.innerHTML=d.o.filter(([,id])=>id!=='calm'||window.firstLight).map(([t,id])=>{const x=D[id],p=PH[x.p];return `<button type="button" class="ld-t" data-go="${id}" style="--c1:${p[3]};--c2:${p[4]}" aria-label="${esc(d.w+' '+t)}. Opens ${esc(x.n)}"><img alt="" decoding="async" src="${loc(x.p)}"><b>${esc(t)}</b><small>${esc(x.n)}</small>${arrow}</button>`}).join('');
+ grid.innerHTML=d.o.filter(([,id])=>id!=='calm'||window.firstLight).map(([t,id])=>{const x=D[id],p=PH[x.p];return `<button type="button" class="ld-t" data-go="${id}" style="--c1:${p[3]};--c2:${p[4]}" aria-label="${esc(d.w+' '+t)}. Opens ${esc(x.n)}"><img alt="" decoding="async" loading="lazy" src="${loc(x.p)}"><b>${esc(t)}</b><small>${esc(x.n)}</small>${arrow}</button>`}).join('');
  grid.classList.toggle('n5',grid.children.length===5);
  grid.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>i.remove(),{once:true}));
  if(anim&&!reduce){grid.classList.remove('in');void grid.offsetWidth;grid.classList.add('in')}
@@ -5696,23 +5698,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const IMG=k=>'img/home/'+k+'.jpg';
 /* soft colour + one line drawing per place. viewBox 320x200 */
 const INK='#2E2522';
-const S=`fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"`;
-const ART={
- news:['#FBE3C4',`<rect x="118" y="62" width="104" height="96" rx="12" transform="rotate(-8 170 110)"/><rect x="104" y="52" width="104" height="96" rx="12" fill="#FBE3C4"/><circle cx="156" cy="92" r="16" fill="#F4A259"/><path d="M156 62v-6M156 128v-6M126 92h-6M192 92h-6M135 71l-4-4M181 117l-4-4M177 71l4-4M135 113l-4 4"/><path d="M228 66c0-8 12-8 12 0 0-8 12-8 12 0 0 9-12 15-12 15s-12-6-12-15z" fill="#F08A7E"/>`],
- slow:['#DCEACB',`<path d="M40 112h240"/><path d="M178 112a22 22 0 0 0-44 0" fill="#F2B84B"/><path d="M150 186c-40-20 50-34 10-52-14-7 6-14 0-22"/><path d="M60 150c8-6 16-6 24 0M228 140c8-6 16-6 24 0"/>`],
- sunrise:['#FCE1CF',`<path d="M200 128a40 40 0 0 0-80 0" fill="#F6B14E"/><path d="M160 72v-14M126 86l-10-10M194 86l10-10M108 116h-14M212 116h14"/><path d="M30 150c40-26 70-26 110 0 30-20 60-22 150-4"/><path d="M40 128h240" opacity=".35"/>`],
- shake:['#F3D9EC',`<path d="M150 140V64l46-10v74"/><ellipse cx="136" cy="142" rx="16" ry="12" fill="#D98CC0"/><ellipse cx="182" cy="130" rx="16" ry="12" fill="#D98CC0"/><path d="M96 82c-10 14-10 30 0 44M78 72c-16 22-16 46 0 66M228 76c10 14 10 30 0 44M246 66c16 22 16 46 0 66"/>`],
- simple:['#D3E5F3',`<circle cx="196" cy="80" r="26" fill="#F6C453"/><path d="M196 38v-10M232 80h10M222 54l7-7M222 106l7 7"/><path d="M104 150h104a26 26 0 0 0 0-52 36 36 0 0 0-68-8 30 30 0 0 0-36 60z" fill="#D3E5F3"/>`],
- feedfix:['#F7D6DC',`<rect x="122" y="32" width="76" height="140" rx="16"/><path d="M150 46h20"/><path d="M160 150v-34"/><path d="M160 132c-10 0-18-6-20-14 10 0 18 6 20 14zM160 124c8-2 14-8 14-16-8 2-14 8-14 16z" fill="#8CC08A"/><circle cx="160" cy="96" r="9" fill="#EF8A9A"/><path d="M160 76v6M160 110v6M142 96h6M172 96h6M148 84l4 4M168 104l4 4M172 84l-4 4M148 108l4-4"/>`],
- movies:['#E0D8F2',`<rect x="86" y="46" width="148" height="96" rx="12"/><path d="M150 76v36l30-18z" fill="#A58FD8"/><path d="M130 166h60M160 142v24"/>`],
- read:['#F1E3D3',`<path d="M160 70c-22-14-50-16-74-10v90c24-6 52-4 74 10 22-14 50-16 74-10V60c-24-6-52-4-74 10z"/><path d="M160 70v90"/><path d="M104 84c14-2 28 0 40 6M104 104c14-2 28 0 40 6M176 90c12-6 26-8 40-6M176 110c12-6 26-8 40-6" opacity=".45"/><path d="M232 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#E7A65B" stroke-width="2.6"/>`],
- onestep:['#F9E7A8',`<path d="M70 160h60v-34h60v-34h60"/><circle cx="104" cy="132" r="11" fill="#F0A04B"/><path d="M250 92V58l-22 8 22 8" fill="#F0A04B"/>`],
- habits:['#CFE7D6',`<path d="M90 160h140"/><path d="M160 160v-58"/><path d="M160 122c-26 2-44-12-48-34 26-2 44 12 48 34z" fill="#7DBA84"/><path d="M160 104c4-22 20-36 44-36-2 24-20 38-44 36z" fill="#9FD19F"/><path d="M110 176h20M150 176h20M190 176h20" opacity=".35"/>`],
- calm:['#F6D3C4',`<path d="M190 104a30 30 0 0 0-60 0" fill="#F08A4B"/><path d="M60 104h200"/><path d="M90 126h60M170 126h50M120 146h80" opacity=".5"/><circle cx="112" cy="88" r="6" fill="#FFD166" stroke-width="2.6"/>`]
-};
-const SC={news:1.3,slow:1.12,sunrise:1.05,shake:1.15,simple:1.2,feedfix:1.02,movies:1.15,read:1.18,onestep:1.2,habits:1.12,calm:1.4};
-const artSvg=k=>{const a=ART[k],s=(SC[k]||1)*.88;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="${a[0]}"/><g fill="none" stroke="${INK}" stroke-width="${(3.5/s).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(160 100) scale(${s}) translate(-160 -100)">${a[1]}</g></svg>`};
-const artUri=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artSvg(k));
+/* SMO: the old line drawings (ART) were removed; the menus use img/worlds pictures */
 const PIC=id=>'img/worlds/'+id+'.webp';/*TDY*/
 /* every place, with photo and one plain line */
 const P={
@@ -5753,8 +5739,6 @@ if(doors&&grid){
   const H=window.happyHome;if(H&&H.isOpen)H.close();setTimeout(()=>{location.hash=g.dataset.to},H?260:0);
  });
 }
-/* ---------- Home tiles: soft colour + one drawing ---------- */
-{const g=$('ldGrid');const sw=()=>{g&&g.querySelectorAll('.ld-t[data-go]').forEach(b=>{const id=b.dataset.go,i=b.querySelector('img');if(i&&ART[id]&&!i.dataset.art){i.dataset.art=1;i.src=artUri(id)}})};sw();g&&new MutationObserver(sw).observe(g,{childList:true})}
 /* ---------- First Light: say it is a game ---------- */
 const flFix=()=>{const c=document.querySelector('#flHero .fl-hero');if(!c||c.dataset.hnv)return;c.dataset.hnv=1;
  const t=c.querySelector('.fl-hero-t');if(t){t.innerHTML='<em class="hnv-ey">Breathing game \u00b7 3 min</em><b>First Light</b><span>Guide Ember across the lake with your breath.</span>'}
