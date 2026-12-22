@@ -14,8 +14,13 @@
 <meta property="og:image" content="https://manupratap.com/happy/img/home/sunrise.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple opens on one big self-drawing chart of a weekly worry with its calm headline number, then a hairline grid of top worries (all 30, such as AI, money, war and health), each with a big number; an answer plays as five full screens: chart and truth, a counting number, a real example, a video, one thing to do. A small sun on a horizon under the logo counts down to the weekly Saturday update and opens a sunrise countdown strip. Watch shows feel-good and funny films as colourful posters that flip, a 2-tap spinner that picks one for you, and curious science question cards that flip to a short video. Fix your feed is a 7-chapter swipe guide: a tap-to-try feed simulator, animated bars on creator accuracy, tap-to-check reset steps per app, 10 happy videos to tick off, a prompt for your AI, a 60-second daily fix and a Sunday mood check."pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap" rel="stylesheet">
+<!-- SMO: Schibsted Grotesk served from this site (same files as Google Fonts, no render-blocking request) -->
+<link rel="preload" href="fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<script>/* SMO: start loading the Home picture for this hour right away */
+(function(){try{var h=location.hash.slice(1),f=Date.now()-(+localStorage.getItem('ld-last')||0)>18e5;if(!(h==='home'||(!h&&f)))return;var H=new Date().getHours(),t=H>=5&&H<9?'dawn':H>=9&&H<17?'day':H>=17&&H<21?'dusk':'night',l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/worlds/lake-'+t+(innerWidth>760?'-w':'')+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}catch(e){}})();
+</script>
 <style>
 :root{color-scheme:dark;--fd:"Schibsted Grotesk";--ft:"Schibsted Grotesk";--dw:700;--ew:400;--tr:-.035em;--ds:100%;--fg:#f6f3ee;--fg2:rgba(246,243,238,.78);--pan:rgba(12,14,22,.42);--inv:#14161d;--tsh:0 2px 24px rgba(0,0,0,.35)}
 *{box-sizing:border-box;min-width:0}
@@ -9229,7 +9234,7 @@ const P={simple:['#0B3F92','#FAF3E6','.m4-h,.m4-sb','#m4Bar','',78],feedfix:['#2
 const done=[];
 Object.entries(P).forEach(([id,[c,pg,ti,last,host,x]])=>{const s=$(id);if(!s)return;const h=host?s.querySelector(host):s;if(!h)return;s.classList.add('wld-pg');h.classList.add('wld-pg');
  const e=document.createElement('div');e.className='wld-hh';e.dataset.w=id;e.setAttribute('aria-hidden','true');e.innerHTML='<i></i><b></b>';e.style.setProperty('--hc',c);e.style.setProperty('--pg',pg);h.prepend(e);
- const fit=()=>{if(!h.offsetHeight)return;const w=innerWidth>=900;if(w&&host){e.style.display='none';return}e.style.display='';s.querySelectorAll(ti).forEach(t=>t.classList.add('wld-ti'));
+ const fit=()=>{if(!h.offsetHeight)return;const w=innerWidth>=900;if(w&&host){e.style.display='none';return}e.style.display='';s.querySelectorAll(ti).forEach(t=>t.classList.contains('wld-ti')||t.classList.add('wld-ti'));
   const l=id==='onestep'?(w?s.querySelector('.holdw'):$('osWhen').offsetHeight?$('osWhen'):$('osRung')):s.querySelector(last);if(!l||!l.offsetHeight){e.style.display='none';return}const W=h.clientWidth,md=!w&&W>=600,top=0,ph=w?Math.round(W*.38):md?Math.round(W*.5):Math.round(W*1.2);
   e.style.top='0';const off=Math.round(e.getBoundingClientRect().top+scrollY);e.style.top=off>0&&off<190?-off+'px':'0';
   const lb=l.getBoundingClientRect().bottom-e.getBoundingClientRect().top;const H=Math.round(w?lb+({simple:0,habits:130}[id]??66):lb+(id==='simple'?0:44));const q=e.style;
@@ -9270,6 +9275,20 @@ let tk=0;const sweep=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;lift()
 @media (max-width:339px){html.ftu-lab nav.tabs>button .sm{font-size:9.5px!important;letter-spacing:-.02em!important}}
 </style>
 <!-- BUG2 END -->
+<!-- SMO START: smoothness pass (22 Dec 2026). Looping animations rest while nobody can see them; nothing visible changes. -->
+<style>
+#rdR:not(.rd-on) .rd-lamp::after,#rdR:not(.rd-bed) .rd-lamp::after,html.ld-open header .fl-btn i{animation-play-state:paused}
+.smo-p{animation-play-state:paused!important}
+</style>
+<script>/* SMO: the Feed sits under Home. Its endless loops (bob, ring, wheel, slow zoom) rest while Home covers it and go on when Home closes.
+   A class does it, so the page's own pause rules keep working. */
+(function(){const R=document.documentElement,news=document.getElementById('news');if(!news||!news.getAnimations)return;const held=new Set();
+const sync=()=>{if(R.classList.contains('ld-open')){for(const a of news.getAnimations({subtree:true})){const t=a.effect&&a.effect.target;
+  if(t&&t.nodeType===1&&!a.effect.pseudoElement&&a.playState==='running'&&a.effect.getTiming().iterations===Infinity&&!held.has(t)){t.classList.add('smo-p');held.add(t)}}}
+ else if(held.size){held.forEach(t=>t.classList.remove('smo-p'));held.clear()}};
+new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']});[800,1600,3200,6000].forEach(t=>setTimeout(sync,t))})();
+</script>
+<!-- SMO END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
@@ -9385,7 +9404,7 @@ const top=document.querySelector('.top');
 function lum(c){const m=c.match(/[\d.]+/g);if(!m)return 1;const[r,g,b]=m.map(Number);return(0.2126*r+0.7152*g+0.0722*b)/255}
 let last='';
 function tick(){
- if(!mq.matches){R.classList.remove('mb-night','mb-day','mb-feed','mb-auto');return}
+ if(!mq.matches){/* SMO: only touch the class when it is there, so this does not wake every class watcher each frame */if(/\bmb-(night|day|feed|auto)\b/.test(R.className))R.classList.remove('mb-night','mb-day','mb-feed','mb-auto');last='';return}
  const night=lum(getComputedStyle(top).color)>0.55, k=night?'mb-night':'mb-day';
  if(k!==last){R.classList.toggle('mb-night',night);R.classList.toggle('mb-day',!night);tc.content=night?'#11131d':'#fffaf2';last=k}
  const feedOn=!$('news').hidden;R.classList.toggle('mb-feed',feedOn);
