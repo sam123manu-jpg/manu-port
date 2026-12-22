@@ -5754,8 +5754,8 @@ function loadSb(){if(sb)return Promise.resolve(sb);if(loading)return loading;loa
   sb.auth.onAuthStateChange(function(ev,ses){user=ses&&ses.user||null;paintAcc()});ok(sb)}catch(e){no(e)}};s.onerror=function(){loading=null;no(new Error('load'))};document.head.appendChild(s)});return loading}
 function row(it){return{slug:it.slug,kind:it.kind,title:String(it.title||'').slice(0,200),img:it.img||null}}
 function pend(slug,on){var q=rd(PEND,[]);if(!Array.isArray(q))q=[];q=q.filter(function(x){return x!==slug});if(on)q.push(slug);wr(PEND,q)}
-function push(it){pend(it.slug,1);if(!user)return;sb.from('saves').upsert(row(it),{onConflict:'user_id,slug',ignoreDuplicates:true}).then(function(r){if(r.error)dirty();else pend(it.slug,0)})}
-function drop(slug){if(!user)return;sb.from('saves').delete().eq('slug',slug).then(function(r){if(r.error){var d=rd(DEL,[]);d.push(slug);wr(DEL,d)}})}
+function push(it){pend(it.slug,1);wr(DEL,rd(DEL,[]).filter(function(x){return x!==it.slug}));if(!user)return;sb.from('saves').upsert(row(it),{onConflict:'user_id,slug',ignoreDuplicates:true}).then(function(r){if(r.error)dirty();else pend(it.slug,0)})}
+function drop(slug){if(!user)return;sb.from('saves').delete().eq('slug',slug).then(function(r){if(r.error&&!has(slug)){var d=rd(DEL,[]);d.push(slug);wr(DEL,d)}})}
 function dirty(){wr('happy-kept-dirty',1)}
 /* full=true only right after sign-in (merge this phone's list into the account). Other visits upload only
    items kept while offline, so a card removed on another device does not come back from this one. */
@@ -7145,8 +7145,8 @@ function rewin(c,a){const n=BOOK.ch.length,lo=Math.max(0,c-1),hi=Math.min(n-1,c+
  render(lo,hi);layout();goAnchor(a||{c,i:0});return true}
 function edge(){const c=curCh();if((c===win[0]&&c>0)||(c===win[1]&&c<BOOK.ch.length-1)){rewin(c,anchor())}}
 /* saving */
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{if(!META)return;const P=LS.get('happy.rd.pos',{}),a=anchor();
- P[META.k]={c:a.c,i:a.i,o:a.o||0,at:Date.now()};LS.set('happy.rd.pos',P);dispatchEvent(new CustomEvent('happy:reader',{detail:{k:META.k}}))},350)}
+let saveT;function save(now){clearTimeout(saveT);const put=()=>{if(!META||!BOOK)return;const P=LS.get('happy.rd.pos',{}),a=anchor();
+ P[META.k]={c:a.c,i:a.i,o:a.o||0,at:Date.now()};LS.set('happy.rd.pos',P);dispatchEvent(new CustomEvent('happy:reader',{detail:{k:META.k}}))};if(now===true)put();else saveT=setTimeout(put,350)}
 function mkey(){const a=anchor();return a.c+':'+a.i}
 function isMarked(){if(!META)return false;return (LS.get('happy.rd.marks',{})[META.k]||[]).includes(mkey())}
 
@@ -7197,7 +7197,9 @@ function animP(to,dur,ease,arc,done){const t=T,from={...t.P},t0=performance.now(
   if(k<1)t.raf=requestAnimationFrame(step);else done()};
  t.raf=requestAnimationFrame(step)}
 const inOut=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,out3=k=>1-Math.pow(1-k,3);
+let closing=false;
 function turn(dir){
+ if(!BOOK||closing)return;
  if(T)endTurn(true);
  if(page+dir<0||page+dir>=pages){nudge(dir);return}
  if(RM.matches){show(page+dir);save();edge();FL.animate([{opacity:.4},{opacity:1}],{duration:180});return}
@@ -7207,7 +7209,7 @@ function nudge(d){FL.animate([{transform:FL.style.transform},{transform:`transla
 
 /* gestures: tap zones + drag anywhere (the corner follows the finger) */
 let px=null,py,drag=null,samp=[];
-VP.addEventListener('pointerdown',e=>{if(e.button>0||!BOOK)return;if(e.target.closest('button'))return;if(T)endTurn(true);px=e.clientX;py=e.clientY;drag=null;samp=[[e.clientX,performance.now()]]});
+VP.addEventListener('pointerdown',e=>{if(e.button>0||!BOOK||closing)return;if(e.target.closest('button'))return;if(T)endTurn(true);px=e.clientX;py=e.clientY;drag=null;samp=[[e.clientX,performance.now()]]});
 VP.addEventListener('pointermove',e=>{if(px===null)return;const dx=e.clientX-px,dy=e.clientY-py;
  samp.push([e.clientX,performance.now()]);if(samp.length>6)samp.shift();
  if(!drag&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)&&px>24){
@@ -7279,8 +7281,8 @@ async function open(k,o){o=o||{};
   R.animate([{clipPath:ins,opacity:.6},{clipPath:'inset(0 0 0 0 round 0)',opacity:1}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'})}
  else R.animate&&R.animate([{opacity:0},{opacity:1}],{duration:240});
  const t0=performance.now();
- try{BOOK=await load(k)}catch(e){ti.querySelector('.rd-ta').textContent='Could not open this book. Check your connection and try again.';return}
- if(META.k!==k||!R.classList.contains('rd-on'))return;
+ let got;try{got=await load(k)}catch(e){if(META.k===k)ti.querySelector('.rd-ta').textContent='Could not open this book. Check your connection and try again.';return}
+ if(META.k!==k||!R.classList.contains('rd-on')||closing)return;BOOK=got;
  $('rdChs').innerHTML=BOOK.ch.length>1?BOOK.ch.map((c,i)=>`<button type="button" data-c="${i}"><small>${esc(c.n||i+1)}</small><span>${esc(c.t||label(c,i))}</span></button>`).join(''):'';
  $('rdChB').hidden=BOOK.ch.length<2;
  GIFT=o.ch!=null&&o.gift?{k,c:o.ch}:null;
@@ -7288,13 +7290,14 @@ async function open(k,o){o=o||{};
  const c=pos&&BOOK.ch[pos.c]?pos.c:0;
  render(Math.max(0,c-1),Math.min(BOOK.ch.length-1,c+1));
  if(document.fonts&&document.fonts.load){try{await Promise.race([document.fonts.load(`${fs}px Literata`),new Promise(r=>setTimeout(r,900))])}catch(e){}}
+ if(META.k!==k||BOOK!==got||closing)return;
  layout();goAnchor(pos?{c,i:pos.i,o:pos.o||0}:{c:0,i:0},false);
  const wait=Math.max(0,700-(performance.now()-t0));
  setTimeout(()=>{ti.classList.add('rd-gone');if(pos&&pos.i>0&&!pos.fresh){const el=findEl({c,i:pos.i});el&&el.tagName==='P'&&(el.classList.remove('rd-glow'),void el.offsetWidth,el.classList.add('rd-glow'));toast('Back where you left off')}},wait);
  if(!pos)save()}
-function close(fromPop){if(!R.classList.contains('rd-on'))return;if(T)endTurn(false);ctl(false);save();
+function close(fromPop){if(!R.classList.contains('rd-on'))return;if(T)endTurn(false);ctl(false);save(true);closing=true;
  if(pushed){pushed=false;if(!fromPop&&history.state&&history.state.hx==='rd')history.back()}
- const done=()=>{R.classList.remove('rd-on');D.classList.remove('rd-on');FL.innerHTML='';VP.querySelectorAll('.rd-cl').forEach(n=>n.remove());BOOK=null;dispatchEvent(new CustomEvent('happy:reader',{detail:{closed:1}}))};
+ const done=()=>{closing=false;if(T){cancelAnimationFrame(T.raf);T=null;busy=false}R.classList.remove('rd-on');D.classList.remove('rd-on');FL.innerHTML='';VP.querySelectorAll('.rd-cl').forEach(n=>n.remove());BOOK=null;dispatchEvent(new CustomEvent('happy:reader',{detail:{closed:1}}))};
  if(RM.matches||!R.animate){done();return}
  R.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.97)'}],{duration:300,easing:'ease-in'}).onfinish=done}
 addEventListener('popstate',()=>{if(pushed&&!(history.state&&history.state.hx==='rd')){pushed=false;close(true)}});
@@ -7400,7 +7403,7 @@ function add(it,o){o=o||{};it=Object.assign({kind:'line',at:Date.now()},it);it.t
 function pick(){const now=Date.now(),L=mine().filter(x=>!(x.tuck&&now-x.tuck<30*DAY));if(!L.length)return HAPPY[Math.floor(Math.random()*HAPPY.length)];
  const last=LS.get('happy.jar.last','');const w=L.map(x=>(x.id===last&&L.length>1)?0:1+Math.min(6,(now-(x.seen||x.at))/(14*DAY))+(x.close?1.5:0));
  let s=w.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<L.length;i++){s-=w[i];if(s<=0)return L[i]}return L[L.length-1]}
-function card(x,veil){const c=$('jarCard');
+function card(x,veil){if(!x.happy)x=J.find(y=>y.id===x.id)||x;const c=$('jarCard');
  const when=x.happy?'From Happy, until yours fill it':(Date.now()-x.at<2*DAY?'Kept just now':'A moment from '+fmt(x.at));
  const src=x.src?`<em>${esc(x.src)}${x.by?', '+esc(x.by):''}</em>`:'';
  if(veil&&!x.happy){c.innerHTML=`<div class="jar-veil" id="jarVeil"><small>${when}</small><div class="jar-vt">Open it?</div><span class="jar-vo">Open</span></div>`;
@@ -8034,7 +8037,7 @@ const keyOf=x=>x.type+':'+(x.k||x.t);
 function isAW(x){return AW().some(a=>keyOf(a)===keyOf(x))}
 function toggleAW(x){let a=AW();const k=keyOf(x);if(a.some(y=>keyOf(y)===k))a=a.filter(y=>keyOf(y)!==k);else a.push({type:x.type,k:x.k||'',t:x.t,at:Date.now()});setAW(a)}
 const evening=()=>{const h=new Date().getHours();return h>=17||h<4};
-const today=()=>{const d=new Date();if(d.getHours()<4)d.setDate(d.getDate()-1);return d.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();if(d.getHours()<4)d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function gift(){return (window.happySunday&&happySunday.current&&happySunday.current())||null}
 /* the pool: your always-works first, a book you started, then the shelf and the films */
 function pool(){const P=LS.get('happy.rd.pos',{}),B=books(),g=gift(),out=[];
@@ -8130,7 +8133,7 @@ const ago=t=>{const d=Math.round((Date.now()-t)/864e5);return d<1?'today':d===1?
 function layer(inner,label){const v=document.createElement('div');v.className='futv';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',label);
  v.innerHTML=`<div class="futv-in"><button type="button" class="futv-x" aria-label="Close">\u00d7</button>${inner}</div>`;document.body.appendChild(v);
  let down=false;v.addEventListener('pointerdown',e=>{down=e.target===v});
- const close=()=>{v.classList.remove('on');setTimeout(()=>v.remove(),400);removeEventListener('keydown',k)};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
+ let live=true;history.pushState({hx:'fut'},'',location.href);const pop=()=>{if(!(history.state&&history.state.hx==='fut'))close(true)};addEventListener('popstate',pop);const close=fromPop=>{if(!live)return;live=false;v.classList.remove('on');setTimeout(()=>v.remove(),400);removeEventListener('keydown',k);removeEventListener('popstate',pop);if(fromPop!==true&&history.state&&history.state.hx==='fut')history.back()};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
  v.addEventListener('click',e=>{if((e.target===v&&down)||e.target.closest('.futv-x'))close()});requestAnimationFrame(()=>v.classList.add('on'));return{v,close}}
 function compose(){let when='low';const min=today();
  const L=layer(`<h2>A note for future you</h2><p class="fut-s">It stays sealed on this phone until the day you pick.</p>
@@ -8266,11 +8269,11 @@ function onClick(e){const a=e.target.closest('[data-a]');if(!a)return;const k=a.
 /* full view */
 function layer(inner,label){const v=document.createElement('div');v.className='pcv';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label',label);
  v.innerHTML=`<div class="pcv-in"><button type="button" class="pcv-x" aria-label="Close">\u00d7</button>${inner}</div>`;document.body.appendChild(v);
- let down=false;v.addEventListener('pointerdown',e=>{down=e.target===v});const close=()=>{v.classList.remove('on');setTimeout(()=>v.remove(),380);removeEventListener('keydown',esc2)};
+ let down=false;v.addEventListener('pointerdown',e=>{down=e.target===v});let live=true;history.pushState({hx:'pc'},'',location.href);const pop=()=>{if(!(history.state&&history.state.hx==='pc'))close(true)};addEventListener('popstate',pop);const close=fromPop=>{if(!live)return;live=false;v.classList.remove('on');setTimeout(()=>v.remove(),380);removeEventListener('keydown',esc2);removeEventListener('popstate',pop);if(fromPop!==true&&history.state&&history.state.hx==='pc')history.back()};
  const esc2=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc2);
  v.addEventListener('click',e=>{if((e.target===v&&down)||e.target.closest('.pcv-x'))close()});requestAnimationFrame(()=>v.classList.add('on'));return{v,close}}
 function open(){const p=card(),x=current();const L=layer(`<div class="pc" style="margin:0;box-shadow:none;background:none;padding:6px 0 0">${html(p,x).replace(/<button type="button" class="pc-own"[\s\S]*$/,'')}</div>`,'Sunday postcard');
- L.v.querySelector('.pc').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='read'){L.close();onClick(e)}});
+ L.v.querySelector('.pc').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='read'){let go=()=>{go=()=>{};onClick({target:a})};addEventListener('popstate',()=>go(),{once:true});setTimeout(()=>go(),350);L.close()}});
  if(window.happyEmber&&happyEmber.express)happyEmber.express('happy',1.4)}
 /* fetch the newest postcard (plain REST, no library) */
 async function refresh(){try{const r=await fetch(SB+'/rest/v1/postcards?select=id,created_at,body,photo_path&order=created_at.desc&limit=1',{headers:{apikey:KEY}});if(!r.ok)return;const j=await r.json();const p=j[0];
@@ -9255,6 +9258,18 @@ let tk=0;const sweep=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;lift()
 })();
 </script>
 <!-- WLD END -->
+<!-- BUG2 START: bug fixes 22 Dec, styles -->
+<style>
+/* Android phones: the first Feed card started under the section buttons */
+@media (max-width:760px){html.sp-row-on:not(.phn-doc) body #news>.r.intro{padding-top:108px!important}}
+@media (max-width:339px) and (max-height:700px){html.sp-row-on:not(.phn-doc) body #news>.r.intro{padding-top:102px!important}html:not(.phn-doc) body #news>.r.intro .stack{zoom:.87}}
+/* the strip behind the phone menu takes this colour: cloud grey, not sky blue */
+#shake .sk-sky{background-color:#9d9d9d}
+/* small phones: menu names share the width by length, so they no longer touch */
+@media (max-width:389px){html.ftu-lab nav.tabs>button:not([hidden]){flex:1 1 auto!important}}
+@media (max-width:339px){html.ftu-lab nav.tabs>button .sm{font-size:9.5px!important;letter-spacing:-.02em!important}}
+</style>
+<!-- BUG2 END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
