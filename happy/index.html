@@ -7838,7 +7838,7 @@ html.emb-tab:not(.emb-hide) #t-kept::before{opacity:0!important}
 @media(min-width:821px){.emb-ptp i{width:120px;height:140px;border-width:7px;border-bottom-width:24px}.emb-pt p{font-size:58px;bottom:4vh}.emb-pt p br{display:none}}
 /* her sheet: your happy things first, then what she does with you */
 .emh.gr h2{font-size:33px}
-.gr-sub{margin:6px 0 14px!important;text-align:center;color:#C9A985;font:500 15px var(--ft),system-ui,sans-serif}
+.gr-sub{text-wrap:balance;margin:6px 0 14px!important;text-align:center;color:#C9A985;font:500 15px var(--ft),system-ui,sans-serif}
 .gr-st{display:flex;gap:6px;margin:0 -20px;padding:8px 22px 18px;overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity}
 .gr-st::-webkit-scrollbar{display:none}
 .gr-p{flex:none;width:124px;height:148px;padding:6px 6px 22px;border:0;border-radius:5px;background:#FBF6EE;box-shadow:0 16px 26px -12px rgba(0,0,0,.85);cursor:pointer;transform:rotate(var(--r));scroll-snap-align:center}
@@ -7936,7 +7936,7 @@ function barSeat(){const tk=$('t-kept'),kb=tk&&tk.getBoundingClientRect();if(kb&
  const cy=lr&&lr.height?lr.top+lr.height*.5:hb.top+hb.height*.5;/* the logo slides away with the bar on scroll: Ember goes with it */
  return {x:bandX,y:cy+r*.9,r,k:'bar'}}
 function seatList(){
- if(party&&party.go&&!party.end){const r=party.G.R*party.k;return[{x:VW/2,y:party.G.gy-r*.92,r,k:'pt'}]};
+ if(party&&party.go&&!party.end){const r=party.G.R*party.k;return[{x:VW/2+(party.G.sx||0),y:party.G.gy-r*.92,r,k:'pt'}]};
  if(peek)return[{x:peek.x,y:peek.out?VH+peek.r*3.4:peek.y,r:peek.r,k:'pk'}];
  if(breathing)return[{x:VW/2,y:VH*.46,r:22,k:'br'}];
  if(sheetOn)return[{x:VW/2,y:VH-S.offsetHeight-44,r:15*(.8+.35*gw),k:'sh'}];
@@ -8007,15 +8007,15 @@ function mealTick(now){const p=Math.max(0,Math.min(1,(now-meal.t0)/meal.d)),e=so
 function startDance(kind='small'){const big=/^small/.test(kind);dance={t0:performance.now(),kind};express(big?'joy':'happy',big?2.3:1.6);burst(big?12:5)}
 /* after the catch she goes back to where she lives */
 function done(ms){clearTimeout(feedHer.up);feedHer.up=setTimeout(()=>{if(meal||dance||party)return;if(peek&&peek.hold)return;if(peek&&!peek.out){peek.out=performance.now();TW={x0:E.x,y0:E.y,r0:E.r,t0:performance.now(),d:420,f:u=>u*u*(2.4*u-1.4)}}
-  feedHer.up=setTimeout(()=>{if(meal||dance||party)return;if(peek){peek=null;TW=null;const t=seatTarget();lastK=t.k;E.x=t.x;E.y=t.y;E.r=t.r}if(!sheetOn&&!breathing)D.classList.remove('emb-up')},440)},ms)}
+  feedHer.up=setTimeout(()=>{if(meal||dance||party)return;if(peek){peek=null;TW=null;const t=seatTarget();lastK=t.k;E.x=t.x;E.y=t.y;E.r=t.r}if(!sheetOn&&!breathing)D.classList.remove('emb-up')},440)},Math.max(ms,sayTill-performance.now()))}
 /* the big moment: night falls over the meadow, she dances on the stone, and every like goes up as a light, the last ones as photos */
 const GL=document.createElement('canvas');GL.width=GL.height=64;{const c=GL.getContext('2d'),q=c.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,250,225,1)');q.addColorStop(.14,'rgba(255,214,140,.95)');q.addColorStop(.4,'rgba(255,160,70,.28)');q.addColorStop(1,'rgba(255,140,60,0)');c.fillStyle=q;c.fillRect(0,0,64,64)}
 const stage=()=>{const w=VW>VH,iw=w?1800:1200,ih=w?637:1100,s=w?[.7328,.757]:[.683,.780],gy=VH*s[1],k=Math.max(gy/(ih*s[1]),(VH-gy)/(ih*(1-s[1])),VW/2/(iw*s[0]),VW/2/(iw*(1-s[0])));
  return{gy,k,w:iw*k,h:ih*k,l:VW/2-iw*k*s[0],t:gy-ih*k*s[1],R:Math.min(VW*.2,VH*.1)*1.36}};
-function startParty(){if(party||breathing||sheetOn||hidden)return;const now=performance.now(),G=stage(),b=PT.querySelector('.emb-ptb');
+function startParty(){if(party||breathing||sheetOn||hidden)return;const now=performance.now(),G=stage(),fox=VW<600&&YP.some(p=>p.k==='animals'),b=PT.querySelector('.emb-ptb');
  b.style.cssText=`left:${G.l}px;top:${G.t}px;width:${G.w}px;height:${G.h}px;background-image:url(img/worlds/lake-night${VW>VH?'-w':''}.webp)`;
  PT.style.setProperty('--px',E.x+'px');PT.style.setProperty('--py',E.y+'px');PT.style.setProperty('--pr',Math.ceil(Math.hypot(Math.max(E.x,VW-E.x),Math.max(E.y,VH-E.y)))+'px');
- party={t0:now,G,go:0,b:0,k:1};dance=null;express('happy',9);D.classList.add('emb-up');clearTimeout(feedHer.up);
+ if(fox){G.R*=.84;G.sx=-side()*G.R*.3}party={t0:now,G,go:0,b:0,k:1};dance=null;express('happy',9);D.classList.add('emb-up');clearTimeout(feedHer.up);
  const n=Math.min(90,fed);lights=[];for(let i=0;i<n;i++){const a=(i*.7549+.31)%1,c=(i*.5698+.13)%1;lights.push({x0:VW/2+(a-.5)*G.R*2,x1:VW*(.04+.92*a),y1:VH*(.05+.5*c*c+.03*Math.sin(i)),d:2100+i/n*3600,s:.5+.6*((i*.77)%1),p:i})}
  const im=emhKept().slice(0,VW>VH?8:6).map(x=>x.img).filter(Boolean),box=PT.querySelector('.emb-ptp');box.innerHTML='';
  const POS=VW>VH?[[.16,.2],[.84,.18],[.3,.38],[.7,.4],[.4,.13],[.6,.15],[.1,.5],[.9,.5]]:[[.2,.15],[.79,.13],[.5,.085],[.16,.36],[.85,.345],[.5,.27]];
@@ -8064,7 +8064,7 @@ const TOP={sea:/\b(sea|ocean|salmon|whales?|turtles?|river|coral|fish|octopus|do
 const topics=(t,kind)=>{const a=Object.keys(TOP).filter(k=>TOP[k].test(t));if(kind==='joke')a.push('laughs');if(kind==='smart'||kind==='simple'||/\b(clever ideas|ideas)\b/i.test(t))a.push('ideas');return a};
 let taste=LS.get(TK,null);
 if(!taste||typeof taste!=='object'){taste={};for(const x of(LS.get('happy-kept',[])||[]))for(const k of topics(String(x.title||''),x.kind))taste[k]=(taste[k]||0)+1;LS.set(TK,taste)}
-function learn(a){if(!a.length)return;for(const k of a)taste[k]=Math.min(99,(taste[k]||0)+1);LS.set(TK,taste)}
+function learn(a){if(!a.length)return;for(const k of a)taste[k]=Math.min(99,(taste[k]||0)+1);LS.set(TK,taste);shape()}
 const favs=()=>Object.keys(taste).filter(k=>taste[k]>1).sort((a,b)=>taste[b]-taste[a]);
 /* 3. she joins in: a place inside the picture of Read and Watch, and under the mirror ball in Shake it off */
 const SPOT={read:{p:[.87,.80,1080,1300],w:[.85,.80,1800,684]},movies:{p:[.868,.765,1080,1397],w:[.79,.85,1800,684]}};
@@ -8077,7 +8077,7 @@ function pageSeat(){if(resting||homeOpen())return null;const sk=shown('shake');
  if(sk){const b=sk.querySelector('.sk-ring').getBoundingClientRect();if(b.width<40||b.top+b.height/2<150)return null;const r=(lap()?38:33)*Math.min(1.15,.85+.15*gw)*Math.min(1,b.height/260);return{x:b.left+b.width/2,y:b.top+b.height/2+b.height*.19,r,k:'shake'}}
  for(const k of['read','movies']){const e=shown(k);if(!e)continue;const i=e.querySelector('.wld-hh i');if(!i)return null;const b=i.getBoundingClientRect();if(!b.width)return null;
   const w=innerWidth>=600,s=SPOT[k][w?'w':'p'],z=Math.max(b.width/s[2],b.height/s[3]),hx=(parseFloat(i.parentNode.style.getPropertyValue('--hx'))||50)/100,r=(lap()?31:24)*Math.min(1.35,gw);
-  const x=b.left+(b.width-s[2]*z)*hx+s[0]*s[2]*z;const y=Math.min(b.top+(b.height-s[3]*z)*.5+s[1]*s[3]*z,b.top+roof(e,k,b.top,Math.min(x,VW-r*1.75)-r));return y-r*3<(w?96:138)||y>VH-20?null:{x:Math.min(x,VW-r*1.75),y:y-r*.92,r,k}}
+  const x=b.left+(b.width-s[2]*z)*hx+s[0]*s[2]*z;const y=Math.min(b.top+(b.height-s[3]*z)*.5+s[1]*s[3]*z,b.top+roof(e,k,b.top,Math.min(x,VW-r*tailRoom())-r));return y-r*3<(w?96:138)||y>VH-20?null:{x:Math.min(x,VW-r*tailRoom()),y:y-r*.92,r,k}}
  return null}
 /* the mirror ball and its lights live inside the page, so they cost nothing elsewhere */
 {const sk=$('shake'),ui=sk&&sk.querySelector('.sk-ring');if(ui){const d=document.createElement('div');d.className='emb-db';d.setAttribute('aria-hidden','true');d.innerHTML='<b></b><i></i>';sk.insertBefore(d,ui);const l=document.createElement('div');l.className='emb-dots';l.setAttribute('aria-hidden','true');l.innerHTML='<i></i>';sk.insertBefore(l,d)}}
@@ -8086,10 +8086,10 @@ const jamming=()=>{const s=shown('shake');return!!(s&&s.classList.contains('run'
 const morning=()=>{const h=new Date().getHours();return h>=5&&h<11};
 function isBday(){const b=LS.get(BK,null);if(!b)return false;const n=new Date(),y=n.getFullYear(),leap=new Date(y,1,29).getMonth()===1;let[m,d]=b;if(m===2&&d===29&&!leap)d=28;return n.getMonth()+1===m&&n.getDate()===d}
 let bday=isBday(),bl=0,stretchAt=-1,strT=0,ballAt=0,munch=null,nextMunch=0,nextSpin=0;
-const ballOn=()=>(taste.animals||0)>=3&&!resting;
+const ballOn=()=>(taste.animals||0)>=3&&!resting&&!(night()&&!peek);
 function daily(now){if(now-(daily.at||-1e9)<20000)return;daily.at=now;bday=isBday()}
 /* what her body does when nothing else is going on */
-function living(now,dt,P){daily(now);const seat=lastK,free=!meal&&!dance&&!party&&!breathing&&E.mode==='seat';
+function living(now,dt,P){daily(now);growParts(now,dt);const seat=lastK,free=!meal&&!dance&&!party&&!breathing&&E.mode==='seat';
  if(seat!==where){where=seat;ballAt=0;munch=null;nextMunch=now+1800;nextSpin=now+1500;D.classList.toggle('emb-jam',seat==='shake')}
  const cosy=night()&&free&&seat!=='shake'&&E.r>12&&!resting;bl+=((cosy?1:0)-bl)*(1-Math.exp(-dt*(RM?60:4)));if(bl<.004)bl=0;
  if(ballOn()&&(seat==='home'||peek&&peek.ball)){if(!ballAt)ballAt=now+(seat==='home'?250:0)}else ballAt=0;
@@ -8100,6 +8100,7 @@ function living(now,dt,P){daily(now);const seat=lastK,free=!meal&&!dance&&!party
  if(seat==='movies')eatCorn(now);
  if(morning()&&seat==='home'&&!sheetOn){if(stretchAt<0&&E.a>.9)stretchAt=now+900;
   if(stretchAt>0&&now>=stretchAt){const u=(now-stretchAt)/2700;if(u>=1){stretchAt=now+24000;E.mouth=0;sqv=-4;express('happy',1.6)}else return stretch(u)}}
+ {const m=YP.find(p=>p.k==='music');if(m&&m.a>.4&&E.r>12&&bl<.5){const n=Math.sin(E.t*3.2);return{...P,rot:P.rot+.055*n,sy:P.sy-.03*Math.abs(n)}}}
  if(bl>.5)return{...P,sy:P.sy-.05*bl+.022*bl*Math.sin(E.t*1.1)};
  return P}
 function stretch(u){const P={...REST},s=(a,b)=>Math.max(0,Math.min(1,(u-a)/(b-a))),e=x=>x*x*(3-2*x),up=e(s(.14,.42))*(1-e(s(.72,.92))),dn=e(s(0,.12))*(1-e(s(.14,.3)));
@@ -8115,9 +8116,9 @@ function onHer(r,t){const im=(n,x,y,s)=>{const i=pr(n);if(i)g.drawImage(i,x-s/2,
   if(munch){const u=(performance.now()-munch.t0)/620;if(u<1){const x=r*(.72*(1-u)),y=r*(.02+.36*u)-r*.75*4*u*(1-u)*.6;g.fillStyle='#FFF6DF';g.beginPath();g.arc(x,y,r*.085,0,7);g.arc(x+r*.07,y-r*.05,r*.07,0,7);g.arc(x-r*.05,y-r*.06,r*.06,0,7);g.fill()}}}
  if(bday&&r>7){g.save();g.translate(-r*.30,-r*.74);g.rotate(-.27);im('hat',0,-r*.30,r*1.9);g.restore()}}
 /* the ball: drops in, waits, then rolls past her feet to the other side */
-function drawBall(now,f){if(!ballAt||!f||party||meal&&!peek)return;const T=(now-ballAt)/1000;if(T<0)return;const i=pr('ball');if(!i)return;const r=f.r,R=r*.40,gy=E.y+r*.92,s0=peek&&peek.x<VW/2?1:-1;let h=0,x,rot=0,front=0;
+function drawBall(now,f){if(!ballAt||!f||party||meal&&!peek)return;const T=(now-ballAt)/1000;if(T<0)return;const i=pr('ball');if(!i)return;const r=f.r,R=r*.40,gy=E.y+r*.92,fr=YP.some(p=>p.k==='people'),s0=peek?(peek.x<VW/2?1:-1):YP.length?(fr?side():-side()):-1;let h=0,x,rot=0,front=0;
  if(RM)x=s0*1.5;else{const b=(a,b2,k)=>{const u=(T-a)/(b2-a);return u>=0&&u<1?k*4*u*(1-u):0};h=T<.42?4.4*(1-(T/.42)**2):b(.42,.96,1.25)+b(.96,1.3,.42)+b(1.3,1.5,.12);
-  const Q=Math.max(0,T-2.4),n=Math.floor(Q/8.5),c=Q-n*8.5,sd=s0*(n%2?-1:1),u=Math.max(0,Math.min(1,(c-4.2)/1.7)),e=u<.5?2*u*u:1-2*(1-u)*(1-u);x=sd*1.5*(1-2*e);rot=(s0*1.5-x)*r/R*-1;front=Math.sin(Math.PI*e);
+  const Q=Math.max(0,T-2.4),n=Math.floor(Q/8.5),c=Q-n*8.5,sd=s0*(n%2?-1:1),u=fr?0:Math.max(0,Math.min(1,(c-4.2)/1.7)),e=u<.5?2*u*u:1-2*(1-u)*(1-u);x=sd*1.5*(1-2*e);rot=(s0*1.5-x)*r/R*-1;front=Math.sin(Math.PI*e);
   if(u>0&&u<1&&!sheetOn){E.tlx=Math.max(-1,Math.min(1,x*.8));E.tly=.8;glanceEnd=E.t+.4}if(u>=1&&ballAt.n!==n&&drawBall.n!==n){drawBall.n=n;E.hop=r*.35;express('happy',1.3)}}
  const px=E.x+x*r,py=gy-R*.92+front*r*.24;g.globalAlpha=E.a*.3/(1+h);g.fillStyle='#1A1208';g.beginPath();g.ellipse(px,py+R*.93,R*.95,R*.24,0,0,7);g.fill();
  g.globalAlpha=E.a;g.save();g.translate(px,py-h*r);g.rotate(rot);g.drawImage(i,-R*1.15,-R*1.15,R*2.3,R*2.3);g.restore();g.globalAlpha=1}
@@ -8148,11 +8149,86 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#skGo,#skAgain,#sndPP')))return;const n=Date.now();if(n-(LS.get('happy.ember.mus',0)||0)<6e5)return;LS.set('happy.ember.mus',n);learn(['music'])});
 /* what she says she knows, and the birthday question (only asked if you open it) */
 const LIKE={animals:'animals',sea:'the sea',nature:'nature',people:'kind people',ideas:'clever ideas',laughs:'a good laugh',music:'music'};
-function knows(){const f=favs().slice(0,2).map(k=>LIKE[k]);return f.length?`You like ${f.join(' and ')}. I remember.`:''}
+function knows(){const f=favs().slice(0,2).map(k=>LIKE[k]);return f.length?`You like ${f.join(' and ')}. ${YP.length?'It shows on me':'I remember'}.`:''}
 function bdayView(){const b=LS.get(BK,null)||[0,0],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
  S.innerHTML=`<h2>When is your<br>birthday?</h2><p class="gr-sub">Only so I can wear my hat. It stays on this device.</p><div class="emb-bd"><select aria-label="Day" id="embBd"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option${b[1]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Month" id="embBm"><option value="">Month</option>${M.map((m,i)=>`<option value="${i+1}"${b[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><button type="button" class="emb-bs" id="embBo">Remember it</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">${b[0]?'Back':'Not now'}</button>`;bindCommon();
  $('embBo').onclick=()=>{const d=+$('embBd').value,m=+$('embBm').value;if(!d||!m){$(d?'embBm':'embBd').focus();return}const mx=new Date(2024,m,0).getDate();LS.set(BK,[m,Math.min(d,mx)]);bday=isBday();E.hop=9;express('happy',2);burst(10);closeSheet();toast(bday?'Happy birthday!':'I\u2019ll have my hat ready.')}}
-function forget(){taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;ballAt=0;closeSheet();toast('Forgotten. We start fresh.')}
+function forget(){taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('Forgotten. We start fresh.')}
+
+/* ---------- YOURS (22 Dec): what you like shapes her. Parts are made of her own fire, or are real things in the same look as her glasses.
+   One part from what you like most, and a second from the next one, if it sits somewhere else on her. Her face and body never change.
+   PART[k]: at = the place it takes (tip, head, near). tip = how much of the plain flame tip stays. back/front(r,h,t,a) draw behind and over her body:
+   r body size, h height of the flame tip, t seconds, a 0..1 how far it has grown. 0,0 is the middle of her body. SD = this device's own small differences. ---------- */
+const TAU=Math.PI*2,mix=(a,b,k)=>a+(b-a)*k;
+const fire=(y0,y1,st)=>{const q=g.createLinearGradient(0,y0,0,y1);st.forEach(([o,c])=>q.addColorStop(o,c));return q};
+/* a tongue of fire from 0,0 up: W half width at the foot, L length, k bend at the tip */
+function lick(W,L,k){g.beginPath();g.moveTo(-W,0);g.bezierCurveTo(-W*1.12,-L*.42,-W*.58+k*.45,-L*.7,k,-L);g.bezierCurveTo(W*.66+k*.45,-L*.7,W*1.12,-L*.42,W,0);g.quadraticCurveTo(0,W*.7,-W,0);g.closePath()}
+/* a ribbon of fire along a line: pt(u) the line, w(u) half its width */
+function ribbon(pt,w,n){const l=[],m=[];for(let i=0;i<=n;i++){const u=i/n,p=pt(u),q=pt(u+.004),o=pt(u-.004),x=q[0]-o[0],y=q[1]-o[1],d=Math.hypot(x,y)||1,k=w(u);l.push([p[0]+y/d*k,p[1]-x/d*k]);m.push([p[0]-y/d*k,p[1]+x/d*k])}
+ g.beginPath();l.concat(m.reverse()).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath()}
+const PART={
+/* a small fox made of fire: ears that twitch, a tail that wags */
+animals:{at:'head',tip:.66,back(r,h,t,a){const w=RM?0:Math.sin(t*3.1)*.12+Math.sin(t*1.1)*.08,s=side();if(r>12){g.save();g.translate(s*r*.60,r*.62);g.scale(s,1);g.rotate(w);const L=r*1.5*a;
+  g.beginPath();g.moveTo(-r*.1,r*.2);g.bezierCurveTo(L*.45,r*.36,L*.98,r*.08,L*.88,-L*.56);g.bezierCurveTo(L*.86,-L*.74,L*.7,-L*.9,L*.52,-L*.98);g.bezierCurveTo(L*.62,-L*.72,L*.5,-L*.5,L*.36,-L*.34);g.bezierCurveTo(L*.24,-L*.2,L*.1,-r*.1,-r*.1,-r*.2);g.closePath();
+  g.fillStyle=fire(r*.3,-L,[[0,'#EF5A28'],[.45,'#FF8036'],[.72,'#FFAE55'],[1,'rgba(255,236,186,.92)']]);g.fill();g.restore()}
+  for(const e of[-1,1]){const tw=RM?0:Math.max(0,Math.sin(t*.83+e*1.4)-.93)*2.6*Math.sin(t*38);g.save();g.translate(e*r*.47,-r*.46);g.rotate(e*(.33+SD.tilt*.1)+tw*.25+(RM?0:.03*Math.sin(t*2.3+e)));const L2=r*1.30*a,W=r*.42*mix(.7,1,a);
+   lick(W,L2,-e*r*.05);g.fillStyle=fire(0,-L2,[[0,'#FF7830'],[.55,'#FF8A39'],[1,'#FFB860']]);g.fill();
+   g.translate(-e*r*.02,-r*.12);lick(W*.52,L2*.66,-e*r*.03);g.fillStyle=fire(0,-L2*.7,[[0,'rgba(255,218,158,.95)'],[1,'rgba(255,200,142,.7)']]);g.fill();g.restore()}}},
+/* the flame rolls over like a wave */
+sea:{at:'tip',tip:.62,back(r,h,t,a){const s=side(),sw=RM?0:Math.sin(t*1.15),H=mix(.66,1,a);g.save();g.scale(s,1);const X=x=>x*r,Y=y=>-y*r*H,l=.05*sw;
+  const P=()=>{g.beginPath();g.moveTo(X(-.97),r*.2);g.bezierCurveTo(X(-1.04),Y(.62),X(-.74),Y(1.50),X(-.10),Y(2.02));g.bezierCurveTo(X(.40),Y(2.42),X(1.16),Y(2.34),X(1.40+l),Y(1.70+l));g.bezierCurveTo(X(1.48+l),Y(1.46),X(1.42+l),Y(1.22),X(1.20+l),Y(1.02));g.bezierCurveTo(X(1.24),Y(1.36),X(1.06),Y(1.70),X(.74),Y(1.70));g.bezierCurveTo(X(.40),Y(1.70),X(.28),Y(1.28),X(.52),Y(.90));g.bezierCurveTo(X(.72),Y(.62),X(.98),Y(.42),X(.97),r*.2);g.closePath()};
+  const foam=k=>fire(Y(1.62),Y(1.92),[[0,'rgba(226,249,255,0)'],[1,`rgba(226,249,255,${k})`]]);
+  const body=()=>fire(r*.1,Y(2.3),[[0,'#F4672C'],[.34,'#FF8038'],[.50,'#FF9F6A'],[.63,'#D9C0B0'],[.78,'#6CC4D8'],[1,'#4AAFD0']]);
+  P();g.fillStyle=fire(Y(1.2),Y(1.62),[[0,'#FF9F6A'],[.45,'rgba(200,236,244,1)'],[1,'#F4FDFF']]);g.fill();g.save();P();g.clip();g.translate(-r*.10,r*.13*H);P();g.fillStyle=body();g.fill();
+  g.save();P();g.clip();g.translate(-r*.13,r*.20*H);P();g.strokeStyle=foam(.55);g.lineWidth=r*.05;g.stroke();g.translate(-r*.12,r*.20*H);P();g.strokeStyle=foam(.32);g.lineWidth=r*.04;g.stroke();g.restore();
+  /* below the crest it is plain fire again */g.fillStyle=fire(r*.1,Y(1.25),[[0,'#F4672C'],[.6,'#FF8038'],[1,'rgba(255,150,96,0)']]);g.fillRect(-r*2,Y(1.25),r*4,r*3);g.restore();
+  g.fillStyle='#EAFBFF';for(let i=0;i<5;i++){const u=RM?.2+i*.15:(t*.38+i*.21)%1,x=X(1.24+.15*Math.sin(i*2.4)+u*.20),y=Y(1.10)+u*r*1.0;g.globalAlpha=E.a*(1-u)*(u<.2?u/.2:1)*.9;g.beginPath();g.arc(x,y,r*(.06-.02*u+.016*(i%3)),0,TAU);g.fill()}g.globalAlpha=E.a;g.restore()}},
+/* the tip grows two leaves */
+nature:{at:'tip',tip:.74,back(r,h,t,a){const sw=RM?0:Math.sin(t*1.3)*.06,y0=-h*.86;g.save();g.translate(swayAt(r,h,y0,t)*.95,y0);g.rotate(sw);
+  g.strokeStyle=fire(r*.45,-r*.2,[[0,'#FF9A44'],[.55,'#D9B24A'],[1,'#A9C24C']]);g.lineCap='round';g.lineWidth=r*.13;g.beginPath();g.moveTo(0,r*.5);g.quadraticCurveTo(r*.05,r*.1,0,-r*.20);g.stroke();
+  for(const[e,k,an]of[[1,.86,.80],[-1,1,.98+SD.tilt*.12]]){g.save();g.translate(0,-r*.15);g.rotate(e*side()*(an+(RM?0:.07*Math.sin(t*1.7+e*1.3))));const L=r*1.25*k*a,W=r*.37*k*mix(.6,1,a);
+   const leaf=()=>{g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-W*1.15,-L*.22,-W*1.02,-L*.72,0,-L);g.bezierCurveTo(W*1.02,-L*.72,W*1.15,-L*.22,0,0);g.closePath()};leaf();g.fillStyle=fire(0,-L,[[0,'#E8B844'],[.30,'#B4C74C'],[.75,'#74B850'],[1,'#C6E486']]);g.fill();
+   g.save();leaf();g.clip();const q=g.createLinearGradient(-W,0,W,0);q.addColorStop(0,'rgba(255,252,206,.34)');q.addColorStop(.49,'rgba(255,252,206,.10)');q.addColorStop(.5,'rgba(38,92,40,.20)');q.addColorStop(1,'rgba(38,92,40,.02)');g.fillStyle=q;g.fillRect(-W*1.4,-L,W*2.8,L);
+   g.strokeStyle='rgba(255,252,214,.42)';g.lineWidth=r*.022;for(let i=1;i<4;i++)for(const z of[-1,1]){g.beginPath();g.moveTo(0,-L*(.16+i*.16));g.quadraticCurveTo(z*W*.4,-L*(.24+i*.17),z*W*.9,-L*(.36+i*.17));g.stroke()}g.restore();
+   g.strokeStyle='rgba(255,252,214,.72)';g.lineWidth=r*.036;g.beginPath();g.moveTo(0,-L*.04);g.lineTo(0,-L*.84);g.stroke();g.restore()}g.restore()}},
+/* soft headphones, and she nods along */
+music:{at:'head',tip:1,front(r,h,t,a){const i=pr('phones');if(!i)return;const s=r*3.2*mix(.7,1.02,a);g.globalAlpha=E.a*Math.min(1,a*2.4);g.drawImage(i,-s/2,-s/2-r*.02,s,s);g.globalAlpha=E.a}},
+/* kind people: she is never alone. A small flame leans on her */
+people:{at:'near',tip:1,back(r,h,t,a){const s=-side(),R=r*.50*mix(.55,1,a),T=t*1.18+5,x=s*r*(1.0+.42*a+(YP.some(p=>p.k==='music')?.24:0)),hop=RM?0:Math.max(0,Math.sin(t*1.05))**14*r*.22,K=[E.expr,E.blink,E.lookX,E.lookY,E.mouth];g.save();g.translate(x,r-R-hop);g.rotate(-s*(.13+(RM?0:.03*Math.sin(t*1.6))));
+  g.globalAlpha=E.a*.45;g.drawImage(HALO,-R*2.4,-R*4,R*4.8,R*6);g.globalAlpha=E.a;const H=R*(2.0+.22*Math.sin(T*2.3));flamePath(0,0,R,H,T);g.fillStyle=fire(R,-H,[[0,'#F2602B'],[.42,'#FF8436'],[.8,'rgba(255,160,80,.8)'],[1,'rgba(255,185,100,.3)']]);g.fill();
+  const q=g.createRadialGradient(0,R*.28,0,0,R*.05,R*1.3);q.addColorStop(0,'#FFFBEC');q.addColorStop(.34,'#FFE6A6');q.addColorStop(.66,'#FFB650');q.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=q;flamePath(0,R*.14,R*.74,H*.6,T+.7);g.fill();
+  E.expr=K[0]==='joy'?'joy':/sleep|yawn/.test(K[0])?'sleepy':'happy';E.lookX=-s*.35;E.lookY=.1;drawEyes(0,0,R,T);[E.expr,E.blink,E.lookX,E.lookY,E.mouth]=K;g.restore()}},
+/* clever ideas: small lights that circle her head */
+ideas:{at:'near',tip:1,back(r,h,t,a){orbit(r,t,a,-1)},front(r,h,t,a){orbit(r,t,a,1)}},
+/* a good laugh: the tip curls up, and the curl bounces when she giggles */
+laughs:{at:'tip',tip:.66,back(r,h,t,a){const s=side(),c=t%5.2,gg=RM?0:Math.exp(-c*1.5)*Math.sin(c*21),k=mix(.62,1,a);g.save();g.translate(0,-r*.30);g.rotate((RM?0:.05*Math.sin(t*1.6))+gg*.10);g.scale(s*k,k*(1+gg*.13+sq*.5));
+  const pt=u=>{if(u<.42){const v=Math.max(-.01,u/.42),w=1-v;return[r*(3*w*w*v*-.03+3*w*v*v*-.50+v*v*v*.26),-r*(w*w*w*-.42+3*w*w*v*.52+3*w*v*v*1.52+v*v*v*1.52)]}const v=(u-.42)/.58,A=-Math.PI/2+v*TAU*1.22,R=r*mix(.47,.05,Math.pow(v,.8));return[r*.26+Math.cos(A)*R*1.02,-r*1.05+Math.sin(A)*R]};
+  g.fillStyle='#FF8A3A';g.beginPath();g.arc(r*.27,-r*1.05,r*.40,0,TAU);g.fill();
+  ribbon(pt,u=>r*(u<.42?mix(.86,.225,Math.pow(Math.max(0,u)/.42,.86)):mix(.225,.05,(u-.42)/.58)),84);g.fillStyle=fire(0,-r*1.75,[[0,'#FF7B31'],[.55,'#FF9240'],[1,'#FFBE62']]);g.fill();
+  ribbon(u=>pt(.30+u*.66),u=>r*.115*Math.sin(Math.PI*Math.pow(u,.62)),60);g.fillStyle='rgba(255,226,150,.62)';g.fill();g.restore()},
+ face(r,a){g.fillStyle=`rgba(214,96,44,${.55*a})`;for(const e of[-1,1])for(const[x,y]of[[.56,.34],[.68,.42],[.70,.28]]){g.beginPath();g.arc(e*r*x+E.lookX*r*.05,r*y,r*.030,0,TAU);g.fill()}}}};
+function orbit(r,t,a,side){const n=a<.45?1:a<.8?2:3;for(let i=0;i<n;i++){const sp=(i%2?-1:1)*(1.25+.2*i),ph=i*2.2+SD.tilt*3,til=(i-1)*.30+.08,Rx=r*(1.30+.12*i),Ry=r*.30;const at=q=>{const A=(RM?1:t)*sp+ph-q*Math.sign(sp),x=Math.cos(A)*Rx,y=Math.sin(A)*Ry;return[x*Math.cos(til)-y*Math.sin(til),x*Math.sin(til)+y*Math.cos(til)-r*(1.42-.14*i),Math.sin(A)]};
+  g.lineCap='butt';for(let j=13;j>0;j--){const p=at(j*.085),q=at((j-1)*.085);if((p[2]>0?1:-1)!==side)continue;g.strokeStyle=`rgba(255,226,150,${.62*(1-j/14)**1.6*a})`;g.lineWidth=r*.11*(1-j/16);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}
+  const p=at(0);if((p[2]>0?1:-1)!==side)continue;const z=1+.22*p[2],R=r*.13*z*a;g.globalAlpha=E.a*.9;g.globalAlpha=E.a*.55;g.drawImage(HALO,p[0]-R*3.2,p[1]-R*3.2,R*6.4,R*6.4);g.globalAlpha=E.a;const q=g.createRadialGradient(p[0],p[1],0,p[0],p[1],R*1.25);q.addColorStop(0,'#FFFDF2');q.addColorStop(.55,'#FFF0B8');q.addColorStop(1,'rgba(255,206,110,0)');g.fillStyle=q;g.beginPath();g.arc(p[0],p[1],R*1.25,0,TAU);g.fill()}}
+/* which parts she has, from what you like. The most liked one leads, and only gives way when another is two likes ahead, so she never flickers between shapes. */
+const SD=LS.get('happy.ember.sd',null)||{side:Math.random()<.5?-1:1,tilt:Math.random()*2-1};LS.set('happy.ember.sd',SD);
+const side=()=>where==='read'||where==='movies'?1:SD.side;
+const YP=[];const grown=n=>Math.min(1,.56+.44*(n-2)/6);
+const SAY={animals:'Look, ears! You gave me those.',sea:'There\u2019s a wave in me now.',nature:'I\u2019m growing leaves!',music:'Now I hear the music too.',people:'I made a friend.',ideas:'You give me bright ideas.',laughs:'You make me curl up laughing.'};
+function shape(first){const C=k=>taste[k]||0,f=Object.keys(PART).filter(k=>C(k)>1).sort((a,b)=>C(b)-C(a));let m=LS.get('happy.ember.form',null);
+ if(!m||!PART[m]||C(m)<2||C(f[0])>=C(m)+2)m=f[0]||null;LS.set('happy.ember.form',m);const s=m&&f.find(k=>k!==m&&PART[k].at!==PART[m].at&&C(k)>2),want=m?{[m]:grown(C(m))}:{};if(s)want[s]=grown(C(s))*.88;
+ for(const p of YP)p.to=want[p.k]||0;for(const k in want)if(!YP.some(p=>p.k===k))YP.push({k,to:want[k],a:first?want[k]:0,v:0,at:first?0:performance.now()+1150})}
+/* a new part pops out like a little spring, and she is delighted with it */
+function growParts(now,dt){for(let i=YP.length-1;i>=0;i--){const p=YP[i];if(p.at){if(now<p.at)continue;p.at=0;if(!resting){express('joy',2);if(!RM){E.hop=E.r*.5;sqv=-4}burst(8);sayBy(SAY[p.k])}}
+ if(RM)p.a=p.to;else if(p.a!==p.to||p.v){p.v+=((p.to-p.a)*95-p.v*11)*dt;p.a=Math.max(0,p.a+p.v*dt);if(Math.abs(p.to-p.a)<.002&&Math.abs(p.v)<.01){p.a=p.to;p.v=0}}if(!p.to&&p.a<.02)YP.splice(i,1)}}
+/* her line stands beside her, never on the buttons of the card */
+let sayTill=0;function sayBy(m){toast(m);if(party||breathing||E.a<.5||E.r<12)return;sayTill=performance.now()+2500;const t=$('embToast'),w=t.offsetWidth,l=Math.max(12,Math.min(VW-w-12,peek?(VW<600&&peek.x>VW/2?peek.x-peek.r*1.7-w:peek.x+peek.r*1.7):E.x-w/2));
+ Object.assign(t.style,{left:l+'px',transform:'none',bottom:(peek?14:VH-E.y+E.r*3.1)+'px'})}
+const onPart=(p,r)=>p.a>.02&&!(p.k==='people'&&(r<12||peek||VW<600&&(where==='read'||where==='movies')))&&!(p.k==='ideas'&&r<12);
+function parts(fn,r,h,t){for(const p of YP){const f=PART[p.k][fn];if(f&&onPart(p,r)){g.save();fn==='face'?f(r,Math.min(1,p.a)):f(r,h,t,p.a);g.restore();g.globalAlpha=E.a}}}
+const tipLeft=()=>YP.reduce((m,p)=>Math.min(m,mix(1,PART[p.k].tip,Math.min(1,p.a))),1);
+const tailRoom=()=>YP.some(p=>p.k==='animals')?2.12:1.75;
+shape(true);
 
 /* ---------- grain ---------- */
 const gn=document.createElement('canvas');gn.width=gn.height=64;{const c=gn.getContext('2d'),d=c.createImageData(64,64);
@@ -8172,7 +8248,7 @@ const spr=(n,st)=>{const c=document.createElement('canvas');c.width=c.height=n;c
 const HALO=spr(128,[[0,'rgba(255,122,44,.95)'],[.3,'rgba(255,122,44,.62)'],[.52,'rgba(255,128,50,.26)'],[.76,'rgba(255,140,60,.07)'],[1,'rgba(255,150,70,0)']]);
 function drawEmber(dt,P=REST){
  const t=E.t,r=E.r*E.s,cx=E.x,cy=E.y-E.hop-(RM?0:Math.sin(t*2.1)*r*.05);if(r<1||E.a<.01)return null;
- const coal=resting&&!sheetOn&&!breathing,nt=night(),hTip=r*((coal?1.2:2.15-.5*bl)+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9))+E.flare*r*1.1;
+ const coal=resting&&!sheetOn&&!breathing,nt=night(),hTip=r*((coal?1.2:(2.15-.5*bl)*tipLeft())+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9))+E.flare*r*1.1*tipLeft()**2;
  const bx=cx+P.x*r,by=cy-P.j*r;
  if(!RM&&!coal&&t>nextTongue){nextTongue=t+.22+Math.random()*.35;tongues.push({x:(Math.random()-.5)*r*.5,life:0,max:.38+Math.random()*.22,sz:.34+Math.random()*.16,r})}
  g.save();
@@ -8182,14 +8258,15 @@ function drawEmber(dt,P=REST){
  if(P.arm>.03)for(const s of[-1,1]){g.save();g.translate(s*r*(.7-.5*Math.abs(Math.sin(P.th/2))),r*.34);g.rotate(s*(1.42-.5*P.arm+.2*Math.sin(t*9+s)+.3*s*P.sw));const L=r*.86*Math.min(1.15,P.arm),W=r*.2,k=Math.sin(t*8+s)*r*.07;
   g.beginPath();g.moveTo(-W,0);g.bezierCurveTo(-W*1.05,-L*.45,-W*.62+k,-L*.72,k*1.6,-L);g.bezierCurveTo(W*.72+k,-L*.72,W*1.05,-L*.45,W,0);g.closePath();
   const q=g.createLinearGradient(0,0,0,-L);q.addColorStop(0,'#FF7430');q.addColorStop(.55,'#FF8E3C');q.addColorStop(1,'rgba(255,196,110,.7)');g.fillStyle=q;g.fill();g.restore()}
+ if(!coal)parts('back',r,hTip,t);
  flamePath(0,0,r,hTip,t);let q=g.createLinearGradient(0,r,0,-hTip);
  q.addColorStop(0,nt?'#DE4A20':'#EF5527');q.addColorStop(.42,nt?'#F66C2C':'#FF7B31');q.addColorStop(.8,'rgba(255,150,70,.78)');q.addColorStop(1,'rgba(255,175,90,.28)');g.fillStyle=q;g.fill();
  for(let i=tongues.length-1;i>=0;i--){const k=tongues[i];k.life+=dt;const p=k.life/k.max;if(p>=1){tongues.splice(i,1);continue}
-  const tr=r*k.sz*(1-p*.6),y0=-hTip*.55-p*hTip*.55;g.globalAlpha=E.a*(1-p)*(p<.15?p/.15:1)*.85;flamePath(swayAt(r,hTip,y0,t)+k.x*(r/k.r)*(1-p),y0,tr,tr*2.4,t*1.3+i);g.fillStyle='#FF8034';g.fill()}
+  const tr=r*k.sz*(1-p*.6),y0=-hTip*.55-p*hTip*.55;g.globalAlpha=E.a*(1-p)*(p<.15?p/.15:1)*(tipLeft()<.8?.3:.85);flamePath(swayAt(r,hTip,y0,t)+k.x*(r/k.r)*(1-p),y0,tr,tr*2.4,t*1.3+i);g.fillStyle='#FF8034';g.fill()}
  /* soft inner fire: two steps instead of a blur */
  q=g.createRadialGradient(0,r*.28,0,0,r*.05,r*1.3);q.addColorStop(0,'#FFFBEC');q.addColorStop(.34,'#FFE6A6');q.addColorStop(.66,'#FFB650');q.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=q;
  g.globalAlpha=E.a*.4;flamePath(0,r*.1,r*.83,hTip*.72,t+.35);g.fill();g.globalAlpha=E.a;flamePath(0,r*.14,r*.72,hTip*.6,t+.7);g.fill();
- {const c=Math.cos(P.th);if(c>.08){if(c<.999){g.globalCompositeOperation='source-atop';g.translate(Math.sin(P.th)*r*.72,0);g.scale(c,1)}drawEyes(0,0,r,coal?0:t)}}
+ {const c=Math.cos(P.th);if(!coal&&YP.length){g.save();if(P.th)g.scale(Math.max(.3,Math.abs(c)),1);parts('front',r,hTip,t);g.restore()}if(c>.08){if(c<.999){g.globalCompositeOperation='source-atop';g.translate(Math.sin(P.th)*r*.72,0);g.scale(c,1)}drawEyes(0,0,r,coal?0:t);if(!coal)parts('face',r)}}
  if(!coal)onHer(r,t);
  g.restore();return{cx:bx,cy:by,r,hTip}}
 /* cute face: big low-set smiling eyes, tiny smile, soft cheeks, gentle head tilt. Never a flat stare. */
@@ -8444,7 +8521,7 @@ function keepLine(){const i=$('embJl'),v=i.value.trim();if(!v){i.focus();return}
  const end=()=>{f.remove();E.flare=1.1;E.hop=8;express('happy',1.6);burst(10);setTimeout(()=>{closeSheet();toast('Kept. It will come back to you one day.')},900)};
  if(RM||!f.animate){end();return}
  f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${tx*.5}px,${ty*.6-30}px) scale(.6)`,opacity:.9,offset:.55},{transform:`translate(${tx}px,${ty}px) scale(.05)`,opacity:0}],{duration:1100,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=end}
-let tt;function toast(m){const t=$('embToast');t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2400)}
+let tt;function toast(m){const t=$('embToast');t.style.cssText='';t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2400)}
 
 /* look at what you hover (laptop) */
 /* soft glances at your cursor (laptop) or your tap (phone): short, eased, then back to its own life. Never follows constantly. */
@@ -8457,7 +8534,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 raf=requestAnimationFrame(frame);
 let said=false;try{said=sessionStorage.getItem('happy.ember.hi')}catch(e){}
 if(!said){try{sessionStorage.setItem('happy.ember.hi','1')}catch(e){}setTimeout(rise,500)}else{const tg=seatTarget();E.x=tg.x;E.y=tg.y;E.r=tg.r;E.s=1;E.a=1}
-window.happyEmber={bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,startBreath,stopBreath,express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
+window.happyEmber={get parts(){return YP.map(p=>[p.k,+p.a.toFixed(2)])},learn,bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,startBreath,stopBreath,express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
 })();
 </script>
 <!-- EMB END -->
