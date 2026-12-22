@@ -334,6 +334,199 @@ input::placeholder{color:var(--fg2);opacity:.75}
  </div>
 </section>
 
+<!-- FVS START: first visit, "Bring the light back" (22 Dec 2026). A short game a new visitor sees once. Skip is always there. Shows only when this browser has never opened Happy, on the plain address (no #place, no share link). See it again: #welcome, or "Show me around" in Ember's sheet. Ember is the same drawing as in the EMB block. Source: happy-web/extras/first-visit/, re-apply with splice.py -->
+<style id="fvsCss">
+html.fvs-on,html.fvs-on body{overflow:hidden;background:#0A3D83}
+html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
+#fvs{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#0A3D83;color:#fff;font:500 17px/1.4 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:0;transition:opacity .6s}
+#fvs::backdrop{background:none}#fvs.bye{opacity:0;pointer-events:none}
+#fvs *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+#fvs button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;margin:0}
+#fvs button:focus-visible{outline:3px solid #FFD27A;outline-offset:3px}
+#fv-stage,#fv-stage>*{position:absolute;inset:0}#fv-stage{overflow:hidden;touch-action:none}
+.fv-sky{transition:opacity 2.4s ease-in-out}#fv-day{z-index:2;background:linear-gradient(#93A2C6,#C9BFC9 60%);will-change:clip-path}#fv-sun{width:200px;height:200px;margin:-100px;inset:auto;border-radius:50%;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,226,160,0) 46%,rgba(255,236,190,.95) 80%,rgba(255,214,140,0));will-change:transform}
+.fv-pic{position:absolute;background-size:100% 100%;-webkit-mask-image:linear-gradient(transparent,#000 9%);mask-image:linear-gradient(transparent,#000 9%)}
+#fv-dawn{z-index:0;background:linear-gradient(#93A2C6,#C9BFC9 60%)}#fv-night{z-index:1;background:#0A3D83}
+#fv-cv{pointer-events:none;z-index:5}
+#fv-say{inset:auto;left:0;right:0;top:clamp(56px,11vh,120px);text-align:center;padding:0 24px;z-index:4;pointer-events:none}
+#fv-say h1{font-size:clamp(33px,8.6vw,54px);line-height:1.04;letter-spacing:-.035em;font-weight:750;margin:0;text-wrap:balance;text-shadow:0 2px 22px rgba(4,22,56,.45)}
+#fv-say p{font-size:18px;margin:12px 0 0;text-shadow:0 1px 12px rgba(4,22,56,.6)}
+#fv-say>*{transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1)}#fv-say.off>*{opacity:0;transform:translateY(10px)}
+#fvs #fv-skip{inset:auto;left:50%;bottom:calc(clamp(14px,3.4vh,34px) + env(safe-area-inset-bottom,0px)*.5);transform:translateX(-50%);z-index:9;padding:0 24px;height:48px;border-radius:24px;background:rgba(6,20,40,.5);font-weight:650;white-space:nowrap;transition:opacity .3s}
+#fvs .fv-lt{position:absolute;width:84px;height:84px;margin:-42px;border-radius:50%;z-index:3;padding:0;transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
+.fv-lt i{position:absolute;inset:0;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 3px rgba(255,236,196,.85),0 0 34px 12px rgba(255,201,110,.55),inset 0 0 18px rgba(255,220,150,.6);animation:fv-fl 5s ease-in-out infinite alternate}
+.fv-lt:nth-child(2) i{animation-duration:6.2s;animation-delay:-2s}.fv-lt:nth-child(3) i{animation-duration:5.6s;animation-delay:-4s}
+@keyframes fv-fl{from{transform:translate(-5px,6px)}to{transform:translate(6px,-8px)}}
+#fv-lights{z-index:3;pointer-events:none}#fv-lights button{pointer-events:auto}
+#fv-lights.fv-hide .fv-lt:not(.fv-got){opacity:0;transform:scale(.3);pointer-events:none}.fv-lt.fv-got{pointer-events:none;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .4s}.fv-lt.fv-got i{animation-duration:3.6s;box-shadow:0 0 0 5px rgba(255,236,196,.9),0 0 40px 16px rgba(255,201,110,.6)}#fv-lights.fv-off .fv-lt{opacity:0}
+#fv-taste{z-index:6;pointer-events:none;opacity:0;transition:opacity .4s;visibility:hidden}#fv-taste.on{opacity:1;pointer-events:auto;visibility:visible}
+.fv-mid{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+.fv-print{top:clamp(150px,24vh,250px);width:min(62vw,290px,33vh);background:#FFFDF8;padding:10px 10px 14px;border-radius:4px;color:#1B1712;box-shadow:0 30px 50px -18px rgba(0,10,30,.75);animation:fv-dev 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes fv-dev{from{transform:translateX(-50%) translateY(-60px) rotate(-14deg) scale(.7);opacity:0}to{transform:translateX(-50%) rotate(-3deg);opacity:1}}
+.fv-print span{display:block;position:relative;aspect-ratio:1/1;background:url(img/welcome/raven.jpg) center/cover;border-radius:2px;animation:fv-px 1.6s .25s both}
+@keyframes fv-px{from{filter:brightness(2.2) saturate(0) contrast(.4)}to{filter:none}}
+.fv-print b{display:block;margin-top:10px;font-size:15.500px;line-height:1.2;text-align:left;letter-spacing:-.01em}
+#fvs .fv-go{background:#FFC145;color:#23150A;font-weight:750;height:52px;padding:0 26px;border-radius:26px;box-shadow:0 12px 24px -10px rgba(0,0,0,.6);display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.fv-go:active,.fv-door:active{transform:scale(.96)}
+#fvs #fv-hb{position:absolute;right:-22px;top:calc(min(62vw,290px,33vh) - 62px);width:62px;height:62px;border-radius:50%;background:#E6396B;box-shadow:0 10px 22px -6px rgba(120,0,40,.7);animation:fv-hb 1.5s 1.4s ease-in-out infinite}
+#fv-hb svg{width:30px;display:block;margin:auto}@keyframes fv-hb{50%{transform:scale(1.13)}}
+#fv-thr{position:absolute;left:0;width:100%}
+#fv-ans{font-size:clamp(23px,6vw,34px);line-height:1.12;font-weight:750;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance;text-shadow:0 2px 18px rgba(4,22,56,.6)}
+#fv-home{z-index:8;inset:auto 0 0;background:#FFFDF8;color:#15120E;border-radius:30px 30px 0 0;padding:24px 18px 26px;transform:translateY(105%);visibility:hidden;transition:transform .9s cubic-bezier(.22,1,.36,1);padding-bottom:max(26px,env(safe-area-inset-bottom))}
+#fv-home.on{transform:none;visibility:visible}
+.fv-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:860px;margin:0 auto}
+#fvs .fv-door{padding:0;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:.74;text-align:left;color:#fff;background-size:cover;background-position:center;transition:transform .16s}
+.fv-door b{position:absolute;left:10px;right:4px;bottom:12px;font-size:clamp(13.5px,4.2vw,17px);line-height:1.08;letter-spacing:-.02em;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.fv-door::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,8,18,.72))}
+#fvs #fv-all{display:block;margin:10px auto 0;font-weight:550;color:#6A5F54;text-decoration:underline;text-underline-offset:4px;padding:0 16px}
+@media(min-width:800px){#fvs .fv-lt{width:112px;height:112px;margin:-56px}#fvs .fv-door{aspect-ratio:1.7}.fv-door b{font-size:21px;left:18px;bottom:16px}#fv-home{padding:26px 24px 24px}}
+@media(max-height:520px){#fv-say{top:14px}#fv-say h1{font-size:25px}#fv-say p{font-size:15px;margin-top:4px}#fvs .fv-lt{width:72px;height:72px;margin:-36px}.fv-print{top:52px;width:min(24vw,42vh)}#fvs #fv-hb{top:calc(min(24vw,42vh) - 52px);width:52px;height:52px}.fv-print b{font-size:13px;margin-top:7px}#fv-ans{font-size:20px;margin-bottom:8px}#fvs .fv-door{aspect-ratio:2.1}#fvs .fv-go{height:44px}#fv-home{padding:16px 20px 6px}#fvs #fv-all{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){#fvs *{animation:none!important;transition-duration:.01s!important}.fv-print{transform:translateX(-50%) rotate(-3deg)}}
+</style>
+<script>
+(function(){
+const R=document.documentElement;
+function start(){
+if(document.getElementById('fvs')||!window.HTMLDialogElement)return;
+const D=document.createElement('dialog');D.id='fvs';D.tabIndex=-1;D.setAttribute('aria-label','Welcome to Happy');
+D.innerHTML=`<div id="fv-stage"><div class="fv-sky" id="fv-dawn"><div class="fv-pic"></div></div><div class="fv-sky" id="fv-night"><div class="fv-pic"></div></div><div id="fv-sun"></div><div id="fv-lights"></div><canvas id="fv-cv"></canvas><div id="fv-say" aria-live="polite"><h1></h1><p></p></div><div id="fv-taste"></div><button type="button" id="fv-skip">Skip, go straight in</button><div id="fv-home"><div class="fv-doors"></div><button type="button" id="fv-all">Or see everything</button></div></div>`;
+document.body.appendChild(D);R.classList.add('fvs-on');D.showModal();D.focus();
+const $=i=>document.getElementById('fv-'+i),LSET=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
+const cv=$('cv'),g=cv.getContext('2d');let W,H,seat,R0,pic;
+const PL=[
+ {id:'see',img:'news',name:'Photos on a line',door:'Something nice',place:'news',line:'Good things to see.'},
+ {id:'simple',img:'simple',name:'A ball of wool',door:'Something explained',place:'simple',line:'Hard things, made simple.'},
+ {id:'slow',img:'calm',name:'A lantern',door:'A slow moment',place:'calm',line:'A slow moment, when it\u2019s too much.'}];
+const AT=()=>W>800?(H<520?[[.2,.42],[.44,.4],[.68,.42]]:[[.24,.46],[.47,.36],[.74,.45]]):[[.2,.44],[.55,.36],[.8,.5]];
+/* ---- place the meadow so the stone is where Ember stands ---- */
+function size(){W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(d,0,0,d,0,0);
+ const w=W>800,asp=w?1800/637:1200/1100,S=w?[.7328,.7345]:[.683,.757];let ph=Math.max(H*.76,W/asp),pw=ph*asp,l=Math.max(W-pw,Math.min(0,W*.5-S[0]*pw));
+ for(const n of['night','dawn','day']){if(!$(n))continue;const p=$(n).firstChild;p.style.cssText=`left:${l}px;top:${H-ph}px;width:${pw}px;height:${ph}px;background-image:url(img/worlds/lake-${n==='day'?'dawn':n}${w?'-w':''}.webp)`}
+ R0=Math.min(46,Math.max(34,H*.05));seat={x:l+S[0]*pw,y:H-ph+S[1]*ph-R0*.92};pic={l,pw,ph};
+ [...D.querySelectorAll('.fv-lt')].forEach((b,i)=>{const p=AT()[i];b.style.left=p[0]*W+'px';b.style.top=p[1]*H+'px'})}
+$('lights').innerHTML=PL.map((p,i)=>`<button class="fv-lt" data-i="${i}" aria-label="${p.name}"><i style="background-image:url(img/worlds/${p.img}.webp)"></i></button>`).join('');
+D.querySelector('.fv-doors').innerHTML=PL.map(p=>`<button class="fv-door" data-p="${p.place}" style="background-image:url(img/worlds/${p.img}.webp)"><b>${p.door}</b></button>`).join('');
+/* ---- Ember: same drawing as on the site ---- */
+const E={x:0,y:0,s:.62,ts:.62,t:0,hop:0,vh:0,expr:'sleep',blink:1,lookX:0,lookY:.2,lean:0,flare:0,nb:2,bt:-1,tx:null,ty:0,glow:.35,tg:.35};
+const spr=(n,st)=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),q=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);st.forEach(([o,k])=>q.addColorStop(o,k));x.fillStyle=q;x.fillRect(0,0,n,n);return c};
+const HALO=spr(128,[[0,'rgba(255,122,44,.95)'],[.3,'rgba(255,122,44,.62)'],[.52,'rgba(255,128,50,.26)'],[.76,'rgba(255,140,60,.07)'],[1,'rgba(255,150,70,0)']]);
+const SPK=spr(32,[[0,'rgba(255,240,200,1)'],[.3,'rgba(255,214,130,.7)'],[1,'rgba(255,190,90,0)']]);
+const prof=(r,h,y,t,s)=>{if(y>=0)return Math.sqrt(Math.max(0,r*r-y*y));const q=24/Math.max(24,r),u=Math.min(1,-y/h),b=r*Math.pow(1-u,1.3),w=RM?0:.13*u*Math.sin(t*(s>0?7.1:6.3)+y*q*.22+(s>0?0:2.1))+.06*u*Math.sin(t*13.7+y*q*.5);return Math.max(0,b*(1+w))};
+const sway=(r,h,y,t)=>{if(y>=0)return 0;const u=Math.min(1,-y/h);return(RM?0:1)*u*u*(r*.32*Math.sin(t*1.9)+r*.12*Math.sin(t*4.7+1))+E.lean*u*r*.9};
+function flame(cy,r,h,t){g.beginPath();const N=60;for(let i=0;i<=N;i++){const y=r-(r+h)*i/N,x=sway(r,h,y,t)+prof(r,h,y,t,1);i?g.lineTo(x,cy+y):g.moveTo(x,cy+y)}for(let i=N;i>=0;i--){const y=r-(r+h)*i/N;g.lineTo(sway(r,h,y,t)-prof(r,h,y,t,-1),cy+y)}g.closePath()}
+function ember(){const r=R0*E.s,t=E.t,sl=E.expr==='sleep',h=r*((sl?1.2:2.15)+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9)+E.flare);
+ g.save();g.translate(E.x,E.y+R0*.92-r*.92-E.hop);
+ g.globalAlpha=E.glow;g.drawImage(HALO,-r*4.6,-r*5,r*9.2,r*9.2);g.globalAlpha=Math.min(1,E.glow*1.5);g.drawImage(HALO,-r*2.15,r*1.5-(r*3+h*1.05),r*4.3,r*3+h*1.05);g.globalAlpha=1;
+ flame(0,r,h,t);let q=g.createLinearGradient(0,r,0,-h);q.addColorStop(0,'#EF5527');q.addColorStop(.42,'#FF7B31');q.addColorStop(.8,'rgba(255,150,70,.78)');q.addColorStop(1,'rgba(255,175,90,.28)');g.fillStyle=q;g.fill();
+ q=g.createRadialGradient(0,r*.28,0,0,r*.05,r*1.3);q.addColorStop(0,'#FFFBEC');q.addColorStop(.34,'#FFE6A6');q.addColorStop(.66,'#FFB650');q.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=q;g.globalAlpha=.4;flame(r*.1,r*.83,h*.72,t+.35);g.fill();g.globalAlpha=1;flame(r*.14,r*.72,h*.6,t+.7);g.fill();
+ eyes(r,t);g.restore()}
+function eyes(r,t){const ey=r*.1,lx=E.lookX*r*.13,ly=E.lookY*r*.09,w=r*.4,h=r*.48*E.blink,gap=r*.36,ink='rgba(62,26,8,.9)',x0=E.expr;
+ g.save();g.translate(0,ey);g.rotate((RM?0:Math.sin(t*.9)*.07)+E.lookX*.05);g.translate(0,-ey);
+ for(const s of[-1,1]){const bx=s*r*.6+lx*.4,by=ey+r*.28,q=g.createRadialGradient(bx,by,0,bx,by,r*.2);q.addColorStop(0,'rgba(255,112,96,.38)');q.addColorStop(1,'rgba(255,112,96,0)');g.fillStyle=q;g.fillRect(bx-r*.2,by-r*.2,r*.4,r*.4)}
+ g.fillStyle=g.strokeStyle=ink;g.lineCap='round';
+ for(const s of[-1,1]){const x=s*gap+lx,y=ey+ly;g.beginPath();
+  if(x0==='happy'){g.lineWidth=r*.1;g.arc(x,y+r*.1,w*.48,Math.PI*1.1,Math.PI*1.9);g.stroke();continue}
+  if(x0==='sleep'){g.lineWidth=r*.08;g.arc(x,y-r*.06,w*.44,Math.PI*.15,Math.PI*.85);g.stroke();continue}
+  const rx=w/2,ry=Math.max(r*.03,h/2);g.ellipse(x,y,rx,ry,0,Math.PI,0);g.quadraticCurveTo(x,y+ry*1.55,x-rx,y);g.closePath();g.fill();
+  if(ry>r*.09){g.fillStyle='rgba(255,248,236,.95)';g.beginPath();g.arc(x-rx*.28,y-ry*.38,rx*.3,0,7);g.fill();g.beginPath();g.arc(x+rx*.3,y+ry*.22,rx*.12,0,7);g.fill();g.fillStyle=ink}}
+ g.lineWidth=r*.055;g.beginPath();x0==='happy'?g.arc(lx*.5,ey+r*.28,r*.11,Math.PI*.1,Math.PI*.9):g.arc(lx*.5,ey+r*.3,r*.075,Math.PI*.15,Math.PI*.85);g.stroke();g.restore()}
+/* ---- sparks ---- */
+let sp=[];const burst=(x,y,n)=>{if(!RM)for(let i=0;i<n;i++){const a=Math.random()*6.28,v=30+Math.random()*130;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:0,m:.8+Math.random()*1.1,s:4+Math.random()*9})}};
+const fly=Array.from({length:22},()=>({x:Math.random(),y:.42+Math.random()*.5,p:Math.random()*9,s:5+Math.random()*8}));let nightA=1;
+/* ---- loop ---- */
+let run=true,mode='wake',drag=null,hold=0,holding=false,fromSeat=true,gen=0,last=0,hearts=[];
+function loop(now){const dt=Math.min(.05,(now-last)/1000||.016);last=now;E.t+=dt;
+ if(mode==='wake'){hold=Math.max(0,Math.min(1,hold+(holding?dt/.8:0)));E.ts=.62+hold*.38;E.tg=.35+hold*.5;E.flare=hold*.4;if(hold>=1)wake()}
+ else E.flare*=Math.exp(-dt*2.5);
+ const tx=E.tx===null?seat.x:E.tx,ty=E.tx===null?seat.y:E.ty,k=1-Math.exp(-dt*(drag?16:5)),ox=E.x;E.x+=(tx-E.x)*k;E.y+=(ty-E.y)*k;const vx=(E.x-ox)/dt;E.lean+=((-Math.max(-1,Math.min(1,vx/500)))-E.lean)*.2;
+ E.lookX+=((Math.abs(tx-E.x)>6?Math.sign(tx-E.x):0)-E.lookX)*.12;
+ E.s+=(E.ts-E.s)*(1-Math.exp(-dt*7));E.glow+=(E.tg-E.glow)*.06;E.vh-=900*dt;E.hop=Math.max(0,E.hop+E.vh*dt);if(!E.hop)E.vh=0;
+ if(E.bt<0&&E.t>E.nb){E.bt=0;E.nb=E.t+2+Math.random()*3}if(E.bt>=0){E.bt+=dt;const q=E.bt/.16;E.blink=q<.5?1-q*1.8:Math.min(1,.1+(q-.5)*1.8);if(q>=1){E.bt=-1;E.blink=1}}
+ g.clearRect(0,0,W,H);
+ if(nightA>.02)for(const f of fly){g.globalAlpha=nightA*(.35+.35*Math.sin(E.t*1.2+f.p));const x=(f.x+Math.sin(E.t*.13+f.p)*.03)*W,y=(f.y+Math.cos(E.t*.17+f.p)*.02)*H;g.drawImage(SPK,x-f.s,y-f.s,f.s*2,f.s*2)}
+ g.globalAlpha=1;
+ if(mode==='breath'){const b=R0*E.s*4.2;g.globalAlpha=.5;g.drawImage(SPK,E.x-b,E.y-R0*.4-b,b*2,b*2);g.globalAlpha=1}
+ ember();
+ for(let i=sp.length;i--;){const p=sp[i];p.l+=dt;const q=p.l/p.m;if(q>=1){sp.splice(i,1);continue}p.vy+=40*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=1-q;g.drawImage(SPK,p.x-p.s,p.y-p.s,p.s*2,p.s*2)}
+ for(let i=hearts.length;i--;){const h=hearts[i];h.l+=dt/.85;if(h.l>=1){hearts.splice(i,1);h.done();continue}const e=h.l*h.l*(3-2*h.l),x=h.x+(E.x-h.x)*e,y=h.y+(E.y-h.y)*e-Math.sin(h.l*3.14)*110,s=30*(1-.55*e);g.globalAlpha=1;g.fillStyle='#E6396B';g.beginPath();g.moveTo(x,y+s*.45);g.bezierCurveTo(x-s*.9,y-s*.15,x-s*.45,y-s*.75,x,y-s*.28);g.bezierCurveTo(x+s*.45,y-s*.75,x+s*.9,y-s*.15,x,y+s*.45);g.fill()}
+ g.globalAlpha=1;thread&&thread.draw(dt);sun&&sunTick(dt);if(run)requestAnimationFrame(loop)}
+/* ---- words ---- */
+async function say(a,b=''){const s=$('say'),k=++say.k;s.classList.add('off');await wait(RM?0:240);if(k!==say.k)return;s.children[0].textContent=a;s.children[1].textContent=b;s.classList.remove('off')}say.k=0;
+const jump=v=>{if(!RM){E.vh=v;E.hop=1}};
+/* ---- steps ---- */
+function wake(){mode='hunt';holding=false;E.expr='happy';E.ts=1;E.tg=.75;jump(330);burst(E.x,E.y-20,26);setTimeout(()=>{if(E.expr==='happy')E.expr='open'},1500);$('lights').classList.remove('fv-hide');$('skip').textContent='Skip';hunt()}
+let got=0,liked=false;const keepRaven=()=>{if(!liked)return;liked=false;const K=window.happyKeep,S=window.happySlugOf;if(!K||!S)return;for(const c of document.querySelectorAll('#news .r[data-i]')){const f=S(+c.dataset.i);if(f&&f.slug==='clip-raven-copies-moms-voice'){const b=c.querySelector('[data-keep]');if(b&&!K.has(f.slug))K.tap(b);return}}};const hunt=()=>{mode='hunt';$('lights').classList.remove('fv-hide');say(['Three lights are waiting.','Two more.','One last light.'][got],got?'':'Tap one. Ember will go.')};
+async function grab(i){if(mode!=='hunt')return;mode='busy';drag=null;const b=D.querySelectorAll('.fv-lt')[i],r=b.getBoundingClientRect();E.tx=r.left+r.width/2;E.ty=r.top+r.height/2;const m=gen;await wait(RM?50:420);if(m!==gen)return;
+ burst(E.tx,E.ty,34);E.expr='happy';b.style.opacity=0;b.style.transform='scale(.3)';b.classList.add('fv-got');$('lights').classList.add('fv-hide');await wait(260);if(m!==gen)return;E.tx=null;T[PL[i].id](PL[i],m)}
+const open=h=>{$('lights').style.opacity=0;$('taste').innerHTML=h;$('taste').classList.add('on')},shut=()=>{thread=null;$('lights').style.opacity=1;$('taste').classList.remove('on')};
+async function done(p,m){shut();got++;nightA=1-got/3;$('night').style.opacity=[1,.74,.5,.5][got];orbs();if(got===3){sunrise();burst(E.x,E.y-40,40);for(let i=0;i<46;i++)setTimeout(()=>m===gen&&sp.push({x:Math.random()*W,y:H*(.62+Math.random()*.4),vx:(Math.random()-.5)*22,vy:-40-Math.random()*90,l:0,m:1.8+Math.random()*1.6,s:5+Math.random()*9}),RM?0:i*34)}E.expr='happy';jump(300);burst(E.x,E.y-30,18);say(p.line,'');await wait(2300);if(m!==gen)return;E.expr='open';got<3?hunt():finish()}
+let thread=null;
+const orbs=()=>{const G=[...D.querySelectorAll('.fv-got')],n=G.length,w=G[0]?G[0].offsetWidth:84;G.forEach((b,i)=>{const a=(i-(n-1)/2)*.62,R=R0*3.1,x=seat.x+Math.sin(a)*R,y=seat.y-R0*.3-Math.cos(a)*R;b.style.opacity=1;b.style.transform=`translate(${x-parseFloat(b.style.left)}px,${y-parseFloat(b.style.top)}px) scale(${46/w})`})};
+/* morning spreads out from Ember */
+let sun=null;
+function sunrise(){const d=$('dawn'),x=seat.x,y=seat.y,r=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+60;if(RM){$('night').style.opacity=0;return}
+ const c=d.cloneNode(true);c.id='fv-day';c.style.clipPath='circle(0px)';$('sun').before(c);$('sun').style.left=x+'px';$('sun').style.top=y+'px';sun={c,x,y,r,t:0}}
+function sunTick(dt){sun.t+=dt/2.3;const p=Math.min(1,sun.t),e=p*p*(3-2*p),q=e*sun.r,o=$('sun').style;sun.c.style.clipPath=`circle(${q}px at ${sun.x}px ${sun.y}px)`;o.transform=`scale(${Math.max(.02,q/80)})`;o.opacity=p<.65?1:(1-p)/.35;if(p>=1){$('night').style.opacity=0;sun.c.style.clipPath='none';sun=null;o.opacity=0}}
+const T={
+ see(p,m){say('Look at this one.','');open(`<div class="fv-mid fv-print"><span></span><b>A raven copies his mom\u2019s voice and fools everyone</b><button id="fv-hb" aria-label="Like it. The heart goes to Ember"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21C5 15.500 2 12 2 8.200A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 10 2.200C22 12 19 15.500 12 21z"/></svg></button></div>`);
+  $('hb').onclick=e=>{if($('hb').disabled)return;$('hb').disabled=true;const r=$('hb').getBoundingClientRect();$('hb').style.opacity=0;hearts.push({x:r.left+31,y:r.top+31,l:RM?.99:0,done(){if(m!==gen)return;E.s=1.3;jump(380);liked=true;burst(E.x,E.y-20,22);setTimeout(()=>m===gen&&done(p,m),700)}})}},
+ simple(p,m){say('Why does bad news feel so loud?','Pull the thread.');const low=H<520,h=low?130:230,top=low?64:Math.min(H*.3,seat.y-300);open(`<canvas id="fv-thr" style="top:${top}px;height:${h}px"></canvas><button id="fv-pull" class="fv-mid" style="top:${top}px;width:100%;height:${h}px" aria-label="Pull the thread"></button><div id="fv-ac" class="fv-mid" style="top:${top+(low?88:158)}px;width:min(90%,560px);opacity:0;visibility:hidden;transition:opacity .5s"><p id="fv-ans">Your brain spots danger first.<br>Good things are just quieter.</p><button class="fv-go" style="margin-top:0">That helps</button></div>`);
+  const c=$('thr'),x=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1);c.width=W*d;c.height=h*d;x.scale(d,d);let k=0,tk=0,px=null,fin=false,drawn=false;const N=260,cw=Math.min(150,W*.34);
+  const pt=u=>{const a=u*6.283,tw=1-k,xa=W/2+cw*(.7*Math.sin(a*4+.4)+.36*Math.sin(a*6.6+1.7)),ya=h*.48+h*.4*(.66*Math.cos(a*5.1)+.36*Math.sin(a*7.3+.6)),xb=-20+(W+40)*u,yb=h*.56+Math.sin(u*7+E.t*1.2)*6*(1+tw);const s=k<1?k*k*(3-2*k):1;return[xa+(xb-xa)*s,ya+(yb-ya)*s]};
+  thread={draw(dt){const still=Math.abs(tk-k)<.0015;if(still&&drawn&&!(tk>=1&&!fin))return;drawn=true;k=still?tk:k+(tk-k)*(1-Math.exp(-dt*7));x.clearRect(0,0,W,h);const P=Array.from({length:N+1},(_,i)=>pt(i/N));x.lineCap=x.lineJoin='round';const line=(w,s,o)=>{x.lineWidth=w;x.strokeStyle=s;x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]+o):x.moveTo(p[0],p[1]+o));x.stroke()};
+   x.globalAlpha=.28;line(11,'#04122B',7);x.globalAlpha=1;
+   const bit=(i,j,w,c,cap)=>{x.lineCap=cap;x.lineWidth=w;x.strokeStyle=c;x.beginPath();for(let q=Math.max(0,i);q<=Math.min(N,j);q++)q===Math.max(0,i)?x.moveTo(...P[q]):x.lineTo(...P[q]);x.stroke()};
+   const flat=k>.85;for(let pass=0;pass<(flat?2:1);pass++)for(let j=0;j<N;j+=10){if(!flat||!pass){bit(j-1,j+11,13,'#8A5A14','butt');bit(j-3,j+12,10.5,'#DB9A2F','round');bit(j-3,j+12,5.5,'#F3BE5C','round')}if(flat&&!pass)continue;
+    x.lineWidth=1.3;x.strokeStyle='rgba(120,74,10,.42)';x.lineCap='round';x.beginPath();for(let q=j;q<Math.min(N,j+11);q++){const A=P[q],B=P[q+1]||A,n=Math.max(1,Math.round(Math.hypot(B[0]-A[0],B[1]-A[1])/4.5)),an=Math.atan2(B[1]-A[1],B[0]-A[0])+.95;for(let z=0;z<n;z++){const cx=A[0]+(B[0]-A[0])*z/n,cy=A[1]+(B[1]-A[1])*z/n;x.moveTo(cx-Math.cos(an)*4.6,cy-Math.sin(an)*4.6);x.lineTo(cx+Math.cos(an)*4.6,cy+Math.sin(an)*4.6)}}x.stroke()}
+   if(tk>=1&&!fin&&k>.97){fin=true;E.expr='happy';jump(280);say('Why does bad news feel so loud?','');const a=$('ac');a.style.visibility='visible';a.style.opacity=1;$('pull').remove();a.querySelector('button').onclick=e=>{e.currentTarget.disabled=true;if(m===gen)done(p,m)}}}};
+  const b=$('pull');let moved=0;b.style.touchAction='none';b.onpointerdown=e=>{px=[e.clientX,e.clientY];moved=0;b.setPointerCapture(e.pointerId)};b.onpointermove=e=>{if(!px)return;const q=Math.hypot(e.clientX-px[0],e.clientY-px[1]);moved+=q;px=[e.clientX,e.clientY];tk=Math.min(1,tk+q/360)};b.onpointerup=b.onpointercancel=()=>{px=null};b.onclick=()=>{if(moved<8)tk=Math.min(1,tk+.34)}},
+ async slow(p,m){mode='breath';$('lights').style.opacity=0;E.tx=seat.x;E.ty=Math.min(seat.y,H*.55);E.expr='sleep';E.ts=.8;await say('Breathe in.','Grow with Ember.');await wait(500);const go=async(a,b,ms)=>{const t0=performance.now();while(performance.now()-t0<ms){if(m!==gen)return 1;const q=(performance.now()-t0)/ms;E.s=E.ts=a+(b-a)*(.5-.5*Math.cos(q*3.1416));await new Promise(requestAnimationFrame)}};
+  if(m!==gen||await go(.8,1.7,4000))return;say('And out.','');if(await go(1.7,.9,4500))return;E.ts=1;E.tx=null;mode='busy';done(p,m)}};
+async function finish(){mode='home';const m=gen;$('skip').style.opacity=0;$('skip').style.visibility='hidden';E.expr='happy';E.ts=1;home()}
+function home(){mode='home';LSET('happy.fvs','done');$('lights').classList.add('fv-hide');shut();nightA=0;if(got<3||!sun)$('night').style.opacity=0;$('skip').style.visibility='hidden';say('What would help right now?','');keepRaven();
+ const h=$('home');h.classList.add('on');const y=H-h.offsetHeight-R0*.92-8;if(seat.y>y){E.tx=H<520?W*.9:W*.5;E.ty=y}E.expr='happy';setTimeout(()=>{if(mode==='home')E.expr='open'},1800);E.ts=.9;E.tg=.6;
+ /* the lights you found become the doors */
+ const G=[...D.querySelectorAll('.fv-got')],ds=[...D.querySelectorAll('.fv-door')];
+ if(G.length===3&&!RM){ds.forEach(d=>d.style.opacity=0);setTimeout(()=>{const top=H-h.offsetHeight;G.forEach(b=>{const i=+b.dataset.i,d=ds[i],x=d.offsetLeft+d.offsetWidth/2,y=top+d.offsetTop+d.offsetHeight/2,q=b.offsetWidth;b.style.zIndex=9;b.style.transition=`transform .8s ${i*.09}s cubic-bezier(.5,0,.2,1),opacity .35s ${.72+i*.09}s`;b.style.transform=`translate(${x-parseFloat(b.style.left)}px,${y-parseFloat(b.style.top)}px) scale(${Math.min(d.offsetWidth,d.offsetHeight)/q})`;b.style.opacity=0;
+   d.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:420,delay:640+i*90,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'});d.style.opacity=1});$('lights').style.zIndex=9},450)}else G.forEach(b=>b.style.opacity=0);
+ setTimeout(()=>{const f=D.querySelector('.fv-door');f&&f.focus({preventScroll:true,focusVisible:false})},1500)}
+function skip(){if(mode==='home')return;if(sun){sun.t=1}gen++;hearts=[];D.querySelectorAll('.fv-sky').forEach(s=>s.style.transitionDuration='.9s');D.querySelectorAll('.fv-got').forEach(b=>b.style.opacity=0);$('lights').classList.add('fv-off');home()}
+/* leave: to one place, or to the whole Home */
+let gone=false;
+function leave(to){if(gone)return;gone=true;LSET('happy.fvs','done');const H0=window.happyHome;
+ if(to){if(H0&&H0.isOpen)H0.close();if(to==='calm'&&window.firstLight)firstLight.open();else{if(to==='news'&&window.happyFeed)happyFeed.feed.scrollTop=0;if(location.hash!=='#'+to)location.hash=to}}
+ else if(H0&&!H0.isOpen)H0.open();
+ R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{run=false;D.close();D.remove()},RM?0:740)}
+$('skip').onclick=skip;
+D.querySelector('.fv-doors').onclick=e=>{const b=e.target.closest('.fv-door');if(b)leave(b.dataset.p)};
+$('all').onclick=()=>leave('');
+$('lights').onclick=e=>{const b=e.target.closest('.fv-lt');if(b)grab(+b.dataset.i)};
+D.addEventListener('cancel',e=>{e.preventDefault();mode==='home'?leave(''):skip()});
+/* ---- hands ---- */
+const st=$('stage');
+st.addEventListener('pointerdown',e=>{if(e.target.closest('#fv-skip,#fv-home,#fv-taste.on'))return;if(mode==='wake'){holding=true;return}if(mode==='hunt'){drag={x:e.clientX,y:e.clientY,on:false}}});
+D.addEventListener('pointermove',e=>{if(mode!=='hunt'||!drag)return;if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.on=true;E.tx=e.clientX;E.ty=e.clientY-24;
+ [...D.querySelectorAll('.fv-lt:not(.fv-got)')].forEach(b=>{const r=b.getBoundingClientRect();if(mode==='hunt'&&Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY)<r.width*.62)grab(+b.dataset.i)})});
+const up=()=>{if(drag&&mode==='hunt')E.tx=null;drag=null};D.addEventListener('pointerup',up);D.addEventListener('pointercancel',up);
+D.addEventListener('keydown',e=>{if(mode==='wake'&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){holding=true;e.preventDefault()}if(e.key==='Escape')e.stopPropagation()});
+D.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('resize',()=>{if(!run)return;const s=E.tx===null;size();if(s){E.x=seat.x;E.y=seat.y}if(mode==='home'){const y=H-$('home').offsetHeight-R0*.92-8;E.tx=H<520?W*.9:W*.5;E.ty=Math.min(y,seat.y)}else orbs()});
+size();E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');say('This is Ember.','Tap to wake her.');requestAnimationFrame(loop);
+window.happyFirst={go:leave,E,get mode(){return mode}};
+}
+let show=false;
+try{const v=localStorage.getItem('happy.fvs'),n=+localStorage.getItem('happy.fvs.n')||0,plain=!location.hash&&!location.search;
+ show=location.hash==='#welcome'||plain&&v!=='done'&&n<2&&(v==='on'||!localStorage.getItem('ld-last'));
+ if(show&&v!=='done'){localStorage.setItem('happy.fvs','on');localStorage.setItem('happy.fvs.n',n+1)}}catch(e){}
+if(location.hash==='#welcome')history.replaceState(null,'',location.pathname+'#home');
+if(show)start();
+addEventListener('hashchange',()=>{if(location.hash==='#welcome'){history.replaceState(null,'',location.pathname+'#home');if(window.happyHome&&!happyHome.isOpen)happyHome.open();start()}});
+/* "Show me around" in Ember's sheet */
+addEventListener('load',()=>{const S=document.getElementById('embSh');if(!S)return;const add=()=>{const g=S.querySelector('.gr-sm');if(!g||g.querySelector('.fv-re'))return;const b=document.createElement('button');b.type='button';b.className='fv-re';b.textContent='Show me around';b.onclick=()=>{window.happyEmber&&happyEmber.closeSheet();setTimeout(start,350)};g.prepend(b)};new MutationObserver(add).observe(S,{childList:true,subtree:true});add()});
+window.happyWelcome=start;
+})();
+</script>
+<!-- FVS END -->
 <!-- LDS-SEC START: Landing page (I feel / I have / I want) + Not behind tab markup + styles (18 Dec 2026). Source: happy-web/extras/landing-slow/ (sec.html, style.css, block.js, splice.py). -->
 <style>
 /* ---------- Home button in the header (laptop; phone icon is in MOB) ---------- */
