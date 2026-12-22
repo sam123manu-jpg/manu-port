@@ -12,7 +12,7 @@ const FOR = (() => { try { const q = (new URLSearchParams(location.search).get('
   const k = sessionStorage.getItem('pi-for'); return NS[k] ? k : null; } catch (e) { return null; } })();
 const NSV = FOR ? NS[FOR] : null, INS = NSV ? NSV.ins : 0, NSAT = NSV ? NSV.at : 1e9;
 const fm = f => (f >= NSAT ? f + INS : f);   // a frame of the normal film -> the same moment in this one
-window.__piFilm = { for: FOR, word: NSV && NSV.word, at: NSAT, ins: INS };      // read by sky.js and rock-walk.js (loaded after this file)
+window.__piFilm = { for: FOR, word: NSV && NSV.word, at: NSAT, ins: INS };      // read by sky.js and rock-walk.js (filmExtras loads them)
 const VBASE = BASE + (FOR ? 'for/' + FOR + '/' : '');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = `
@@ -229,9 +229,16 @@ const lowFilm = (navigator.connection && (navigator.connection.saveData || /2g|3
 let SRC = VBASE + (POR ? (smallP ? 'film-p-480.mp4' : 'film-p-720.mp4') : lowFilm ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4');
 const landscape = () => { POR = false; SRC = VBASE + (lowFilm ? 'film-480.mp4' : big ? 'film-1080.mp4' : 'film-720.mp4'); document.documentElement.classList.remove('pi-por'); };
 if (POR) document.documentElement.classList.add('pi-por');
-let filmURL = null, filmP = null, loadPct = 0;
+let filmURL = null, filmP = null, loadPct = 0, extras = false;
+// The film's own extras: the star sky you can touch and the walk's Rock on. Most visitors get the live walk (below) and never see them.
+function filmExtras() {
+  if (extras) return; extras = true;
+  if (document.querySelector('script[src$="film/sky.js"]')) return;   // an older page (/test/..., or one still in the browser's cache) brings its own
+  document.body.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: './film/rock-walk.css' }),
+    ...['sky.js', 'rock-walk.js'].map(f => Object.assign(document.createElement('script'), { src: './film/' + f, async: false })));
+}
 function fetchFilm() {
-  if (filmP) return filmP;
+  filmExtras(); if (filmP) return filmP;
   filmP = fetch(SRC, { priority: 'low' }).then(async r => {
     if (!r.ok && POR) { landscape(); r = await fetch(SRC, { priority: 'low' }); }
     if (!r.ok || !r.body) throw new Error('film ' + r.status);
@@ -243,7 +250,7 @@ function fetchFilm() {
 }
 const film0 = new Image();
 function poster() { if (film0.src) return; if (POR) film0.addEventListener('error', () => { landscape(); film0.src = BASE + 'film0.jpg'; }, { once: true }); film0.src = BASE + (POR ? 'film0-p.jpg' : 'film0.jpg'); }
-if (NSV || !window.__look || window.__pitch) poster();   // everyone else gets the live walk (below); the film is then only the way out if it can't run
+if (NSV || !window.__look || window.__pitch) { poster(); filmExtras(); }   // everyone else gets the live walk (below); the film is then only the way out if it can't run
 
 // ---------- the live walk: the same story drawn live in watercolour (film/walk/, built from walk/) ----------
 // It starts from the city's own last picture, so it needs the new look. A company's ending (?for=) is still only in the film.
