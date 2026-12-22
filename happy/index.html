@@ -8339,16 +8339,16 @@ function drawSparks(dt,f){
 /* ---------- life: blinks, glances, smiles, sleep ---------- */
 let nextBlink=1.5,blinkT=-1,nextGlance=2,glanceEnd=0,exprEnd=0,nextSmile=4;
 function life(dt){
- E.t+=dt*(pet&&!pet.end&&!RM?2.1-1.25*pet.shown:1);
+ E.t+=dt*petRate();
  if(blinkT<0&&E.t>nextBlink){blinkT=0;nextBlink=E.t+1.8+Math.random()*2.8;if(Math.random()<.15)nextBlink=E.t+.3}
- if(blinkT>=0){blinkT+=dt;const k=blinkT/.16;E.blink=k<.5?1-k*1.8:Math.min(1,.1+(k-.5)*1.8);if(k>=1){blinkT=-1;E.blink=1}}
+ if(blinkT>=0){blinkT+=dt;const k=blinkT/(pet?.16+.34*pet.shown:.16);E.blink=k<.5?1-k*1.8:Math.min(1,.1+(k-.5)*1.8);if(k>=1){blinkT=-1;E.blink=1}}
  if(!breathing&&E.expr!=='happy'){if(E.t>nextGlance){E.tlx=(Math.random()*2-1)*.9;E.tly=(Math.random()*2-1)*.5;glanceEnd=E.t+.6+Math.random()*.9;nextGlance=E.t+2+Math.random()*3}
   if(glanceEnd&&E.t>glanceEnd){E.tlx=(Math.random()<.5?-1:1)*.35;E.tly=.3;glanceEnd=0}}
  if(exprEnd&&E.t>exprEnd){E.expr=night()?'sleepy':'open';exprEnd=0}
  if(!night()&&!breathing&&E.expr==='open'&&E.t>nextSmile){express('happy',1.1+Math.random()*1.2);nextSmile=E.t+5+Math.random()*6}
  if(night()&&!breathing&&!sheetOn&&E.expr!=='happy'){const idle=(performance.now()-lastInput)/1000;if(idle>14)E.expr='sleep';else if(E.expr!=='sleepy'&&!exprEnd)E.expr='sleepy'}
  if(!night()&&!party&&(E.expr==='sleepy'||E.expr==='sleep')&&!breathing&&!exprEnd)E.expr='open';
- const k=1-Math.exp(-dt*22);E.lookX+=(E.tlx-E.lookX)*k;E.lookY+=(E.tly-E.lookY)*k;
+ const k=1-Math.exp(-dt*22*(pet?1-.88*pet.shown:1));E.lookX+=(E.tlx-E.lookX)*k;E.lookY+=(E.tly-E.lookY)*k;
  E.flare*=Math.exp(-dt*2.2);E.hop*=Math.exp(-dt*5);E.lean*=Math.exp(-dt*3)}
 function express(x,dur){E.expr=x;exprEnd=E.t+dur}
 function lookAt(px,py,dur=1.2){const dx=px-E.x,dy=py-E.y,d=Math.hypot(dx,dy)||1;E.tlx=dx/d;E.tly=Math.max(-1,Math.min(1,dy/d));glanceEnd=E.t+dur;nextGlance=E.t+dur+2}
@@ -8388,7 +8388,7 @@ function frame(now){raf=requestAnimationFrame(frame);{const q=now-last;if(q<200)
  const ox=Math.round(E.x+P.x*rr-AX),oy=Math.round(E.y-P.j*rr-AY);
  {const tf=`translate(${ox}px,${oy}px)`;if(cv.__tf!==tf){cv.__tf=tf;cv.style.transform=tf}}
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(CD,0,0,CD,-ox*CD,-oy*CD);
- const f=drawEmber(dt,P);drawBall(now,f);if(pet)petSky(now,dt,P,f);else if(on)drawSky(now,dt,P,f);else{drawSparks(dt,f);if(petTipOn&&f)petGhost(E.x,E.y,f.r,(now-petTipOn)/1000)}if(sheetOn)petArt(now);
+ const f=drawEmber(pet?dt*Math.min(1,petRate()):dt,P);drawBall(now,f);if(pet)petSky(now,dt,P,f);else if(on)drawSky(now,dt,P,f);else{drawSparks(dt,f);if(petTipOn&&f)petGhost(E.x,E.y,f.r,(now-petTipOn)/1000)}if(sheetOn)petArt(now);
  const hs=Math.max(52,E.r*E.s*2.6),hk=Math.round(hs)+','+Math.round(E.x-hs/2)+','+Math.round(E.y-hs*.75);
  if(HIT.__k!==hk){HIT.__k=hk;HIT.style.width=hs+'px';HIT.style.height=hs*1.2+'px';HIT.style.transform=`translate(${E.x-hs/2}px,${E.y-hs*.75}px)`}
  if(homeOpen()){for(const t of getTiles()){const b=t.getBoundingClientRect();if(b.bottom<-50||b.top>VH+50)continue;
@@ -8409,7 +8409,7 @@ function audio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioCon
  const bed=ac.createBufferSource();bed.buffer=b;bed.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=480;bed.connect(lp);lp.connect(master);bed.start();
  const pb=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),pd=pb.getChannelData(0);for(let i=0;i<pd.length;i++)pd[i]=(Math.random()*2-1)*Math.exp(-i/(pd.length*.12));
  const crk=()=>{if(master.gain.value>.01){const s=ac.createBufferSource();s.buffer=pb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*2600;bp.Q.value=1.2;
-  const gg=ac.createGain();gg.gain.value=.15+Math.random()*.5;s.connect(bp);bp.connect(gg);gg.connect(master);s.start()}setTimeout(crk,40+Math.random()*Math.random()*700)};crk()}
+  const gg=ac.createGain();gg.gain.value=(.15+Math.random()*.5)*(pet?1-.7*pet.shown:1);s.connect(bp);bp.connect(gg);gg.connect(master);s.start()}setTimeout(crk,(40+Math.random()*Math.random()*700)*(pet?1+9*pet.shown:1))};crk()}
 function sound(v,t=1.2){try{audio();ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(v,ac.currentTime,t/3);if(!v)setTimeout(()=>{if(master.gain.value<.01&&!breathing&&!pet)ac.suspend()},t*1500)}catch(_){}}
 
 /* ---------- 2. tap = heavy-day sheet, hold = breathe together ---------- */
@@ -8572,13 +8572,18 @@ if(matchMedia('(hover:hover)').matches)document.addEventListener('pointerover',e
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#t-kept');if(t){e.stopPropagation();e.preventDefault();E.hop=5;openSheet()}},true);
 /* PET START (22 Dec, Manu: "you can tap it, you can play with it"). Pet Ember and she settles: her heart, her flame and her breath slow down
    under your finger. Doors: pet her on her stone at Home (the day turns to night around her), "Sit with me" in her sheet, "Sit with Ember" at the
-   end of the Feed. She starts lively, never sad. Calm only goes up. No score, no timer. ---------- */
+   end of the Feed. She starts lively, never sad. Calm only goes up. No score, no timer.
+   22 Dec, Manu: "I still feel anxious after I pet it". So everything slows with her (heart, flame, blinks, eyes, crackle), you hear and see it
+   within a few seconds, a mouse needs no button, she keeps settling when you let go, and at the end her slow breath is the only thing that moves. */
 const PE=document.createElement('div');PE.className='emb-pet';PE.hidden=true;PE.tabIndex=-1;PE.setAttribute('role','dialog');PE.setAttribute('aria-modal','true');PE.setAttribute('aria-label','Sit with Ember. Pet her slowly, or hold Space.');
 PE.innerHTML='<i class="pet-b"></i><i class="pet-c"></i><i class="emb-ptf"></i><i class="emb-pth"></i><canvas></canvas><p class="pet-say" aria-live="polite"></p><p class="pet-hint"></p><button type="button" class="pet-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><button type="button" class="pet-s" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button><div class="pet-e"><button type="button">Play again</button></div>';
 document.body.appendChild(PE);
 const PQ=s=>PE.querySelector(s),PB=PQ('.pet-b'),PCO=PQ('.pet-c'),PHA=PQ('.emb-pth'),PFL=PQ('.emb-ptf'),PCV=PQ('canvas'),pg=PCV.getContext('2d'),PSAY=PQ('.pet-say'),PHI=PQ('.pet-hint'),PEND=PQ('.pet-e');
 const PWARM=spr(128,[[0,'rgba(255,240,200,.95)'],[.3,'rgba(255,206,130,.5)'],[.65,'rgba(255,170,90,.13)'],[1,'rgba(255,150,70,0)']]),PFLY=spr(48,[[0,'rgba(255,250,200,1)'],[.18,'rgba(236,255,140,.8)'],[.5,'rgba(190,240,90,.18)'],[1,'rgba(180,240,90,0)']]);
-const PP={on:false,x:0,y:0,px:0,py:0,v:0,t0:0,moved:0,over:false,type:''};let petOn=true,petKey=false,pout=null,petSayT=0,petTipOn=0;
+let petAfter=0;
+/* her own clock: quick at first, about a third of normal when settled, still slow for a minute after you leave */
+const petRate=()=>pet&&!pet.end?mix(RM?1:1.5,.3,pet.shown):performance.now()<petAfter?.55:1;
+const PP={hov:-9,on:false,x:0,y:0,px:0,py:0,v:0,t0:0,moved:0,over:false,type:''};let petOn=true,petKey=false,pout=null,petSayT=0,petTipOn=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),near=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-dt*k));
 function petStage(){const G=stage();G.R=Math.min(VW*.2,VH*.105);if(VW<600&&YP.some(p=>p.k==='animals')){G.R*=.92;G.sx=-side()*G.R*.3}G.VW=VW;G.VH=VH;return G}
 /* the Home picture is the same meadow: start from where it is on the page, so night falls and the camera walks up to her */
@@ -8596,7 +8601,7 @@ function openPet(how){if(pet||party||breathing||hidden)return false;
  history.pushState({hx:'pet'},'',location.href);openPet.f=document.activeElement;PE.focus({preventScroll:true});petBed();
  setTimeout(()=>{if(pet&&!pet.end&&!pet.said)petHello()},RM?100:pet.d*.7);return true}
 function petHello(){petSay(pet.how==='low'?'I\u2019m here.':night()?'I can\u2019t sleep yet.':'I can\u2019t sit still!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Pet me slowly')},1400)}
-function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p=pet;p.end=now;PP.on=petKey=false;clearTimeout(petSayT);PSAY.classList.remove('on');PHI.classList.remove('on');PEND.classList.remove('on');
+function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p=pet;p.end=now;if(p.shown>.5)petAfter=now+60000;PP.on=petKey=false;clearTimeout(petSayT);PSAY.classList.remove('on');PHI.classList.remove('on');PEND.classList.remove('on');
  p.from=RM?null:homeRect();const d=RM?1:p.from?1150:640,tg=seatTarget();p.t0=now;p.d=d;lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d};PE.style.transitionDelay=p.from&&!RM?'.35s':'';PE.classList.remove('on');
  if(pout&&ac)pout.gain.setTargetAtTime(0,ac.currentTime,.15);sound(0,1);E.ts=1;
  setTimeout(()=>{if(pet!==p)return;pet=null;PE.hidden=true;PE.style.transitionDelay='';D.classList.remove('pet-on');lower();express('happy',2);const f=openPet.f;if(f&&f.isConnected&&f!==document.body)try{f.focus({preventScroll:true})}catch(_){}},Math.max(d,p.from?1080:720));
@@ -8610,14 +8615,14 @@ function petThump(v,w,f){if(!pout||!petOn||ac.state!=='running')return;const t=a
 function petBell(f,v=.05,w=0){if(!pout||!petOn||ac.state!=='running')return;const t=ac.currentTime+w;[1,2.01].forEach((m,i)=>{const o=ac.createOscillator(),k=ac.createGain();o.frequency.value=f*m;k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(v/(1+i*2.4),t+.012);k.gain.exponentialRampToValueAtTime(.0001,t+2.8);o.connect(k).connect(pout);o.start(t);o.stop(t+3)})}
 PQ('.pet-s').onclick=()=>{petOn=!petOn;PQ('.pet-s').setAttribute('aria-pressed',petOn);if(petOn)petBed();else{if(pout)pout.gain.setTargetAtTime(0,ac.currentTime,.06);sound(0,.4)}};
 PQ('.pet-x').onclick=()=>closePet();
-PQ('.pet-e button').onclick=()=>{Object.assign(pet,{calm:0,done:0,stay:0,said:0,touched:false,exprEnd:0,t:0});PEND.classList.remove('on');PE.focus({preventScroll:true});petHello()};
+PQ('.pet-e button').onclick=()=>{Object.assign(pet,{calm:0,done:0,stay:0,said:0,touched:false,exprEnd:0,t:0,b0:null,bw:'',sa:0,hintOff:0});PP.hov=-9;PEND.classList.remove('on');petHint('');PE.focus({preventScroll:true});petHello()};
 document.addEventListener('visibilitychange',()=>{if(pet&&ac)document.hidden?ac.suspend():petOn&&ac.resume()});
 /* touch: the same hand works on the night meadow and, before that, on her stone at Home */
 const petNear=(x,y)=>Math.abs(x-E.x)<E.r*1.65&&y>E.y-E.r*3&&y<E.y+E.r*1.5;
 function petDown(e){PP.on=true;PP.type=e.pointerType;PP.x=PP.px=e.clientX;PP.y=PP.py=e.clientY;PP.t0=pet.t;PP.moved=0;PP.v=0;PP.over=petNear(PP.x,PP.y)}
 function petUp(){if(!PP.on)return;PP.on=false;if(pet&&!pet.end){petBed();if(PP.over&&pet.t-PP.t0<.28&&PP.moved<E.r*.3)petTap()}}
 PE.addEventListener('pointerdown',e=>{if(!pet||pet.end||e.target.closest('button'))return;petBed();petDown(e);try{PE.setPointerCapture(e.pointerId)}catch(_){}});
-PE.addEventListener('pointermove',e=>{if(!pet)return;if(PP.on){PP.x=e.clientX;PP.y=e.clientY}else if(e.pointerType==='mouse'){pet.tx=clamp((e.clientX-E.x)/(E.r*3),-1,1);pet.ty=clamp((e.clientY-E.y)/(E.r*3),-1,1)}});
+PE.addEventListener('pointermove',e=>{if(!pet)return;if(PP.on){PP.x=e.clientX;PP.y=e.clientY}else if(e.pointerType==='mouse'){PP.type='mouse';PP.hov=pet.t;PP.x=e.clientX;PP.y=e.clientY;pet.tx=clamp((e.clientX-E.x)/(E.r*3),-1,1);pet.ty=clamp((e.clientY-E.y)/(E.r*3),-1,1)}});
 PE.addEventListener('pointerup',petUp);PE.addEventListener('pointercancel',()=>PP.on=false);PE.addEventListener('contextmenu',e=>e.preventDefault());
 let ps=null;
 HIT.addEventListener('pointerdown',e=>{ps=pet||breathing||resting||sheetOn||lastK!=='home'||e.button>0?null:{x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),d:0,go:0}});
@@ -8634,44 +8639,46 @@ addEventListener('keyup',e=>{if(e.key===' ')petKey=false});
 const petFace=(x,s)=>{pet.expr=x;pet.exprEnd=pet.t+s};
 function petTap(){burst(pet.shown>.5?9:4);if(pet.shown<.35&&!pet.done){pet.vh=2.1;E.flare=.35;petHint('Now pet me slowly');return}
  const k=pet.tr++%3;petFace('joy',1.3);petBell([523,587,659][k],.035);if(k===0){pet.vh=4.4;pet.sq=-.16}else if(k===1){pet.wig=1;pet.vh=1.4}else{if(!RM)pet.spin=.001;pet.vh=3}}
-const PLINE=[[.10,'That helps.'],[.38,'Just like that.'],[.68,'Breathe with me.']];
+const PLINE=[[.10,'That helps.'],[.5,'Breathe with me.']];
 function petTick(now,dt){const p=pet,S1=p.shown,R=E.r;
  if(p.end){petCam(1-ease(clamp((now-p.t0)/p.d,0,1)));p.beatK=0;return REST}
  if(p.G.VW!==VW||p.G.VH!==VH){p.G=petStage();p.from=null;petScene()}
  petCam(ease(clamp((now-p.t0)/p.d,0,1)));p.t+=dt;
  /* how fast is the hand? in Ember-widths a second, so it feels the same on every screen. Slow = 0.25 to 4.2 */
- const dx=PP.x-PP.px,dy=PP.y-PP.py,d=Math.hypot(dx,dy);PP.px=PP.x;PP.py=PP.y;PP.moved+=d;PP.v=near(PP.v,PP.on?d/R/Math.max(dt,.004):0,7,dt);
- let hand=PP.on&&petNear(PP.x,PP.y);if(petKey){hand=true;PP.v=1.5;PP.x=E.x+Math.sin(p.t*1.4)*R*.5;PP.y=E.y-R*.3+Math.cos(p.t*1.4)*R*.8}
- const on=hand&&(p.t-PP.t0>.2||petKey);p.touch=near(p.touch,on?1:0,6,dt);
- if(on){const slow=PP.v<.25?.35:PP.v<=4.2?1:0;if(slow&&!p.done)p.calm=Math.min(1,p.calm+dt/34*slow);p.fast=PP.v>5.2?p.fast+dt:Math.max(0,p.fast-dt*2);
+ const dx=PP.x-PP.px,dy=PP.y-PP.py,d=Math.hypot(dx,dy);PP.px=PP.x;PP.py=PP.y;PP.moved+=d;const hov=!PP.on&&p.t-PP.hov<.3&&p.t>1.2;PP.v=near(PP.v,PP.on||hov?d/R/Math.max(dt,.004):0,7,dt);
+ let hand=(PP.on||hov)&&petNear(PP.x,PP.y);if(petKey){hand=true;PP.v=1.5;PP.x=E.x+Math.sin(p.t*1.4)*R*.5;PP.y=E.y-R*.3+Math.cos(p.t*1.4)*R*.8}
+ const on=hand&&(hov||petKey||p.t-PP.t0>.2);p.touch=near(p.touch,on?1:0,6,dt);
+ if(on){const slow=PP.v<.25?.5:PP.v<=4.2?1:.4;p.calm=Math.min(1,p.calm+dt/20*slow);p.fast=PP.v>5.2?p.fast+dt:Math.max(0,p.fast-dt*2);
   if(!p.touched&&p.calm>.02){p.touched=true;petHint('')}
   if(p.fast>.55){if(S1>.75){petFace('joy',.5);p.wig=Math.max(p.wig,.6);if(Math.random()<dt*14)burst(1)}else{petHint('Slower');p.hintOff=p.t+2.4}}
-  else if(PP.v<4.6&&p.expr!=='joy')petFace('happy',.7);
+  else if(PP.v<4.6&&p.expr!=='joy')petFace(S1>.72?'sleep':'happy',.7);
   const kx=clamp((PP.x-E.x)/R,-1,1);p.tx=kx*.8;p.ty=clamp((PP.y-E.y)/R,-1,1)*.6;p.lean=near(p.lean,kx*1.1,4,dt);p.rot=near(p.rot,kx*.13,4,dt);p.sq=near(p.sq,clamp(dy/R*3,-.05,.05)-.03,5,dt);
-  if(!RM&&Math.random()<dt*2.4)sparks.push({x:PP.x,y:PP.y,vx:(Math.random()-.5)*26,vy:-34-Math.random()*30,life:0,max:1.2,s:1.2+Math.random()})}
- else{p.fast=0;p.lean=near(p.lean,0,2,dt);p.rot=near(p.rot,0,3,dt);p.sq=near(p.sq,0,9,dt);if(!PP.on&&PP.type!=='mouse'&&p.t%(S1<.5?1.7:4)<dt){p.tx=(Math.random()*2-1)*(S1<.5?.9:.4);p.ty=(Math.random()*2-1)*.4}
+  if(!RM&&Math.random()<dt*2.4*(1-.85*S1))sparks.push({x:PP.x,y:PP.y,vx:(Math.random()-.5)*26,vy:-34-Math.random()*30,life:0,max:1.2,s:1.2+Math.random()})}
+ else{p.fast=0;if(p.calm>.12)p.calm=Math.min(1,p.calm+dt/60);p.lean=near(p.lean,0,2,dt);p.rot=near(p.rot,0,3,dt);p.sq=near(p.sq,0,9,dt);if(!PP.on&&PP.type!=='mouse'&&p.t%(S1<.4?1.7:S1<.8?4:9)<dt){p.tx=(Math.random()*2-1)*(S1<.4?.9:.3);p.ty=(Math.random()*2-1)*.4}
   if(!RM&&S1<.3&&p.hop===0&&p.t%2.6<dt&&p.t>1)p.vh=1.5}
  if(p.hintOff&&p.t>p.hintOff){p.hintOff=0;petHint('')}
- p.shown=near(p.shown,p.calm,1.6,dt);
- if(p.t>p.exprEnd)p.expr=p.done&&!PP.on&&p.t-p.doneT>7?'sleep':p.shown<.42?'lively':'open';
+ p.shown=near(p.shown,1-Math.pow(1-p.calm,1.6),1.6,dt);
+ if(p.t>p.exprEnd)p.expr=p.shown>.86?'sleep':p.shown<.42?'lively':'open';
  E.expr=p.expr;exprEnd=0;E.mouth=0;E.tlx=p.tx;E.tly=p.ty;E.lean=p.lean;E.hop=0;
  p.hop+=p.vh*dt;p.vh-=13*dt;if(p.hop<=0){if(p.vh<-1.2)p.sq=-.10;p.hop=0;p.vh=0}
  let rot=p.rot;if(p.wig>0){p.wig=Math.max(0,p.wig-dt*.85);if(!RM)rot+=Math.sin(p.t*17)*.09*p.wig}
  if(p.spin){p.spin+=dt*9.5;if(p.spin>TAU)p.spin=0}
  /* heart and breath */
- p.beat+=dt*mix(118,54,S1)/60;if(p.beat>=1){p.beat-=1;p.beatK=1;const v=mix(.34,.16,S1);petThump(v,0,62);petThump(v*.7,mix(.17,.27,S1),54)}p.beatK*=Math.exp(-dt*mix(7,3.4,S1));
- const c=p.t%10;p.breath=c<4?.5-.5*Math.cos(c/4*Math.PI):.5+.5*Math.cos((c-4)/6*Math.PI);E.ts=RM?1:1+.06*p.breath*S1;
+ p.beat+=dt*mix(100,44,S1)/60;if(p.beat>=1){p.beat-=1;p.beatK=1;const v=mix(.32,.15,S1)*(p.done?mix(1,.3,clamp((p.t-p.doneT)/24,0,1)):1);p.beats=(p.beats||[]).concat(+p.t.toFixed(2)).slice(-60);petThump(v,0,mix(62,50,S1));petThump(v*mix(.7,.35,S1),mix(.17,.3,S1),mix(54,44,S1))}p.beatK*=Math.exp(-dt*mix(7,3.4,S1));
+ if(p.calm>=.5&&p.b0==null)p.b0=p.t;const c=(p.t-(p.b0||0))%10;p.breath=near(p.breath,c<4?.5-.5*Math.cos(c/4*Math.PI):.5+.5*Math.cos((c-4)/6*Math.PI),5,dt);E.ts=RM?1:1+.11*p.breath*S1;
+ if(p.b0!=null&&!p.stay&&!p.hintOff){const w=c<3.6?'Breathe in':c<4?'':c<9.4?'Let go':'';if(p.bw!==w){p.bw=w;petHint(w)}}
+ if(petOn&&ac&&ac.state==='running'&&p.t-(p.sa||0)>.25){p.sa=p.t;master.gain.setTargetAtTime(mix(.1,.025+.1*p.breath,S1),ac.currentTime,.35)}
  for(const[k,l]of PLINE)if(p.calm>=k&&p.said<k){p.said=k;petSay(l,3600);petBell(392*(1+k),.04)}
- if(p.calm>=1&&!p.done){p.done=1;p.doneT=p.t;petSay('Ahh. That was lovely.',5200);[392,494,587,784].forEach((f,i)=>petBell(f,.05,i*.19));burst(12);p.vh=2.6;petFace('joy',1.8)}
- if(p.done&&!p.stay&&p.t-p.doneT>6.2){p.stay=1;p.next=p.t+17;petSay('Stay as long as you like.',4600);PEND.classList.add('on')}
- if(p.stay&&p.t>p.next){p.next=p.t+17;lineI=(lineI+1)%KIND.length;petSay(KIND[lineI],6200);if(/spark/.test(KIND[lineI])){E.flare=.9;burst(8)}}
+ if(p.calm>=1&&!p.done){p.done=1;p.doneT=p.t;petSay('Ahh. That was lovely.',5200);[392,294].forEach((f,i)=>petBell(f,.035,i*.7))}
+ if(p.done&&!p.stay&&p.t-p.doneT>18){p.stay=1;p.next=p.t+17;petHint('');petSay('Stay as long as you like.',4600);PEND.classList.add('on')}
+ if(p.stay&&p.t>p.next){p.next=p.t+17;lineI=(lineI+1)%KIND.length;petSay(KIND[lineI],6200);if(/spark/.test(KIND[lineI]))E.flare=.35}
  const co=(.42*(1-p.shown)).toFixed(2);if(p.co!==co){p.co=co;PCO.style.opacity=co}
  const jit=RM?0:(1-S1)*.018;return{...REST,x:(Math.sin(p.t*31)+Math.sin(p.t*23+1))*jit,j:p.hop,rot,sy:(1+p.sq)*(1+p.beatK*.025*(1-S1)),th:p.spin}}
 /* warm light inside her, where your finger is */
 function petLight(r,h,t,bx,by){if(pet.touch<.02)return;g.save();flamePath(0,0,r,h,t);g.clip();g.globalAlpha=E.a*pet.touch*.75;const w=r*1.9;g.drawImage(PWARM,PP.x-bx-w/2,PP.y-by-w/2,w,w);g.restore();g.globalAlpha=E.a}
 /* a ghost fingertip shows the slow stroke until you do it */
 function petGhost(x0,y0,r,t){const c=t%3.4,k=clamp(c/2.4,0,1),e=k*k*(3-2*k),a=Math.min(1,c/.4)*clamp((2.8-c)/.5,0,1),x=x0+Math.sin(e*3.1)*r*.34,y=y0-r*1.25+e*r*1.75;g.globalAlpha=a*.9;g.fillStyle='rgba(255,255,255,.34)';g.beginPath();g.arc(x,y,Math.max(7,r*.27),0,7);g.fill();g.lineWidth=r>50?2:1.5;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.globalAlpha=1}
-function petSky(now,dt,P,f){const p=pet,r=E.r*E.s,x=E.x+P.x*r,b=p.beatK*(.32*(1-p.shown)+.12);
+function petSky(now,dt,P,f){const p=pet,r=E.r*E.s,x=E.x+P.x*r,b=p.beatK*.4*(1-p.shown)+(p.breath-.5)*.4*p.shown;
  if(!p.touched&&!PP.on&&!p.end&&p.t>2.2)petGhost(f?f.cx:E.x,E.y,r,p.t-2.2);
  PHA.style.transform=`translate(${x.toFixed(1)}px,${(E.y-P.j*r).toFixed(1)}px) scale(${(r/100*(1+.12*p.shown)).toFixed(3)})`;PHA.style.opacity=Math.min(1,.8+b*.5).toFixed(2);PFL.style.transform=`translate(${x.toFixed(1)}px,${(E.y+r*.92).toFixed(1)}px) scale(${(r/100).toFixed(3)})`;PFL.style.opacity=Math.min(1,(.8+b*.5)/(1+P.j*.6)).toFixed(2);
  if(PCV.width!==VW||PCV.height!==VH){PCV.width=VW;PCV.height=VH}const G=g;g=pg;g.clearRect(0,0,VW,VH);
