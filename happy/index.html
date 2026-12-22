@@ -8158,7 +8158,8 @@ function drawBall(now,f){if(!ballAt||!f||party||meal&&!peek)return;const T=(now-
  g.globalAlpha=E.a;g.save();g.translate(px,py-h*r);g.rotate(rot);g.drawImage(i,-R*1.15,-R*1.15,R*2.3,R*2.3);g.restore();g.globalAlpha=1}
 /* a heavy day: she comes up with one thing you loved. Never says how long it was, never sad things. */
 const PRC={joke:'#FE9EBA',smart:'#BFE2FE'};
-function printI(x){const u=String(x.img||'').replace(/["\\\n]/g,'');if(!/(^|\/)s\/img\//.test(u))return`<i${/ytimg/.test(u)?' class="yt"':''} style="background-image:url(&quot;${emhEsc(u)}&quot;)"></i>`;
+const FACE={xZCBYcr5_LM:1,fKsK3IPkv6E:34,RmQczPAz5Os:44};
+function printI(x){const u=String(x.img||'').replace(/["\\\n]/g,'');if(!/(^|\/)s\/img\//.test(u))return`<i${/ytimg/.test(u)?' class="yt"':''} style="background-image:url(&quot;${emhEsc(u)}&quot;)${/ytimg/.test(u)?`;background-position:${FACE[u.split('/')[4]]??50}% ${/maxres/.test(u)?0:50}%`:''}"></i>`;
  const t=String(x.title||'').trim(),w=Math.max(1,...t.split(/\s+/).map(z=>z.length)),z=Math.max(8.5,Math.min(19,101/Math.sqrt(t.length||1),88/(.62*w)));return`<i class="emw" style="background:${PRC[x.kind]||'#FFE169'}"><b style="font-size:${z.toFixed(1)}cqw">${emhEsc(t)}</b></i>`}
 function whenWas(at){const n=new Date(),d=new Date(at),days=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5),M=d.toLocaleDateString('en-GB',{month:'long'});
  if(days<1)return'today';if(days<7)return'on '+d.toLocaleDateString('en-GB',{weekday:'long'});if(d.getFullYear()===n.getFullYear())return d.getMonth()===n.getMonth()?'this month':'in '+M;return d.getFullYear()===n.getFullYear()-1?`in ${M} last year`:`in ${M} ${d.getFullYear()}`}
@@ -8417,10 +8418,10 @@ let holdT,downAt=0;
 HIT.addEventListener('pointerdown',e=>{if(breathing)return;e.preventDefault();lastInput=performance.now();
  if(resting){resting=false;LS.set('happy.ember.rest',false);frame.still=null;frame.stillAt=0;E.hop=8;E.flare=.6;express('happy',1.4);toast('Hi again.');downAt=0;return}
  downAt=performance.now();E.ts=1.25;E.tlx=0;E.tly=-.3;glanceEnd=E.t+1.5;sound(.3,.6);holdT=setTimeout(()=>{downAt=0;startBreath()},1400)});
-const up=()=>{clearTimeout(holdT);if(breathing)return;E.ts=1;sound(0,.8);if(downAt&&performance.now()-downAt<450){E.hop=8;openSheet()}downAt=0};
+const up=()=>{clearTimeout(holdT);if(breathing)return;E.ts=1;sound(0,.8);if(downAt&&performance.now()-downAt<450){E.hop=8;sheetOn?openPet('sheet'):openSheet()}downAt=0};
 HIT.addEventListener('pointerup',up);HIT.addEventListener('pointercancel',up);
 HIT.addEventListener('pointerleave',()=>{if(downAt){clearTimeout(holdT);E.ts=1;sound(0,.8);downAt=0}});
-HIT.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resting?(resting=false,LS.set('happy.ember.rest',false)):openSheet()}});
+HIT.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resting?(resting=false,LS.set('happy.ember.rest',false)):sheetOn?openPet('sheet'):openSheet()}});
 HIT.addEventListener('contextmenu',e=>e.preventDefault());
 
 let braf,period=10.9,targetP=10.9,phase=0,lastB=0,breathEnd=0,taps=[];
