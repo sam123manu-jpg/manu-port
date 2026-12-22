@@ -1963,9 +1963,9 @@ function wShow(anim){
  $('wTime').querySelectorAll('.tm').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===wt));
  $('wMood').querySelectorAll('.tm').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===wm));
  if(s===3){
-  const CHG='<em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Change</em>';
-  $('wSumT').innerHTML=`<span>Time</span> ${wt?TN[wt]:'Any'} ${CHG}`;$('wSumM').innerHTML=`${wm?'<i></i>':''}<span>Mood</span> ${wm?MN[wm]:'Any'} ${CHG}`;
-  $('wLangB').innerHTML=`<span>Language</span> ${wl==='Any'?'Any':wl==='World'?'Not English':esc(wl)} ▾`;
+  const CHV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';/*TDY*/
+  /*TDY*/const FL=(id,on,t,l)=>{const b=$(id);b.className='tdy-f'+(on?' tdy-on':'');b.innerHTML=t+CHV;b.setAttribute('aria-label',l+': '+b.textContent.trim()+'. Change')};FL('wSumT',wt,wt?TN[wt]:'Any time','Time');FL('wSumM',wm,wm?'<i></i>'+MN[wm]:'Any mood','Mood');
+  FL('wLangB',wl!=='Any',wl==='Any'?'Any language':wl==='World'?'Not English':esc(wl),'Language');/*TDY*/
   $('wLang').innerHTML=LANGS.map(l=>`<button type="button" data-l="${esc(l)}" aria-pressed="${l===wl}">${esc(l==='Any'?'Any language':l==='World'?'Not English':l)}</button>`).join('');
   const p=pool();$('wAllB').innerHTML=`See all ${p.length} that fit <span aria-hidden="true">▾</span>`;
   $('wWall').innerHTML=p.map(w=>`<li><button type="button" data-yt="${esc(w.yt)}" aria-label="Play: ${esc(w.t)}"><span class="wi"><img alt="" loading="lazy" src="${thumb(w.yt)}"></span><span><b>${esc(w.t)}</b><small>${w.r?w.r.toFixed(1)+' · ':''}${esc(w.k==='curious'?w.s.split(':')[0]:w.l+' · '+kindName[w.k])}</small></span></button></li>`).join('');
@@ -3770,12 +3770,12 @@ function loop(now){
  if((H.feed.hidden||homeOn())&&!(ctx&&mode!=='off'&&ctx.state==='running')&&!FX.length&&!auto&&sheet.hidden){
   if(!rested){rested=true;g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,innerWidth,innerHeight);bass=0;flare=0;sv(mp,'--b','0.000');sunEl.__op='0';sunEl.style.opacity=0}
   sv(mp,'--dk',dk);sv(lyr,'--dk',dk);if(lyr.hidden!==lyrH)lyr.hidden=lyrH;
-  {const want=(now-scrollT<900)||(innerWidth>820&&(H.feed.hidden||innerWidth<1240));mp.classList.toggle('mini',want&&sheet.hidden&&!mp.matches(':hover,:focus-within'))}
+  {const want=(now-scrollT<900)||(innerWidth>820&&(H.feed.hidden||innerWidth<1240||H.active>0&&innerWidth<1520));mp.classList.toggle('mini',want&&sheet.hidden&&!mp.matches(':hover,:focus-within'))}
   setTimeout(()=>{if(rested)requestAnimationFrame(loop)},250);return}
  rested=false;
  requestAnimationFrame(loop);
  sv(mp,'--dk',dk);sv(lyr,'--dk',dk);if(!lyr.hidden){const tb=document.querySelector('.top');sv(lyr,'--lt',((tb?tb.getBoundingClientRect().bottom:50)+8)+'px')}
- {const want=(now-scrollT<900)||(innerWidth>820&&(H.feed.hidden||innerWidth<1240));mp.classList.toggle('mini',want&&sheet.hidden&&!mp.matches(':hover,:focus-within'))}
+ {const want=(now-scrollT<900)||(innerWidth>820&&(H.feed.hidden||innerWidth<1240||H.active>0&&innerWidth<1520));mp.classList.toggle('mini',want&&sheet.hidden&&!mp.matches(':hover,:focus-within'))}
  // audio analysis: smoothed bass drives the sun and the disc
  let v=0;
  if(ctx&&mode!=='off'&&!duck){
@@ -5713,7 +5713,7 @@ const ART={
 const SC={news:1.3,slow:1.12,sunrise:1.05,shake:1.15,simple:1.2,feedfix:1.02,movies:1.15,read:1.18,onestep:1.2,habits:1.12,calm:1.4};
 const artSvg=k=>{const a=ART[k],s=(SC[k]||1)*.88;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="${a[0]}"/><g fill="none" stroke="${INK}" stroke-width="${(3.5/s).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(160 100) scale(${s}) translate(-160 -100)">${a[1]}</g></svg>`};
 const artUri=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artSvg(k));
-const PIC=id=>ART[id]?artUri(id):IMG(P[id][1]);
+const PIC=id=>'img/worlds/'+id+'.webp';/*TDY*/
 /* every place, with photo and one plain line */
 const P={
  news:['Feed','pup','Happy stories, laughs and real clips.'],
@@ -8190,6 +8190,7 @@ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#
 /* what she says she knows, and the birthday question (only asked if you open it) */
 const LIKE={animals:'animals',sea:'the sea',nature:'nature',people:'kind people',ideas:'clever ideas',laughs:'a good laugh',music:'music'};
 function knows(){const f=favs().slice(0,2).map(k=>LIKE[k]);return f.length?`You like ${f.join(' and ')}. ${YP.length?'It shows on me':'I remember'}.`:''}
+/*TDY*/function setView(){S.innerHTML=`<h2>About me</h2><div class="gr-sm tdy-set"><button type="button" data-d="bday" data-s="So I can wear my hat">Your birthday</button><button type="button" id="embRest" data-s="I stay in my corner, very still">Keep Ember small</button><button type="button" data-d="fresh" data-s="I learn what you like again">Start fresh</button></div><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Back</button>`;bindCommon();S.scrollTop=0;S.querySelector('[data-d="bday"]').onclick=()=>{E.hop=5;bdayView()};S.querySelector('[data-d="fresh"]').onclick=()=>{E.hop=5;freshView()}}
 function bdayView(){const b=LS.get(BK,null)||[0,0],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
  S.innerHTML=`<h2>When is your<br>birthday?</h2><p class="gr-sub">Only so I can wear my hat. It stays on this device.</p><div class="emb-bd"><select aria-label="Day" id="embBd"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option${b[1]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Month" id="embBm"><option value="">Month</option>${M.map((m,i)=>`<option value="${i+1}"${b[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><button type="button" class="emb-bs" id="embBo">Remember it</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">${b[0]?'Back':'Not now'}</button>`;bindCommon();
  $('embBo').onclick=()=>{const d=+$('embBd').value,m=+$('embBm').value;if(!d||!m){$(d?'embBm':'embBd').focus();return}const mx=new Date(2024,m,0).getDate();LS.set(BK,[m,Math.min(d,mx)]);bday=isBday();E.hop=9;express('happy',2);burst(10);closeSheet();toast(bday?'Happy birthday!':'I\u2019ll have my hat ready.')}}
@@ -8496,8 +8497,8 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
   <button type="button" class="emh-d emh-book" data-d="story"><div class="emh-pg"><em>${nt?'Bedtime':'Chapter one'}</em>The morning came in slowly, the way good things do, and nobody was in a hurry at all\u2026</div><span class="emh-cap"><b>Tell me a story</b><small>5 quiet minutes</small></span></button>
   <button type="button" class="emh-d gr-br" data-d="breath"><u></u><u></u><span class="emh-cap"><b>Breathe with me</b><small>One slow minute</small></span></button>
  </div>
- <div class="gr-lk"><button type="button" class="emh-sit" data-d="heavy">It\u2019s a heavy day</button><button type="button" class="emh-sit" data-d="help">Talk to someone</button></div>
- <div class="gr-sm"><button type="button" class="emb-rest" id="embRest">Keep Ember small</button><button type="button" data-d="bday">Birthday</button><button type="button" data-d="fresh">Start fresh</button></div>`;
+ <div class="tdy-hard"><button type="button" data-d="heavy"><img src="img/worlds/o-heal.webp" alt="">It\u2019s a heavy day</button><button type="button" data-d="help"><img src="img/worlds/o-people.webp" alt="">Talk to someone</button></div>
+ <button type="button" class="tdy-gear" data-d="set" aria-label="Ember settings" title="Ember settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button>`;/*TDY*/
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
  on('lot',()=>{E.hop=8;express('happy',1.4);closeSheet();setTimeout(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
  on('story',()=>{closeSheet();const k=story();setTimeout(()=>window.happyReader?happyReader.open(k):toast('Stories live in Unwind, Read'),350)});
@@ -8509,6 +8510,7 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
  on('all',()=>{closeSheet();setTimeout(()=>happyKeep.open(),350)});S.querySelectorAll('.gr-p').forEach(b=>b.onclick=()=>{closeSheet();setTimeout(()=>happyKeep.open(),350)});
  on('heavy',()=>{closeSheet();setTimeout(bringBack,420)});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
  on('breath',()=>{closeSheet();setTimeout(startBreath,450)});
+ on('set',()=>{E.hop=5;setView()});/*TDY*/
  on('sit',()=>{E.hop=9;openPet('sheet')});
  on('help',()=>{closeSheet();setTimeout(()=>window.happyHelp&&happyHelp.open(),420)});
  bindCommon()}
@@ -8821,7 +8823,7 @@ function paint(x,swap){const el=$('tntCard');if(!el||!x)return;
  const A=AW();
  el.innerHTML=`<div class="tnt-in">${pv(x)}<div><p class="tnt-k">Tonight</p><h3 class="tnt-t">${esc(x.t)}</h3><p class="tnt-w">${esc(x.why||'')}</p><p class="tnt-m">${meta(x)}</p></div>
  <div class="tnt-acts">${go}<button type="button" class="tnt-again" data-a="again">Try another</button><button type="button" class="tnt-aw" data-a="aw" aria-pressed="${isAW(x)}">${STAR}Always works</button>${x.type==='book'||x.f?'<button type="button" class="tnt-aw" data-a="send"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-linecap:round;stroke-linejoin:round"><path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/></svg>Share</button>':''}</div></div>
- <div class="tnt-list">${A.length?'<span>Always works</span>'+A.map((a,i)=>`<button type="button" class="tnt-it" data-i="${i}">${esc(a.t)}</button>`).join(''):''}${A.length<5?`<div class="tnt-add"><input id="tntIn" maxlength="80" placeholder="${A.length?'Add one more':'Know a film that always works? Tuck it here'}" enterkeyhint="done" autocomplete="off"><button type="button" data-a="add">Add</button></div>`:''}</div>
+ <div class="tnt-list">${A.length?'<span>Always works</span>'+A.map((a,i)=>`<button type="button" class="tnt-it" data-i="${i}">${esc(a.t)}</button>`).join(''):''}${A.length<5?`<button type="button" class="tnt-plus" data-a="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${A.length?'Add one more':'Add one that always works'}</button><div class="tnt-add" hidden><input id="tntIn" aria-label="A film or book that always works" maxlength="80" placeholder="Film or book name" enterkeyhint="done" autocomplete="off"><button type="button" data-a="add">Add</button></div>`:''}</div>
  <button type="button" class="tnt-x" data-a="hide" aria-label="Hide for tonight">\u00d7</button>`;
  el._x=x;
  if(swap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const p=$('tntPv');p.classList.add('tnt-swap');requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('tnt-swap')))}}
@@ -8829,6 +8831,7 @@ function onClick(e){const b=e.target.closest('[data-a],.tnt-it');if(!b)return;co
  if(a==='read'){window.happyReader&&happyReader.open(x.k,{from:$('tntPv'),book:x.b})}
  else if(a==='again'){const n=choose(keyOf(x));if(n){LS.set('happy.tonight',{d:today(),id:keyOf(n)});paint(n,true)}}
  else if(a==='aw'){toggleAW(x);paint(x);if(isAW(x)&&window.happyEmber)happyEmber.express('happy',1.2)}
+ else if(a==='more'){b.hidden=true;b.style.display='none';el.querySelector('.tnt-add').hidden=false;$('tntIn').focus()}/*TDY*/
  else if(a==='add'){const i=$('tntIn'),v=i.value.trim();if(!v){i.focus();return}const f=films().find(w=>w.t.toLowerCase()===v.toLowerCase());const bk=books().find(w=>w.t.toLowerCase()===v.toLowerCase());
   toggleAW(bk?{type:'book',k:bk.k,t:bk.t}:{type:'film',t:f?f.t:v});paint(x)}
  else if(a==='hide'){LS.set('happy.tonight.hide',today());el.remove()}
@@ -9036,6 +9039,7 @@ function layer(inner,label){const v=document.createElement('div');v.className='p
  v.addEventListener('click',e=>{if((e.target===v&&down)||e.target.closest('.pcv-x'))close()});requestAnimationFrame(()=>v.classList.add('on'));return{v,close}}
 function open(){const p=card(),x=current();const L=layer(`<div class="pc" style="margin:0;box-shadow:none;background:none;padding:6px 0 0">${html(p,x).replace(/<button type="button" class="pc-own"[\s\S]*$/,'')}</div>`,'Sunday postcard');
  L.v.querySelector('.pc').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='read'){let go=()=>{go=()=>{};onClick({target:a})};addEventListener('popstate',()=>go(),{once:true});setTimeout(()=>go(),350);L.close()}});
+ if(owner){const b=document.createElement('button');b.type='button';b.className='tdy-pw';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'+(p.by==='manu'?'Write a new postcard':'Write this week\u2019s postcard');b.onclick=()=>{let go=()=>{go=()=>{};writer()};addEventListener('popstate',()=>go(),{once:true});setTimeout(()=>go(),350);L.close()};L.v.querySelector('.pc').append(b)}/*TDY*/
  if(window.happyEmber&&happyEmber.express)happyEmber.express('happy',1.4)}
 /* fetch the newest postcard (plain REST, no library) */
 async function refresh(){try{const r=await fetch(SB+'/rest/v1/postcards?select=id,created_at,body,photo_path&order=created_at.desc&limit=1',{headers:{apikey:KEY}});if(!r.ok)return;const j=await r.json();const p=j[0];
@@ -9404,7 +9408,7 @@ function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)ret
  const seen=LS.get('happy.ftu.pc','')===key(p),from=p.by==='manu'?'from Manu':'picked by Happy';
  /* Manu's accounts: the postcard script puts "Write this week's postcard" in the old box we hide, so show it under the envelope */
  const own=$('gftCard')&&$('gftCard').querySelector('.pc-own');let ob=$('ftuOwn');
- if(own){if(!ob){ob=document.createElement('button');ob.type='button';ob.id='ftuOwn';ob.className='ftu-own';ob.addEventListener('click',()=>{const o=$('gftCard')&&$('gftCard').querySelector('.pc-own');if(o)o.click()})}if(ob.textContent!==own.textContent)ob.textContent=own.textContent}else if(ob){ob.remove();ob=null}
+ if(own){if(!ob){ob=document.createElement('button');ob.type='button';ob.id='ftuOwn';ob.className='ftu-own';ob.addEventListener('click',()=>{const o=$('gftCard')&&$('gftCard').querySelector('.pc-own');if(o)o.click()})}if(ob.getAttribute('aria-label')!==own.textContent){ob.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Write</span>';ob.title=own.textContent;ob.setAttribute('aria-label',own.textContent)}}/*TDY*/else if(ob){ob.remove();ob=null}
  if(!el.isConnected)q.before(el);if(ob&&!ob.isConnected)el.after(ob);order();
  const k=key(p)+seen;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
  el.setAttribute('aria-label',seen?'Open this week\u2019s postcard again':'A postcard came for you. Open it');
@@ -10507,6 +10511,91 @@ window.happyHelp={open,close,get step(){return step},get country(){return cc}};
 }
 </script>
 <!-- HLP END -->
+<!-- TDY START: tidy pass, fewer buttons side by side + new pictures in the menus (22 Dec 2026). Source: happy-web/extras/tidy/ (splice.py, safe to repeat) -->
+<style id="tdyCss">
+/* ---- 1 menus under the top tabs (laptop) and the section sheet (phone): the same pictures as Home ---- */
+.hnv-panel .cards img,.hnv-sheet .cards img,.hnv-pick img{filter:none!important;aspect-ratio:4/3!important;object-fit:cover;object-position:50% 42%;background:rgba(127,127,127,.16)}
+@media(min-width:821px){
+ .hnv-panel{padding:24px 24px 30px!important}
+ .hnv-panel .cards{align-items:flex-start;gap:22px!important;max-width:1040px!important}
+ .hnv-panel .cards button{flex:0 1 236px!important}
+ .hnv-panel .cards img{border-radius:18px!important;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+ .hnv-panel .cards b{margin-top:12px!important;font-size:17px!important;letter-spacing:-.015em}
+ .hnv-panel .cards span{margin-top:3px!important;font-size:14px!important;line-height:1.35;opacity:.72!important}
+ .hnv-panel .cards button[aria-current=true] img{box-shadow:0 0 0 2px var(--hnv-band,#FFFCF6),0 0 0 4.5px #E87A3E}
+ @media(hover:hover){.hnv-panel .cards button:hover img{transform:translateY(-4px)}}
+}
+.hnv-sheet .cards{gap:18px 14px!important}
+.hnv-sheet .cards img{border-radius:16px!important}
+.hnv-sheet .cards b{font-size:16px!important}
+.hnv-sheet .cards span{font-size:13.5px!important;opacity:.72!important}
+/* "I don't know": the answer opens where the other answers open, not under the cards below */
+#ld #hnvIdk{order:4;margin-bottom:26px}
+#ld .hnv-pick img{border-radius:20px}
+@media(max-width:760px){#ld .hnv-pick img{max-height:none!important;aspect-ratio:3/2!important}}
+/* ---- 2 Home: the owner's "write" button sits on the postcard card, not between two cards ---- */
+#ld #ftuEnv{anchor-name:--tdy-pc}
+.ftu-own svg,.tdy-pw svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#ld #ftuOwn.ftu-own{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;margin:-8px auto 18px;height:40px;padding:0 15px 0 12px;border-radius:999px;background:#2B1B10;color:#FBF4E8;text-decoration:none;font:700 14px/1 var(--ft),system-ui,sans-serif}
+#ld #ftuEnv:not(.ftu-seen)~#ftuOwn.ftu-own{display:none}
+@supports (top:anchor(center)){
+ #ld #ftuOwn.ftu-own{position:absolute;position-anchor:--tdy-pc;z-index:3;margin:0;top:anchor(center);right:calc(anchor(right) + 14px);translate:0 -50%}
+ #ld #ftuOwn.ftu-own::after{content:"";position:absolute;inset:-4px}
+ #ld:has(#ftuOwn) #ftuEnv.ftu-seen .ftu-go{visibility:hidden;width:78px}
+ @media(max-width:760px){#ld #ftuOwn.ftu-own{top:auto;bottom:calc(anchor(bottom) - 7px);right:calc(anchor(right) - 3px);translate:none;width:34px;height:34px;padding:0;box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 6px 14px -4px rgba(40,20,10,.5)}#ld #ftuOwn.ftu-own span{display:none}#ld #ftuOwn.ftu-own::after{inset:-6px}}
+}
+.tdy-pw{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:14px;border:0;border-radius:14px;cursor:pointer;background:rgba(43,27,16,.08);color:#2B1B10;font:700 15px/1 var(--ft),system-ui,sans-serif}
+/* ---- 3 Ember's menu: two real doors for a hard day, and one settings button instead of four links ---- */
+.tdy-hard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.emb-sh.emh .tdy-hard button{display:flex;align-items:center;gap:10px;min-height:64px;margin:0;padding:8px 14px 8px 10px;border:0;border-radius:22px;cursor:pointer;text-align:left;background:rgba(255,190,130,.11);color:#FBEEDD;font:700 15.5px/1.15 var(--ft),system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none}
+.tdy-hard img{width:44px;height:44px;flex:none;object-fit:contain}
+.emb-sh.emh .tdy-gear{position:absolute;z-index:4;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:rgba(255,220,180,.1);color:#E6CDB2}
+.tdy-gear svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.emb-sh.emh .gr-sm.tdy-set{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:8px;margin:20px 0 4px}
+.emb-sh.emh .gr-sm.tdy-set button{display:block;width:100%;min-height:62px;margin:0;padding:11px 18px;border-radius:20px;background:rgba(255,190,130,.1);color:#FBEEDD;text-align:left;text-decoration:none;font:700 16px/1.25 var(--ft),system-ui,sans-serif;letter-spacing:-.01em}
+.emb-sh.emh .gr-sm.tdy-set button::after{content:attr(data-s);display:block;margin-top:2px;font-weight:500;font-size:14px;letter-spacing:0;color:#C4AB93}
+.emb-sh.emh .gr-sm.tdy-set .fv-re{order:-1}
+.emb-sh.emh .gr-sm.tdy-set .fv-re::after{content:"Our first hello, one more time"}
+@media(hover:hover){.emb-sh.emh .tdy-hard button:hover,.emb-sh.emh .gr-sm.tdy-set button:hover,.emb-sh.emh .tdy-gear:hover{background:rgba(255,190,130,.19)}}
+@media(max-width:460px){.emb-sh.emh:has(.tdy-gear) h2{font-size:28px}.emb-sh.emh .tdy-gear{top:18px;right:12px}}
+@media(max-width:370px){.emb-sh.emh:has(.tdy-gear) h2{font-size:24px}.emb-sh.emh .tdy-hard button{font-size:14px;gap:7px;padding:8px 10px 8px 7px}.tdy-hard img{width:34px;height:34px}}
+/* ---- 4 Tonight: the text box appears when you ask for it ---- */
+.tnt-add[hidden]{display:none!important}
+.tnt-list button.tnt-plus{flex:none;border:0;cursor:pointer;min-height:44px;padding:0 4px;background:none;color:rgba(246,238,226,.82);font:600 14px var(--ft),system-ui,sans-serif;display:inline-flex;align-items:center;gap:8px}
+.tnt-plus svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.tnt-list{padding-top:6px!important;padding-bottom:8px!important}
+.tnt-list button.tnt-it{min-height:40px}
+.tnt-add input{min-height:44px;box-sizing:border-box;font-size:16px!important}
+/* ---- 5 Watch: one calm row of filters ---- */
+.sumbar button.tdy-f{gap:7px;padding:0 14px 0 16px;box-shadow:none;background:rgba(244,239,230,.12)}
+.sumbar button.tdy-f svg{width:14px;height:14px;flex:none;opacity:.7}
+.sumbar button.tdy-f.tdy-on{background:#F4EFE6;color:#12131A}
+@media(max-width:600px){.sumbar:has(.tdy-f){gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.sumbar:has(.tdy-f)::-webkit-scrollbar{display:none}.sumbar button.tdy-f{flex:none;font-size:14px;padding:0 9px 0 12px;gap:3px;white-space:nowrap}}
+/* ---- 6 Habits: one clear next step, two quiet ones ---- */
+.hb-tools{gap:8px 22px!important;align-items:center}
+.hb-tools button.up{flex:none;min-height:48px!important;padding:0 20px!important;border-radius:999px!important;background:var(--sun1,#FFE2A8)!important;color:#1B1633!important;text-decoration:none!important;font-weight:700!important}
+@media(max-width:600px){.hb-tools button.up{flex:1 0 100%;justify-content:center;text-align:center;margin-bottom:4px}}
+/* ---- 7 topic pages, phone: the page dots leave before "Where next" ---- */
+.m3-ticks{transition:opacity .25s}
+.m3-ticks.tdy-off{opacity:0;pointer-events:none}
+/* ---- 8 small buttons a thumb can hit ---- */
+@media(max-width:820px){
+ .jar-ideas button{min-height:42px}
+ .fru-ba .fru-lnk,.fut-lnk,.snd-sheet [data-off]{position:relative}
+ .fru-ba .fru-lnk::after,.fut-lnk::after,.snd-sheet [data-off]::after{content:"";position:absolute;inset:-9px -10px}
+}
+@media(max-width:460px){.gr-all{width:70px!important;height:70px!important;margin-left:6px!important;font-size:15px!important}}
+</style>
+<script id="tdyJs">
+(()=>{
+/* page dots: hide while "Where next" is on screen */
+const t=document.querySelector('.m3-ticks'),s=document.getElementById('simple');if(!t||!s||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(e=>t.classList.toggle('tdy-off',e[e.length-1].isIntersecting));
+const watch=()=>{const n=s.querySelector('.phn-next');if(n&&!n.dataset.tdy){n.dataset.tdy=1;io.observe(n)}};
+watch();new MutationObserver(watch).observe(s,{childList:true});
+})();
+</script>
+<!-- TDY END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
