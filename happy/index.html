@@ -6841,7 +6841,7 @@ async function send(s,force){const er=s.querySelector('#fruEr'),go=s.querySelect
  if(link&&!/^https:\/\/\S+$/i.test(link)){er.textContent='Links must start with https://';return}
  const lk=cLk,to=cTo,dv=s.querySelector('#fruDt').value;
  if(lk==='date'&&!dv){er.textContent='Pick the day it opens.';return}
- if(!force&&SAD.test(body)){const so=s.querySelector('#fruSoft');so.innerHTML='<div class="fru-soft">Want to tell them you need a hug?<div class="b"><button type="button" data-a="go">Yes, send it</button><button type="button" class="k" data-a="ed">Change it</button></div></div>';
+ if(!force&&SAD.test(body)){const so=s.querySelector('#fruSoft');so.innerHTML='<div class="fru-soft">Want to tell them you need a hug?<div class="b"><button type="button" data-a="go">Yes, send it</button><button type="button" class="k" data-a="ed">Change it</button></div><button type="button" class="hlp-l" data-a="hlp">Or talk to someone now</button></div>';so.querySelector('[data-a=hlp]').onclick=()=>window.happyHelp&&happyHelp.open({solo:1});
   so.querySelector('[data-a=go]').onclick=()=>send(s,true);so.querySelector('[data-a=ed]').onclick=()=>{so.innerHTML='';s.querySelector('#fruTx').focus()};return}
  go.disabled=true;go.textContent=att?'Sending…':'Leaving it…';
  try{let path=null;
@@ -7893,6 +7893,8 @@ html.emb-jam #embCv{z-index:4}
 @media(max-width:430px){.emb-sh.emh .gr-sm{gap:0 10px;margin-inline:-8px}.emb-sh.emh .gr-sm button{font-size:12.5px;letter-spacing:-.01em}}
 @media(prefers-reduced-motion:reduce){.emb-db,.emb-db i,.emb-dots i{animation:none}.emb-bp{transition:none}}
 /* PET CSS START (22 Dec): pet Ember to settle her */
+/* clip, not only hidden: a focused button must never push the wide picture sideways */
+.emb-pet{overflow:clip!important}
 html.pet-on #embCv{z-index:76}html.pet-on #embHit{pointer-events:none}
 .emb-pet{position:fixed;inset:0;z-index:74;overflow:hidden;color:#FFF4E2;font:600 17px/1.35 var(--ft),system-ui,sans-serif;opacity:0;transition:opacity .7s ease;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:none}
 .emb-pet[hidden]{display:none}.emb-pet.on{opacity:1;transition-duration:.9s}.emb-pet:active{cursor:grabbing}
@@ -8493,7 +8495,7 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
   <button type="button" class="emh-d emh-book" data-d="story"><div class="emh-pg"><em>${nt?'Bedtime':'Chapter one'}</em>The morning came in slowly, the way good things do, and nobody was in a hurry at all\u2026</div><span class="emh-cap"><b>Tell me a story</b><small>5 quiet minutes</small></span></button>
   <button type="button" class="emh-d gr-br" data-d="breath"><u></u><u></u><span class="emh-cap"><b>Breathe with me</b><small>One slow minute</small></span></button>
  </div>
- <div class="gr-lk"><button type="button" class="emh-sit" data-d="heavy">It\u2019s a heavy day</button></div>
+ <div class="gr-lk"><button type="button" class="emh-sit" data-d="heavy">It\u2019s a heavy day</button><button type="button" class="emh-sit" data-d="help">Talk to someone</button></div>
  <div class="gr-sm"><button type="button" class="emb-rest" id="embRest">Keep Ember small</button><button type="button" data-d="bday">Birthday</button><button type="button" data-d="fresh">Start fresh</button></div>`;
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
  on('lot',()=>{E.hop=8;express('happy',1.4);closeSheet();setTimeout(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
@@ -8507,6 +8509,7 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
  on('heavy',()=>{closeSheet();setTimeout(bringBack,420)});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
  on('breath',()=>{closeSheet();setTimeout(startBreath,450)});
  on('sit',()=>{E.hop=9;openPet('sheet')});
+ on('help',()=>{closeSheet();setTimeout(()=>window.happyHelp&&happyHelp.open(),420)});
  bindCommon()}
 function emhOpen(){LS.set('happy.emh.seen',Date.now());emhDot();if(RM||!S.animate)return;
  const r=S.getBoundingClientRect(),ox=Math.round(E.x-r.left),oy=Math.round(E.y-r.top),R=Math.ceil(Math.hypot(Math.max(ox,r.width-ox),Math.max(oy,r.height-oy)));
@@ -8586,7 +8589,7 @@ let petAfter=0;
 const petRate=()=>pet&&!pet.end?mix(RM?1:1.5,.3,pet.shown):performance.now()<petAfter?.55:1;
 const PP={hov:-9,on:false,x:0,y:0,px:0,py:0,v:0,t0:0,moved:0,over:false,type:''};let petOn=true,petKey=false,pout=null,petSayT=0,petTipOn=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),near=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-dt*k));
-function petStage(){const G=stage();G.R=Math.min(VW*.2,VH*.105);if(VW<600&&YP.some(p=>p.k==='animals')){G.R*=.92;G.sx=-side()*G.R*.3}G.VW=VW;G.VH=VH;return G}
+function petStage(){const G=stage();G.R=Math.min(VW*.2,VH*.105);if(VW<600&&YP.some(p=>p.k==='animals')){G.R*=.92;G.sx=-side()*G.R*.3}const q=pet&&pet.lift;if(q){const dy=(q.gy-G.gy)*q.k,dx=(q.x||0)*q.k;G.gy+=dy;G.t+=dy;G.l+=dx;G.sx=(G.sx||0)+dx;G.R*=1-(1-q.r)*q.k}G.VW=VW;G.VH=VH;return G}
 /* the Home picture is the same meadow: start from where it is on the page, so night falls and the camera walks up to her */
 function homeRect(){if(!homeOpen()||!window.happyStone)return null;const s=happyStone(),i=document.querySelector('.wld-sky i');if(!s||!i||s.y<120||s.y>VH-30)return null;const b=i.getBoundingClientRect();return{l:b.left,t:b.top,w:b.width,h:b.height}}
 function petScene(){const G=pet.G;PB.style.width=G.w+'px';PB.style.height=G.h+'px';PB.style.backgroundImage=`url(img/worlds/lake-night${VW>VH?'-w':''}.webp)`}
@@ -8596,16 +8599,16 @@ function openPet(how){if(pet||party||breathing||hidden)return false;
  if(sheetOn){closeSheet();setTimeout(()=>openPet(how),380);return true}
  if(BG)bringEnd();if(peek){peek=null;clearTimeout(feedHer.up)}meal=null;dance=null;HRT.style.opacity=0;petTipEnd();LS.set('happy.pet.did',1);
  const now=performance.now(),f=homeRect();
- pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};
+ pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,hello:petHello,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};
  petScene();petCam(0);PEND.classList.remove('on');PSAY.classList.remove('on');PHI.classList.remove('on');PE.hidden=false;void PE.offsetWidth;PE.classList.add('on');D.classList.add('pet-on');
  lastK='pet';TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:pet.d};E.ts=1;E.a=Math.max(E.a,.6);
  history.pushState({hx:'pet'},'',location.href);openPet.f=document.activeElement;PE.focus({preventScroll:true});petBed();
  setTimeout(()=>{if(pet&&!pet.end&&!pet.said)petHello()},RM?100:pet.d*.7);return true}
-function petHello(){petSay(pet.how==='low'?'I\u2019m here.':night()?'I can\u2019t sleep yet.':'I can\u2019t sit still!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Pet me slowly')},1400)}
+function petHello(){if(pet.how==='help')return;petSay(pet.how==='low'?'I\u2019m here.':night()?'I can\u2019t sleep yet.':'I can\u2019t sit still!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Pet me slowly')},1400)}
 function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p=pet;p.end=now;if(p.shown>.5)petAfter=now+60000;PP.on=petKey=false;clearTimeout(petSayT);PSAY.classList.remove('on');PHI.classList.remove('on');PEND.classList.remove('on');
  p.from=RM?null:homeRect();const d=RM?1:p.from?1150:640,tg=seatTarget();p.t0=now;p.d=d;lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d};PE.style.transitionDelay=p.from&&!RM?'.35s':'';PE.classList.remove('on');
  if(pout&&ac)pout.gain.setTargetAtTime(0,ac.currentTime,.15);sound(0,1);E.ts=1;
- setTimeout(()=>{if(pet!==p)return;pet=null;PE.hidden=true;PE.style.transitionDelay='';D.classList.remove('pet-on');lower();express('happy',2);const f=openPet.f;if(f&&f.isConnected&&f!==document.body)try{f.focus({preventScroll:true})}catch(_){}},Math.max(d,p.from?1080:720));
+ setTimeout(()=>{if(pet!==p)return;pet=null;PE.hidden=true;dispatchEvent(new Event('happy:petend'));PE.style.transitionDelay='';D.classList.remove('pet-on');lower();express('happy',2);const f=openPet.f;if(f&&f.isConnected&&f!==document.body)try{f.focus({preventScroll:true})}catch(_){}},Math.max(d,p.from?1080:720));
  if(!fromPop&&history.state&&history.state.hx==='pet')history.back()}
 addEventListener('popstate',()=>{if(pet&&!pet.end&&!(history.state&&history.state.hx==='pet'))closePet(true)});
 function petSay(s,ms){clearTimeout(petSayT);const put=()=>{PSAY.textContent=s;PSAY.classList.add('on');if(ms)petSayT=setTimeout(()=>PSAY.classList.remove('on'),ms)};if(PSAY.classList.contains('on')&&PSAY.textContent!==s){PSAY.classList.remove('on');petSayT=setTimeout(put,600)}else put()}
@@ -8622,7 +8625,7 @@ document.addEventListener('visibilitychange',()=>{if(pet&&ac)document.hidden?ac.
 const petNear=(x,y)=>Math.abs(x-E.x)<E.r*1.65&&y>E.y-E.r*3&&y<E.y+E.r*1.5;
 function petDown(e){PP.on=true;PP.type=e.pointerType;PP.x=PP.px=e.clientX;PP.y=PP.py=e.clientY;PP.t0=pet.t;PP.moved=0;PP.v=0;PP.over=petNear(PP.x,PP.y)}
 function petUp(){if(!PP.on)return;PP.on=false;if(pet&&!pet.end){petBed();if(PP.over&&pet.t-PP.t0<.28&&PP.moved<E.r*.3)petTap()}}
-PE.addEventListener('pointerdown',e=>{if(!pet||pet.end||e.target.closest('button'))return;petBed();petDown(e);try{PE.setPointerCapture(e.pointerId)}catch(_){}});
+PE.addEventListener('pointerdown',e=>{if(!pet||pet.end||e.target.closest('button,.hlp'))return;petBed();petDown(e);try{PE.setPointerCapture(e.pointerId)}catch(_){}});
 PE.addEventListener('pointermove',e=>{if(!pet)return;if(PP.on){PP.x=e.clientX;PP.y=e.clientY}else if(e.pointerType==='mouse'){PP.type='mouse';PP.hov=pet.t;PP.x=e.clientX;PP.y=e.clientY;pet.tx=clamp((e.clientX-E.x)/(E.r*3),-1,1);pet.ty=clamp((e.clientY-E.y)/(E.r*3),-1,1)}});
 PE.addEventListener('pointerup',petUp);PE.addEventListener('pointercancel',()=>PP.on=false);PE.addEventListener('contextmenu',e=>e.preventDefault());
 let ps=null;
@@ -8633,8 +8636,8 @@ HIT.addEventListener('pointermove',e=>{if(pet&&PP.on){PP.x=e.clientX;PP.y=e.clie
  if(ps.d>E.r*3&&performance.now()-ps.t>380&&openPet('home')){petDown(e);PP.over=false}});
 {const off=()=>{if(ps&&ps.go&&!pet){E.hop=6;express('happy',1.4)}ps=null;petUp()};HIT.addEventListener('pointerup',off);HIT.addEventListener('pointercancel',off)}
 addEventListener('keydown',e=>{if(!pet||pet.end)return;if(e.key==='Escape'){e.stopPropagation();closePet()}
- else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();petBed();petKey=true}
- else if(e.key==='Tab'){const L=[...PE.querySelectorAll('button')].filter(b=>getComputedStyle(b).visibility!=='hidden'),i=L.indexOf(document.activeElement);e.preventDefault();L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus()}},true);
+ else if(e.key===' '&&!e.target.closest('button,.hlp')){e.preventDefault();petBed();petKey=true}
+ else if(e.key==='Tab'){const L=[...PE.querySelectorAll('button,a[href],select')].filter(b=>b.offsetParent&&getComputedStyle(b).visibility!=='hidden'),i=L.indexOf(document.activeElement);e.preventDefault();L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus()}},true);
 addEventListener('keyup',e=>{if(e.key===' ')petKey=false});
 /* a tap is play: a hop, a wiggle, a spin, in turn */
 const petFace=(x,s)=>{pet.expr=x;pet.exprEnd=pet.t+s};
@@ -8644,6 +8647,7 @@ const PLINE=[[.10,'That helps.'],[.5,'Breathe with me.']];
 function petTick(now,dt){const p=pet,S1=p.shown,R=E.r;
  if(p.end){petCam(1-ease(clamp((now-p.t0)/p.d,0,1)));p.beatK=0;return REST}
  if(p.G.VW!==VW||p.G.VH!==VH){p.G=petStage();p.from=null;petScene()}
+ if(p.lift){const q=p.lift;q.k=near(q.k,q.on?1:0,4,dt);q.gy=near(q.gy,q.y,6,dt);q.r=near(q.r,q.r1,6,dt);p.G=petStage();if(!q.on&&q.k<.004){p.lift=null;p.G=petStage()}}
  petCam(ease(clamp((now-p.t0)/p.d,0,1)));p.t+=dt;
  /* how fast is the hand? in Ember-widths a second, so it feels the same on every screen. Slow = 0.25 to 4.2 */
  const dx=PP.x-PP.px,dy=PP.y-PP.py,d=Math.hypot(dx,dy);PP.px=PP.x;PP.py=PP.y;PP.moved+=d;const hov=!PP.on&&p.t-PP.hov<.3&&p.t>1.2;PP.v=near(PP.v,PP.on||hov?d/R/Math.max(dt,.004):0,7,dt);
@@ -8659,7 +8663,7 @@ function petTick(now,dt){const p=pet,S1=p.shown,R=E.r;
   if(!RM&&S1<.3&&p.hop===0&&p.t%2.6<dt&&p.t>1)p.vh=1.5}
  if(p.hintOff&&p.t>p.hintOff){p.hintOff=0;petHint('')}
  p.shown=near(p.shown,1-Math.pow(1-p.calm,1.6),1.6,dt);
- if(p.t>p.exprEnd)p.expr=p.shown>.86?'sleep':p.shown<.42?'lively':'open';
+ if(p.t>p.exprEnd)p.expr=p.awake?(p.t%9>7.4?'happy':'open'):p.shown>.86?'sleep':p.shown<.42?'lively':'open';
  E.expr=p.expr;exprEnd=0;E.mouth=0;E.tlx=p.tx;E.tly=p.ty;E.lean=p.lean;E.hop=0;
  p.hop+=p.vh*dt;p.vh-=13*dt;if(p.hop<=0){if(p.vh<-1.2)p.sq=-.10;p.hop=0;p.vh=0}
  let rot=p.rot;if(p.wig>0){p.wig=Math.max(0,p.wig-dt*.85);if(!RM)rot+=Math.sin(p.t*17)*.09*p.wig}
@@ -10339,8 +10343,9 @@ window.happyLow=(v,res)=>{
  pan.classList.add('bdy-dk');const old=pan.querySelector('.bdy-h');if(old)old.remove();const low=v<=2;pan.classList.toggle('bdy-low',low);
  if(!low){h.innerHTML=keep.a;if(keep.l)h.setAttribute('aria-label',keep.l);p.textContent=keep.p;return}
  h.textContent='That\u2019s okay.';h.setAttribute('aria-label','That\u2019s okay.');p.textContent='Some days stay heavy. You don\u2019t have to fix it now.';res.textContent='What would help a little?';
- const d=document.createElement('div');d.className='bdy-h';d.innerHTML='<button type="button" data-k="sit">Sit with Ember</button><button type="button" data-k="br">Breathe 5 minutes</button>';res.after(d);
+ const d=document.createElement('div');d.className='bdy-h';d.innerHTML='<button type="button" data-k="sit">Sit with Ember</button><button type="button" data-k="br">Breathe 5 minutes</button><button type="button" data-k="hlp">Talk to someone</button>';res.after(d);
  d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;
+  if(b.dataset.k==='hlp'){window.happyHelp&&happyHelp.open();return}
   if(b.dataset.k==='br'){window.firstLight&&firstLight.open({breathe:5});return}
   const E=window.happyEmber;if(!E)return;E.openPet('low')})};
 /* worry pages: put the worry on a stone and throw it */
@@ -10354,6 +10359,121 @@ if(ans){const put=()=>{const s=ans.querySelector('.m3-s5'),n=s&&s.querySelector(
 }
 </script>
 <!-- BDY END -->
+<!-- HLP START: a way to real help that never hits a dead end (22 Dec 2026). Source: happy-web/extras/help/ (help.py, safe to repeat) -->
+<style>
+/* a way to real help */
+.hlp{position:absolute;z-index:2;left:0;right:0;bottom:0;max-height:100%;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;padding:34px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(10,20,52,0),#0B1638 64px);color:#FFF4E2;font:500 16.5px/1.4 var(--ft),system-ui,sans-serif;cursor:default;scrollbar-width:none}
+.hlp::-webkit-scrollbar{display:none}
+.hlp>div{max-width:560px;margin:0 auto;animation:hlpIn .5s cubic-bezier(.22,1,.36,1)}
+@keyframes hlpIn{from{opacity:0;transform:translateY(14px)}}
+.hlp h2{margin:0 0 6px;font:750 clamp(27px,7.4vw,38px)/1.05 var(--fd),system-ui,sans-serif;letter-spacing:-.04em;text-wrap:balance;color:inherit;outline:none!important}
+.hlp p{margin:0;opacity:.88;text-wrap:pretty}
+.hlp-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
+.hlp .hlp-t{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;min-height:172px;padding:4px 15px 15px;border-radius:24px;background:#FFF6E6;color:#1B1420;font:750 19px/1.12 var(--ft),system-ui,sans-serif;letter-spacing:-.025em;overflow:hidden;transition:transform .16s}
+.hlp .hlp-t+.hlp-t{background:#FFC567}
+.hlp-t img{display:block;width:108px;height:104px;margin:0 0 0 -13px;object-fit:contain}
+.hlp-t:active,.hlp .hlp-go:active{transform:scale(.97)}
+.hlp .hlp-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin:16px 0 8px;padding:0 20px;border-radius:18px;background:#FFC567;color:#1B1420;font:750 18px/1.15 var(--ft),system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;text-align:center;transition:transform .16s;box-sizing:border-box}
+.hlp .hlp-go.b{background:#FFF6E6;margin-top:0}
+.hlp small{display:block;font-size:14.5px;opacity:.8;text-align:center;text-wrap:balance}
+.hlp .hlp-ln{display:block;width:100%;text-align:left;margin:0 0 8px;padding:14px 18px;min-height:52px;border-radius:20px 20px 20px 5px;background:#22315F;color:#FFF4E2;font:600 17px/1.25 var(--ft),system-ui,sans-serif;letter-spacing:-.01em}
+.hlp .hlp-ln[aria-checked=true]{background:#FFF6E6;color:#1B1420}
+.hlp-ls{margin-top:16px}
+.hlp-ft{display:flex;flex-wrap:wrap;justify-content:center;column-gap:26px;margin-top:4px}
+.hlp-ft button,.hlp-ft a,.hlp-ft span{display:inline-flex;align-items:center;min-height:48px;font:600 15.5px/1.2 var(--ft),system-ui,sans-serif;color:inherit;text-decoration:none}
+.hlp-ft button,.hlp-ft a b,.hlp .hlp-ft button{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.hlp-ft b{font-weight:750;margin-left:.3em;color:#FFC567}
+.hlp-in{position:relative;display:flex;align-items:center;gap:10px;margin:16px 0 0;min-height:54px;padding:0 16px;border-radius:16px;background:#22315F;font-weight:600}
+.hlp-in span{opacity:.8}.hlp-in b{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hlp-in i{font-style:normal;text-decoration:underline;text-underline-offset:4px;opacity:.9}
+.hlp-in select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.hlp-in:focus-within{outline:2px solid #FFD9A0;outline-offset:3px}
+.hlp a:focus-visible,.hlp button:focus-visible{outline:2px solid #FFD9A0;outline-offset:3px}
+.hlp-off{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-weight:650;color:#FFC567}
+.hlp-off::before{content:"";width:9px;height:9px;border-radius:50%;background:#FFC567;flex:none}
+/* on its own, when Ember is busy or a note is being written underneath */
+.hlp-solo{position:fixed;inset:0;z-index:2147483000;background:#0B1638 url(img/worlds/lake-night.webp) 50% 0/cover no-repeat;color:#FFF4E2}
+.hlp-solo .hlp-x{position:absolute;left:14px;top:max(10px,env(safe-area-inset-top));z-index:3;min-height:48px;padding:0 12px 0 2px;border:0;background:none;color:inherit;font:600 17px var(--ft),system-ui,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer}
+.hlp-solo svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hlp-solo .hlp button{border:0;cursor:pointer}.hlp-solo .hlp-ft button{background:none;padding:0}
+.emb-pet.hlp-on .pet-say,.emb-pet.hlp-on .pet-hint,.emb-pet.hlp-on .pet-e{display:none}
+@media(max-height:620px){.hlp .hlp-t{min-height:128px;font-size:16.5px;padding:2px 13px 12px}.hlp-t img{width:72px;height:66px;margin-left:-8px}.hlp-two{margin:12px 0 2px}.hlp h2{font-size:25px}.hlp .hlp-ln{padding:9px 16px;min-height:46px}}
+@media(max-height:480px) and (orientation:landscape){.hlp{left:46%;top:0;padding:20px 24px 12px;background:linear-gradient(90deg,rgba(11,22,56,0),#0B1638 56px);padding-left:64px;display:grid;align-content:safe center}}
+@media(hover:hover) and (pointer:fine){.hlp .hlp-t:hover,.hlp .hlp-go:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.hlp>div{animation:none}.hlp *{transition:none!important}}
+.fru-soft .hlp-l{display:block;margin-top:8px;padding:8px 0 2px;background:none;color:#18181B;text-decoration:underline;text-underline-offset:4px}
+</style>
+<script>
+{
+/* A way to real help that never ends in a dead end (22 Dec, Manu: "what if the number doesn't work and the person is already sad").
+   No helpline number is stored. Every step has a next step that needs less: the country's list, Google, a text message, Ember.
+   112 / 911 is not a helpline: every mobile phone knows it as an emergency call (EENA, 3GPP TS 22.101), so it cannot go out of date here. */
+const TZ=`AD:Eu/Andorra AE:As/Dubai AF:As/Kabul AG:Am/Antigua AI:Am/Anguilla AL:Eu/Tirane AM:As/Yerevan AO:Af/Luanda AQ:An/McMurdo,Casey,Davis,DumontDUrville,Mawson,Palmer,Rothera,Syowa,Troll,Vostok AR:Am/Argentina/Buenos_Aires,Argentina/Cordoba,Argentina/Salta,Argentina/Jujuy,Argentina/Tucuman,Argentina/Catamarca,Argentina/La_Rioja,Argentina/San_Juan,Argentina/Mendoza,Argentina/San_Luis,Argentina/Rio_Gallegos,Argentina/Ushuaia,Buenos_Aires,Catamarca,Cordoba,Jujuy,Mendoza,Argentina/ComodRivadavia,Rosario AS:Pa/Pago_Pago,Samoa AT:Eu/Vienna AU:Au/Lord_Howe,Hobart,Melbourne,Sydney,Broken_Hill,Brisbane,Lindeman,Adelaide,Darwin,Perth,Eucla,ACT,LHI,NSW,North,Queensland,South,Tasmania,Victoria,West,Yancowinna,Canberra,Currie;An/Macquarie AW:Am/Aruba AX:Eu/Mariehamn AZ:As/Baku BA:Eu/Sarajevo BB:Am/Barbados BD:As/Dhaka,Dacca BE:Eu/Brussels BF:Af/Ouagadougou BG:Eu/Sofia BH:As/Bahrain BI:Af/Bujumbura BJ:Af/Porto-Novo BL:Am/St_Barthelemy BM:At/Bermuda BN:As/Brunei BO:Am/La_Paz BQ:Am/Kralendijk BR:Am/Noronha,Belem,Fortaleza,Recife,Araguaina,Maceio,Bahia,Sao_Paulo,Campo_Grande,Cuiaba,Santarem,Porto_Velho,Boa_Vista,Manaus,Eirunepe,Rio_Branco,Porto_Acre BS:Am/Nassau BT:As/Thimphu,Thimbu BW:Af/Gaborone BY:Eu/Minsk BZ:Am/Belize CA:Am/St_Johns,Halifax,Glace_Bay,Moncton,Goose_Bay,Blanc-Sablon,Toronto,Iqaluit,Atikokan,Winnipeg,Resolute,Rankin_Inlet,Regina,Swift_Current,Edmonton,Cambridge_Bay,Inuvik,Vancouver,Creston,Dawson_Creek,Fort_Nelson,Whitehorse,Dawson,Montreal,Nipigon,Pangnirtung,Rainy_River,Thunder_Bay,Yellowknife,Coral_Harbour CC:In/Cocos CD:Af/Kinshasa,Lubumbashi CF:Af/Bangui CG:Af/Brazzaville CH:Eu/Zurich CI:Af/Abidjan CK:Pa/Rarotonga CL:Am/Santiago,Coyhaique,Punta_Arenas;Pa/Easter CM:Af/Douala CN:As/Shanghai,Urumqi,Chongqing,Harbin,Kashgar,Chungking CO:Am/Bogota CR:Am/Costa_Rica CU:Am/Havana CV:At/Cape_Verde CW:Am/Curacao CX:In/Christmas CY:As/Nicosia,Famagusta;Eu/Nicosia CZ:Eu/Prague DE:Eu/Berlin,Busingen DJ:Af/Djibouti DK:Eu/Copenhagen DM:Am/Dominica DO:Am/Santo_Domingo DZ:Af/Algiers EC:Am/Guayaquil;Pa/Galapagos EE:Eu/Tallinn EG:Af/Cairo EH:Af/El_Aaiun ER:Af/Asmara,Asmera ES:Eu/Madrid;Af/Ceuta;At/Canary ET:Af/Addis_Ababa FI:Eu/Helsinki FJ:Pa/Fiji FK:At/Stanley FM:Pa/Chuuk,Pohnpei,Kosrae,Truk,Yap,Ponape FO:At/Faroe,Faeroe FR:Eu/Paris GA:Af/Libreville GB:Eu/London,Belfast GD:Am/Grenada GE:As/Tbilisi GF:Am/Cayenne GG:Eu/Guernsey GH:Af/Accra GI:Eu/Gibraltar GL:Am/Nuuk,Danmarkshavn,Scoresbysund,Thule,Godthab GM:Af/Banjul GN:Af/Conakry GP:Am/Guadeloupe GQ:Af/Malabo GR:Eu/Athens GS:At/South_Georgia GT:Am/Guatemala GU:Pa/Guam GW:Af/Bissau GY:Am/Guyana HK:As/Hong_Kong HN:Am/Tegucigalpa HR:Eu/Zagreb HT:Am/Port-au-Prince HU:Eu/Budapest ID:As/Jakarta,Pontianak,Makassar,Jayapura,Ujung_Pandang IE:Eu/Dublin IL:As/Jerusalem,Tel_Aviv IM:Eu/Isle_of_Man IN:As/Kolkata,Calcutta IO:In/Chagos IQ:As/Baghdad IR:As/Tehran IS:At/Reykjavik IT:Eu/Rome JE:Eu/Jersey JM:Am/Jamaica JO:As/Amman JP:As/Tokyo KE:Af/Nairobi KG:As/Bishkek KH:As/Phnom_Penh KI:Pa/Tarawa,Kanton,Kiritimati,Enderbury KM:In/Comoro KN:Am/St_Kitts KP:As/Pyongyang KR:As/Seoul KW:As/Kuwait KY:Am/Cayman KZ:As/Almaty,Qyzylorda,Qostanay,Aqtobe,Aqtau,Atyrau,Oral LA:As/Vientiane LB:As/Beirut LC:Am/St_Lucia LI:Eu/Vaduz LK:As/Colombo LR:Af/Monrovia LS:Af/Maseru LT:Eu/Vilnius LU:Eu/Luxembourg LV:Eu/Riga LY:Af/Tripoli MA:Af/Casablanca MC:Eu/Monaco MD:Eu/Chisinau,Tiraspol ME:Eu/Podgorica MF:Am/Marigot MG:In/Antananarivo MH:Pa/Majuro,Kwajalein MK:Eu/Skopje ML:Af/Bamako,Timbuktu MM:As/Yangon,Rangoon MN:As/Ulaanbaatar,Hovd,Choibalsan,Ulan_Bator MO:As/Macau,Macao MP:Pa/Saipan MQ:Am/Martinique MR:Af/Nouakchott MS:Am/Montserrat MT:Eu/Malta MU:In/Mauritius MV:In/Maldives MW:Af/Blantyre MX:Am/Mexico_City,Cancun,Merida,Monterrey,Matamoros,Chihuahua,Ciudad_Juarez,Ojinaga,Mazatlan,Bahia_Banderas,Hermosillo,Tijuana,Ensenada,Santa_Isabel MY:As/Kuala_Lumpur,Kuching MZ:Af/Maputo NA:Af/Windhoek NC:Pa/Noumea NE:Af/Niamey NF:Pa/Norfolk NG:Af/Lagos NI:Am/Managua NL:Eu/Amsterdam NO:Eu/Oslo;At/Jan_Mayen NP:As/Kathmandu,Katmandu NR:Pa/Nauru NU:Pa/Niue NZ:Pa/Auckland,Chatham OM:As/Muscat PA:Am/Panama PE:Am/Lima PF:Pa/Tahiti,Marquesas,Gambier PG:Pa/Port_Moresby,Bougainville PH:As/Manila PK:As/Karachi PL:Eu/Warsaw PM:Am/Miquelon PN:Pa/Pitcairn PR:Am/Puerto_Rico PS:As/Gaza,Hebron PT:Eu/Lisbon;At/Madeira,Azores PW:Pa/Palau PY:Am/Asuncion QA:As/Qatar RE:In/Reunion RO:Eu/Bucharest RS:Eu/Belgrade RU:Eu/Kaliningrad,Moscow,Kirov,Volgograd,Astrakhan,Saratov,Ulyanovsk,Samara;As/Yekaterinburg,Omsk,Novosibirsk,Barnaul,Tomsk,Novokuznetsk,Krasnoyarsk,Irkutsk,Chita,Yakutsk,Khandyga,Vladivostok,Ust-Nera,Magadan,Sakhalin,Srednekolymsk,Kamchatka,Anadyr RW:Af/Kigali SA:As/Riyadh SB:Pa/Guadalcanal SC:In/Mahe SD:Af/Khartoum SE:Eu/Stockholm SG:As/Singapore SH:At/St_Helena SI:Eu/Ljubljana SJ:Ar/Longyearbyen SK:Eu/Bratislava SL:Af/Freetown SM:Eu/San_Marino SN:Af/Dakar SO:Af/Mogadishu SR:Am/Paramaribo SS:Af/Juba ST:Af/Sao_Tome SV:Am/El_Salvador SX:Am/Lower_Princes SY:As/Damascus SZ:Af/Mbabane TC:Am/Grand_Turk TD:Af/Ndjamena TF:In/Kerguelen TG:Af/Lome TH:As/Bangkok TJ:As/Dushanbe TK:Pa/Fakaofo TL:As/Dili TM:As/Ashgabat,Ashkhabad TN:Af/Tunis TO:Pa/Tongatapu TR:Eu/Istanbul;As/Istanbul TT:Am/Port_of_Spain TV:Pa/Funafuti TW:As/Taipei TZ:Af/Dar_es_Salaam UA:Eu/Simferopol,Kyiv,Uzhgorod,Zaporozhye,Kiev UG:Af/Kampala UM:Pa/Midway,Wake US:Am/New_York,Detroit,Kentucky/Louisville,Kentucky/Monticello,Indiana/Indianapolis,Indiana/Vincennes,Indiana/Winamac,Indiana/Marengo,Indiana/Petersburg,Indiana/Vevay,Chicago,Indiana/Tell_City,Indiana/Knox,Menominee,North_Dakota/Center,North_Dakota/New_Salem,North_Dakota/Beulah,Denver,Boise,Phoenix,Los_Angeles,Anchorage,Juneau,Sitka,Metlakatla,Yakutat,Nome,Adak,Indianapolis,Knox_IN,Louisville,Atka,Fort_Wayne,Shiprock;Pa/Honolulu,Johnston UY:Am/Montevideo UZ:As/Samarkand,Tashkent VA:Eu/Vatican VC:Am/St_Vincent VE:Am/Caracas VG:Am/Tortola VI:Am/St_Thomas,Virgin VN:As/Ho_Chi_Minh,Saigon VU:Pa/Efate WF:Pa/Wallis WS:Pa/Apia YE:As/Aden YT:In/Mayotte ZA:Af/Johannesburg ZM:Af/Lusaka ZW:Af/Harare`,HAVE=' dz bj bw bf bi cv ci dj sz ga gm gh ke lr mg mw mr mu yt ma mz na ne ng re rw sc sl za tz tg tn ug zm zw ag ar aw bs bb bm bo br ca ky cl co cr cu cw dm do ec sv gf gl gd gp gt gy ht hn jm mq mx ni pa py pe pr lc tt us uy ve vi am az bh bd bt bn kh cn cy ge hk in id ir iq il jp jo kz kw kg la lb mo my mv mn mm np om pk ps ph qa sg kr lk tw th tl tr tm ae vn ye al ad at by be ba bg hr cz dk ee fo fi fr de gi gr gg hu is ie im it je xk lv li lt lu mt md mc me nl mk no pl pt ro ru rs sk si es se ch ua gb as au fj gu ki nr nc nz mp pg ws sb to vu ',AR={Af:'Africa',Am:'America',An:'Antarctica',Ar:'Arctic',As:'Asia',At:'Atlantic',Au:'Australia',Eu:'Europe',In:'Indian',Pa:'Pacific'};
+const LINES=['Hey. Rough day. Got five minutes?','Can you call me tonight?','You don\u2019t have to fix anything. Just say hi?'];
+const NM={HK:'Hong Kong',MO:'Macao',MM:'Myanmar',PS:'Palestine',XK:'Kosovo',CD:'DR Congo',CG:'Congo'};
+let DN=null;try{DN=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
+const nameOf=c=>{try{return NM[c]||DN&&DN.of(c)||c}catch(e){return c}},CODES=TZ.split(' ').map(x=>x.slice(0,2)).concat('XK').filter(c=>!'AQ TF HM BV GS UM'.split(' ').includes(c));
+const zone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}};
+function guess(){try{const k=localStorage.getItem('happy.help.cc');if(k)return k}catch(e){}
+ const z=zone(),i=z.indexOf('/'),a=z.slice(0,i),b=z.slice(i+1);if(i>0)for(const x of TZ.split(' '))for(const g of x.slice(3).split(';')){const j=g.indexOf('/');if(AR[g.slice(0,j)]===a&&g.slice(j+1).split(',').includes(b))return x.slice(0,2)}
+ const m=/-([A-Z]{2})\b/.exec(navigator.language||'');return m&&CODES.includes(m[1])?m[1]:''}
+const inOf=c=>(/^(US|GB|NL|PH|AE|BS|GM|MV|DO|KY|CZ|CD|CG|CF|MH|SB|KM|FK|TC|VG|VI|CK|FO|MP|SC)$/.test(c)&&!/^(The|Czechia)/.test(nameOf(c))?'the ':'')+nameOf(c);
+const phone=()=>matchMedia('(pointer:coarse)').matches,esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cc='',root=null,solo=null,step='',line=0,down=false,pinged=0,went='',net=true;
+const listUrl=()=>'https://findahelpline.com/countries/'+cc.toLowerCase(),googleUrl=()=>'https://www.google.com/search?q='+encodeURIComponent('emotional support helpline'+(cc?' in '+inOf(cc):' near me'));
+const hasList=()=>!!cc&&HAVE.includes(' '+cc.toLowerCase()+' ');
+/* is the list reachable? asked once when the help screen opens. No answer in 6 seconds = use Google. Sends nothing about the person. */
+function ping(){if(window.happyHelpNoPing||Date.now()-pinged<60000||!navigator.onLine)return;pinged=Date.now();const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
+ fetch('https://findahelpline.com/robots.txt',{mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal}).then(()=>{down=false},()=>{down=navigator.onLine}).finally(()=>{clearTimeout(t);if(root&&step==='list')show('list',1)})}
+const foot=(sit=true)=>{const n=/^America\//.test(zone())||cc==='PH'?'911':'112';return`<div class="hlp-ft">${sit?'<button type="button" data-go="sit">Just sit with me</button>':''}${phone()?`<a href="tel:${n}">In danger now?<b>Call ${n}</b></a>`:`<span>In danger now?<b>Call ${n}</b></span>`}</div>`};
+const link=(u,t,c='',w='list')=>`<a class="hlp-go ${c}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-out="${w}">${t}</a>`,btn=(k,t,c='')=>`<button type="button" class="hlp-go ${c}" data-go="${k}">${t}</button>`;
+const OFF='<p class="hlp-off">No internet right now</p>';
+const V={
+ home:()=>`<h2 tabindex="-1">You don\u2019t have to carry this alone.</h2><p>Who would help a little?</p><div class="hlp-two"><button type="button" class="hlp-t" data-go="msg"><img src="img/worlds/o-bubble.webp" alt="" onerror="this.style.visibility='hidden'">Message someone I know</button><button type="button" class="hlp-t" data-go="list"><img src="img/worlds/o-people.webp" alt="" onerror="this.style.visibility='hidden'">Talk to a trained listener</button></div>${foot()}`,
+ msg:()=>`${net?'':OFF}<h2 tabindex="-1">Small is enough.</h2><p>Friends like hearing from you more than you think.</p><div class="hlp-ls" role="radiogroup" aria-label="Pick a message">${LINES.map((t,i)=>`<button type="button" role="radio" aria-checked="${i===line}" class="hlp-ln" data-ln="${i}">${t}</button>`).join('')}</div>${!net&&phone()?`<a class="hlp-go" href="sms:?&body=${encodeURIComponent(LINES[line])}" data-out="sms">Send it as a text</a><small>A text message works without internet.</small>`:btn('send',navigator.share?'Send it':'Copy it')}<div class="hlp-ft"><button type="button" data-go="list">Or talk to a trained listener</button></div>`,
+ list:()=>{const n=esc(nameOf(cc)),pick=`<label class="hlp-in">${cc?`<span>I\u2019m in</span><b>${esc(inOf(cc))}</b><i>Change</i>`:'<b>Pick your country</b><i>Pick</i>'}<select aria-label="Your country"><option value="">Pick your country</option>${CODES.map(c=>[c,nameOf(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,t])=>`<option value="${c}"${c===cc?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+  const h='<h2 tabindex="-1">A bad day is reason enough.</h2><p>They listen to people on hard days.</p>';
+  if(!net)return`${OFF}<h2 tabindex="-1">The list needs internet. A text doesn\u2019t.</h2><p>I\u2019ll open the list as soon as you\u2019re back online.</p>${btn('msg','Text someone I know')}${btn('sit','Sit with me','b')}${foot(false)}`;
+  if(!hasList())return h+pick+link(googleUrl(),cc?`Find a line in ${esc(inOf(cc))}`:'Find a line near me','','google')+`<small>Opens a Google search. Happy stays open.</small>`+foot();
+  if(down)return h+pick+link(googleUrl(),`Find a line in ${esc(inOf(cc))}`,'','google')+`<small>The usual list isn\u2019t loading, so this opens Google.</small>`+foot();
+  return h+pick+link(listUrl(),`See who\u2019s there in ${esc(inOf(cc))}`)+`<small>Opens Find A Helpline. Happy stays open.</small>`+foot()},
+ back:()=>`<h2 tabindex="-1">I\u2019m still here.</h2><p>How did it go?</p>${btn('good','Someone listened')}${btn('none','Nobody answered','b')}${btn('dead','The page didn\u2019t open','b')}${foot()}`,
+ none:()=>`<h2 tabindex="-1">That happens. It\u2019s not about you.</h2><p>Lines get busy. The next one may be free.</p>${!net?btn('msg','Text someone I know'):hasList()&&!down?link(listUrl(),'Try the next line')+link(googleUrl(),'Look on Google','b','google'):link(googleUrl(),'Look on Google','','google')}${net?btn('msg','Message someone I know','b'):''}${foot()}`,
+ dead:()=>`${net?'':OFF}<h2 tabindex="-1">Let\u2019s go another way.</h2><p>There is always one.</p>${net?(went==='google'&&hasList()&&!down?link(listUrl(),'Try the list'):link(googleUrl(),'Look on Google','','google'))+btn('msg','Message someone I know','b'):btn('msg','Text someone I know')}${foot()}`,
+ good:()=>`<h2 tabindex="-1">That took courage.</h2><p>Well done for reaching out.</p>${btn('sit','Sit with me a while')}${foot(false)}`,
+ sent:()=>`<h2 tabindex="-1">That took courage.</h2><p>It may take them a while. I\u2019ll wait with you.</p>${btn('sit','Sit with me')}${btn('list','Talk to a trained listener','b')}${foot(false)}`,
+ copied:()=>`<h2 tabindex="-1">Copied.</h2><p>Now paste it in a chat with someone you trust.</p>${btn('sent','I sent it')}${btn('msg','Pick another line','b')}${foot()}`};
+function place(){const p=window.happyEmber&&happyEmber.pet;if(!p||!root||solo)return;const side=innerHeight<=480&&innerWidth>innerHeight,R=Math.min(innerWidth*.2,innerHeight*.105),top=innerHeight-root.offsetHeight+20;
+ /* she stands just above the words, and gets smaller when there is little room */
+ const y=side?innerHeight*.8:Math.min(top,innerHeight*.66),r=Math.max(.42,Math.min(.86,(y-6)/(R*3.5))),x=side?-innerWidth*.27:0;if(!p.lift)p.lift={k:0,on:1,gy:y,y,x,r,r1:r};else Object.assign(p.lift,{y,x,r1:r,on:1})}
+function show(k,quiet){if(!root)return;net=navigator.onLine;step=k;root.innerHTML='<div>'+V[k]()+'</div>';if(quiet)root.firstChild.style.animation='none';root.scrollTop=0;place();const h=root.querySelector('h2');if(!quiet&&h)h.focus({preventScroll:true})}
+const PEl=()=>document.querySelector('.emb-pet');
+function drop(){if(root){root.remove();root=null}step='';const P=PEl();if(P)P.classList.remove('hlp-on')}
+function sit(){if(solo){close();setTimeout(()=>window.happyEmber&&happyEmber.openPet('low'),200);return}const p=happyEmber.pet;drop();if(!p)return;if(p.lift)p.lift.on=0;Object.assign(p,{how:'low',awake:0,calm:.3,done:0,stay:0,said:.1,touched:false,b0:null,bw:'',hintOff:0,exprEnd:0,t:0});p.hello&&p.hello()}
+function close(pop){if(!solo)return;solo.remove();solo=null;root=null;step='';if(!pop&&history.state&&history.state.hx==='hlp')history.back()}
+addEventListener('popstate',()=>{if(solo&&!(history.state&&history.state.hx==='hlp'))close(true)});
+async function send(b){const t=LINES[line];if(navigator.share){try{await navigator.share({text:t});if(root)show('sent');return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(t);show('copied')}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';root.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();if(ok)show('copied');else b.textContent='Write this one yourself: it is short'}}
+function wire(el){el.addEventListener('click',e=>{const l=e.target.closest('[data-ln]');if(l){line=+l.dataset.ln;show('msg',1);root.querySelectorAll('[data-ln]')[line].focus({preventScroll:true});return}
+  const o=e.target.closest('[data-out]');if(o){went=o.dataset.out;const k=went==='sms'?'sent':'back';setTimeout(()=>root&&show(k),900);return}
+  const g=e.target.closest('[data-go]');if(!g)return;const k=g.dataset.go;if(k==='sit')sit();else if(k==='send')send(g);else show(k)});
+ el.addEventListener('change',e=>{if(e.target.tagName!=='SELECT')return;cc=e.target.value;try{cc?localStorage.setItem('happy.help.cc',cc):localStorage.removeItem('happy.help.cc')}catch(_){}show('list',1)})}
+/* open over anything. With Ember when she is free, on its own when she is not (a note stays as it was underneath) */
+function open(o={}){if(root)return;cc=guess();line=0;down=false;pinged=0;went='';ping();const E=window.happyEmber,mk=()=>{root=document.createElement('section');root.className='hlp';root.setAttribute('aria-label','Get some help');wire(root)};
+ const wait=n=>{const p=E.pet;if(!p){if(n>0)return setTimeout(()=>wait(n-1),60);return alone()}Object.assign(p,{awake:1,calm:1,done:1,doneT:0,stay:1,next:Infinity,said:1,touched:true});mk();const P=PEl();P.classList.add('hlp-on');P.appendChild(root);show('home')};
+ const alone=()=>{mk();solo=document.createElement('div');solo.className='hlp-solo';solo.setAttribute('role','dialog');solo.setAttribute('aria-modal','true');solo.innerHTML='<button type="button" class="hlp-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>';solo.appendChild(root);document.body.appendChild(solo);solo.querySelector('.hlp-x').onclick=()=>step==='home'?close():show('home');history.pushState({hx:'hlp'},'',location.href);show('home')};
+ if(!o.solo&&E&&E.openPet&&E.openPet('help'))wait(12);else alone()}
+/* Back goes one step first; leaving her meadow removes the panel */
+document.addEventListener('click',e=>{if(root&&!solo&&step!=='home'&&e.target.closest&&e.target.closest('.emb-pet .pet-x')){e.stopImmediatePropagation();e.preventDefault();show('home')}},true);
+addEventListener('happy:petend',()=>{if(!solo)drop()});
+addEventListener('keydown',e=>{if(solo&&e.key==='Escape'){e.stopPropagation();close()}else if(solo&&e.key==='Tab'){const L=[...solo.querySelectorAll('button,a[href],select')],i=L.indexOf(document.activeElement);e.preventDefault();L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus()}},true);
+for(const ev of['online','offline'])addEventListener(ev,()=>{if(!root)return;if(ev==='online'){pinged=0;ping()}if(['list','msg','none','dead'].includes(step))show(step,1)});
+addEventListener('resize',()=>root&&place());
+/* the two small pictures (they must be here before the internet goes away) */
+setTimeout(()=>['bubble','people'].forEach(n=>new Image().src=`img/worlds/o-${n}.webp`),9000);
+window.happyHelp={open,close,get step(){return step},get country(){return cc}};
+}
+</script>
+<!-- HLP END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
