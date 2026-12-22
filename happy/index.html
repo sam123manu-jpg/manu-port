@@ -2330,7 +2330,8 @@ addEventListener('pointercancel',()=>{clrT=0});
 document.documentElement.addEventListener('pointerleave',()=>{clrT=0});
 /* SPEED: the sky only draws while the feed shows. Elsewhere it settles at once and sleeps (same colours, no hidden redraws). */
 let skyRaf=0;
-function skyOn(){if(reduce||document.hidden||feed.hidden)return false;const l=$('ld');return !(l&&!l.hidden&&!l.classList.contains('ld-out'))}
+window.happySky=()=>skyKick();
+function skyOn(){if(reduce||document.hidden||feed.hidden||window.happyEmber&&happyEmber.big)return false;const l=$('ld');return !(l&&!l.hidden&&!l.classList.contains('ld-out'))}
 function skySettle(){day=dayT;for(let k=0;k<3;k++)curPal[k]=target[k].slice();polarity(day)}
 function skyKick(){if(skyOn()){if(!skyRaf)skyRaf=requestAnimationFrame(loop)}else if(!reduce)skySettle()}
 function loop(now){
@@ -7622,6 +7623,45 @@ html.emb-up #embHit .emh-dot{opacity:0}
 #embJl::placeholder{color:#7a7166;opacity:1}
 .emb-br .emb-sub #embLong{background:#F4E4CE;color:#2A170D;font-weight:600}
 @media (prefers-reduced-motion:reduce){.emb-sh.emb-stay::before,.emb-line.emb-in{animation:none}}
+/* GROW (22 Dec): Ember lives in the menu where Kept was, hearts fly to her, full-screen dance */
+html.emb-tab:not(.emb-hide) #t-kept::before{opacity:0!important}
+#t-kept.kep-ping::before{animation:none!important}
+.emh-dot,.kep-undo:not(:has(.kep-ud:not([hidden]))){display:none!important}
+.emb-hrt{position:fixed;left:0;top:0;z-index:78;width:34px;height:34px;opacity:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 8px rgba(255,120,60,.6))}
+.emb-hrt svg{display:block;width:100%;height:100%;fill:#FF9A3A}
+.emb-pt{position:fixed;inset:0;z-index:74;overflow:hidden;background:#0A2350;visibility:hidden;clip-path:circle(0px at var(--px,50%) var(--py,50%))}
+.emb-pt.emb-on{visibility:visible;clip-path:circle(var(--pr,150vmax) at var(--px,50%) var(--py,50%));transition:clip-path 1.15s cubic-bezier(.45,0,.3,1)}
+.emb-pt.emb-off{visibility:visible;clip-path:none;opacity:0;transition:opacity .6s ease}
+.emb-pt canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.emb-pth,.emb-ptf{position:absolute;left:0;top:0;width:560px;height:700px;margin:-430px 0 0 -280px;transform-origin:50% 430px;will-change:transform;background:radial-gradient(closest-side,rgba(255,122,44,.8),rgba(255,122,44,.46) 34%,rgba(255,128,50,.17) 60%,transparent)}
+.emb-ptf{width:640px;height:170px;margin:-85px 0 0 -320px;transform-origin:50% 50%;background:radial-gradient(closest-side,rgba(255,196,104,.75),rgba(255,150,60,.3) 48%,transparent)}
+.emb-ptb{position:absolute;background:center/100% 100% no-repeat}
+.emb-ptp i{position:absolute;left:0;top:0;width:78px;height:92px;border:5px solid #FFF9EC;border-bottom-width:17px;border-radius:5px;background:#E8DCC8 center/cover;opacity:0;box-shadow:0 0 34px 6px rgba(255,176,88,.5),0 12px 24px -8px rgba(0,0,0,.5);will-change:transform}
+.emb-ptp i.yt{background-size:auto 136%}.gr-p i.yt{background-size:auto 136%}
+.emb-pt p{position:absolute;left:0;right:0;bottom:max(6.5vh,env(safe-area-inset-bottom));margin:0;text-align:center;font:700 40px/.98 var(--ft),system-ui,sans-serif;letter-spacing:-.04em;color:#FFF6E4;text-shadow:0 2px 22px rgba(4,14,34,.75);opacity:0;transform:translateY(14px) scale(.96)}
+.emb-pt.emb-tx p{opacity:1;transform:none;transition:opacity .5s,transform .7s cubic-bezier(.2,1.5,.4,1)}
+@media(min-width:821px){.emb-ptp i{width:120px;height:140px;border-width:7px;border-bottom-width:24px}.emb-pt p{font-size:58px;bottom:4vh}.emb-pt p br{display:none}}
+/* her sheet: your happy things first, then what she does with you */
+.emh.gr h2{font-size:33px}
+.gr-sub{margin:6px 0 14px!important;text-align:center;color:#C9A985;font:500 15px var(--ft),system-ui,sans-serif}
+.gr-st{display:flex;gap:6px;margin:0 -20px;padding:8px 22px 18px;overflow:auto hidden;scrollbar-width:none;scroll-snap-type:x proximity}
+.gr-st::-webkit-scrollbar{display:none}
+.gr-p{flex:none;width:124px;height:148px;padding:6px 6px 22px;border:0;border-radius:5px;background:#FBF6EE;box-shadow:0 16px 26px -12px rgba(0,0,0,.85);cursor:pointer;transform:rotate(var(--r));scroll-snap-align:center}
+.gr-p i{display:block;width:100%;height:100%;border-radius:3px;background:#E8DCC8 center/cover}
+.gr-all{flex:none;align-self:center;border:0;cursor:pointer;margin-left:10px;width:92px;height:92px;border-radius:50%;background:#FF9A3A;color:#1A0F08;font:700 16px/1.1 var(--ft),system-ui,sans-serif}
+.gr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr-t{height:128px;background:radial-gradient(120% 130% at 85% 20%,#5A2D14,#2A170D 60%,#1E120B)}
+.gr-t img{position:absolute;right:8px;top:2px;width:74px;height:74px;object-fit:contain}
+.gr-t .emh-env{left:auto;right:14px;top:16px;width:72px;height:48px;transform:rotate(6deg)}
+.gr-two .emh-cap b{font-size:17px;white-space:nowrap}.gr-two .emh-cap small{white-space:nowrap}
+.gr-t q{display:block;margin-top:3px;font:italic 14px/1.25 'Literata',Georgia,serif;color:#EBD3B5;quotes:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-two .emh-book{height:150px}.gr-two .emh-book .emh-pg{bottom:64px}
+.gr-br{height:150px;background:radial-gradient(90% 80% at 50% 34%,#8A431A,#2B150B 78%)}
+.gr-br u{position:absolute;left:50%;top:43px;border-radius:50%;border:2px solid rgba(255,214,150,.6);width:62px;height:62px;margin:-31px 0 0 -31px;text-decoration:none}
+.gr-br u+u{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(255,190,110,.35)}
+.emb-on .gr-br u{animation:grB 10.9s ease-in-out infinite}.emb-on .gr-br u+u{animation-delay:.2s}
+@keyframes grB{0%,100%{transform:scale(.62)}40%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.emb-pt.emb-on{transition:none}.emb-on .gr-br u{animation:none}}
 </style>
 <canvas id="embCv" aria-hidden="true"></canvas>
 <button type="button" id="embHit" aria-label="Ember. Tap and Ember asks how your head is. Hold to breathe together."></button>
@@ -7640,9 +7680,8 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lap=()=>(typeof VW==='number'?VW:innerWidth)>=1000;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let DPR=Math.min(2,devicePixelRatio||1),VW=innerWidth,VH=innerHeight,CW=0,CH=0,AX=0,AY=0;
-/* small canvas that travels with Ember; full screen only while breathing */
-function sizeCv(big){const w=big?VW:240,h=big?VH:340;if(w===CW&&h===CH)return;CW=w;CH=h;AX=big?0:120;AY=big?0:232;cv.width=w*DPR;cv.height=h*DPR;cv.style.width=w+'px';cv.style.height=h+'px'}
-sizeCv(false);addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;DPR=Math.min(2,devicePixelRatio||1);const b=CW>240;CW=0;sizeCv(b)});
+function sizeCv(r,P){const w=P?r*4.8:Math.max(170,r*7.4),h=P?r*7:Math.max(250,r*9.6),q=v=>Math.ceil(v/24)*24,W=q(w),H=q(h),d=r>60?Math.min(DPR,1.5):DPR;if(W===CW&&H===CH&&d===CD)return;CW=W;CH=H;CD=d;AX=W/2;AY=Math.round(H*(P?.8:.7));cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px'}
+let CD=1;sizeCv(16);addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;DPR=Math.min(2,devicePixelRatio||1);CW=0});
 
 /* ---------- state ---------- */
 const E={x:VW-60,y:VH-80,s:.2,ts:1,r:16,a:0,ta:1,lookX:0,lookY:0,tlx:0,tly:0,blink:1,expr:'open',flare:0,hop:0,lean:0,mode:'seat',t:0,breath:0};
@@ -7657,11 +7696,12 @@ function hits(s){const bx={l:s.x-s.r*1.7,r:s.x+s.r*1.7,t:s.y-s.r*3.8,b:s.y+s.r*1
  for(const el of document.querySelectorAll(CLEAR)){const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<.05)continue;
   if(r.left<bx.r&&r.right>bx.l&&r.top<bx.b&&r.bottom>bx.t)return true}return false}
 let seatCache=null,seatAt=0;
-function homeSeat(){if(!homeOpen())return null;if(window.happyStone){const s=happyStone();if(s){const r=(lap()?30:25)*(resting?.6:1);return s.y<120||s.y>VH-30?null:{x:s.x,y:s.y-r*.92,r,k:'home'}}}const q=$('ldQ');if(!q)return null;const tr=textRect(q);if(!tr||tr.bottom<110||tr.top>VH*.6)return null;const rr=resting?.42:1;
+function homeSeat(){if(!homeOpen())return null;if(window.happyStone){const s=happyStone();if(s){const r=(lap()?30:25)*(resting?.6:1)*gw;return s.y<120||s.y>VH-30?null:{x:s.x,y:s.y-r*.92,r,k:'home'}}}const q=$('ldQ');if(!q)return null;const tr=textRect(q);if(!tr||tr.bottom<110||tr.top>VH*.6)return null;const rr=resting?.42:1;
  if(lap())return {x:Math.min(VW-50,tr.right+54),y:tr.top+(tr.bottom-tr.top)*.62,r:26*rr,k:'home'};
  return {x:Math.min(VW-38,Math.max(tr.right+36,VW-56)),y:tr.top+(tr.bottom-tr.top)*.6,r:21*rr,k:'home'}}
 const BAND='.top .logo,.sclk,#sndMp,.fl-btn.m,.top .fl-btn,.hnv-vibe';let bandAt=0,bandX=0;
-function barSeat(){const top=document.querySelector('header.top');const rr=resting?.55:1,r=(lap()?10.5:9.5)*rr;
+function barSeat(){const tk=$('t-kept'),kb=tk&&tk.getBoundingClientRect();if(kb&&kb.width){const r=(lap()?8.5:8.4)*(.9+.1*gw)*(resting?.7:1);return lap()?{x:kb.left+parseFloat(getComputedStyle(tk).paddingLeft)+8,y:kb.top+kb.height/2+r*.75,r,k:'bar'}:{x:kb.left+kb.width/2,y:kb.top+29-r,r,k:'bar'}}
+ const top=document.querySelector('header.top');const rr=resting?.55:1,r=(lap()?10.5:9.5)*rr;
  const hb=top?top.getBoundingClientRect():{top:0,bottom:48,height:48};const lg=document.querySelector('.top .logo'),lr=lg&&lg.getBoundingClientRect();
  const now=performance.now();if(now-bandAt>300||!bandX){bandAt=now;let x=(lr&&lr.width?lr.right:110)+(lap()?24:80);
   const occ=[...document.querySelectorAll(BAND)].map(e=>{const b=e.getBoundingClientRect(),cs=getComputedStyle(e);return b.width&&cs.visibility!=='hidden'&&cs.display!=='none'&&+cs.opacity>.05&&b.bottom>0&&b.top<hb.bottom+4?b:null}).filter(Boolean);
@@ -7669,14 +7709,120 @@ function barSeat(){const top=document.querySelector('header.top');const rr=resti
  const cy=lr&&lr.height?lr.top+lr.height*.5:hb.top+hb.height*.5;/* the logo slides away with the bar on scroll: Ember goes with it */
  return {x:bandX,y:cy+r*.9,r,k:'bar'}}
 function seatList(){
+ if(party&&party.go&&!party.end){const r=party.G.R*party.k;return[{x:VW/2,y:party.G.gy-r*.92,r,k:'pt'}]};
+ if(peek)return[{x:peek.x,y:peek.out?VH+peek.r*3.4:peek.y,r:peek.r,k:'pk'}];
  if(breathing)return[{x:VW/2,y:VH*.46,r:22,k:'br'}];
- if(sheetOn)return[{x:VW/2,y:VH-S.offsetHeight-44,r:17,k:'sh'}];
+ if(sheetOn)return[{x:VW/2,y:VH-S.offsetHeight-44,r:15*(.8+.35*gw),k:'sh'}];
  const h=homeSeat();return h?[h]:[barSeat()]}
 function seatTarget(){return seatList()[0]}
 /* Ember steps aside where it would get in the way */
 function shouldHide(){const c=D.classList;if(c.contains('fl-open')||c.contains('rd-on')||c.contains('bk-on'))return true;
  const n=performance.now();if(n-(shouldHide.at||0)>140){shouldHide.at=n;shouldHide.ov=!!document.querySelector('.fru-ly.on,.kep-sh.on')}
  return shouldHide.ov}
+
+/* ---------- GROW (22 Dec): what you like goes to Ember. Manu's rhythm: hearts 1-2 a small happy move, hearts 3-4 the small dance, and so on
+   while she grows; around 12 hearts she is very big, fills the screen, dances, burns the energy off and is small again. Then it starts over.
+   Time away never makes her smaller or sad: only the big dance does. No numbers on screen. ---------- */
+const FED='happy.ember.fed',EN='happy.ember.en',ATE='happy.ember.ate',FULL=12;
+let fed=LS.get(FED,null);if(typeof fed!=='number'){fed=(LS.get('happy-kept',[])||[]).length+(LS.get('happy.jar',[])||[]).length;LS.set(FED,fed)}
+let en=Math.max(0,Math.min(FULL-1,+LS.get(EN,0)||0));
+/* one more heart. The same thing liked twice gives no extra energy. */
+function eat(id,quiet){const a=LS.get(ATE,[]);if(id&&Array.isArray(a)){if(a.includes(id))return false;a.push(id);LS.set(ATE,a.slice(-300))}
+ fed++;LS.set(FED,fed);en=quiet?Math.min(FULL-1,en+1):en+1;LS.set(EN,Math.min(en,FULL-1));if(en>=FULL-3)nightPic();return true}
+const growth=()=>1+.07*Math.min(en,FULL-1);
+let gw=growth(),peek=null,meal=null,dance=null,party=null,lights=[];
+/* squash and stretch: one spring, volume kept */
+let sq=0,sqv=0,lift=0;
+function spring(dt){let n=Math.max(1,Math.ceil(dt/.012)),h=dt/n;while(n--){sqv+=(-300*sq-12*sqv)*h;sq+=sqv*h}sq=Math.max(-.2,Math.min(.24,sq))}
+const soft=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,back=u=>1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2);
+const REST={x:0,j:0,rot:0,sy:1,th:0,arm:0,sw:0};
+/* dance steps, counted in beats */
+function step(b,kind){const P={...REST},A=Math.PI;
+ const sway=(k,h,arm)=>{const s=Math.sin(A*k),a=Math.abs(s);P.x=.44*s;P.rot=.17*s;P.j=h*a;P.sy=1+.09*a-.17*Math.pow(1-a,5);P.arm=arm;P.sw=s};
+ const spin=u=>{P.th=2*A*soft(u);P.j=.55*Math.sin(A*u);P.sy=1+.12*Math.sin(A*u);P.arm=.9};
+ if(kind==='hop'){if(b<1.9){const u=b/.95%1;P.j=(b<.95?.42:.26)*4*u*(1-u);P.sy=1+.1*Math.abs(1-2*u)-.13*Math.pow(Math.abs(1-2*u),8)}else return null;return P}
+ if(kind==='wig'){if(b<2.6){const f=Math.sin(A*b/2.6);P.rot=.2*Math.sin(A*2*b)*f;P.x=.1*Math.sin(A*2*b)*f;P.sy=1-.05*f+.05*Math.sin(A*4*b)*f}else return null;return P}
+ if(kind==='small'){
+  if(b<2)sway(b,.3,.8);else if(b<3.2)spin((b-2)/1.2);else if(b<4.2)sway(b-3.2,.6,1);else return null;return P}
+ if(kind==='small2'){
+  if(b<1.2)spin(b/1.2);else if(b<3.2){sway(b-1.2,.42,1.1);P.x*=-1;P.rot*=-1;P.sw*=-1}else if(b<4.4)spin((b-3.2)/1.2);else return null;return P}
+ if(b<4)sway(b,.32,.8);
+ else if(b<5.4)spin((b-4)/1.4);
+ else if(b<7.4)sway(b-5.4,.62,1.1);
+ else if(b<8.1){const u=(b-7.400)/.7;P.sy=1-.23*Math.sin(A*Math.min(1,u*1.15)/2);P.arm=.3*(1-u)}
+ else if(b<9.9){const u=(b-8.1)/1.8;P.j=2.1*4*u*(1-u);P.sy=1+.22*Math.abs(1-2*u);P.arm=1.25;P.rot=.05*Math.sin(b*9)}
+ else if(b<12){const u=b-9.9;P.arm=.9*Math.max(0,1-u);P.rot=.05*Math.sin(A*u);P.sy=1+.03*Math.sin(A*2*u)}
+ else return null;return P}
+const BEAT=460;
+/* the heart itself, a small page element: Ember's own canvas is too small for it */
+const HRT=document.createElement('div');HRT.className='emb-hrt';HRT.setAttribute('aria-hidden','true');HRT.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.900 4.500 7.200 4.500c2 0 3.400 1.100 4.800 2.900 1.400-1.800 2.800-2.900 4.800-2.900 3.300 0 5.600 3.100 4.400 6.600-1.700 4.800-9.200 9.400-9.200 9.400z"/></svg>';document.body.appendChild(HRT);
+const PT=document.createElement('div');PT.className='emb-pt';PT.setAttribute('aria-hidden','true');PT.innerHTML='<i class="emb-ptb"></i><i class="emb-ptf"></i><div class="emb-ptp"></div><i class="emb-pth"></i><canvas></canvas><p>Look what <br>you found.</p>';document.body.appendChild(PT);
+const offscreen=()=>E.y<12||E.y>VH-6;
+/* a like: the heart flies to her. If she is out of sight (scrolled Feed) she pops up beside the heart to catch it. */
+const nightPic=()=>{if(nightPic.i)return;const i=nightPic.i=new Image();i.src=`img/worlds/lake-night${VW>VH?'-w':''}.webp`;i.decode&&i.decode().catch(()=>{})};
+function feedHer(sx,sy,id){
+ if(hidden||resting||breathing||party){eat(id,true);return}
+ const fresh=eat(id);
+ if(RM){if(en>=FULL){en=0;LS.set(EN,0)}E.flare=.6;express('happy',1.6);return}
+ const now=performance.now();
+ if(!peek&&offscreen()){const r=(lap()?30:27)*gw,x=Math.max(r*1.5,Math.min(VW-r*1.5,sx+(sx>VW*.72?-1:1)*Math.max(72,r*2.4)));peek={x,y:VH-r*1.02,r,out:0};
+  E.x=x;E.y=VH+r*3.4;E.r=r;E.s=1;E.a=1;lastK='pk';TW={x0:x,y0:E.y,r0:r,t0:now,d:420,f:back}}
+ D.classList.add('emb-up');clearTimeout(feedHer.up);
+ dance=null;meal={sx,sy,fresh,t0:now+(peek?170:0),d:peek?700:820};HRT.style.opacity=1;E.expr='yum';exprEnd=0}
+function mealTick(now){const p=Math.max(0,Math.min(1,(now-meal.t0)/meal.d)),e=soft(p),tx=E.x,ty=E.y+E.r*.28,{sx,sy}=meal;
+ const mx=(sx+tx)/2,my=Math.min(sy,ty)-(peek?120:70),u=1-e,x=u*u*sx+2*u*e*mx+e*e*tx,y=u*u*sy+2*u*e*my+e*e*ty,s=(p<.2?1+2.4*p:1.48-1.18*(p-.2)/.8)*Math.min(1.15,.55+E.r/40);
+ HRT.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${s.toFixed(3)}) rotate(${(Math.sin(p*7)*14).toFixed(1)}deg)`;
+ lookAt(x,y,.4);E.mouth=Math.max(0,Math.min(1,(p-.35)/.4));if(p>.6)sq+=(.1-sq)*.2;
+ if(p>=1){const fresh=meal.fresh;meal=null;HRT.style.opacity=0;E.mouth=0;sq=-.1;sqv=-7.5;E.flare=1;express('happy',2);burst(12);
+  setTimeout(()=>{if(meal||party)return;if(en>=FULL)startParty();else startDance(fresh?['hop','wig','small','small2'][(en-1)%4]:'hop')},430)}}
+function startDance(kind='small'){const big=/^small/.test(kind);dance={t0:performance.now(),kind};express(big?'joy':'happy',big?2.3:1.6);burst(big?12:5)}
+/* after the catch she goes back to where she lives */
+function done(ms){clearTimeout(feedHer.up);feedHer.up=setTimeout(()=>{if(meal||dance||party)return;if(peek&&!peek.out){peek.out=performance.now();TW={x0:E.x,y0:E.y,r0:E.r,t0:performance.now(),d:420,f:u=>u*u*(2.4*u-1.4)}}
+  feedHer.up=setTimeout(()=>{if(meal||dance||party)return;if(peek){peek=null;TW=null;const t=seatTarget();lastK=t.k;E.x=t.x;E.y=t.y;E.r=t.r}if(!sheetOn&&!breathing)D.classList.remove('emb-up')},440)},ms)}
+/* the big moment: night falls over the meadow, she dances on the stone, and every like goes up as a light, the last ones as photos */
+const GL=document.createElement('canvas');GL.width=GL.height=64;{const c=GL.getContext('2d'),q=c.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,250,225,1)');q.addColorStop(.14,'rgba(255,214,140,.95)');q.addColorStop(.4,'rgba(255,160,70,.28)');q.addColorStop(1,'rgba(255,140,60,0)');c.fillStyle=q;c.fillRect(0,0,64,64)}
+const stage=()=>{const w=VW>VH,iw=w?1800:1200,ih=w?637:1100,s=w?[.7328,.757]:[.683,.780],gy=VH*s[1],k=Math.max(gy/(ih*s[1]),(VH-gy)/(ih*(1-s[1])),VW/2/(iw*s[0]),VW/2/(iw*(1-s[0])));
+ return{gy,k,w:iw*k,h:ih*k,l:VW/2-iw*k*s[0],t:gy-ih*k*s[1],R:Math.min(VW*.2,VH*.1)*1.36}};
+function startParty(){if(party||breathing||sheetOn||hidden)return;const now=performance.now(),G=stage(),b=PT.querySelector('.emb-ptb');
+ b.style.cssText=`left:${G.l}px;top:${G.t}px;width:${G.w}px;height:${G.h}px;background-image:url(img/worlds/lake-night${VW>VH?'-w':''}.webp)`;
+ PT.style.setProperty('--px',E.x+'px');PT.style.setProperty('--py',E.y+'px');PT.style.setProperty('--pr',Math.ceil(Math.hypot(Math.max(E.x,VW-E.x),Math.max(E.y,VH-E.y)))+'px');
+ party={t0:now,G,go:0,b:0,k:1};dance=null;express('happy',9);D.classList.add('emb-up');clearTimeout(feedHer.up);
+ const n=Math.min(90,fed);lights=[];for(let i=0;i<n;i++){const a=(i*.7549+.31)%1,c=(i*.5698+.13)%1;lights.push({x0:VW/2+(a-.5)*G.R*2,x1:VW*(.04+.92*a),y1:VH*(.05+.5*c*c+.03*Math.sin(i)),d:2100+i/n*3600,s:.5+.6*((i*.77)%1),p:i})}
+ const im=emhKept().slice(0,VW>VH?8:6).map(x=>x.img).filter(Boolean),box=PT.querySelector('.emb-ptp');box.innerHTML='';
+ const POS=VW>VH?[[.16,.2],[.84,.18],[.3,.38],[.7,.4],[.4,.13],[.6,.15],[.1,.5],[.9,.5]]:[[.2,.15],[.79,.13],[.5,.085],[.16,.36],[.85,.345],[.5,.27]];
+ im.forEach((u,i)=>{const e=document.createElement('i');e.style.backgroundImage=`url("${String(u).replace(/["\\\n]/g,'')}")`;if(/ytimg/.test(u))e.className='yt';const[x,y]=POS[i],r=(i%2?1:-1)*(4+i*1.5);box.appendChild(e);
+  const a=`translate(${VW/2}px,${G.gy-G.R}px) translate(-50%,-50%) scale(.1) rotate(0deg)`,z=(dy,q)=>`translate(${x*VW}px,${y*VH+dy}px) translate(-50%,-50%) scale(1) rotate(${q}deg)`;
+  e.animate([{transform:a,opacity:0},{opacity:1,offset:.12},{transform:z(0,r),opacity:1}],{duration:1900,delay:1900+i*430,easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'});
+  e.animate([{translate:'0 0'},{translate:'0 -9px'}],{duration:2300,delay:i*300,direction:'alternate',iterations:Infinity,easing:'ease-in-out'})})}
+function endParty(){if(!party||party.end)return;party.end=performance.now();window.happySky&&happySky();PT.classList.remove('emb-on','emb-tx');PT.classList.add('emb-off');if(peek){peek.r=lap()?30:27;peek.y=VH-peek.r*1.02}
+ setTimeout(()=>{party=null;lights=[];PT.classList.remove('emb-off');PT.querySelector('.emb-ptp').innerHTML='';sqv=-4;express('happy',2);done(900)},650)}
+PT.addEventListener('pointerdown',e=>{e.preventDefault();if(party&&party.go&&performance.now()-party.go>900)endParty()});
+function partyTick(now){const t=now-party.t0;
+ if(!party.go){sq+=(-.16-sq)*.12;if(t>560){party.go=now;PT.classList.add('emb-on');sqv=6;E.flare=1;burst(16)}return{...REST,rot:Math.sin(t*.05)*.07*Math.min(1,t/300)}}
+ if(party.end)return REST;
+ const b=(now-party.go-820)/BEAT;if(b<0)return{...REST,arm:Math.max(0,b+1)};
+ const pb=party.b;party.b=b;if(E.expr!=='joy'&&b<12)express('joy',8);
+ for(const k of[1,2,3,4,6.4,7.4])if(pb<k&&b>=k){sqv-=1.6;burst(4)}
+ if(pb<9&&b>=9){burst(46,3.2);E.flare=1.2}
+ if(pb<9.9&&b>=9.9){sqv=-6;burst(18,1.8);PT.classList.add('emb-tx')}
+ /* energy burned off: one last tall flame, then she is small again and content */
+ if(pb<12&&b>=12){E.flare=1.5;sqv=5;burst(44,2.6);express('happy',9);en=0;LS.set(EN,0);PT.classList.remove('emb-tx')}
+ if(b>12.4){const u=Math.min(1,(b-12.4)/1.7);party.k=1-.5*soft(u);if(pb<14.1&&b>=14.1)sqv=-5}
+ if(b>15.8)endParty();
+ return step(b,'big')||REST}
+/* everything that changes her body this frame */
+function bodyPose(now,dt){gw+=(growth()-gw)*(1-Math.exp(-dt*3));if(meal)mealTick(now);
+ let P=REST;if(party)P=partyTick(now);else if(dance){P=step((now-dance.t0)/BEAT,dance.kind);if(!P){dance=null;P=REST;sqv=-3;done(peek?700:300)}}
+ spring(dt);lift=P.j;return P}
+/* lights and sparks of the big dance: a soft canvas at half resolution; her glow and the pool of light on the stone are two plain layers that only move */
+const LC=PT.querySelector('canvas'),lg=LC.getContext('2d'),HA=PT.querySelector('.emb-pth'),FL=PT.querySelector('.emb-ptf');
+function drawSky(now,dt,P,f){const r=party.G.R,k=E.r*E.s/r,rk=r*k,x=E.x+P.x*rk,feet=E.y+rk*.92;
+ HA.style.transform=`translate(${x.toFixed(1)}px,${(E.y-P.j*rk).toFixed(1)}px) scale(${(rk/100).toFixed(3)})`;FL.style.transform=`translate(${x.toFixed(1)}px,${feet.toFixed(1)}px) scale(${(rk/100).toFixed(3)})`;FL.style.opacity=(1/(1+P.j*.6)).toFixed(2);
+ if(LC.width!==VW||LC.height!==VH){LC.width=VW;LC.height=VH}
+ const G=g;g=lg;g.clearRect(0,0,VW,VH);
+ for(const l of lights){const u=(now-party.t0-l.d)/3000;if(u<=0)continue;const e=1-Math.pow(1-Math.min(1,u),2.4),w=now/1000+l.p,lx=l.x0+(l.x1-l.x0)*e+Math.sin(w*.8)*6,ly=party.G.gy-r+(l.y1-party.G.gy+r)*e+Math.sin(w*1.1)*4,z=(26+16*l.s)*(1.3-.3*e);
+  g.globalAlpha=Math.min(1,u*5)*(.72+.28*Math.sin(w*2.3));g.drawImage(GL,lx-z/2,ly-z/2,z,z)}
+ g.globalAlpha=1;drawSparks(dt,f);g=G}
 
 /* ---------- grain ---------- */
 const gn=document.createElement('canvas');gn.width=gn.height=64;{const c=gn.getContext('2d'),d=c.createImageData(64,64);
@@ -7685,47 +7831,36 @@ const gn=document.createElement('canvas');gn.width=gn.height=64;{const c=gn.getC
 /* ---------- the flame ---------- */
 const tongues=[],sparks=[];let nextTongue=0,nextSpark=0;
 function profile(r,hTip,y,t,side){if(y>=0)return Math.sqrt(Math.max(0,r*r-y*y));
- const u=Math.min(1,-y/hTip),base=r*Math.pow(1-u,1.3);
- const wob=RM?0:.13*u*Math.sin(t*(side>0?7.1:6.3)+y*.22+(side>0?0:2.1))+.06*u*Math.sin(t*13.7+y*.5);return Math.max(0,base*(1+wob))}
+ const q=24/Math.max(24,r),u=Math.min(1,-y/hTip),base=r*Math.pow(1-u,1.3);
+ const wob=RM?0:.13*u*Math.sin(t*(side>0?7.1:6.3)+y*q*.22+(side>0?0:2.1))+.06*u*Math.sin(t*13.7+y*q*.5);return Math.max(0,base*(1+wob))}
 function swayAt(r,hTip,y,t){if(y>=0)return 0;const u=Math.min(1,-y/hTip);return (RM?0:1)*u*u*(r*.32*Math.sin(t*1.9)+r*.12*Math.sin(t*4.7+1))+E.lean*u*r*.5}
-function flamePath(cx,cy,r,hTip,t){g.beginPath();const N=26;
+function flamePath(cx,cy,r,hTip,t){g.beginPath();const N=r>34?72:26;
  for(let i=0;i<=N;i++){const y=r-(r+hTip)*i/N,x=cx+swayAt(r,hTip,y,t)+profile(r,hTip,y,t,1);i?g.lineTo(x,cy+y):g.moveTo(x,cy+y)}
  for(let i=N;i>=0;i--){const y=r-(r+hTip)*i/N;g.lineTo(cx+swayAt(r,hTip,y,t)-profile(r,hTip,y,t,-1),cy+y)}g.closePath()}
-const OC=document.createElement('canvas'),og=OC.getContext('2d');let ogGrain=null;
-function drawEmber(dt){
+/* one small canvas that travels with her, sized to her body. No blur filters: the glow is one small picture, stretched. */
+const spr=(n,st)=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),q=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);st.forEach(([o,k])=>q.addColorStop(o,k));x.fillStyle=q;x.fillRect(0,0,n,n);return c};
+const HALO=spr(128,[[0,'rgba(255,122,44,.95)'],[.3,'rgba(255,122,44,.62)'],[.52,'rgba(255,128,50,.26)'],[.76,'rgba(255,140,60,.07)'],[1,'rgba(255,150,70,0)']]);
+function drawEmber(dt,P=REST){
  const t=E.t,r=E.r*E.s,cx=E.x,cy=E.y-E.hop-(RM?0:Math.sin(t*2.1)*r*.05);if(r<1||E.a<.01)return null;
- const coal=resting&&!sheetOn&&!breathing;
- const hTip=r*((coal?1.2:2.15)+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9))+E.flare*r*1.1;
- const ow=Math.ceil(r*7),oh=Math.ceil(r*8.6),ox=ow/2,oy=oh*.7;
- if(OC.width!==Math.ceil(ow*DPR)||OC.height!==Math.ceil(oh*DPR)){OC.width=Math.ceil(ow*DPR);OC.height=Math.ceil(oh*DPR)}
- og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,OC.width,OC.height);og.setTransform(DPR,0,0,DPR,0,0);
- const G=g;g=og;
- if(!RM&&!coal&&t>nextTongue){nextTongue=t+.22+Math.random()*.35;tongues.push({x:(Math.random()-.5)*r*.5,life:0,max:.38+Math.random()*.22,sz:.34+Math.random()*.16})}
- const nt=night();
- og.shadowBlur=r*.55*DPR;og.shadowColor=nt?'rgba(240,90,30,.9)':'rgba(255,110,40,.85)';
- flamePath(ox,oy,r,hTip,t);
- let gr=og.createLinearGradient(0,oy+r,0,oy-hTip);
- gr.addColorStop(0,nt?'#D8451E':'#EF5527');gr.addColorStop(.42,nt?'#F2672B':'#FF7B31');gr.addColorStop(.8,'rgba(255,150,70,.75)');gr.addColorStop(1,'rgba(255,175,90,.25)');
- og.fillStyle=gr;og.fill();
+ const coal=resting&&!sheetOn&&!breathing,nt=night(),hTip=r*((coal?1.2:2.15)+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9))+E.flare*r*1.1;
+ const bx=cx+P.x*r,by=cy-P.j*r;
+ if(!RM&&!coal&&t>nextTongue){nextTongue=t+.22+Math.random()*.35;tongues.push({x:(Math.random()-.5)*r*.5,life:0,max:.38+Math.random()*.22,sz:.34+Math.random()*.16,r})}
+ g.save();
+ if(!(party&&party.go&&!party.end)){g.globalAlpha=E.a*(nt?.85:.62);g.drawImage(HALO,bx-r*2.15,by+r*1.5-(r*3+hTip*1.05),r*4.3,r*3+hTip*1.05);g.globalAlpha=E.a*(nt?.3:.2);g.drawImage(HALO,bx-r*3.5,by-r*4,r*7,r*7)}
+ g.globalAlpha=E.a;
+ {const sy=P.sy*(1+sq),sx=1/Math.max(.55,sy),fx=1-.14*Math.abs(Math.sin(P.th));g.translate(bx,by+r);g.rotate(P.rot);g.scale(sx*fx,sy);g.translate(0,-r)}
+ if(P.arm>.03)for(const s of[-1,1]){g.save();g.translate(s*r*(.7-.5*Math.abs(Math.sin(P.th/2))),r*.34);g.rotate(s*(1.42-.5*P.arm+.2*Math.sin(t*9+s)+.3*s*P.sw));const L=r*.86*Math.min(1.15,P.arm),W=r*.2,k=Math.sin(t*8+s)*r*.07;
+  g.beginPath();g.moveTo(-W,0);g.bezierCurveTo(-W*1.05,-L*.45,-W*.62+k,-L*.72,k*1.6,-L);g.bezierCurveTo(W*.72+k,-L*.72,W*1.05,-L*.45,W,0);g.closePath();
+  const q=g.createLinearGradient(0,0,0,-L);q.addColorStop(0,'#FF7430');q.addColorStop(.55,'#FF8E3C');q.addColorStop(1,'rgba(255,196,110,.7)');g.fillStyle=q;g.fill();g.restore()}
+ flamePath(0,0,r,hTip,t);let q=g.createLinearGradient(0,r,0,-hTip);
+ q.addColorStop(0,nt?'#DE4A20':'#EF5527');q.addColorStop(.42,nt?'#F66C2C':'#FF7B31');q.addColorStop(.8,'rgba(255,150,70,.78)');q.addColorStop(1,'rgba(255,175,90,.28)');g.fillStyle=q;g.fill();
  for(let i=tongues.length-1;i>=0;i--){const k=tongues[i];k.life+=dt;const p=k.life/k.max;if(p>=1){tongues.splice(i,1);continue}
-  const tr=r*k.sz*(1-p*.6),y0=-hTip*.55-p*hTip*.55,tx=ox+swayAt(r,hTip,y0,t)+k.x*(1-p);
-  og.globalAlpha=(1-p)*(p<.15?p/.15:1)*.85;flamePath(tx,oy+y0,tr,tr*2.4,t*1.3+i);og.fillStyle='rgba(255,128,52,1)';og.fill()}
- og.globalAlpha=1;
- og.shadowBlur=r*.4*DPR;og.shadowColor='rgba(255,196,100,.9)';
- flamePath(ox,oy+r*.14,r*.72,hTip*.6,t+.7);
- gr=og.createRadialGradient(ox,oy+r*.28,0,ox,oy+r*.05,r*1.15);
- gr.addColorStop(0,'#FFFBEC');gr.addColorStop(.38,'#FFE6A6');gr.addColorStop(.72,'#FFB650');gr.addColorStop(1,'rgba(255,150,60,.0)');
- og.fillStyle=gr;og.fill();og.shadowBlur=0;
- og.globalCompositeOperation='source-atop';og.globalAlpha=.035;og.fillStyle=ogGrain||(ogGrain=og.createPattern(gn,'repeat'));og.fillRect(0,0,ow,oh);
- og.globalCompositeOperation='source-over';og.globalAlpha=1;
- drawEyes(ox,oy,r,coal?0:t);
- g=G;
- g.save();g.globalAlpha=E.a;
- gr=g.createRadialGradient(cx,cy-r*.4,r*.3,cx,cy-r*.4,r*3.2);gr.addColorStop(0,nt?'rgba(255,140,60,.34)':'rgba(255,150,70,.22)');gr.addColorStop(1,'rgba(255,150,70,0)');
- g.fillStyle=gr;g.fillRect(cx-r*3.4,cy-r*3.8,r*6.8,r*6.8);
- g.drawImage(OC,cx-ox,cy-oy,ow,oh);
- g.restore();
- return{cx,cy,r,hTip}}
+  const tr=r*k.sz*(1-p*.6),y0=-hTip*.55-p*hTip*.55;g.globalAlpha=E.a*(1-p)*(p<.15?p/.15:1)*.85;flamePath(swayAt(r,hTip,y0,t)+k.x*(r/k.r)*(1-p),y0,tr,tr*2.4,t*1.3+i);g.fillStyle='#FF8034';g.fill()}
+ /* soft inner fire: two steps instead of a blur */
+ q=g.createRadialGradient(0,r*.28,0,0,r*.05,r*1.3);q.addColorStop(0,'#FFFBEC');q.addColorStop(.34,'#FFE6A6');q.addColorStop(.66,'#FFB650');q.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=q;
+ g.globalAlpha=E.a*.4;flamePath(0,r*.1,r*.83,hTip*.72,t+.35);g.fill();g.globalAlpha=E.a;flamePath(0,r*.14,r*.72,hTip*.6,t+.7);g.fill();
+ {const c=Math.cos(P.th);if(c>.08){if(c<.999){g.globalCompositeOperation='source-atop';g.translate(Math.sin(P.th)*r*.72,0);g.scale(c,1)}drawEyes(0,0,r,coal?0:t)}}
+ g.restore();return{cx:bx,cy:by,r,hTip}}
 /* cute face: big low-set smiling eyes, tiny smile, soft cheeks, gentle head tilt. Never a flat stare. */
 function drawEyes(cx,cy,r,t){
  const ey=cy+r*.1,lx=E.lookX*r*.13,ly=E.lookY*r*.09,w=r*.4,h=r*.48*E.blink,gap=r*.36,ink='rgba(62,26,8,.9)';
@@ -7734,12 +7869,15 @@ function drawEyes(cx,cy,r,t){
   gr.addColorStop(0,'rgba(255,112,96,.38)');gr.addColorStop(1,'rgba(255,112,96,0)');g.fillStyle=gr;g.fillRect(bx-r*.2,by-r*.2,r*.4,r*.4)}
  g.fillStyle=g.strokeStyle=ink;g.lineCap='round';
  for(const s of[-1,1]){const x=cx+s*gap+lx,y=ey+ly;
-  if(E.expr==='happy'){g.lineWidth=r*.1;g.beginPath();g.arc(x,y+r*.1,w*.48,Math.PI*1.1,Math.PI*1.9);g.stroke();continue}
+  if(E.expr==='happy'||E.expr==='joy'){g.lineWidth=r*.1;g.beginPath();g.arc(x,y+r*.1,w*.48,Math.PI*1.1,Math.PI*1.9);g.stroke();continue}
   if(E.expr==='sleep'||E.expr==='sleepy'){g.lineWidth=r*(E.expr==='sleep'?.08:.09);g.beginPath();g.arc(x,y-r*.06,w*.44,Math.PI*.15,Math.PI*.85);g.stroke();continue}
   const rx=w/2,ry=Math.max(r*.03,h/2);
   g.beginPath();g.ellipse(x,y,rx,ry,0,Math.PI,0);g.quadraticCurveTo(x,y+ry*1.55,x-rx,y);g.closePath();g.fill();
   if(ry>r*.09){g.fillStyle='rgba(255,248,236,.95)';g.beginPath();g.arc(x-rx*.28,y-ry*.38,rx*.3,0,7);g.fill();
    g.beginPath();g.arc(x+rx*.3,y+ry*.22,rx*.12,0,7);g.fill();g.fillStyle=ink}}
+ if(E.expr==='joy'||E.expr==='yum'&&E.mouth>.05){const o=E.expr==='joy'?1:E.mouth,mw=r*(E.expr==='joy'?.2:.17),mh=r*(E.expr==='joy'?.2:.3)*o,mx=cx+lx*.5,my=ey+r*.24;
+  g.beginPath();if(E.expr==='joy'){g.moveTo(mx-mw,my);g.quadraticCurveTo(mx,my+mh*.25,mx+mw,my);g.bezierCurveTo(mx+mw,my+mh*1.35,mx-mw,my+mh*1.35,mx-mw,my)}else g.ellipse(mx,my+mh*.35,mw,mh*.62,0,0,7);g.closePath();g.fillStyle='rgba(92,24,10,.95)';g.fill();
+  g.save();g.clip();g.fillStyle='#FF7A5E';g.beginPath();g.ellipse(mx,my+mh*(E.expr==='joy'?1.02:.85),mw*.72,mh*.42,0,0,7);g.fill();g.restore();g.restore();return}
  g.lineWidth=r*.055;g.beginPath();
  if(E.expr==='happy')g.arc(cx+lx*.5,ey+r*.28,r*.11,Math.PI*.1,Math.PI*.9);else g.arc(cx+lx*.5,ey+r*.3,r*.075,Math.PI*.15,Math.PI*.85);
  g.stroke();g.restore()}
@@ -7761,7 +7899,7 @@ function life(dt){
  if(exprEnd&&E.t>exprEnd){E.expr=night()?'sleepy':'open';exprEnd=0}
  if(!night()&&!breathing&&E.expr==='open'&&E.t>nextSmile){express('happy',1.1+Math.random()*1.2);nextSmile=E.t+5+Math.random()*6}
  if(night()&&!breathing&&!sheetOn&&E.expr!=='happy'){const idle=(performance.now()-lastInput)/1000;if(idle>14)E.expr='sleep';else if(E.expr!=='sleepy'&&!exprEnd)E.expr='sleepy'}
- if(!night()&&(E.expr==='sleepy'||E.expr==='sleep')&&!breathing&&!exprEnd)E.expr='open';
+ if(!night()&&!party&&(E.expr==='sleepy'||E.expr==='sleep')&&!breathing&&!exprEnd)E.expr='open';
  const k=1-Math.exp(-dt*22);E.lookX+=(E.tlx-E.lookX)*k;E.lookY+=(E.tly-E.lookY)*k;
  E.flare*=Math.exp(-dt*2.2);E.hop*=Math.exp(-dt*5);E.lean*=Math.exp(-dt*3)}
 function express(x,dur){E.expr=x;exprEnd=E.t+dur}
@@ -7786,23 +7924,23 @@ function watchScreen(now){if(now-scrAt<120)return;scrAt=now;const k=screenKey();
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 function frame(now){raf=requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
  watchScreen(now); const hide=shouldHide();if(hide!==hidden){hidden=hide;D.classList.toggle('emb-hide',hide);if(!hide){const tg=seatTarget();TW=null;lastK=tg.k;E.x=tg.x;E.y=tg.y+14;E.r=tg.r;E.a=0;E.s=.45;E.hop=5}}
+ {const it=seatTarget().k==='bar';if(it!==frame.it){frame.it=it;D.classList.toggle('emb-tab',it&&!hide)}}
  if(hidden)return;
  if(resting&&!sheetOn&&!breathing&&!TW&&E.mode==='seat'){const tg=seatTarget(),k=Math.round(tg.x)+','+Math.round(tg.y)+','+tg.r.toFixed(1);if(frame.still===k)return;if(frame.stillAt&&now-frame.stillAt>700){frame.still=k;return}if(frame.stillAt&&now-frame.stillAt>450){E.blink=1;blinkT=-1;E.expr='open';exprEnd=0}else if(!frame.stillAt)frame.stillAt=now}else{frame.still=null;frame.stillAt=0}
  life(dt);
  if(E.mode==='seat'){const tg=seatTarget();
   if(lastK===null)lastK=tg.k;
-  if(tg.k!==lastK){lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:RM?1:(tg.k==='br'||tg.k==='sh'?480:620)}}
+  if(tg.k!==lastK){lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:RM?1:(tg.k==='pt'?820:tg.k==='br'||tg.k==='sh'?480:620)}}
   else if(!TW&&Math.abs(tg.x-E.x)>30)TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:RM?1:520};
-  if(TW){const u=Math.min(1,(now-TW.t0)/TW.d),e=ease(u);E.x=TW.x0+(tg.x-TW.x0)*e;E.y=TW.y0+(tg.y-TW.y0)*e;E.r=TW.r0+(tg.r-TW.r0)*e;if(u>=1)TW=null}
+  if(TW){const u=Math.min(1,(now-TW.t0)/TW.d),e=(TW.f||ease)(u);E.x=TW.x0+(tg.x-TW.x0)*e;E.y=TW.y0+(tg.y-TW.y0)*e;E.r=TW.r0+(tg.r-TW.r0)*e;if(u>=1)TW=null}
   else{E.x=tg.x;E.y=tg.y;E.r=tg.r}}
  if(breathing)E.s=E.breath;else{const tsx=stayOn&&!RM?E.ts*(1+.07*Math.sin(performance.now()/10900*Math.PI*2)):E.ts;E.s+=(tsx-E.s)*(1-Math.exp(-dt*(E.mode==='rise'?2.2:7)))}
  E.a+=(E.ta-E.a)*(1-Math.exp(-dt*3));
- sizeCv(breathing);
- const ox=Math.round(E.x-AX),oy=Math.round(E.y-AY);
- {const tf=`translate(${breathing?0:ox}px,${breathing?0:oy}px)`;if(cv.__tf!==tf){cv.__tf=tf;cv.style.transform=tf}}
- g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
- g.setTransform(DPR,0,0,DPR,breathing?0:-ox*DPR,breathing?0:-oy*DPR);
- const f=drawEmber(dt);drawSparks(dt,f);
+ const P=bodyPose(now,dt),on=!!(party&&party.go),rr=E.r*E.s;sizeCv(rr,on);
+ const ox=Math.round(E.x+P.x*rr-AX),oy=Math.round(E.y-P.j*rr-AY);
+ {const tf=`translate(${ox}px,${oy}px)`;if(cv.__tf!==tf){cv.__tf=tf;cv.style.transform=tf}}
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(CD,0,0,CD,-ox*CD,-oy*CD);
+ const f=drawEmber(dt,P);if(on)drawSky(now,dt,P,f);else drawSparks(dt,f);
  const hs=Math.max(52,E.r*E.s*2.6),hk=Math.round(hs)+','+Math.round(E.x-hs/2)+','+Math.round(E.y-hs*.75);
  if(HIT.__k!==hk){HIT.__k=hk;HIT.style.width=hs+'px';HIT.style.height=hs*1.2+'px';HIT.style.transform=`translate(${E.x-hs/2}px,${E.y-hs*.75}px)`}
  if(homeOpen()){for(const t of getTiles()){const b=t.getBoundingClientRect();if(b.bottom<-50||b.top>VH+50)continue;
@@ -7853,14 +7991,10 @@ function tap(){taps.push(performance.now());E.flare=.5;if(taps.length>=4){const 
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(breathing)stopBreath();else if(sheetOn)closeSheet()});
 
 /* ---------- 3. catches what you keep (hearts anywhere) ---------- */
-function burst(n){for(let i=0;i<n;i++)sparks.push({x:E.x,y:E.y-E.r,vx:(Math.random()-.5)*90,vy:-40-Math.random()*70,life:0,max:.8+Math.random()*.5,s:1.4})}
-function catchFrom(sx,sy){emhLanded();if(hidden||RM){E.flare=1;express('happy',1.3);return}lookAt(sx,sy,.6);
- const t0=performance.now(),dur=800;(function fly(){const p=Math.min(1,(performance.now()-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-  const x=E.x,y=E.y-E.r*.3,mx=(sx+x)/2+(x>sx?-70:70),my=Math.min(sy,y)-90,u=1-e,px=u*u*sx+2*u*e*mx+e*e*x,py=u*u*sy+2*u*e*my+e*e*y;
-  sparks.push({x:px,y:py,vx:0,vy:0,life:0,max:.35,s:2.2});if(p<.75)lookAt(px,py,.3);
-  if(p<1)requestAnimationFrame(fly);else{E.flare=1;E.hop=9;express('happy',1.3);burst(9)}})()}
-document.addEventListener('click',e=>{const k=e.target.closest('.keep');if(!k)return;setTimeout(()=>{if(k.getAttribute('aria-pressed')==='true'||k.classList.contains('on')){const a=k.getBoundingClientRect();catchFrom(a.left+a.width/2,a.top+a.height/2)}},30)},true);
-addEventListener('happy:jar',()=>{emhLanded();E.flare=Math.max(E.flare,.8);E.hop=6;express('happy',1.2)});
+function burst(n,v=1){const k=Math.max(1,E.r/26);for(let i=0;i<n;i++)sparks.push({x:E.x+(Math.random()-.5)*E.r,y:E.y-E.r*((v>1?2.2:.8)+lift),vx:(Math.random()-.5)*110*k*v,vy:(-40-Math.random()*70)*k*v*.8,life:0,max:.8+Math.random()*.6*v,s:1.5*Math.min(2.4,k)})}
+function catchFrom(sx,sy,id){feedHer(sx,sy,id)}
+document.addEventListener('click',e=>{const k=e.target.closest('.keep');if(!k)return;setTimeout(()=>{if(k.getAttribute('aria-pressed')==='true'||k.classList.contains('on')){const a=k.getBoundingClientRect();const nw=(LS.get('happy-kept',[])||[])[0];catchFrom(a.left+a.width/2,a.top+a.height/2,nw&&Date.now()-(nw.at||0)<1500?nw.slug:null)}},30)},true);
+addEventListener('happy:jar',()=>{eat(null,true);E.flare=Math.max(E.flare,.8);E.hop=6;express('happy',1.2)});
 
 /* ---------- 4. heavy-day sheet: one doorway ---------- */
 const SHORT=['whale','gift','rabbit','pigs','career','open','frog','red','banknote','carbuncle','jeeves','dragon'];
@@ -7895,19 +8029,22 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
  const last=J.length?J[J.length-1].t:'';
  const past=window.happyFuture&&happyFuture.lowNote&&happyFuture.lowNote();
  const pics=['pup','sunfl','park','pup'].map(p=>`<i style="background-image:url(img/home/${p}.jpg)"></i>`).join('');
- S.innerHTML=`<h2>Where shall<br>we go?</h2>
- <button type="button" class="emh-sit" data-d="sit">${nt?'Or just stay up here with me':'Or just sit here with me'}</button>
- <div class="emh-dr">
-  <button type="button" class="emh-d emh-game" data-d="lot"><span class="emh-bw"><span>breathe in</span><span>breathe out</span></span><div class="emh-bl">${[0,1,2,3,4,5].map(k=>`<i style="--k:${k}"></i>`).join('')}</div><span class="emh-cap"><b>Slow me down</b><small>Breathe with a calm little game \u00b7 3 min</small></span></button>
-  <button type="button" class="emh-d emh-book" data-d="story"><div class="emh-pg"><em>${nt?'Bedtime':'Chapter one'}</em>The morning came in slowly, the way good things do, and nobody was in a hurry at all\u2026</div><span class="emh-cap"><b>Tell me a story</b><small>5 quiet minutes</small></span></button>
-  <button type="button" class="emh-d emh-feed" data-d="feed"><div class="emh-ph"><div class="emh-sc"><div class="emh-st">${pics}</div></div><span class="emh-ht">\u2665</span></div><span class="emh-cap"><b>Show me happy</b><small>Good news, clips</small></span></button>
- </div>
- <div class="emh-lab">Your happy things <i>I keep them safe</i></div>
+ S.classList.add('gr');
+ const KS=K.slice().sort((a,b)=>(b.at||0)-(a.at||0));
+ S.innerHTML=`<h2>Your happy things</h2><p class="gr-sub">${KS.length?'I keep them safe.':'Tap a heart on anything. I\u2019ll catch it.'}</p>
+ ${KS.length?`<div class="gr-st">${KS.slice(0,8).map((x,i)=>`<button type="button" class="gr-p" style="--r:${[-4,3,-2,4,-3,2,-4,3][i]}deg" aria-label="${emhEsc(x.title)}"><i${/ytimg/.test(x.img)?' class="yt"':''} style="background-image:url(&quot;${emhEsc(x.img)}&quot;)"></i></button>`).join('')}<button type="button" class="gr-all" data-d="all">See all</button></div>`:''}
  ${past?`<button type="button" class="emh-row" data-d="past"><div class="emh-art"><div class="emh-sl" style="top:22px;transform:rotate(-3deg)">For a day like this</div></div><div class="emh-tx"><b>A note from you</b><span>You wrote it for today</span></div></button>`:''}
- <button type="button" class="emh-row" data-d="kept"><div class="emh-art">${keptArt}</div><div class="emh-tx"><b>Kept</b><span>${K.length?(K.length===1?'1 thing you loved':K.length+' things you loved'):'Tap \u2665 on anything. It lands here.'}</span></div>${K.length?`<div class="emh-n${kn?' new':''}">${kn?'+'+kn:K.length}</div>`:''}</button>
- <button type="button" class="emh-row" data-d="jar"><div class="emh-art">${slips}</div><div class="emh-tx"><b>Smile jar</b>${last?`<q>\u201c${emhEsc(last)}\u201d</q>`:'<span>Keep one small good thing</span>'}</div>${J.length?`<div class="emh-n${jn?' new':''}">${jn?'+'+jn:J.length}</div>`:''}</button>
- ${(()=>{const F=window.happyFromUs;if(!F)return '';const nm=F.member&&F.names?F.names:[];return `<button type="button" class="emh-row" data-d="fru"><div class="emh-art"><div class="emh-env"></div></div><div class="emh-tx"><b>From us</b><span>${F.member?(nm.length?'Notes from '+emhEsc(nm.slice(0,2).join(' and '))+(nm.length>2?' and more':''):'Your circle\u2019s notes'):'Notes from people you love'}</span></div></button>`})()}
- <button type="button" class="emb-rest" id="embRest">Keep Ember small</button>`;
+ <div class="gr-two">
+  <button type="button" class="emh-d gr-t" data-d="jar"><img src="img/worlds/jar2-s.webp" alt=""><span class="emh-cap"><b>Smile jar</b>${last?`<q>${emhEsc(last)}</q>`:'<small>One small good thing</small>'}</span></button>
+  <button type="button" class="emh-d gr-t" data-d="fru"><div class="emh-env"></div><span class="emh-cap"><b>From us</b><small>Notes for you</small></span></button>
+ </div>
+ <div class="emh-lab" style="margin-top:18px">With me</div>
+ <div class="gr-two">
+  <button type="button" class="emh-d emh-book" data-d="story"><div class="emh-pg"><em>${nt?'Bedtime':'Chapter one'}</em>The morning came in slowly, the way good things do, and nobody was in a hurry at all\u2026</div><span class="emh-cap"><b>Tell me a story</b><small>5 quiet minutes</small></span></button>
+  <button type="button" class="emh-d gr-br" data-d="breath"><u></u><u></u><span class="emh-cap"><b>Breathe with me</b><small>One slow minute</small></span></button>
+ </div>
+ <button type="button" class="emh-sit" data-d="sit" style="margin:14px auto 0">Or just sit here with me</button>
+ <button type="button" class="emb-rest" id="embRest" style="margin-top:4px">Keep Ember small</button>`;
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
  on('lot',()=>{E.hop=8;express('happy',1.4);closeSheet();setTimeout(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
  on('story',()=>{closeSheet();const k=story();setTimeout(()=>window.happyReader?happyReader.open(k):toast('Stories live in Unwind, Read'),350)});
@@ -7916,6 +8053,8 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
  on('kept',()=>{closeSheet();setTimeout(()=>window.happyKeep&&happyKeep.open&&happyKeep.open(),350)});
  on('jar',()=>{closeSheet();setTimeout(()=>{if(!window.happyJar)return;if(J.length&&happyJar.show)happyJar.show();else happyJar.open()},350)});
  on('fru',()=>{closeSheet();setTimeout(()=>{const F=window.happyFromUs;if(!F)return;if(F.member)F.open();else F.start()},350)});
+ on('all',()=>{closeSheet();setTimeout(()=>happyKeep.open(),350)});S.querySelectorAll('.gr-p').forEach(b=>b.onclick=()=>{closeSheet();setTimeout(()=>happyKeep.open(),350)});
+ on('breath',()=>{closeSheet();setTimeout(startBreath,450)});
  on('sit',()=>{E.hop=9;E.flare=.8;express('happy',2.2);burst(10);
   S.innerHTML=`<h2>Then let\u2019s just<br>hang out.</h2><p class="emb-s emb-line emb-in">Stay as long as you like.</p><button type="button" class="emb-lnk" data-back="1" style="margin:8px auto 0">Back</button><button type="button" class="emb-rest" id="embRest">Keep Ember small</button>`;
   bindCommon();lastTouch=performance.now()-6000});
@@ -7981,10 +8120,11 @@ let tt;function toast(m){const t=$('embToast');t.textContent=m;t.style.opacity=1
  addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target===HIT)return;gAt=performance.now();glance(e.clientX,e.clientY,1.1);if(Math.random()<.3)E.hop=Math.max(E.hop,3)},{passive:true})}
 if(matchMedia('(hover:hover)').matches)document.addEventListener('pointerover',e=>{if(breathing||sheetOn||hidden)return;const t=e.target.closest&&e.target.closest('.ld-t,.bk-sp,.keep');if(!t)return;const b=t.getBoundingClientRect();lookAt(b.left+b.width/2,b.top+b.height/2,1.4)});
 
-raf=requestAnimationFrame(frame);setTimeout(emhDot,1200);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#t-kept');if(t){e.stopPropagation();e.preventDefault();E.hop=5;openSheet()}},true);
+raf=requestAnimationFrame(frame);
 let said=false;try{said=sessionStorage.getItem('happy.ember.hi')}catch(e){}
 if(!said){try{sessionStorage.setItem('happy.ember.hi','1')}catch(e){}setTimeout(rise,500)}else{const tg=seatTarget();E.x=tg.x;E.y=tg.y;E.r=tg.r;E.s=1;E.a=1}
-window.happyEmber={E,openSheet,closeSheet,startBreath,stopBreath,express,catchFrom,toast,get resting(){return resting}};
+window.happyEmber={E,openSheet,closeSheet,startBreath,stopBreath,express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
 })();
 </script>
 <!-- EMB END -->
@@ -9541,6 +9681,41 @@ if(jg&&jb&&jc){
 })();
 </script>
 <!-- RVP END -->
+<!-- FED START: Feed photo stories as big prints. Source: happy-web/extras/feed-photo/ -->
+<style id="fedCss">
+/* FED (22 Dec 2026): the 6 full-screen photo stories become one big photo print, in the same frame and with the same button row as the other story cards. The sky stays visible around it. Every other card is untouched. */
+#news .r.wx-hero{--ft:calc(var(--phn-tr,0px) + 64px);--fb:calc(var(--mb-off,0px) + 34px);--fx:max(12px,calc(50% - 330px))}
+#news .wx-bg{inset:var(--ft) var(--fx) var(--fb);border:8px solid #FFFCF6;border-radius:10px;-webkit-mask-image:none;mask-image:none;opacity:1;background:#1B1A20;box-shadow:0 40px 60px -34px rgba(0,0,0,.6),0 -6px 30px rgba(0,0,0,.14);transform:rotate(-.7deg)}
+#news .wx-bg::after{background:linear-gradient(rgba(8,10,18,0) 32%,rgba(8,10,18,.6) 58%,rgba(8,10,18,.86))}
+#news .wx-hero .pan{left:calc(var(--fx) + 24px)!important;right:calc(var(--fx) + 20px)!important;bottom:calc(var(--fb) + 26px)!important}
+#news .wx-hero .pan h2{font-size:clamp(30px,8.7vw,44px)!important}
+#news .wx-hero .kep-pair{position:static;flex-direction:row;gap:10px;margin-top:12px}
+#news .wx-hero .kep-pair .send{font-size:inherit!important;width:auto;height:auto;min-height:50px!important;padding:0 20px 0 17px!important;border-radius:999px!important;gap:9px!important}
+#news .wx-hero .kep-pair .send svg{width:18px;height:18px}
+#news .wx-hero .kep-pair .keep{width:50px;height:50px;background:rgba(255,255,255,.2)!important}
+#news .wx-hero .fact.f1,html.phn-doc #news .wx-hero .fact.f1{left:calc(var(--fx) - 7px)!important;top:calc(var(--ft) + clamp(14px,4vh,34px))!important}
+#news .wx-hero .fact.f2{right:calc(var(--fx) - 7px)!important;top:calc(var(--ft) + clamp(64px,14vh,132px))!important}
+/* it lands on the sky like a print you put down */
+@supports (animation-timeline:--wx){#news .wx-bg{animation:fedIn linear both;animation-timeline:--wx;animation-range:entry 20% cover 50%}#news .wx-bg img{animation-name:fedZoom}}
+@keyframes fedIn{from{transform:translateY(60px) rotate(4deg) scale(.92)}to{transform:rotate(-.7deg)}}
+@keyframes fedZoom{from{transform:translate3d(0,-7%,0) scale(1.22)}50%{transform:translate3d(0,0,0) scale(1.02)}to{transform:translate3d(0,7%,0) scale(1.02)}}
+@media(prefers-reduced-motion:reduce){#news .wx-bg{animation:none!important}}
+@media(min-width:761px) and (max-width:999px){#news .r.wx-hero{--ft:112px;--fb:calc(var(--mb-off,0px) + 90px)}}
+@media(max-height:755px) and (max-width:999px){#news .wx-hero .fact.f2{display:none!important}#news .wx-hero .pan h2{font-size:clamp(26px,7.7vw,34px)!important}}
+@media(max-height:690px) and (max-width:999px){#news .wx-hero .pan .lab{display:none}}
+@media(max-height:610px) and (max-width:999px){#news .wx-hero .pan p{display:none}#news .wx-hero .fact.f1{display:none!important}}
+/* laptop: a wide print, clear of the music bar */
+@media(min-width:1000px){
+ #news .r.wx-hero{--ft:92px;--fb:78px;--fx:max(9vw,calc(50% - 560px))}#news .wx-bg{border-width:12px}
+ #news .wx-bg::after{background:linear-gradient(90deg,rgba(8,10,18,.84),rgba(8,10,18,.44) 46%,rgba(8,10,18,0) 68%)}
+ #news .wx-hero .pan{left:calc(var(--fx) + 48px)!important;right:auto!important;width:min(560px,42vw)!important;bottom:calc(var(--fb) + 44px)!important}
+ #news .wx-hero .pan h2{font-size:clamp(38px,3.9vw,60px)!important}
+ #news .r.wx-hero:not(.on) .kep-pair{visibility:visible}
+ #news .wx-hero .fact.f1{left:auto!important;right:calc(var(--fx) + 180px)!important;top:19vh!important}
+ #news .wx-hero .fact.f2{right:calc(var(--fx) - 34px)!important;top:44vh!important}
+}
+</style>
+<!-- FED END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
