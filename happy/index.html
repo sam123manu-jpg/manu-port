@@ -5723,14 +5723,14 @@ const cards=(ids,cur)=>ids.filter(id=>$(id)).map(id=>`<button type="button" data
 const doors=$('ldDoors'),grid=$('ldGrid');
 if(doors&&grid){
  const box=document.createElement('div');box.id='hnvIdk';box.hidden=true;grid.after(box);
- const PICKS=['news','sunrise','simple','movies','read','onestep','slow','shake','habits'].filter(id=>$(id));
- let pi=Math.floor(Math.random()*PICKS.length);
+ let PICKS=['news','sunrise','simple','movies','read','onestep','slow','shake','habits','feedfix'].filter(id=>$(id));/*WKE*/
+ let pi=0;
  const draw=()=>{const id=PICKS[pi%PICKS.length],p=P[id];box.innerHTML=`<div class="hnv-pick"><img alt="" src="${PIC(id)}"><div><p class="k">Let\u2019s start easy</p><h3>${esc(p[0])}</h3><p class="d">${esc(p[2])}</p><div class="b"><button type="button" class="hnv-go" data-to="${id}">Go \u2192</button><button type="button" class="hnv-again">Try another</button></div></div></div>`};
  const addBtn=()=>{if(doors.querySelector('.hnv-idk'))return;const b=document.createElement('button');b.type='button';b.className='hnv-idk';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.style.setProperty('--dc','#C2551F');b.textContent='I don\u2019t know';doors.appendChild(b)};
  addBtn();new MutationObserver(addBtn).observe(doors,{childList:true});
  doors.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.classList.contains('hnv-idk')){doors.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));grid.hidden=true;box.hidden=false;draw();return}
+  if(b.classList.contains('hnv-idk')){doors.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));grid.hidden=true;box.hidden=false;if(window.happyPlaces)PICKS=happyPlaces.order(PICKS);/*WKE*/pi=0;draw();return}
   if(!box.hidden){box.hidden=true;grid.hidden=false;doors.querySelector('.hnv-idk').setAttribute('aria-selected','false');b.setAttribute('aria-selected','true')}
  },true);
  box.addEventListener('click',e=>{
@@ -11146,5 +11146,173 @@ if(sh){let y0=null,dy=0;
 function go(){if(!R.classList.contains('ld-wait'))return;R.classList.add('ld-rev');R.classList.remove('ld-wait');var g=document.getElementById('ldGrid');if(g&&g.classList.contains('in')){g.classList.remove('in');void g.offsetWidth;g.classList.add('in')}setTimeout(function(){R.classList.remove('ld-rev')},600)}
 requestAnimationFrame(function(){requestAnimationFrame(go)})})();
 </script>
+<!-- WKE START: the first time a new person opens one of six places, one tap wakes its picture and shows one real thing. Source: happy-web/extras/wake/ -->
+<style>
+.wk{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .8s}
+.wk.end{opacity:0}
+.wk-in,.wk-p{position:absolute;left:0;top:0;transform-origin:0 0}
+.wk-in svg,.wk-in img,.wk-in canvas{position:absolute;display:block}
+.wk-seq{transition:opacity .45s;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+.wk-foot{position:absolute;inset:auto 0 0 0;height:58%;opacity:0;background:linear-gradient(180deg,transparent,var(--wc) 62%);transition:opacity .7s}.wk.say .wk-foot{opacity:.42}
+/* the thing itself stays bright and clear of the words */
+.wld-hh>b{transition:opacity .8s}.wld-hh.wk-host>b{opacity:.5}
+.wk-dim{position:absolute;inset:0;transition:opacity 1.5s ease-out}.wk.on .wk-dim{opacity:0}
+.wk-gl{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,238,196,.40),rgba(255,224,164,.18) 42%,rgba(255,214,140,0) 70%);animation:wk-br 2.4s ease-in-out infinite alternate;transition:opacity .4s}
+.wk.on .wk-gl{animation:none;opacity:0}
+@keyframes wk-br{from{opacity:.25;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
+/* Watch */
+.wk-off,.wk-line{transition:opacity .5s}
+.wk-line{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.wk-knob{transform-box:view-box;transition:transform .42s cubic-bezier(.5,0,.2,1.5)}.wk-movies.on .wk-knob{transform:rotate(64deg)}
+.wk-movies.on .wk-off{animation:wk-off .62s .3s cubic-bezier(.3,0,.2,1) both}
+.wk-movies.on .wk-line{animation:wk-line .62s .3s cubic-bezier(.3,0,.2,1) both}
+@keyframes wk-off{0%,45%{opacity:1}100%{opacity:0}}
+@keyframes wk-line{0%{opacity:0;transform:scale(.02,.006)}20%{opacity:1;transform:scale(.2,.008)}50%{opacity:1;transform:scale(1,.012)}85%{opacity:.7;transform:scale(1,1)}100%{opacity:0;transform:scale(1,1)}}
+.wk-film{opacity:0}.wk-movies.on .wk-film{opacity:1;transition:opacity .2s .62s}
+.wk-pan{transform-box:view-box}.wk-movies.on .wk-pan{animation:wk-pan 16s ease-in-out .6s infinite alternate}
+@keyframes wk-pan{from{transform:scale(1.04)}to{transform:scale(1.26)}}
+.wk-shade{opacity:0}.wk-ttl{opacity:0;font:800 88px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-3px;fill:#FFF6E2;text-anchor:middle}
+.wk-movies.on .wk-shade{opacity:1;transition:opacity .9s 1.1s}.wk-movies.on .wk-ttl{opacity:1;transition:opacity .9s 1.35s}
+/* Habits */
+.wk-pl{transform:scale(0,0);transform-origin:var(--ox) 100%}
+.wk-habits.on .wk-pl{animation:wk-grow 1.25s cubic-bezier(.3,1.35,.5,1) var(--d) forwards}
+@keyframes wk-grow{0%{transform:scale(0,0)}55%{transform:scale(.8,1.03)}100%{transform:scale(1,1)}}
+/* Fix your feed */
+.wk-feedfix .wk-scr,.wk-feedfix .wk-glow{transition:opacity 1.6s ease}.wk-feedfix.on .wk-scr,.wk-feedfix.on .wk-glow{opacity:0}
+.wk-feedfix .wk-f{animation:wk-feed 3.4s linear infinite}.wk-feedfix.on .wk-f{animation-play-state:paused}
+@keyframes wk-feed{to{transform:translateY(-240px)}}
+/* the words stand where the page title is, one thing at a time */
+.wk-h{opacity:0!important;pointer-events:none}
+.wk-back{animation:wk-in .7s both!important}
+.wkT{position:absolute!important;z-index:3;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:14px!important;min-height:0!important;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .3s}
+.wkT.out{opacity:0}
+.wkT:focus-visible{outline:3px solid #ffd67f;outline-offset:6px}
+.wkT.g{text-shadow:0 1px 14px var(--wc),0 0 3px var(--wc)}
+.wkT b{display:block;font:inherit;letter-spacing:inherit;text-wrap:balance}
+.wkT small{display:flex;align-items:center;gap:12px;font:600 17px/1.32 "Schibsted Grotesk",sans-serif;letter-spacing:0;opacity:.96}
+.wkT small i{flex:none;width:44px;height:44px;border-radius:50%;background:#FAF3E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/21px no-repeat;transition:transform .2s}
+.wkT:active small i{transform:scale(.92)}
+.wkT.a b{animation:wk-in .8s .15s both}
+.wkT.g b span{display:inline-block;animation:wk-up .75s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--n)*70ms)}
+.wkT.g small{animation:wk-in .8s calc(var(--n)*70ms + .35s) both}
+@keyframes wk-in{from{opacity:0}}
+@keyframes wk-up{from{opacity:0;transform:translateY(-46px) scale(.82)}}
+.wk-wait{opacity:.38!important;transition:opacity .4s}
+.wk-rise{animation:wk-rise 1s cubic-bezier(.2,.9,.25,1) both!important}
+@keyframes wk-rise{from{opacity:.2;transform:translateY(14px) scale(.97)}}
+.wk-beat{animation:wk-beat .7s cubic-bezier(.3,1.4,.5,1)!important}
+@keyframes wk-beat{40%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.wk *,.wkT,.wkT *,.wk-back,.wk-rise,.wk-beat{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.2s!important;transition-delay:0s!important}.wk-f,.wk-pan,.wk-gl{animation:none!important}}
+</style>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.getElementById(i),M='img/wake/',D='img/worlds/';
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const demo=!!window.wkDemo;
+/* ---------- which places has this person opened? ("I don't know" on Home suggests the others first) ---------- */
+const PL=get('happy.places',{});
+window.happyPlaces={get opened(){return PL},order(ids){const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};return[...mix(ids.filter(i=>!PL[i])),...mix(ids.filter(i=>PL[i]))]}};
+/* ---------- the six places ---------- */
+const GLASS='M78 178Q92 126 160 122Q300 117 440 125Q514 132 528 180Q539 285 531 400Q525 470 440 475Q310 475 150 456Q88 444 78 370Q67 275 78 178Z';
+const SCR='M72 396L333 92Q360 62 400 67L694 126Q738 142 716 188L496 492Q440 474 400 482Q300 446 190 420Q120 402 72 396Z';
+const day=demo?0:Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+/* calm films from the site's own list: [name, how it breaks on the screen] */
+const FILM=[['Paddington 2',['Paddington','2']],['My Neighbor Totoro',['My Neighbor','Totoro']],['Paddington',['Paddington']],['Kiki’s Delivery Service',['Kiki’s Delivery','Service']],['Ponyo',['Ponyo']]];
+let film;const tonight=()=>{if(film)return film;const l=(window.happyWatch&&happyWatch.list)||[],ok=FILM.map(f=>({f,w:l.find(w=>w.t.replace(/'/g,'’')===f[0])})).filter(x=>x.w);return film=ok.length?ok[day%ok.length]:null};
+const posts=()=>{let o='';for(let i=0;i<16;i++){const y=60+i*60,c=['#ff8a7a','#ffd27a','#9fd0ff','#c9b5ff'][i%4];o+=`<rect x="0" y="${y}" width="300" height="42" rx="9" fill="${c}" opacity=".85"/><rect x="14" y="${y+12}" width="${120+i*37%110}" height="7" rx="3" fill="#fff"/><rect x="14" y="${y+25}" width="${70+i*53%90}" height="6" rx="3" fill="#fff" opacity=".7"/>`}return o};
+const svg=(o,b)=>`<svg width="${o.W}" height="${o.H}" viewBox="0 0 ${o.W} ${o.H}">${b}</svg>`;
+const click=q=>{const e=typeof q==='string'?document.querySelector(q):q;if(e)e.click()};
+/* W,H = size of the picture; m = where the drawing sits in it; at = the thing to tap; p2w = from the phone picture to the wide one */
+const R={
+movies:{t:'#wQ1>h2',rise:30,a:'Turn on the TV.',dur:1900,dim:'rgba(6,8,38,.72)',
+ p:{W:1080,H:1397,m:'translate(300 660) scale(.6341)',at:[724,766],k:[724,766.5,33],c:[492,849]},w:{W:1800,H:684,m:'translate(1135.7 196.15) scale(.4219 .4278)',at:[1419,268],k:[1418.7,268.2,22.3],c:[1263,324]},
+ draw(o,k){const f=tonight(),T=f?f.f[1]:[],n=T.length,z=T.some(x=>x.length>11)?64:T.some(x=>x.length>9)?76:88;return svg(o,`<defs><linearGradient id="wkg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#46506e"/><stop offset=".35" stop-color="#1c2236"/><stop offset="1" stop-color="#0b0e1a"/></linearGradient><radialGradient id="wkv"><stop offset="0" stop-color="#1b0b20" stop-opacity=".62"/><stop offset="1" stop-color="#1b0b20" stop-opacity=".18"/></radialGradient><clipPath id="wkc"><path transform="${o.m}" d="${GLASS}"/></clipPath><clipPath id="wkk"><circle cx="${o.k[0]}" cy="${o.k[1]}" r="${o.k[2]}"/></clipPath></defs><g clip-path="url(#wkc)"><g class="wk-film"><image class="wk-pan" style="transform-origin:${o.c[0]}px ${o.c[1]}px" href="${D}movies-${k}.webp" width="${o.W}" height="${o.H}"/></g><g transform="${o.m}"><rect class="wk-shade" x="60" y="110" width="490" height="380" fill="url(#wkv)"/>${T.map((x,i)=>`<text class="wk-ttl" x="303" y="${330+(i-(n-1)/2)*z*1.02}" style="font-size:${z}px">${x}</text>`).join('')}</g></g><g transform="${o.m}"><path class="wk-off" d="${GLASS}" fill="url(#wkg)"/></g><g clip-path="url(#wkc)"><g transform="${o.m}"><rect class="wk-line" x="70" y="116" width="466" height="362" fill="#fff8e6"/></g></g><g class="wk-knob" style="transform-origin:${o.k[0]}px ${o.k[1]}px"><g clip-path="url(#wkk)"><image href="${D}movies-${k}.webp" width="${o.W}" height="${o.H}"/></g></g>`)},
+ gift(){const f=tonight();return f&&{h:f.f[0],s:f.w.s,l:'See the trailer',go(){/* the page's own player listens to cards on the wall */const b=document.createElement('button');b.type='button';b.dataset.yt=f.w.yt;$('wWall').append(b);b.click();b.remove()}}}},
+read:{t:'.bk-hd>h2',nar:.8,rise:56,a:'Open the book.',seq:{src:'read',x:20,y:430,w:740,h:650},gl:[375,790,250],p:{W:1080,H:1300,at:[375,790]},w:{W:1800,H:684,p2w:[.6333,954,-137.5],at:[1191,363]},
+ gift:()=>({h:'Once upon a time there were four little Rabbits…',s:'Peter Rabbit, 5 min',l:'Read the story',go(){window.happyReader&&happyReader.open('rabbit')}})},
+simple:{t:'.m4-h',foot:'.m4-sb',up:0,rise:54,a:'Pull the thread.',seq:{src:'simple',x:0,y:539,w:1080,h:770},gl:[760,1160,210],p:{W:1080,H:1457,at:[760,1160]},w:{W:1800,H:684,p2w:[.7037,916.2,-332.3],at:[1451,484]},
+ gift:()=>({h:'Is the world getting worse?',s:'Extreme poverty: 4 in 10 people to 1.',sc:'#FFD66B',l:'Read the calm answer',go(){const b=document.querySelector('#m2 [data-id="doom"],#simple [data-id="doom"]');b&&b.click()}})},
+feedfix:{t:'.c1 .kn>h2',a:'Put the phone to sleep.',dur:1500,under:1,dim:'rgba(8,8,36,.66)',p:{W:1080,H:1419,m:'translate(400 560) scale(.5366)',at:[590,700]},b:{W:720,H:720,m:'translate(267 148.3) scale(.357)',at:[393,241]},w:{W:1800,H:684,m:'translate(1208.7 139.4) scale(.3364 .3431)',at:[1328,228]},
+ draw:o=>svg(o,`<defs><radialGradient id="wkq"><stop offset="0" stop-color="#cfe2ff" stop-opacity=".75"/><stop offset=".5" stop-color="#9fc2ff" stop-opacity=".25"/><stop offset="1" stop-color="#9fc2ff" stop-opacity="0"/></radialGradient><clipPath id="wks"><path d="${SCR}"/></clipPath></defs><g transform="${o.m}"><ellipse class="wk-glow" cx="400" cy="270" rx="700" ry="600" fill="url(#wkq)"/><g class="wk-scr" clip-path="url(#wks)"><path d="${SCR}" fill="#eef3ff"/><g transform="matrix(.98 .22 -.66 .80 400 40)"><g class="wk-f">${posts()}</g></g></g></g>`),
+ gift:()=>({h:'Try this today.',s:'Tap “Not interested” on the first post that annoys you.'})},
+habits:{t:'#hbStep1>h2',rise:56,a:'Give them light.',dur:2700,dim:'rgba(24,12,70,.55)',p:{W:1080,H:1300,at:[146,812]},w:{W:1800,H:684,at:[1047,378]},x:{p:[250,440,636,830],w:[1110,1234,1357,1480]},c:{p:[343,538,735,935],w:[1172,1296,1418,1548]},y:{p:450,w:160},
+ draw(o,k){return `<img src="${M}empty-${k}.webp" style="left:${this.x[k][0]}px;top:${this.y[k]}px" alt="">`+[0,1,2,3].map(i=>`<img class="wk-pl" src="${M}plant${i+1}-${k}.webp" style="left:${this.x[k][i]}px;top:${this.y[k]}px;--ox:${this.c[k][i]-this.x[k][i]}px;--d:${.25+i*.4}s" alt="">`).join('')},
+ gift:()=>({h:'Start with a walk.',s:'2 minutes is enough.',l:'Pick this habit',go(){click('#hbPicks .hb-pick[data-l=move]')}})},
+onestep:{t:'.ost h2',rise:64,a:'Let the ball go.',seq:{src:'onestep',x:229,y:592,w:420,h:600},gl:[331,714,150],p:{W:1080,H:1430,at:[331,714]},w:{W:1800,H:684,p2w:[.7917,868.1,-304],at:[1130,261]},
+ land(){const r=$('osRung'),h=$('osHold');[[r,'wk-rise'],[h,'wk-beat']].forEach(([e,c])=>{if(!e)return;e.classList.add(c);setTimeout(()=>e.classList.remove(c),1200)})}}};
+const SEQ={"onestep":{"n":56,"w":315,"h":450,"c":8,"ms":2300},"simple":{"n":44,"w":648,"h":462,"c":8,"ms":2600},"read":{"n":40,"w":481,"h":422,"c":8,"ms":2200}};
+const IDS=Object.keys(R);
+/* ---------- who gets it: new people only, one place per visit, never on a hard day ---------- */
+const S=demo?{}:get('happy.wake',{});let calm=0,direct=location.hash.slice(1),A=null;
+const save=()=>{if(!demo)put('happy.wake',S)};
+const likes=()=>(window.happyEmber&&happyEmber.fed)||0;
+function may(id){if(S[id])return false;if(demo)return true;if(!raw('happy.fvs')||calm||direct===id||S.old||likes()>12)return false;const n=Date.now();
+ if(!S.f&&raw('happy.fvs')==='done'){S.f=n;save()}
+ if(id==='simple'&&S.f&&n-S.f<18e5)return false;/* the first visit has just shown it */
+ if(S.o&&S.o[0]!==id&&n-S.o[1]<108e5)return false;/* one sleeping place per visit, also when it was left alone */
+ return !(S.at&&n-S.at<108e5)}
+document.addEventListener('click',e=>{const c=e.target.closest?q=>e.target.closest(q):()=>0;if(c('#fv-met')){S.old=1;save()}/* "I already have an Ember" = not a new person */else if(c('#fv-skip')&&S.old){S.old=0;save()}const t=c('#ldGrid .ld-t');if(!t)return;const s=document.querySelector('#ldDoors [aria-selected=true]');calm=s&&/^I feel/.test(s.textContent.trim())?1:0},true);
+/* ---------- where the picture is on the page ---------- */
+function geom(a){const i=a.pic,W=i.clientWidth,H=i.clientHeight;if(!W||!H)return null;const cs=getComputedStyle(i),u=cs.backgroundImage,k=a.bed?'b':/-w\.webp/.test(u)?'w':'p',o=R[a.id][k],z=cs.backgroundSize.split(' ')[0],s=/%$/.test(z)?W*parseFloat(z)/100/o.W:Math.max(W/o.W,H/o.H),pc=(v,d)=>/%$/.test(v)?parseFloat(v)/100:d;
+ return{k,o,s,x:(W-o.W*s)*pc(cs.backgroundPositionX,.5),y:(H-o.H*s)*pc(cs.backgroundPositionY,.5)}}
+function lay(a){const g=geom(a);if(!g)return false;const r=R[a.id];
+ if(g.k!==a.k){a.k=g.k;const o=g.o,n=a.in;n.style.width=o.W+'px';n.style.height=o.H+'px';n.innerHTML=r.draw?r.draw(o,g.k):'';
+  if(r.dim){const d=document.createElement('div'),q=o.W>1200?190:o.W<800?200:300;d.className='wk-dim';d.style.background=`radial-gradient(circle ${q}px at ${o.at[0]}px ${o.at[1]}px,rgba(255,214,140,.10) 0,rgba(20,16,50,.34) 45%,${r.dim} 100%)`;r.under?n.prepend(d):n.append(d)}
+  if(r.seq){const q=r.seq,p=a.pl;p.style.transform=o.p2w?`translate(${o.p2w[1]}px,${o.p2w[2]}px) scale(${o.p2w[0]})`:'';n.append(p)}}
+ a.in.style.transform=`translate(${g.x}px,${g.y}px) scale(${g.s})`;words(a);return true}
+/* ---------- the words, in the place and the letters of the page title ---------- */
+function words(a){const w=a.w;if(!w)return;const h=a.h,b=h.getBoundingClientRect(),s=a.sec.getBoundingClientRect(),c=getComputedStyle(h);if(!b.width)return;const rg=document.createRange();rg.selectNodeContents(h);const tw=rg.getBoundingClientRect().width,wide=innerWidth>=900,q=R[a.id],on=w.classList.contains('g'),max=wide?Math.min(b.width,Math.max(tw*1.16,a.id==='simple'?620:0)):on&&q.nar?b.width*q.nar:b.width,foot=on&&!wide&&q.foot&&a.s.querySelector(q.foot),bot=foot?foot.getBoundingClientRect().bottom:b.bottom;
+ let f=parseFloat(c.fontSize);const lh=parseFloat(c.lineHeight)/f||1;const st=w.style;st.left=b.left-s.left+'px';st.width=max+'px';st.fontFamily=c.fontFamily;st.fontWeight=c.fontWeight;st.letterSpacing=parseFloat(c.letterSpacing)/f+'em'||'0';st.color=c.color;st.lineHeight=Math.max(lh,1);st.top='';st.height='auto';
+ const room=bot-b.top+(on?wide?20:innerWidth>=600?a.id==='simple'?10:44:q.up||8:6);for(;f>20;f-=1){st.fontSize=f+'px';if(w.scrollHeight<=room&&w.firstChild.scrollWidth<=max+1)break}
+ st.top=bot-s.top-w.offsetHeight+'px'}
+function say(a,cls,x,act){const n=document.createElement(act?'button':'div');if(act)n.type='button';n.className='wkT '+cls;const ws=x.h.split(' ');n.style.setProperty('--n',ws.length);n.innerHTML='<b></b>';const b=n.firstChild;
+ if(cls==='g')ws.forEach((t,i)=>{const s=document.createElement('span');s.textContent=t;s.style.setProperty('--n',i);b.append(s,' ')});else b.textContent=x.h;
+ if(x.s){const s=document.createElement('small');const t=document.createElement('span');t.textContent=x.s;s.append(t);if(x.sc)t.style.color=x.sc;if(x.go){const i=document.createElement('i');i.setAttribute('aria-hidden','true');s.append(i);n.setAttribute('aria-label',x.h+' '+x.s+' '+x.l)}n.append(s)}
+ if(act)n.onclick=e=>{e.stopPropagation();act()};if(cls==='g')n.setAttribute('role',act?'button':'status');const o=a.w;a.w=n;n.style.setProperty('--wc',a.wc);a.sec.append(n);if(cls==='g'){a.o.classList.add('say');const f=innerWidth<900&&R[a.id].foot&&a.s.querySelector(R[a.id].foot);if(f){f.classList.add('wk-h');a.ft=f}}words(a);if(o){o.classList.add('out');setTimeout(()=>o.remove(),320)}}
+/* ---------- the 3D pictures, frame by frame ---------- */
+function player(a){const q=R[a.id].seq;if(!q)return;const m=SEQ[q.src],p=document.createElement('div');p.className='wk-p';const c=document.createElement('canvas');c.width=m.w;c.height=m.h;const box=e=>{e.className='wk-seq';e.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;return e};
+ const still=box(new Image());still.alt='';still.src=M+q.src+'-0.webp';box(c);p.append(still,c);if(q.gl||R[a.id].gl){const[x,y,r]=R[a.id].gl,g=document.createElement('div');g.className='wk-gl';g.style.cssText=`left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px`;p.append(g)}
+ a.pl=p;const im=new Image();im.src=M+q.src+'.webp';let bm=im;/* unpacked while it sleeps, so the tap starts without a hitch */const rd=im.decode().then(()=>window.createImageBitmap?createImageBitmap(im).then(b=>{bm=b},()=>{}):0).then(()=>1,()=>0),cx=c.getContext('2d');let last=-1;a.free=()=>{bm!==im&&bm.close&&bm.close()};
+ const show=f=>{if(f===last)return;last=f;cx.drawImage(bm,f%m.c*m.w,Math.floor(f/m.c)*m.h,m.w,m.h,0,0,m.w,m.h)};
+ a.play=()=>new Promise(ok=>{Promise.race([rd,new Promise(r=>setTimeout(()=>r(0),1500))]).then(y=>{if(!y||RM){still.style.opacity=0;setTimeout(ok,RM?250:500);return}
+  let t0=0;const tick=t=>{if(!t0)t0=t;const u=Math.min(1,(t-t0)/m.ms);show(Math.min(m.n-1,Math.floor(u*m.n)));if(still.isConnected&&last>=0)still.remove();if(u<1&&a===A)requestAnimationFrame(tick);else{c.style.opacity=0;ok()}};requestAnimationFrame(tick)})})}
+/* ---------- asleep, awake, done ---------- */
+function sleep(id){const s=$(id);if(!s)return;const bed=id==='feedfix'&&innerWidth>=900&&s.querySelector('.ch.c1 .kn>.wld-bed'),pic=bed||s.querySelector('.wld-hh>i'),h=s.querySelector(R[id].t);if(!pic||!h||!pic.clientWidth)return;const sec=bed?bed.parentNode:pic.parentNode.parentNode;
+ const a=A={id,s,sec,pic,bed:!!bed,h,k:''};a.o=document.createElement('div');a.o.className='wk wk-'+id;a.in=document.createElement('div');a.in.className='wk-in';const ft=document.createElement('div');ft.className='wk-foot';a.o.append(a.in,ft);a.rise=!bed&&(innerWidth<600?R[id].rise:innerWidth<900&&id==='onestep'?34:0)||0;if(a.rise){pic.style.transition='none';pic.style.transform=`translateY(${-a.rise}px)`}if(!bed)pic.parentNode.classList.add('wk-host');a.wc=bed?'#12131A':getComputedStyle(pic.parentNode).getPropertyValue('--hc').trim()||'#12131A';a.o.style.setProperty('--wc',a.wc);
+ if(getComputedStyle(sec).position==='static')sec.style.position='relative';if(getComputedStyle(pic).position==='static')pic.style.position='relative';player(a);pic.append(a.o);h.classList.add('wk-h');if(id==='onestep')$('osRung').classList.add('wk-wait');
+ if(!demo){S.o=[id,Date.now()];save()}
+ say(a,'a',{h:R[id].a},()=>wake(a));lay(a);
+ /* nothing shows until its pictures are here, so the open book never flashes before the closed one */
+ const im=[...a.o.querySelectorAll('img')];if(im.length){pic.style.opacity=0;Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(k=>setTimeout(k,1200))]).then(()=>{pic.style.opacity=''})}
+ a.ro=new ResizeObserver(()=>A===a&&lay(a));a.ro.observe(pic);a.ro.observe(h);
+ a.tap=e=>{if(A!==a)return;const x=e.target.closest('button,a,input,select,textarea,label,summary');if(x){if(!a.w||!a.w.contains(x))done(a);return}const q=pic.getBoundingClientRect(),y=e.clientY;if(y<q.top||y>q.bottom||(bed&&(e.clientX<q.left||e.clientX>q.right)))return;if(!a.on)wake(a)};
+ a.scr=()=>{if(A!==a||!pic.offsetHeight)return;const q=pic.getBoundingClientRect();if(q.bottom<innerHeight*.24||q.right<40||q.left>innerWidth-40)done(a)};
+ a.mv=e=>{const q=pic.getBoundingClientRect();s.style.cursor=A===a&&!a.on&&e.clientY>q.top&&e.clientY<q.bottom&&e.clientX>q.left&&e.clientX<q.right?'pointer':''};if(matchMedia('(hover:hover)').matches)s.addEventListener('mousemove',a.mv);
+ s.addEventListener('click',a.tap);addEventListener('scroll',a.scr,{passive:true,capture:true})}
+async function wake(a){if(a.on||A!==a)return;a.on=1;S[a.id]=1;S.at=Date.now();save();const r=R[a.id];a.w.classList.add('out');a.o.classList.add('on');
+ if(r.seq)await a.play();else await new Promise(k=>setTimeout(k,RM?300:r.dur));
+ if(A!==a)return;const E=window.happyEmber;E&&E.express&&!E.busy&&E.express('happy',1.8);
+ if(r.land){r.land();words0(a);setTimeout(()=>done(a),RM?600:2200);return}const g=r.gift();if(!g){done(a);return}say(a,'g',g,g.go&&(()=>{g.go();setTimeout(()=>done(a),500)}))}
+const words0=a=>{a.w.classList.add('out');a.h.classList.remove('wk-h');a.h.classList.add('wk-back');$('osRung').classList.remove('wk-wait')};
+const off=a=>{a.free&&setTimeout(a.free,1500);a.s.removeEventListener('click',a.tap);a.s.removeEventListener('mousemove',a.mv);a.s.style.cursor='';removeEventListener('scroll',a.scr,{capture:true})};
+const down=a=>{a.pic.style.opacity='';a.pic.style.transition=a.rise?'transform 1s cubic-bezier(.4,0,.2,1)':'';a.pic.style.transform='';a.pic.parentNode.classList.remove('wk-host');setTimeout(()=>{if(!A||A.pic!==a.pic)a.pic.style.transition=''},1100)};
+let kept=null;/* Today: the picture stays up, so the ball stays in view until you leave */
+function done(a){if(A!==a)return;A=null;if(a.id==='onestep'&&a.on&&a.rise)kept=a;else down(a);S[a.id]=1;if(!a.on)S.at=Date.now();save();a.ro.disconnect();off(a);a.w.classList.add('out');a.o.classList.add('end');a.h.classList.remove('wk-h');a.h.classList.add('wk-back');a.ft&&a.ft.classList.remove('wk-h');$('osRung')&&$('osRung').classList.remove('wk-wait');
+ setTimeout(()=>{a.w.remove();a.o.remove();a.h.classList.remove('wk-back')},900)}
+/* ---------- what is on the screen now? ---------- */
+let was='';
+function look(){const d=$('fvs'),H=window.happyHome;if((d&&d.open)||(H&&H.isOpen))return;const id=[...document.querySelectorAll('section[role=tabpanel]')].filter(s=>!s.hidden).map(s=>s.id)[0]||'';
+ if(id&&!PL[id]){PL[id]=1;if(!demo)put('happy.places',PL)}
+ if(A&&A.id!==id&&A.on)done(A);
+ if(kept&&id!=='onestep'){down(kept);kept=null}
+ if(id!==was){if(was&&direct)direct='';was=id}
+ if(A&&A.id!==id){/* left while asleep: it stays asleep for next time */const a=A;A=null;a.ro.disconnect();off(a);a.w.remove();a.o.remove();down(a);a.h.classList.remove('wk-h');$('osRung')&&$('osRung').classList.remove('wk-wait')}
+ if(!A&&IDS.includes(id)&&may(id))sleep(id)}
+const mo=new MutationObserver(look);document.querySelectorAll('section[role=tabpanel]').forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['hidden']}));$('ld')&&mo.observe($('ld'),{attributes:true,attributeFilter:['hidden','class']});
+addEventListener('resize',()=>{A&&lay(A)});addEventListener('load',()=>setTimeout(look,60));document.fonts&&document.fonts.ready.then(()=>A&&lay(A));look();
+window.happyWake={ids:IDS,get now(){return A&&A.id},wake:()=>A&&wake(A),look,forget(id){delete S[id];if(A)done(A);was=''},reset(){try{['happy.wake','happy.places'].forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+})();
+</script>
+<!-- WKE END -->
 </body>
 </html>
