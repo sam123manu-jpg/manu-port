@@ -6007,7 +6007,7 @@ var rowEl=document.createElement('button');rowEl.type='button';rowEl.className='
 var grid=document.getElementById('ldGrid');if(grid&&grid.parentNode)grid.parentNode.insertBefore(rowEl,grid.nextSibling);
 rowEl.addEventListener('click',open);
 function paintRow(){var n=items.length,st='';
- if(!n)st='<i class="h">'+HEART+'</i>';else for(var i=0;i<Math.min(3,n);i++)st+='<i style="background-image:'+esc(cssUrl(safeImg(items[i].img)))+'"></i>';
+ if(!n)st='<i class="h">'+HEART+'</i>';else for(var i=0;i<Math.min(3,n);i++)st+='<i style="background-image:'+esc(cssUrl(safeImg(items[i].img)))+wordCss(safeImg(items[i].img),items[i].kind)+'"></i>';
  rowEl.innerHTML='<span class="st">'+st+'</span><span class="tx"><b>Kept</b><span class="sub">'+(n?(n===1?'1 thing that made you smile':n+' things that made you smile'):'Tap the heart on any card to keep it here.')+'</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
  rowEl.setAttribute('aria-label','Kept: '+(n||'nothing yet'))}
 paintRow();
@@ -6027,8 +6027,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classLis
 var y0=null;sh.querySelector('.kep-pan').addEventListener('touchstart',function(e){var p=e.currentTarget;y0=p.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
 sh.querySelector('.kep-pan').addEventListener('touchend',function(e){if(y0!=null&&e.changedTouches[0].clientY-y0>90)close();y0=null},{passive:true});
 function wk(t){return Date.now()-t<7*864e5}
+function wordCss(u,k){return /^s\/img\//.test(u)?';background-size:100% auto;background-color:'+({joke:'#FE9EBA',smart:'#BFE2FE'}[k]||'#FFE169'):''}
 function itemHtml(it){var img=safeImg(it.img)||('s/img/'+it.slug+'.jpg');
- return '<div class="kep-it" data-slug="'+esc(it.slug)+'"><a href="s/'+encodeURIComponent(it.slug)+'/?kept=1"><span class="th" style="background-image:'+esc(cssUrl(img))+'"></span><span class="tx"><small>'+esc(KIND[it.kind]||'Kept')+'</small><b>'+esc(it.title)+'</b></span></a><button type="button" class="keep on" aria-pressed="true" aria-label="Remove from Kept">'+HEART+'</button></div>'}
+ return '<div class="kep-it" data-slug="'+esc(it.slug)+'"><a href="s/'+encodeURIComponent(it.slug)+'/?kept=1"><span class="th" style="background-image:'+esc(cssUrl(img))+wordCss(img,it.kind)+'"></span><span class="tx"><small>'+esc(KIND[it.kind]||'Kept')+'</small><b>'+esc(it.title)+'</b></span></a><button type="button" class="keep on" aria-pressed="true" aria-label="Remove from Kept">'+HEART+'</button></div>'}
 function renderList(){var L=document.getElementById('kepList'),n=items.length;
  document.getElementById('kepSub').textContent=n?(n===1?'1 thing that made you smile.':n+' things that made you smile.'):'';
  if(!n){L.innerHTML='<p class="kep-empty">Tap the heart on anything worth coming back to. It\u2019ll wait here.</p>';return}
@@ -7832,6 +7833,7 @@ html.emb-tab:not(.emb-hide) #t-kept::before{opacity:0!important}
 .emb-ptf{width:640px;height:170px;margin:-85px 0 0 -320px;transform-origin:50% 50%;background:radial-gradient(closest-side,rgba(255,196,104,.75),rgba(255,150,60,.3) 48%,transparent)}
 .emb-ptb{position:absolute;background:center/100% 100% no-repeat}
 .emb-ptp i{position:absolute;left:0;top:0;width:78px;height:92px;border:5px solid #FFF9EC;border-bottom-width:17px;border-radius:5px;background:#E8DCC8 center/cover;opacity:0;box-shadow:0 0 34px 6px rgba(255,176,88,.5),0 12px 24px -8px rgba(0,0,0,.5);will-change:transform}
+.emb-bp i.emw,.gr-p i.emw,.emb-ptp i.emw{container-type:inline-size;display:flex;align-items:center;justify-content:center;overflow:hidden}i.emw>b{font:800 12px/1.12 var(--ft),system-ui,sans-serif;letter-spacing:-.03em;color:#18181B;text-align:center;text-wrap:balance;padding:0 6cqw;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
 .emb-ptp i.yt{background-size:auto 136%}.gr-p i.yt{background-size:auto 136%}
 .emb-pt p{position:absolute;left:0;right:0;bottom:max(6.5vh,env(safe-area-inset-bottom));margin:0;text-align:center;font:700 40px/.98 var(--ft),system-ui,sans-serif;letter-spacing:-.04em;color:#FFF6E4;text-shadow:0 2px 22px rgba(4,14,34,.75);opacity:0;transform:translateY(14px) scale(.96)}
 .emb-pt.emb-tx p{opacity:1;transform:none;transition:opacity .5s,transform .7s cubic-bezier(.2,1.5,.4,1)}
@@ -7885,9 +7887,10 @@ html.emb-jam #embCv{z-index:4}
 @media(min-width:900px) and (max-height:800px){.emb-bg{min-height:140px;padding-top:12px;padding-bottom:12px}.emb-bp{width:94px;height:110px}.emb-bg p{font-size:20px}}
 .emb-bd{display:flex;gap:10px;justify-content:center;margin:6px 0 18px}
 .emb-bd select{appearance:none;-webkit-appearance:none;border:0;border-radius:16px;min-height:54px;padding:0 20px;background:#2A1D14;color:#F6EADB;font:600 18px/1 var(--ft),system-ui,sans-serif;text-align:center;cursor:pointer}
-#embBo{display:block;margin:0 auto;min-height:52px;padding:0 28px;font-size:17px}
+#embBo,#embFr{display:block;margin:0 auto;min-height:52px;padding:0 28px;font-size:17px}
 .gr-lk{display:flex;justify-content:center;gap:22px;margin-top:12px}.gr-lk .emh-sit{margin:0!important}
 .gr-sm{display:flex;justify-content:center;flex-wrap:wrap;gap:0 12px;margin-top:4px}.emb-sh.emh .gr-sm button{margin:0;min-height:44px;border:0;background:none;color:#A08B78;font:500 13.5px var(--ft),system-ui,sans-serif;text-decoration:underline;text-decoration-color:rgba(160,139,120,.5);text-underline-offset:4px;cursor:pointer;padding:0}
+@media(max-width:430px){.emb-sh.emh .gr-sm{gap:0 10px;margin-inline:-8px}.emb-sh.emh .gr-sm button{font-size:12.5px;letter-spacing:-.01em}}
 @media(prefers-reduced-motion:reduce){.emb-db,.emb-db i,.emb-dots i{animation:none}.emb-bp{transition:none}}
 </style>
 <canvas id="embCv" aria-hidden="true"></canvas>
@@ -8007,7 +8010,7 @@ function mealTick(now){const p=Math.max(0,Math.min(1,(now-meal.t0)/meal.d)),e=so
 function startDance(kind='small'){const big=/^small/.test(kind);dance={t0:performance.now(),kind};express(big?'joy':'happy',big?2.3:1.6);burst(big?12:5)}
 /* after the catch she goes back to where she lives */
 function done(ms){clearTimeout(feedHer.up);feedHer.up=setTimeout(()=>{if(meal||dance||party)return;if(peek&&peek.hold)return;if(peek&&!peek.out){peek.out=performance.now();TW={x0:E.x,y0:E.y,r0:E.r,t0:performance.now(),d:420,f:u=>u*u*(2.4*u-1.4)}}
-  feedHer.up=setTimeout(()=>{if(meal||dance||party)return;if(peek){peek=null;TW=null;const t=seatTarget();lastK=t.k;E.x=t.x;E.y=t.y;E.r=t.r}if(!sheetOn&&!breathing)D.classList.remove('emb-up')},440)},Math.max(ms,sayTill-performance.now()))}
+  feedHer.up=setTimeout(()=>{if(meal||dance||party)return;if(peek){peek=null;TW=null;const t=seatTarget();lastK=t.k;E.x=t.x;E.y=t.y;E.r=t.r}lower()},440)},Math.max(ms,sayTill-performance.now()))}
 /* the big moment: night falls over the meadow, she dances on the stone, and every like goes up as a light, the last ones as photos */
 const GL=document.createElement('canvas');GL.width=GL.height=64;{const c=GL.getContext('2d'),q=c.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,250,225,1)');q.addColorStop(.14,'rgba(255,214,140,.95)');q.addColorStop(.4,'rgba(255,160,70,.28)');q.addColorStop(1,'rgba(255,140,60,0)');c.fillStyle=q;c.fillRect(0,0,64,64)}
 const stage=()=>{const w=VW>VH,iw=w?1800:1200,ih=w?637:1100,s=w?[.7328,.757]:[.683,.780],gy=VH*s[1],k=Math.max(gy/(ih*s[1]),(VH-gy)/(ih*(1-s[1])),VW/2/(iw*s[0]),VW/2/(iw*(1-s[0])));
@@ -8017,9 +8020,9 @@ function startParty(){if(party||breathing||sheetOn||hidden)return;const now=perf
  PT.style.setProperty('--px',E.x+'px');PT.style.setProperty('--py',E.y+'px');PT.style.setProperty('--pr',Math.ceil(Math.hypot(Math.max(E.x,VW-E.x),Math.max(E.y,VH-E.y)))+'px');
  if(fox){G.R*=.84;G.sx=-side()*G.R*.3}party={t0:now,G,go:0,b:0,k:1};dance=null;express('happy',9);D.classList.add('emb-up');clearTimeout(feedHer.up);
  const n=Math.min(90,fed);lights=[];for(let i=0;i<n;i++){const a=(i*.7549+.31)%1,c=(i*.5698+.13)%1;lights.push({x0:VW/2+(a-.5)*G.R*2,x1:VW*(.04+.92*a),y1:VH*(.05+.5*c*c+.03*Math.sin(i)),d:2100+i/n*3600,s:.5+.6*((i*.77)%1),p:i})}
- const im=emhKept().slice(0,VW>VH?8:6).map(x=>x.img).filter(Boolean),box=PT.querySelector('.emb-ptp');box.innerHTML='';
+ const im=emhKept().slice(0,VW>VH?8:6).filter(x=>x.img),box=PT.querySelector('.emb-ptp');box.innerHTML='';
  const POS=VW>VH?[[.16,.2],[.84,.18],[.3,.38],[.7,.4],[.4,.13],[.6,.15],[.1,.5],[.9,.5]]:[[.2,.15],[.79,.13],[.5,.085],[.16,.36],[.85,.345],[.5,.27]];
- im.forEach((u,i)=>{const e=document.createElement('i');e.style.backgroundImage=`url("${String(u).replace(/["\\\n]/g,'')}")`;if(/ytimg/.test(u))e.className='yt';const[x,y]=POS[i],r=(i%2?1:-1)*(4+i*1.5);box.appendChild(e);
+ im.forEach((k,i)=>{box.insertAdjacentHTML('beforeend',printI(k));const e=box.lastElementChild;const[x,y]=POS[i],r=(i%2?1:-1)*(4+i*1.5);
   const a=`translate(${VW/2}px,${G.gy-G.R}px) translate(-50%,-50%) scale(.1) rotate(0deg)`,z=(dy,q)=>`translate(${x*VW}px,${y*VH+dy}px) translate(-50%,-50%) scale(1) rotate(${q}deg)`;
   e.animate([{transform:a,opacity:0},{opacity:1,offset:.12},{transform:z(0,r),opacity:1}],{duration:1900,delay:1900+i*430,easing:'cubic-bezier(.2,.75,.25,1)',fill:'both'});
   e.animate([{translate:'0 0'},{translate:'0 -9px'}],{duration:2300,delay:i*300,direction:'alternate',iterations:Infinity,easing:'ease-in-out'})})}
@@ -8054,7 +8057,7 @@ function drawSky(now,dt,P,f){const r=party.G.R,k=E.r*E.s/r,rk=r*k,x=E.x+P.x*rk,f
  g.globalAlpha=1;drawSparks(dt,f);g=G}
 
 /* ---------- LIVES (22 Dec, Manu picked these): she remembers what lifts you, joins in, lives in your time of day.
-   Everything she knows is on this device only and only ever about good things. "Forget about me" in her sheet clears it. ---------- */
+   Everything she knows is on this device only and only ever about good things. "Start fresh" in her sheet clears it. ---------- */
 const TK='happy.ember.taste',BK='happy.ember.bday',BR='happy.ember.brought';
 const pic={};function pr(n){let i=pic[n];if(!i){i=pic[n]=new Image();i.src=`img/ember/${n}.webp`}return i.complete&&i.naturalWidth?i:null}
 /* 1. what lifts you: small counts per topic, learned from hearts and music */
@@ -8123,16 +8126,19 @@ function drawBall(now,f){if(!ballAt||!f||party||meal&&!peek)return;const T=(now-
  const px=E.x+x*r,py=gy-R*.92+front*r*.24;g.globalAlpha=E.a*.3/(1+h);g.fillStyle='#1A1208';g.beginPath();g.ellipse(px,py+R*.93,R*.95,R*.24,0,0,7);g.fill();
  g.globalAlpha=E.a;g.save();g.translate(px,py-h*r);g.rotate(rot);g.drawImage(i,-R*1.15,-R*1.15,R*2.3,R*2.3);g.restore();g.globalAlpha=1}
 /* a heavy day: she comes up with one thing you loved. Never says how long it was, never sad things. */
+const PRC={joke:'#FE9EBA',smart:'#BFE2FE'};
+function printI(x){const u=String(x.img||'').replace(/["\\\n]/g,'');if(!/(^|\/)s\/img\//.test(u))return`<i${/ytimg/.test(u)?' class="yt"':''} style="background-image:url(&quot;${emhEsc(u)}&quot;)"></i>`;
+ const t=String(x.title||'').trim(),w=Math.max(1,...t.split(/\s+/).map(z=>z.length)),z=Math.max(8.5,Math.min(19,101/Math.sqrt(t.length||1),88/(.62*w)));return`<i class="emw" style="background:${PRC[x.kind]||'#FFE169'}"><b style="font-size:${z.toFixed(1)}cqw">${emhEsc(t)}</b></i>`}
 function whenWas(at){const n=new Date(),d=new Date(at),days=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5),M=d.toLocaleDateString('en-GB',{month:'long'});
  if(days<1)return'today';if(days<7)return'on '+d.toLocaleDateString('en-GB',{weekday:'long'});if(d.getFullYear()===n.getFullYear())return d.getMonth()===n.getMonth()?'this month':'in '+M;return d.getFullYear()===n.getFullYear()-1?`in ${M} last year`:`in ${M} ${d.getFullYear()}`}
 function pickLoved(){let K=emhKept().filter(x=>x&&x.img&&x.title);if(!K.length)return null;const old=K.filter(x=>Date.now()-(x.at||0)>864e5);if(old.length)K=old;const last=LS.get(BR,[])||[];const f=K.filter(x=>!last.includes(x.slug));if(f.length)K=f;
  const top=favs()[0],b=K.filter(x=>top&&topics(String(x.title),x.kind).includes(top));if(b.length)K=b;const x=K[Math.floor(Math.random()*K.length)];LS.set(BR,last.filter(s=>s!==x.slug).concat(x.slug).slice(-Math.max(1,Math.floor(emhKept().length/2))));return x}
-let BG=null;
+let BG=null;const lower=()=>{if(!breathing&&!sheetOn&&!BG&&!peek&&!meal&&!dance&&!party)D.classList.remove('emb-up')};
 function bringBack(){if(BG||hidden||party||breathing)return;const x=pickLoved(),J=emhJar().filter(l=>l.t),l=!x&&J.length?J[Math.floor(Math.random()*J.length)]:null;
  const d=BG=document.createElement('section');d.className='emb-bg';d.setAttribute('role','status');
- d.innerHTML=x?`<button type="button" class="emb-bp" aria-label="${emhEsc(x.title)}"><i${/ytimg/.test(x.img)?' class="yt"':''}></i></button><div><p>This made you smile ${whenWas(x.at||Date.now())}.</p><button type="button" class="emb-bs">See it again</button></div>`
+ d.innerHTML=x?`<button type="button" class="emb-bp" aria-label="${emhEsc(x.title)}">${printI(x)}</button><div><p>This made you smile ${whenWas(x.at||Date.now())}.</p><button type="button" class="emb-bs">See it again</button></div>`
   :l?`<div class="emb-bl">${emhEsc(l.t)}</div><div><p>You kept this ${whenWas(l.at||Date.now())}.</p><button type="button" class="emb-bs">Open the jar</button></div>`:`<div><p>I\u2019m here. Shall we breathe for a minute?</p><button type="button" class="emb-bs">Breathe with me</button></div>`;
- d.insertAdjacentHTML('beforeend','<button type="button" class="emb-bx" aria-label="Close">\u00d7</button>');if(x)d.querySelector('i').style.backgroundImage=`url("${String(x.img).replace(/["\\\n]/g,'')}")`;document.body.appendChild(d);
+ d.insertAdjacentHTML('beforeend','<button type="button" class="emb-bx" aria-label="Close">\u00d7</button>');document.body.appendChild(d);
  const go=()=>{bringEnd();if(x)setTimeout(()=>window.happyKeep&&(happyKeep.show?happyKeep.show(x.slug):happyKeep.open()),260);else if(l)setTimeout(()=>window.happyJar&&(happyJar.show||happyJar.open)(),260);else setTimeout(startBreath,420)};
  d.querySelectorAll('.emb-bs,.emb-bp').forEach(b=>b.onclick=go);d.querySelector('.emb-bx').onclick=()=>bringEnd();
  const r=lap()?34:27,b=()=>d.getBoundingClientRect();peek={x:0,y:0,r,out:0,hold:1};peek.x=b().left+parseFloat(getComputedStyle(d).paddingLeft)-r*(lap()?2:1.85);peek.y=VH-r*1.02-(lap()?18:12);
@@ -8153,7 +8159,8 @@ function knows(){const f=favs().slice(0,2).map(k=>LIKE[k]);return f.length?`You 
 function bdayView(){const b=LS.get(BK,null)||[0,0],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
  S.innerHTML=`<h2>When is your<br>birthday?</h2><p class="gr-sub">Only so I can wear my hat. It stays on this device.</p><div class="emb-bd"><select aria-label="Day" id="embBd"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option${b[1]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Month" id="embBm"><option value="">Month</option>${M.map((m,i)=>`<option value="${i+1}"${b[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><button type="button" class="emb-bs" id="embBo">Remember it</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">${b[0]?'Back':'Not now'}</button>`;bindCommon();
  $('embBo').onclick=()=>{const d=+$('embBd').value,m=+$('embBm').value;if(!d||!m){$(d?'embBm':'embBd').focus();return}const mx=new Date(2024,m,0).getDate();LS.set(BK,[m,Math.min(d,mx)]);bday=isBday();E.hop=9;express('happy',2);burst(10);closeSheet();toast(bday?'Happy birthday!':'I\u2019ll have my hat ready.')}}
-function forget(){taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('Forgotten. We start fresh.')}
+function forget(){taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('A fresh start. Show me what you like.')}
+function freshView(){S.innerHTML=`<h2>Start fresh?</h2><p class="gr-sub">I\u2019ll learn what you like${LS.get(BK,null)?' and your birthday':''} again. Everything you kept stays here.</p><button type="button" class="emb-bs" id="embFr">Start fresh</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Not now</button>`;bindCommon();$('embFr').onclick=forget}
 
 /* ---------- YOURS (22 Dec): what you like shapes her. Parts are made of her own fire, or are real things in the same look as her glasses.
    One part from what you like most, and a second from the next one, if it sits somewhere else on her. Her face and body never change.
@@ -8385,7 +8392,7 @@ HIT.addEventListener('contextmenu',e=>e.preventDefault());
 
 let braf,period=10.9,targetP=10.9,phase=0,lastB=0,breathEnd=0,taps=[];
 function startBreath(){$('embLong')?.remove();breathing=true;D.classList.add('emb-up');E.ts=1;E.breath=E.s;E.expr='sleep';exprEnd=0;$('embBr').classList.add('emb-on');period=targetP=10.9;phase=0;lastB=performance.now();breathEnd=lastB+60000;$('embBw').dataset.k='';sound(.32,2);bloop()}
-function stopBreath(){breathing=false;cancelAnimationFrame(braf);$('embBr').classList.remove('emb-on');E.breath=0;sound(0,2);express('happy',1.4);setTimeout(()=>{if(!breathing&&!sheetOn)D.classList.remove('emb-up')},900)}
+function stopBreath(){breathing=false;cancelAnimationFrame(braf);$('embBr').classList.remove('emb-on');E.breath=0;sound(0,2);express('happy',1.4);setTimeout(lower,900)}
 function bloop(){braf=requestAnimationFrame(bloop);const t=performance.now(),dt=(t-lastB)/1000;lastB=t;
  period+=(targetP-period)*(1-Math.exp(-dt/15));phase=(phase+dt/period)%1;const inh=.4;
  const k=phase<inh?.5-.5*Math.cos(Math.PI*phase/inh):.5+.5*Math.cos(Math.PI*(phase-inh)/(1-inh));
@@ -8440,7 +8447,7 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
  S.classList.add('gr');
  const KS=K.slice().sort((a,b)=>(b.at||0)-(a.at||0));
  S.innerHTML=`<h2>Your happy things</h2><p class="gr-sub">${KS.length?knows()||'I keep them safe.':'Tap a heart on anything. I\u2019ll catch it.'}</p>
- ${KS.length?`<div class="gr-st">${KS.slice(0,8).map((x,i)=>`<button type="button" class="gr-p" style="--r:${[-4,3,-2,4,-3,2,-4,3][i]}deg" aria-label="${emhEsc(x.title)}"><i${/ytimg/.test(x.img)?' class="yt"':''} style="background-image:url(&quot;${emhEsc(x.img)}&quot;)"></i></button>`).join('')}<button type="button" class="gr-all" data-d="all">See all</button></div>`:''}
+ ${KS.length?`<div class="gr-st">${KS.slice(0,8).map((x,i)=>`<button type="button" class="gr-p" style="--r:${[-4,3,-2,4,-3,2,-4,3][i]}deg" aria-label="${emhEsc(x.title)}">${printI(x)}</button>`).join('')}<button type="button" class="gr-all" data-d="all">See all</button></div>`:''}
  ${past?`<button type="button" class="emh-row" data-d="past"><div class="emh-art"><div class="emh-sl" style="top:22px;transform:rotate(-3deg)">For a day like this</div></div><div class="emh-tx"><b>A note from you</b><span>You wrote it for today</span></div></button>`:''}
  <div class="gr-two">
   <button type="button" class="emh-d gr-t" data-d="jar"><img src="img/worlds/jar2-s.webp" alt=""><span class="emh-cap"><b>Smile jar</b>${last?`<q>${emhEsc(last)}</q>`:'<small>One small good thing</small>'}</span></button>
@@ -8452,7 +8459,7 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
   <button type="button" class="emh-d gr-br" data-d="breath"><u></u><u></u><span class="emh-cap"><b>Breathe with me</b><small>One slow minute</small></span></button>
  </div>
  <div class="gr-lk"><button type="button" class="emh-sit" data-d="heavy">It\u2019s a heavy day</button><button type="button" class="emh-sit" data-d="sit">Just sit with me</button></div>
- <div class="gr-sm"><button type="button" class="emb-rest" id="embRest">Keep Ember small</button><button type="button" data-d="bday">Birthday</button><button type="button" data-d="forget">Forget about me</button></div>`;
+ <div class="gr-sm"><button type="button" class="emb-rest" id="embRest">Keep Ember small</button><button type="button" data-d="bday">Birthday</button><button type="button" data-d="fresh">Start fresh</button></div>`;
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
  on('lot',()=>{E.hop=8;express('happy',1.4);closeSheet();setTimeout(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
  on('story',()=>{closeSheet();const k=story();setTimeout(()=>window.happyReader?happyReader.open(k):toast('Stories live in Unwind, Read'),350)});
@@ -8462,7 +8469,7 @@ function askView(){const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),
  on('jar',()=>{closeSheet();setTimeout(()=>{if(!window.happyJar)return;if(J.length&&happyJar.show)happyJar.show();else happyJar.open()},350)});
  on('fru',()=>{closeSheet();setTimeout(()=>{const F=window.happyFromUs;if(!F)return;if(F.member)F.open();else F.start()},350)});
  on('all',()=>{closeSheet();setTimeout(()=>happyKeep.open(),350)});S.querySelectorAll('.gr-p').forEach(b=>b.onclick=()=>{closeSheet();setTimeout(()=>happyKeep.open(),350)});
- on('heavy',()=>{closeSheet();setTimeout(bringBack,420)});on('bday',()=>{E.hop=5;bdayView()});on('forget',forget);
+ on('heavy',()=>{closeSheet();setTimeout(bringBack,420)});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
  on('breath',()=>{closeSheet();setTimeout(startBreath,450)});
  on('sit',()=>{E.hop=9;E.flare=.8;express('happy',2.2);burst(10);
   S.innerHTML=`<h2>Then let\u2019s just<br>hang out.</h2><p class="emb-s emb-line emb-in">Stay as long as you like.</p><button type="button" class="emb-lnk" data-back="1" style="margin:8px auto 0">Back</button><button type="button" class="emb-rest" id="embRest">Keep Ember small</button>`;
@@ -8509,7 +8516,7 @@ function openSheet(){
  if(E.expr==='sleep'||E.expr==='sleepy')E.expr='open';
  if(!history.state||history.state.hx!=='emb')history.pushState({hx:'emb'},'',location.href);
  touched();lineT=performance.now();S.onpointerdown=touched;S.onkeydown=touched;stayTick();emhOpen()}
-function closeSheet(fromPop){if(!sheetOn)return;clearTimeout(stayT);stayOn=false;S.classList.remove('emb-stay');S.classList.remove('emb-on');SC.classList.remove('emb-on');sheetOn=false;emhDot();setTimeout(()=>{if(!breathing&&!sheetOn)D.classList.remove('emb-up')},500);
+function closeSheet(fromPop){if(!sheetOn)return;clearTimeout(stayT);stayOn=false;S.classList.remove('emb-stay');S.classList.remove('emb-on');SC.classList.remove('emb-on');sheetOn=false;emhDot();setTimeout(lower,500);
  if(!fromPop&&history.state&&history.state.hx==='emb')history.back()}
 addEventListener('popstate',()=>{if(sheetOn&&!(history.state&&history.state.hx==='emb'))closeSheet(true)});
 /* close only on a tap that starts on the scrim (not the click left over from the tap that opened the sheet) */
