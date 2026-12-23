@@ -29,19 +29,24 @@ for(const k of ['localStorage','sessionStorage'])try{window[k].length}catch(e){
   setItem(a,v){if(k==='localStorage'&&keep.test(a))throw new DOMException('El almacenamiento está bloqueado','QuotaExceededError');m.set(String(a),String(v))}};
  try{Object.defineProperty(window,k,{value:s,configurable:true})}catch(x){}}
 </script>
-<!-- LAN START: Happy in more languages (23 Dec 2026, Manu). English stands at /happy/, every other language is its own page (/happy/hi, /happy/es), made from this file by happy-web/extras/languages/make.py. This block picks the right page, draws the lanterns, and keeps the choice. A new language is one more line in L. Source: happy-web/extras/languages/lantern/ -->
-<link rel="alternate" hreflang="en" href="https://manupratap.com/happy/"><link rel="alternate" hreflang="hi" href="https://manupratap.com/happy/hi"><link rel="alternate" hreflang="es" href="https://manupratap.com/happy/es"><link rel="alternate" hreflang="x-default" href="https://manupratap.com/happy/">
+<!-- LAN START: Happy in more languages (23 Dec 2026, Manu). English stands at /happy/, every other language is its own page (/happy/hi, /happy/es, /happy/pt = Portugal, /happy/br = Brazil, /happy/de), made from this file by happy-web/extras/languages/make.py. This block picks the right page, draws the lanterns, and keeps the choice. A new language is one more line in L. Source: happy-web/extras/languages/lantern/ -->
+<link rel="alternate" hreflang="en" href="https://manupratap.com/happy/"><link rel="alternate" hreflang="hi" href="https://manupratap.com/happy/hi"><link rel="alternate" hreflang="es" href="https://manupratap.com/happy/es"><link rel="alternate" hreflang="pt-PT" href="https://manupratap.com/happy/pt"><link rel="alternate" hreflang="pt-BR" href="https://manupratap.com/happy/br"><link rel="alternate" hreflang="de" href="https://manupratap.com/happy/de"><link rel="alternate" hreflang="x-default" href="https://manupratap.com/happy/">
 <script id="lanJs">
 window.happyLang=(()=>{
-/* only finished languages: hello, its own name, "Choose your language", what Ember answers, her second line */
+/* only finished languages: hello, its own name, "Choose your language", what Ember answers, her second line, the country when a language stands here twice */
 const L={
  en:['Hello','English','Choose your language','Hello! I\u2019m Ember.','So nice to meet you.'],
  hi:['नमस्ते','हिन्दी','अपनी भाषा चुनो','नमस्ते! मैं एम्बर हूँ।','तुमसे मिलकर अच्छा लगा।'],
- es:['Hola','Español','Elige tu idioma','¡Hola! Soy Ember.','Qué alegría conocerte.']};
-const KEY='happy.lang',AUTO='happy.lang.auto',GO='happy.lang.go',R=document.documentElement,here=L[R.lang]?R.lang:'en',file=/\.html$/.test(location.pathname);
+ es:['Hola','Español','Elige tu idioma','¡Hola! Soy Ember.','Qué alegría conocerte.'],
+ pt:['Olá','Português','Escolhe a tua língua','Olá! Eu sou a Ember.','Que bom conhecer-te.','Portugal'],
+ br:['Oi','Português','Escolha o seu idioma','Oi! Eu sou a Ember.','Que bom conhecer você.','Brasil'],
+ de:['Hallo','Deutsch','Wähl deine Sprache','Hallo! Ich bin Ember.','Schön, dass du da bist.']};
+/* the two kinds of Portuguese: our short name and the real language code */
+const TAG={pt:'pt-PT',br:'pt-BR'},tag=l=>TAG[l]||l,code=t=>{const c=String(t).toLowerCase(),k=Object.keys(TAG).find(k=>TAG[k].toLowerCase()===c),b=c.split('-')[0];return k||(b!=='br'&&L[b]?b:'')};
+const KEY='happy.lang',AUTO='happy.lang.auto',GO='happy.lang.go',R=document.documentElement,here=code(R.lang)||'en',file=/\.html$/.test(location.pathname);
 const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},own=k=>L[k]?k:'';
 /* the language of the phone, if Happy speaks it */
-const phone=()=>{for(const x of navigator.languages||[navigator.language||'']){const c=String(x).toLowerCase(),b=c.split('-')[0];if(L[c])return c;if(L[b])return b}return''};
+const phone=()=>{for(const x of navigator.languages||[navigator.language||'']){const c=code(x);if(c)return c}return''};
 const url=l=>l==='en'?file?'index.html':'./':l+(file?'.html':'');
 const isNew=()=>!raw('ld-last')&&!/done/.test(raw('happy.fvs')||'')&&!raw('sb-wjkqnuhoptscpxlwirwf-auth-token');
 let came=null;try{came=JSON.parse(sessionStorage.getItem(GO));sessionStorage.removeItem(GO)}catch(e){}
@@ -54,18 +59,18 @@ if(came&&came.first){R.classList.add('lan-go');setTimeout(()=>R.classList.remove
 /* the page of another language, ready before we leave this one */
 const load=l=>fetch(url(l)).then(r=>r.ok?r.text().then(()=>true):false,()=>false);
 const go=(l,o,at)=>{put(KEY,l);try{sessionStorage.setItem(GO,JSON.stringify(o||{}))}catch(e){}location.replace(url(l)+(at===undefined?location.search+location.hash:at))};
-const lamp=l=>`<button type="button" class="lan-l" lang="${l}" data-l="${l}"><span><img src="img/welcome/lantern.webp" alt="" width="460" height="455"><b>${L[l][0]}</b><i>${L[l][1]}</i></span></button>`;
+const lamp=l=>`<button type="button" class="lan-l" lang="${tag(l)}" data-l="${l}"><span><img src="img/welcome/lantern.webp" alt="" width="460" height="455"><b>${L[l][0]}</b><i>${L[l][1]}${L[l][5]?'<br>'+L[l][5]:''}</i></span></button>`;
 /* Ember's settings: every language is a lantern, yours is lit */
 function view(S){S.innerHTML=`<h2>Idioma · Language</h2><p class="gr-sub" role="status" id="lanW">Happy habla ${Object.keys(L).length} idiomas.</p><div class="lan-g">${Object.keys(L).map(lamp).join('')}</div><button type="button" class="emb-lnk" data-back="1" style="margin:18px auto 0">Volver</button>`;
  const B=[...S.querySelectorAll('.lan-l')],lit=l=>B.forEach(b=>b.dataset.l===l?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));lit(here);let busy=false;
- B.forEach(b=>b.onclick=async()=>{const l=b.dataset.l,h=S.querySelector('h2');if(busy)return;if(l===here){put(KEY,l);return}busy=true;lit(l);h.lang=l;h.textContent=L[l][3].split('!')[0]+'!';S.querySelector('#lanW').textContent='\u00a0';
-  const ok=await Promise.all([load(l),new Promise(r=>setTimeout(r,900))]);if(ok[0]){go(l,{set:1},'#home');return}busy=false;if(!b.isConnected)return;lit(here);h.lang=here;h.textContent='Idioma · Language';S.querySelector('#lanW').textContent='Ahora mismo no llego hasta ahí. Prueba otra vez en un momento.'})}
+ B.forEach(b=>b.onclick=async()=>{const l=b.dataset.l,h=S.querySelector('h2');if(busy)return;if(l===here){put(KEY,l);return}busy=true;lit(l);h.lang=tag(l);h.textContent=L[l][3].split('!')[0]+'!';S.querySelector('#lanW').textContent='\u00a0';
+  const ok=await Promise.all([load(l),new Promise(r=>setTimeout(r,900))]);if(ok[0]){go(l,{set:1},'#home');return}busy=false;if(!b.isConnected)return;lit(here);h.lang=tag(here);h.textContent='Idioma · Language';S.querySelector('#lanW').textContent='Ahora mismo no llego hasta ahí. Prueba otra vez en un momento.'})}
 /* the choice goes along to your other phone */
 function join(rem,base){const m=own(raw(KEY));return m&&m!==base?m:own(rem)||m}
 function got(l){if(!own(l)||l===raw(KEY))return;put(KEY,l);if(l===here)return;/* you just signed in: change now, but never in the middle of something */
  let n=0,quiet=0;const t=setInterval(()=>{if(n++>120){clearInterval(t);return}quiet=document.hidden||(window.happyOver&&happyOver())||!(window.happyHome&&happyHome.isOpen)?0:quiet+1;if(quiet>5){clearInterval(t);go(l,{set:1},'#home')}},500)}
 addEventListener('load',()=>{if(came&&came.set)setTimeout(()=>window.happyEmber&&happyEmber.toast('Desde ahora hablo español.'),1600)});
-return{L,here,came,phone,load,go,lamp,view,join,got,get chosen(){return own(raw(KEY))},set:l=>put(KEY,l),name:L[here][1]}})();
+return{L,here,tag,came,phone,load,go,lamp,view,join,got,get chosen(){return own(raw(KEY))},set:l=>put(KEY,l),name:L[here][1]+(L[here][5]?' ('+L[here][5]+')':'')}})();
 </script>
 <style id="lanCss">
 @font-face{font-family:'Lan Deva';font-weight:400 800;font-display:swap;src:url(fonts/noto-deva.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC}
@@ -75,7 +80,7 @@ html.lan-go,html.lan-go body{background:#0A3D83}html.lan-go body>*:not(#fvs){vis
 .lan-l span::before{content:"";position:absolute;inset:-44%;background:radial-gradient(closest-side,rgba(255,178,84,.6),rgba(255,160,70,.23) 52%,rgba(255,150,60,0));pointer-events:none;transition:opacity .4s}
 .lan-l img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 .lan-l b,.lan-l i{position:relative;font-style:normal;white-space:nowrap}
-.lan-l b{font-weight:780;font-size:25cqw;line-height:1.14;letter-spacing:-.02em;margin-top:7%}.lan-l i{font-weight:650;font-size:max(13px,10.5cqw);line-height:1.3;color:#5A2A0A}
+.lan-l b{font-weight:780;font-size:25cqw;line-height:1.14;letter-spacing:-.02em;margin-top:7%}.lan-l i{font-weight:650;font-size:max(13px,10.5cqw);line-height:1.22;color:#5A2A0A;text-align:center}
 .lan-l:lang(hi) b,.lan-l:lang(hi) i{letter-spacing:0;line-height:1.35}
 /* first visit */
 #fv-lan{z-index:4;pointer-events:none}#fvs #fv-lan .lan-l{color:#3B1703;position:absolute;width:var(--lanw);margin:calc(var(--lanw)*-.495) 0 0 calc(var(--lanw)*-.5);pointer-events:auto;transition:transform 1s cubic-bezier(.3,0,.2,1),opacity .7s;animation:lan-in .9s var(--land,0s) cubic-bezier(.22,1,.36,1) backwards}
@@ -84,7 +89,7 @@ html.lan-go,html.lan-go body{background:#0A3D83}html.lan-go body>*:not(#fvs){vis
 #fv-lan .lan-l:active span::before{opacity:.5}#fvs #fv-lan .lan-l:focus-visible{outline-offset:6px;border-radius:26px}
 #fv-lan.away .lan-l{pointer-events:none}#fvs #fv-lan.away .lan-l:not(.my){transform:translateY(-34vh) scale(.72);opacity:0;transition:transform 2s cubic-bezier(.4,0,.7,1),opacity 1.5s .2s}
 #fv-lan .lan-l.my{pointer-events:none}#fv-lan .lan-l.up{opacity:0!important;transition:transform 2.8s cubic-bezier(.5,0,.7,.6),opacity 1.2s 1.4s!important}
-#fvs.lan-on #fv-say h1{font-size:clamp(30px,8vw,50px)}#fvs #fv-say:lang(hi) :is(h1,p){letter-spacing:0;line-height:1.32;font-family:'Schibsted Grotesk','Lan Deva',system-ui,sans-serif}#fvs.lan-on #fv-say p{font-family:'Schibsted Grotesk','Lan Deva',system-ui,sans-serif}
+#fv-say p.lan-f{opacity:0}#fvs.lan-on #fv-say p{transition:opacity .4s}#fvs.lan-on #fv-say h1{font-size:clamp(30px,8vw,50px)}#fvs #fv-say:lang(hi) :is(h1,p){letter-spacing:0;line-height:1.32;font-family:'Schibsted Grotesk','Lan Deva',system-ui,sans-serif}#fvs.lan-on #fv-say p{font-family:'Schibsted Grotesk','Lan Deva',system-ui,sans-serif}
 /* Ember's settings */
 .emb-sh.emh .gr-sm.tdy-set .lan-r{order:-2;position:relative;padding-right:76px}.emb-sh .lan-r .lan-m{position:absolute;right:14px;top:50%;width:46px;height:46px;margin-top:-23px;background:url(img/welcome/lantern.webp) center/contain no-repeat;display:grid;place-items:center;font:780 15px/1 'Schibsted Grotesk','Lan Deva',system-ui,sans-serif;letter-spacing:0;color:#3B1703}
 .emb-sh .lan-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;max-width:420px;margin:26px auto 0}
@@ -718,18 +723,23 @@ async function say(a,b='',lg){const s=$('say'),k=++say.k;s.classList.add('off');
 const jump=v=>{if(!RM){E.vh=v;E.hop=1}};
 /* ---- steps ---- */
 /*LAN*//* the lanterns: each says hello in one language. The biggest one is the language of the phone. Tap yours: it floats down, Ember wakes and answers in it */
-const lanBox=()=>{const B=[...$('lan').children],t=$('say').getBoundingClientRect().bottom+(H<520?6:22),b=seat.y-R0*(H<520?.4:1.5),h=b-t,row=W>H||W>800,w=Math.min(row?W*.2:W*.43,h*(row?.8:.56),216),P=row?[[.5,.56,1],[.265,.42,.8],[.735,.38,.8]]:[[.5,.74,1],[.235,.235,.76],[.765,.2,.76]];B.forEach((x,i)=>{const p=P[i]||P[0],q=w*p[2];x.style.cssText=`left:${p[0]*W}px;top:${t+Math.max(q/2,Math.min(h-q/2,p[1]*h))}px;--lanw:${q}px;--land:${.12+i*.12}s;--lans:${5.2+i*.7}s`})};
+/* places: x, y, size. An arch around the big one; where there is little room: two rows, or one, of the same size */
+const lanBox=()=>{const B=[...$('lan').children],n=B.length,t=$('say').getBoundingClientRect().bottom+(H<520?6:22),b=seat.y-R0*(H<520?.4:1.5),h=b-t,wide=W>H||W>800,one=wide&&h<190,low=!one&&h<270,z=wide?.86:.76;
+ const w=one?Math.min(W*.92/n,h*.96):low?Math.min(W*.31,h*.52,200):wide?Math.min(W*.17,h*.5,200):Math.min(W*.37,h*.42,190),P=one?B.map((x,i)=>[.5+(i-(n-1)/2)*.94/n,.5,1]):low?[[.5,.84,1],[.17,.16,1],[.5,.12,1],[.83,.16,1],[.17,.88,1],[.83,.88,1]]:wide?[[.5,.9,1],[.35,.2,z],[.5,.04,z],[.65,.2,z],[.27,.8,z],[.73,.8,z]]:[[.5,.84,1],[.19,.17,z],[.5,.08,z],[.81,.17,z],[.155,.64,z],[.845,.64,z]];
+ B.forEach((x,i)=>{const p=P[i]||P[0],q=w*p[2];x.style.cssText=`left:${p[0]*W}px;top:${t+Math.max(q/2,Math.min(h-q/2,p[1]*h))}px;--lanw:${q}px;--land:${.12+i*.1}s;--lans:${5.2+i*.6}s`})};
+/* the line under the title: "choose your language" in the other languages, one after the other */
+let lanT=0;function lanTurn(K){clearInterval(lanT);const m=gen,p=$('say').children[1];let i=0;lanT=setInterval(()=>{if(mode!=='lan'||m!==gen){clearInterval(lanT);p.classList.remove('lan-f');p.removeAttribute('aria-hidden');p.removeAttribute('lang');return}if(document.hidden)return;p.setAttribute('aria-hidden','true');p.classList.add('lan-f');setTimeout(()=>{if(mode!=='lan'||m!==gen)return;i=(i+1)%K.length;p.lang=LX.tag(K[i]);p.textContent=LX.L[K[i]][2];p.classList.remove('lan-f')},420)},2600)}
 function lamps(){mode='lan';D.classList.add('lan-on');const big=LX.phone()||LX.here,K=[big,...Object.keys(LX.L).filter(k=>k!==big)];$('lan').innerHTML=K.map(LX.lamp).join('');$('say').children[0].textContent=LX.L[LX.here][2];$('say').children[1].textContent='\u00a0';lanBox();
- say(LX.L[LX.here][2],o.k==='in'?'Ya estás dentro. Ember te enseñará todo.':K.filter(k=>k!==LX.here).map(k=>LX.L[k][2]).join(' \u00b7 '));$('lan').onclick=e=>{const b=e.target.closest('.lan-l');if(b&&mode==='lan')tapLamp(b)}}
+ const T=K.filter(k=>LX.L[k][2]!==LX.L[LX.here][2]);say(LX.L[LX.here][2],o.k==='in'?'Ya estás dentro. Ember te enseñará todo.':LX.L[T[0]][2]);if(o.k!=='in')lanTurn(T);$('lan').onclick=e=>{const b=e.target.closest('.lan-l');if(b&&mode==='lan')tapLamp(b)}}
 const lanSeat=b=>{const w=b.offsetWidth,q=R0*2.7;b.classList.add('my');b.style.transform=`translate(${Math.min(W-q*.6,seat.x+R0*2.75)-parseFloat(b.style.left)}px,${seat.y-R0*.42-parseFloat(b.style.top)}px) scale(${q/w})`};
 const lanUp=b=>{b.classList.add('up');b.style.transform+=` translateY(${-H*1.5}px)`;setTimeout(()=>{$('lan').innerHTML='';D.classList.remove('lan-on')},2900)};
 const awake=()=>{E.expr='happy';E.ts=1;E.tg=.75;D.classList.remove('acc-met');$('skip').textContent='Saltar'};
 async function tapLamp(b){const l=b.dataset.l,same=l===LX.here,m=gen;mode=same?'busy':'away';const ready=same?1:LX.load(l);if(same)LX.set(l);else $('skip').style.visibility=$('met').style.visibility='hidden';lanSeat(b);$('lan').classList.add('away');$('say').classList.add('off');await wait(RM?60:880);if(m!==gen)return;
- awake();jump(330);burst(E.x,E.y-20,26);say(LX.L[l][3],LX.L[l][4],l);await wait(2300);if(m!==gen)return;if(same){lanUp(b);E.expr='open';hunt();return}
+ awake();jump(330);burst(E.x,E.y-20,26);say(LX.L[l][3],LX.L[l][4],LX.tag(l));await wait(2300);if(m!==gen)return;if(same){lanUp(b);E.expr='open';hunt();return}
  if(await Promise.race([ready,wait(15e3)])){LX.go(l,{first:1,k:o.k||''});return}
  $('skip').style.visibility=$('met').style.visibility='';$('lan').classList.remove('away');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();await wait(900);say(LX.L[LX.here][2],'Esa no está a mi alcance ahora mismo. Prueba otra vez en un momento.')}
 /* the same evening, on the page of the new language */
-async function lanCame(){const l=LX.here,m=gen;mode='busy';D.classList.add('lan-on');awake();E.s=1;E.glow=.75;const s=$('say');s.lang=l;s.children[0].textContent=LX.L[l][3];s.children[1].textContent=LX.L[l][4];$('lan').innerHTML=LX.lamp(l);const b=$('lan').firstChild;b.style.cssText=`left:${W/2}px;top:${H/2}px;--lanw:${Math.min(W*.43,216)}px;transition:none;animation:none`;lanSeat(b);b.offsetWidth;b.style.transition='';await wait(1300);if(m!==gen)return;lanUp(b);E.expr='open';hunt()}
+async function lanCame(){const l=LX.here,m=gen;mode='busy';D.classList.add('lan-on');awake();E.s=1;E.glow=.75;const s=$('say');s.lang=LX.tag(l);s.children[0].textContent=LX.L[l][3];s.children[1].textContent=LX.L[l][4];$('lan').innerHTML=LX.lamp(l);const b=$('lan').firstChild;b.style.cssText=`left:${W/2}px;top:${H/2}px;--lanw:${Math.min(W*.43,216)}px;transition:none;animation:none`;lanSeat(b);b.offsetWidth;b.style.transition='';await wait(1300);if(m!==gen)return;lanUp(b);E.expr='open';hunt()}
 function wake(){mode='hunt';holding=false;/*ACC*/D.classList.remove('acc-met');E.expr='happy';E.ts=1;E.tg=.75;jump(330);burst(E.x,E.y-20,26);setTimeout(()=>{if(E.expr==='happy')E.expr='open'},1500);$('lights').classList.remove('fv-hide');$('skip').textContent='Saltar';hunt()}
 let got=0,liked=false;const keepRaven=()=>{if(!liked)return;liked=false;const K=window.happyKeep,S=window.happySlugOf;if(!K||!S)return;for(const c of document.querySelectorAll('#news .r[data-i]')){const f=S(+c.dataset.i);if(f&&f.slug==='clip-raven-copies-moms-voice'){const b=c.querySelector('[data-keep]');if(b&&!K.has(f.slug))K.tap(b);return}}};const hunt=()=>{mode='hunt';$('lights').classList.remove('fv-hide');say(['Tres luces están esperando.','Dos más.','Una última luz.'][got],got?'':'Toca una. Ember irá hasta allí.')};
 async function grab(i){if(mode!=='hunt')return;mode='busy';drag=null;const b=D.querySelectorAll('.fv-lt')[i],r=b.getBoundingClientRect();E.tx=r.left+r.width/2;E.ty=r.top+r.height/2;const m=gen;await wait(RM?50:420);if(m!==gen)return;
@@ -7322,7 +7332,7 @@ const A=[
  ['add','Sumar a alguien a tu círculo',()=>F().member?'Recibe un enlace tuyo':'Primero crea tu círculo','add invite people person friend mum mom dad sister brother girlfriend boyfriend partner family member circle join link anadir agregar invitar gente persona amigo amiga mama papa hermana hermano novia novio pareja familia miembro circulo unirse enlace','+',()=>F().member?F().invite():F().start()],
  ['write','Escribir una nota a tu círculo',()=>'Una línea, foto, voz o video','write send note message photo voice video circle people friend birthday escribir enviar mandar nota mensaje foto voz video gente amigo amiga cumpleanos','fnd-r-cir',()=>F().compose(),()=>F().member],
  /*LOK*/['look','El look de Ember',()=>'Elige uno, o solo ella','look looks change dress outfit style shape wave fox leaves curl headphones flame ember back aspecto cambiar vestir ropa estilo forma ola zorro hojas rizos auriculares llama','fnd-ember',()=>E().openSheet(E().lookView)],
- /*LAN*/['lang','Cambiar el idioma',()=>'Happy, en tus propias palabras','language languages translate translation english hindi spanish bhasha espa\u00f1ol idioma lengua ingl\u00e9s \u092d\u093e\u0937\u093e \u0939\u093f\u0928\u094d\u0926\u0940 \u0939\u093f\u0902\u0926\u0940 \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940','fnd-r-lang',()=>E().openSheet(E().langView)],
+ /*LAN*/['lang','Cambiar el idioma',()=>'Happy, en tus propias palabras','language languages translate translation english hindi spanish portuguese german bhasha espa\u00f1ol idioma lengua ingl\u00e9s lingua portugues brasil deutsch sprache \u092d\u093e\u0937\u093e \u0939\u093f\u0928\u094d\u0926\u0940 \u0939\u093f\u0902\u0926\u0940 \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940','fnd-r-lang',()=>E().openSheet(E().langView)],
  ['music','Cambiar la música',()=>'Sonido de toda la app','music sound song mute volume quiet vibe off musica sonido cancion silenciar volumen silencio apagar','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Lluvia, ventilador o arroyo',()=>'Un sonido constante, también mientras lees','rain noise fan stream steady white background sound concentrate focus quiet window tent water lluvia ruido ventilador arroyo rio blanco fondo sonido concentrar concentracion tranquilo ventana agua','fnd-r-music',()=>happyRdSound.openSheet()],
  ['me','Tu cuenta',()=>'Iniciar sesión, cerrar sesión, otro teléfono','account sign in login log out password email phone new delete profile name cuenta entrar iniciar sesion salir cerrar contrasena correo telefono nuevo borrar eliminar perfil nombre','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}]
@@ -11611,7 +11621,7 @@ const SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16
 const BASE=location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'https://manupratap.com/happy/';
 const books=()=>(window.happyBooks&&happyBooks.list)||[];
 const films=()=>(window.happyWatch&&happyWatch.list)||[];
-/*LRN*/const LK=k=>BASE+'s/learn-'+k+'/',gift=k=>window.happyLearn&&happyLearn.gift&&happyLearn.gift(k);
+/*LRN*/const LK=k=>BASE.replace(/[a-z]{2}$/,'')+'s/learn-'+k+'/',gift=k=>window.happyLearn&&happyLearn.gift&&happyLearn.gift(k);
 const linkOf=x=>x.type==='lesson'?LK(x.k):x.type==='book'?BASE+'?read='+encodeURIComponent(x.k):'https://www.youtube.com/watch?v='+encodeURIComponent(x.yt);
 function parse(u){try{const url=new URL(u);/*LRN*/const lk=/\/happy\/s\/learn-([a-z-]+)\/?$/.exec(url.pathname);if(lk&&(url.hostname==='manupratap.com'||url.hostname===location.hostname)){const g=gift(lk[1]);return g?{type:'lesson',k:g.k,g}:null}const r=url.searchParams.get('read');if(r&&(/\/happy\/?$/.test(url.pathname.replace(/index\.html$/,''))||url.hostname==='localhost'||url.hostname===location.hostname)){const b=books().find(x=>x.k===r);return b?{type:'book',k:b.k,b}:null}
  if(/(^|\.)youtube\.com$/.test(url.hostname)){const v=url.searchParams.get('v'),f=films().find(x=>x.yt===v);return f?{type:'film',yt:v,f}:null}}catch(e){}return null}

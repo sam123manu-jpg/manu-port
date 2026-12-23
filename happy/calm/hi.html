@@ -519,7 +519,7 @@ function release(){
  blooms.filter(b=>!b.on).sort((a,b)=>Math.abs(a.wx-ISL)-Math.abs(b.wx-ISL)).forEach((b,i)=>after(.7+i*.28,()=>{b.on=true;addRipple(b.wx,b.y,.6);bell(note(5+i,5),.05,3,clamp((b.wx-ISL)*3,-.8,.8))}));
  after(1.2,()=>say(L1.r1,2600));after(2.2,()=>visit(0));rareStart('meteors');
  after(4.4,()=>say(L1.r2,3600));
- after(9,()=>{if(LG.round>=2){others();return}say('मन में कुछ और भी है?',3600);after(2.2,()=>choose(['हाँ, कुछ और भी','नहीं, अब हल्का लग रहा है'],a=>{if(a[0]==='y'){LG.round++;S.sub='ask';say('और क्या?',1e6);after(1.4,()=>feelings())}else others()},'row'))});
+ after(9,()=>{if(LG.round>=2){others();return}say('मन में कुछ और भी है?',3600);after(2.2,()=>choose(['हाँ, कुछ और भी','नहीं, अब हल्का लग रहा है'],a=>{if(!/^(no|não|nein|नहीं)/.test(a)){LG.round++;S.sub='ask';say('और क्या?',1e6);after(1.4,()=>feelings())}else others()},'row'))});
 }
 function others(){
  S.sub='done';
