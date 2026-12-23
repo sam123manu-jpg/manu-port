@@ -216,7 +216,7 @@ em{font-style:normal;font-weight:inherit}
 @keyframes br{0%,100%{transform:scale(.7)}40%{transform:scale(1)}}
 .bw{position:absolute;inset:0;display:grid;place-items:center;font:var(--dw) clamp(28px,8cqw,40px) var(--fd),sans-serif;font-stretch:var(--ds);letter-spacing:var(--tr);text-shadow:var(--tsh)}
 .bw span{grid-area:1/1;animation:bi 10s ease-in-out infinite}
-.bw span+span{animation-name:bo}
+html .bw span:where(:not(:first-child)){animation-name:bo}
 @keyframes bi{0%,36%{opacity:1}42%,96%{opacity:0}100%{opacity:1}}
 @keyframes bo{0%,36%{opacity:0}42%,94%{opacity:1}100%{opacity:0}}
 
@@ -365,7 +365,7 @@ input{flex:1 1 160px;font:inherit;font-size:16px;padding:14px 20px;border-radius
 .moodres{min-height:1.5em;font-weight:600;color:var(--fg)!important}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:20;background:var(--fg);color:var(--inv);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;transition:opacity .4s,transform .4s;pointer-events:none;box-shadow:0 20px 40px -16px rgba(0,0,0,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.pop{opacity:1!important}.dr{stroke-dashoffset:0!important}.typ,.grow{transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}.wd,.up,.kw{opacity:1!important}.vis,.pan,.stack{transform:none!important;opacity:1!important}.kw{transform:translateY(-50%)!important}.st{transform:translateY(calc(var(--v)*-1em))!important}.orb2{transform:scale(.9)}.bw span+span{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop{opacity:1!important}.dr{stroke-dashoffset:0!important}.typ,.grow{transform:none!important}*,*::before,*::after{animation:none!important;transition:none!important}.wd,.up,.kw{opacity:1!important}.vis,.pan,.stack{transform:none!important;opacity:1!important}.kw{transform:translateY(-50%)!important}.st{transform:translateY(calc(var(--v)*-1em))!important}.orb2{transform:scale(.9)}html .bw span:where(:not(:first-child)){opacity:0}}
 
 /* VIS3 START: joyful colours, bigger photos, golden card, mood tint (18 Dec 2026) */
 :root{--ink:#18181B;--mari:#FFB703;--coral:#FF5D8F;--teal:#2EC4B6}
@@ -851,7 +851,7 @@ html.hd-slow .top{color:#111312;--fg:#111312;--fg2:rgba(17,19,18,.72);--tsh:none
 .lb-end h2{font-size:clamp(44px,7vw,104px);max-width:13ch}
 .lb-endb{display:flex;flex-wrap:wrap;gap:12px}
 .lb-endb button{border:0;border-radius:14px;min-height:56px;padding:0 22px;font-weight:700;font-size:17px;cursor:pointer;background:var(--ink);color:var(--paper)}
-.lb-endb button+button{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+html .lb-endb button:where(:not(:first-child)){background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 @media(max-width:760px){
  .lb-tiles{grid-template-columns:1fr}
  .lb-gcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lb-g{min-height:280px;padding:16px}.lb-g h3{font-size:19px}.lb-g p{font-size:14px}
@@ -979,7 +979,7 @@ html.ld-open .sp-row,html.fl-open .sp-row{opacity:0;pointer-events:none}
 /* room for the row in spaces with sections */
 html.sp-row-on #onestep{padding-top:136px}
 html.sp-row-on #simple .m2{margin-top:30px}
-html.sp-row-on #feedfix>*:first-child{scroll-margin-top:120px}
+html.sp-row-on #feedfix>:where(#ffNav):first-child{scroll-margin-top:120px}
 /* section change: short slide in the direction you went */
 @media(prefers-reduced-motion:no-preference){
 .sp-in-r{animation:spInR .34s cubic-bezier(.2,.8,.2,1)}
@@ -2916,7 +2916,7 @@ function polarity(d){
  const pan=mx(mx([12,14,22,.66],[52,28,26,.82],w),[255,253,249,.94],k);
  const fg=mx([246,243,238],[20,22,29],k),inv=mx([20,22,29],[250,247,242],k);
  const R=document.documentElement.style,c=a=>a.slice(0,3).map(Math.round).join(',');
- R.setProperty('--pan',`rgba(${c(pan)},${pan[3].toFixed(3)})`);
+ /*LGT: <html> only hears of a colour that is new*/{const P=polarity.p||(polarity.p={}),v=`rgba(${c(pan)},${pan[3].toFixed(3)})`;if(P.v!==v){P.v=v;R.setProperty('--pan',v)}if(P.k===k)return;P.k=k}
  R.setProperty('--fg',`rgb(${c(fg)})`);R.setProperty('--fg2',`rgba(${c(fg)},${(.78-.04*k).toFixed(3)})`);
  R.setProperty('--inv',`rgb(${c(inv)})`);
  R.setProperty('--tsh',`0 2px 24px rgba(0,0,0,${(.35*(1-k)).toFixed(3)})`);
@@ -4257,7 +4257,7 @@ let wrap=null,isOpen=false,prevHash='';
 function open(o){
  if(isOpen)return;isOpen=true;
  wrap=document.createElement('div');wrap.className='fl-wrap';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','First Light, a calm game');
- const f=document.createElement('iframe');f.src='calm/'+(o&&o.worry?'?worry='+encodeURIComponent(o.worry):o&&o.breathe?'?breathe=5':'');f.title='First Light';f.allow='microphone; autoplay';
+ const f=document.createElement('iframe');f.src='calm/'+(o&&o.worry?'?worry='+encodeURIComponent(o.worry):o&&o.breathe?'?breathe=5':'');f.setAttribute('aria-label','First Light');/*LGT*/f.allow='microphone; autoplay';
  wrap.appendChild(f);document.body.appendChild(wrap);
  document.documentElement.classList.add('fl-open','mob-hide-bar');
  dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}));
@@ -4773,8 +4773,8 @@ function hdr(){
  hbg();clearTimeout(hT);hT=setTimeout(hbg,520);
 }
 let hT=0;
-function hbg(){const tc=getComputedStyle(document.querySelector('.top')).color;
- R.style.setProperty('--uix-hbg',lum(tc)>.6?'rgba(14,15,22,.9)':'rgba(252,250,245,.93)')}
+/*LGT: on the bar itself, and only when it changes*/function hbg(){const tp=document.querySelector('.top'),v=lum(getComputedStyle(tp).color)>.6?'rgba(14,15,22,.9)':'rgba(252,250,245,.93)';
+ if(hbg.v!==v){hbg.v=v;tp.style.setProperty('--uix-hbg',v)}}
 document.querySelector('.top')?.addEventListener('transitionend',e=>{if(e.propertyName==='color')hbg()});
 new MutationObserver(()=>{clearTimeout(hT);hT=setTimeout(hbg,520)}).observe(R,{attributes:true,attributeFilter:['class']});
 let lastY=0,lastEl=null;
@@ -5173,7 +5173,7 @@ html.ld-open .tabs{--mb-bg:#FFFCF6!important;--mb-ic:rgba(24,24,27,.5)!important
 .fl-btn.m{gap:0!important;padding:0 16px!important;justify-content:center}
 .fl-btn.m i{flex:none}
 .fl-btn.m span{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .55s cubic-bezier(.22,1,.36,1),opacity .3s,margin .55s cubic-bezier(.22,1,.36,1)}
-html.phn-flx .fl-btn.m span{max-width:130px;opacity:1;margin-left:8px}
+html .fl-btn.m.phn-flx span{max-width:130px;opacity:1;margin-left:8px}
 
 /* both pills step aside while you scroll, and come back softly once you stop */
 html.phn-mov .fl-btn.m,html.phn-mov .snd-mp{opacity:0!important;transform:translateY(14px)!important;pointer-events:none!important}
@@ -5189,7 +5189,7 @@ html.uix-pills-off:not(.phn-mov) .fl-btn.m,html.uix-pills-off:not(.phn-mov) .snd
 /* bottom bar labels never touch on small phones */
 .tabs button .sm{text-overflow:clip}
 }
-@media (max-width:600px){html.ld-open .prog,body:has(#t-news[aria-selected=false]) .prog{opacity:0!important}}
+@media (max-width:600px){html.ld-open .prog,#prog.lgt-off.lgt-off:not(#lgt){opacity:0!important}}
 @media (max-width:600px) and (max-height:700px){.r.intro h1{font-size:min(13vw,50px)!important}.r.intro .stack>p.up{font-size:16px!important}}
 @media (max-width:600px) and (max-height:620px){.r.intro .hint,.r.intro .small{display:none}}
 @media (max-width:359px){.ld-doors{gap:12px!important;flex-wrap:nowrap!important}.ld-doors button{font-size:18px!important}}
@@ -5208,6 +5208,8 @@ html.phn-lyr .r.intro .hint,html.phn-lyr .r.intro .small{display:none!important}
 
 /* iOS 26 Safari colours the strip under its floating bar from what touches the page edge
    (full-width fixed elements, else the html background). Keep both solid and matched to the screen. */
+/*LGT: --phn-bg is not handed down any more. PHN writes it on the three boxes that use it: <html>, <body>, #phnFloor. On <html> alone, every change of colour restyled every element of the page */
+@property --phn-bg{syntax:'*';inherits:false}
 html{background-color:var(--phn-bg,#0b0d14)}
 html.fl-open{--phn-bg:#060814}
 @media (max-width:600px){
@@ -5326,7 +5328,7 @@ html.mb-day .sp-row button[aria-current=true]{background:#18181B;color:#FFF8EE}
 .top>:not(.tabs),.sclk{transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .25s}
 html.phn-sp-hide .top{background-color:transparent!important}
 html.phn-sp-hide .top::before{opacity:0!important}
-html.phn-sp-hide .top>:not(.tabs),html.phn-sp-hide .sclk{transform:translateY(-130%);opacity:0;pointer-events:none}
+html.phn-sp-hide .top>:where(.logo,.fl-btn,.fnd-gl,#embGd):not(.tabs),html.phn-sp-hide .sclk{transform:translateY(-130%);opacity:0;pointer-events:none}
 html.phn-sp-hide .sp-row{transform:translate(-50%,-220%)!important}
 html.phn-sp-hide.sp-row-on body #feedfix .ffnav{top:calc(var(--mb-st,0px) + 4px)!important}
 /* each screen's own top fade: no taller than the header, and gone while the header is away */
@@ -5471,7 +5473,7 @@ let t=0;
 document.addEventListener('scroll',()=>{if(!mq.matches)return;R.classList.add('phn-mov');clearTimeout(t);t=setTimeout(()=>R.classList.remove('phn-mov'),450)},{capture:true,passive:true});
 /* "Overwhelmed?" word shows for 2.6s when a screen opens, then folds to the orb */
 let f=0;
-const flash=()=>{if(!mq.matches)return;R.classList.add('phn-flx');clearTimeout(f);f=setTimeout(()=>R.classList.remove('phn-flx'),2600)};
+/*LGT: on the button itself, not on <html>*/const flash=()=>{if(!mq.matches)return;const b=document.querySelector('.fl-btn.m');if(!b)return;b.classList.add('phn-flx');clearTimeout(f);f=setTimeout(()=>b.classList.remove('phn-flx'),2600)};
 document.addEventListener('click',e=>{if(e.target.closest('.tabs [role=tab],.sp-row button,#ld [data-go]'))setTimeout(flash,350)},true);
 addEventListener('hashchange',()=>setTimeout(flash,350));
 setTimeout(flash,900);
@@ -5492,7 +5494,7 @@ document.querySelectorAll('.tabs button').forEach(b=>{if(b.querySelector('.sm'))
 /* colour under Safari's bottom bar = colour at the bottom edge of the screen */
 const fl=document.createElement('div');fl.id='phnFloor';fl.setAttribute('aria-hidden','true');document.body.appendChild(fl);
 const solid=c=>{const m=c.match(/[\d.]+/g);return m&&(m.length<4||+m[3]>=.9)};
-let lastBg='',bq=0,glBg='';
+let lastBg='',bq=0,glBg='';/*LGT*/const setBg=c=>{for(const e of[R,document.body,fl])e.style.setProperty('--phn-bg',c)};
 /*BAR*/const tp=document.createElement('div');tp.id='phnTop';tp.hidden=true;tp.setAttribute('aria-hidden','true');document.body.appendChild(tp);
 const bc=document.createElement('canvas');bc.width=bc.height=1;const bx=bc.getContext('2d',{willReadFrequently:true});
 /* paint the colours over each other, the lowest first; one solid colour comes out */
@@ -5516,14 +5518,14 @@ function picTop(){
  return pics[u]||/*MOT: until the picture is read, its own colour*/i.closest('.wld-hh').style.getPropertyValue('--hc').trim()}
 let pageBg='',over=null;
 function topBar(t,c){const on=!!t&&mix(t)!==mix(c);if(on&&tp.__t!==t){tp.__t=t;tp.style.backgroundColor=t}tp.classList.toggle('over',!!over);tp.classList.toggle('on',on);{const h=!on||!R.classList.contains('phn-doc');if(tp.hidden!==h)tp.hidden=h}/*STD*/}
-/*MOT*/let held='',ht=0;const put=c=>{if(c!==lastBg){lastBg=c;R.style.setProperty('--phn-bg',c)}};window.happyBars={hold(c){held=c;clearTimeout(ht);ht=setTimeout(happyBars.free,1500);topBar('',c);put(c)},free(){if(!held)return;held='';clearTimeout(ht);floor()}};
+/*MOT*/let held='',ht=0;const put=c=>{if(c!==lastBg){lastBg=c;setBg(c)}};window.happyBars={hold(c){held=c;clearTimeout(ht);ht=setTimeout(happyBars.free,1500);topBar('',c);put(c)},free(){if(!held)return;held='';clearTimeout(ht);floor()}};
 function floor(){
  bq=0;/*MOT*/if(held)return;let c;
  const hit=document.elementFromPoint(3,innerHeight-3);over=R.classList.contains('fl-open')?null:cover(hit);
  if(over){
   const b=pageBg||(R.classList.contains('mb-day')?'#FCFAF5':'#11131D'),g=n=>getComputedStyle(hit).getPropertyValue(n).trim(),k=g('--bar');
   c=k||mix(b,...veil(over,3,innerHeight-3));topBar(k?g('--bar-t')||k:mix(picTop()||b,...veil(over,3,2)),c);
-  if(c!==lastBg){lastBg=c;R.style.setProperty('--phn-bg',c)}return}
+  if(c!==lastBg){lastBg=c;setBg(c)}return}
  if(R.classList.contains('fl-open'))c='#060814';
  else if(R.classList.contains('phn-feed')&&glBg)c=glBg;
  else{
@@ -5533,7 +5535,7 @@ function floor(){
   if(!c)c=(/*MOT*/R.classList.contains('phn-feed')&&!R.classList.contains('ld-open')&&window.happyFeed?happyFeed.day>.72:R.classList.contains('mb-day')||R.classList.contains('ld-open'))?'#FCFAF5':'#11131D';
  }
  /*BAR*/pageBg=c;topBar(R.classList.contains('fl-open')?'':picTop(),c);
- if(c!==lastBg){lastBg=c;R.style.setProperty('--phn-bg',c)}
+ if(c!==lastBg){lastBg=c;setBg(c)}
 }
 const fq=()=>{if(!bq)bq=requestAnimationFrame(floor)};
 document.addEventListener('scroll',fq,{capture:true,passive:true});
@@ -5572,7 +5574,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
     if(!mv()){let n=0;const t=setInterval(()=>{if(mv()||++n>40)clearInterval(t)},250)}}}
   /*BAR2*/{const k=document.querySelector('.lb-hero>.lb-stick');if(k){const d=document.createElement('div');d.className='phn-pin lb';k.before(d);d.appendChild(k)}}
   const glc=document.getElementById('gl'),gs=document.createElement('canvas');gs.width=gs.height=1;const gx=gs.getContext('2d',{willReadFrequently:true});
-  const sampleGL=()=>{if(/*BAR*/over||/*MOT*/held||!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
+  const sampleGL=()=>{if(/*BAR*/over||/*MOT*/held||!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;setBg(c);lastBg=c}}}catch(e){}};
   setInterval(()=>requestAnimationFrame(sampleGL),500);
   /* Where next: the other spaces at the end of the open page */
   const SP=[['t-home','Home','What would help right now?'],['t-news','Feel better','Good news, First Light, sunrise, sunset'],['t-simple','Understand','Scary news, made simple'],['t-movies','Unwind','Something to watch or read'],['t-onestep','Grow','One small step, habits']];
@@ -6322,7 +6324,7 @@ setInterval(()=>{if(!document.hidden)topFit()},1500);
  const v=document.createElement('button');v.type='button';v.className='hnv-vibe';v.setAttribute('aria-label','Music: set the vibe');
  v.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Set the vibe</span>';
  document.body.appendChild(v);
- const vw=()=>R.style.setProperty('--hnv-vw',Math.round(v.getBoundingClientRect().width||124)+'px');
+ const vw=()=>{const w=Math.round(v.getBoundingClientRect().width||124)+'px';if(vw.w!==w){vw.w=w;R.style.setProperty('--hnv-vw',w)}};/*LGT: only when it changes*/
  v.addEventListener('click',()=>disc.click());
  const sync=()=>{const on=/pause/i.test(pp.getAttribute('aria-label')||'');v.classList.toggle('on',on);v.querySelector('.t').textContent=on?'Vibe on':'Set the vibe'};
  new MutationObserver(()=>{sync();vw()}).observe(pp,{attributes:true,attributeFilter:['aria-label']});sync();vw();addEventListener('resize',vw);
@@ -6809,8 +6811,8 @@ html #ld .ld-grid .ld-t:hover img{transform:scale(1.04);filter:saturate(.62) sep
 #onestep .why .wx-more{grid-column:2;align-self:start;justify-self:start;margin-top:4px;background:none;border:0;color:inherit;font:600 16px/1.2 inherit;border-bottom:2px solid currentColor;padding:0 0 3px;opacity:.75;cursor:pointer}
 #onestep .why.wx-open li{display:block!important}
 #onestep .why.wx-open li:first-child{display:grid!important}
-#onestep .why.wx-open li+li{margin-top:16px;padding-left:clamp(190px,46vw,356px)}
-@media(max-width:640px){#onestep .why li:first-child{grid-template-columns:1fr;justify-items:center;text-align:center}#onestep .why li:first-child b{grid-row:auto;margin-bottom:10px!important}#onestep .why li:first-child span{grid-column:1}#onestep .why li:first-child small,#onestep .why .wx-more{grid-column:1;justify-self:center}#onestep .why.wx-open li+li{padding-left:0;text-align:center}}
+html #onestep .why.wx-open li:where(:not(:first-child)){margin-top:16px;padding-left:clamp(190px,46vw,356px)}
+@media(max-width:640px){#onestep .why li:first-child{grid-template-columns:1fr;justify-items:center;text-align:center}#onestep .why li:first-child b{grid-row:auto;margin-bottom:10px!important}#onestep .why li:first-child span{grid-column:1}#onestep .why li:first-child small,#onestep .why .wx-more{grid-column:1;justify-self:center}html #onestep .why.wx-open li:where(:not(:first-child)){padding-left:0;text-align:center}}
 @media(prefers-reduced-motion:reduce){#news .wx-bg img{animation:none!important;transform:none!important}}
 </style>
 <script id="wowJs">
@@ -6856,8 +6858,8 @@ photos();{const g=$('ldGrid');if(g)new MutationObserver(()=>setTimeout(photos,0)
  html.mnu .sp-row{background:transparent!important;box-shadow:none!important;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .2s,color .4s!important}
  /* the cards that open under the menu: same colour, one piece with it */
  html.mnu .hnv-panel{--hnv-band:var(--mnu);background:var(--mnu)!important;color:var(--mnu-i)!important}html.mnu .hnv-panel span{opacity:.82}
- html.mnu:has(.hnv-panel.on) .top{background:var(--mnu)!important}
- html.mnu:has(.hnv-panel.on) .sp-row{opacity:0!important}
+ html.mnu .top.lgt-pan.lgt-pan{background:var(--mnu)!important}
+ html.mnu .sp-row.lgt-pan.lgt-pan{opacity:0!important}
  html.mnu.mnu-s .sp-row{opacity:0!important;pointer-events:none!important;transform:translateY(-10px)!important}
 }
 /* small laptop and iPad on its side: Find lay over the word Saved. There it is only the magnifier (as on the phone), and on the narrowest ones the menu shows words without icons (Saved keeps its icon: Ember sits there) */
@@ -6894,7 +6896,7 @@ photos();{const g=$('ldGrid');if(g)new MutationObserver(()=>setTimeout(photos,0)
 }
 /* the strip behind the clock takes the menu's colour while the menu is there; closed = display:none, or Safari keeps its bars solid */
 #mnuTop{display:none;position:fixed;left:0;right:0;top:0;height:12px;pointer-events:none;z-index:43;background-color:var(--mnu);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
-html.phn-doc.mnu-p:is(.mnu-s,.mnu-t):not(.phn-sp-hide):not(:has(#phnTop.over)) #mnuTop{display:block}
+html.phn-doc.mnu-p:is(.mnu-s,.mnu-t):not(.phn-sp-hide) #mnuTop:not(.lgt-off){display:block}
 </style>
 <script id="mnuJs">
 (()=>{
@@ -6909,7 +6911,8 @@ const OWN={slow:'#B5532F'};
 const page=()=>[...document.querySelectorAll('[role=tabpanel]')].find(p=>!p.hidden&&p.offsetHeight);
 /* iPhone Safari: the page scrolls itself, and the colour is read from what lies under the menu */
 const strip=document.createElement('div');strip.id='mnuTop';strip.setAttribute('aria-hidden','true');document.body.appendChild(strip);
-const paint=c=>{if(look.c===c)return;look.c=c;R.style.setProperty('--mnu',c);const l=light(c);R.style.setProperty('--mnu-i',l<140?'#FFF9EE':'#18181B');/* small row: lighter on a very dark page, darker on a colour */R.style.setProperty('--mnu-r',l<55?'#FFF9EE':'#0E0E12');R.style.setProperty('--mnu-sh',l<140?'0 1px 10px rgba(0,0,0,.28)':'none')};
+/*LGT: the menu's colours stand on the menu's own boxes, not on <html>*/const MB=[...document.querySelectorAll('header.top,#spRow,.hnv-panel'),strip],set=(k,v)=>{if(set[k]===v)return;set[k]=v;for(const e of MB)e.style.setProperty(k,v)};
+const paint=c=>{if(look.c===c)return;look.c=c;set('--mnu',c);const l=light(c);set('--mnu-i',l<140?'#FFF9EE':'#18181B');/* small row: lighter on a very dark page, darker on a colour */set('--mnu-r',l<55?'#FFF9EE':'#0E0E12');set('--mnu-sh',l<140?'0 1px 10px rgba(0,0,0,.28)':'none')};
 const phone=()=>R.classList.contains('phn-doc')&&!big.matches;
 /* a picture says its own colour (--hc, Home's sky --ws); else the first solid colour there */
 function under(p,y){const w=[...p.querySelectorAll('.wld-hh,.wld-sky')].find(e=>{const r=e.getBoundingClientRect();return r.height&&r.top<=y&&r.bottom>y+30}),k=w&&(w.style.getPropertyValue('--hc')||w.style.getPropertyValue('--ws')).trim();if(k)return k;for(const e of document.elementsFromPoint(/*MOT*/R.classList.contains('fel-vt')?21:3,y)){if(!p.contains(e))continue;const b=getComputedStyle(e).backgroundColor;if(rgb(b)[3]>.9)return b}return''}
@@ -9068,7 +9071,7 @@ html.emb-up #embHit .emh-dot{opacity:0}
 .emh-sl{min-width:74px;min-height:26px}.emh-sl:empty{background-image:linear-gradient(#D9C7AC,#D9C7AC);background-size:60% 1px;background-repeat:no-repeat;background-position:10px 60%}
 .emh-bw{position:absolute;right:26px;width:96px;bottom:10px;text-align:center;font:500 11px var(--ft),system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FFD6A6;z-index:3}
 .emh-bw span{position:absolute;left:0;right:0;opacity:0}
-.emb-on .emh-bw span{animation:emhW 8s ease-in-out infinite}.emb-on .emh-bw span+span{animation-delay:-4s}
+.emb-on .emh-bw span{animation:emhW 8s ease-in-out infinite}html .emb-on .emh-bw span:where(:not(:first-child)){animation-delay:-4s}
 @keyframes emhW{5%,40%{opacity:.85}0%,50%,100%{opacity:0}}
 .emh-game .emh-bl{margin-top:-56px}
 @media (prefers-reduced-motion:reduce){.emh-bw{display:none}}
@@ -9121,8 +9124,8 @@ html.emb-tab:not(.emb-hide) #t-kept::before{opacity:0!important}
 .gr-two .emh-book{height:150px}.gr-two .emh-book .emh-pg{bottom:64px}
 .gr-br{height:150px;background:radial-gradient(90% 80% at 50% 34%,#8A431A,#2B150B 78%)}
 .gr-br u{position:absolute;left:50%;top:43px;border-radius:50%;border:2px solid rgba(255,214,150,.6);width:62px;height:62px;margin:-31px 0 0 -31px;text-decoration:none}
-.gr-br u+u{width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(255,190,110,.35)}
-.emb-on .gr-br u{animation:grB 10.9s ease-in-out infinite}.emb-on .gr-br u+u{animation-delay:.2s}
+html .gr-br u:where(:nth-of-type(2)){width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(255,190,110,.35)}
+.emb-on .gr-br u{animation:grB 10.9s ease-in-out infinite}html .emb-on .gr-br u:where(:nth-of-type(2)){animation-delay:.2s}
 @keyframes grB{0%,100%{transform:scale(.62)}40%{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.emb-pt.emb-on{transition:none}.emb-on .gr-br u{animation:none}}
 /* LIVES (22 Dec): mirror ball in Shake it off, the photo she brings on a heavy day, birthday, small links */
@@ -9136,7 +9139,7 @@ html.emb-tab:not(.emb-hide) #t-kept::before{opacity:0!important}
  radial-gradient(26px 18px at 12% 22%,rgba(255,250,225,.85),transparent 72%),radial-gradient(20px 26px at 28% 64%,rgba(255,206,226,.8),transparent 72%),radial-gradient(30px 20px at 44% 14%,rgba(206,228,255,.85),transparent 72%),radial-gradient(18px 24px at 58% 78%,rgba(255,240,200,.85),transparent 72%),radial-gradient(28px 20px at 72% 30%,rgba(255,214,190,.8),transparent 72%),radial-gradient(22px 28px at 86% 58%,rgba(214,238,255,.85),transparent 72%),radial-gradient(24px 17px at 34% 38%,rgba(255,250,235,.8),transparent 72%),radial-gradient(20px 26px at 64% 52%,rgba(255,222,236,.8),transparent 72%),radial-gradient(26px 18px at 80% 84%,rgba(255,244,214,.8),transparent 72%),radial-gradient(18px 24px at 18% 82%,rgba(220,232,255,.8),transparent 72%)}
 @keyframes embDots{to{transform:rotate(360deg)}}
 html.emb-jam #embCv{z-index:4}
-#shake.run~#embHit,html:has(#shake.run:not([hidden])) #embHit{pointer-events:none}
+#embHit.lgt-off.lgt-off:not(#lgt){pointer-events:none}
 .emb-bg{position:fixed;left:0;right:0;bottom:0;z-index:75;display:flex;align-items:center;gap:16px;min-height:150px;padding:26px 48px max(18px,env(safe-area-inset-bottom)) 104px;color:#FFF6EA;pointer-events:none;opacity:0;transition:opacity .35s;font-family:var(--ft),system-ui,sans-serif;background:linear-gradient(180deg,transparent,rgba(16,10,18,.93) 26%,rgba(16,10,18,.98))}
 .emb-bg.on{opacity:1}.emb-bg.on>*{pointer-events:auto}
 .emb-bp{flex:none;width:96px;height:114px;padding:6px 6px 20px;border:0;border-radius:4px;background:#FFFBF2;box-shadow:0 18px 30px -10px rgba(0,0,0,.7);transform:translateY(130px) rotate(16deg);transition:transform .75s cubic-bezier(.2,1.35,.4,1) .12s;cursor:pointer}
@@ -11675,7 +11678,7 @@ function swap(run,opt){
    const go=()=>{if(ok)return;ok=1;clearTimeout(tm);dipTo='';swEnd=null;R.classList.remove('mot-dip');i.remove();swap(run,{...opt,dip:c})};const P=pic(to);let rd=!P,due=0;if(P)P.then(()=>{rd=1;if(due)go()});tm=setTimeout(()=>{if(rd)return go();due=1;tm=setTimeout(go,130)},D);/* another tap before the page has changed: the last one counts */swEnd=()=>{ok=1;clearTimeout(tm);dipTo='';swEnd=null;R.classList.remove('mot-dip');i.remove()};return}}
  const a=now(),tile=opt&&opt.tile,step=opt&&opt.step,tr=tile&&tile.getBoundingClientRect(),A=[];let live=true,tm=0,n=0;
  sunTo();const x0=sun.offsetLeft,y0=sun.offsetTop;
- /*MOT*/const hid=R.classList.contains('phn-sp-hide');if(hid||opt&&opt.dip)R.classList.add('mot-hd');const end=swEnd=()=>{if(!live)return;live=false;clearTimeout(tm);A.forEach(m=>m.cancel());swEnd=null;R.classList.remove('fel-vt','fel-w','mot-hd')};
+ /*MOT*/const hid=R.classList.contains('phn-sp-hide');/*LGT: on the menu's boxes, not on <html>*/const HD=[...document.querySelectorAll('.top,#spRow,.hnv-lab')];if(hid||opt&&opt.dip)HD.forEach(e=>e.classList.add('mot-hd'));const end=swEnd=()=>{if(!live)return;live=false;clearTimeout(tm);A.forEach(m=>m.cancel());swEnd=null;R.classList.remove('fel-vt','fel-w');HD.forEach(e=>e.classList.remove('mot-hd'))};
  const play=()=>{if(!live)return;const b=now();
   /* a Home tile opens the Feed for a moment before its own screen: wait for that one, unseen */
   const to=tile&&tile.dataset.go,late=!step&&(b===a||to&&b!==to&&$(to)&&$(to).getAttribute('role')==='tabpanel');
@@ -13441,8 +13444,8 @@ button,a,[role=tab]{touch-action:manipulation}
 /* header: logo left, sun clock + sound right, soft scrim behind */
 .top{padding:calc(var(--mb-st) + 10px) 14px 10px;min-height:var(--mb-top);align-items:center}
 .top::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--mb-scrim) 0%,var(--mb-scrim) 45%,transparent 100%);transition:background .6s}
-html.mb-night{--mb-scrim:rgba(14,16,26,.82)}
-html.mb-day{--mb-scrim:rgba(255,251,244,.82)}
+/*LGT: only the menu uses it*/html.mb-night .top{--mb-scrim:rgba(14,16,26,.82)}
+html.mb-day .top{--mb-scrim:rgba(255,251,244,.82)}
 .logo{font-size:24px}
 .sclk{position:fixed;top:calc(var(--mb-st) + 17px);right:12px;left:auto;padding:6px 2px}
 .sclk .sl{display:inline!important}
@@ -13731,7 +13734,7 @@ html.wld-clear:not(.wld-lt) header.top :is(.tabs button,.fl-btn) svg{filter:drop
 html.wld-clear:not(.wld-lt) #ldQ{text-shadow:0 2px 14px rgba(34,12,48,.55),0 0 3px rgba(34,12,48,.3)!important}
 html.wld-clear:not(.wld-lt) body #spRow.sp-row button:not([aria-current=true]){opacity:1!important;text-shadow:0 0 3px rgba(34,12,48,.62),0 0 12px rgba(34,12,48,.62)!important}
 @media(min-width:1001px){html.wld-clear:not(.wld-lt) body #spRow.sp-row button[aria-current=true]{text-shadow:0 0 3px rgba(34,12,48,.62),0 0 12px rgba(34,12,48,.62)!important}}
-@media(min-width:1001px){html.hd-slowhero header.top :is(.fl-btn,.tabs button),html.hd-slowhero #spRow.sp-row button,html:not(.ld-open):has(#sunrise:not([hidden])) header.top :is(.logo,.fl-btn,.tabs button),html:not(.ld-open):has(#sunrise:not([hidden])) #spRow.sp-row button{color:#fff!important;opacity:1!important;text-shadow:0 0 3px rgba(60,16,20,.6),0 0 12px rgba(60,16,20,.62)!important}}
+@media(min-width:1001px){html.hd-slowhero header.top :is(.fl-btn,.tabs button),html.hd-slowhero #spRow.sp-row button,html:not(.ld-open) header.top.lgt-sun:not(#lgt) :is(.logo,.fl-btn,.tabs button),html:not(.ld-open) #spRow.sp-row.lgt-sun:not(#lgt) button{color:#fff!important;opacity:1!important;text-shadow:0 0 3px rgba(60,16,20,.6),0 0 12px rgba(60,16,20,.62)!important}}
 .hb-pick span{opacity:1!important;text-shadow:0 0 3px rgba(6,8,20,.75),0 1px 12px rgba(6,8,20,.85)}
 .lb-t .cr{color:#fff;text-shadow:0 0 3px rgba(0,0,0,.8),0 0 10px rgba(0,0,0,.7)}
 .biglab{color:var(--fg);text-shadow:0 0 3px rgba(12,12,26,.5),0 1px 14px rgba(12,12,26,.7)}
@@ -13877,7 +13880,7 @@ html body .ln-not{margin:6px 0 0}
 .mot-off,.mot-off .kep-pan.kep-pan,.mot-off .dim{transition:none!important}
 .emb-scr.mot-cv{background:radial-gradient(120% 70% at 50% 100%,rgba(40,20,8,.55),rgba(12,8,6,.72))!important;-webkit-backdrop-filter:blur(10px) saturate(.8);backdrop-filter:blur(10px) saturate(.8)}
 html.phn-doc .emb-scr.mot-cv{background:linear-gradient(#140D09,transparent 72px),linear-gradient(0deg,#140D09,transparent 44px),radial-gradient(120% 70% at 50% 100%,rgba(40,20,8,.55),rgba(12,8,6,.72))!important}
-.emb-sh.mot-cv .gr-br u{animation:grB 10.9s ease-in-out infinite}.emb-sh.mot-cv .gr-br u+u{animation-delay:.2s}/* it goes on while her page waits: stopping it makes Safari paint the cards next to it again */
+.emb-sh.mot-cv .gr-br u{animation:grB 10.9s ease-in-out infinite}html .emb-sh.mot-cv .gr-br u:where(:nth-of-type(2)){animation-delay:.2s}/* it goes on while her page waits: stopping it makes Safari paint the cards next to it again */
 .fnd.mot-cv .kep-pan.kep-pan{opacity:1!important;clip-path:none!important;transition:none!important}
 .mot-fl.mot-fl.mot-fl .kep-pan,.mot-fl.mot-fl.mot-fl .kep-pan *{visibility:hidden!important}/* under the full colour the house has nothing to do: 180 layers less while the page comes */
 .mot-n{transition:none!important}
@@ -13886,7 +13889,7 @@ html.phn-doc .emb-scr.mot-cv{background:linear-gradient(#140D09,transparent 72px
 /* a topic in Make it simple: its colour runs on under the menu (there was a cream strip, with dark menu words half on blue) */
 #simple.story.story .m3-s1.m3-s1.m3-s1{background-color:var(--c)!important}
 html.phn-doc #simple.story #m2Ans::before{content:"";position:absolute;left:0;right:0;top:-78px;height:79px;background:var(--c);pointer-events:none}
-html.mot-hd.mot-hd.mot-hd.mot-hd :is(.top,.top *,.hnv-lab,.sclk),html.mot-hd #spRow#spRow#spRow,html.mot-hd #spRow#spRow#spRow *{transition:none!important}
+html .top.mot-hd.mot-hd.mot-hd.mot-hd,html .top.mot-hd.mot-hd.mot-hd.mot-hd *,html .hnv-lab.mot-hd.mot-hd.mot-hd.mot-hd,html #spRow#spRow#spRow.mot-hd,html #spRow#spRow#spRow.mot-hd *{transition:none!important}
 #osPl::backdrop{transition:opacity .24s,display .24s allow-discrete,overlay .24s allow-discrete}#osPl:not([open])::backdrop{opacity:0}@starting-style{#osPl[open]::backdrop{opacity:0}}
 @media(prefers-reduced-motion:reduce){#osPl::backdrop{transition:none}}
 /* Fix your feed: the words of a tapped card change with its colour (they were dark on dark for a moment); the picked weather can be read (it was cream on white) */
@@ -14121,5 +14124,18 @@ window.happyMove={hold,land,drop,swap,over,page,layer,ember,get on(){return !!he
 })();
 </script>
 <!-- MOT END -->
+<!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
+<script id="lgtJs">
+(()=>{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);
+/* watch one box; when it is true, the class stands on the boxes it is about. Nothing is written when nothing changed */
+const tie=(el,attrs,is,cls,to)=>{if(!el)return;const f=()=>{const on=is(el);for(const e of to())if(e&&e.classList.contains(cls)!==on)e.classList.toggle(cls,on)};new MutationObserver(f).observe(el,{attributes:true,attributeFilter:attrs});f()};
+tie($('t-news'),['aria-selected'],e=>e.getAttribute('aria-selected')==='false','lgt-off',()=>[$('prog')]);
+tie(q('.hnv-panel'),['class'],e=>e.classList.contains('on'),'lgt-pan',()=>[q('header.top'),$('spRow')]);
+tie($('sunrise'),['hidden'],e=>!e.hidden,'lgt-sun',()=>[q('header.top'),$('spRow')]);
+tie($('phnTop'),['class'],e=>e.classList.contains('over'),'lgt-off',()=>[$('mnuTop')]);
+tie($('shake'),['class','hidden'],e=>e.classList.contains('run')&&!e.hidden,'lgt-off',()=>[$('embHit')]);
+})();
+</script>
+<!-- LGT END -->
 </body>
 </html>
