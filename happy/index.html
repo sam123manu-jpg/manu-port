@@ -104,6 +104,28 @@ async function ask(u,o){o=o||{};const file=/\/storage\/v1\/object\/(?!sign\/|lis
  finally{clearTimeout(r.t);open.delete(r)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!open.size)return;const n=Date.now();if(n-beat<=4000&&n-stood>2000)return;for(const r of open)setTimeout(()=>{if(open.has(r))r.stop()},r.file?45000:8000)});
 
+/*TAP*//* ---------- 5. a tap that the phone loses ----------
+   Now and then an iPhone cuts a touch off (its own share window, another app) and from then on holds back every click, until the page
+   is loaded again: buttons shrink under the finger, the page scrolls, nothing opens (Manu, 23 Dec). WebKit 279146 had the same signs.
+   So: two taps in a row on a button that get no click, and Happy presses the button itself. The first real click ends that again.
+   Not counted: a scroll, a long press, two fingers, a tap that some code holds back on purpose, a button that is gone or covered. */
+{const BT='button,a[href],summary,label,input,select,textarea,[role=button],[role=tab],[role=switch]',ON={capture:true,passive:true};
+let d=null,lost=0,lostAt=0,moved=0,mine=null;const now=()=>performance.now();
+addEventListener('scroll',()=>{moved=now()},ON);
+addEventListener('touchstart',e=>{mine=null;const t=e.touches[0],el=e.touches.length===1&&e.target.closest&&e.target.closest(BT);
+ d=el&&now()-moved>250?{el,to:e.target,x:t.clientX,y:t.clientY,t:now(),e:[e]}:null},ON);
+addEventListener('pointerdown',e=>{if(d)d.e.push(e)},ON);addEventListener('touchcancel',()=>{d=null},ON);
+addEventListener('touchmove',e=>{const t=e.touches[0];if(d&&(e.touches.length>1||Math.hypot(t.clientX-d.x,t.clientY-d.y)>10))d=null},ON);
+addEventListener('touchend',e=>{const a=d;if(!a||e.touches.length||now()-a.t>600){d=null;return}a.e.push(e);
+ /* a busy page brings the click late: look once, then give what still waits a turn, and only then act */
+ setTimeout(()=>setTimeout(()=>{if(d!==a)return;d=null;
+  if(moved>a.t||a.el.disabled||!a.el.isConnected||a.e.some(e=>e.defaultPrevented))return;const u=document.elementFromPoint(a.x,a.y);if(!u||!a.el.contains(u))return;
+  lost=now()-lostAt<1e4?lost+1:1;lostAt=now();if(lost<2)return;
+  mine={el:a.el,t:now()};if(/^(INPUT|SELECT|TEXTAREA)$/.test(a.el.tagName))a.el.focus();
+  a.to.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:1,clientX:a.x,clientY:a.y}))},40),lost>1?90:420)},ON);
+/* a real click: all is well. If it comes after all, just behind ours, the button is not pressed twice */
+addEventListener('click',e=>{if(!e.isTrusted)return;d=null;lost=0;const m=mine;mine=null;if(m&&now()-m.t<900&&m.el.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}},true)}
+
 return{get,set,del,nap,limit,wake,face,stay,fetch:ask,/* mark: note where you are now (an open camera does not hide the page), unmark: you are back. room: top = goes before the others */mark:leaving,unmark:()=>del(SLOT),room:(n,is,open,top)=>rooms[top?'unshift':'push']({n,is,open}),will:n=>due===n}})();
 </script>
 <!-- LVE END -->
@@ -11122,7 +11144,7 @@ function toCircle(x){const F=window.happyFromUs;if(!F||!F.member)return;
   const att=inp.closest('.fru-att');if(att){inp.style.display='none';const c=document.createElement('div');c.className='frs-card';c.innerHTML=cardHtml(x,'compose')+'<button type="button" class="frs-rm" aria-label="Remove">\u00d7</button>';att.prepend(c);
    c.querySelector('.frs-rm').onclick=()=>{inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));c.remove();inp.style.display=''}}
   const tx=s.querySelector('#fruTx');if(tx){tx.placeholder=x.type==='book'?'Why this made you think of them\u2026':'Why this one is for them\u2026';/*LRN*/if(x.type==='lesson'&&!tx.value.trim()){tx.value=x.g.say[x.w||0];tx.dispatchEvent(new Event('input',{bubbles:true}))}setTimeout(()=>tx.focus(),350)}})()},rd?620:300)}
-let sh=null,downOn=null;
+let sh=null,downOn=null,shAt=0/*TAP*/;
 function closeShare(fromPop){if(!sh||!sh.classList.contains('on'))return;sh.classList.remove('on');/*LRN: the keyboard goes back to the button it came from*/{const o=opener;opener=null;if(o&&o!==document.body)setTimeout(()=>{if(o.isConnected&&o.offsetWidth&&!sh.classList.contains('on')&&(document.activeElement===document.body||document.activeElement.matches('section')||sh.contains(document.activeElement)))o.focus({preventScroll:true})},120)}if(!fromPop&&history.state&&history.state.hx==='frs')history.back()}
 addEventListener('popstate',()=>{if(sh&&sh.classList.contains('on')&&!(history.state&&history.state.hx==='frs'))closeShare(true)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sh&&sh.classList.contains('on')){e.stopPropagation();closeShare()}/*LRN*/else if(e.key==='Tab'&&sh&&sh.classList.contains('on')){const f=[...sh.querySelectorAll('button,input')].filter(b=>b.offsetParent),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i<0||i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}e.stopPropagation()}else if(sh&&sh.classList.contains('on')&&/^(Arrow|Page|Home$|End$)/.test(e.key))e.stopPropagation()},true);
@@ -11145,7 +11167,7 @@ ${mem?circleRow:''}
  sh.querySelector('.frs-x').onclick=()=>closeShare();
  /*LRN*/sh.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{x.w=+b.dataset.w;sh.querySelectorAll('[data-w]').forEach(q=>q.setAttribute('aria-pressed',q===b))});
  sh.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o,inv=!!(sh.querySelector('#frsInv')||{}).checked;
-  if(o==='link')then(()=>shareOut(x,inv));
+  if(o==='link'){/*TAP: the phone's own window opens in the tap itself, and this sheet closes when that window is done. With a pause here, a second tap could be cut off*/if(!navigator.share)then(()=>shareOut(x,inv));else if(Date.now()-shAt>1200){shAt=Date.now();const h=sh.innerHTML;shareOut(x,inv).then(()=>{if(sh.innerHTML===h)closeShare()})}}
   else if(o==='circle')then(()=>toCircle(x));
   else if(les)then(()=>happyLearn.out(()=>F&&F.start?F.start():toast('Open From us on Home to start a circle.')));/*LRN*/
   else then(()=>{if(window.happyBooks&&happyBooks.current)happyBooks.close();setTimeout(()=>F&&F.start?F.start():toast('Open From us on Home to start a circle.'),320)})});
