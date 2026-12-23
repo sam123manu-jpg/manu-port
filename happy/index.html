@@ -5482,6 +5482,8 @@ const veil=(o,x,y)=>document.elementsFromPoint(x,y).filter(e=>o.contains(e)).map
 /* colour of the picture at the top of the open page: Home's sky is a known colour, the other pictures are read once */
 const pics={};
 function picTop(){
+ /*LRN: a sheet over a lesson or over the reader: the colour behind the clock is theirs, not the one of the page under them*/
+ if(R.classList.contains('ln-on')){const q=document.getElementById(R.classList.contains('rd-on')?'rdR':'lnS'),v=n=>q?getComputedStyle(q).getPropertyValue(n).trim():'';const c=v('--bar-t')||v('--bar');if(c)return c}
  {const q=document.querySelector('#sstrip.open');if(q)return getComputedStyle(q).getPropertyValue('--bar-t').trim()}
  if(scrollY>4)return'';
  if(R.classList.contains('ld-open')){const k=document.querySelector('#ld .wld-sky');return k?k.style.getPropertyValue('--ws').trim():''}
@@ -11025,7 +11027,7 @@ window.happyPostcard={current:()=>{const p=card();return{by:p.by,img:p.img,body:
 .frs-nr{display:block;font-size:12px;opacity:.6;margin-top:8px;font-family:var(--ft),system-ui,sans-serif}
 .frs-send{border:0;background:none;cursor:pointer;color:rgba(244,239,230,.75);font:600 14px var(--ft),system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;padding:10px 6px;min-height:44px}
 .frs-send svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.frs-sh{position:fixed;inset:0;z-index:210;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.frs-sh{position:fixed;inset:0;z-index:225;/*LRN: over a lesson and the reader*/display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .frs-sh.on{pointer-events:auto}
 .frs-dim{position:absolute;inset:0;background:rgba(12,12,14,.42);opacity:0;transition:opacity .28s}
 .frs-sh.on .frs-dim{opacity:1}
@@ -11056,6 +11058,21 @@ window.happyPostcard={current:()=>{const p=card();return{by:p.by,img:p.img,body:
 .frs-wel{margin:14px 0 4px}
 .frs-wel .frs-card{background:#FFFCF6;color:#18181B;box-shadow:0 16px 36px -22px rgba(0,0,0,.7)}.frs-wel .frs-card small{opacity:.62}
 .frs-toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:230;background:#18181B;color:#FFFCF6;padding:11px 16px;border-radius:999px;font:500 14px var(--ft),system-ui,sans-serif;transition:opacity .3s;opacity:0;pointer-events:none;white-space:nowrap}
+/*LRN: share a lesson*/
+.frs-pan{max-height:calc(100dvh - 14px);overflow-y:auto;overscroll-behavior:contain}
+.frs-cv.frs-l{aspect-ratio:1;border-radius:9px;padding:0;background:var(--fc) 50% 60%/cover no-repeat;box-shadow:none}
+.frs-les .frs-grab{margin-bottom:10px}
+.frs-pv{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1200/630;background:var(--fc) 50% 60%/cover no-repeat;box-shadow:0 14px 30px -18px rgba(24,24,27,.55)}
+.frs-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frs-les .frs-x{position:absolute;z-index:2;top:33px;right:26px;width:46px;height:46px;background:rgba(24,24,27,.72);color:#FFFCF6}
+.frs-say{margin:16px 0 4px}.frs-say p{margin:0 2px 9px;font-size:17px;font-weight:720;letter-spacing:-.02em}
+.frs-say div{display:flex;flex-wrap:wrap;gap:8px}
+.frs-say button{border:0;cursor:pointer;min-height:46px;padding:0 16px;border-radius:15px;background:rgba(24,24,27,.075);color:#18181B;font:650 17px/1.2 var(--ft),system-ui,sans-serif;letter-spacing:-.015em;text-align:left;transition:background .14s,color .14s}
+.frs-say button[aria-pressed=true]{background:#18181B;color:#FFFCF6}.frs-say button:active{transform:scale(.97)}
+.frs-les .frs-op b{font-size:17px}.frs-les .frs-op small{font-size:15px;opacity:.72}
+@media(max-height:700px) and (max-width:899px){.frs-les .frs-pv{aspect-ratio:auto;height:26vh}.frs-les .frs-op{padding:10px 14px;margin-top:8px}}
+/* the note writer stands over an open lesson, and the lesson is there again after it */
+html.ln-on .fru-sh{z-index:226}html.ln-on #fruToast{z-index:230!important}
 </style>
 <script id="frsJs">
 (()=>{
@@ -11065,10 +11082,12 @@ const SEND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16
 const BASE=location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'https://manupratap.com/happy/';
 const books=()=>(window.happyBooks&&happyBooks.list)||[];
 const films=()=>(window.happyWatch&&happyWatch.list)||[];
-const linkOf=x=>x.type==='book'?BASE+'?read='+encodeURIComponent(x.k):'https://www.youtube.com/watch?v='+encodeURIComponent(x.yt);
-function parse(u){try{const url=new URL(u);const r=url.searchParams.get('read');if(r&&(/\/happy\/?$/.test(url.pathname.replace(/index\.html$/,''))||url.hostname==='localhost'||url.hostname===location.hostname)){const b=books().find(x=>x.k===r);return b?{type:'book',k:b.k,b}:null}
+/*LRN*/const LK=k=>BASE+'s/learn-'+k+'/',gift=k=>window.happyLearn&&happyLearn.gift&&happyLearn.gift(k);
+const linkOf=x=>x.type==='lesson'?LK(x.k):x.type==='book'?BASE+'?read='+encodeURIComponent(x.k):'https://www.youtube.com/watch?v='+encodeURIComponent(x.yt);
+function parse(u){try{const url=new URL(u);/*LRN*/const lk=/\/happy\/s\/learn-([a-z-]+)\/?$/.exec(url.pathname);if(lk&&(url.hostname==='manupratap.com'||url.hostname===location.hostname)){const g=gift(lk[1]);return g?{type:'lesson',k:g.k,g}:null}const r=url.searchParams.get('read');if(r&&(/\/happy\/?$/.test(url.pathname.replace(/index\.html$/,''))||url.hostname==='localhost'||url.hostname===location.hostname)){const b=books().find(x=>x.k===r);return b?{type:'book',k:b.k,b}:null}
  if(/(^|\.)youtube\.com$/.test(url.hostname)){const v=url.searchParams.get('v'),f=films().find(x=>x.yt===v);return f?{type:'film',yt:v,f}:null}}catch(e){}return null}
-function cardHtml(x,ctx){if(x.type==='book'){const b=x.b;return `<div class="frs-cv" style="--fc:${b.c};--ft2:${b.x}">${esc(b.s)}</div><div><b>${esc(b.t)}</b><small>${esc(b.a)} \u00b7 ${b.m<60?b.m+' min':Math.round(b.m/60)+' h'} \u00b7 read it in Happy</small>${ctx==='note'?`<button type="button" class="frs-go" data-read="${esc(b.k)}">Read it here</button>`:''}</div>`}
+function cardHtml(x,ctx){/*LRN*/if(x.type==='lesson'){const g=x.g;return `<div class="frs-cv frs-l" style="--fc:${g.c};background-image:url(img/learn/${g.pic}.webp)"></div><div><b>${esc(g.t)}</b><small>A short lesson \u00b7 ${g.min} min</small>${ctx==='note'?`<button type="button" class="frs-go" data-lesson="${esc(g.k)}">Open it here</button>`:''}</div>`}
+ if(x.type==='book'){const b=x.b;return `<div class="frs-cv" style="--fc:${b.c};--ft2:${b.x}">${esc(b.s)}</div><div><b>${esc(b.t)}</b><small>${esc(b.a)} \u00b7 ${b.m<60?b.m+' min':Math.round(b.m/60)+' h'} \u00b7 read it in Happy</small>${ctx==='note'?`<button type="button" class="frs-go" data-read="${esc(b.k)}">Read it here</button>`:''}</div>`}
  const f=x.f;return `<div class="frs-cv frs-f"><img alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(f.yt)}/mqdefault.jpg" onerror="this.remove()"></div><div><b>${esc(f.t)}</b><small>${f.y||''}${f.l&&f.l!=='English'?' \u00b7 '+esc(f.l):''} \u00b7 opens outside Happy</small>${ctx==='note'?`<a class="frs-go" href="${esc(linkOf({type:'film',yt:f.yt}))}" target="_blank" rel="noopener noreferrer">Watch the trailer \u2197</a>`:''}</div>`}
 let tt;function toast(m){let t=$('frsToast');if(!t){t=document.createElement('div');t.id='frsToast';t.className='frs-toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2600)}
 
@@ -11077,12 +11096,14 @@ const ICS={circle:'<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><circ
  link:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',
  plus:'<svg viewBox="0 0 24 24"><circle cx="10" cy="9" r="3.4"/><path d="M3.5 19c.6-3 3-4.6 6.5-4.6"/><path d="M18 13v6M15 16h6"/></svg>'};
 const CHEV='<svg class="frs-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
-const titleOf=x=>x.type==='book'?x.b.t:x.f.t;
+const titleOf=x=>x.type==='lesson'?x.g.t/*LRN*/:x.type==='book'?x.b.t:x.f.t;
 const list=a=>a.length<=1?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 function shareLink(x,inv){const F=window.happyFromUs,t=titleOf(x),code=inv&&F&&F.code,from=F&&F.myName||'';
  const join=code?'&join='+encodeURIComponent(code)+(from?'&from='+encodeURIComponent(from):''):'';
  let url,text;
- if(x.type==='book'){url=BASE+'?read='+encodeURIComponent(x.k)+join;text=`Thought of you. ${t} by ${x.b.a}, a happy read. Free to read here${code?', and I saved you a spot in my circle':''}:`}
+ /*LRN: the page they get shows the card, your words and your name. The words go along as a number*/
+ if(x.type==='lesson'){url=LK(x.k)+'?w='+((x.w||0)+1)+(from?'&from='+encodeURIComponent(from):'')+(code?'&join='+encodeURIComponent(code):'');text=`${x.g.say[x.w||0]} Three lines for your pocket, and a ${x.g.min} minute lesson if you want it${code?'. I also saved you a spot in my circle':''}:`}
+ else if(x.type==='book'){url=BASE+'?read='+encodeURIComponent(x.k)+join;text=`Thought of you. ${t} by ${x.b.a}, a happy read. Free to read here${code?', and I saved you a spot in my circle':''}:`}
  else if(code){url=BASE+'?'+join.slice(1);text=`Thought of you. ${t} always makes me smile. Trailer: ${linkOf(x)} \u00b7 I also saved you a spot in my circle on happy:`}
  else{url=linkOf(x);text=`Thought of you. ${t} always makes me smile. Here is the trailer:`}
  return {t,url,text}}
@@ -11091,32 +11112,38 @@ async function shareOut(x,inv){const {t,url,text}=shareLink(x,inv);
  try{await navigator.clipboard.writeText(text+' '+url);toast(inv?'Link with your invite copied.':'Link copied. Paste it to someone you love.')}catch(e){prompt('Copy this link',url)}}
 function toCircle(x){const F=window.happyFromUs;if(!F||!F.member)return;
  if(window.happyBooks&&happyBooks.close&&happyBooks.current)happyBooks.close();
+ /*LRN*/const rd=x.type==='lesson'&&document.documentElement.classList.contains('rd-on');if(rd)happyReader.close();
  setTimeout(()=>{F.compose();let n=0;(function wait(){const s=$('fruNote'),tool=s&&s.querySelector('.fru-tools button[data-k="link"]');if(!tool){if(++n<40)setTimeout(wait,60);return}
   tool.click();const inp=s.querySelector('#fruLn');if(!inp)return;inp.value=linkOf(x);inp.dispatchEvent(new Event('input',{bubbles:true}));
   const att=inp.closest('.fru-att');if(att){inp.style.display='none';const c=document.createElement('div');c.className='frs-card';c.innerHTML=cardHtml(x,'compose')+'<button type="button" class="frs-rm" aria-label="Remove">\u00d7</button>';att.prepend(c);
    c.querySelector('.frs-rm').onclick=()=>{inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));c.remove();inp.style.display=''}}
-  const tx=s.querySelector('#fruTx');if(tx){tx.placeholder=x.type==='book'?'Why this made you think of them\u2026':'Why this one is for them\u2026';setTimeout(()=>tx.focus(),350)}})()},300)}
+  const tx=s.querySelector('#fruTx');if(tx){tx.placeholder=x.type==='book'?'Why this made you think of them\u2026':'Why this one is for them\u2026';/*LRN*/if(x.type==='lesson'&&!tx.value.trim()){tx.value=x.g.say[x.w||0];tx.dispatchEvent(new Event('input',{bubbles:true}))}setTimeout(()=>tx.focus(),350)}})()},rd?620:300)}
 let sh=null,downOn=null;
-function closeShare(fromPop){if(!sh||!sh.classList.contains('on'))return;sh.classList.remove('on');if(!fromPop&&history.state&&history.state.hx==='frs')history.back()}
+function closeShare(fromPop){if(!sh||!sh.classList.contains('on'))return;sh.classList.remove('on');/*LRN: the keyboard goes back to the button it came from*/{const o=opener;opener=null;if(o&&o!==document.body)setTimeout(()=>{if(o.isConnected&&o.offsetWidth&&!sh.classList.contains('on')&&(document.activeElement===document.body||document.activeElement.matches('section')||sh.contains(document.activeElement)))o.focus({preventScroll:true})},120)}if(!fromPop&&history.state&&history.state.hx==='frs')history.back()}
 addEventListener('popstate',()=>{if(sh&&sh.classList.contains('on')&&!(history.state&&history.state.hx==='frs'))closeShare(true)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sh&&sh.classList.contains('on')){e.stopPropagation();closeShare()}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sh&&sh.classList.contains('on')){e.stopPropagation();closeShare()}/*LRN*/else if(e.key==='Tab'&&sh&&sh.classList.contains('on')){const f=[...sh.querySelectorAll('button,input')].filter(b=>b.offsetParent),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i<0||i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}e.stopPropagation()}else if(sh&&sh.classList.contains('on')&&/^(Arrow|Page|Home$|End$)/.test(e.key))e.stopPropagation()},true);
 function then(fn){closeShare();setTimeout(fn,180)}
-function send(x){const F=window.happyFromUs,mem=!!(F&&F.member),names=mem&&F.names?F.names:[];
+/*LRN*/let opener=null;
+function send(x){opener=document.activeElement;const les=x.type==='lesson',F=window.happyFromUs,mem=!!(F&&F.member),names=mem&&F.names?F.names:[];
  if(!sh){sh=document.createElement('div');sh.id='frsSh';sh.className='frs-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label','Share');document.body.appendChild(sh);
   sh.addEventListener('pointerdown',e=>{downOn=e.target});sh.addEventListener('click',e=>{if(e.target.classList.contains('frs-dim')&&downOn===e.target)closeShare()})}
- const sub=x.type==='book'?'Opens the book in Happy. No account needed.':'Sends the trailer.';
+ const sub=les?'No account needed.'/*LRN*/:x.type==='book'?'Opens the book in Happy. No account needed.':'Sends the trailer.';
  const circleRow=mem?`<button type="button" class="frs-op" data-o="circle"><span class="frs-ic">${ICS.circle}</span><span><b>Send to your circle</b><small>${names.length?'A private note for '+esc(list(names.slice(0,3)))+(names.length>3?' and others':''):'A private note, only for your people'}</small></span>${CHEV}</button>`
   :`<button type="button" class="frs-op" data-o="start"><span class="frs-ic">${ICS.plus}</span><span><b>Start a circle</b><small>A private space for notes with the people closest to you. Send things there anytime.</small></span>${CHEV}</button>`;
- sh.innerHTML=`<div class="frs-dim"></div><div class="frs-pan"><div class="frs-grab"></div>
-  <div class="frs-hd">${x.type==='book'?`<div class="frs-cv" style="--fc:${x.b.c};--ft2:${x.b.x}">${esc(x.b.s||'')}</div>`:`<div class="frs-cv frs-f"><img alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(x.f.yt)}/mqdefault.jpg" onerror="this.remove()"></div>`}<div><p>Share</p><h3>${esc(titleOf(x))}</h3></div><button type="button" class="frs-x" aria-label="Close">\u00d7</button></div>
+ /*LRN*/x.w=x.w||0;const HD=les?`<div class="frs-pv" style="--fc:${x.g.c};background-image:url(img/learn/${x.g.pic}.webp)"><img alt="${esc(x.g.t)}" src="s/img/learn-${x.g.k}.jpg" onerror="this.remove()"></div><button type="button" class="frs-x" aria-label="Close">\u00d7</button>
+  <div class="frs-say" role="group" aria-label="Add your words"><p>Add your words</p><div>${x.g.say.map((t,i)=>`<button type="button" aria-pressed="${i===x.w}" data-w="${i}">${esc(t)}</button>`).join('')}</div></div>`:'';
+ sh.innerHTML=`<div class="frs-dim"></div><div class="frs-pan${les?' frs-les':''}"><div class="frs-grab"></div>
+  ${les?HD:`<div class="frs-hd">${x.type==='book'?`<div class="frs-cv" style="--fc:${x.b.c};--ft2:${x.b.x}">${esc(x.b.s||'')}</div>`:`<div class="frs-cv frs-f"><img alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(x.f.yt)}/mqdefault.jpg" onerror="this.remove()"></div>`}<div><p>Share</p><h3>${esc(titleOf(x))}</h3></div><button type="button" class="frs-x" aria-label="Close">\u00d7</button></div>`}
 ${mem?circleRow:''}
   <button type="button" class="frs-op frs-lk" data-o="link"><span class="frs-ic">${ICS.link}</span><span><b>Share a link</b><small>To anyone, by message or any app. ${sub}</small></span>${CHEV}</button>
   ${mem&&F.code?`<label class="frs-inv"><input type="checkbox" id="frsInv"><i class="frs-sw" aria-hidden="true"></i><span>Invite them to my circle too<small>They still choose to join. Nobody is added on their own.</small></span></label>`:''}
   ${mem?'':circleRow}</div>`;
  sh.querySelector('.frs-x').onclick=()=>closeShare();
+ /*LRN*/sh.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{x.w=+b.dataset.w;sh.querySelectorAll('[data-w]').forEach(q=>q.setAttribute('aria-pressed',q===b))});
  sh.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=b.dataset.o,inv=!!(sh.querySelector('#frsInv')||{}).checked;
   if(o==='link')then(()=>shareOut(x,inv));
   else if(o==='circle')then(()=>toCircle(x));
+  else if(les)then(()=>happyLearn.out(()=>F&&F.start?F.start():toast('Open From us on Home to start a circle.')));/*LRN*/
   else then(()=>{if(window.happyBooks&&happyBooks.current)happyBooks.close();setTimeout(()=>F&&F.start?F.start():toast('Open From us on Home to start a circle.'),320)})});
  requestAnimationFrame(()=>requestAnimationFrame(()=>sh.classList.add('on')));
  history.pushState({hx:'frs'},'');setTimeout(()=>sh.querySelector('.frs-op').focus({preventScroll:true}),380)}
@@ -11124,8 +11151,9 @@ ${mem?circleRow:''}
 /* notes: a link to a shelf book or a Watch film becomes a small card */
 function upgrade(root){(root.querySelectorAll?root:document).querySelectorAll('.fru-note a.l:not([data-frs])').forEach(a=>{a.dataset.frs=1;const x=parse(a.getAttribute('href'));if(!x)return;
  const c=document.createElement('div');c.className='frs-card';c.innerHTML=cardHtml(x,'note');a.replaceWith(c);
- const nr=document.createElement('span');nr.className='frs-nr';nr.textContent=x.type==='book'?'No need to read it or reply.':'No need to watch or reply.';c.after(nr)})}
+ const nr=document.createElement('span');nr.className='frs-nr';nr.textContent=x.type!=='film'/*LRN*/?'No need to read it or reply.':'No need to watch or reply.';c.after(nr)})}
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches&&n.matches('.fru-note,.fru-note *')||n.querySelector&&n.querySelector('.fru-note a.l'))){upgrade(n.closest?n.closest('.fru-ly,.fru-sh,body')||document:document)}}).observe(document.body,{childList:true,subtree:true});
+/*LRN*/document.addEventListener('click',e=>{const b=e.target.closest('.frs-go[data-lesson]');if(!b)return;e.preventDefault();window.happyLearn&&happyLearn.open(b.dataset.lesson,{from:b,lab:'Back'})});
 document.addEventListener('click',e=>{const b=e.target.closest('.frs-go[data-read]');if(!b)return;e.preventDefault();window.happyReader&&happyReader.open(b.dataset.read)});
 
 /* "Send to someone" on the open book cover */
@@ -11733,8 +11761,9 @@ html.ln-on #fndB,html.ln-on #sndDisc{visibility:hidden}
 #lnS button,#lnS a{font:inherit;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ln-pic{position:relative;height:calc(100vw*.98);background:var(--lnh) 50% 52%/cover no-repeat}
 .ln-pic::after{content:"";position:absolute;inset:auto 0 -1px;height:58%;background:linear-gradient(180deg,rgba(var(--lnd),0),rgb(var(--lnd)) 88%)}
-#lnS .ln-x{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));left:14px;height:44px;padding:0 16px 0 12px;border:0;border-radius:99px;background:rgba(var(--lnx),.62);display:flex;align-items:center;gap:7px;font-size:15px;font-weight:650;cursor:pointer}
-.ln-x svg{width:17px;height:17px}
+#lnS :is(.ln-x,.ln-sh){position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));left:14px;height:46px;padding:0 16px 0 12px;border:0;border-radius:99px;background:rgba(var(--lnx),.62);display:flex;align-items:center;gap:7px;font-size:15px;font-weight:650;cursor:pointer}
+#lnS .ln-sh{left:auto;right:14px;padding:0 17px 0 13px;gap:8px}
+.ln-x svg{width:17px;height:17px}.ln-sh svg{width:18px;height:18px}
 .ln-in{position:relative;z-index:2;margin-top:-92px;padding:0 21px 48px}
 .ln-in h2{margin:0;font-size:46px;line-height:.93;letter-spacing:-.05em;font-weight:800;text-wrap:balance;text-shadow:0 2px 18px rgba(4,34,34,.45)}
 .ln-in .ln-by{text-wrap:balance;margin:12px 0 0;font-size:15.5px;line-height:1.35;font-weight:500;color:var(--lnq)}
@@ -11783,7 +11812,7 @@ html.ln-on #fndB,html.ln-on #sndDisc{visibility:hidden}
  #lnS{overflow:auto;background:rgb(var(--lnl))}
  .ln-pic{position:absolute;inset:0;height:max(100%,800px);background:var(--lnw) 50% 60%/cover no-repeat}
  .ln-pic::after{inset:0;height:auto;background:linear-gradient(90deg,rgba(var(--lns),.78),rgba(var(--lns),.35) 40%,transparent 58%),linear-gradient(0deg,rgba(var(--lns),.94),rgba(var(--lns),0) 27%)}#lnS:is([data-k=small-habit],[data-k=start]) .ln-pic::after{background:linear-gradient(90deg,rgba(var(--lns),.95),rgba(var(--lns),.88) 27%,rgba(var(--lns),.6) 40%,rgba(var(--lns),0) 58%),linear-gradient(0deg,rgba(var(--lns),.97),rgba(var(--lns),.84) 14%,rgba(var(--lns),0) 33%)}
- #lnS .ln-x{top:26px;left:max(30px,calc(50vw - 600px))}
+ #lnS :is(.ln-x,.ln-sh){top:26px;left:max(30px,calc(50vw - 600px))}#lnS .ln-sh{left:auto;right:max(30px,calc(50vw - 600px))}
  .ln-in{margin:0;min-height:max(100vh,800px);box-sizing:border-box;padding:104px max(30px,calc(50vw - 600px)) 30px;display:grid;grid-template-columns:440px 1fr;grid-template-rows:auto auto auto auto 1fr auto auto}
  .ln-tr{grid-column:2;grid-row:3/8;align-self:end;justify-self:end;width:330px;box-sizing:border-box;margin:0;padding:22px 24px 24px;border:0;border-radius:5px;background:rgb(var(--lns))}.ln-tr b{font-size:26px}
  .ln-in h2{font-size:80px;grid-column:1/-1;max-width:7.4ch}#lnS:not([data-k=hard-talk]) h2{max-width:11.6ch;text-wrap:balance}.ln-in .ln-by{font-size:18px;grid-column:1/-1;margin-top:18px}
@@ -11847,7 +11876,9 @@ html.ln-on #fndB,html.ln-on #sndDisc{visibility:hidden}
 #rdR .ln-bt .ln-yes{flex:1;background:#F6BD3C;color:#241703;box-shadow:0 10px 20px -12px rgba(60,30,0,.7)}
 #rdR .ln-bt .ln-nah{color:var(--rtx);font-weight:650}
 .ln-end .ln-ok{display:none;margin-top:24px}.ln-end .ln-ok b{display:block;font-size:19px;line-height:1.25;font-weight:750;letter-spacing:-.025em;color:var(--lnink);text-wrap:balance}
-#rdR .ln-ok button{height:52px;margin-top:16px;padding:0 22px;border-radius:16px;background:var(--rtx);color:var(--rbg);font-size:17px;font-weight:750;letter-spacing:-.015em}
+#rdR .ln-ok div{display:flex;gap:10px;margin-top:16px}.ln-give svg{width:18px;height:18px}
+#rdR .ln-ok button{height:52px;padding:0 22px;border-radius:16px;background:var(--rtx);color:var(--rbg);font-size:17px;font-weight:750;letter-spacing:-.015em}
+#rdR .ln-ok .ln-give{display:flex;align-items:center;gap:8px;padding:0 18px;background:color-mix(in srgb,var(--rtx) 9%,transparent);color:var(--rtx)}
 .ln-end.ln-said .ln-bt{display:none}.ln-end.ln-said .ln-ok{display:block}
 /* the try in One step */
 .ln-from{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:5px}
@@ -11862,11 +11893,13 @@ const LV=window.happyLeave,D=document.documentElement,RM=matchMedia('(prefers-re
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* The six goals. pic: the picture, at: which part of it stays in view, c/f/x: wall, floor under the words, words.
    A lesson is there when it has a card. Its text is books/<k>.json and loads only when you open it.
+   say = the words you can put on the card when you share it. Links that are sent carry the number, so never change the order.
    tri = the small try: under two minutes, free, and it works when you are alone */
 const G=[
  {k:'hard-talk',t:'Have a hard talk',pic:'talk3',at:'50% 62%',c:'#1D8A86',f:'#0C5655',x:'#fff',
   by:'With ideas from Never Split the Difference, by Chris Voss',min:7,
   end:'talk4',
+  say:['Good luck with your talk.','This helped me.','I liked this one.'],
   card:[['Say their side first.','It sounds like…'],['Ask for one thing.','I’d like…'],['Stuck? Ask how.','How can we make this work for both of us?']],
   tri:'Say your ask out loud once, alone, in one sentence.',sub:'It takes less than a minute. Nobody has to hear it.',
   talk:{yt:'MjhDkNmtjy0',t:'Watch Chris Voss',s:'His free talk, 12 min',im:'voss.jpg'},isbn:'9780062407801',im:'book.webp',fnd:'fnd-r-talk',
@@ -11874,6 +11907,7 @@ const G=[
   find:'negotiate negotiation raise salary pay boss manager conversation conversations confront argue argument fight flatmate roommate conflict ask difficult honest speak say no lesson learn'},
  {k:'small-habit',t:'Keep a small habit',pic:'door',at:'62% 78%',c:'#F3CC4E',f:'#F0BC3C',x:'#2B1B02',
   by:'With ideas from Atomic Habits, by James Clear',min:6,end:'door5',
+  say:['Shall we both try this?','This helped me.','I liked this one.'],
   card:[['Make it tiny.','I read one page.'],['Hang it on something.','After I brush my teeth…'],['Put it in sight.','The book is on my pillow.']],
   tri:'Put the thing you need where you will see it tomorrow.',sub:'Shoes by the door, a book on your pillow. It takes less than a minute.',
   talk:{yt:'mNeXuCYiE0U',t:'Watch James Clear',s:'His free talk about small habits',im:'clear.jpg'},isbn:'9780735211292',im:'book.webp',fnd:'fnd-r-habit',
@@ -11881,6 +11915,7 @@ const G=[
   find:'routine discipline willpower motivation start exercise gym run running walk yoga floss keep going stick atomic james clear tiny two minutes lesson learn'},
  {k:'money',t:'Feel calmer about money',pic:'purse',at:'50% 66%',c:'#8CC9A6',f:'#86C3A0',x:'#0C2B1F',
   by:'With ideas from The Psychology of Money, by Morgan Housel',min:6,end:'mug2',
+  say:['I liked this one.','This helped me.','Shall we both try this?'],
   card:[['Buy it for you.','Would I want this if nobody saw it?'],['Keep a little apart.','The first five go in the jar.'],['Choose your enough.','Enough for me is…']],
   tri:'Write down one thing you bought that still makes you happy.',sub:'On paper or in your phone. Nobody else sees it.',
   isbn:'9780857197689',im:'book.webp',fnd:'fnd-r-money',
@@ -11888,6 +11923,7 @@ const G=[
   find:'money worry save saving savings spend spending buy shopping rich poor compare jealous neighbour enough salary bank account psychology morgan housel lesson learn'},
  {k:'speak',t:'Speak in front of people',pic:'mic',at:'50% 52%',c:'#A3131F',f:'#4A150B',x:'#fff',
   by:'With ideas from TED Talks, by Chris Anderson',min:5,end:'mic2',
+  say:['Good luck up there.','This helped me.','I liked this one.'],
   card:[['Bring one thing.','The one thing I want you to remember is…'],['Trust your face.','They see less than I feel.'],['Find a friendly face.','I talk to one person at a time.']],
   tri:'Say your one idea out loud to your phone, then delete it.',sub:'One sentence is enough. Nobody else hears it.',
   talk:{yt:'-FOCpMAww28',t:'Watch Chris Anderson',s:'His free talk, 8 min',im:'anderson.jpg'},isbn:'9780544634497',im:'book.webp',fnd:'fnd-r-speak',
@@ -11895,6 +11931,7 @@ const G=[
   find:'speech presentation present toast wedding stage audience nervous nerves shy stage fright public talk class ted chris anderson voice shake lesson learn'},
  {k:'start',t:'Start something small',pic:'stand',at:'48% 64%',c:'#6DB4E2',f:'#8CC3E8',x:'#08263F',
   by:'With ideas from The Lean Startup, by Eric Ries',min:5,end:'lemon',
+  say:['I like your idea.','This helped me.','I liked this one.'],
   card:[['Make it smaller.','One cake for six people.'],['Begin with one person.','Can I try something out on you?'],['Know your question.','Does anybody want a second piece?']],
   tri:'Write down the smallest version you could show to one person.',sub:'One line is enough. You do not have to show it yet.',
   talk:{yt:'TK5oi8YfMWY',t:'Watch Eric Ries',s:'A free clip from Stanford',im:'ries.jpg'},isbn:'9780307887894',im:'book.webp',fnd:'fnd-r-start',
@@ -11902,6 +11939,7 @@ const G=[
   find:'startup business company founder idea dream project plan shop side hustle money customer entrepreneur eric ries lean lesson learn'},
  {k:'switch-off',t:'Switch off after a long day',pic:'rest',at:'46% 44%',c:'#22234F',f:'#14153B',x:'#fff',
   by:'With ideas from The Gospel of Relaxation, by William James',min:5,end:'moon',eve:1,
+  say:['You had a long day.','This helped me.','I liked this one.'],
   card:[['Let your body go first.','The chair can hold me now.'],['Hang up the day.','The day is on the hook.'],['Put tomorrow on paper.','The list stays awake. I don’t have to.']],
   tri:'Let your jaw and shoulders go soft for one minute.',sub:'You can sit, stand or lie down. Nobody sees it.',
   free:{u:'https://www.gutenberg.org/ebooks/16287',t:'Read the whole talk',s:'Free, from 1899, in old words',im:'book.webp'},fnd:'fnd-r-off',
@@ -11943,10 +11981,11 @@ const ribbons=()=>sec.querySelectorAll('.ln-g').forEach(b=>{const h=half(b.datas
 
 /* ---------- a lesson: the card first, then the lesson, the talk, the book ---------- */
 const S=document.createElement('div');S.id='lnS';S.setAttribute('role','dialog');S.setAttribute('aria-modal','true');S.setAttribute('aria-labelledby','lnT');document.body.appendChild(S);
-let cur=null,from=null,closing=false,off={},gone={};
-const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+let cur=null,from=null,lab='Learn',closing=false,off={},gone={};
+const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+ SHI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/></svg>';/* the same sign as Share on a book */
 function draw(g){S.dataset.k=g.k;
- S.innerHTML=`<div class="ln-pic" style="--lnh:url(img/learn/${g.pic}.webp);--lnw:url(img/learn/${g.pic}-f.webp)"></div><button type="button" class="ln-x">${ARW}Learn</button>
+ S.innerHTML=`<div class="ln-pic" style="--lnh:url(img/learn/${g.pic}.webp);--lnw:url(img/learn/${g.pic}-f.webp)"></div><button type="button" class="ln-x">${ARW}${lab}</button>${window.happySend?`<button type="button" class="ln-sh" aria-label="Share this lesson">${SHI}Share</button>`:''}
 <div class="ln-in"><h2 id="lnT">${g.t}</h2><p class="ln-by">${g.by}</p>
 <ol class="ln-card">${g.card.map(([a,b])=>`<li><b>${a}</b><span>“${b}”</span></li>`).join('')}</ol>
 <button type="button" class="ln-go"></button><div class="ln-tr" aria-live="polite" hidden></div>
@@ -11967,7 +12006,7 @@ function paint(){if(!cur)return;const g=cur,p=place(g.k),go=S.querySelector('.ln
   if(had){const b=T.querySelector('button');b&&b.focus({preventScroll:true})}}}
 const box=el=>{const r=el&&el.isConnected&&el.getBoundingClientRect();return r&&r.width&&r.bottom>0&&r.top<innerHeight?`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`:''};
 function open(k,o){const g=by(k);if(!g)return false;if(cur&&!closing)return cur===g;if(closing)shut();
- o=o||{};cur=g;from=o.from||null;draw(g);S.classList.remove('ln-away');S.classList.add('on');D.classList.add('ln-on');S.scrollTop=0;
+ o=o||{};cur=g;from=o.from||null;lab=o.lab||'Learn';/* opened from a note: Back, because there is no Learn page under it */draw(g);S.classList.remove('ln-away');S.classList.add('on');D.classList.add('ln-on');S.scrollTop=0;
  if(S.animate&&!o.still){const b=!RM.matches&&box(from);S.animate(b?[{clipPath:b,opacity:.7},{clipPath:'inset(0 0 0 0)',opacity:1}]:[{opacity:0},{opacity:1}],{duration:b?420:200,easing:'cubic-bezier(.22,1,.36,1)'})}
  S.querySelector('.ln-x').focus({preventScroll:true});return true}
 function shut(){closing=false;S.getAnimations&&S.getAnimations().forEach(a=>a.cancel());S.classList.remove('on','ln-away');D.classList.remove('ln-on');cur=null;S.innerHTML='';ribbons()}
@@ -11985,13 +12024,15 @@ if(history.state&&/^ln(pl)?$/.test(history.state.hx))history.replaceState(null,'
 const read=(k,el)=>window.happyReader&&happyReader.open(k,{from:el});
 /* from a lesson to another page of Happy: the reader and the lesson close first, each with its own Back step */
 let going=0;function leave(to){if(going)return;going=1;const st=()=>(history.state&&history.state.hx)||'',rd=D.classList.contains('rd-on');let n=0;
- const page=()=>{if((cur||/^(ln|rd)/.test(st()))&&n++<30){setTimeout(page,60);return}going=0;if(to==='light'){window.firstLight&&firstLight.open();return}location.hash='#'+({habits:'habits',slow:'slow'}[to]||'simple');if(to==='bills')setTimeout(()=>window.happySimple&&happySimple.open(to),160)};
+ const page=()=>{if((cur||/^(ln|rd)/.test(st()))&&n++<30){setTimeout(page,60);return}going=0;if(typeof to==='function'){to();return}if(to==='light'){window.firstLight&&firstLight.open();return}location.hash='#'+({habits:'habits',slow:'slow'}[to]||'simple');if(to==='bills')setTimeout(()=>window.happySimple&&happySimple.open(to),160)};
  const les=()=>{if(D.classList.contains('rd-on')&&n++<30){setTimeout(les,60);return}n=0;setTimeout(()=>{from=null;close();setTimeout(page,120)},rd?160:0)};
  if(rd)happyReader.close();les()}
+/* share: the same sheet as a book or a film (block FRS), with the card on top */
+const gift=k=>{const g=by(k);return g?{k,t:g.t,min:g.min,pic:g.pic,at:g.at,c:g.c,say:g.say}:null},give=k=>{const g=gift(k);g&&window.happySend&&happySend.send({type:'lesson',k,g})};
 const help=()=>window.happyHelp&&happyHelp.open({solo:1});
 const tick=(k,un)=>{dispatchEvent(new CustomEvent('happy:try',{detail:{k,un}}));paint()};/* One step counts it: a day has one step */
 S.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur||closing)return;const c=b.classList,k=cur.k;
- if(c.contains('ln-x'))close();else if(c.contains('ln-go'))read(k,b);else if(c.contains('ln-hp'))help();else if(c.contains('ln-tk'))watch(cur);else if(c.contains('ln-min'))breathe();else if(c.contains('ln-nx'))leave(cur.go.to);
+ if(c.contains('ln-x'))close();else if(c.contains('ln-sh'))give(k);else if(c.contains('ln-go'))read(k,b);else if(c.contains('ln-hp'))help();else if(c.contains('ln-tk'))watch(cur);else if(c.contains('ln-min'))breathe();else if(c.contains('ln-nx'))leave(cur.go.to);
  else if(c.contains('ln-did')){tick(k);if((all()[k]||{}).s!=='done')say(FULL)}else if(c.contains('ln-un'))tick(k,1);else if(c.contains('ln-put')&&!put(k,{s:'on',o:''}))say(FULL)});
 
 /* the author's talk, inside Happy. The music makes room for it */
@@ -12014,17 +12055,18 @@ function sit(){const E=window.happyEmber;if(!cur||closing||!E||!E.openPet)return
 /* ---------- inside the reader: Talk to someone, and the last page ---------- */
 const BK={};G.forEach(g=>{if(g.card)BK[g.k]={k:g.k,t:g.t,a:'Written by Happy',ln:1}});
 function end(k){const g=by(k),h=new Date().getHours(),e=all()[k],said=e&&e.s==='on'&&due()===g;
- return `<div class="rd-end ln-end${said?' ln-said':''}"><div class="rd-im" style="--lni:url(img/learn/${g.end}.webp)"></div><small>${!g.eve&&(h>=21||h<4)?'One small try, for tomorrow':'One small try'}</small><h3>${g.tri}</h3><p>${g.sub}</p><div class="ln-bt"><button type="button" class="ln-yes">I’ll try it</button><button type="button" class="ln-nah">Not now</button></div><div class="ln-ok" role="status"><b>${said?waits():''}</b><button type="button" class="ln-fin">Back to the card</button></div></div>`}
-$('rdR').addEventListener('click',e=>{const b=e.target.closest('.ln-yes,.ln-nah,.ln-fin,.ln-help');if(!b)return;if(b.classList.contains('ln-help')){b.dataset.go?leave(b.dataset.go):help();return}
+ return `<div class="rd-end ln-end${said?' ln-said':''}"><div class="rd-im" style="--lni:url(img/learn/${g.end}.webp)"></div><small>${!g.eve&&(h>=21||h<4)?'One small try, for tomorrow':'One small try'}</small><h3>${g.tri}</h3><p>${g.sub}</p><div class="ln-bt"><button type="button" class="ln-yes">I’ll try it</button><button type="button" class="ln-nah">Not now</button></div><div class="ln-ok" role="status"><b>${said?waits():''}</b><div><button type="button" class="ln-fin">Back to the card</button>${window.happySend?`<button type="button" class="ln-give" aria-label="Share this lesson">${SHI}Share</button>`:''}</div></div></div>`}
+$('rdR').addEventListener('click',e=>{const b=e.target.closest('.ln-yes,.ln-nah,.ln-fin,.ln-help,.ln-give');if(!b)return;if(b.classList.contains('ln-help')){b.dataset.go?leave(b.dataset.go):help();return}
  const m=window.happyReader&&happyReader.book,k=m&&m.ln&&m.k;if(!k)return;
- if(b.classList.contains('ln-yes')){const ok=put(k,{s:'on',o:''});/* the turning page holds copies of this one */$('rdR').querySelectorAll('.ln-end').forEach(x=>{x.querySelector('.ln-ok b').textContent=ok?waits():FULL;x.classList.add('ln-said')});const f=$('rdFl').querySelector('.ln-fin');f&&f.focus({preventScroll:true})}
+ if(b.classList.contains('ln-give'))give(k);
+ else if(b.classList.contains('ln-yes')){const ok=put(k,{s:'on',o:''});/* the turning page holds copies of this one */$('rdR').querySelectorAll('.ln-end').forEach(x=>{x.querySelector('.ln-ok b').textContent=ok?waits():FULL;x.classList.add('ln-said')});const f=$('rdFl').querySelector('.ln-fin');f&&f.focus({preventScroll:true})}
  else{if(b.classList.contains('ln-nah')&&!all()[k])put(k,{s:'off'});happyReader.close()}});
 
 let tt=0;const toEl=document.createElement('div');toEl.id='lnTo';toEl.hidden=true;toEl.setAttribute('role','status');document.body.appendChild(toEl);
 function say(m){toEl.textContent=m;toEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toEl.hidden=true},3200)}
 
 /* ---------- keys ---------- */
-document.addEventListener('keydown',e=>{if(!cur||closing||P.open||S.classList.contains('ln-away')||D.classList.contains('rd-on')||document.querySelector('.hlp-solo'))return;
+document.addEventListener('keydown',e=>{if(!cur||closing||P.open||S.classList.contains('ln-away')||D.classList.contains('rd-on')||document.querySelector('.hlp-solo,.frs-sh.on,.fru-sh.on'))return;
  if(e.key==='Escape'){e.preventDefault();close()}
  else if(e.key==='Tab'){const f=[...S.querySelectorAll('button,a[href]')].filter(x=>x.offsetWidth),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}}});
 /* ---------- it stays true: the reader closed, a new day, another tab, the account ---------- */
@@ -12034,7 +12076,12 @@ addEventListener('storage',e=>{if(e.key===KEY)tell()});addEventListener('online'
 /* the phone closed Happy while a lesson was open: it is there again (a lesson in the reader comes back through the reader, with this page under it) */
 LV.room('lesson',()=>cur&&!closing&&!D.classList.contains('rd-on')&&!document.querySelector('.hlp-solo')?{k:cur.k}:0,d=>open(d.k,{still:1}));
 ribbons();
-window.happyLearn={open,close,read,sit,now,did,undid,aside:k=>put(k,{s:'off',o:''}),end,book:k=>BK[k]||null,all,join,put:a=>{LV.set(KEY,clean(a));tell()},find:G.filter(g=>g.card).map(g=>[g.k,g.t,g.find,g.fnd])};
+/* ?lesson=<k>#learn, from the page somebody was sent (happy/s/learn-<k>/): the lesson opens at once, with its card under it. &ask=1 opens Talk to someone */
+{const q=new URLSearchParams(location.search),k=q.get('lesson'),ask=q.get('ask');if(k!==null){let n=0;const t=setInterval(()=>{const up=!sec.hidden&&!(window.happyHome&&happyHome.isOpen)&&!D.classList.contains('mem-wait')&&document.readyState==='complete';
+ if(!up){n++;if(n===40&&$('t-learn'))$('t-learn').click();if(n<120)return}clearInterval(t);
+ try{const u=new URL(location.href);u.searchParams.delete('lesson');u.searchParams.delete('ask');history.replaceState(history.state,'',u)}catch(e){}
+ if(!up||!by(k)||cur||D.classList.contains('rd-on'))return;open(k,{still:1});setTimeout(()=>{if(cur&&cur.k===k)ask?help():read(k)},140)},60)}}
+window.happyLearn={open,close,read,sit,gift,out:leave,now,did,undid,aside:k=>put(k,{s:'off',o:''}),end,book:k=>BK[k]||null,all,join,put:a=>{LV.set(KEY,clean(a));tell()},find:G.filter(g=>g.card).map(g=>[g.k,g.t,g.find,g.fnd])};
 tell();
 })();
 </script>
