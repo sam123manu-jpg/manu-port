@@ -5101,8 +5101,16 @@ html.phn-doc :is(#sunrise,#shake):not([hidden]){position:relative!important;inse
 html.phn-doc #sunrise{--sr-b:calc(100lvh - 100svh + 24px)!important}
 html.phn-doc #shake{--sk-b:calc(100lvh - 100svh + 24px)!important}
 /* Feed sky: sticky 100lvh layers inside the page in place of fixed ones (JS moves the canvases in). */
-html.phn-doc .phn-sky{position:sticky;top:0;left:0;width:100%;height:100lvh;margin-bottom:-100lvh;overflow:hidden;pointer-events:none;z-index:0}
-html.phn-doc .phn-sky.f{z-index:4}
+/*BAR2*//* The sticky part is a 1 px pin and the sky hangs from it: a full-width sticky layer makes Safari's address bar solid. */
+.phn-pin{position:sticky;top:0;left:0;width:1px;height:1px;margin-bottom:-1px;pointer-events:none;z-index:0}
+.phn-pin.f{z-index:4}
+html.phn-doc .phn-sky{position:absolute;top:0;left:0;width:100vw;height:100lvh;overflow:hidden;pointer-events:none}
+/* the same for the opening of Not behind; it now also runs on under the address bar */
+html.phn-doc .lb-hero{height:calc(120svh + 100lvh)}
+.phn-pin.lb{height:1px;margin-bottom:calc(100lvh - 1px);pointer-events:auto;z-index:auto}
+html.phn-doc .phn-pin.lb>.lb-stick{position:absolute;top:0;left:0;width:100vw;height:100lvh}
+html.phn-doc .phn-pin.lb .lb-cue{margin-bottom:calc(100lvh - 100svh)}
+html.fel-w [role=tabpanel]:not(#ldGrid),html.fel-w .phn-pin{opacity:0!important}
 html.phn-doc:not(.phn-feed) .phn-sky{visibility:hidden}
 html.phn-doc .phn-sky>#gl,html.phn-doc .phn-sky>#sndGame,html.phn-doc .phn-sky>.snd-sun{position:absolute!important}
 html.phn-doc .phn-sky>#gl,html.phn-doc .phn-sky>#sndGame{inset:0!important;width:100%!important;height:100%!important}
@@ -5229,9 +5237,11 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
   /* Feed sky: move the fixed canvases into two sticky 100lvh layers at the top of the page (back: sky + sun, front: spark game). */
   {const gl=document.getElementById('gl');if(gl&&gl.parentElement===document.body){const bk=document.createElement('div');bk.className='phn-sky';bk.setAttribute('aria-hidden','true');
     const fr=document.createElement('div');fr.className='phn-sky f';fr.setAttribute('aria-hidden','true');
-    document.body.insertBefore(bk,gl);bk.appendChild(gl);bk.after(fr);
+    /*BAR2*/const pin=(k,c)=>{const d=document.createElement('div');d.className=c;d.setAttribute('aria-hidden','true');d.appendChild(k);return d},bp=pin(bk,'phn-pin');
+    document.body.insertBefore(bp,gl);bk.appendChild(gl);bp.after(pin(fr,'phn-pin f'));
     const mv=()=>{const sun=document.getElementById('sndSun'),g=document.getElementById('sndGame');if(sun&&sun.parentElement!==bk)bk.appendChild(sun);if(g&&g.parentElement!==fr)fr.appendChild(g);return sun&&g};
     if(!mv()){let n=0;const t=setInterval(()=>{if(mv()||++n>40)clearInterval(t)},250)}}}
+  /*BAR2*/{const k=document.querySelector('.lb-hero>.lb-stick');if(k){const d=document.createElement('div');d.className='phn-pin lb';k.before(d);d.appendChild(k)}}
   const glc=document.getElementById('gl'),gs=document.createElement('canvas');gs.width=gs.height=1;const gx=gs.getContext('2d',{willReadFrequently:true});
   const sampleGL=()=>{if(/*BAR*/over||!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
   setInterval(()=>requestAnimationFrame(sampleGL),500);
@@ -10593,7 +10603,34 @@ function sunTo(){if(!tabs)return;const b=R.classList.contains('ld-open')?$('t-ho
 let vt=null,replay=false,from=null; /* from: which tile opened this screen */
 const clip=(r,rad)=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round ${rad}px)`;
 const pseudo=(n,k,o)=>R.animate(k,{pseudoElement:`::view-transition-${n}(root)`,fill:'both',...o});
+/*BAR2*//* iPhone page scroll: no View Transition. While one runs Safari shows pictures of the page, cut off at its address bar, and the bar turns
+   solid. Here the new screen itself fades in: it moves in from the side, or grows out of the Home tile. The half sun still travels. */
+let swEnd=null;
+function swap(run,opt){
+ if(swEnd)swEnd();
+ const a=now(),tile=opt&&opt.tile,step=opt&&opt.step,tr=tile&&tile.getBoundingClientRect(),A=[];let live=true,tm=0,n=0;
+ sunTo();const x0=sun.offsetLeft,y0=sun.offsetTop;
+ const end=swEnd=()=>{if(!live)return;live=false;clearTimeout(tm);A.forEach(m=>m.cancel());swEnd=null;R.classList.remove('fel-vt','fel-w')};
+ const play=()=>{if(!live)return;const b=now();
+  /* a Home tile opens the Feed for a moment before its own screen: wait for that one, unseen */
+  const to=tile&&tile.dataset.go,late=!step&&(b===a||to&&b!==to&&$(to)&&$(to).getAttribute('role')==='tabpanel');
+  if(late&&n++<30){R.classList.toggle('fel-w',b!==a);tm=setTimeout(play,4);return}
+  R.classList.remove('fel-w');if(!step&&b===a){end();return}
+  let q=tr;if(!step&&!tile&&b==='ld'&&from&&from.to===a){const t=document.querySelector(`#ldGrid [data-go="${from.go}"]`),r=t&&t.getBoundingClientRect();if(r&&r.width&&r.bottom>60&&r.top<innerHeight-20)q=r}
+  if(!step)from=tile&&b!=='ld'?{to:b,go:tile.dataset.go}:null;
+  requestSync();sunTo();
+  const p=$(b),o={duration:step==='soft'?200:q?320:280,easing:'cubic-bezier(.22,1,.36,1)'};if(!p){end();return}
+  A.push(p.animate([{opacity:0},{opacity:1}],{...o,easing:'ease-out',duration:step==='soft'?200:220}));
+  /* a moved box takes its fixed parts with it: those screens only fade */
+  if(step!=='soft'&&!p.querySelector('.ffnav')){
+   if(q){const r=p.getBoundingClientRect();A.push(p.animate([{transformOrigin:`${q.left+q.width/2-r.left}px ${q.top+q.height/2-r.top}px`,transform:`scale(${tile?.93:1.05})`},{transformOrigin:`${q.left+q.width/2-r.left}px ${q.top+q.height/2-r.top}px`,transform:'none'}],o))}
+   else A.push(p.animate([{transform:`translateX(${(step||Math.sign(ORDER.indexOf(b)-ORDER.indexOf(a)))*18}px)`},{transform:'none'}],o))}
+  const dx=x0-sun.offsetLeft,dy=y0-sun.offsetTop;if(dx||dy)A.push(sun.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'}));
+  tm=setTimeout(end,440)};
+ R.classList.add('fel-vt');replay=true;try{run()}catch(e){end();throw e}finally{replay=false}
+ queueMicrotask(play)} /* after the page has switched, before the next picture is drawn */
 function change(run,opt){
+ if(R.classList.contains('phn-doc'))return swap(run,opt);
  if(vt){try{vt.skipTransition()}catch(e){}}
  const a=now(),tile=opt&&opt.tile,tr=tile&&tile.getBoundingClientRect();let mode='',back=null;const step=opt&&opt.step;
  sunTo();R.classList.add('fel-vt');if(step==='soft')R.classList.add('fel-soft');if(tile){R.classList.add('fel-tile');mode='in'}
