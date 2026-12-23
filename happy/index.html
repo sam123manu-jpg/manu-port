@@ -7111,6 +7111,7 @@ const P=[
 const A=[
  ['add','Add someone to your circle',()=>F().member?'They get a link from you':'Start your circle first','add invite people person friend mum mom dad sister brother girlfriend boyfriend partner family member circle join link','+',()=>F().member?F().invite():F().start()],
  ['write','Write a note to your circle',()=>'A line, photo, voice or video','write send note message photo voice video circle people friend birthday','fnd-r-cir',()=>F().compose(),()=>F().member],
+ /*LOK*/['look','Ember\u2019s look',()=>'Pick one, or just her','look looks change dress outfit style shape wave fox leaves curl headphones flame ember back','fnd-ember',()=>E().openSheet(E().lookView)],
  ['music','Change the music',()=>'Sound for the whole app','music sound song mute volume quiet vibe off','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Rain, fan or stream',()=>'A steady sound, also while you read','rain noise fan stream steady white background sound concentrate focus quiet window tent water','fnd-r-music',()=>happyRdSound.openSheet()],
  ['me','Your account',()=>'Sign in, sign out, another phone','account sign in login log out password email phone new delete profile name','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}]
@@ -9343,6 +9344,20 @@ html.emb-jam #embCv{z-index:4}
 .gr-sm{display:flex;justify-content:center;flex-wrap:wrap;gap:0 12px;margin-top:4px}.emb-sh.emh .gr-sm button{margin:0;min-height:44px;border:0;background:none;color:#A08B78;font:500 13.5px var(--ft),system-ui,sans-serif;text-decoration:underline;text-decoration-color:rgba(160,139,120,.5);text-underline-offset:4px;cursor:pointer;padding:0}
 @media(max-width:430px){.emb-sh.emh .gr-sm{gap:0 10px;margin-inline:-8px}.emb-sh.emh .gr-sm button{font-size:12.5px;letter-spacing:-.01em}}
 @media(prefers-reduced-motion:reduce){.emb-db,.emb-db i,.emb-dots i{animation:none}.emb-bp{transition:none}}
+/*LOK*/.lok-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.emb-sh .lok-t{appearance:none;position:relative;border:0;margin:0;padding:0 0 10px;min-height:0;border-radius:20px;background:#2A1D14;color:#E9D9C6;font:600 14px/1 var(--ft),system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;overflow:hidden;transition:background .25s,color .25s,scale .16s}
+.emb-sh .lok-t:active{scale:.96}.lok-t canvas{display:block;width:100%;aspect-ratio:1/1.12;pointer-events:none}
+.emb-sh .lok-t[aria-checked=true]{background:#6E3818;color:#FFF6E6;box-shadow:inset 0 0 0 3px #FFD9A0}
+.emb-sh .lok-t:focus-visible{outline:2px solid #FFD9A0;outline-offset:3px}
+.lok-a{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 0;padding:12px 4px;border:0;background:none;color:#F6EADB;text-align:left;font:600 16.5px/1.2 var(--ft),system-ui,sans-serif;cursor:pointer}
+.lok-a span{flex:1}.lok-a small{display:block;margin-top:4px;font-weight:500;font-size:14px;color:#C9B6A2}
+.lok-a i{flex:none;width:54px;height:32px;border-radius:16px;background:#4A382B;position:relative;transition:background .25s}.lok-a i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#FFF6E6;transition:translate .28s cubic-bezier(.3,1.3,.5,1)}
+.lok-a[aria-checked=true] i{background:#F58A3A}.lok-a[aria-checked=true] i::after{translate:22px 0}
+.lok-in{display:inline-block;margin-left:.35em;padding:10px 0;border:0;background:none;color:#FFD9A0;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer}
+.emb-bg .lok-b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.emb-bg .lok-u{min-height:44px;border:0;background:none;color:inherit;font:650 16px/1 var(--ft),system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+.emb-bg.lok .emb-bx{display:none}.emb-bg.lok{padding-top:72px!important;background:linear-gradient(transparent,rgba(20,12,16,.94) 58px)!important}
+@media(max-width:359px){.lok-g{gap:6px}.emb-sh .lok-t{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.lok-t,.lok-a i,.lok-a i::after{transition:none}}
 /* PET CSS START (22 Dec): pet Ember to settle her */
 /* clip, not only hidden: a focused button must never push the wide picture sideways */
 .emb-pet{overflow:clip!important}
@@ -9706,12 +9721,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#skGo,#skAgain,#sndPP')))return;const n=Date.now();if(n-(LS.get('happy.ember.mus',0)||0)<6e5)return;LS.set('happy.ember.mus',n);learn(['music'])});
 /* what she says she knows, and the birthday question (only asked if you open it) */
 const LIKE={animals:'animals',sea:'the sea',nature:'nature',people:'kind people',ideas:'clever ideas',laughs:'a good laugh',music:'music'};
-function knows(){const f=favs().slice(0,2).map(k=>LIKE[k]);return f.length?`You like ${f.join(' and ')}. ${YP.length?'It shows on me':'I remember'}.`:''}
-/*TDY*/function setView(){S.innerHTML=`<h2>About me</h2><div class="gr-sm tdy-set">${/*ACC*/window.happyAcc?happyAcc.rows():''}<button type="button" data-d="bday" data-s="So I can wear my hat">Your birthday</button><button type="button" id="embRest" data-s="I stay in my corner, very still">Make Ember small</button><button type="button" data-d="fresh" data-s="I learn what you like again">Start fresh</button></div><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Back</button>`;bindCommon();S.scrollTop=0;{const m=S.querySelector('[data-d="me"]');if(m)m.onclick=()=>{E.hop=5;happyAcc.on?happyAcc.me(S):happyAcc.open(0,S)};const w=S.querySelector('[data-d="who"]');if(w)w.onclick=()=>{E.hop=5;happyAcc.who(S)}}S.querySelector('[data-d="bday"]').onclick=()=>{E.hop=5;bdayView()};S.querySelector('[data-d="fresh"]').onclick=()=>{E.hop=5;freshView()}}
+function knows(){const f=favs().slice(0,2).map(k=>LIKE[k]);return f.length?`You like ${f.join(' and ')}. ${YP.length&&look===null?'It shows on me':'I remember'}.`:''}
+/*TDY*/function setView(){S.innerHTML=`<h2>About me</h2><div class="gr-sm tdy-set">${/*ACC*/window.happyAcc?happyAcc.rows():''}<button type="button" data-d="look" data-s="Pick one, or let me change with you">Ember\u2019s look</button><button type="button" data-d="bday" data-s="So I can wear my hat">Your birthday</button><button type="button" id="embRest" data-s="I stay in my corner, very still">Make Ember small</button><button type="button" data-d="fresh" data-s="I learn what you like again">Start fresh</button></div><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Back</button>`;bindCommon();S.scrollTop=0;{const m=S.querySelector('[data-d="me"]');if(m)m.onclick=()=>{E.hop=5;happyAcc.on?happyAcc.me(S):happyAcc.open(0,S)};const w=S.querySelector('[data-d="who"]');if(w)w.onclick=()=>{E.hop=5;happyAcc.who(S)}}S.querySelector('[data-d="bday"]').onclick=()=>{E.hop=5;bdayView()};S.querySelector('[data-d="fresh"]').onclick=()=>{E.hop=5;freshView()};S.querySelector('[data-d="look"]').onclick=()=>{E.hop=5;lookView()}}
 function bdayView(){const b=LS.get(BK,null)||[0,0],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
  S.innerHTML=`<h2>When is your<br>birthday?</h2><p class="gr-sub">Only so I can wear my hat.${/*ACC*/window.happyAcc&&happyAcc.on?'':' It stays on this device.'}</p><div class="emb-bd"><select aria-label="Day" id="embBd"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option${b[1]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Month" id="embBm"><option value="">Month</option>${M.map((m,i)=>`<option value="${i+1}"${b[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><button type="button" class="emb-bs" id="embBo">Remember it</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">${b[0]?'Back':'Not now'}</button>`;bindCommon();
  $('embBo').onclick=()=>{const d=+$('embBd').value,m=+$('embBm').value;if(!d||!m){$(d?'embBm':'embBd').focus();return}const mx=new Date(2024,m,0).getDate();LS.set(BK,[m,Math.min(d,mx)]);bday=isBday();E.hop=9;express('happy',2);burst(10);closeSheet();toast(bday?'Happy birthday!':'I\u2019ll have my hat ready.')}}
-function forget(){taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('A fresh start. Show me what you like.')}
+function forget(){/*LOK*/look=null;LS.set(LK,null);taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('A fresh start. Show me what you like.')}
 function freshView(){S.innerHTML=`<h2>Start fresh?</h2><p class="gr-sub">I\u2019ll learn what you like${LS.get(BK,null)?' and your birthday':''} again. Everything you kept stays here.</p><button type="button" class="emb-bs" id="embFr">Start fresh</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Not now</button>`;bindCommon();$('embFr').onclick=forget}
 
 /* ---------- YOURS (22 Dec): what you like shapes her. Parts are made of her own fire, or are real things in the same look as her glasses.
@@ -9769,16 +9784,98 @@ laughs:{at:'tip',tip:.66,back(r,h,t,a){const s=side(),c=t%5.2,gg=RM?0:Math.exp(-
 function orbit(r,t,a,side){const n=a<.45?1:a<.8?2:3;for(let i=0;i<n;i++){const sp=(i%2?-1:1)*(1.25+.2*i),ph=i*2.2+SD.tilt*3,til=(i-1)*.30+.08,Rx=r*(1.30+.12*i),Ry=r*.30;const at=q=>{const A=(RM?1:t)*sp+ph-q*Math.sign(sp),x=Math.cos(A)*Rx,y=Math.sin(A)*Ry;return[x*Math.cos(til)-y*Math.sin(til),x*Math.sin(til)+y*Math.cos(til)-r*(1.42-.14*i),Math.sin(A)]};
   g.lineCap='butt';for(let j=13;j>0;j--){const p=at(j*.085),q=at((j-1)*.085);if((p[2]>0?1:-1)!==side)continue;g.strokeStyle=`rgba(255,226,150,${.62*(1-j/14)**1.6*a})`;g.lineWidth=r*.11*(1-j/16);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}
   const p=at(0);if((p[2]>0?1:-1)!==side)continue;const z=1+.22*p[2],R=r*.13*z*a;g.globalAlpha=E.a*.9;g.globalAlpha=E.a*.55;g.drawImage(HALO,p[0]-R*3.2,p[1]-R*3.2,R*6.4,R*6.4);g.globalAlpha=E.a;const q=g.createRadialGradient(p[0],p[1],0,p[0],p[1],R*1.25);q.addColorStop(0,'#FFFDF2');q.addColorStop(.55,'#FFF0B8');q.addColorStop(1,'rgba(255,206,110,0)');g.fillStyle=q;g.beginPath();g.arc(p[0],p[1],R*1.25,0,TAU);g.fill()}}
+/* ---------- ONE FLAME (23 Dec): a look is her own fire in another shape, never a picture behind her.
+   All three layers of her body (outer fire, soft fire, bright heart) follow ONE line, her spine. A look bends that line.
+   BEND[k]: L length of the line in body sizes, p how fast it gets thin, H(u) heading along it (0 = up, + = to her side), a 0..1 how far she has turned. ---------- */
+const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+const BEND={
+ sea:{L:4.7,W:u=>Math.pow(1-Math.pow(u,1.4),2.3),H:u=>-.46*ss(0,.30,u)*(1-ss(.26,.52,u))+3.55*ss(.26,1.02,u)},
+ laughs:{L:5.7,W:u=>Math.pow(1-Math.pow(u,1.25),2.45),H:u=>-.62*ss(0,.26,u)*(1-ss(.2,.42,u))+8.6*Math.pow(ss(.13,1.22,u),.96)}};
+const bent=()=>YP.find(p=>BEND[p.k]&&p.a>.01);
+/* the line: [x,y,heading] for u 0..1 of the whole length */
+let SPK='',SPV=null;
+function spine(b,r,h,a,t,y0){const K=[b.L,r,h,a,t,E.lean,SD.side].join();if(K===SPK)return SPV;const N=r>60?72:30,s=side(),L=mix(h,b.L*r*mix(.8,1,a),Math.min(1,a)),o=[];let x=0,y=y0;for(let i=0;i<=N;i++){const u=i/N,w=RM?0:u*(.10*Math.sin(t*1.7-u*2.4)+.035*Math.sin(t*4.3-u*5))*(1-.35*a);const A=s*Math.min(1.06,a)*b.H(u)+w+E.lean*u*.4;o.push([x,y,A]);x+=Math.sin(A)*L/N;y-=Math.cos(A)*L/N}SPK=K;return SPV=o}
+const slim=u=>Math.pow(Math.max(0,1-Math.pow(u,1.4)),1.8),thin=(b,a,u)=>mix(slim(u),b.W(u),Math.min(1,a));
+/* soft light inside a tongue of fire: one small picture of light, laid along it */
+const CREAM=spr0(64,[[0,'rgba(255,240,200,1)'],[.45,'rgba(255,228,165,.62)'],[.75,'rgba(255,214,140,.2)'],[1,'rgba(255,205,125,0)']]),LIME=spr0(64,[[0,'rgba(248,255,190,1)'],[.45,'rgba(242,255,180,.6)'],[.75,'rgba(232,250,160,.2)'],[1,'rgba(220,245,150,0)']]);
+function lay(im,x,y,A,w,l,al){g.save();g.translate(x,y);g.rotate(A);g.globalAlpha=E.a*al;g.drawImage(im,-w,-l,w*2,l*2);g.restore()}
+/* round body + the line, as one closed shape. kl = how much of the line this layer fills */
+function linePath(S,R,kl,b,a,t,cy){const n=S.length-1,m=Math.max(6,Math.round(n*kl)),l=[],q=[];g.moveTo(S[0][0]+R,cy);
+ for(let i=0;i<=m;i++){const u=i/m,[x,y,A]=S[i],wb=RM?0:.05*u*(1-u)*4*Math.sin(t*5.2-u*9),w=R*thin(b,a,u)*(1+wb),c=Math.cos(A)*w,d=Math.sin(A)*w;l.push([x+c,y+d]);q.push([x-c,y-d])}
+ for(const p of l)g.lineTo(p[0],p[1]);for(let i=m;i>=0;i--)g.lineTo(q[i][0],q[i][1]);g.arc(S[0][0],cy,R,Math.PI,0,true);g.closePath()}
+/* a free tongue of her fire from x,y: heading A0, bend B(u), width W(u) */
+function tongue(x,y,L,B,W,n=22){const l=[],q=[],m=[];for(let i=0;i<=n;i++){const u=i/n,A=B(u),w=W(u),c=Math.cos(A)*w,d=Math.sin(A)*w;l.push([x+c,y+d]);q.push([x-c,y-d]);m.push([x,y,A,w]);x+=Math.sin(A)*L/n;y-=Math.cos(A)*L/n}
+ l.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));for(let i=n;i>=0;i--)g.lineTo(...q[i]);g.closePath();return m}
+/* fox ears, grown out of her head */
+function ears(r,a,t,k,len){const o=[];for(const e of[-1,1]){const tw=RM?0:Math.max(0,Math.sin(t*.83+e*1.4)-.93)*2.6*Math.sin(t*38)*.25+.03*Math.sin(t*2.3+e);
+ o.push(tongue(e*r*.36,-r*.20,r*1.72*a*len,u=>e*(.42-.10*u-.36*u*u)+tw*u,u=>r*.50*k*mix(.8,1,a)*Math.pow(1-Math.pow(u,1.5),.92)))}return o}
+/* her whole body in one shape. layer 0 outer, 1 soft, 2 heart */
+let earL=null;const LAY=[[1,1,0],[.83,.74,.1],[.72,.62,.14]];
+function shapePath(layer,r,h,t){const[k,kl,dy]=LAY[layer],m=bent(),f=YP.find(p=>p.k==='animals'&&p.a>.02);
+ if(m){const b=BEND[m.k],S=spine(b,r,h,m.a,t,0);g.beginPath();linePath(dy?S.map(q=>[q[0],q[1]+r*dy,q[2]]):S,r*k,kl,b,m.a,t+dy*3,r*dy)}
+ else flamePath(0,r*dy,r*k,h*(layer?kl-.02:1),t+[0,.35,.7][layer]);
+ if(f&&!layer)earL=ears(r,Math.min(1.12,f.a),t,1,1)}
+/* light inside her: only within her own outline, so it can never look pasted on */
+function inside(r,h,t){const m=bent();if(m&&m.k==='sea')seaIn(r,h,t,m.a);if(m&&m.k==='laughs')curlIn(r,h,t,m.a)}
+/* part of the line as a soft streak of light: v = place across it (-1..1), u0..u1 along it */
+function streak(S,b,a,R,v,u0,u1,w,col,al){const n=R>60?26:12,P=i=>{const u=mix(u0,u1,i/n),q=u*(S.length-1),j=Math.min(S.length-2,Math.floor(q)),f=q-j,A=S[j],B=S[j+1],W=R*thin(b,a,u);const an=mix(A[2],B[2],f);return[mix(A[0],B[0],f)+Math.cos(an)*W*v,mix(A[1],B[1],f)+Math.sin(an)*W*v,an,W]};
+ g.fillStyle=col;const pts=[];for(let i=0;i<=n;i++)pts.push(P(i));for(const[z,o]of w<.08?[[1.3,.7]]:R>90?[[2.7,.10],[2.25,.12],[1.85,.14],[1.5,.16],[1.15,.2],[.8,.24]]:R>60?[[2.4,.2],[1.6,.28],[.95,.4]]:[[2.2,.24],[1.1,.5]]){g.globalAlpha=E.a*al*o;const l=[],q=[];for(let i=0;i<=n;i++){const p=pts[i],k=p[3]*w*z*Math.pow(Math.sin(Math.PI*i/n),1.35),c=Math.cos(p[2])*k,d=Math.sin(p[2])*k;l.push([p[0]+c,p[1]+d]);q.push([p[0]-c,p[1]-d])}g.beginPath();l.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));q.reverse().forEach(p=>g.lineTo(...p));g.closePath();g.fill()}g.globalAlpha=E.a}
+const at=(S,u)=>S[Math.round(u*(S.length-1))];
+/* sea: the top of her fire burns blue, as a real flame can, and light runs through it like water */
+function seaIn(r,h,t,a){const b=BEND.sea,S=spine(b,r,h,a,t,0),s=side(),k=Math.min(1,a),c=at(S,.74);g.save();shapePath(0,r,h,t);g.clip();
+ const X=c[0]-s*r*.10,Y=c[1]-r*.12,q=g.createRadialGradient(X,Y,r*.1,X,Y,r*2.05);q.addColorStop(0,'#1583BE');q.addColorStop(.30,'#2BA3D2');q.addColorStop(.50,'#6CCBE0');q.addColorStop(.64,'rgba(188,234,226,.95)');q.addColorStop(.76,'rgba(255,232,186,.72)');q.addColorStop(1,'rgba(255,190,110,0)');g.globalAlpha=E.a*k;g.fillStyle=q;g.fillRect(-r*2.2,-r*4,r*4.4,r*4);
+ /* deep water on the inside of the bend, daylight on the back of the wave */
+ streak(S,b,a,r,s*.62,.44,.96,.42,'#0A6BA8',.62*k);streak(S,b,a,r,-s*.80,.20,.97,.20,'#F2FEFF',.95*k);
+ for(let i=0;i<3;i++){const f=RM?.3+i*.2:(t*.16+i*.333)%1,u=mix(.24,.74,f);streak(S,b,a,r,-s*(.42-.36*i),u,Math.min(1,u+.26),.055,'#E9FCFF',.9*k*Math.sin(Math.PI*f))}
+ g.restore();
+ /* the crest breaks into drops of light */
+ const e=at(S,.985);for(let i=0;i<7;i++){const u=RM?.15+i*.12:(t*.30+i*.143)%1,x=e[0]+s*r*(.04+.30*u*Math.sin(i*2.1+1)),y=e[1]+r*(.02+u*u*1.15),z=r*(.085-.045*u)*(.7+.5*((i*.37)%1)),o=E.a*k*Math.sin(Math.PI*Math.min(1,u*1.05))*.95;g.globalAlpha=o;g.drawImage(DROP,x-z*3.2,y-z*3.2,z*6.4,z*6.4)}g.globalAlpha=E.a}
+/* laughs: the tip winds up like a spring, with the light on its back */
+function curlIn(r,h,t,a){const b=BEND.laughs,S=spine(b,r,h,a,t,0),s=side(),k=Math.min(1,a);g.save();shapePath(0,r,h,t);g.clip();
+ streak(S,b,a,r,s*.70,.36,.99,.40,'#E2481C',.55*k);streak(S,b,a,r,-s*.62,.16,.97,.24,'#FFE3A0',.95*k);streak(S,b,a,r,-s*.74,.30,.80,.07,'#FFFBE8',.9*k);g.restore()}
+const AQUA=spr0(64,[[0,'rgba(190,244,255,.9)'],[.35,'rgba(110,210,240,.38)'],[1,'rgba(90,190,230,0)']]),DROP=(()=>{const c=spr0(96,[[0,'rgba(190,244,255,.45)'],[.35,'rgba(110,210,240,.19)'],[1,'rgba(90,190,230,0)']]),x=c.getContext('2d'),d=x.createRadialGradient(43.5,42.7,0,48,48,15);d.addColorStop(0,'#FFFFFF');d.addColorStop(.5,'#BDEFFA');d.addColorStop(1,'#4DB6DB');x.fillStyle=d;x.beginPath();x.arc(48,48,15,0,7);x.fill();return c})(),LEAFL=spr0(96,[[0,'rgba(214,255,140,.75)'],[.4,'rgba(150,220,90,.28)'],[1,'rgba(120,200,80,0)']]);
+function spr0(n,st){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),q=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);st.forEach(([o,k])=>q.addColorStop(o,k));x.fillStyle=q;x.fillRect(0,0,n,n);return c}
+/* what still stands behind her: only the glow, the tail, the friend and the lights */
+PART.sea={at:'tip',tip:.8,back(r,h,t,a){if(r<13)return;const c=at(spine(BEND.sea,r,h,a,t,0),.60),w=r*3.5;g.globalAlpha=E.a*.75*Math.min(1,a);g.drawImage(AQUA,c[0]-w/2,c[1]-w/2,w,w);g.globalAlpha=E.a}};
+PART.laughs={at:'tip',tip:.8,face:PART.laughs.face};
+PART.animals={at:'head',tip:.72,back(r,h,t,a){if(r<=12)return;const s=side(),w=RM?0:Math.sin(t*3.1)*.13+Math.sin(t*1.1)*.08,x=s*r*.55,y=r*.46,ed=VW<600&&(where==='read'||where==='movies')?.72:1/* she sits at the edge there */,L=r*2.3*a*ed,B=u=>s*(1.62-2.25*ss(.04,.86,u)+w*(.3+u)),W=k=>u=>r*k*ed*Math.min(1,a)*(.14+.40*Math.pow(Math.sin(Math.PI*Math.min(1,u*.9+.06)),1.1))*Math.pow(1-ss(.62,1,u),.8);
+  g.beginPath();const m=tongue(x,y,L,B,W(1),30),e=m[m.length-1];/* cream tip, orange middle, her shadow at the root: one fill, no cut-out needed */
+  const q=g.createRadialGradient(e[0],e[1],0,e[0],e[1],r*2.2);[[0,'#FFFBEC'],[.22,'#FFEFC8'],[.40,'#FFC57C'],[.54,'#FF9A4A'],[.78,'#F8702F'],[1,'#D9481F']].forEach(([o,c])=>q.addColorStop(o,c));g.fillStyle=q;g.fill();
+  for(const[u,k]of[[.40,.42],[.62,.45]]){const p=m[Math.round(u*30)];lay(CREAM,p[0],p[1],p[2],p[3]*.98,L*.28,k)}},
+ heart(r,h,t,a){a=Math.min(1.12,a);if(!earL)return;for(const m of earL){const p=m[Math.round(m.length*.60)];lay(CREAM,p[0],p[1],p[2],r*.27*a,r*.62*a,.95*Math.min(1,a))}}};
+PART.nature={at:'tip',tip:.74,back(r,h,t,a){if(r<13)return;const w=r*3.4;g.globalAlpha=E.a*.55*Math.min(1,a);g.drawImage(LEAFL,-w/2,-h-r*.6-w/2,w,w);g.globalAlpha=E.a},
+ heart(r,h,t,a){const y0=-h*.76,x0=swayAt(r,h,y0,t),sw=RM?0:Math.sin(t*1.3)*.07;
+  for(const[e,k,an]of[[1,.80,.98],[-1,1,.80]]){const z=e*side(),L=r*1.62*k*a,B=u=>z*(an*ss(-.25,.35,u)+.62*u*u-.25*Math.sin(u*3))+sw+(RM?0:.06*Math.sin(t*2.1+e*2-u*3)),W=K=>u=>r*.37*k*K*Math.min(1,a)*Math.pow(Math.sin(Math.PI*Math.pow(u,.86)),1.15)+r*.075*(1-u)*(1-u);
+   g.beginPath();const m=tongue(x0,y0,L,B,W(1));const q=g.createRadialGradient(x0,y0,0,x0,y0,L);q.addColorStop(0,'#FF9A46');q.addColorStop(.16,'#FFB552');q.addColorStop(.36,'#D9CE58');q.addColorStop(.62,'#86C253');q.addColorStop(1,'#46A352');g.fillStyle=q;g.fill();
+   const p=m[11],p2=m[15];lay(LIME,p[0],p[1],p[2],p[3]*1.0,L*.44,.85);lay(LIME,p2[0]+Math.sin(p2[2]-1.57)*p2[3]*.3,p2[1]-Math.cos(p2[2]-1.57)*p2[3]*.3,p2[2],p2[3]*.6,L*.26,.45)}g.globalAlpha=E.a}};
+PART.ideas={at:'near',tip:1,back(r,h,t,a){g.globalCompositeOperation='lighter';orbit(r,t,a,-1)},front(r,h,t,a){g.globalCompositeOperation='lighter';orbit(r,t,a,1)}};
+/* ---------- HER LOOK, YOUR CHOICE (23 Dec): she says why she changed, one tap changes her back, and every look is open to everyone.
+   happy.ember.look: null = she changes with what you like, '' = just her, or the look you picked. Changing it never forgets what she learned. ---------- */
+const LK='happy.ember.look',LOOKS=[['','Just me'],['sea','Wave'],['animals','Fox'],['nature','Leaves'],['laughs','Curl'],['music','Music'],['people','Friend'],['ideas','Lights']];
+const WHY={sea:['You like the sea.','So I caught a wave.'],animals:['You like animals.','So I grew ears and a tail.'],nature:['You like nature.','So I\u2019m growing leaves.'],music:['You like music.','So I got my headphones.'],people:['You like kind people.','So I brought a friend.'],ideas:['You like clever ideas.','So I found some lights.'],laughs:['You like a good laugh.','So I got a curl.']};
+let look=LS.get(LK,null),lookWas='';if(look&&!PART[look])look=null;
+const lead=()=>{const p=YP.find(p=>p.to);return p?p.k:''};
+function setLook(k){look=k;LS.set(LK,k);shape();for(const p of YP)p.at=0;E.hop=Math.max(E.hop,E.r*.4);sqv=-4;E.flare=.35;express('joy',1.5);burst(7)}
+/* a new look from your likes: she says why and you decide. She waits for a quiet moment, and only speaks while it is still true */
+function newLook(k){let n=0;const go=()=>{if(look!==null||!YP.some(p=>p.k===k&&p.to))return;
+ if(resting||party||breathing||sheetOn||BG||hidden||pet||peek||meal||dance||document.hidden||window.happyOver&&happyOver()||/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test((document.activeElement||{}).tagName)){if(n++<40)setTimeout(go,1000);return}
+ const w=WHY[k];bringBack({html:`<div><p>${w[0]} ${w[1]}</p><div class="lok-b"><button type="button" class="emb-bs">I love it</button><button type="button" class="lok-u">Change back</button></div></div>`,go(){express('joy',1.6)}});if(!BG)return;BG.classList.add('lok');const u=BG.querySelector('.lok-u');u.onclick=()=>{u.disabled=true;setLook(lookWas);setTimeout(()=>{bringEnd();toast('Changed back. Tap me to pick another look.')},900)}};setTimeout(go,1500)}
+function lookView(){S.classList.add('acc-big');const why=()=>look===null?(lead()?WHY[lead()].join(' '):'Like a few things, and I\u2019ll change with you.'):look===''?'Just me. I like this too.':'You picked this one for me.';
+ S.innerHTML=`<h2>Ember\u2019s look</h2><p class="gr-sub" id="lokW" role="status">${why()}</p><div class="lok-g" role="radiogroup" aria-label="Ember\u2019s look">${LOOKS.map(([k,n])=>`<button type="button" class="lok-t" role="radio" data-k="${k}"><canvas width="168" height="188" aria-hidden="true"></canvas>${n}</button>`).join('')}</div>
+ <button type="button" class="lok-a" role="switch" id="lokA"><span>Change with what I like<small>She gets a new look from the things you save</small></span><i></i></button><button type="button" class="emb-lnk" data-back="1" style="margin:8px auto 0">Back</button>`;bindCommon();S.scrollTop=0;
+ const T=[...S.querySelectorAll('.lok-t')],A=$('lokA'),show=()=>{const n=look===null?lead():look;T.forEach(b=>b.setAttribute('aria-checked',b.dataset.k===n));A.setAttribute('aria-checked',look===null);$('lokW').textContent=why()};
+ const art=()=>T.forEach(b=>{const k=b.dataset.k;lookArt(b.firstChild,k?[k]:[],{r:k==='people'||k==='animals'?33:38,x:k==='people'?98:k==='animals'?70:84,y:130,t:2.6,expr:'happy',side:1})});pr('phones');art();const i=pic.phones;if(i&&!i.complete)i.onload=()=>T[0].isConnected&&art();
+ T.forEach(b=>b.onclick=()=>{setLook(b.dataset.k);show()});A.onclick=()=>{setLook(look===null?lead():null);show()};show()}
 /* which parts she has, from what you like. The most liked one leads, and only gives way when another is two likes ahead, so she never flickers between shapes. */
 const SD=LS.get('happy.ember.sd',null)||{side:Math.random()<.5?-1:1,tilt:Math.random()*2-1};LS.set('happy.ember.sd',SD);
 const side=()=>where==='read'||where==='movies'?1:SD.side;
 const YP=[];const grown=n=>Math.min(1,.56+.44*(n-2)/6);
 const SAY={animals:'Look, ears! You gave me those.',sea:'There\u2019s a wave in me now.',nature:'I\u2019m growing leaves!',music:'Now I hear the music too.',people:'I made a friend.',ideas:'You give me bright ideas.',laughs:'You make me curl up laughing.'};
 function shape(first){const C=k=>taste[k]||0,f=Object.keys(PART).filter(k=>C(k)>1).sort((a,b)=>C(b)-C(a));let m=LS.get('happy.ember.form',null);
- if(!m||!PART[m]||C(m)<2||C(f[0])>=C(m)+2)m=f[0]||null;LS.set('happy.ember.form',m);const s=m&&f.find(k=>k!==m&&PART[k].at!==PART[m].at&&C(k)>2),want=m?{[m]:grown(C(m))}:{};if(s)want[s]=grown(C(s))*.88;
- for(const p of YP)p.to=want[p.k]||0;for(const k in want)if(!YP.some(p=>p.k===k))YP.push({k,to:want[k],a:first?want[k]:0,v:0,at:first?0:performance.now()+1150})}
+ if(!m||!PART[m]||C(m)<2||C(f[0])>=C(m)+2)m=f[0]||null;LS.set('happy.ember.form',m);const s=m&&f.find(k=>k!==m&&PART[k].at!==PART[m].at&&C(k)>2),want=look!==null?(look?{[look]:1}:{}):m?{[m]:grown(C(m))}:{};if(s&&look===null)want[s]=grown(C(s))*.88;const was=lead();let fresh=false;
+ for(const p of YP)p.to=want[p.k]||0;for(const k in want)if(!YP.some(p=>p.k===k)&&(fresh=true))YP.push({k,to:want[k],a:first?want[k]:0,v:0,at:first?0:performance.now()+1150});if(!first&&fresh)lookWas=was}
 /* a new part pops out like a little spring, and she is delighted with it */
-function growParts(now,dt){for(let i=YP.length-1;i>=0;i--){const p=YP[i];if(p.at){if(now<p.at)continue;p.at=0;if(!resting){express('joy',2);if(!RM){E.hop=E.r*.5;sqv=-4}burst(8);sayBy(SAY[p.k])}}
+function growParts(now,dt){for(let i=YP.length-1;i>=0;i--){const p=YP[i];if(p.at){if(now<p.at)continue;p.at=0;if(!resting){express('joy',2);if(!RM){E.hop=E.r*.5;sqv=-4}burst(8);if(look===null&&WHY[p.k])newLook(p.k)}}
  if(RM)p.a=p.to;else if(p.a!==p.to||p.v){p.v+=((p.to-p.a)*95-p.v*11)*dt;p.a=Math.max(0,p.a+p.v*dt);if(Math.abs(p.to-p.a)<.002&&Math.abs(p.v)<.01){p.a=p.to;p.v=0}}if(!p.to&&p.a<.02)YP.splice(i,1)}}
 /* her line stands beside her, never on the buttons of the card */
 let sayTill=0;function sayBy(m){toast(m);if(party||breathing||E.a<.5||E.r<12)return;sayTill=performance.now()+2500;const t=$('embToast'),w=t.offsetWidth,l=Math.max(12,Math.min(VW-w-12,peek?(VW<600&&peek.x>VW/2?peek.x-peek.r*1.7-w:peek.x+peek.r*1.7):E.x-w/2));
@@ -9796,12 +9893,13 @@ const gn=document.createElement('canvas');gn.width=gn.height=64;{const c=gn.getC
 /* ---------- the flame ---------- */
 const tongues=[],sparks=[];let nextTongue=0,nextSpark=0;
 function profile(r,hTip,y,t,side){if(y>=0)return Math.sqrt(Math.max(0,r*r-y*y));
- const q=24/Math.max(24,r),u=Math.min(1,-y/hTip),base=r*Math.pow(1-u,1.3);
+ const q=24/Math.max(24,r),u=Math.min(1,-y/hTip),base=r*slim(u);
  const wob=RM?0:.13*u*Math.sin(t*(side>0?7.1:6.3)+y*q*.22+(side>0?0:2.1))+.06*u*Math.sin(t*13.7+y*q*.5);return Math.max(0,base*(1+wob))}
 function swayAt(r,hTip,y,t){if(y>=0)return 0;const u=Math.min(1,-y/hTip);return (RM?0:1)*u*u*(r*.32*Math.sin(t*1.9)+r*.12*Math.sin(t*4.7+1))+E.lean*u*r*.5}
-function flamePath(cx,cy,r,hTip,t){g.beginPath();const N=r>34?72:26;
- for(let i=0;i<=N;i++){const y=r-(r+hTip)*i/N,x=cx+swayAt(r,hTip,y,t)+profile(r,hTip,y,t,1);i?g.lineTo(x,cy+y):g.moveTo(x,cy+y)}
- for(let i=N;i>=0;i--){const y=r-(r+hTip)*i/N;g.lineTo(cx+swayAt(r,hTip,y,t)-profile(r,hTip,y,t,-1),cy+y)}g.closePath()}
+function flamePath(cx,cy,r,hTip,t){g.beginPath();const N=r>34?46:20;
+ g.arc(cx,cy,r,Math.PI/2,0,true);
+ for(let i=1;i<=N;i++){const y=-hTip*i/N;g.lineTo(cx+swayAt(r,hTip,y,t)+profile(r,hTip,y,t,1),cy+y)}
+ for(let i=N;i>0;i--){const y=-hTip*i/N;g.lineTo(cx+swayAt(r,hTip,y,t)-profile(r,hTip,y,t,-1),cy+y)}g.arc(cx,cy,r,Math.PI,Math.PI/2,true);g.closePath()}
 /* one small canvas that travels with her, sized to her body. No blur filters: the glow is one small picture, stretched. */
 const spr=(n,st)=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),q=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);st.forEach(([o,k])=>q.addColorStop(o,k));x.fillStyle=q;x.fillRect(0,0,n,n);return c};
 const HALO=spr(128,[[0,'rgba(255,122,44,.95)'],[.3,'rgba(255,122,44,.62)'],[.52,'rgba(255,128,50,.26)'],[.76,'rgba(255,140,60,.07)'],[1,'rgba(255,150,70,0)']]);
@@ -9809,7 +9907,7 @@ function drawEmber(dt,P=REST){
  const t=E.t,r=E.r*E.s,cx=E.x,cy=E.y-E.hop-(RM?0:Math.sin(t*2.1)*r*.05);if(r<1||E.a<.01)return null;
  const coal=resting&&!sheetOn&&!breathing&&!pet,nt=night(),hTip=r*((coal?1.2:(2.15-.5*bl)*tipLeft())+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9))+E.flare*r*1.1*tipLeft()**2;
  const bx=cx+P.x*r,by=cy-P.j*r;
- if(!RM&&!coal&&t>nextTongue){nextTongue=t+.22+Math.random()*.35;tongues.push({x:(Math.random()-.5)*r*.5,life:0,max:.38+Math.random()*.22,sz:.34+Math.random()*.16,r})}
+ if(!coal&&YP.some(p=>/sea|laughs|animals/.test(p.k)))tongues.length=0;else if(!RM&&!coal&&t>nextTongue){nextTongue=t+.22+Math.random()*.35;tongues.push({x:(Math.random()-.5)*r*.5,life:0,max:.38+Math.random()*.22,sz:.34+Math.random()*.16,r})}
  g.save();
  if(!(party&&party.go&&!party.end)&&!(pet&&!pet.end)){g.globalAlpha=E.a*(nt?.85:.62);g.drawImage(HALO,bx-r*2.15,by+r*1.5-(r*3+hTip*1.05),r*4.3,r*3+hTip*1.05);g.globalAlpha=E.a*(nt?.3:.2);g.drawImage(HALO,bx-r*3.5,by-r*4,r*7,r*7)}
  g.globalAlpha=E.a;
@@ -9818,13 +9916,13 @@ function drawEmber(dt,P=REST){
   g.beginPath();g.moveTo(-W,0);g.bezierCurveTo(-W*1.05,-L*.45,-W*.62+k,-L*.72,k*1.6,-L);g.bezierCurveTo(W*.72+k,-L*.72,W*1.05,-L*.45,W,0);g.closePath();
   const q=g.createLinearGradient(0,0,0,-L);q.addColorStop(0,'#FF7430');q.addColorStop(.55,'#FF8E3C');q.addColorStop(1,'rgba(255,196,110,.7)');g.fillStyle=q;g.fill();g.restore()}
  if(!coal)parts('back',r,hTip,t);
- flamePath(0,0,r,hTip,t);let q=g.createLinearGradient(0,r,0,-hTip);
- q.addColorStop(0,nt?'#DE4A20':'#EF5527');q.addColorStop(.42,nt?'#F66C2C':'#FF7B31');q.addColorStop(.8,'rgba(255,150,70,.78)');q.addColorStop(1,'rgba(255,175,90,.28)');g.fillStyle=q;g.fill();
+ if(coal)flamePath(0,0,r,hTip,t);else{g.beginPath();shapePath(0,r,hTip,t)}const solid=!coal&&YP.some(p=>p.a>.02&&/sea|laughs|animals|nature/.test(p.k));let q=g.createLinearGradient(0,r,0,-hTip*(solid?1.15:1));
+ q.addColorStop(0,nt?'#DE4A20':'#EF5527');q.addColorStop(.42,nt?'#F66C2C':'#FF7B31');if(solid){q.addColorStop(.8,'#FF9844');q.addColorStop(1,'#FFB45C')}else{q.addColorStop(.8,'rgba(255,150,70,.78)');q.addColorStop(1,'rgba(255,175,90,.28)')}g.fillStyle=q;g.fill();
  for(let i=tongues.length-1;i>=0;i--){const k=tongues[i];k.life+=dt;const p=k.life/k.max;if(p>=1){tongues.splice(i,1);continue}
   const tr=r*k.sz*(1-p*.6),y0=-hTip*.55-p*hTip*.55;g.globalAlpha=E.a*(1-p)*(p<.15?p/.15:1)*(tipLeft()<.8?.3:.85);flamePath(swayAt(r,hTip,y0,t)+k.x*(r/k.r)*(1-p),y0,tr,tr*2.4,t*1.3+i);g.fillStyle='#FF8034';g.fill()}
  /* soft inner fire: two steps instead of a blur */
  q=g.createRadialGradient(0,r*.28,0,0,r*.05,r*1.3);q.addColorStop(0,'#FFFBEC');q.addColorStop(.34,'#FFE6A6');q.addColorStop(.66,'#FFB650');q.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=q;
- g.globalAlpha=E.a*.4;flamePath(0,r*.1,r*.83,hTip*.72,t+.35);g.fill();g.globalAlpha=E.a;flamePath(0,r*.14,r*.72,hTip*.6,t+.7);g.fill();
+ if(!coal){inside(r,hTip,t);g.fillStyle=q}g.globalAlpha=E.a*.4;if(coal)flamePath(0,r*.1,r*.83,hTip*.72,t+.35);else shapePath(1,r,hTip,t);g.fill();g.globalAlpha=E.a;if(coal)flamePath(0,r*.14,r*.72,hTip*.6,t+.7);else shapePath(2,r,hTip,t);g.fill();if(!coal)parts('heart',r,hTip,t);
  if(pet)petLight(r,hTip,t,bx,by);
  {const c=Math.cos(P.th);if(!coal&&YP.length){g.save();if(P.th)g.scale(Math.max(.3,Math.abs(c)),1);parts('front',r,hTip,t);g.restore()}if(c>.08){if(c<.999){g.globalCompositeOperation='source-atop';g.translate(Math.sin(P.th)*r*.72,0);g.scale(c,1)}drawEyes(0,0,r,coal?0:t);if(!coal)parts('face',r)}}
  if(!coal)onHer(r,t);
@@ -9975,7 +10073,7 @@ function stopBreath(){breathing=false;LV.stay('breath',false);/*BUG4*/cancelAnim
 function bloop(){braf=requestAnimationFrame(bloop);const t=performance.now();/*BUG4*/if(t-lastB>1500){breathEnd+=t-lastB;lastB=t}const dt=(t-lastB)/1000;lastB=t;
  period+=(targetP-period)*(1-Math.exp(-dt/15));phase=(phase+dt/period)%1;const inh=.4;
  const k=phase<inh?.5-.5*Math.cos(Math.PI*phase/inh):.5+.5*Math.cos(Math.PI*(phase-inh)/(1-inh));
- E.breath+=(2.2+2*k-E.breath)*Math.min(1,dt*6);
+ E.breath+=((2.2+2*k)*/*LOK*/Math.min(1,(VH*.46-8)/290)-E.breath)*Math.min(1,dt*6);
  const w=$('embBw');if(breathEnd!==Infinity&&w.dataset.k!=='pace')w.textContent=phase<inh?'Breathe in':'Let go';
  if(t>breathEnd){w.textContent='That was a minute. Stay as long as you like.';breathEnd=Infinity;if(window.firstLight&&!$('embLong')){const b=document.createElement('button');b.type='button';b.id='embLong';b.textContent='To the lake';b.onclick=e=>{e.stopPropagation();stopBreath();setTimeout(()=>firstLight.open(),500)};$('embDone').before(b)}}}
 $('embDone').onclick=stopBreath;
@@ -10025,7 +10123,7 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
  const pics=['pup','sunfl','park','pup'].map(p=>`<i style="background-image:url(img/home/${p}.jpg)"></i>`).join('');
  S.classList.add('gr');
  const KS=K.slice().sort((a,b)=>(b.at||0)-(a.at||0));
- S.innerHTML=`<h2>Your happy things</h2><p class="gr-sub">${KS.length?knows()||'I keep them safe.':'Tap a heart on anything. I\u2019ll catch it.'}</p>
+ S.innerHTML=`<h2>Your happy things</h2><p class="gr-sub">${KS.length?knows()||'I keep them safe.':'Tap a heart on anything. I\u2019ll catch it.'}<button type="button" class="lok-in" data-d="look">Change Ember\u2019s look</button></p>
  ${/*ACC*/window.happyAcc?happyAcc.row():''}
  ${KS.length?`<div class="gr-st">${KS.slice(0,8).map((x,i)=>`<button type="button" class="gr-p" style="--r:${[-4,3,-2,4,-3,2,-4,3][i]}deg" aria-label="${emhEsc(x.title)}">${printI(x)}</button>`).join('')}<button type="button" class="gr-all" data-d="all">See all</button></div>`:''}
  ${past?`<button type="button" class="emh-row" data-d="past"><div class="emh-art"><div class="emh-sl" style="top:22px;transform:rotate(-3deg)">For a day like this</div></div><div class="emh-tx"><b>A note from you</b><span>You wrote it for today</span></div></button>`:''}
@@ -10054,7 +10152,7 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
  on('breath',()=>{/*MOT*/via(startBreath,450)});
  on('set',()=>{E.hop=5;setView()});/*TDY*/
  on('stay',()=>{E.hop=5;openPet('stay')});/*WME*/
- on('sit',()=>{E.hop=9;openPet('sheet')});
+ on('look',()=>{E.hop=5;lookView()});on('sit',()=>{E.hop=9;openPet('sheet')});
  on('help',()=>{/*MOT*/via(()=>window.happyHelp&&happyHelp.open(),420)});
  bindCommon()}
 function emhOpen(){LS.set('happy.emh.seen',Date.now());emhDot();if(RM||!S.animate)return;
@@ -10257,7 +10355,7 @@ function petTick(now,dt){const p=pet,S1=p.shown,R=E.r;
  const co=(.42*(1-p.shown)).toFixed(2);if(p.co!==co){p.co=co;PCO.style.opacity=co}
  const jit=RM?0:(1-S1)*.018;return{...REST,x:(Math.sin(p.t*31)+Math.sin(p.t*23+1))*jit,j:p.hop,rot,sy:(1+p.sq)*(1+p.beatK*.025*(1-S1))*(1+bsy),th:p.spin}}
 /* warm light inside her, where your finger is */
-function petLight(r,h,t,bx,by){if(pet.touch<.02)return;g.save();flamePath(0,0,r,h,t);g.clip();g.globalAlpha=E.a*pet.touch*.75;const w=r*1.9;g.drawImage(PWARM,PP.x-bx-w/2,PP.y-by-w/2,w,w);g.restore();g.globalAlpha=E.a}
+function petLight(r,h,t,bx,by){if(pet.touch<.02)return;g.save();shapePath(0,r,h,t);g.clip();g.globalAlpha=E.a*pet.touch*.75;const w=r*1.9;g.drawImage(PWARM,PP.x-bx-w/2,PP.y-by-w/2,w,w);g.restore();g.globalAlpha=E.a}
 /* a ghost fingertip shows the slow stroke until you do it */
 function petGhost(x0,y0,r,t){const c=t%3.4,k=clamp(c/2.4,0,1),e=k*k*(3-2*k),a=Math.min(1,c/.4)*clamp((2.8-c)/.5,0,1),x=x0+Math.sin(e*3.1)*r*.34,y=y0-r*1.25+e*r*1.75;g.globalAlpha=a*.9;g.fillStyle='rgba(255,255,255,.34)';g.beginPath();g.arc(x,y,Math.max(7,r*.27),0,7);g.fill();g.lineWidth=r>50?2:1.5;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.globalAlpha=1}
 function petSky(now,dt,P,f){const p=pet,r=E.r*E.s,x=E.x+P.x*r,b=p.beatK*.4*(1-p.shown)+(p.breath-.5)*.5*p.shown;
@@ -10870,14 +10968,18 @@ function plyStop(p){if(!p.ply)return;p.act=null;p.line=null;p.demo=null;p.pap=nu
 /* the page of the help screen, or after a slow breath: play from here */
 function plyFrom(){const p=pet;if(p.sub){history.back();return}const o=p.G;p.how='sheet';p.b0=null;p.bw='';plyStart(p,'sheet');petHint('');PEND.classList.remove('on');petScene();p.from=RM?null:{l:o.l,t:o.t,w:o.w,h:o.h,n:1};p.t0=performance.now();p.d=900;plyHello(p)}
 /* PLY END */
+function lookArt(c,ks,o={}){const w=c.width,h=c.height,G=g,K={...E},Y=YP.slice(),W0=where,L0=lastK,b0=bl,T=tongues.splice(0),nt=nextTongue;g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);if(!o.keep)g.clearRect(0,0,w,h);
+ const sd=SD.side;if(o.side)SD.side=o.side;YP.length=0;for(const k of ks)YP.push({k,to:1,a:o.a??1,v:0,at:0});where='';lastK='';bl=0;nextTongue=1e9;const pp=pet;pet=null;
+ Object.assign(E,{x:o.x??w/2,y:o.y??h*.66,r:o.r??w*.17,s:1,a:1,hop:0,flare:0,mouth:0,blink:1,expr:o.expr||'open',lean:0,lookX:o.lx??.25,lookY:.15,t:o.t??2});drawEmber(0,REST);
+ g.globalAlpha=1;pet=pp;SD.side=sd;YP.length=0;YP.push(...Y);where=W0;lastK=L0;bl=b0;tongues.push(...T);nextTongue=nt;Object.assign(E,K);g=G}
 /* PET END */
 raf=requestAnimationFrame(frame);
 let said=false;try{said=sessionStorage.getItem('happy.ember.hi')}catch(e){}
 if(!said){try{sessionStorage.setItem('happy.ember.hi','1')}catch(e){}setTimeout(rise,500)}else{const tg=seatTarget();E.x=tg.x;E.y=tg.y;E.r=tg.r;E.s=1;E.a=1}
-/*ACC*/const accState=()=>({fed,en,taste:{...taste},bday:LS.get(BK,null),ate:LS.get(ATE,[]),play:PD,days:plyDays()});
-function accSet(o){fed=o.fed;LS.set(FED,fed);en=Math.max(0,Math.min(FULL-1,o.en));LS.set(EN,en);LS.set(ATE,o.ate||[]);if(o.play||!o.fed)LS.set(PK,o.play||{});if(o.days||!o.fed)LS.set(DK,o.days||[]);plyLoad();taste={...o.taste};LS.set(TK,taste);if(o.bday)LS.set(BK,o.bday);else try{localStorage.removeItem(BK)}catch(e){}bday=isBday();shape(true)}
+/*ACC*/const accState=()=>({fed,en,taste:{...taste},bday:LS.get(BK,null),ate:LS.get(ATE,[]),play:PD,days:plyDays(),/*LOK*/look});
+function accSet(o){fed=o.fed;LS.set(FED,fed);en=Math.max(0,Math.min(FULL-1,o.en));LS.set(EN,en);LS.set(ATE,o.ate||[]);if(o.play||!o.fed)LS.set(PK,o.play||{});if(o.days||!o.fed)LS.set(DK,o.days||[]);plyLoad();taste={...o.taste};LS.set(TK,taste);/*LOK*/look=o.look===''||PART[o.look]?o.look:null;LS.set(LK,look);if(o.bday)LS.set(BK,o.bday);else try{localStorage.removeItem(BK)}catch(e){}bday=isBday();shape(true)}
 function cheer(){E.hop=11;E.flare=.8;express('joy',2.2);if(!RM){sqv=-4;burst(16);setTimeout(()=>{E.hop=9},620);setTimeout(()=>{E.hop=7},1180)}}
-window.happyEmber={/*FND*/heavyDay,state:accState,setState:accSet,cheer,strip:bringBack,openPet,closePet,get pet(){return pet},get parts(){return YP.map(p=>[p.k,+p.a.toFixed(2)])},learn,bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,startBreath,stopBreath,express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
+window.happyEmber={/* a still or live picture of her in any look */art:lookArt,lookView,/*FND*/heavyDay,state:accState,setState:accSet,cheer,strip:bringBack,openPet,closePet,get pet(){return pet},get parts(){return YP.map(p=>[p.k,+p.a.toFixed(2)])},learn,bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,startBreath,stopBreath,express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
 })();
 </script>
 <!-- EMB END -->
@@ -13296,7 +13398,7 @@ async function jarSync(sb,uid,first){
 
 /* ---------- Ember, your name, notes to future you <-> account ---------- */
 const num=v=>Math.max(0,Math.min(1e6,Math.round(+v||0)));
-const clean=e=>{e=e&&typeof e==='object'?e:{};const t={};for(const k in e.taste||{})if(/^[a-z]{2,12}$/.test(k))t[k]=Math.min(99,num(e.taste[k]));const b=Array.isArray(e.bday)&&+e.bday[0]&&+e.bday[1]?[+e.bday[0],+e.bday[1]]:null;return{fed:num(e.fed),en:Math.min(11,num(e.en)),taste:t,bday:b,ate:(Array.isArray(e.ate)?e.ate:[]).filter(s=>typeof s==='string'&&s.length<90).slice(-300),play:cleanP(e.play),days:cleanD(e.days)}};
+const clean=e=>{e=e&&typeof e==='object'?e:{};const t={};for(const k in e.taste||{})if(/^[a-z]{2,12}$/.test(k))t[k]=Math.min(99,num(e.taste[k]));const b=Array.isArray(e.bday)&&+e.bday[0]&&+e.bday[1]?[+e.bday[0],+e.bday[1]]:null;return{fed:num(e.fed),en:Math.min(11,num(e.en)),taste:t,bday:b,ate:(Array.isArray(e.ate)?e.ate:[]).filter(s=>typeof s==='string'&&s.length<90).slice(-300),play:cleanP(e.play),days:cleanD(e.days),/*LOK*/look:e.look===undefined?undefined:/^[a-z]{0,12}$/.test(e.look)&&e.look!==null?e.look:null}};
 /*PLY*/function cleanP(o){o=o&&typeof o==='object'?o:{};const n={};for(const k of['pet','ball','mal','ride','dance','burn'])if(num((o.n||{})[k]))n[k]=Math.min(999,num(o.n[k]));const d=Array.isArray(o.dance)&&o.dance.length>3?o.dance.slice(0,168).map(v=>Math.max(-60,Math.min(60,Math.round(+v||0)))):null;return{n,last:/^[a-z]{3,5}$/.test(o.last||'')?o.last:'',dance:d,fl:!!o.fl,gr:Math.min(999,num(o.gr)),hi:Math.min(9999,num(o.hi))}}
 function cleanD(a){return(Array.isArray(a)?a:[]).filter(x=>Array.isArray(x)&&/^\d{4}-\d\d-\d\d$/.test(x[0])&&/^[a-z]{3,5}$/.test(x[1])).map(x=>[x[0],x[1]]).slice(-800)}
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
@@ -13325,7 +13427,7 @@ function putMore(m){LS.set('happy.feed.seen',m.seen?seenMix(m.seen,LS.get('happy
 const mineNow=()=>({learn:lrn(),more:more(),ember:clean(window.happyEmber?happyEmber.state():{}),name:String(LS.get(NAME,'')||'').slice(0,24),future:list('happy.future').slice(-60)});
 /* two Embers become one: what grew on each side since the last visit is added up */
 function join(rem,loc,base){const r=clean(rem),b=base?clean(base):null,t={};for(const k of new Set([...Object.keys(r.taste),...Object.keys(loc.taste)]))t[k]=Math.max(0,Math.min(99,(r.taste[k]||0)+(loc.taste[k]||0)-(b?b.taste[k]||0:0)));
- return{fed:Math.max(0,r.fed+loc.fed-(b?b.fed:0)),en:!b?Math.max(r.en,loc.en):loc.en!==b.en?loc.en:r.en,taste:t,bday:!b?loc.bday||r.bday:JSON.stringify(loc.bday)!==JSON.stringify(b.bday)?loc.bday:r.bday,ate:[...new Set([...r.ate,...loc.ate])].slice(-300),play:joinP(r.play,loc.play,b&&b.play),days:cleanD([...new Map([...loc.days,...r.days]).entries()].sort((x,y)=>x[0]<y[0]?-1:1))}}
+ return{/*LOK*/look:r.look===undefined?loc.look:!b||b.look===undefined?loc.look??r.look:loc.look!==b.look?loc.look:r.look,fed:Math.max(0,r.fed+loc.fed-(b?b.fed:0)),en:!b?Math.max(r.en,loc.en):loc.en!==b.en?loc.en:r.en,taste:t,bday:!b?loc.bday||r.bday:JSON.stringify(loc.bday)!==JSON.stringify(b.bday)?loc.bday:r.bday,ate:[...new Set([...r.ate,...loc.ate])].slice(-300),play:joinP(r.play,loc.play,b&&b.play),days:cleanD([...new Map([...loc.days,...r.days]).entries()].sort((x,y)=>x[0]<y[0]?-1:1))}}
 /*PLY*/function joinP(r,l,b){const n={};for(const k of new Set([...Object.keys(r.n),...Object.keys(l.n)]))n[k]=Math.max(0,(r.n[k]||0)+(l.n[k]||0)-(b?b.n[k]||0:0));const J=JSON.stringify,mine=!b||J(l.dance)!==J(b.dance);return cleanP({n,last:l.last||r.last,dance:mine?l.dance||r.dance:r.dance||l.dance,fl:l.fl||r.fl,gr:Math.max(l.gr,r.gr),hi:Math.max(l.hi,r.hi)})}
 function joinNotes(a,b){const m={};for(const n of [...(Array.isArray(a)?a:[]),...b]){if(!n||typeof n.t!=='string'||!n.id)continue;const o=m[n.id];m[n.id]=o?Object.assign({},o,n,{done:!!(o.done||n.done)}):n}return Object.values(m).sort((x,y)=>(x.at||0)-(y.at||0)).slice(-60)}
 async function stateSync(sb,uid){
