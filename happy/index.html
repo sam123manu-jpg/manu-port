@@ -6663,7 +6663,7 @@ const POS={habits:'100% 50%','fnd-r-card':'70% 50%','fnd-r-min':'50% 47%'};
 const pic=im=>im==='+'?`<span class="fhl">${(F().names||[]).slice(0,2).map((x,i)=>`<i style="--c:${HUE[i+1]}">${esc(x[0])}</i>`).join('')}<i style="--c:#18181B">${PLUS}</i></span>`:`<span class="fhp"><img src="${W+im}.webp" alt=""${POS[im]?` style="object-position:${POS[im]}"`:''}></span>`;
 const HUE=['#C2551F','#2A5FD0','#0E7A6B','#7A3EB8','#B8315A','#4C6B1F'];
 /* faces + Add: one drawing, used in the finder, on Home and in Your circle */
-const faces=(who,cur)=>{const n=F().names||[],me=F().myName||'You';return `<div class="cir">${who?`<button type="button" data-who="" aria-pressed="${!cur}" class="g0"><i>All</i>Everyone</button>`:`<button type="button" data-cir="me" class="g0"><i>${esc(me[0]||'Y')}</i>You</button>`}${n.map((x,i)=>`<button type="button" class="g${i%5+1}" ${who?`data-who="${esc(who[i]||'')}" aria-pressed="${!!cur&&cur===who[i]}"`:'data-cir="open"'}><i>${esc(x[0])}</i>${esc(x)}</button>`).join('')}${n.length<5?`<button type="button" class="add" data-cir="add" aria-label="Add someone to your circle"><i>${PLUS}</i>Add</button>`:''}</div>`};
+const faces=(who,cur)=>{const n=F().names||[],me=F().myName||'You';return `<div class="cir">${who?`<button type="button" data-who="" aria-pressed="${!cur}" class="g0"><i>All</i>Everyone</button>`:`<button type="button" data-cir="me" class="g0"><i>${esc(me[0]||'Y')}</i>You</button>`}${n.map((x,i)=>`<button type="button" class="g${i%5+1}${/*JOI*/F().isNew&&F().isNew(i)?' nw':''}" ${who?`data-who="${esc(who[i]||'')}" aria-pressed="${!!cur&&cur===who[i]}"`:'data-cir="open"'}><i>${esc(x[0])}</i>${esc(x)}</button>`).join('')}${n.length<5?`<button type="button" class="add" data-cir="add" aria-label="Add someone to your circle"><i>${PLUS}</i>Add</button>`:''}</div>`};
 window.happyFaces=faces;
 /* ---------- matching: every typed word must fit a word we know; small typos are fine ---------- */
 const STOP=new Set('a an the to my me i in of for on is it do how can want need with and some something where find open go show please'.split(' '));
@@ -7095,6 +7095,30 @@ document.addEventListener('click',e=>{const c=e.target.closest('#fruBox [data-ci
 .fru-offer.fru-fix{position:fixed;left:16px;right:16px;bottom:calc(var(--mb-off,0px) + 84px);z-index:66;margin:0 auto}
 #fruOcIn{margin-top:8px;background:#FFFCF6}
 @media (prefers-reduced-motion:reduce){.fru-offer,.fru-occ,.fru-ostk{transition:none}.fru-broke::after{animation:none}}
+/*JOI*//* ---------- JOI: someone joined your circle (23 Dec 2026). Your circle lives in the roof windows of the house; a new person = a window that lights up ---------- */
+.joi{position:fixed;z-index:65;left:8px;right:8px;top:calc(6px + env(safe-area-inset-top));max-width:420px;margin:0 auto;display:flex;box-sizing:border-box;min-height:124px;border-radius:24px;overflow:hidden;background:#FFFCF6;color:#18181B;font-family:var(--ft),system-ui,sans-serif;text-align:left;box-shadow:0 28px 54px -18px rgba(8,14,40,.62),0 3px 10px -2px rgba(8,14,40,.28);transform:translateY(calc(-100% - 40px));visibility:hidden;transition:transform .42s cubic-bezier(.5,0,.8,.4),visibility 0s .42s;touch-action:pan-x}
+.joi.on{transform:none;visibility:visible;transition:transform .62s cubic-bezier(.2,1.1,.3,1)}
+.joi-p{position:relative;flex:none;width:124px;align-self:stretch;overflow:hidden;background:#141E46;border:0;padding:0;cursor:pointer}
+.joi-r{position:absolute;left:50%;top:50%;width:max(100%,var(--jh,124px));aspect-ratio:1;transform:translate(-50%,-50%)}
+.joi-r>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.joi-g{position:absolute;border-radius:50%;background:linear-gradient(150deg,#2B3B78 0 34%,#17224F 35% 48%,#1D2A60 49%);overflow:hidden}
+.joi-g::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 24%,#FFE2A6,#F0A54C 62%,#B5642A);opacity:0;transition:opacity .5s}
+.joi-g i{position:absolute;left:14%;top:50%;width:72%;aspect-ratio:1;margin-top:-36%;border-radius:50%;display:grid;place-items:center;font:800 var(--js,34px)/1 var(--ft),system-ui,sans-serif;font-style:normal;color:#fff;background:var(--c);box-shadow:0 3px 6px -1px rgba(70,24,0,.6),inset 0 1.5px 1px rgba(255,255,255,.28);transform:translateY(118%);transition:transform .6s cubic-bezier(.3,1.5,.5,1) .16s}
+.joi-l{position:absolute;border-radius:50%;transform:scale(2.3);background:radial-gradient(closest-side,transparent 54%,rgba(255,186,92,.66) 57%,rgba(255,160,70,.26) 74%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity .7s;pointer-events:none}
+.joi.lit .joi-g.in::before,.joi.lit .joi-l{opacity:1}.joi.lit .joi-g.in i{transform:none}
+.joi-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:14px 16px 14px 16px}
+.joi-t b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.16;padding-right:26px;overflow-wrap:anywhere;text-wrap:balance}
+.joi-t p{margin:3px 0 0;font-size:14.5px;line-height:1.3;color:#5F5A52}
+.joi-w{border:0;border-radius:999px;background:#18181B;color:#FFFCF6;font:700 15px/1 var(--ft),system-ui,sans-serif;padding:0 18px;height:44px;margin-top:10px;cursor:pointer}
+.joi-x{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:none;color:#18181B;font:400 24px/1 var(--ft),system-ui,sans-serif;cursor:pointer}
+@media(min-width:821px){.joi{left:auto;right:24px;top:84px;width:380px}.joi{transform:translateY(-22px);opacity:0;transition:transform .3s,opacity .3s,visibility 0s .3s}.joi.on{opacity:1;transition:transform .5s cubic-bezier(.2,1.1,.3,1),opacity .3s}}
+@media(prefers-reduced-motion:reduce){.joi,.joi.on{transform:none;opacity:0;transition:opacity .2s,visibility 0s .2s}.joi.on{opacity:1;transition:opacity .2s}.joi-g::before,.joi-g i,.joi-l{transition:none}}
+/* the same person on Home and in Your circle, until you have said hello */
+.cir .nw i{box-shadow:0 0 0 3px #FFFCF6,0 0 0 6px #FFB43D,0 0 18px 6px rgba(255,170,60,.5)}
+.cir button.nw[aria-pressed=true] i{box-shadow:0 0 0 3px #FBF6EC,0 0 0 5.5px #18181B}
+#fruBox.cir-box .cir-h b{min-width:0;text-wrap:balance;overflow-wrap:anywhere;padding-right:14px}#fruBox.cir-box .cir-h button{flex:none}
+/* 5 or 6 faces fit on one row (they made Home wider than the phone) */
+.cir button{flex:0 1 60px;min-width:0;overflow-wrap:anywhere}.cir i{width:min(54px,100%);height:auto;aspect-ratio:1}.cir:has(button:nth-child(5)){gap:7px}.cir:has(button:nth-child(5)) button{font-size:12.5px;letter-spacing:-.01em}.cir .g0,.cir .add{overflow-wrap:normal}
 </style>
 <script id="fruJs">
 (()=>{
@@ -7124,16 +7148,53 @@ async function who(){const was=isIn(),u0=user&&user.id;lost=false;
  if(!user||user.id!==u0){me=null;circle=null;members=[]}if(!user){lost=was&&isIn();return null}
  const m=await sb.from('circle_members').select('circle_id,display_name').eq('user_id',user.id).limit(1);
  if(m.error){lost=true;return user}if(!m.data.length){me=null;circle=null;LS.set('mem',0);return user}
- me=m.data[0];LS.set('mem',1);const [c,ms]=await Promise.all([sb.from('circles').select('id,name,invite_code').eq('id',me.circle_id).single(),sb.from('circle_members').select('user_id,display_name').eq('circle_id',me.circle_id)]);
- circle=c.data||circle;members=ms.data||members;return user}
+ me=m.data[0];LS.set('mem',1);const [c,ms]=await Promise.all([sb.from('circles').select('id,name,invite_code').eq('id',me.circle_id).single(),sb.from('circle_members').select('user_id,display_name,joined_at').eq('circle_id',me.circle_id).order('joined_at')/*JOI*/]);
+ circle=c.data||circle;members=ms.data||members;/*JOI*/if(ms.data)joinedSee();return user}
 const nameOf=id=>(members.find(x=>x.user_id===id)||{}).display_name||'Someone';
+/*JOI*//* ---------- JOI: someone joined your circle ----------
+   met: the people this phone has already told you about, {k: you + circle, ids: {person: joined_at}, nw: [{id, at, sh}]}. nw = new and not greeted yet, sh = the card was on screen.
+   First time on this phone: only people who came after you, in the last 2 days, count as new. */
+const J1='img/worlds/cir-w1.webp',J4='img/worlds/cir-w4.webp',JHUE=['#2A5FD0','#0E7A6B','#7A3EB8','#B8315A','#4C6B1F'];
+const JM=()=>{const m=LS.get('met',null);return m&&user&&me&&m.k===user.id+me.circle_id&&m.ids&&Array.isArray(m.nw)?m:null};
+const joinedNew=()=>{const m=JM();return m?m.nw.filter(x=>Date.now()-x.at<7*864e5&&members.some(p=>p.user_id===x.id)).map(x=>x.id):[]};
+function joinedSee(){if(!user||!me||!members.some(p=>p.user_id===user.id))return;const k=user.id+me.circle_id,old=JM(),mine=Date.parse(members.find(p=>p.user_id===user.id).joined_at)||0,m={k,ids:{},nw:old?old.nw:[]};
+ members.forEach(p=>{if(p.user_id===user.id)return;const t=Date.parse(p.joined_at)||0;m.ids[p.user_id]=p.joined_at;
+  if(old?old.ids[p.user_id]!==p.joined_at:t>mine&&Date.now()-t<2*864e5)m.nw=[...m.nw.filter(x=>x.id!==p.user_id),{id:p.user_id,at:Date.now(),sh:0}]});
+ m.nw=m.nw.filter(x=>m.ids[x.id]&&Date.now()-x.at<7*864e5);if(JSON.stringify(m)!==JSON.stringify(old))LS.set('met',m);joinedCard()}
+/* you wrote to them, or looked at your circle: nobody is new any more */
+function joinedMet(id){const m=JM();if(!m||!m.nw.length)return;m.nw=id?m.nw.filter(x=>x.id!==id):[];LS.set('met',m)}
+const joinedTxt=ids=>{const n=ids.map(nameOf);return (n.length>2?n[0]+' and '+(n.length-1)+' more':n.join(' and '))+' joined your circle'};
+let jc=null,jT=0,jW=0;
+/* wait for a quiet moment: nothing open on top, not typing, no first-visit game */
+const jBusy=()=>document.hidden||!!happyOver()||R.classList.contains('fvs-on')||R.classList.contains('fru-open')||!!document.querySelector('.fru-offer')||/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test((document.activeElement||{}).tagName||'')||Date.now()<quiet;
+function joinedHide(){clearTimeout(jT);const c=jc;if(!c)return;jc=null;c.classList.remove('on');clearInterval(c.iv);setTimeout(()=>c.remove(),700)}
+function joinedCard(){const m=JM();if(jc||!m||!m.nw.some(x=>!x.sh))return;clearTimeout(jW);if(jBusy()){jW=setTimeout(joinedCard,1500);return}
+ const ids=m.nw.filter(x=>!x.sh&&members.some(p=>p.user_id===x.id)).map(x=>x.id).slice(0,4);if(!ids.length)return;
+ const oth=members.filter(p=>p.user_id!==user.id),one=ids.length===1,n=members.length,at=one?[[17.3,18.6,65.1,62.2]]:[[13.8,11.7,26.4,24],[60.6,11.7,26.4,24],[5.3,59.8,26.6,25],[60.4,59.8,26.9,25]],turn=one?[0]:[0,1,3,2];
+ const box=p=>`left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%`,wins=at.map((p,k)=>{const i=turn.indexOf(k),id=ids[i];return `<span class="joi-g${id?' in':''}" style="${box(p)}">${id?`<i style="--c:${JHUE[Math.max(0,oth.findIndex(q=>q.user_id===id))%5]}">${esc([...nameOf(id)][0].toUpperCase())}</i>`:''}</span>`}).join('');
+ const c=jc=document.createElement('div');c.className='joi';c.setAttribute('role','group');c.setAttribute('aria-label',joinedTxt(ids));
+ c.innerHTML=`<button type="button" class="joi-p" tabindex="-1" aria-hidden="true"><span class="joi-r" style="--js:${one?34:16}px">${wins}<img src="${one?J1:J4}" alt="">${ids.map((x,i)=>`<span class="joi-l" style="${box(at[turn[i]])}"></span>`).join('')}</span></button><div class="joi-t"><b>${esc(joinedTxt(ids))}</b><p>${n===6?'All 6 places are taken.':'You are '+n+' now.'}</p><button type="button" class="joi-w">Write a note</button></div><button type="button" class="joi-x" aria-label="Close">\u00d7</button>`;
+ document.body.appendChild(c);const im=c.querySelector('img');let s=$('joiSay');if(!s){s=document.createElement('div');s.id='joiSay';s.className='fru-sr';s.setAttribute('role','status');document.body.appendChild(s)}
+ const go=()=>{if(jc!==c||c.classList.contains('on'))return;if(jBusy()){c.remove();jc=null;joinedCard();return}
+  c.style.setProperty('--jh',c.offsetHeight+'px');c.classList.add('on');s.textContent=joinedTxt(ids);setTimeout(()=>c.classList.add('lit'),900);
+  setTimeout(()=>{if(jc!==c)return;const q=JM();if(q){q.nw.forEach(x=>{if(ids.includes(x.id))x.sh=1});LS.set('met',q)}},1200);
+  /* it leaves after 12 seconds, not while you touch it. Something opened on top: it makes room */
+  let left=12,hold=false;['pointerenter','focusin'].forEach(e=>c.addEventListener(e,()=>hold=true));['pointerleave','focusout'].forEach(e=>c.addEventListener(e,()=>hold=false));
+  c.iv=setInterval(()=>{if(document.hidden)return;if(happyOver()||R.classList.contains('fru-open')){joinedHide();return}if(!hold&&--left<1)joinedHide()},1000)};
+ im.decode?im.decode().then(go,go):go();setTimeout(go,2500);
+ let y0=null;c.addEventListener('pointerdown',e=>{y0=e.clientY});c.addEventListener('pointermove',e=>{if(y0!==null&&y0-e.clientY>26){y0=null;c.moved=1;joinedHide()}});['pointerup','pointercancel'].forEach(t=>c.addEventListener(t,()=>y0=null));
+ c.addEventListener('click',e=>{if(c.moved)return;if(e.target.closest('.joi-x')){joinedHide();return}if(e.target.closest('.joi-w')){joinedHide();if(me)openCompose(one?ids[0]:null);return}if(e.target.closest('.joi-p,.joi-t')){joinedHide();openArchive()}})}
+/* look again: when you come back to Happy, and while it is open (every 20 seconds in the hour after you sent an invite, else every 5 minutes) */
+let jAt=0;async function joinedLook(){if(!me||!sb||!user)return;const u=user.id,ci=me.circle_id;jAt=Date.now();const r=await sb.from('circle_members').select('user_id,display_name,joined_at').eq('circle_id',ci).order('joined_at');
+ if(r.error||!r.data||!r.data.length||!user||user.id!==u||!me||me.circle_id!==ci)return;const was=JSON.stringify(members);members=r.data;joinedSee();if(JSON.stringify(members)!==was)paintRow()}
+setInterval(()=>{if(document.hidden||!me||members.length>5)return;if(Date.now()-jAt>=(Date.now()-LS.get('inv',0)<36e5?2e4:3e5))joinedLook().catch(()=>{})},5000);
 /* ---------- helpers ---------- */
 function sheet(id,html){let s=$(id);if(!s){s=document.createElement('div');s.id=id;s.className='kep-sh fru-sh';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');document.body.appendChild(s);
   s.addEventListener('click',e=>{if(e.target.classList.contains('dim')||e.target.closest('.kep-x'))closeSheet(s)})}
  s.innerHTML='<div class="dim"></div><div class="kep-pan"><div class="grab"></div>'+html+'</div>';requestAnimationFrame(()=>s.classList.add('on'));
  if(!s.dataset.h){s.dataset.h=1;history.pushState({fru:id},'')}return s}
 let quiet=0;
-function closeSheet(s,fromPop){if(!s||!s.classList.contains('on'))return;quiet=Date.now()+900;s.classList.remove('on');if(s.dataset.h){delete s.dataset.h;if(!fromPop&&history.state&&history.state.fru)history.back()}if(s.id==='fruNote')keepDraft(s);/*BUG3*/stopRec()}
+function closeSheet(s,fromPop){if(!s||!s.classList.contains('on'))return;quiet=Date.now()+900;s.classList.remove('on');if(s.dataset.h){delete s.dataset.h;if(!fromPop&&history.state&&history.state.fru)history.back()}if(s.id==='fruNote')keepDraft(s);/*JOI*/if(s.id==='fruArc'&&s.jnw){s.jnw=0;joinedMet();paintRow()}/*BUG3*/stopRec()}
 addEventListener('popstate',()=>{document.querySelectorAll('.fru-sh.on').forEach(s=>{/*LNK*/if(history.state&&history.state.fru===s.id)return;/* back from the book: the invite stays */delete s.dataset.h;closeSheet(s,true)});if(ly&&ly.classList.contains('on')&&!(history.state&&history.state.fruly))closeLayer(true)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const s=document.querySelector('.fru-sh.on');if(s)closeSheet(s);else if(ly&&ly.classList.contains('on'))closeLayer()}});
 const when=d=>{const t=new Date(d),now=new Date(),days=Math.floor((now-t)/864e5);const part=t.getHours()<12?'morning':t.getHours()<18?'afternoon':'evening';
@@ -7204,10 +7265,10 @@ function paintRow(){$('fruRow')?.remove();const doors=$('ldDoors');if(!doors)ret
  if(fresh.length){const names=[...new Set(fresh.map(n=>nameOf(n.author_id)))],ph=fresh.find(n=>n.kind==='photo'&&n.media_path);b.className='fru-box fru-bn';
   b.innerHTML=`<button type="button" class="fru-bmain" data-a="open"><span class="fru-bth${ph?'':' fru-bth-e'}" aria-hidden="true">${ph?'<i></i>':ICO.env}</span><span class="fru-btx"><span class="fru-lab">From your people</span><b>${fresh.length>1?fresh.length+' notes from '+esc(names.slice(0,2).join(' and ')):'A note from '+esc(names[0])}</b><span class="fru-bs">${esc(when(fresh[0].t))}${sealedN?' · and '+sealedN+' not open yet':''}</span></span><span class="fru-bgo" aria-hidden="true">\u2192</span></button>`;
   if(ph)msrc(ph).then(u=>{const i=b.querySelector('.fru-bth i');if(i&&u)i.style.backgroundImage='url("'+u.replace(/["\\\n\r]/g,encodeURIComponent)+'")'}).catch(()=>{});return}
- b.className='fru-box fru-bq cir-box';b.innerHTML=`<div class="cir-h"><b>Your circle</b><button type="button" data-a="write">Write a note</button></div>${happyFaces()}`;return;const extra=smiles.length?smiles.slice(0,2).join(' and ')+' smiled':sealedN?sealedN+' not open yet':'';
+ /*JOI*/const nw=joinedNew();b.className='fru-box fru-bq cir-box';b.innerHTML=`<div class="cir-h"><b>${nw.length?esc(joinedTxt(nw)):'Your circle'}</b><button type="button" data-a="write">Write a note</button></div>${happyFaces()}`;return;const extra=smiles.length?smiles.slice(0,2).join(' and ')+' smiled':sealedN?sealedN+' not open yet':'';
  b.innerHTML=`<button type="button" class="fru-bmain" data-a="home">${ENVS(40)}<span class="fru-btx"><b>From your people</b>${extra?`<span class="fru-bs">${esc(extra)}</span>`:''}</span></button><button type="button" class="fru-lnk" data-a="write">Write one</button>`}
 function boxClick(e){const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
- if(k==='open')openLayer(true);else if(k==='write')openCompose();else if(k==='home')openArchive();else if(k==='start')openJoin('up',true);else if(k==='future'){if(window.happyFuture)happyFuture.compose()}
+ if(k==='open')openLayer(true);else if(k==='write'){/*JOI*/const nw=joinedNew();openCompose(nw.length===1?nw[0]:null)}else if(k==='home')openArchive();else if(k==='start')openJoin('up',true);else if(k==='future'){if(window.happyFuture)happyFuture.compose()}
  else if(k==='hide'){LS.set('hide',1);paintRow();toast('Find it any time in Saved.')}}
 /* ---------- From us tab (next to Kept): every note ---------- */
 let arcAll=[],arcSent=[],arcRs=[],arcView='in',arcWho='';
@@ -7231,7 +7292,7 @@ function mini(n,i,mine){const rot=['-2deg','1.6deg','1deg','-1.4deg'][i%4];
  return `<div class="fru-mini${pic?'':' fru-mt'}" style="--r:${rot}"${mine?'':` data-open="${i}" role="button" tabindex="0" aria-label="Open note from ${esc(nameOf(n.author_id))}"`}>${media}${n.body?`<p>${esc(n.body)}</p>`:n.link_url?'<p>A link</p>':''}${occ}<span class="fru-mc">${esc(cap)}</span>${sub?`<span class="fru-ms">${ICO.sun}${esc(sub)}</span>`:''}</div>`}
 /*BUG3*//* whole days between today and a day: 0 today, 1 tomorrow */
 const inDays=d=>{const m=x=>new Date(x).setHours(0,0,0,0);return Math.round((m(d)-m(Date.now()))/864e5)},inTxt=d=>{const n=inDays(d);return n<1?'today':n===1?'tomorrow':'in '+n+' days'};
-function paintArc(s,bad){const B=s.querySelector('#fruArcB');if(!B)return;B.className='';
+function paintArc(s,bad){const B=s.querySelector('#fruArcB');if(!B)return;/*JOI*/if(me&&!bad&&joinedNew().length)s.jnw=1;B.className='';
  if(bad){B.innerHTML=`<p class="fru-arc-0">No connection right now. Your notes are safe, they will be here when you are back online.</p><div class="fru-arc-ft"><button type="button" class="fru-go" data-a="again">Try again</button></div>`;B.onclick=e=>{if(e.target.closest('[data-a=again]'))openArchive(arcView)};return}
  if(!me){B.innerHTML=`<div class="fru-bi" style="position:relative">${ENVS(132,'Opens on your birthday')}${INTRO}<div class="fru-ba"><button type="button" class="fru-pill" data-a="start">Start a circle</button></div></div><p class="fru-bs" style="margin:16px 2px">Got an invite link from a friend? Open it from their message to join.</p>${LS.get('hide',0)?'<button type="button" class="fru-lnk" data-a="unhide">Show it on Home again</button>':''}`;
   B.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='start'){closeSheet(s);after(()=>openJoin('up',true))}else{LS.set('hide',0);paintRow();paintArc(s)}};return}
@@ -7301,7 +7362,7 @@ LV.room('us',()=>{const s=$('fruNote');return s&&s.classList.contains('on')&&!s.
  async d=>{const t=Date.now();await ready;if(!me||Date.now()-t>6000||happyOver())return;if(!d.cam&&!LS.get('draft',null))return;openCompose();if(d.cam)$('fruEr').textContent=d.cam==='video'?'Your phone closed Happy. Please add the video once more.':'Your phone closed Happy while the camera was open. Please take the photo once more.'});
 /* the first and last day you can pick */
 const dayAt=(d,y)=>{const t=new Date();t.setDate(t.getDate()+d);return (t.getFullYear()+(y||0))+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-function openCompose(){if(sending){toast('One moment. Your last note is still on its way.');return}if(!draft&&!restore())noteOff();else{const w=$('fruToast');if(w)w.style.opacity=0}
+function openCompose(to){/*JOI*/joinedHide();if(sending){toast('One moment. Your last note is still on its way.');return}if(!draft&&!restore()){noteOff();/*JOI*/if(to&&members.some(m=>m.user_id===to))cTo=to}else{const w=$('fruToast');if(w)w.style.opacity=0}
  const others=members.filter(m=>m.user_id!==user.id),lab={photo:'Add a photo',voice:'Record a voice note',video:'Add a short video',link:'Add a link'};
  const s=sheet('fruNote',`<div class="kep-hd"><div><h2>Leave a note</h2></div><button class="kep-x" type="button" aria-label="Close">×</button></div>
  <div class="fru-cg"><div class="fru-pap"><textarea class="fru-ta" id="fruTx" maxlength="140" placeholder="Saw this on my walk and thought of you…" aria-label="Your note"></textarea><div id="fruAt"></div><div id="fruLk"></div>
@@ -7329,7 +7390,7 @@ function openCompose(){if(sending){toast('One moment. Your last note is still on
  s.querySelector('.fru-tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k,s)});
  s.querySelector('#fruInv').addEventListener('click',invite);
  s.querySelector('#fruGo').addEventListener('click',()=>send(s,false));
- /*BUG3*/delete s.dataset.sent;if(draft){tx.value=draft.b;s.querySelector('#fruCn').textContent=tx.value.length+'/140';dt.value=draft.dt;s.querySelector('#fruOcIn').value=draft.oc;
+ /*BUG3*/delete s.dataset.sent;/*JOI*/if(!draft&&cTo){wB.textContent=nameOf(cTo);tx.placeholder='Hi '+nameOf(cTo)+', so good that you are here\u2026'}if(draft){tx.value=draft.b;s.querySelector('#fruCn').textContent=tx.value.length+'/140';dt.value=draft.dt;s.querySelector('#fruOcIn').value=draft.oc;
   if(cTo)wB.textContent=nameOf(cTo);dt.hidden=s.querySelector('#fruOcIn').hidden=cLk!=='date';if(cLk!=='none')nB.textContent=cLk==='low'?'when they feel low':dt.value?'on '+fmt(dt.value):'on a date';drawAtt(s);if(link)drawLink(s);/*BUG4*/readLate(s)}
 }
 /*BUG3*//* what is in the note is always drawn from the note itself, so nothing can be in it that you don't see */
@@ -7369,7 +7430,7 @@ async function shrink(f){const bmp=await createImageBitmap(f).catch(async()=>{co
  drawAtt(s,`<div class="fru-rec"><button type="button" id="fruStop">Stop</button><span class="t" id="fruT">0:00</span><span>Recording, up to 60 s</span></div>`);
  s.querySelector('#fruStop').addEventListener('click',()=>stopRec());
  const t0=Date.now();recT=setInterval(()=>{sec=Math.round((Date.now()-t0)/1000);const t=s.querySelector('#fruT');if(t)t.textContent='0:'+String(sec).padStart(2,'0');if(sec>=60)stopRec()},1000)}
-async function invite(){/*BUG3*/if(!circle){try{await who()}catch(e){}if(!circle){toast('No connection right now. Try again in a moment.');return}}const url=SITE+'?join='+encodeURIComponent(circle.invite_code)+(me&&me.display_name?'&from='+encodeURIComponent(me.display_name):'');const text=(me&&me.display_name||'A friend')+' invited you to leave each other happy notes on happy.';
+async function invite(){/*JOI*/LS.set('inv',Date.now());/*BUG3*/if(!circle){try{await who()}catch(e){}if(!circle){toast('No connection right now. Try again in a moment.');return}}const url=SITE+'?join='+encodeURIComponent(circle.invite_code)+(me&&me.display_name?'&from='+encodeURIComponent(me.display_name):'');const text=(me&&me.display_name||'A friend')+' invited you to leave each other happy notes on happy.';
  if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Invite link copied. Send it to someone you love.')}catch(e){prompt('Copy this invite link',url)}}
 async function send(s,force){const er=s.querySelector('#fruEr'),go=s.querySelector('#fruGo');if(go.disabled)return;er.textContent='';/*BUG4*/if(coming){go.disabled=sending=true;go.textContent='One moment…';const ok=await coming;go.disabled=sending=false;go.textContent='Leave note';if(!ok)return}/*BUG3*/if(rec){go.disabled=true;await stopRec();go.disabled=false}const body=s.querySelector('#fruTx').value.trim();
@@ -7388,7 +7449,7 @@ async function send(s,force){const er=s.querySelector('#fruEr'),go=s.querySelect
    const up=await sb.storage.from(BUCKET).upload(path,att.blob,{contentType:att.type,upsert:false});if(up.error&&!/exists|duplicate/i.test(up.error.message||''))throw up.error}
   const row={id:sid.id,circle_id:circle.id,body,kind:att?kind:'text',media_path:path,link_url:link||null,recipient_id:to,lock_kind:lk,open_at:lk==='date'?new Date(dv+'T08:00:00').toISOString():null};const oc=(s.querySelector('#fruOcIn')?.value||'').trim().slice(0,40);if(lk==='date'&&oc)row.occasion=oc;
   const r=await sb.from('moments').insert(row);if(r.error&&r.error.code!=='23505'){/*BUG3*/if(path&&r.status>=400&&r.status<500)sb.storage.from(BUCKET).remove([path]).catch(()=>{});throw r.error}
-  /*BUG3*/sending=false;noteOff();s.dataset.sent=1;closeSheet(s);toast(lk==='none'?'Left for '+(to?nameOf(to):'your people')+'. It will be waiting on their Home.':lk==='date'?'Sent. It opens on '+new Date(dv+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'.':'Sent. It opens on a day they feel low.');
+  /*BUG3*/sending=false;noteOff();/*JOI*/joinedMet(to);paintRow();s.dataset.sent=1;closeSheet(s);toast(lk==='none'?'Left for '+(to?nameOf(to):'your people')+'. It will be waiting on their Home.':lk==='date'?'Sent. It opens on '+new Date(dv+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'.':'Sent. It opens on a day they feel low.');
  }catch(e){/*BUG3*/sending=false;if(!s.classList.contains('on'))toast('Could not send. Your note waits here for you.');er.textContent='Could not send. Check the connection and try again.';go.disabled=false;go.textContent='Leave note'}}
 /* ---------- Notes layer: first thing on the Feed ---------- */
 let ly=null,notes=[],sealed=[];
@@ -7457,14 +7518,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-mood
 async function start(){segKept();try{if(!localStorage.getItem(TOK)&&!JOIN){paintRow();return}await who();paintRow();/*BUG4*/if(JOIN){if(user||!LV.will('code'))openJoin(user?'in':'up');return}if(!me)return;await arrived();await fetchNotes();maybeShow()}catch(e){paintRow()}}
 new MutationObserver(()=>segKept()).observe(document.body,{childList:true});
 const ld=$('ld');if(ld)new MutationObserver(()=>{const b=$('fruBox'),d=$('ldDoors'),gr=$('ldGrid')||d;if(d&&(!b||b.parentNode!==gr.parentNode||!(gr.compareDocumentPosition(b)&4)))paintRow()}).observe(ld,{childList:true,subtree:true});
-/*BUG3*/const tokId=v=>{try{return JSON.parse(v).user.id||''}catch(e){return ''}},forget=()=>{me=null;user=null;circle=null;members=[];notes=[];sealed=[];smiles=[];arcAll=[];arcSent=[];noteOff()};
+/*BUG3*/const tokId=v=>{try{return JSON.parse(v).user.id||''}catch(e){return ''}},forget=()=>{/*JOI*/joinedHide();me=null;user=null;circle=null;members=[];notes=[];sealed=[];smiles=[];arcAll=[];arcSent=[];noteOff()};
 const again=()=>{if(lost&&isIn())who().then(()=>{paintRow();if(JOIN&&!me){openJoin('in');return}if(me)return fetchNotes().then(maybeShow)}).catch(()=>{})};addEventListener('online',()=>setTimeout(again,800));
 addEventListener('storage',e=>{if(e.key===TOK&&tokId(e.newValue)!==tokId(e.oldValue)){forget();start()}});/*ACC*/addEventListener('happy:in',()=>{me=null;const go=()=>document.querySelector('.emb-sh.emb-on')?setTimeout(go,400):start().then(()=>{/*BUG4*/const t=LS.get('start',0);LS.set('start',0);if(Date.now()-t<9e5&&!me)openJoin('in',true)});go()});addEventListener('happy:gone',()=>{forget();LS.set('mem',0);paintRow()});
 /*BUG4*/function renew(){if(!ly||!ly.classList.contains('on')||!ly._ns||Date.now()-ly._at<3e6)return;ly._at=Date.now();
  ly._ns.forEach(async(z,k)=>{const el=ly._sls[k]&&ly._sls[k].querySelector('.m>*');if(!el||(el.tagName==='IMG'?el.naturalWidth:!el.paused))return;const u=await msrc(z.n).catch(()=>'');if(!u)return;z.src=u;const t=el.currentTime||0;el.src=u;if(t)el.currentTime=t})}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rec&&rec.cut)rec.cut();return}renew();if(me)fetchNotes().catch(()=>{});else again()/*BUG3*/});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rec&&rec.cut)rec.cut();return}renew();if(me)/*JOI*/joinedLook().catch(()=>{}).then(()=>me&&fetchNotes()).catch(()=>{});else again()/*BUG3*/});
 let ready=Promise.resolve();const go0=()=>{ready=start()};if(document.readyState==='loading')addEventListener('DOMContentLoaded',go0);else go0();
-window.happyFromUs={/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:()=>me?openCompose():toast('No connection right now. Try again in a moment.'),get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>openJoin('up',true)};/*FND*/window.happyFromUs.invite=invite;
+window.happyFromUs={/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:()=>me?openCompose():toast('No connection right now. Try again in a moment.'),get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>openJoin('up',true)};/*FND*/window.happyFromUs.invite=invite;/*JOI*/window.happyFromUs.isNew=i=>{const m=user&&members.filter(p=>p.user_id!==user.id)[i];return !!m&&joinedNew().includes(m.user_id)};
 })();
 </script>
 <!-- FRU END -->
