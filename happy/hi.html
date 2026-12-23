@@ -1637,6 +1637,63 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
 .bk-sp.bk-rd .bk-rb{display:block}
 @media (prefers-reduced-motion:reduce){.bk-sp,.bk-time button{transition:none}.bk-shelf.in .bk-sp,.bk-info.rise>*{animation:none}}
 </style>
+<style id="bklCss">
+/*BKL: a letter for every language on the Read shelf. Source: happy-web/extras/books-lang/ */
+@font-face{font-family:BkDeva;src:url(fonts/noto-deva.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+20B9}
+.bk-lab{display:grid;gap:10px;margin:26px 0 -26px;color:#F4EFE6}
+.bk-lab p{margin:0;font:800 clamp(20px,2vw,26px)/1 var(--fd),sans-serif;letter-spacing:0}
+.bk-lab>div{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:9px 16px 8px;scroll-padding-inline:16px;overscroll-behavior-x:contain}
+.bk-lab>div::-webkit-scrollbar{display:none}
+#read .bk-lab button{flex:none;border:0;background:none;padding:0;color:inherit;display:grid;gap:9px;justify-items:center;min-width:72px;-webkit-tap-highlight-color:transparent}
+.bk-lab button b{display:grid;place-items:center;width:72px;height:76px;background:#EFE4CE;color:#2A2018;border-radius:4px;font:600 38px/1.2 Literata,BkDeva,Georgia,serif;box-shadow:inset 0 0 0 4px #EFE4CE,inset 0 0 0 5.5px rgba(150,40,30,.75),0 8px 16px -6px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,1.2,.3,1),background .25s}
+.bk-lab button b.mx{display:flex;justify-content:center;align-items:center;gap:3px;font-size:20px}
+.bk-lab i{font-style:normal}
+.bk-lab button span{font:700 15px/1.2 var(--ft),BkDeva,sans-serif;white-space:nowrap;padding-bottom:5px;border-bottom:3px solid transparent}
+.bk-lab button:active b{transform:scale(.95)}
+.bk-lab button[aria-pressed=true] b{transform:translateY(-6px) rotate(-2deg);background:#FFF7E6;box-shadow:inset 0 0 0 4px #FFF7E6,inset 0 0 0 5.5px rgba(150,40,30,.9),0 16px 24px -8px rgba(0,0,0,.7)}
+.bk-lab button[aria-pressed=true] span{border-color:#FFB703}
+#read .bk-time button:disabled{opacity:.4;cursor:default}
+.bk-sp{padding-bottom:7px}.bk-sp::after{bottom:44px!important}
+.bk-sp .sl{display:grid;place-items:center;width:calc(100% - 8px);max-width:34px;height:30px;background:#F2E8D3;color:#2A2018;border-radius:2px;font:600 18px/1.2 Literata,BkDeva,Georgia,serif;box-shadow:inset 0 0 0 2px #F2E8D3,inset 0 0 0 3px rgba(150,40,30,.6)}
+.bk-sp .st{font-family:var(--fd),BkDeva,sans-serif;max-height:calc(100% - 50px)}
+.bk-sp[lang=hi] .st{letter-spacing:0}
+/* Spanish, Portuguese, German and French spines are read from the bottom up, as printed there */
+.bk-sp:is([lang=es],[lang=pt],[lang=de],[lang=fr]) .st{transform:rotate(180deg)}
+/* one language: one shelf, headed by its "once upon a time" */
+.bk-tier.one{gap:8px}
+.bk-tier.one .bk-sp{width:calc(var(--bkw)*1.12)}
+.bk-tier.one .bk-shelf{gap:9px}
+.bk-tier.one .bk-tl{display:grid;gap:10px}
+.bk-tier.one .bk-tl b{font:600 clamp(32px,4vw,52px)/1.12 Literata,BkDeva,Georgia,serif;letter-spacing:0}
+.bk-tier.one .bk-tl b[lang=hi]{letter-spacing:0}
+/* here the reading time stands on top of every book */
+.bk-tier.one .bk-shelf{padding-top:34px}
+.bk-tier.one .bk-sp .sf{opacity:1;transform:translate(-50%,0);background:none;color:rgba(244,239,230,.82);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;padding:3px 0}
+/* opened book */
+.bk-en{display:block;font-weight:700;font-size:1.12em;margin-bottom:5px}
+#bkT[lang=hi],.bk-front .n[lang=hi]{font-family:var(--fd),BkDeva,sans-serif;letter-spacing:0;line-height:1.32}
+.bk-front :is(.k,.a)[lang]{font-family:var(--ft),BkDeva,sans-serif;text-transform:none;letter-spacing:0}
+.bk-side span{font-family:var(--fd),BkDeva,sans-serif}
+#bkMeta [lang]{font-family:var(--ft),BkDeva,sans-serif}
+#bkBy{font-family:var(--ft),BkDeva,sans-serif}
+/* the reader */
+#rdR{--rser:'Literata',BkDeva,Georgia,serif}
+.rd-flow p.vs{text-indent:0;margin:.8em 0 .8em 1.4em;text-align:left;hyphens:none}
+.rd-flow p.br{text-align:center;text-indent:0;margin:.8em 0}
+.rd-flow[lang=hi]{line-height:1.85;text-align:left;font-variant-numeric:normal;hyphens:manual;-webkit-hyphens:manual}
+.rd-flow[lang=hi] .rd-ch>p:first-of-type::first-line{letter-spacing:0;font-variant:normal}
+.rd-flow[lang=hi] :is(.rd-lb,.rd-tt,.rd-the),#rdTitle[lang=hi] :is(.rd-tb,.rd-ta),#rdBt[lang=hi]{letter-spacing:0;font-style:normal;text-transform:none;line-height:1.32}
+#rdTitle[lang=hi] .rd-ta{font-family:var(--ft),BkDeva,sans-serif;font-size:16px}
+.tnt-pv{font-family:var(--fd),BkDeva,sans-serif}
+@media(max-width:600px){
+ .bk-lab{margin:20px 0 -16px}
+ .bk-lab>div{margin:0 -20px;padding:9px 20px 8px;scroll-padding-inline:20px}
+ .bk-tier.one .bk-sp{width:calc(var(--bkw)*.92);height:calc(var(--bkh)*.94)}
+ .bk-tier.one .bk-shelf{min-height:310px}
+ .bk-tier.one .bk-sp .st{font-size:calc(var(--bkf,15px)*.92)}
+}
+@media(prefers-reduced-motion:reduce){.bk-lab button b{transition:none}}
+</style>
 <section id="read" role="tabpanel" aria-labelledby="t-read" hidden>
  <div class="bk">
   <div class="bk-hd">
@@ -1650,14 +1707,14 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
   <div class="bk-shelves" id="bkShelf"></div>
   <div class="bk-row">
    <button type="button" class="wluck" id="bkLuck"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>मेरे लिए एक चुनो</button>
-   <span class="bk-c" id="bkCount">यहीं पढ़ने के लिए 30 किताबें। पतली किताब = जल्दी पूरी।</span>
+   <span class="bk-c" id="bkCount">यहीं पढ़ने को 48 किताबें। पतली किताब = जल्दी पढ़ी जाए।</span>
   </div>
   <div class="bk-wf" id="bkWf">
    <div class="bk-wfh"><h3>ढूँढने लायक</h3><p>बाहर की दुनिया में। हमारी पसंद की नई किताबें, जो लाइब्रेरी और दुकानों में मिलती हैं।</p></div>
    <div class="bk-slips" id="bkSlips" role="list"></div>
   </div>
   <div class="bk-ai" id="bkAi" data-k="read"></div>
-  <p class="note">सिर्फ़ ख़ुश किताबें, कोई दुखी अंत नहीं। सभी 30 यहीं मुफ़्त खुलती हैं। किताबें अंग्रेज़ी में हैं। पढ़ने का समय लगभग 250 शब्द प्रति मिनट के हिसाब से। पाठ Standard Ebooks और Project Gutenberg से (पब्लिक डोमेन)।</p>
+  <p class="note">सिर्फ़ खुशी देने वाली किताबें, कोई दुखी अंत नहीं। सभी 48 यहीं खुलती हैं, मुफ़्त। समय करीब 250 शब्द प्रति मिनट के हिसाब से। पाठ Standard Ebooks, Project Gutenberg और हिन्दी विकिस्रोत से (सार्वजनिक)।</p>
  </div>
  <div class="bk-open" id="bkOpen" role="dialog" aria-modal="true" aria-labelledby="bkT" hidden>
   <button type="button" class="bk-x" id="bkX" aria-label="किताब वापस रखो"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -7254,7 +7311,7 @@ const P=[
  ['habits','आदतें','habits','','grow','छोटी आदतें, धीरे-धीरे','habit walk exercise sleep reading routine tracker आदत आदतें टहलना सैर कसरत नींद पढ़ना रूटीन aadat aadatein tehalna sair kasrat neend padhna',page('habits')],
  ['learn','सीखो','fnd-r-learn','','grow','एक काम की बात','learn lesson lessons skill skills self help grow useful study better सीखो सीखना सबक पाठ हुनर मदद पढ़ाई बेहतर seekho seekhna sabak hunar padhai behtar',page('learn')],
  ['movies','देखो','movies','','rest','समय के हिसाब से एक फ़िल्म','film films movie movies show series tv netflix cinema फिल्म फिल्में मूवी शो सीरीज सिनेमा film filme picture dekho',page('movies')],
- ['read','पढ़ो','read','','rest','किताबें और छोटी कहानियाँ','book books story stories novel bedtime chapter sleep किताब किताबें कहानी कहानियाँ उपन्यास अध्याय सोने kitab kitaab kitabein kahani upanyas',page('read')],
+ ['read','पढ़ो','read','','rest','किताबें और छोटी कहानियाँ','book books story stories novel bedtime chapter sleep hindi spanish german french portuguese किताब किताबें कहानी कहानियाँ उपन्यास अध्याय सोने kitab kitaab kitabein kahani upanyas'/*BKL*/,page('read')],
  ['ton','आज रात','fnd-r-ton','','rest','आज शाम के लिए एक चीज़','tonight evening pick film choose आज रात शाम फिल्म चुनो aaj raat shaam chuno',()=>$('tntCard')?home(()=>{const t=$('tntCard');t.scrollIntoView({block:'center'});t.click()})():page('movies')()],
  ['card','इतवार का पोस्टकार्ड','fnd-r-card','','rest','इस हफ़्ते का पोस्टकार्ड','postcard sunday card week manu पोस्टकार्ड इतवार रविवार कार्ड हफ्ता itwaar itvaar ravivar card',()=>happyPostcard.open()],
  ['kept','सेव किया हुआ','fnd-r-kept','','mine','जो भी तुम्हें अच्छा लगा','saved hearts liked likes favourites favorites kept सेव सहेजा पसंद दिल पसंदीदा save saheja pasand dil',()=>happyKeep.open()],
@@ -8226,16 +8283,30 @@ const W=[
  {k:'durrell',t:'My Family and Other Animals',s:'My Family and Other Animals',a:'Gerald Durrell',y:1956,kd:'सच्ची कहानी',m:420,c:'#F4A261',x:'#2B1A0E',h:302,hook:'एक लड़का, उसका उल्टा-पुल्टा परिवार और ग्रीस के कोर्फ़ू टापू पर जानवरों से भरा घर।',pr:'इस पर टीवी सीरीज़ The Durrells बनी, 2016।',isbn:'9780241951460'},
  {k:'witches',t:'The Very Secret Society of Irregular Witches',s:'Irregular Witches',a:'Sangu Mandanna',y:2022,kd:'आरामदेह फ़ैंटेसी',m:420,c:'#5E3A8C',x:'#F7D9A6',h:288,hook:'एक अकेली जादूगरनी को तीन नन्ही जादूगरनियों को सिखाने बुलाया जाता है, और उसे दोस्त और घर दोनों मिल जाते हैं।',pr:'The New York Times ने इसे “ताज़गी से छलकती कमाल की किताब” कहा।',isbn:'9780593439357'}
 ];
+/*BKL books*/B.push(...[{"k":"idgah","l":"hi","t":"ईदगाह","en":"ईद का मेला","s":"ईदगाह","a":"प्रेमचंद","y":1933,"kd":"छोटी कहानी","m":19,"c":"#C2552D","x":"#FBEBD0","h":250,"hook":"मेले में एक छोटे लड़के के पास तीन पैसे हैं। दोस्त खिलौने ख़रीदते हैं। उसे अपनी दादी याद आती हैं।","pr":"","r":1},{"k":"bhai","l":"hi","t":"बड़े भाई साहब","en":"मेरे बड़े भाई","s":"बड़े भाई साहब","a":"प्रेमचंद","y":1934,"kd":"मज़ेदार कहानी","m":14,"c":"#1F5A57","x":"#F4DFA8","h":262,"hook":"बड़ा भाई दिन भर पढ़ता है और फ़ेल हो जाता है। छोटा खेलता है और पास हो जाता है। फिर एक पतंग कटकर आती है।","pr":"","r":1},{"k":"namak","l":"hi","t":"नमक का दारोगा","en":"नमक का इंस्पेक्टर","s":"नमक का दारोगा","a":"प्रेमचंद","y":1913,"kd":"छोटी कहानी","m":12,"c":"#8A2F55","x":"#F8DDE2","h":268,"hook":"एक ईमानदार नौजवान बड़ी रक़म ठुकरा देता है और नौकरी खो देता है। पर कहानी अभी बाक़ी है।","pr":"","r":1},{"k":"muneca","l":"es","t":"La muñeca negra","en":"काली गुड़िया","s":"La muñeca negra","a":"José Martí","y":1889,"kd":"छोटी कहानी","m":12,"c":"#D9A02B","x":"#2B1B05","h":246,"hook":"पिएदाद को जन्मदिन पर सुंदर नई गुड़िया मिलती है। पर उसे अपनी पुरानी लियोनोर ही प्यारी है।","pr":"","r":1},{"k":"bebe","l":"es","t":"Bebé y el señor don Pomposo","en":"बेबे और घमंडी पोम्पोसो","s":"Bebé y don Pomposo","a":"José Martí","y":1889,"kd":"छोटी कहानी","m":6,"c":"#E2D2B4","x":"#5A2A1C","h":270,"hook":"एक अमीर आदमी बेबे के लिए सुनहरी खिलौना तलवार लाता है, और उसके ग़रीब भाई के लिए कुछ नहीं। बेबे को एक तरकीब सूझती है।","pr":"","r":1},{"k":"sombrero","l":"es","t":"El sombrero de tres picos","en":"तीन कोनों वाली टोपी","s":"El sombrero de tres picos","a":"Pedro Antonio de Alarcón","y":1874,"kd":"मज़ेदार उपन्यास","m":97,"c":"#A8322F","x":"#F9E3BF","h":280,"hook":"एक चक्की वाला, उसकी होशियार पत्नी और बहुत बड़ी टोपी वाला एक अफ़सर। एक पागल रात, और अंत में सब ठीक।","pr":"","r":1},{"k":"milagre","l":"pt","t":"O suave milagre","en":"कोमल चमत्कार","s":"O suave milagre","a":"Eça de Queirós","y":1898,"kd":"छोटी कहानी","m":11,"c":"#7FA08A","x":"#13261B","h":244,"hook":"अमीर लोग यीशु को हर जगह ढूँढ़ते हैं। एक ग़रीब, बीमार बच्चा बस पुकारता है।","pr":"","r":1},{"k":"idilio","l":"pt","t":"Idílio rústico","en":"गाँव की एक मीठी कहानी","s":"Idílio rústico","a":"Trindade Coelho","y":1891,"kd":"छोटी कहानी","m":13,"c":"#E07A5F","x":"#2A100A","h":252,"hook":"दो छोटे चरवाहे, तारों भरी एक रात, और शरमाता हुआ पहला प्यार।","pr":"","r":1},{"k":"civil","l":"pt","t":"Civilização","en":"सभ्यता","s":"Civilização","a":"Eça de Queirós","y":1892,"kd":"मज़ेदार कहानी","m":33,"c":"#24507A","x":"#F4E6C4","h":260,"hook":"उसके पास हर मशीन है, फिर भी वह ऊबा हुआ है। फिर पहाड़ों का एक सफ़र बिगड़ जाता है, और वह फिर हँसने लगता है।","pr":"","r":1},{"k":"fingerhut","l":"de","t":"Wie der Fingerhut dazu kam, der liebe Gott zu sein","en":"अंगुश्ताना भगवान कैसे बना","s":"Wie der Fingerhut…","a":"Rainer Maria Rilke","y":1900,"kd":"छोटी कहानी","m":7,"c":"#C9B6E4","x":"#2A1A45","h":248,"hook":"सात बच्चे तय करते हैं कि भगवान का ख़याल वे रखेंगे। उन्हें रखने के लिए कोई छोटी चीज़ चाहिए।","pr":"","r":1},{"k":"storch","l":"de","t":"Die Geschichte von Kalif Storch","en":"सारस बने ख़लीफ़ा की कहानी","s":"Kalif Storch","a":"Wilhelm Hauff","y":1825,"kd":"परीकथा","m":14,"c":"#3C7F9E","x":"#F7EDD2","h":244,"hook":"दो आदमी सारस बन जाते हैं, बहुत हँसते हैं, और वापस बदलने वाला शब्द भूल जाते हैं।","pr":"","r":1},{"k":"kleider","l":"de","t":"Kleider machen Leute","en":"कपड़ों से बनती है पहचान","s":"Kleider machen Leute","a":"Gottfried Keller","y":1874,"kd":"मज़ेदार कहानी","m":57,"c":"#4B3B63","x":"#F1D9A6","h":270,"hook":"एक ग़रीब दर्ज़ी बढ़िया कोट पहनता है। पूरा शहर उसे नवाब समझ बैठता है।","pr":"","r":1},{"k":"tauge","l":"de","t":"Aus dem Leben eines Taugenichts","en":"एक निकम्मे की ज़िंदगी से","s":"Taugenichts","a":"Joseph von Eichendorff","y":1826,"kd":"छोटा उपन्यास","m":126,"c":"#5E8C4A","x":"#F8F0CF","h":278,"hook":"एक नौजवान अपनी वायलिन उठाता है, वसंत में निकल पड़ता है और रास्ते पर भरोसा करता है।","pr":"","r":1},{"k":"heidi","l":"de","t":"Heidi","en":"Heidi","s":"Heidi","a":"Johanna Spyri","y":1880,"kd":"उपन्यास","m":354,"c":"#C94F4F","x":"#FBEBD8","h":288,"hook":"एक छोटी लड़की, एक चिड़चिड़े दादाजी, और एक पहाड़ जो सबका भला करता है।","pr":"","r":1},{"k":"prefet","l":"fr","t":"Le sous-préfet aux champs","en":"खेतों में साहब","s":"Le sous-préfet","a":"Alphonse Daudet","y":1869,"kd":"मज़ेदार कहानी","m":4,"c":"#9CC5A1","x":"#14301F","h":256,"hook":"एक बड़े साहब को भाषण लिखना है। पर छोटे से जंगल का इरादा कुछ और है।","pr":"","r":1},{"k":"etoiles","l":"fr","t":"Les étoiles","en":"तारे","s":"Les étoiles","a":"Alphonse Daudet","y":1869,"kd":"छोटी कहानी","m":8,"c":"#1F3B63","x":"#F3C969","h":240,"hook":"एक छोटा चरवाहा, वह लड़की जो उसे अच्छी लगती है, और तारों के नीचे एक रात।","pr":"","r":1},{"k":"riquet","l":"fr","t":"Riquet à la houppe","en":"चोटी वाला रिकी","s":"Riquet à la houppe","a":"Charles Perrault","y":1697,"kd":"परीकथा","m":9,"c":"#2D6A6A","x":"#F5E2B0","h":252,"hook":"वह सुंदर नहीं, पर दयालु और होशियार है। फिर कोई उसे प्यार से देखता है।","pr":"","r":1},{"k":"vieux","l":"fr","t":"Les vieux","en":"बूढ़ा जोड़ा","s":"Les vieux","a":"Alphonse Daudet","y":1869,"kd":"छोटी कहानी","m":10,"c":"#B98A9E","x":"#2B0F1C","h":236,"hook":"वह दोस्त के दादा-दादी से मिलने जाता है। एक दोपहर के लिए वही उनका पोता बन जाता है।","pr":"","r":1}]);B.forEach(b=>{b.l=b.l||'en'});
+const LL={en:['A','English','Once upon a time'],hi:['अ','हिन्दी','एक समय की बात है'],es:['ñ','Español','Érase una vez'],pt:['ã','Português','Era uma vez'],de:['ß','Deutsch','Es war einmal'],fr:['ç','Français','Il était une fois']};
+const ME=(R.lang||'en').slice(0,2)==='br'?'pt':(R.lang||'en').slice(0,2);let bl='';
+/* surprise picks stay in a language you read: the shelf you chose, else the app's own language (and English) */
+const mine=()=>{const L=B.filter(b=>bl?b.l===bl:b.l===ME||b.l==='en');return L.length?L:B};/*BKL end*/
 const G={tea:b=>b.m<=45,eve:b=>b.m>45&&b.m<=180,wk:b=>b.m>180};
 const TIER=[['tea','एक चाय जितना','45 मिनट से कम'],['eve','एक शाम','1.5 से 3 घंटे'],['wk','एक वीकेंड','4 घंटे या ज़्यादा']];
 B.sort((p,q)=>p.m-q.m);
 const len=m=>m<60?(m)+' मिनट':(m%60?(m/60).toFixed(1).replace('.0',''):m/60)+' घंटे';
 const sw=m=>Math.round(34+13.5*Math.log2(m/10+1));
 /* spine title size: fit the title to the spine height */
-const fs=b=>Math.max(11,Math.min(17,Math.floor((b.h-58)/(b.s.length*.56))));
+const fs=b=>Math.max(10.5,Math.min(17,Math.floor((b.h-66)/(b.s.length*.6))));/*BKL*/
 const shelf=$('bkShelf');
-const spine=(b,i)=>`<div role="listitem" style="display:contents"><button type="button" class="bk-sp" data-k="${b.k}" style="--i:${i};--bkc:${b.c};--bkt:${b.x};--bkw:${sw(b.m)}px;--bkh:${b.h}px;--bkf:${fs(b)}px" aria-label="${esc(b.t)}, ${esc(b.a)}, ${len(b.m)}, यहीं पढ़ो"><span class="st">${esc(b.s)}</span>${sw(b.m)>=50?`<span class="sa">${esc(b.a.split(' ').pop())}</span>`:'<span class="sa"></span>'}<span class="sf">${len(b.m)}</span><i class="bk-rb"></i></button></div>`;
-shelf.innerHTML=TIER.map(([k,n,d])=>`<div class="bk-tier" data-g="${k}"><p class="bk-tl"><b>${n}</b><span>${d}</span></p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${n}, ${d}">${B.filter(G[k]).map(spine).join('')}</div></div></div>`).join('');
+const spine=(b,i)=>`<div role="listitem" style="display:contents"><button type="button" class="bk-sp" data-k="${b.k}" lang="${b.l}" style="--i:${i};--bkc:${b.c};--bkt:${b.x};--bkw:${sw(b.m)}px;--bkh:${b.h}px;--bkf:${fs(b)}px" aria-label="${esc(b.t)}, लेखक ${esc(b.a)}, ${len(b.m)}, ${LL[b.l][1]}"><span class="st">${esc(b.s)}</span><span class="sl" aria-hidden="true">${LL[b.l][0]}</span><span class="sf">${len(b.m)}</span><i class="bk-rb"></i></button></div>`;
+/*BKL*/const lab=document.createElement('div');lab.className='bk-lab';lab.innerHTML=`<p id="bkLabT">पढ़ो इस भाषा में</p><div role="group" aria-labelledby="bkLabT"><button type="button" data-l=""><b class="mx" aria-hidden="true"><i>A</i><i>अ</i><i>ñ</i></b><span>सभी</span></button>${Object.keys(LL).map(k=>`<button type="button" data-l="${k}" lang="${k}"><b aria-hidden="true">${LL[k][0]}</b><span>${LL[k][1]}</span></button>`).join('')}</div>`;shelf.before(lab);
+const own=L=>ME==='en'?L:[...L.filter(b=>b.l===ME),...L.filter(b=>b.l!==ME)];
+function draw(){lab.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===bl));
+ const L=B.filter(b=>b.l===bl);
+ shelf.innerHTML=bl?`<div class="bk-tier one"><p class="bk-tl"><b lang="${bl}">${LL[bl][2]}\u2026</b><span>${L.length} किताबें, छोटी से लंबी</span></p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${LL[bl][1]}">${L.map(spine).join('')}</div></div></div>`
+ :TIER.map(([k,n,d])=>`<div class="bk-tier" data-g="${k}"><p class="bk-tl"><b>${n}</b><span>${d}</span></p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${n}, ${d}">${own(B.filter(G[k])).map(spine).join('')}</div></div></div>`).join('')}
+try{const v=localStorage.getItem('happy.bk.l');if(v&&LL[v])bl=v}catch(e){}draw();
+lab.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===bl)return;bl=b.dataset.l;try{localStorage.setItem('happy.bk.l',bl)}catch(e){}
+ draw();marks();filt(g&&bl&&!B.some(x=>x.l===bl&&G[g](x))?'':g,1);b.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});
+ if(!reduce){shelf.classList.remove('in');void shelf.offsetWidth;shelf.classList.add('in');setTimeout(()=>shelf.classList.remove('in'),1400)}});
 /* Worth finding slips */
 $('bkSlips').innerHTML=W.map(b=>`<button type="button" role="listitem" class="bk-slip" data-w="${b.k}" style="--bkc:${b.c};--bkt:${b.x}"><span class="bk-sc">${esc(b.s)}<img alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false" onerror="this.remove()" loading="lazy" decoding="async"></span><span><b>${esc(b.t)}</b><em>${esc(b.a)}</em><p>${esc(b.hook)}</p></span><small>लाइब्रेरी या किताबों की दुकान ↗</small></button>`).join('');
 $('bkSlips').addEventListener('click',e=>{const el=e.target.closest('.bk-slip');if(el)open(W.find(x=>x.k===el.dataset.w))});
@@ -8247,8 +8318,9 @@ let g='';
 const time=$('bkTime');
 function filt(ng,quiet){g=ng;sec.dataset.g=g;time.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
  let n=0;shelf.querySelectorAll('.bk-sp').forEach(el=>{const b=B.find(x=>x.k===el.dataset.k),ok=!g||G[g](b);if(ok)n++;el.classList.toggle('on',!!g&&ok)});
- shelf.querySelectorAll('.bk-tier').forEach(t=>{t.classList.toggle('off',!!g&&t.dataset.g!==g);t.classList.toggle('on',t.dataset.g===g)});
- $('bkCount').textContent=g?(n)+' किताबें मिलीं। एक को छुओ।':'यहीं पढ़ने को '+(B.length)+' किताबें, अंग्रेज़ी में। पतली किताब = जल्दी पढ़ी जाए।';
+ shelf.querySelectorAll('.bk-tier').forEach(t=>{t.classList.toggle('off',!!g&&!!t.dataset.g&&t.dataset.g!==g);/*BKL*/t.classList.toggle('on',t.dataset.g===g)});
+ time.querySelectorAll('button').forEach(x=>{x.disabled=!!bl&&!B.some(b=>b.l===bl&&G[x.dataset.g](b))});/*BKL*/
+ $('bkCount').textContent=g?n===1?'1 किताब सही बैठती है। उस पर टैप करो।':(n)+' किताबें मिलीं। एक को छुओ।':'यहीं पढ़ने को '+(shelf.querySelectorAll('.bk-sp').length)+' किताबें। पतली किताब = जल्दी पढ़ी जाए।';
  if(g&&!quiet){const t=shelf.querySelector('.bk-tier.on');t&&t.getBoundingClientRect().top>innerHeight*.55&&t.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
  try{localStorage.setItem('happy.bk.g',g)}catch(e){}}
 time.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)filt(g===b.dataset.g?'':b.dataset.g)});
@@ -8259,7 +8331,7 @@ new MutationObserver(()=>{if(!sec.hidden&&!shelf.dataset.in){shelf.dataset.in=1;
 const ov=$('bkOpen'),bk=$('bk3d'),info=$('bkInfo');document.body.appendChild(ov);
 let cur=null,anim=null,pushed=false;
 function cover(b){
- const tc=`<div class="bk-tc"><span class="o"></span><span class="k">${esc(b.kd)} · ${b.y}</span><span class="n">${esc(b.t)}</span><span class="a">${esc(b.a)}</span></div>`;
+ const tc=`<div class="bk-tc"><span class="o"></span>${b.l==='en'?`<span class="k">${esc(b.kd)} · ${b.y}</span>`:`<span class="k" lang="${b.l}">${LL[b.l][2]}</span>`}<span class="n" lang="${b.l}">${esc(b.t)}</span><span class="a" lang="${b.l}">${esc(b.a)}</span></div>`;
  return b.isbn?tc+`<img alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-L.jpg?default=false" onerror="this.remove()" loading="eager" decoding="async">`:tc;
 }
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -8270,8 +8342,8 @@ function fill(b){
  const d=Math.max(26,Math.round(sw(b.m)*(innerWidth<=760?.62:.8)));bk.style.setProperty('--d',d+'px');
  bk.querySelector('.bk-front').innerHTML=cover(b);
  bk.querySelector('.bk-side span').textContent=b.s;
- $('bkMeta').innerHTML=`<span>${len(b.m)}</span><span>${esc(b.kd)}</span><span>${b.y}</span>${b.r?'<span>यहीं पढ़ो</span>':''}`;
- $('bkT').textContent=b.t;$('bkBy').textContent='लेखक: '+(b.a);$('bkHook').textContent=b.hook;$('bkPr').textContent=b.pr;
+ $('bkMeta').innerHTML=`<span>${len(b.m)}</span><span>${esc(b.kd)}</span><span>${b.y}</span>${b.l&&b.l!=='en'?`<span lang="${b.l}">${LL[b.l][1]}</span>`:b.r?'<span>यहीं पढ़ो</span>':''}`;
+ $('bkT').textContent=b.t;$('bkT').lang=b.l||'en';$('bkBy').innerHTML=(b.en&&b.en!==b.t&&b.l!==ME?`<span class="bk-en">${esc(b.en)}</span>`:'')+'लेखक: '+(esc(b.a));/*BKL*/$('bkHook').textContent=b.hook;$('bkPr').textContent=b.pr;
  info.style.setProperty('--c2',b.c==='#EDE5D6'||b.c==='#F0E6D2'?'#FFB703':b.c);
  goLab(b);
  info.classList.remove('rise');void info.offsetWidth;if(!reduce)info.classList.add('rise');
@@ -8289,7 +8361,7 @@ function fromSpine(el){
 }
 function spineOf(b){return shelf.querySelector(`.bk-sp[data-k="${b.k}"]`)}
 function open(b,el){
- fill(b);ov.hidden=false;ov.classList.remove('shut');R.classList.add('bk-on');
+ fill(b);[info,ov].forEach(x=>x.getAnimations&&x.getAnimations().forEach(q=>q.cancel()));/*BKL: opened again while still closing, the text stayed invisible*/ov.hidden=false;ov.classList.remove('shut');R.classList.add('bk-on');
  shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));
  if(!pushed){history.pushState({hx:'bk'},'',location.href);pushed=true}
  el=el||spineOf(b);
@@ -8320,7 +8392,7 @@ addEventListener('popstate',()=>{if(pushed&&!(history.state&&history.state.hx===
 shelf.addEventListener('click',e=>{const el=e.target.closest('.bk-sp');if(!el)return;open(B.find(x=>x.k===el.dataset.k),el)});
 $('bkX').addEventListener('click',()=>close());
 ov.addEventListener('click',e=>{if(e.target===ov)close()});
-function next(dir){const L=B.includes(cur)?B.filter(b=>!g||G[g](b)):W;const i=L.indexOf(cur);const n=L[(i+dir+L.length)%L.length];
+function next(dir){const L=B.includes(cur)?B.filter(b=>b.l===cur.l&&(b===cur||!g||G[g](b))):W;/*BKL: the next book is in the same language*/const i=L.indexOf(cur);const n=L[(i+dir+L.length)%L.length];
  if(reduce||!bk.animate){fill(n);return}
  bk.animate([{transform:END},{transform:'rotateY(-80deg) translateX(-60px)',opacity:0}],{duration:240,easing:'ease-in'}).onfinish=()=>{fill(n);bk.animate([{transform:'rotateY(90deg) translateX(60px)',opacity:0},{transform:END,opacity:1}],{duration:520,easing:'cubic-bezier(.2,1.2,.3,1)'})};
 }
@@ -8331,7 +8403,7 @@ document.addEventListener('keydown',e=>{if(ov.hidden||R.classList.contains('rd-o
  else if(e.key==='Tab'){const f=[...ov.querySelectorAll('a[href],button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
 /* leaving Read (tab, Home) puts the book back */
 new MutationObserver(()=>{if(sec.hidden&&!ov.hidden){ov.hidden=true;R.classList.remove('bk-on');shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));if(pushed){pushed=false;if(history.state&&history.state.hx==='bk')history.back()}}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
-$('bkLuck').addEventListener('click',()=>{const L=B.filter(b=>!g||G[g](b));let n;do{n=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&n===cur);open(n)});
+$('bkLuck').addEventListener('click',()=>{const L=mine().filter(b=>!g||G[g](b));/*BKL*/let n;do{n=L[Math.floor(Math.random()*L.length)]}while(L.length>1&&n===cur);open(n)});
 
 /* ---------- "Read them all? / Seen them all?" copy-paste AI prompts ---------- */
 const P={
@@ -8354,7 +8426,7 @@ box($('bkAi'),'read');
  if(w&&!w.querySelector('.bk-ai')){const el=document.createElement('div');el.className='bk-ai';box(el,'watch');note?w.insertBefore(el,note):w.appendChild(el)}}
 
 addEventListener('claude:export',e=>e.detail.setRows('#bkShelf',B.map(b=>({Title:b.t,Author:b.a,Year:b.y,Type:b.kd,Time:len(b.m),Why:b.hook,Praise:b.pr,Link:b.r?'happy में पढ़ो':OL+b.isbn}))));
-window.happyBooks={open:k=>open(B.find(b=>b.k===k)),close:()=>close(),get list(){return B},get worth(){return W},get current(){return ov.hidden?null:cur}};
+window.happyBooks={open:k=>open(B.find(b=>b.k===k)),close:()=>close(),get list(){return B},/*BKL*/get picks(){return mine()},get worth(){return W},get current(){return ov.hidden?null:cur}};
 })();
 </script>
 <!-- BKS END -->
@@ -8544,7 +8616,9 @@ const cache={};
 function load(k){return cache[k]||(cache[k]=fetch('books/'+(/^(hard-talk|small-habit|money|speak|start|switch-off)$/.test(k)?'hi/':'')+k+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete cache[k];throw e}))}
 
 /* ---------- render a window of chapters ---------- */
-function label(c,i){if(!c.n&&BOOK.ch.length===1)return '';return (c.lb||'अध्याय')+(c.n?' '+c.n:'')}
+function label(c,i){if(!c.n&&BOOK.ch.length===1)return '';return (c.lb||RL('ch','अध्याय'))+(c.n?' '+c.n:'')}
+/*BKL: the reader speaks the language of the book*/const RW={hi:{ch:'भाग',end:'समाप्त'},es:{ch:'Capítulo',end:'Fin'},pt:{ch:'Capítulo',end:'Fim'},de:{ch:'Kapitel',end:'Ende'},fr:{ch:'Chapitre',end:'Fin'}};
+function RL(k,en){const w=BOOK&&RW[BOOK.l];return w?w[k]:en}
 let GIFT=null;
 function chHtml(i){const c=BOOK.ch[i],one=BOOK.ch.length===1;
  const head=META&&META.ln?`<div class="rd-chh${c.pic==null?' ln-no':''}">${c.pic==null?'':`<div class="rd-im" style="--lni:url(img/learn/${c.pic}.webp)"></div>`}<div class="rd-lb">${esc(c.n?c.lb+' '+c.n:c.lb||'')}</div><div class="rd-tt">${esc(c.t)}</div></div>`:one?`<div class="rd-chh rd-one"><div class="rd-tt">${esc(c.t||BOOK.title)}</div><div class="rd-lb">${esc(BOOK.author)}</div></div>`
@@ -8552,12 +8626,12 @@ function chHtml(i){const c=BOOK.ch[i],one=BOOK.ch.length===1;
  const gend=GIFT&&GIFT.k===META.k&&GIFT.c===i&&i<BOOK.ch.length-1?`<div class="rd-gend"><span>\u2042</span><p>यह था इस हफ़्ते का तोहफ़ा।</p><p>आगे पढ़ने के लिए पन्ना पलटो। तुम्हारी जगह सँभली हुई है।</p></div>`:'';
  return `<div class="rd-ch" data-c="${i}">${head}${c.h.replace(/class="pl"/g,'class="rd-pl"').replace(/class="sp"/g,'class="rd-sp"')}${gend}</div>`}
 function endHtml(){if(META&&META.ln)return happyLearn.end(META.k);const L1=firstLine(0),L2=lastLine();
- return `<div class="rd-end"><div class="rd-the">समाप्त</div><p class="rd-q">इसकी कोई लाइन सँभालें? वह तुम्हारे मुस्कान के जार में जाएगी।</p>`+
+ return `<div class="rd-end"><div class="rd-the">${RL('end','समाप्त')}</div><p class="rd-q">इसकी कोई लाइन सँभालें? वह तुम्हारे मुस्कान के जार में जाएगी।</p>`+
  (L1?`<button type="button" class="rd-ln" data-l="${esc(L1)}"><small>पहली लाइन</small>${esc(L1)}</button>`:'')+
  (L2&&L2!==L1?`<button type="button" class="rd-ln" data-l="${esc(L2)}"><small>आख़िरी लाइन</small>${esc(L2)}</button>`:'')+
  `<button type="button" class="rd-own">अपनी लाइन लिखो</button></div>`}
 function txt(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()}
-function sent(t,last){const m=t.match(/[^.!?\u201d]+[.!?]+[\u201d\u2019"]?/g)||[t];let s=last?m[m.length-1]:m[0];if(!last&&s.length<40&&m[1])s+=m[1];if(last&&s.length<40&&m.length>1)s=m[m.length-2]+s;s=s.trim();return s.length>240?s.slice(0,237).replace(/\s+\S*$/,'')+'\u2026':s}
+function sent(t,last){const m=(BOOK&&BOOK.l?t.match(/.+?(?:[.!?\u0964]+|\u2026(?=\s+[A-Z\u00c0-\u00de]|$))[\u2026\u201d\u2019\u201c\u00bb"]*(?=\s|$)/g):0)||/*BKL*/t.match(/[^.!?\u201d]+[.!?]+[\u201d\u2019"]?/g)||[t];let s=last?m[m.length-1]:m[0];if(!last&&s.length<40&&m[1])s+=m[1];if(last&&s.length<40&&m.length>1)s=m[m.length-2]+s;s=s.trim();return s.length>240?s.slice(0,237).replace(/\s+\S*$/,'')+'\u2026':s}
 function firstLine(i){const m=BOOK.ch[i].h.match(/<p(?![^>]*class="pl")[^>]*>([\s\S]*?)<\/p>/);return m?sent(txt(m[1]),false):''}
 function lastLine(){const h=BOOK.ch[BOOK.ch.length-1].h,ps=[...h.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)];for(let j=ps.length-1;j>=0;j--){const t=txt(ps[j][1]);if(t.length>25&&!/^the end\.?$/i.test(t))return sent(t,true)}return ''}
 function render(a,b){win=[a,b];let h='';for(let i=a;i<=b;i++)h+=chHtml(i);if(b===BOOK.ch.length-1)h+=endHtml();FL.innerHTML=h;FL.style.transform='translateX(0)';page=0;
@@ -8732,7 +8806,7 @@ async function open(k,o){o=o||{};
  if(R.classList.contains('rd-on'))return;
  const list=(window.happyBooks&&happyBooks.list)||[];META=o.book||list.find(b=>b.k===k)||(window.happyLearn&&happyLearn.book(k))||{k,t:'',a:''};R.classList.toggle('ln-les',!!META.ln);R.dataset.les=META.ln?META.k:'';$('rdBack').innerHTML='&larr; '+(META.ln?'वापस':'शेल्फ़');/*LRN*/
  BOOK=null;FL.innerHTML='';$('rdFoot').textContent='';ctl(false);$('rdWrite').classList.remove('rd-v');
- const ti=$('rdTitle');ti.classList.remove('rd-gone');ti.querySelector('.rd-tb').textContent=META.t||'';ti.querySelector('.rd-ta').textContent=META.a||'';
+ const ti=$('rdTitle');ti.classList.remove('rd-gone');ti.lang=$('rdBt').lang=FL.lang=META.l||'en';/*BKL*/ti.querySelector('.rd-tb').textContent=META.t||'';ti.querySelector('.rd-ta').textContent=META.a||'';
  $('rdBt').textContent=META.t||'';
  const h=new Date().getHours();if(h>=21||h<5)bed(true,true);else if(R.classList.contains('rd-bed'))bed(false,true);
  R.classList.add('rd-on');D.classList.add('rd-on');/*RDS*/window.happyRdSound&&happyRdSound.open();/*BUG4*/window.happyLeave.stay('book',true);
@@ -8750,6 +8824,7 @@ async function open(k,o){o=o||{};
  let pos=o.ch!=null&&BOOK.ch[o.ch]?{c:o.ch,i:0,o:0,fresh:1}:LS.get('happy.rd.pos',{})[k];if(pos&&pos.i===-1)pos=null;/*BUG3: finished, so start again*/if(pos&&BOOK.v&&pos.v!==BOOK.v)pos={c:pos.c,i:0,o:0};/*LRN: the text was corrected, so the start of that part*/
  const c=pos&&BOOK.ch[pos.c]?pos.c:0;
  render(Math.max(0,c-1),Math.min(BOOK.ch.length-1,c+1));
+ if(META.l==='hi'&&document.fonts&&document.fonts.load){try{await Promise.race([document.fonts.load(`${fs}px BkDeva`,'\u0915'),new Promise(r=>setTimeout(r,900))])}catch(e){}}/*BKL*/
  if(document.fonts&&document.fonts.load){try{await Promise.race([META.ln?Promise.all([`${fs}px Literata`,`600 ${fs}px Literata`,'600 16px "Schibsted Grotesk"','800 30px "Schibsted Grotesk"'].map(f=>document.fonts.load(f))):document.fonts.load(`${fs}px Literata`),new Promise(r=>setTimeout(r,900))])}catch(e){}}
  if(META.k!==k||BOOK!==got||closing)return;
  layout();goAnchor(pos?{c,i:pos.i,o:pos.o||0}:{c:0,i:0},false);
@@ -11188,7 +11263,7 @@ function pool(){const P=LS.get('happy.rd.pos',{}),B=books(),g=gift(),out=[];
  AW().forEach(a=>{if(a.type==='book'){const b=B.find(x=>x.k===a.k);b&&out.push({type:'book',k:b.k,t:b.t,b,w:3,why:'तुम्हारे पसंदीदा में से।'})}
   else{const f=films().find(x=>x.t===a.t);out.push({type:'film',t:a.t,f,w:3,why:f?f.s:'तुम्हारे पसंदीदा में से।'})}});
  B.filter(b=>P[b.k]&&P[b.k].i!==-1/*BUG3*/&&Date.now()-P[b.k].at<21*864e5).forEach(b=>out.push({type:'book',k:b.k,t:b.t,b,w:2.5,why:'यह तुमने शुरू किया था। तुम्हारी जगह सँभली हुई है।',cont:1}));
- B.filter(b=>b.m<=180&&(!g||g.k!==b.k)).forEach(b=>out.push({type:'book',k:b.k,t:b.t,b,w:1,why:b.hook}));
+ ((window.happyBooks&&happyBooks.picks)||B)/*BKL*/.filter(b=>b.m<=180&&(!g||g.k!==b.k)).forEach(b=>out.push({type:'book',k:b.k,t:b.t,b,w:1,why:b.hook}));
  films().forEach(f=>out.push({type:'film',t:f.t,f,w:1,why:f.s}));
  const seen=new Set();return out.filter(x=>{const k=keyOf(x);if(seen.has(k))return false;seen.add(k);return true})}
 function choose(avoid){const L=pool().filter(x=>keyOf(x)!==avoid);if(!L.length)return null;let s=L.reduce((a,x)=>a+x.w,0)*Math.random();for(const x of L){s-=x.w;if(s<=0)return x}return L[0]}
