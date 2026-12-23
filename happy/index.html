@@ -1118,7 +1118,7 @@ html.hd-hab .top{color:#F4EFE6;--fg:#F4EFE6;--fg2:rgba(244,239,230,.8);--tsh:non
 #habits .h4 .h3-note{position:absolute;z-index:2;left:50%;top:calc(var(--mt,128px) - 6px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:14px;margin:0;padding:4px 8px 4px 18px;border:0;border-radius:14px;background:#2A1D6B;color:#FFFBF2;font:620 16px/1.3 var(--ft),sans-serif;box-shadow:0 12px 30px -12px rgba(15,8,60,.7)}
 #habits .h4 .h3-note[hidden]{display:none}
 #habits .h4 .h3-note:not([hidden])~.hb-msg{display:none}
-#habits .h3-note button{flex:none;min-height:44px;padding:0 10px;font-weight:750;color:#FFD27A;text-decoration:underline;text-underline-offset:5px}
+#habits .h3-note button{flex:none;min-height:44px;padding:0 16px;font-weight:750;color:#2E1A05;background:#FFC95E;border-radius:11px}
 #habits .h4 .hb-msg em{font-style:normal}
 #habits .h4.h4-many .hb-msg{width:max-content;font-size:clamp(23px,2.25vw,32px);line-height:1.15;letter-spacing:-.024em;font-weight:720;white-space:nowrap}
 #habits .h4.h4-many .hb-msg b,#habits .h4.h4-many .hb-msg span{display:inline;margin:0;font-size:1em;line-height:inherit;letter-spacing:inherit}
@@ -1136,15 +1136,19 @@ html.hd-hab .top{color:#F4EFE6;--fg:#F4EFE6;--fg2:rgba(244,239,230,.8);--tsh:non
 .h4-tx{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:100%}
 #habits .h4 h2{margin:0;max-width:100%;font:750 var(--fs,27px)/1.12 var(--ft),system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance;color:#FFFBF2}
 .h4-tx p{margin:5px 0 0;font-weight:560;font-size:var(--fp,17px);line-height:1.25;color:#F0EBFF}
+#habits .h4-tx p.lit{color:#FFE3A3;font-weight:640}
 #habits .h4-hold{position:relative;margin-top:18px;width:var(--bs,116px);height:var(--bs,116px);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:#2E1A05;font-weight:800;font-size:var(--bf,20px);line-height:1.08;letter-spacing:-.02em;background:radial-gradient(circle at 36% 28%,#FFF6D6 0,#FFE08F 34%,#FBBF4B 72%,#F0A232);box-shadow:0 14px 26px -10px rgba(15,8,60,.75),0 0 60px 6px rgba(255,190,90,.34),inset 0 -7px 12px rgba(190,95,10,.32),inset 0 3px 5px rgba(255,255,255,.75);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transform:scale(calc(1 - var(--h4p,0)*.05));transition:transform .2s cubic-bezier(.22,1,.36,1)}
 .h4-hold small{font-weight:660;font-size:var(--bq,12.5px);line-height:1.15;letter-spacing:0;color:#5B3608}
 .h4-hold::before{content:"";position:absolute;inset:-8px;border-radius:50%;opacity:min(1,calc(var(--h4p,0)*30));background:conic-gradient(#FFF3C9 calc(var(--h4p,0)*100%),rgba(24,16,84,.55) 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(closest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
 #habits .h4-hold.done{cursor:default;gap:5px;font-weight:760;font-size:calc(var(--bf,20px)*.8);color:#FFE3A3;background:rgba(24,16,84,.55);box-shadow:inset 0 0 0 3px #FFC95E,0 0 44px rgba(255,190,90,.22);touch-action:auto}
 .h4-hold.done svg{width:calc(var(--bs,116px)*.27);height:auto}
-.h4-u{display:flex;flex-direction:column;align-items:center;margin-top:6px;min-height:44px}
-.h4-u p{margin:9px 0 0;font-weight:620;font-size:var(--fn,15.5px);line-height:1.28;color:#FFE3A3;text-wrap:balance}
-#habits .h4-ln{min-height:44px;padding:0 10px;font-weight:650;font-size:var(--fl,15.5px);line-height:1.25;color:#F1EDFF;text-align:center;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:5px;touch-action:manipulation}
-#habits .h4-ln.go{color:#FFE3A3;text-decoration-color:rgba(255,210,122,.6)}
+.h4-u{display:flex;justify-content:center;margin-top:12px;min-height:46px}
+/* the quiet button: always a filled shape, never only underlined words */
+#habits .h4-ln{min-height:46px;padding:0 20px;border-radius:23px;background:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);color:#FFFBF2;font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.01em;text-align:center;touch-action:manipulation;transition:transform .16s cubic-bezier(.22,1,.36,1),background .16s}
+#habits .h4-ln:active{transform:scale(.97);background:rgba(255,255,255,.26)}
+#habits .h4-ln.go{background:#FFC95E;color:#2E1A05}
+@media(hover:hover){#habits .h4-ln:hover{background:rgba(255,255,255,.24)}#habits .h4-ln.go:hover{background:#FFD67F}}
+#habits .h4-pho,#habits .h4-nm{display:none}
 .h4-add{cursor:pointer}
 #habits .h4-plus{margin-top:18px;width:var(--bs,116px);height:var(--bs,116px);display:grid;place-items:center;text-align:center}
 .h4-plus span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#FFFBF2;color:#2A1B4A;box-shadow:0 14px 24px -10px rgba(15,8,60,.75)}
@@ -1154,13 +1158,16 @@ html.hd-hab .top{color:#F4EFE6;--fg:#F4EFE6;--fg2:rgba(244,239,230,.8);--tsh:non
 .h4-d b.on{background:radial-gradient(circle at 36% 30%,#FFF0C0,#FFC95E 60%,#F0A232);box-shadow:none}
 .h4-d b.bit{background:linear-gradient(90deg,#FFC95E 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px #FFC95E}
 .h4-d b.today{outline:2px solid #FFE3A3;outline-offset:2px}
-.h4-cap{margin:12px 0 0;font-weight:600;font-size:var(--fn,15.5px);color:#DDD8FF}
+.h4-cap{margin:12px 0 0;font-weight:600;font-size:16.5px;color:#DDD8FF}
 .h4-e{display:flex;flex-direction:column;align-items:center;margin-top:18px}
-.h4-pj{margin:0 0 6px;font-weight:600;font-size:var(--fn,15.5px);line-height:1.3;color:#E8E3FF}
-.h4-pj b{display:block;font-weight:760;font-size:1.36em;letter-spacing:-.02em;line-height:1.15;color:#FFFBF2}
-#habits .h4 .hb-hz{display:flex;justify-content:center;gap:6px;margin:26px auto 0;padding:0 16px;flex-wrap:wrap}
+.h4-pj{margin:0 0 14px;font-weight:600;font-size:17px;line-height:1.3;color:#E8E3FF}
+.h4-pj b{display:block;font-weight:780;font-size:1.7em;letter-spacing:-.03em;line-height:1.15;color:#FFFBF2}
+#habits .h4-hz{display:flex;width:max-content;max-width:calc(100% - 40px);margin:34px auto 0;padding:4px;border-radius:28px;background:rgba(20,12,74,.55)}
+#habits .h4-hz button{flex:1 1 118px;min-height:48px;padding:0 16px;border-radius:24px;text-align:center;white-space:nowrap;color:#EDE8FF;font-weight:680;font-size:17px;line-height:1;letter-spacing:-.01em;transition:background .2s,color .2s}
+#habits .h4-hz button[aria-pressed=true]{background:#FFFBF2;color:#2A1B4A}
 #habits .h4 .hb-why{width:min(100% - 40px,560px);margin:22px auto 0;padding:0;border:0;color:#DDD8FF}
-#habits .h4 .hb-why summary{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:650;font-size:15.5px;color:#F1EDFF;cursor:pointer}
+#habits .h4 .hb-why summary{width:max-content;margin:0 auto;min-height:46px;padding:0 22px;border-radius:23px;background:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:#FFFBF2;cursor:pointer}
+#habits .h4 .hb-why ul{margin-top:18px;font-size:16.5px;line-height:1.45}
 #habits .h4-hold:focus-visible,#habits .h4-plus:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:50%}
 /* change this habit */
 .h4-sh{position:fixed;inset:0;z-index:120;display:grid;place-items:end center;background:rgba(20,12,60,.62);--bar:#FFF9EC;--bar-t:#2A1F5E}
@@ -1174,11 +1181,8 @@ html.hd-hab .top{color:#F4EFE6;--fg:#F4EFE6;--fg2:rgba(244,239,230,.8);--tsh:non
 #habits .h4-ls button{display:block;width:100%;min-height:58px;padding:10px 4px;border-top:1px solid rgba(42,27,74,.14);font-weight:700;font-size:18px;line-height:1.25;letter-spacing:-.012em;color:#2A1B4A}
 #habits .h4-ls button[hidden]{display:none}
 .h4-ls small{display:block;margin-top:2px;font-weight:540;font-size:15px;letter-spacing:0;color:#5C4E7E}
-@media(min-width:600px){.h4-u{flex-direction:row;align-items:center;justify-content:center;gap:4px}.h4-u p{margin:0}}
 @media(min-width:700px){.h4-sh{place-items:center}.h4-bx{border-radius:26px;padding:34px 34px 26px}}
-@media(min-width:600px) and (max-height:700px){#habits .hb-main.h4{--bs:106px;--bf:20px;--bq:12px}#habits .h4-hold,#habits .h4-plus{margin-top:14px}.h4-u{margin-top:2px}}
-@media(max-width:599px){#habits .hb-main.h4{--fs:17.5px;--fp:14.5px;--bs:104px;--bf:18.5px;--bq:12px;--fn:14px;--fl:14.5px;--ds4:11px;--dg4:4px;--mt:166px}.h4-cols{grid-template-rows:calc(var(--sh) + 16px) auto auto auto auto auto}#habits .h4-hold,#habits .h4-plus{margin-top:13px}#habits .h4-ln{padding:0 4px}#habits .h4.h4-many .hb-msg{font-size:17.5px}#habits .h4.h4-many .hb-msg em{display:none}.h4-u{min-height:90px}}
-@media(max-width:374px){#habits .hb-main.h4{--fs:16px;--fp:14px;--bs:92px;--bf:16.5px;--bq:11.5px;--fn:13.5px;--fl:14px;--ds4:10px;--dg4:3.4px}}
+@media(min-width:600px) and (max-height:700px){#habits .hb-main.h4{--bs:106px;--bf:20px;--bq:12px}#habits .h4-hold,#habits .h4-plus{margin-top:14px}.h4-u{margin-top:9px}}
 @media(prefers-reduced-motion:no-preference){.h4-wall{transition:width .8s cubic-bezier(.22,.8,.2,1),height .8s cubic-bezier(.22,.8,.2,1),margin .8s cubic-bezier(.22,.8,.2,1),top .8s cubic-bezier(.22,.8,.2,1)}.h4-im,.h4-tag{transition:width .8s cubic-bezier(.22,.8,.2,1),height .8s cubic-bezier(.22,.8,.2,1),margin .8s cubic-bezier(.22,.8,.2,1),top .8s cubic-bezier(.22,.8,.2,1)}.h4.still *{transition:none!important}.h4-bx{animation:h4up .42s cubic-bezier(.22,1,.36,1)}@keyframes h4up{from{transform:translateY(40px);opacity:0}}}
 /* iPhone page: the wall runs on behind the clear menu, up to the clock */
 html.phn-doc #habits .hb-main.h4{margin-top:calc(var(--phn-tr,52px)*-1)}
@@ -1189,12 +1193,64 @@ html.phn-doc #habits .hb-main.h4{margin-top:calc(var(--phn-tr,52px)*-1)}
 #habits .h4-hold{touch-action:pan-y}
 .h4-add .h4-im{pointer-events:auto;cursor:pointer}
 
-#habits .h4 .hb-hz button{opacity:.78}#habits .h4 .hb-hz button[aria-pressed=true]{opacity:1}
 /* picking a habit is the same room: no black panel under the picture */
 #habits:not([hidden]):has(>.hb-setup:not([hidden])){background:#2E2580;--pg:#2E2580}
 #habits:has(>.hb-setup:not([hidden])) .wld-hh::after{height:170px;border-radius:0;background:linear-gradient(180deg,rgba(46,37,128,0),#2E2580)}
 @media(max-width:599px){#habits.wld-pg #hbStep1>h2{margin-top:194px!important}}
 @media(max-width:599px){#habits .hb-pick::after{background:linear-gradient(90deg,rgba(10,12,24,.76),rgba(10,12,24,.62) 55%,rgba(10,12,24,.42) 86%,rgba(10,12,24,.2))}}
+/* PHONE: the plants stay on the shelf, one habit at a time has the whole width. The plate under each pot changes it */
+@media(max-width:599px){
+#habits .hb-main.h4{--fs:28px;--fp:18px;--m:20px}
+#habits .h4 .hb-msg{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.h4-cols{grid-template-rows:calc(var(--sh) + 12px) auto auto auto auto auto auto}
+.h4-c{display:contents}
+.h4-c>*{grid-column:1/-1;justify-self:center;text-align:center}
+.h4-p{grid-area:1/var(--i);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.h4-p>*,.h4-add .h4-im{pointer-events:none}
+.h4-c>:not(.h4-p){position:relative;z-index:1}
+#habits .h4-nm{grid-area:2/var(--i);display:flex;align-items:center;justify-content:center;gap:7px;width:calc(var(--gap) - 11px);max-width:132px;height:46px;border-radius:13px;background:rgba(24,16,84,.55);color:#F1EDFF;font-weight:700;font-size:min(17.5px,calc(var(--gap)*.132));line-height:1;letter-spacing:-.015em;white-space:nowrap;touch-action:manipulation;transition:background .22s,color .22s,transform .16s cubic-bezier(.22,1,.36,1)}
+#habits .h4-nm:active{transform:scale(.96)}
+#habits .h4-nm[aria-pressed=true]{background:#FFF9EA;color:#2A1B4A;box-shadow:0 10px 20px -8px rgba(15,8,60,.7)}
+.h4-nm i{font-style:normal}
+.h4-nm svg{flex:none;width:17px;height:auto}.h4-nm svg path{stroke:currentColor}
+.h4-add .h4-nm svg{width:15px}
+.h4-c:not(.sel)>:is(.h4-tx,.h4-hold,.h4-plus,.h4-u,.h4-w,.h4-e){display:none!important}
+.h4-c:not(.sel) :is(.h4-im img,.h4-tag){filter:brightness(.82) saturate(.9)}
+.h4-tx{grid-row:3;width:calc(100vw - var(--m)*2);margin-top:22px;overflow:hidden;padding-bottom:3px}
+#habits .h4 h2{white-space:nowrap;max-width:none;min-height:32px;line-height:32px}
+#habits .h4 h2.two{white-space:normal;line-height:1.12;max-width:100%}
+.h4-tx p{margin-top:4px;min-height:23px}
+#habits .h4-hold{grid-row:4;width:calc(100vw - var(--m)*2);height:74px;margin-top:17px;border-radius:37px;gap:1px;isolation:isolate;font-size:24px;letter-spacing:-.025em;background:linear-gradient(180deg,#FFE9AE,#FFD06A 42%,#FBB944 78%,#F2A636);box-shadow:0 16px 26px -12px rgba(15,8,60,.8),0 0 60px 0 rgba(255,190,90,.3),inset 0 -5px 9px rgba(190,95,10,.32),inset 0 3px 4px rgba(255,255,255,.75);transform:scale(calc(1 - var(--h4p,0)*.02))}
+.h4-hold small{font-size:15px}
+/* holding: the gold fills the button from the left */
+.h4-hold::before{z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(255,240,190,.75) calc(var(--h4p,0)*100%),rgba(160,74,22,.62) calc(var(--h4p,0)*100% + 1px));-webkit-mask:none;mask:none}
+.h4-hold.done::before{display:none}
+#habits .h4-hold.done{flex-direction:row;gap:12px;font-size:21px;background:rgba(24,16,84,.62)}
+.h4-hold.done svg{width:27px}
+#habits .h4-hold:focus-visible{border-radius:37px;outline-offset:4px}
+.h4-u{grid-row:5;width:calc(100vw - var(--m)*2);margin-top:12px}
+#habits .h4-ln{min-height:54px;border-radius:27px;font-size:18px}
+#habits .h4-u .h4-ln{width:100%}
+.h4-w{grid-row:6;display:flex;flex-direction:column;align-items:center;margin-top:50px}
+.h4-cap{order:-1;margin:0 0 20px;font-weight:760;font-size:22px;letter-spacing:-.02em;color:#FFFBF2}
+#habits .hb-main.h4{--ds4:min(32px,8vw);--dg4:min(15px,3.7vw)}
+.h4-d{margin:0}
+.h4-d b{box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.h4-d b.today{outline-width:3px;outline-offset:3px}
+.h4-e{grid-row:7;width:calc(100vw - var(--m)*2);margin-top:44px}
+.h4-e .h4-ln{display:none}
+.h4-pj{margin:0;font-size:18px}
+.h4-pj b{font-size:2.5em;letter-spacing:-.04em;line-height:1.08;margin:2px 0 4px;text-wrap:balance}
+#habits .h4-hz{width:auto;max-width:none;margin:24px var(--m) 0}
+#habits .h4-hz button{flex:1 1 0;padding:0 4px}
+#habits .h4-pho{display:block;width:calc(100% - var(--m)*2);margin:40px auto 0}
+#habits .h4 .hb-why{width:auto;margin:10px var(--m) 0}
+#habits .h4 .hb-why summary{width:100%;min-height:54px;border-radius:27px;font-size:18px}
+#habits .h4 .h3-note{top:158px}
+.h4-lit{top:calc(var(--sh) - var(--n)*.95);height:calc(var(--n)*.95 + 150px);width:calc(var(--n)*1.1);background:radial-gradient(50% 50% at 50% 50%,rgba(255,200,100,.72),rgba(255,160,70,.24) 58%,transparent)}
+}
+@media(max-width:350px){#habits .hb-main.h4{--m:16px}.h4-nm i{display:none}}
+@media(max-width:599px) and (prefers-reduced-motion:no-preference){.h4-im img,.h4-tag{transition:filter .28s}}
 </style>
 
 <nav class="sp-row" id="spRow" aria-label="Sections" hidden></nav>
@@ -1221,7 +1277,8 @@ html.phn-doc #habits .hb-main.h4{margin-top:calc(var(--phn-tr,52px)*-1)}
   <p class="h3-note" id="hbNote" role="status" hidden></p>
   <p class="hb-msg" id="hbMsg" aria-live="polite"></p>
   <div class="h4-cols" id="hbCols"></div>
-  <div class="hb-hz" id="hbHz" role="group" aria-label="How far ahead"><button type="button" data-n="30" aria-pressed="false">1 month</button><button type="button" data-n="91" aria-pressed="true">3 months</button><button type="button" data-n="365" aria-pressed="false">1 year</button></div>
+  <div class="h4-hz" id="hbHz" role="group" aria-label="How far ahead"><button type="button" data-n="30" aria-pressed="false">1 month</button><button type="button" data-n="91" aria-pressed="true">3 months</button><button type="button" data-n="365" aria-pressed="false">1 year</button></div>
+  <button type="button" class="h4-ln h4-pho" id="hbMore">Change this habit</button>
   <details class="hb-why"><summary>Why this works</summary><ul id="hbWhy"></ul></details>
  </div>
  <div class="h4-sh" id="hbSheet" role="dialog" aria-modal="true" aria-labelledby="hbShT" hidden><div class="h4-bx"><h3 id="hbShT"></h3><p id="hbShP"></p><button type="button" class="h4-x" id="hbShX" aria-label="Close"><svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 4l14 14M18 4 4 18"/></svg></button><div class="h4-ls"><button type="button" id="hbUp" hidden></button><button type="button" id="hbDown" hidden></button><button type="button" id="hbTime" hidden></button><button type="button" id="hbChange" hidden></button><button type="button" id="hbAway" hidden></button></div></div></div>
@@ -4902,6 +4959,8 @@ const turn=k=>{if(!S||k===S.l||!S.h[k])return;const o=shelf(),H=S.h;H[S.l]=pack(
 const GROWN={move:{10:'The first bud is here.',15:'Your first sunflower is open.',30:'Your sunflower is big now.',45:'A whole bunch of sunflowers.',66:'Fully grown.'},sleep:{10:'The first purple flowers.',15:'A flower on every stem.',30:'Tall now, and full of flowers.',45:'Taller again.',66:'Fully grown.'},read:{10:'Your first daisy is open.',15:'Three more daisies today.',30:'Four more daisies today.',45:'The pot is almost full.',66:'Fully grown.'}};
 const DAYS={1:'The hardest one. It is done.',7:'A week of showing up, rest days and all.',21:'Small steps. It is adding up.',100:'One hundred times you showed up for you.'};
 const tick='<svg viewBox="0 0 32 26" aria-hidden="true" fill="none" stroke="#FFC95E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 12 22 29 4"/></svg>',plus='<svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M13 4v18M4 13h18"/></svg>';
+/* on the phone the plants stay on the shelf and one habit at a time has the page: sel. A plate under each pot changes it */
+const phq=matchMedia('(max-width:599px)');let sel=null,seen=null;
 const put=(e,h)=>{if(e.__h!==h){e.__h=h;e.innerHTML=h}};
 /* the words on the wall. With more habits the wall belongs to the plants, so it speaks only when there is something to say */
 function words(state,first){
@@ -4913,30 +4972,46 @@ function words(state,first){
  return g===2?'<em>Yesterday was a rest day. </em>Today is a fresh one.':g>2&&g<99?'Welcome back.<em> Your plants are just as you left them.</em>':'';
 }
 function dots(d,s,lit){const t=today();let h='';for(let i=20;i>=0;i--){const v=d[dayAdd(t,-i)];h+=`<b class="${v===2?'on':v===1?'bit':''}${i?'':' today'}"></b>`}return h}
+/* the line under the task: when it happens, or what comes next. On the phone it also says what the wall says on a laptop */
+function line(k,x,state,first){
+ const rec=x.d[today()],n=cnt(x),nb=nextBig(n),w=WHEN.find(y=>y[0]===x.w);
+ if(phq.matches&&k===sel){if(state&&first&&k===S.l){const g=GROWN[k][n]||DAYS[n];if(g)return[1,g+(n===66?' Most habits feel automatic about now.':'')]}
+  if(!rec&&!state){const d=Object.keys(x.d).sort().pop(),g=d?daysBetween(d,today()):0;if(g===2)return[1,'Today is a fresh one.'];if(g>2)return[1,'Welcome back.']}}
+ return rec===2?[1,nb?`Next big change on day ${nb}`:'Fully grown']:rec===1?[1,'A bit done today']:[0,w?w[1]:'Most nights']}
+const say=(k,l)=>{const p=cols.querySelector(`[data-k="${k}"] .h4-tx p`);if(p){p.classList.toggle('lit',!!l[0]);put(p,esc(l[1]))}};
+function show(k,move){
+ sel=k;[...cols.children].forEach(e=>{const on=e.dataset.k===k;e.classList.toggle('sel',on);const b=e.querySelector('.h4-nm');if(e.dataset.k!=='+')b.setAttribute('aria-pressed',on);
+  if(on){const m=e.querySelector('[data-a=more]'),h=$('hbMore');h.textContent=m.textContent;h.classList.toggle('go',m.classList.contains('go'));
+   if(move&&!reduce)e.querySelectorAll('.h4-tx,.h4-hold,.h4-u,.h4-w,.h4-e').forEach((y,i)=>y.animate([{opacity:0,translate:'0 '+(i<3?8:0)+'px'},{opacity:1,translate:'0 0'}],{duration:260,delay:i<3?i*28:0,fill:'backwards',easing:'cubic-bezier(.22,1,.36,1)'}))}});
+ fitTitle()}
+/* a long task stays on one line, smaller, so the button does not jump when you change plants. On a very narrow phone it takes two lines */
+function fitTitle(){const h=cols.querySelector('.h4-c.sel h2');cols.querySelectorAll('h2').forEach(x=>{x.style.fontSize='';x.classList.remove('two')});if(!h||!phq.matches)return;
+ const w=h.scrollWidth,a=h.parentNode.clientWidth,f=parseFloat(getComputedStyle(h).fontSize);if(w>a){const z=Math.floor(f*a/w*10)/10;if(z>=21.5)h.style.fontSize=z+'px';else{h.classList.add('two');h.style.fontSize='23px'}}}
 function column(k){const e=document.createElement('div');e.className='h4-c'+(k==='+'?' h4-add':'');e.dataset.k=k;e.setAttribute('role','group');
- e.innerHTML='<div class="h4-p"><div class="h4-lit"></div><div class="h4-im"></div>'+(k==='+'?'':'<span class="h4-tag"></span><div class="h4-new"></div>')+'</div><div class="h4-tx"><h2></h2>'+(k==='+'?'':'<p></p>')+'</div>'+(k==='+'?`<button type="button" class="h4-plus" data-a="add" aria-label="Add a habit"><span>${plus}</span></button>`:'<button type="button" class="h4-hold" data-a="hold"></button><div class="h4-u"></div><div class="h4-w"><div class="h4-d" aria-hidden="true"></div><p class="h4-cap">Your last 3 weeks</p></div><div class="h4-e"><p class="h4-pj"></p><button type="button" class="h4-ln" data-a="more">Change this habit</button></div>');return e}
+ e.innerHTML='<div class="h4-p"><div class="h4-lit"></div><div class="h4-im"></div>'+(k==='+'?'':'<span class="h4-tag"></span><div class="h4-new"></div>')+`</div><button type="button" class="h4-nm" data-a="${k==='+'?'add':'sel'}"></button><div class="h4-tx">`+'<h2></h2>'+(k==='+'?'':'<p></p>')+'</div>'+(k==='+'?`<button type="button" class="h4-plus" data-a="add" aria-label="Add a habit"><span>${plus}</span></button>`:'<button type="button" class="h4-hold" data-a="hold"></button><div class="h4-u"></div><div class="h4-w"><div class="h4-d" aria-hidden="true"></div><p class="h4-cap">Your last 3 weeks</p></div><div class="h4-e"><p class="h4-pj"></p><button type="button" class="h4-ln" data-a="more">Change this habit</button></div>');return e}
 function draw(state,first){
  const o=shelf(),ks=[...o,...(o.length<3?['+']:[])],t=today();main.dataset.n=ks.length;
+ const nw=seen&&o.find(k=>!seen.includes(k));if(nw)sel=nw;else if(state)sel=S.l;else if(!o.includes(sel))sel=o.find(k=>(k===S.l?S:S.h[k]).d[t]!==2)||S.l;seen=o;
  [...cols.children].forEach(e=>{if(!ks.includes(e.dataset.k))e.remove()});
  ks.forEach((k,i)=>{let e=cols.querySelector(`[data-k="${k}"]`);const isNew=!e;if(isNew)e=column(k);if(cols.children[i]!==e)cols.insertBefore(e,cols.children[i]||null);
-  const q=c=>e.querySelector(c),im=q('.h4-im'),plant=k==='+'?['move','sleep','read'].find(x=>!o.includes(x)):k,x=k==='+'?null:k===S.l?S:S.h[k],n=x?cnt(x):0,u=pic(plant,n);
+  e.style.setProperty('--i',i+1);const q=c=>e.querySelector(c),im=q('.h4-im'),plant=k==='+'?['move','sleep','read'].find(x=>!o.includes(x)):k,x=k==='+'?null:k===S.l?S:S.h[k],n=x?cnt(x):0,u=pic(plant,n);
   if(im.dataset.u!==u){im.dataset.u=u;const g=new Image();im.__g=g;g.alt='';g.decoding='async';g.draggable=false;g.src=u;let f=0;
    const go=()=>{if(im.__g!==g||g.parentNode)return;const old=[...im.children];im.appendChild(g);if(state&&k===S.l&&old.length&&!reduce)grow(e,g,old,k,n);else old.forEach(y=>y.remove())};/*a picture that comes late, after Undo, is left out*/
    g.onerror=()=>{if(im.__g!==g)return;im.dataset.u='';if(!f++&&n>0)g.src=pic(plant,n-1);else g.remove()};/*no signal: the picture of the day before is on the phone*/
    if(!im.children.length||g.complete)go();else g.onload=()=>{g.onload=null;go()}}
   else if(state&&k===S.l&&!reduce&&im.lastChild)grow(e,im.lastChild,[],k,n);
-  if(k==='+'){put(q('h2'),'Add a habit');return}
-  const l=L[k],rg=l.r[rOk(k,x.r)],w=WHEN.find(y=>y[0]===x.w),rec=x.d[t],nb=nextBig(n);
+  if(k==='+'){put(q('h2'),'Add a habit');put(q('.h4-nm'),plus+'<span>Add<i> habit</i></span>');return}
+  const l=L[k],rg=l.r[rOk(k,x.r)],rec=x.d[t];
   e.setAttribute('aria-label',l.n);
   const tag=q('.h4-tag');tag.hidden=!n;if(tag.textContent!=='Day '+n){tag.textContent='Day '+n;if(state&&k===S.l&&!reduce)tag.animate([{transform:'translate(-50%,-50%) scale(.8)',background:'#FFC95E'},{transform:'translate(-50%,-50%) scale(1.22)',background:'#FFC95E',offset:.35},{transform:'translate(-50%,-50%)',background:'#FFD98A',offset:.7},{transform:'translate(-50%,-50%)'}],{duration:1300,delay:160,easing:'cubic-bezier(.3,.7,.3,1)'})}
-  put(q('h2'),esc(rg[0])+'.');put(q('.h4-tx p'),w?esc(w[1]):'Most nights');
+  put(q('h2'),esc(rg[0])+'.');const nt=e.__w!==undefined&&e.__w!==x.w;e.__w=x.w;say(k,nt?[0,(WHEN.find(y=>y[0]===x.w)||[0,'Most nights'])[1]]:line(k,x,state,first));/*a new time shows at once, also when today is done*/put(q('.h4-nm'),(rec===2?tick:'')+'<span>'+l.n+'</span>');q('.h4-nm').setAttribute('aria-label',l.n+(rec===2?', done today':''));
   const b=q('.h4-hold');b.classList.toggle('done',rec===2);b.setAttribute('aria-disabled',rec===2);
   put(b,rec===2?tick+'Done today':(rec===1?'I did it all':'I did it')+'<small>Press and hold</small>');b.setAttribute('aria-label',`${rg[0]}: ${rec===2?'done today':'I did it'}`);
-  put(q('.h4-u'),rec?`<p>${rec===1?'A bit done today':nb?`Next big change on day ${nb}`:'Fully grown'}</p><button type="button" class="h4-ln" data-a="undo" aria-label="Undo today for ${l.n}">Undo</button>`:'<button type="button" class="h4-ln" data-a="bit">I did a bit</button>');
+  put(q('.h4-u'),rec?`<button type="button" class="h4-ln" data-a="undo" aria-label="Undo today for ${l.n}">Undo</button>`:'<button type="button" class="h4-ln" data-a="bit">I did a bit</button>');
   put(q('.h4-d'),dots(x.d));
   as(k,()=>{const[pj,cm]=projection(),i=pj.indexOf(': ');put(q('.h4-pj'),`${esc(pj.slice(0,i))}<b>${esc(pj.slice(i+2))}</b>${esc(cm)}`);const on=Object.keys(S.d).filter(d=>d>=S.rs).length,up=S.r<l.r.length-1&&on>=7;const m=q('[data-a=more]');m.classList.toggle('go',up);put(m,up?'Ready for more?':'Change this habit')});
   const nx=n+(rec?0:1);if(nx<=66&&nx!==n)setTimeout(()=>{new Image().src=pic(k,nx)},900)});
- main.classList.toggle('h4-many',o.length>1);put($('hbMsg'),words(state,first));room()}
+ main.classList.toggle('h4-many',o.length>1);put($('hbMsg'),words(state,first));show(sel);room()}
 /* the new leaf or flower: light, a soft spring, a few sparks where it came */
 function grow(e,g,old,k,n){
  const im=e.querySelector('.h4-im'),big=BIG.includes(n)&&old.length,sp='cubic-bezier(.3,.7,.3,1)';
@@ -4953,12 +5028,13 @@ const ruler=document.createElement('div');ruler.style.cssText='position:absolute
 const navLow=matchMedia('(min-width:600px) and (max-width:820px)');/*iPad: the menu and the Breathe button float over the bottom of the screen*/
 function room(){
  if(main.hidden||sec.hidden||!cols.children.length)return;const vw=document.documentElement.clientWidth,vh=ruler.offsetHeight||innerHeight,ph=vw<600,N=cols.children.length,css=main.style;
- const gap=Math.floor(Math.min(ph?(N===3?132:172):N===3?320:350,(vw-(ph?6:40))/N));css.setProperty('--gap',gap+'px');css.setProperty('--cw',Math.min(gap-8,300)+'px');css.setProperty('--N',N);css.setProperty('--off',N===2&&vw>=gap*3?gap/2+'px':'0px');
- const c=cols.querySelector('.h4-u'),p=cols.querySelector('.h4-p');if(!c||!p)return;
- const under=c.getBoundingClientRect().top+(ph?62:44)-p.getBoundingClientRect().bottom+(ph?20:24)+(navLow.matches?126:0),sh=Math.round(Math.max(ph?330:360,Math.min(ph?480:900,vh-under-(ph?6:10))));
+ const gap=Math.floor(Math.min(ph?(N===3?(vw>480?150:141):172):N===3?320:350,(vw-(ph?6:40))/N));css.setProperty('--gap',gap+'px');css.setProperty('--cw',Math.min(gap-8,300)+'px');css.setProperty('--N',N);css.setProperty('--off',N===2&&vw>=gap*3?gap/2+'px':'0px');
+ fitTitle();const c=cols.querySelector(ph?'.sel .h4-u':'.h4-u'),p=cols.querySelector('.h4-p');if(!c||!p)return;
+ /* phone: 316 px for the plates, the task and the two buttons, always the same, so no text can make a plant smaller */
+ const under=ph?316:c.getBoundingClientRect().top+46-p.getBoundingClientRect().bottom+24+(navLow.matches?126:0),sh=Math.round(Math.max(ph?310:360,Math.min(ph?Math.max(480,vw*1.1):900,vh-under-(ph?0:10))));
  /* the words have their own place above the plants, also when there are none: a plant must never get smaller when you press */
- const say=$('hbMsg'),many=main.classList.contains('h4-many'),low=!ph&&vh<700,mt=ph?161:low?116:126;say.style.fontSize='';if(many&&say.offsetWidth>vw-26)say.style.fontSize=Math.max(13,Math.floor(parseFloat(getComputedStyle(say).fontSize)*(vw-26)/say.offsetWidth*10)/10)+'px';
- const ceil=mt+(many?ph?30:low?36:48:Math.max(say.offsetHeight,ph?62:low?76:104)+(ph?8:14));css.setProperty('--mt',mt+'px');
+ const wd=$('hbMsg'),many=main.classList.contains('h4-many'),low=!ph&&vh<700,mt=ph?161:low?116:126;wd.style.fontSize='';if(!ph&&many&&wd.offsetWidth>vw-26)wd.style.fontSize=Math.max(13,Math.floor(parseFloat(getComputedStyle(wd).fontSize)*(vw-26)/wd.offsetWidth*10)/10)+'px';
+ const ceil=ph?166:mt+(many?low?36:48:Math.max(wd.offsetHeight,low?76:104)+14);css.setProperty('--mt',mt+'px');
  /* measured for the fully grown plant, so the pots keep one size from day 1 to day 66 */
  let tall=.3;shelf().forEach(k=>{tall=Math.max(tall,((GR.top||{})[PX[PL[k]]]||[])[66]||.72)});
  const n=Math.round(Math.max(ph?210:240,Math.min(ph?gap*2.9:720,gap*2.9,(sh-ceil)/tall))),bn=Math.max(n,Math.ceil(vw/2.72),Math.ceil(sh/1.24),Math.ceil((under+30)/.655));
@@ -5022,8 +5098,10 @@ function mark(v){
 }
 $('hbHz').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;hz=+b.dataset.n;render()});
 $('hbUp').addEventListener('click',()=>{S.r++;S.rs=today();save();shut(true);render()});
-$('hbDown').addEventListener('click',()=>{S.r=Math.max(0,S.r-1);S.rs=today();save();shut(true);render();put($('hbMsg'),'Smaller is smart. It still counts the same.');room()});
-cols.addEventListener('click',e=>{const c=e.target.closest('.h4-c');if(!c)return;const k=c.dataset.k,b=e.target.closest('[data-a]'),a=b&&b.dataset.a,key=e.detail===0;if(k==='+'){if(a||e.target.closest('.h4-im'))setup('add');return}
+$('hbDown').addEventListener('click',()=>{S.r=Math.max(0,S.r-1);S.rs=today();save();shut(true);render();put($('hbMsg'),'Smaller is smart. It still counts the same.');if(phq.matches)say(sel,[1,'Smaller is smart. It still counts.']);room()});
+$('hbMore').addEventListener('click',e=>more(sel,e.currentTarget));phq.addEventListener('change',()=>{if(S&&!main.hidden)render()});
+cols.addEventListener('click',e=>{const c=e.target.closest('.h4-c');if(!c)return;const k=c.dataset.k,b=e.target.closest('[data-a]'),a=b&&b.dataset.a,key=e.detail===0;if(k==='+'){if(a||e.target.closest('.h4-p'))setup('add');return}
+ if(a==='sel'||phq.matches&&e.target.closest('.h4-p')){if(k!==sel)show(k,true);return}
  if(a==='bit'){turn(k);mark(1)}else if(a==='undo'){turn(k);delete S.d[today()];save();note();render()}else if(a==='more'){more(k,b);return}else if(a==='hold'&&key){turn(k);mark(2)}else return;
  if(key){const f=c.querySelector('.h4-u button');f&&f.focus({preventScroll:true})}});
 /* press and hold, 0.9 s. The light goes up to the plant while you hold */
@@ -6196,7 +6274,7 @@ flFix();{const h=$('flHero');h&&new MutationObserver(flFix).observe(h,{childList
 {const b=$('t-movies');if(b&&!b.querySelector('.lg'))b.innerHTML='<span class="lg">Unwind</span><span class="sm">Unwind</span>';if(b)b.setAttribute('aria-label','Unwind: watch and read')}
 
 /* ---------- Not behind: quiet Habits link at the end ---------- */
-{const e=document.querySelector('.lb-endb');if(e&&!e.querySelector('.hnv-hab')){const b=document.createElement('button');b.type='button';b.className='hnv-hab';b.dataset.lbgo='habits';b.textContent='Or start a small habit';e.appendChild(b)}}
+{const e=document.querySelector('.lb-endb');if(e&&!e.querySelector('.hnv-hab')){const b=document.createElement('button');b.type='button';b.className='hnv-hab';b.dataset.lbgo='habits';b.textContent='Start a small habit';e.appendChild(b)}}
 
 /* ---------- Back to top ---------- */
 ['simple','feedfix','movies','read','habits','slow','sunrise','shake','onestep'].forEach(id=>{const s=$(id);if(!s||s.querySelector('.hnv-top'))return;
@@ -10752,7 +10830,7 @@ function compose(){const D0=draft;let when=D0?D0.when:'low',sealed=false,hush=fa
  <div class="fut-pap"><textarea class="fut-ta" id="futT" maxlength="400" placeholder="Dear me, on a day like this\u2026" aria-label="Your note"></textarea></div>
  <div class="fut-when" role="group" aria-label="When it opens"><button type="button" data-w="low" aria-pressed="${when==='low'}">On a low day</button><button type="button" data-w="date" aria-pressed="${when==='date'}">On a date</button></div>
  <input type="date" class="fut-dt" id="futD" min="${min}" max="${max}"${when==='date'?'':' hidden'} aria-label="Open on this date">
- <div class="fut-row"><button type="button" class="fut-lnk" id="futC">Write to someone else instead</button><button type="button" class="fut-go" id="futGo" disabled>Save letter</button></div><p class="fut-er" role="alert"></p>`,'A note for future you',()=>{if(sealed)return;keep();if(draft&&!hush&&window.happyEmber)happyEmber.toast('Not sealed yet. Your letter waits here for you.')});/*BUG3*/
+ <div class="fut-row"><button type="button" class="fut-lnk" id="futC">Write to someone else</button><button type="button" class="fut-go" id="futGo" disabled>Save letter</button></div><p class="fut-er" role="alert"></p>`,'A note for future you',()=>{if(sealed)return;keep();if(draft&&!hush&&window.happyEmber)happyEmber.toast('Not sealed yet. Your letter waits here for you.')});/*BUG3*/
  const t=L.v.querySelector('#futT'),go=L.v.querySelector('#futGo'),dt=L.v.querySelector('#futD');
  const keep=()=>hold(t.value.trim()?{t:t.value,when,date:dt.value}:null),ok=()=>{go.disabled=!t.value.trim()||(when==='date'&&!dt.value);if(!sealed)keep()};/*BUG3*/const say=m=>{L.v.querySelector('.fut-er').textContent=m||''};t.oninput=ok;dt.oninput=()=>{say();ok()};if(D0){t.value=D0.t;dt.value=D0.date||'';ok()}setTimeout(()=>t.focus(),400);
  L.v.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{say();/*BUG3*/when=b.dataset.w;L.v.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));dt.hidden=when!=='date';if(when==='date'&&!dt.value){const d=new Date(Date.now()+30*864e5);dt.value=today(d)}ok()});
@@ -13628,5 +13706,49 @@ visit();
 })();
 </script>
 <!-- CNT END -->
+<!-- BTN START -->
+<style id="btnCss">
+/* BTN: a button always has a filled shape. No more underlined words that act as buttons (Manu, 23 Dec) */
+html body :is(.ln-not,.ln-sm button,.acc-lk button,.emb-lnk,.emh-sit,.emb-rest,.emb-sh.emh .gr-sm button,.lnk,.fut-lnk,.fru-lnk,.fru-sw,.fru-inv button,.fru-soft button.k,.fru-soft .hlp-l,.fru-sent button,.snd-tip button,.cir-h button,.kep-lk,.bk-ai .bk-more,#onestep .why .wx-more,.m2 .m3-more,.m2 .m3-links a,.m2 .m3-links button,.m2 .m4-empty button,.m3-empty button,.m2-none button,.lb-endb .hnv-hab,.hnv-again,.hlp-ft button,.hlp-ft a,.det-dev button,.det-out,.det-again,.jar-acts button.jar-rm,.pc-own,.ftu-own,.snd-sheet .hd button,.snd-sheet .ft button,.stepq .skip,#fvs #fv-all){text-decoration:none!important;border:0!important;background:color-mix(in srgb,currentColor 11%,transparent)!important;border-radius:24px!important;min-height:46px!important;height:auto!important;padding:9px 17px!important;font-weight:700!important;font-size:16px!important;line-height:1.2!important;letter-spacing:-.008em!important;opacity:1;box-sizing:border-box;transition:background .18s,transform .16s cubic-bezier(.22,1,.36,1)}
+html body :is(.ln-not,.ln-sm button,.acc-lk button,.emb-lnk,.emh-sit,.emb-rest,.lnk,.fut-lnk,.fru-lnk,.fru-sw,.fru-inv button,.fru-soft button.k,.cir-h button,.kep-lk,.bk-ai .bk-more,#onestep .why .wx-more,.m2 .m3-more,.m2 .m3-links button,.lb-endb .hnv-hab,.hlp-ft button,.hlp-ft a,.det-dev button,.det-out,.det-again,.snd-sheet .hd button,.snd-sheet .ft button):active{transform:scale(.97)}
+@media(hover:hover){html body :is(.ln-not,.ln-sm button,.acc-lk button,.emb-lnk,.emh-sit,.lnk,.fut-lnk,.fru-lnk,.fru-sw,.cir-h button,.kep-lk,.bk-ai .bk-more,#onestep .why .wx-more,.m2 .m3-more,.m2 .m3-links button,.lb-endb .hnv-hab,.hlp-ft button,.hlp-ft a,.det-dev button,.det-out,.det-again):hover{background:color-mix(in srgb,currentColor 19%,transparent)!important}}
+/* the words in it are strong enough to read on the fill */
+html body :is(.fut-lnk,.fru-lnk,.kep-lk,.lb-endb .hnv-hab,.det-out,.fru-sent button){color:#18181B!important}
+html body :is(.acc-lk button,.emb-sh.emh .emb-lnk,.emh-sit,.emb-sh.emh .gr-sm button){color:#F6E6D2!important}
+html body #onestep .why .wx-more,html body .bk-ai .bk-more{color:#F7F1E6!important}
+/* rows: enough room, never a word cut in two */
+html body :is(.kep-lk,.fru-lnk,.fru-sw,.fut-lnk,.hlp-ft button,.hlp-ft a,.acc-lk button){white-space:nowrap}
+.acc-lk{gap:10px!important;margin-top:12px!important}
+.acc-lk.acc-del{margin-top:10px!important}
+@media(max-width:599px){.hlp-ft{flex-direction:column;align-items:stretch!important}}
+.fut-row{flex-wrap:wrap-reverse;gap:10px!important}
+html body .fut-row>*{flex:1 1 auto}
+html body .fut-lnk{padding:9px 14px!important;font-size:15.5px!important}
+html body .kep-lk{flex:none}
+html body .hlp-ft{gap:8px!important}
+html body .hlp-ft :is(a,button){flex:1 1 auto;padding:9px 16px!important;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:.3em}
+.hlp-ft :is(a b,button,i){text-decoration:none!important}
+.kep-acc .kep-pwl{margin-top:10px}
+.m3-links{gap:10px!important}
+.rd-b{gap:8px!important}
+html body .rd-b .lnk{padding:9px 14px!important}
+html body #ffReset{display:block;margin-top:12px}
+/* Pet me: one button, not a line of text */
+html body .emb-pet .ply-ca{min-height:46px;padding:0 20px;border-radius:23px;background:rgba(255,250,235,.16);text-shadow:0 1px 8px rgba(4,8,20,.8)}
+html body .ply-ca b{border:0;padding:0}
+/* the way to the next page is the main button there */
+html body .fx-next button{text-decoration:none!important;min-height:54px!important;margin-top:8px;padding:0 26px!important;border-radius:27px!important;background:#1B1820!important;color:#FFF8EA!important;font-size:18px!important;letter-spacing:-.01em;transition:transform .16s cubic-bezier(.22,1,.36,1)}
+html body .fx-next button:active{transform:scale(.97)}
+html body #onestep .fx-next button{background:#FFF4DE!important;color:#1E2235!important}
+/* the search on Make it simple looks like a search box */
+html body .m2 .m4-sb{border:0!important;border-radius:25px;min-height:50px;padding:0 20px;background:rgba(255,255,255,.2);font-size:17.5px;font-weight:700}
+@media(max-width:599px){html body .m2 .m4-sb{width:100%;justify-content:flex-start}}
+/* the menu words on a phone: 11 px is the smallest size Apple allows. Narrow phones have no room for it */
+@media(min-width:420px) and (max-width:600px){html body nav button .sm.sm.sm.sm{font-size:11px!important;letter-spacing:-.03em!important}html.ftu-lab nav.tabs.tabs.tabs>button:not([hidden]){padding:0!important}}
+/* Learn: the small button under a lesson, and "Not for me" on One step */
+html body .ln-sm button{display:block;margin:12px 0 0!important}
+html body .ln-not{margin:6px 0 0}
+</style>
+<!-- BTN END -->
 </body>
 </html>
