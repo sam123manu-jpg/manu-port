@@ -32,7 +32,7 @@ for(const k of ['localStorage','sessionStorage'])try{window[k].length}catch(e){
  try{Object.defineProperty(window,k,{value:s,configurable:true})}catch(x){}}
 </script>
 <!-- OPN START: how Happy opens (23 Dec 2026, Manu: "i see some text coming up and then the page loads"). Until the page is built you see only its colour, the sky of Home at this hour, and after half a second a small sun that rises. No words, nothing half built. Then the whole page clears up out of that colour, once.
-     When: the document is complete, its opening picture and the letters are there, and nothing has moved for a few frames. After 20 seconds in any case. Source: happy-web/extras/opening/, re-apply with splice.py -->
+     When: the document is complete, its opening picture and the letters are there, and nothing has moved for a few frames. A weak line (23 Dec, a friend in India stood here): after 8 seconds a few words say that it is coming. When nothing more arrives for 10 seconds, it is loaded once more, as soon as our address answers. After 90 seconds it opens in any case. Source: happy-web/extras/opening/, re-apply with splice.py -->
 <style id="opnCss">
 /* never 0: Safari paints nothing at all, not even the colour, while <body> has opacity 0 (WebKit waits for a page that is "visually non-empty") */
 html.opn:root body{opacity:.001!important}html.opn-in body{animation:opnIn .34s ease-out}@keyframes opnIn{from{opacity:0}}
@@ -43,8 +43,11 @@ html:is(.opn,.opn-in)::after{width:84px;height:3px;margin:4px 0 0 -42px;border-r
 html.opn::before{animation:opnUp 1.5s .6s cubic-bezier(.22,1,.36,1) both,opnBr 2s 2.1s ease-in-out infinite alternate}html.opn::after{animation:opnLn .5s .6s ease both}
 @keyframes opnUp{from{opacity:0;transform:scale(.1)}30%{opacity:1}to{opacity:1;transform:none}}@keyframes opnBr{from{transform:none}to{transform:scale(.88)}}@keyframes opnLn{to{opacity:.9}}
 @media(prefers-reduced-motion:reduce){html.opn-in body{animation:none}html.opn::before,html.opn::after{animation:opnLn .3s .6s ease both}}
-/* these wait until the page stands, they are closed at first: six pictures of the sounds in a book (until a book is open), the letters of Ember's breathing */
-html:not(.rd-on) #rdR :is(.rds-p,.rds-b i){background-image:none!important}html.opn #embBr{display:none!important}
+/* a weak line: a few words under the sun. They stand beside the body, which cannot be seen yet */
+#opnW{position:fixed;z-index:1;left:50%;top:46%;width:288px;margin:34px 0 0 -144px;padding:12px 16px;box-sizing:border-box;border-radius:22px;background:rgba(6,20,40,.46);color:#fff;font:600 17px/1.35 'Schibsted Grotesk',system-ui,sans-serif;text-align:center;animation:opnIn .5s ease}html:not(.opn) #opnW{display:none}
+#opnW button{display:block;height:48px;margin:12px auto 4px;padding:0 26px;border:0;border-radius:24px;background:#fff;color:#14233F;font:650 17px/1.2 'Schibsted Grotesk',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* these wait until the page stands, they are closed at first: the pictures of the sounds in a book (until a book is open), the letters of the books (130 KB), the letters of Ember's breathing */
+html:not(.rd-on) #rdR :is(.rds-p,.rds-b i,.rds-spin){background-image:none!important}html.opn:root #rdR{--rser:Georgia,serif}html.opn #embBr{display:none!important}
 /* first visit: Ember sleeps under the sky. The meadow, the lanterns and the words come together, once all of them are here */
 #fvs .fv-pic{transition:opacity .7s ease}#fvs.fv-load .fv-pic{opacity:0}#fvs.fv-load :is(#fv-skip,#fv-met){opacity:0;visibility:hidden}#fvs.fv-load :is(#fv-dawn .fv-pic,.fv-lt i,.fv-door){background-image:none!important}
 /* the same three lines as in ACC, which comes late in the file: "Skip" jumped to the side when they arrived */
@@ -54,12 +57,12 @@ html:not(.rd-on) #rdR :is(.rds-p,.rds-b i){background-image:none!important}html.
 </style>
 <script id="opnJs">
 window.happyOpening=(()=>{
-const R=document.documentElement,css=document.createElement('style'),nap=ms=>new Promise(r=>setTimeout(r,ms)),raw=(s,k)=>{try{return s.getItem(k)}catch(e){return null}};let done=false;
+const R=document.documentElement,css=document.createElement('style'),nap=ms=>new Promise(r=>setTimeout(r,ms)),raw=(s,k)=>{try{return s.getItem(k)}catch(e){return null}};let done=false,goal='';
 /* the colour each page opens with: the same ones as when you go there (MOT) */
 const PAGE={news:'#1C2036',simple:'#0B3F92',feedfix:'#231F66',movies:'#0A1550',read:'#0E4A3C',onestep:'#D97F22',habits:'#5B3BA6',learn:'#A83461',slow:'#C9553A',sunrise:'#0B0E22',shake:'#C9CDD2'},NIGHT='#0A3D83';
 const sky=()=>{const h=new Date().getHours();return h>=5&&h<9?'#A9B0C8':h>=9&&h<17?'#86B2DA':h>=17&&h<21?'#A583B2':NIGHT};
 const first=()=>{const v=raw(localStorage,'happy.fvs');return R.classList.contains('lan-go')||/"first"/.test(raw(sessionStorage,'happy.lang.go')||'')||location.hash==='#welcome'||!location.hash&&!location.search&&!/done/.test(v||'')&&(!!v||!raw(localStorage,'ld-last'))};
-function tint(to){if(done)return;const h=to||location.hash.slice(1),c=!to&&first()?NIGHT:h==='home'||!h&&Date.now()-(+raw(localStorage,'ld-last')||0)>18e5?sky():PAGE[h]||PAGE.news;
+function tint(to){if(done)return;if(to)goal=to;const h=to||location.hash.slice(1),c=!to&&first()?NIGHT:h==='home'||!h&&Date.now()-(+raw(localStorage,'ld-last')||0)>18e5?sky():PAGE[h]||PAGE.news;
  css.textContent=`html:is(.opn,.opn-in):root:root,html.opn:root:root body{background:${c}!important}`}
 /* a picture, fetched and unpacked. A missing one never holds anything up */
 const pic=(u,now)=>{const i=new Image();if(now)i.fetchPriority='high';i.src=u;return i.decode?i.decode().catch(()=>{}):Promise.resolve()};
@@ -69,10 +72,22 @@ const seen=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHe
 /* where things lie, read at 15 spots. Movements (transform) and Ember do not count, only the layout */
 const at=e=>{let x=0,y=0,p=e;while(p){x+=p.offsetLeft||0;y+=p.offsetTop||0;p=p.offsetParent}return `${e.id||e.tagName}${x},${y},${e.offsetWidth},${e.offsetHeight}`};
 const lie=()=>{let s='';for(const y of[.04,.2,.4,.62,.9])for(const x of[.2,.5,.8]){const e=document.elementsFromPoint(innerWidth*x,innerHeight*y).find(e=>!e.closest('canvas,svg,#embHit'));if(e)s+=at(e)+'|'}return s};
-const end=()=>{if(done)return;done=true;R.classList.add('opn-in');R.classList.remove('opn');setTimeout(()=>{R.classList.remove('opn-in');css.remove()},400)};
+const end=()=>{if(done)return;done=true;try{sessionStorage.removeItem('happy.opn')}catch(e){}R.classList.add('opn-in');R.classList.remove('opn');setTimeout(()=>{R.classList.remove('opn-in');css.remove();box&&box.remove()},400)};
+/* ---- the line is weak, or it broke ---- */
+let box=null,said='',seenN='',seenAt=0,tick=0,busy=false;const T0=performance.now(),coming=()=>!done&&document.readyState==='loading';
+const words=(t,btn)=>{if(said===t+!!btn)return;said=t+!!btn;if(!box){box=document.createElement('div');box.id='opnW';box.setAttribute('role','status');R.append(box)}box.textContent=t;if(btn){const b=document.createElement('button');b.type='button';b.textContent='फिर कोशिश करो';b.onclick=()=>location.reload();box.append(b)}};
+/* does our address answer again? A very small file, given up after 10 seconds */
+const alive=async()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),1e4);try{const r=await fetch('/robots.txt?'+Date.now(),{cache:'no-store',signal:c.signal});return r.status>0}catch(e){return false}finally{clearTimeout(t)}};
+/* the line broke: as soon as it answers, load the page once more. Three times at most, and never while Ember is with a new person: then when they go on */
+const heal=async()=>{if(busy||R.classList.contains('fvs-on'))return;busy=true;let n=9;try{n=+sessionStorage.getItem('happy.opn')||0}catch(e){}
+ if(n<3&&await alive()&&coming()&&performance.now()-seenAt>1e4){try{sessionStorage.setItem('happy.opn',n+1);if(goal&&goal!=='home'&&location.hash!=='#'+goal)history.replaceState(null,'','#'+goal);location.reload();return}catch(e){}}await nap(3e3);busy=false};
+/* how far it is: scripts and styles that came in (more than 100, all through the page), and the length of the one that is coming in now */
+const far=()=>{const S=document.scripts,C=document.getElementsByTagName('style'),l=e=>e?e.textContent.length:0;return[S.length,C.length,l(S[S.length-1]),l(C[C.length-1])].join()};
+const look=()=>{if(!coming())return;const t=performance.now(),n=far();if(n!==seenN||t-tick>4e3){seenN=n;seenAt=t}tick=t;
+ if(t-seenAt>1e4){words('इंटरनेट कमज़ोर है। फिर से कोशिश हो रही है।',1);heal()}else if(t-T0>8e3)words('बस आ ही गया। एक पल।',t-T0>2e4);setTimeout(look,500)};
 /* the address is known now: its colour, and its opening picture comes first (Home's is asked for further down) */
 const ready=()=>{tint();const h=location.hash.slice(1);if(/^(simple|movies|read|onestep|habits|learn)$/.test(h)||h==='feedfix'&&innerWidth<900)pic(`img/worlds/${h}-${innerWidth<600?'p':'w'}.webp`,1)};
-R.classList.add('opn');document.head.append(css);tint();setTimeout(end,2e4);
+R.classList.add('opn');document.head.append(css);tint();setTimeout(end,9e4);setTimeout(look,500);
 document.addEventListener('DOMContentLoaded',async()=>{try{await nap(0);
  await Promise.all([all([letters(),...from('.wld-sky i,.wld-hh i')],2500),all(from('.wld-p'),500)]);
  const t=performance.now();let last='',same=0;while(performance.now()-t<900&&same<5){await Promise.race([new Promise(requestAnimationFrame),nap(120)]);const s=lie();s===last?same++:(same=0,last=s)}
@@ -4559,7 +4574,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#calm')open();else if(isO
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close()});
 
 /* today's weather at the lake: same rule as the game (calm/index.html dayKey) */
-const DAYN={clear:'साफ़ आसमान',rain:'हल्की बारिश',snow:'हल्की बर्फ़',fireflies:'जुगनू',autumn:'पतझड़ के पत्ते',blossom:'फूलों की पंखुड़ियाँ'},DAYK=['clear','rain','snow','जुगनू'];
+const DAYN={clear:'साफ़ आसमान',rain:'हल्की बारिश',snow:'हल्की बर्फ़',fireflies:'जुगनू',autumn:'पतझड़ के पत्ते',blossom:'फूलों की पंखुड़ियाँ'},DAYK=Object.keys(DAYN).slice(0,4);
 const hsh=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
 function today(){const d=new Date(),n=d.getFullYear()*372+d.getMonth()*31+d.getDate(),k=DAYK[Math.floor(hsh(n*.731)*DAYK.length)];return{k,n:DAYN[k]}}
 /* live mini lake: Ember breathing (4 s in, 4 s out) under today's weather */
