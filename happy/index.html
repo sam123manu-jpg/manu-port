@@ -8319,6 +8319,7 @@ window.happyJar={add,show,open,close,list:()=>load(),reload,store,has:o=>load().
 #embHit{position:fixed;left:0;top:0;z-index:46;width:60px;height:72px;border-radius:40%;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:none;border:0;padding:0}
 #embHit:focus-visible{outline:2px solid #FF9A3A;outline-offset:4px}
 html.emb-hide #embCv,html.emb-hide #embHit{visibility:hidden}
+/*SCR*/#embGd{position:absolute;left:0;top:0;width:100%;z-index:45;overflow:hidden;overflow:clip;pointer-events:none}#embGd.bar{overflow:visible}#embGd #embCv,#embGd #embHit{position:absolute}#embGd #embHit{pointer-events:auto}
 html.emb-up #embCv{z-index:76}html.emb-up #embHit{z-index:77}
 .emb-wm{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:var(--wm,0);border-radius:inherit;
  background:radial-gradient(240px circle at var(--ex,50%) var(--ey,50%),rgba(255,176,96,.5),rgba(255,140,60,.16) 45%,transparent 70%)}
@@ -8619,7 +8620,7 @@ function hits(s){const bx={l:s.x-s.r*1.7,r:s.x+s.r*1.7,t:s.y-s.r*3.8,b:s.y+s.r*1
  for(const el of document.querySelectorAll(CLEAR)){const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity<.05)continue;
   if(r.left<bx.r&&r.right>bx.l&&r.top<bx.b&&r.bottom>bx.t)return true}return false}
 let seatCache=null,seatAt=0;
-function homeSeat(){if(!homeOpen())return null;if(window.happyStone){const s=happyStone();if(s){const r=(lap()?30:25)*(resting?.6:1)*gw;return s.y<120||s.y>VH-30?null:{x:s.x,y:s.y-r*.92,r,k:'home'}}}const q=$('ldQ');if(!q)return null;const tr=textRect(q);if(!tr||tr.bottom<110||tr.top>VH*.6)return null;const rr=resting?.42:1;
+function homeSeat(){if(!homeOpen())return null;if(window.happyStone){const s=happyStone();if(s){const r=(lap()?30:25)*(resting?.6:1)*gw;return s.y<(/*SCR*/gd&&lastK==='home'?0:120)||s.y>VH-30?null:{x:s.x,y:s.y-r*.92,r,k:'home'}}}const q=$('ldQ');if(!q)return null;const tr=textRect(q);if(!tr||tr.bottom<110||tr.top>VH*.6)return null;const rr=resting?.42:1;
  if(lap())return {x:Math.min(VW-50,tr.right+54),y:tr.top+(tr.bottom-tr.top)*.62,r:26*rr,k:'home'};
  return {x:Math.min(VW-38,Math.max(tr.right+36,VW-56)),y:tr.top+(tr.bottom-tr.top)*.6,r:21*rr,k:'home'}}
 const BAND='.top .logo,.sclk,#sndMp,.fl-btn.m,.top .fl-btn,.hnv-vibe';let bandAt=0,bandX=0;
@@ -8774,7 +8775,7 @@ function pageSeat(){if(resting||homeOpen())return null;const sk=shown('shake');
  if(sk){const b=sk.querySelector('.sk-ring').getBoundingClientRect();if(b.width<40||b.top+b.height/2<150)return null;const r=(lap()?38:33)*Math.min(1.15,.85+.15*gw)*Math.min(1,b.height/260);return{x:b.left+b.width/2,y:b.top+b.height/2+b.height*.19,r,k:'shake'}}
  for(const k of['read','movies']){const e=shown(k);if(!e)continue;const i=e.querySelector('.wld-hh i');if(!i)return null;const b=i.getBoundingClientRect();if(!b.width)return null;
   const w=innerWidth>=600,s=SPOT[k][w?'w':'p'],z=Math.max(b.width/s[2],b.height/s[3]),hx=(parseFloat(i.parentNode.style.getPropertyValue('--hx'))||50)/100,r=(lap()?31:24)*Math.min(1.35,gw);
-  const x=b.left+(b.width-s[2]*z)*hx+s[0]*s[2]*z;const y=Math.min(b.top+(b.height-s[3]*z)*.5+s[1]*s[3]*z,b.top+roof(e,k,b.top,Math.min(x,VW-r*tailRoom())-r));return y-r*3<(w?96:138)||y>VH-20?null:{x:Math.min(x,VW-r*tailRoom()),y:y-r*.92,r,k}}
+  const x=b.left+(b.width-s[2]*z)*hx+s[0]*s[2]*z;const y=Math.min(b.top+(b.height-s[3]*z)*.5+s[1]*s[3]*z,b.top+roof(e,k,b.top,Math.min(x,VW-r*tailRoom())-r));return y-r*3<(/*SCR*/gd&&lastK===k?-r*3:w?96:138)||y>VH-20?null:{x:Math.min(x,VW-r*tailRoom()),y:y-r*.92,r,k}}
  return null}
 /* the mirror ball and its lights live inside the page, so they cost nothing elsewhere */
 {const sk=$('shake'),ui=sk&&sk.querySelector('.sk-ring');if(ui){const d=document.createElement('div');d.className='emb-db';d.setAttribute('aria-hidden','true');d.innerHTML='<b></b><i></i>';sk.insertBefore(d,ui);const l=document.createElement('div');l.className='emb-dots';l.setAttribute('aria-hidden','true');l.innerHTML='<i></i>';sk.insertBefore(l,d)}}
@@ -9036,13 +9037,32 @@ let last=performance.now(),raf=0;
 /* Ember's places: big beside the Home heading while it is in view, otherwise one fixed spot in the top bar.
    It only moves when its place changes (a smooth 0.6 s glide); a page change makes it glance that way and bounce in place. */
 let TW=null,lastK=null,scrKey=null,scrAt=0,scrIdx=-1;
+/*SCR*//* While Ember stands on something she is part of it, so the browser moves her with it: the page (her stone on Home, her spot on Read and Watch)
+   or the bar that slides away and comes back. A script that moves her after it is always late while you scroll: she slides off and jumps back.
+   gd = what she is part of now (null = she floats: on a sheet, in the air), gx/gy = where its corner is on the screen. */
+const GD=document.createElement('div');GD.id='embGd';let gd=null,gx=0,gy=0,held=false,barAt=0,barEl=null;
+HIT.addEventListener('pointerdown',()=>{held=true});for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{held=false},true);
+function hostOf(k){if(k==='bar'){const n=performance.now();if(n-barAt>400){barAt=n;const t=$('t-kept'),a=t&&t.closest('.tabs');barEl=!a||!t.offsetWidth?null:getComputedStyle(a).position==='fixed'?a:t.closest('header.top')}return barEl}
+ const p=k==='home'?$('ld'):k==='read'||k==='movies'?$(k):null;return!p||p.classList.contains('ld-go-out')?null:p.classList.contains('phn-act')?document.body:p}
+const inBar=()=>GD.className==='bar';
+function put(n,x,y){const tf=`translate(${x}px,${y}px)`;n.__x=x;n.__y=y;if(n.__tf!==tf){n.__tf=tf;n.style.transform=tf}}
+/* it moved: everything she knows in screen numbers moves along */
+function follow(){if(!gd)return;const b=GD.getClientRects()[0];if(!b||(lastK==='home'?!homeOpen():(lastK==='read'||lastK==='movies')&&!shown(lastK))){ground(null,1);return}
+ const dx=b.left-gx,dy=b.top-gy;gx=b.left;gy=b.top;if(!dx&&!dy)return;E.x+=dx;E.y+=dy;for(const p of sparks){p.x+=dx;p.y+=dy}}
+function ground(to,gone){if(to===gd)return;if(!gone)follow();if(to===gd)return;const had=document.activeElement===HIT,at=[cv,HIT].map(n=>{const o=n.parentNode===GD;return[n,(n.__x||0)+(o?gx:0),(n.__y||0)+(o?gy:0)]}),bar=lastK==='bar';
+ if(HIT.parentNode===GD||to&&!bar)document.body.insertBefore(HIT,$('embBr'));
+ if(to){GD.className=bar?'bar':'';GD.style.height=bar?'0':GD.style.height;GD.__h=0;GD.style.zIndex=to===document.body?lastK==='home'?40:4:'';GD.append(cv);if(!bar)GD.append(HIT);to.appendChild(GD);const b=GD.getBoundingClientRect();gx=b.left;gy=b.top}
+ else{document.body.insertBefore(cv,$('embBr'));document.body.insertBefore(HIT,$('embBr'));GD.remove();gx=gy=0}
+ gd=to;for(const[n,x,y]of at){const o=n.parentNode===GD;put(n,x-(o?gx:0),y-(o?gy:0))}HIT.__k='';if(had&&document.activeElement!==HIT)HIT.focus({preventScroll:true})}
+/* a page change takes a picture of her first: she has to float by then */
+new MutationObserver(()=>{if(gd&&D.classList.contains('fel-vt'))ground(null)}).observe(D,{attributes:true,attributeFilter:['class']});
 function screenKey(){if(homeOpen())return 'home';const t=document.querySelector('nav.tabs > [aria-selected="true"]');return t?t.id:''}
 function watchScreen(now){if(now-scrAt<120)return;scrAt=now;const k=screenKey();if(scrKey===null){scrKey=k;return}if(k===scrKey)return;scrKey=k;
  const tabs=[...document.querySelectorAll('nav.tabs > *')],i=k==='home'?0:tabs.findIndex(t=>t.id===k),dir=i>scrIdx?1:-1;scrIdx=i;
  if(hidden||breathing||sheetOn)return;E.tlx=dir*.9;E.tly=-.1;glanceEnd=E.t+.9;E.hop=Math.max(E.hop,5);E.lean=dir*.5}
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 function frame(now){raf=requestAnimationFrame(frame);{const q=now-last;if(q<200){frame.gap=(frame.gap||16)*.95+q*.05;if(frame.gap>22)frame.slow=true;else if(frame.gap<17.6)frame.slow=false}}const dt=Math.min(.05,(now-last)/1000);last=now;
- watchScreen(now); const hide=shouldHide();if(hide!==hidden){hidden=hide;D.classList.toggle('emb-hide',hide);if(!hide){const tg=seatTarget();TW=null;lastK=tg.k;E.x=tg.x;E.y=tg.y+14;E.r=tg.r;E.a=0;E.s=.45;E.hop=5}}
+ follow();/*SCR*/watchScreen(now); const hide=shouldHide();if(hide!==hidden){hidden=hide;D.classList.toggle('emb-hide',hide);if(!hide){const tg=seatTarget();TW=null;lastK=tg.k;E.x=tg.x;E.y=tg.y+14;E.r=tg.r;E.a=0;E.s=.45;E.hop=5}}
  {const it=seatTarget().k==='bar';if(it!==frame.it){frame.it=it;D.classList.toggle('emb-tab',it&&!hide)}}
  if(hidden)return;
  if(resting&&!sheetOn&&!breathing&&!pet&&!TW&&E.mode==='seat'){const tg=seatTarget(),k=Math.round(tg.x)+','+Math.round(tg.y)+','+tg.r.toFixed(1);if(frame.still===k)return;if(frame.stillAt&&now-frame.stillAt>700){frame.still=k;return}if(frame.stillAt&&now-frame.stillAt>450){E.blink=1;blinkT=-1;E.expr='open';exprEnd=0}else if(!frame.stillAt)frame.stillAt=now}else{frame.still=null;frame.stillAt=0}
@@ -9056,12 +9076,13 @@ function frame(now){raf=requestAnimationFrame(frame);{const q=now-last;if(q<200)
  if(breathing)E.s=E.breath;else{const tsx=stayOn&&!RM?E.ts*(1+.07*Math.sin(performance.now()/10900*Math.PI*2)):E.ts;E.s+=(tsx-E.s)*(1-Math.exp(-dt*(E.mode==='rise'?2.2:7)))}
  E.a+=(E.ta-E.a)*(1-Math.exp(-dt*3));
  const P=bodyPose(now,dt),on=!!(party&&party.go),pe=!!(pet&&!pet.end),rr=E.r*E.s;sizeCv(rr,on||pe);
- const ox=Math.round(E.x+P.x*rr-AX),oy=Math.round(E.y-P.j*rr-AY);
- {const tf=`translate(${ox}px,${oy}px)`;if(cv.__tf!==tf){cv.__tf=tf;cv.style.transform=tf}}
+ /*SCR*/{const to=E.mode==='seat'&&(!TW||lastK!=='bar'&&now-TW.t0>TW.d*.6)&&!/emb-up|pet-on|fel-vt/.test(D.className)?hostOf(lastK):null;if(gd||!held)ground(to)}
+ const lx=Math.round(E.x-gx+P.x*rr-AX),ly=Math.round(E.y-gy-P.j*rr-AY),ox=lx+gx,oy=ly+gy;put(cv,lx,ly);
+ if(gd&&!inBar()){const h=Math.ceil((ly+CH)/60)*60;if(GD.__h!==h){GD.__h=h;GD.style.height=h+'px'}}
  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(CD,0,0,CD,-ox*CD,-oy*CD);
  const f=drawEmber(pet?dt*Math.min(1,petRate()):dt,P);drawBall(now,f);if(pet)petSky(now,dt,P,f);else if(on)drawSky(now,dt,P,f);else{drawSparks(dt,f);if(petTipOn&&f)petGhost(E.x,E.y,f.r,(now-petTipOn)/1000)}if(sheetOn)petArt(now);
- const hs=Math.max(52,E.r*E.s*2.6),hk=Math.round(hs)+','+Math.round(E.x-hs/2)+','+Math.round(E.y-hs*.75);
- if(HIT.__k!==hk){HIT.__k=hk;HIT.style.width=hs+'px';HIT.style.height=hs*1.2+'px';HIT.style.transform=`translate(${E.x-hs/2}px,${E.y-hs*.75}px)`}
+ const hs=Math.max(52,E.r*E.s*2.6),ho=HIT.parentNode===GD,hx=E.x-hs/2-(ho?gx:0),hy=E.y-hs*.75-(ho?gy:0),hk=Math.round(hs)+','+Math.round(hx)+','+Math.round(hy);
+ if(HIT.__k!==hk){HIT.__k=hk;HIT.style.width=hs+'px';HIT.style.height=hs*1.2+'px';put(HIT,hx,hy)}
  if(homeOpen()){for(const t of getTiles()){const b=t.getBoundingClientRect();if(b.bottom<-50||b.top>VH+50)continue;
   const nx=Math.max(b.left,Math.min(E.x,b.right)),ny=Math.max(b.top,Math.min(E.y,b.bottom)),d=Math.hypot(E.x-nx,E.y-ny);
   const w=breathing||resting?0:Math.max(0,1-d/(lap()?260:190))*E.a*(night()?1:.75)*(1+E.flare*.6);
