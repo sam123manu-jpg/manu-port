@@ -647,7 +647,7 @@ if(location.hash==='#welcome')history.replaceState(null,'',location.pathname+'#h
 if(show)start();
 addEventListener('hashchange',()=>{if(location.hash==='#welcome'){history.replaceState(null,'',location.pathname+'#home');if(window.happyHome&&!happyHome.isOpen)happyHome.open();start()}});
 /* "Show me around" in Ember's sheet */
-addEventListener('load',()=>{const S=document.getElementById('embSh');if(!S)return;const add=()=>{const g=S.querySelector('.gr-sm');if(!g||g.querySelector('.fv-re'))return;const b=document.createElement('button');b.type='button';b.className='fv-re';b.textContent='Show me around';b.onclick=()=>{window.happyEmber&&happyEmber.closeSheet();setTimeout(start,350)};g.prepend(b)};new MutationObserver(add).observe(S,{childList:true,subtree:true});add()});
+addEventListener('load',()=>{const S=document.getElementById('embSh');if(!S)return;const add=()=>{const g=S.querySelector('.gr-sm');if(!g||g.querySelector('.fv-re'))return;const b=document.createElement('button');b.type='button';b.className='fv-re';b.textContent='Show me around';b.onclick=()=>{/*MOT*/if(window.happyMove&&happyMove.ember)return happyMove.ember(start);window.happyEmber&&happyEmber.closeSheet();setTimeout(start,350)};g.prepend(b)};new MutationObserver(add).observe(S,{childList:true,subtree:true});add()});
 window.happyWelcome=start;
 })();
 </script>
@@ -2226,7 +2226,7 @@ function wShow(anim){
   $('wWall').innerHTML=p.map(w=>`<li><button type="button" data-yt="${esc(w.yt)}" aria-label="Play: ${esc(w.t)}"><span class="wi"><img alt="" loading="lazy" src="${thumb(w.yt)}"></span><span><b>${esc(w.t)}</b><small>${w.r?w.r.toFixed(1)+' · ':''}${esc(w.k==='curious'?w.s.split(':')[0]:w.l+' · '+kindName[w.k])}</small></span></button></li>`).join('');
  }
 }
-const wTop=()=>$('movies').scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+const wTop=()=>$('movies').scrollTo({top:0,behavior:reduce||/*MOT*/document.documentElement.classList.contains('fel-vt')?'auto':'smooth'});
 function wMinis(){const day=Math.floor(Date.now()/864e5);const used=new Set();document.querySelectorAll('.tmini').forEach(el=>{const t=+el.dataset.t;const L=W.filter(w=>FIT[t](w)&&!used.has(w.yt)).sort((a,b)=>(b.r||0)-(a.r||0)).slice(0,9);if(!L.length)return;const P=[0,1,2].map(i=>L[(day*3+i)%L.length]);P.forEach(w=>used.add(w.yt));el.innerHTML=P.map(w=>`<button type="button" class="wmini" data-yt="${esc(w.yt)}" aria-label="Play trailer: ${esc(w.t)}"><span class="mt"><img alt="" loading="lazy" src="${thumb(w.yt)}"></span><span class="mn">${esc(w.t)}</span></button>`).join('')})}
 wMinis();
 $('wLuck').addEventListener('click',async()=>{wt=0;wm='';save();wShow(true);wTop();await deal(true);setTimeout(()=>{pickOne();setTimeout(()=>{const l=document.querySelector('#wDeal .card.lit');if(l)l.scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:820px)').matches?'start':'center'})},reduce?50:1900)},reduce?0:350)});
@@ -3720,7 +3720,7 @@ function filterAll(s){const hits=s.length<2?null:new Set(find(s).map(x=>x.id));l
 function showAll(on){allv.hidden=!on;sh.hidden=on;bar.hidden=on;sec.scrollTop=0;if(on){q.value='';filterAll('');if(matchMedia('(hover: hover)').matches)setTimeout(()=>q.focus({preventScroll:true}),60)}}
 q.addEventListener('input',()=>filterAll(q.value.trim()));
 window.happySimple={open:id=>open(byId(id))};/*LRN*/$('m3Form').addEventListener('submit',e=>{e.preventDefault();const r=find(q.value);if(r.length)open(r[0])});
-function grow(el,x){if(!x)return;if(reduce){open(x);return}
+function grow(el,x){if(!x)return;if(reduce){open(x);return}/*MOT*/if(window.happyFeel&&(document.startViewTransition||document.documentElement.classList.contains('phn-doc'))){happyFeel.change(()=>open(x),{tile:el,step:1});return}
  const r=el.getBoundingClientRect(),o=document.createElement('div');o.className='m4-grow';o.setAttribute('aria-hidden','true');
  o.style.cssText=`--c:${col(x)};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(o);
  void o.offsetWidth;o.classList.add('on');
@@ -4383,7 +4383,7 @@ function drawGrid(anim){
 }
 doors.addEventListener('click',e=>{const b=e.target.closest('[data-door]');if(!b||+b.dataset.door===door)return;door=+b.dataset.door;doors.querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-selected',i===door));drawGrid(true)});
 doors.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();/*BUG3*/const bs=[...doors.querySelectorAll('button')],n=(Math.max(0,bs.indexOf(document.activeElement))+(e.key==='ArrowRight'?1:bs.length-1))%bs.length;bs[n].click();bs[n].focus()});
-grid.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;t.classList.add('picked');go(t.dataset.go)});
+grid.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(!t)return;/*MOT*/if(t.dataset.go==='calm'&&window.firstLight&&window.happyMove){happyMove.over([],f=>f(),()=>firstLight.open());return}t.classList.add('picked');go(t.dataset.go)});
 let started=false;
 function start(){if(started)return;started=true;drawDoors();drawGrid(true)}
 function open(){
@@ -4401,7 +4401,7 @@ function route(id){
  if(id==='news'&&window.happyFeed)window.happyFeed.feed.scrollTop=0;
  if(location.hash!=='#'+id)location.hash=id;
 }
-function go(id){if(document.documentElement.classList.contains('fel-vt')){close();route(id);return}ld.classList.add('ld-go-out');setTimeout(()=>{close();route(id)},reduce?0:240)}
+function go(id){if(document.documentElement.classList.contains('fel-vt')){/*MOT*/if(id==='calm'||location.hash==='#'+id)close();route(id);return}ld.classList.add('ld-go-out');setTimeout(()=>{close();route(id)},reduce?0:240)}
 $('ldSkip').addEventListener('click',()=>go('news'));
 $('ldSur').addEventListener('click',()=>{const ids=Object.keys(D).filter(k=>k!=='learn'&&(k!=='calm'||window.firstLight));go(ids[Math.floor(Math.random()*ids.length)])});
 /*BUG3*//* Escape closes one thing at a time: look first (before any panel closes itself), then leave Home only if nothing was open on top of it */
@@ -5491,11 +5491,12 @@ function picTop(){
  const i=document.querySelector('.phn-act .wld-hh i');if(!i||!i.offsetHeight)return'';
  const u=(getComputedStyle(i).backgroundImage.match(/url\("?([^")]+)/)||[])[1];if(!u)return'';
  if(pics[u]===undefined){pics[u]='';const m=new Image;m.onload=()=>{try{bx.clearRect(0,0,1,1);bx.drawImage(m,m.naturalWidth*.3,0,m.naturalWidth*.4,m.naturalHeight*.02,0,0,1,1);const d=bx.getImageData(0,0,1,1).data;pics[u]=`rgb(${d[0]},${d[1]},${d[2]})`;fq()}catch(e){}};m.src=u}
- return pics[u]}
+ return pics[u]||/*MOT: until the picture is read, its own colour*/i.closest('.wld-hh').style.getPropertyValue('--hc').trim()}
 let pageBg='',over=null;
 function topBar(t,c){const on=!!t&&mix(t)!==mix(c);if(on&&tp.__t!==t){tp.__t=t;tp.style.backgroundColor=t}tp.classList.toggle('over',!!over);tp.classList.toggle('on',on);{const h=!on||!R.classList.contains('phn-doc');if(tp.hidden!==h)tp.hidden=h}/*STD*/}
+/*MOT*/let held='',ht=0;const put=c=>{if(c!==lastBg){lastBg=c;R.style.setProperty('--phn-bg',c)}};window.happyBars={hold(c){held=c;clearTimeout(ht);ht=setTimeout(happyBars.free,1500);topBar('',c);put(c)},free(){if(!held)return;held='';clearTimeout(ht);floor()}};
 function floor(){
- bq=0;let c;
+ bq=0;/*MOT*/if(held)return;let c;
  const hit=document.elementFromPoint(3,innerHeight-3);over=R.classList.contains('fl-open')?null:cover(hit);
  if(over){
   const b=pageBg||(R.classList.contains('mb-day')?'#FCFAF5':'#11131D'),g=n=>getComputedStyle(hit).getPropertyValue(n).trim(),k=g('--bar');
@@ -5506,7 +5507,8 @@ function floor(){
  else{
   let el=document.elementFromPoint(3,innerHeight-3);
   while(el&&el!==document.body&&el!==R){const b=getComputedStyle(el).backgroundColor;if(b&&solid(b)&&!/rgba\(0, 0, 0, 0\)/.test(b)){c=b;break}el=el.parentElement}
-  if(!c)c=R.classList.contains('mb-day')||R.classList.contains('ld-open')?'#FCFAF5':'#11131D';
+  /*MOT*/if(!c&&lastBg&&R.classList.contains('fel-vt')){topBar(picTop(),lastBg);return}/* the page still moves: nothing to read yet, keep the colour. It looks again when the page stands */
+  if(!c)c=(/*MOT*/R.classList.contains('phn-feed')&&!R.classList.contains('ld-open')&&window.happyFeed?happyFeed.day>.72:R.classList.contains('mb-day')||R.classList.contains('ld-open'))?'#FCFAF5':'#11131D';
  }
  /*BAR*/pageBg=c;topBar(R.classList.contains('fl-open')?'':picTop(),c);
  if(c!==lastBg){lastBg=c;R.style.setProperty('--phn-bg',c)}
@@ -5548,7 +5550,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
     if(!mv()){let n=0;const t=setInterval(()=>{if(mv()||++n>40)clearInterval(t)},250)}}}
   /*BAR2*/{const k=document.querySelector('.lb-hero>.lb-stick');if(k){const d=document.createElement('div');d.className='phn-pin lb';k.before(d);d.appendChild(k)}}
   const glc=document.getElementById('gl'),gs=document.createElement('canvas');gs.width=gs.height=1;const gx=gs.getContext('2d',{willReadFrequently:true});
-  const sampleGL=()=>{if(/*BAR*/over||!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
+  const sampleGL=()=>{if(/*BAR*/over||/*MOT*/held||!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
   setInterval(()=>requestAnimationFrame(sampleGL),500);
   /* Where next: the other spaces at the end of the open page */
   const SP=[['t-home','Home','What would help right now?'],['t-news','Feel better','Good news, First Light, sunrise, sunset'],['t-simple','Understand','Scary news, made simple'],['t-movies','Unwind','Something to watch or read'],['t-onestep','Grow','One small step, habits']];
@@ -5775,7 +5777,8 @@ const L=[
  {k:'ln',el:()=>$('lnS'),open:()=>!!$('lnS')&&$('lnS').classList.contains('on'),close:()=>happyLearn.close()},{k:'lnpl',el:()=>$('lnPl'),open:()=>!!$('lnPl')&&$('lnPl').open,close:()=>$('lnPl').close()},/*LRN*/
  {k:'clk',el:strip,open:()=>!!strip()&&strip().classList.contains('open'),close:()=>window.happyClock&&window.happyClock.close()},
  /*BUG3*/{k:'br',el:()=>$('embBr'),open:()=>!!$('embBr')&&$('embBr').classList.contains('emb-on'),close:()=>window.happyEmber&&happyEmber.stopBreath()},
- {k:'snd',el:()=>$('sndSheet'),open:()=>!!$('sndSheet')&&!$('sndSheet').hidden,close:()=>{$('sndSheet').hidden=true;$('sndDisc').setAttribute('aria-expanded','false')}}
+ {k:'snd',el:()=>$('sndSheet'),open:()=>!!$('sndSheet')&&!$('sndSheet').hidden,close:()=>{$('sndSheet').hidden=true;$('sndDisc').setAttribute('aria-expanded','false')}},
+  /*MOT*/{k:'hbs',el:()=>$('hbSheet'),open:()=>!!$('hbSheet')&&!$('hbSheet').hidden,close:()=>$('hbShX').click()}
 ];
 let skip=0;
 function sync(l){const o=!!l.open();
@@ -6251,7 +6254,7 @@ if(doors&&grid){
  const box=document.createElement('div');box.id='hnvIdk';box.hidden=true;grid.after(box);
  let PICKS=['news','sunrise','simple','movies','read','onestep','slow','shake','habits','feedfix'].filter(id=>$(id));/*WKE*/
  let pi=0;
- const draw=()=>{const id=PICKS[pi%PICKS.length],p=P[id];box.innerHTML=`<div class="hnv-pick"><img alt="" src="${PIC(id)}"><div><p class="k">Let\u2019s start easy</p><h3>${esc(p[0])}</h3><p class="d">${esc(p[2])}</p><div class="b"><button type="button" class="hnv-go" data-to="${id}">Go \u2192</button><button type="button" class="hnv-again">Try another</button></div></div></div>`};
+ const draw=()=>{const id=PICKS[pi%PICKS.length],p=P[id];box.innerHTML=`<div class="hnv-pick" data-go="${id}"><img alt="" src="${PIC(id)}"><div><p class="k">Let\u2019s start easy</p><h3>${esc(p[0])}</h3><p class="d">${esc(p[2])}</p><div class="b"><button type="button" class="hnv-go" data-to="${id}">Go \u2192</button><button type="button" class="hnv-again">Try another</button></div></div></div>`};
  const addBtn=()=>{if(doors.querySelector('.hnv-idk'))return;const b=document.createElement('button');b.type='button';b.className='hnv-idk';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.style.setProperty('--dc','#C2551F');b.textContent='I don\u2019t know';doors.appendChild(b)};
  addBtn();new MutationObserver(addBtn).observe(doors,{childList:true});
  doors.addEventListener('click',e=>{
@@ -6262,7 +6265,7 @@ if(doors&&grid){
  box.addEventListener('click',e=>{
   if(e.target.closest('.hnv-again')){pi++;draw();return}
   const g=e.target.closest('[data-to]');if(!g)return;
-  const H=window.happyHome;if(H&&H.isOpen)H.close();setTimeout(()=>{location.hash=g.dataset.to},H?260:0);
+  const H=window.happyHome;/*MOT*/const to=()=>{location.hash=g.dataset.to};if(document.documentElement.classList.contains('fel-vt')){if(location.hash!=='#'+g.dataset.to&&H&&H.isOpen){to();return}if(H&&H.isOpen)H.close();to();return}if(H&&H.isOpen)H.close();setTimeout(to,H?260:0);
  });
 }
 /* ---------- First Light: say it is a game ---------- */
@@ -6335,8 +6338,9 @@ function openPanel(spBtn){const sp=SPACES.find(s=>s[2]===spBtn.id);if(!sp)return
 function closePanel(){pan.classList.remove('on');dim.classList.remove('on');panFor=null}
 const nav=document.querySelector('.tabs');
 if(nav){
- nav.addEventListener('pointerover',e=>{if(!hover.matches||mq.matches||R.classList.contains('ld-open'))return;const b=e.target.closest('button');clearTimeout(tOut);if(!b||!SPACES.some(s=>s[2]===b.id)){return}clearTimeout(tIn);tIn=setTimeout(()=>openPanel(b),panFor?0:260)});
+ nav.addEventListener('pointerover',e=>{if(!hover.matches||mq.matches||R.classList.contains('ld-open'))return;const b=e.target.closest('button');clearTimeout(tOut);if(!b||!SPACES.some(s=>s[2]===b.id)){return}clearTimeout(tIn);/*MOT*/if(b===shut)return;tIn=setTimeout(()=>openPanel(b),panFor?0:260)});
  nav.addEventListener('pointerleave',()=>{clearTimeout(tIn);tOut=setTimeout(closePanel,220)});
+ /*MOT*/let shut=null;addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tabs button');if(b&&nav.contains(b))shut=b},true);addEventListener('pointermove',e=>{if(!shut)return;const r=shut.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut=null},{passive:true,capture:true});
  nav.addEventListener('click',()=>{clearTimeout(tIn);closePanel()},true);
 }
 pan.addEventListener('pointerenter',()=>clearTimeout(tOut));
@@ -6886,7 +6890,7 @@ const strip=document.createElement('div');strip.id='mnuTop';strip.setAttribute('
 const paint=c=>{if(look.c===c)return;look.c=c;R.style.setProperty('--mnu',c);const l=light(c);R.style.setProperty('--mnu-i',l<140?'#FFF9EE':'#18181B');/* small row: lighter on a very dark page, darker on a colour */R.style.setProperty('--mnu-r',l<55?'#FFF9EE':'#0E0E12');R.style.setProperty('--mnu-sh',l<140?'0 1px 10px rgba(0,0,0,.28)':'none')};
 const phone=()=>R.classList.contains('phn-doc')&&!big.matches;
 /* a picture says its own colour (--hc, Home's sky --ws); else the first solid colour there */
-function under(p,y){const w=[...p.querySelectorAll('.wld-hh,.wld-sky')].find(e=>{const r=e.getBoundingClientRect();return r.height&&r.top<=y&&r.bottom>y+30}),k=w&&(w.style.getPropertyValue('--hc')||w.style.getPropertyValue('--ws')).trim();if(k)return k;for(const e of document.elementsFromPoint(3,y)){if(!p.contains(e))continue;const b=getComputedStyle(e).backgroundColor;if(rgb(b)[3]>.9)return b}return''}
+function under(p,y){const w=[...p.querySelectorAll('.wld-hh,.wld-sky')].find(e=>{const r=e.getBoundingClientRect();return r.height&&r.top<=y&&r.bottom>y+30}),k=w&&(w.style.getPropertyValue('--hc')||w.style.getPropertyValue('--ws')).trim();if(k)return k;for(const e of document.elementsFromPoint(/*MOT*/R.classList.contains('fel-vt')?21:3,y)){if(!p.contains(e))continue;const b=getComputedStyle(e).backgroundColor;if(rgb(b)[3]>.9)return b}return''}
 function lookPhone(){
  const home=R.classList.contains('ld-open'),p=home?document.getElementById('ld'):page();
  R.classList.toggle('mnu-p',!!p);if(!p){R.classList.remove('mnu-s','mnu-t');return}
@@ -7047,7 +7051,7 @@ const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion:r
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const W='img/worlds/',MAG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const F=()=>window.happyFromUs||{},E=()=>window.happyEmber||{};
-const page=id=>()=>{const H=window.happyHome,o=H&&H.isOpen;if(o)H.close();setTimeout(()=>{if(location.hash==='#'+id)dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=id},o?260:0)};
+const page=id=>()=>{const H=window.happyHome,o=H&&H.isOpen,/*MOT*/m=window.happyMove,c=m&&m.cover,go=()=>{if(o)H.close();setTimeout(()=>{if(location.hash==='#'+id)dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=id},o&&!c?260:0)};c?m.page(id,go):go()};
 const home=f=>()=>{const H=window.happyHome;if(H&&!H.isOpen)H.open();setTimeout(f,400)};
 /* Ember hides behind sheets; on a slow phone she needs a moment to come back before she can do something */
 const ember=f=>()=>{let n=0;const t=()=>{const hid=document.documentElement.classList.contains('emb-hide');if((hid||f()===false)&&n++<25)setTimeout(t,120)};t()};
@@ -7157,12 +7161,12 @@ function paint(){const q=$('fndIn').value.trim(),B=$('fndB2'),h=S.querySelector(
  [...B.querySelectorAll('.fha-o .fnd-r')].forEach((e,i)=>e.animate([{transform:'translateY(18px)',opacity:0},{transform:'none',opacity:1}],{duration:320,delay:90+i*45,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}
 let pend=null;
 function close(f){if(!S||!S.classList.contains('on'))return;if(S.classList.contains('full')&&!f){S.classList.remove('full');S.getBoundingClientRect()}S.classList.remove('on');$('fndIn').blur();pend=f||null;if(S.dataset.h){delete S.dataset.h;if(history.state&&history.state.fnd){history.back();return}}run()}
-const run=()=>{const f=pend;pend=null;if(f)setTimeout(f,120)};
+const run=()=>{const f=pend;pend=null;if(f)setTimeout(f,/*MOT*/window.happyMove&&happyMove.cover?0:120)};
 /* walk into the room, then the page is there */
-function walk(el,f){if(S.dataset.go)return;S.dataset.go=1;if(RM)return close(f);const t=el.querySelector('.fhi')||el,r=t.getBoundingClientRect(),m=el.closest('.fh')||el,q=m.getBoundingClientRect();
+function walk(el,f){if(S.dataset.go)return;S.dataset.go=1;/*MOT*/const mv=window.happyMove;if(mv&&mv.layer&&/^ln-/.test(el.dataset.go||'')){const f0=f;f=()=>mv.layer(f0)}/* a lesson: straight to its card, Learn is not shown before it */if(RM)return mv?mv.over([S],close,f):close(f);const t=el.querySelector('.fhi')||el,r=t.getBoundingClientRect(),m=el.closest('.fh')||el,q=m.getBoundingClientRect();
  m.style.transition='none';m.style.transformOrigin=`${r.left+r.width/2-q.left}px ${r.top+r.height/2-q.top}px`;
  const k=el.closest('.fh')?Math.min(5,innerWidth/r.width*1.05):1.35;m.style.zIndex=20;m.animate([{transform:'none'},{transform:`translate(${(innerWidth/2-r.left-r.width/2)*.9}px,${(innerHeight/2-r.top-r.height/2)*.9}px) scale(${k})`}],{duration:460,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
- S.classList.add('go');setTimeout(()=>close(f),130)}
+ S.classList.add('go');/*MOT*/if(mv)S.classList.add('mot-cv');setTimeout(()=>{if(!S.classList.contains('on')){S.classList.remove('mot-cv');return}mv?mv.over([S],close,f,el.dataset.go):close(f)},130)}
 /* the phone loaded Happy again while Find was open: that step in the history is not Find any more */
 if(history.state&&history.state.fnd){const h={...history.state};delete h.fnd;history.replaceState(h,'')}
 addEventListener('popstate',()=>{if(S&&S.dataset.h&&!(history.state&&history.state.fnd)){delete S.dataset.h;S.classList.remove('full');S.getBoundingClientRect();S.classList.remove('on')}run()});
@@ -7622,7 +7626,7 @@ function sheet(id,html){let s=$(id);if(!s){s=document.createElement('div');s.id=
  s.innerHTML='<div class="dim"></div><div class="kep-pan"><div class="grab"></div>'+html+'</div>';requestAnimationFrame(()=>s.classList.add('on'));
  if(!s.dataset.h){s.dataset.h=1;history.pushState({fru:id},'')}return s}
 let quiet=0;
-function closeSheet(s,fromPop){if(!s||!s.classList.contains('on'))return;quiet=Date.now()+900;s.classList.remove('on');if(s.dataset.h){delete s.dataset.h;if(!fromPop&&history.state&&history.state.fru)history.back()}if(s.id==='fruNote')keepDraft(s);/*JOI*/if(s.id==='fruArc'&&s.jnw){s.jnw=0;joinedMet();paintRow()}/*BUG3*/stopRec()}
+/*MOT*/let lastSh=null;function closeSheet(s,fromPop){if(!s||!s.classList.contains('on'))return;lastSh=s;quiet=Date.now()+900;s.classList.remove('on');if(s.dataset.h){delete s.dataset.h;if(!fromPop&&history.state&&history.state.fru)history.back()}if(s.id==='fruNote')keepDraft(s);/*JOI*/if(s.id==='fruArc'&&s.jnw){s.jnw=0;joinedMet();paintRow()}/*BUG3*/stopRec()}
 addEventListener('popstate',()=>{document.querySelectorAll('.fru-sh.on').forEach(s=>{/*LNK*/if(history.state&&history.state.fru===s.id)return;/* back from the book: the invite stays */delete s.dataset.h;closeSheet(s,true)});if(ly&&ly.classList.contains('on')&&!(history.state&&history.state.fruly))closeLayer(true)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const s=document.querySelector('.fru-sh.on');if(s)closeSheet(s);else if(ly&&ly.classList.contains('on'))closeLayer()}});
 const when=d=>{const t=new Date(d),now=new Date(),days=Math.floor((now-t)/864e5);const part=t.getHours()<12?'morning':t.getHours()<18?'afternoon':'evening';
@@ -7682,7 +7686,7 @@ function cleanUrl(){if(JOIN){const u=new URL(location.href);u.searchParams.delet
 let unseen=0,sealedN=0,smiles=[];
 /* ---------- Letterbox on Home (v3) ---------- */
 const ENVS=(w,lab)=>`<span class="fru-env fru-es" style="--fru-w:${w}px" aria-hidden="true"><i class="fru-fl"></i><i class="fru-wx">${ICO.seal}</i>${lab?`<span>${esc(lab)}</span>`:''}</span>`;
-function after(fn){let done=false;const go=()=>{if(done)return;done=true;removeEventListener('popstate',h);fn()};const h=()=>setTimeout(go,40);addEventListener('popstate',h);setTimeout(go,650)}
+function after(fn){let done=false;/*MOT*/const mv=window.happyMove,hd=mv&&mv.hold(lastSh);const go=()=>{if(done)return;done=true;removeEventListener('popstate',h);fn();if(hd)mv.land(hd)};const h=()=>setTimeout(go,hd?0:40);addEventListener('popstate',h);setTimeout(go,650)}
 const INTRO=`<p class="fru-lab">Notes that open later</p><h3>For future you, or for someone you like</h3><p class="fru-bs">Pick a date, or a day that feels heavy. It opens then.</p>`;
 function paintRow(){$('fruRow')?.remove();const doors=$('ldDoors');if(!doors)return;let b=$('fruBox');
  if(!b){b=document.createElement('div');b.id='fruBox';b.addEventListener('click',boxClick)}{const gr=$('ldGrid')||doors;if(b.parentNode!==gr.parentNode||!(gr.compareDocumentPosition(b)&4))gr.after(b)}
@@ -7706,12 +7710,12 @@ async function fetchAll(){const r=await sb.from('moments').select('id,author_id,
  const ids=arcSent.map(x=>x.id);arcRs=[];if(ids.length){const rs=await sb.from('moment_reactions').select('moment_id,user_id').in('moment_id',ids);arcRs=rs.data||[]}}
 function segKept(){const h=$('kepH');if(!h)return;const pan=h.closest('.kep-pan');if(!pan||pan.querySelector('.fru-seg'))return;const g=document.createElement('div');g.className='fru-seg fru-seg-k';g.setAttribute('role','tablist');g.setAttribute('aria-label','Saved or Your circle');
  g.innerHTML='<button type="button" role="tab" aria-selected="true">Saved</button><button type="button" role="tab" aria-selected="false" data-tab="us">Your circle</button><button type="button" role="tab" aria-selected="false" data-tab="fut">Future you</button>';(pan.querySelector('.kep-hd')||pan.firstChild).before(g);
- g.querySelector('[data-tab=us]').addEventListener('click',()=>{const x=pan.querySelector('.kep-x');x&&x.click();after(()=>openArchive())});g.querySelector('[data-tab=fut]').addEventListener('click',()=>{const x=pan.querySelector('.kep-x');x&&x.click();after(()=>window.happyLetters&&happyLetters.open())})/*DET*/}
+ g.querySelector('[data-tab=us]').addEventListener('click',()=>{const x=pan.querySelector('.kep-x');x&&x.click();/*MOT*/lastSh=pan.parentNode;after(()=>openArchive())});g.querySelector('[data-tab=fut]').addEventListener('click',()=>{const x=pan.querySelector('.kep-x');x&&x.click();/*MOT*/lastSh=pan.parentNode;after(()=>window.happyLetters&&happyLetters.open())})/*DET*/}
 async function openArchive(view){arcView=view||'in';arcWho='';
  const s=sheet('fruArc',`<div class="fru-seg" role="tablist" aria-label="Saved or Your circle"><button type="button" role="tab" aria-selected="false" data-tab="kept">Saved</button><button type="button" role="tab" aria-selected="true">Your circle</button><button type="button" role="tab" aria-selected="false" data-tab="fut">Future you</button></div><button class="kep-x fru-arcx" type="button" aria-label="Close">\u00d7</button><div id="fruArcB"><p class="fru-bs" style="padding:24px 0">Opening your notes\u2026</p></div>`);
  s.querySelector('[data-tab=kept]').addEventListener('click',()=>{closeSheet(s);after(()=>window.happyKeep&&window.happyKeep.open&&window.happyKeep.open())});s.querySelector('[data-tab=fut]').addEventListener('click',()=>{closeSheet(s);after(()=>window.happyLetters&&happyLetters.open())});/*DET*/
- /*BUG3*/let bad=false;if(!me&&isIn())try{await who();paintRow()}catch(e){}
- if(me)try{await fetchAll()}catch(e){if(!arcAll.length)arcAll=notes.slice();bad=!arcAll.length&&!arcSent.length}paintArc(s,bad||!me&&lost)}
+ /*BUG3*/let bad=false;/*MOT*/const was=()=>JSON.stringify([arcAll,arcSent,arcRs]);let w0='';if(me){if(!arcAll.length)arcAll=notes.slice();if(arcAll.length||arcSent.length){paintArc(s);w0=was()}}if(!me&&isIn())try{await who();paintRow()}catch(e){}
+ if(me)try{await fetchAll()}catch(e){if(!arcAll.length)arcAll=notes.slice();bad=!arcAll.length&&!arcSent.length}/*MOT*/if(!w0||w0!==was())paintArc(s,bad||!me&&lost)}
 function mini(n,i,mine){const rot=['-2deg','1.6deg','1deg','-1.4deg'][i%4];
  const cap=mine?(n.recipient_id?'To '+nameOf(n.recipient_id):members.length===2?'To '+mates()[0].display_name:'To everyone')+' · '+when(n.created_at):nameOf(n.author_id)+' · '+when(n.t)+(n.lock_kind==='low'?' · for a low day':'');
  let sub='';if(mine){const rs=arcRs.filter(r=>r.moment_id===n.id);if(n.lock_kind==='date'&&new Date(n.open_at)>new Date())sub='Opens '+new Date(n.open_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});else if(rs.length)sub=n.recipient_id?nameOf(n.recipient_id)+' smiled':'Made someone smile';else if(n.lock_kind==='low')sub='Waits for a low day'}
@@ -7733,7 +7737,7 @@ function paintArc(s,bad){const B=s.querySelector('#fruArcB');if(!B)return;/*JOI*
  <div class="fru-arc-ft" style="grid-column:1/-1"><button type="button" class="fru-go" data-a="write">Write a note</button></div>`;
  B.querySelectorAll('[data-mp]').forEach(async el=>{const n=list[+el.dataset.mp];const u=await msrc(n).catch(()=>'');if(!u)return;if(n.kind==='photo')el.style.backgroundImage='url("'+u.replace(/["\\\n\r]/g,encodeURIComponent)+'")';else el.innerHTML=`<video muted playsinline preload="metadata" src="${esc(u)}#t=0.1"></video>`});
  const openAt=m=>{const k=+m.dataset.open;closeSheet(s);after(()=>openLayer(false,'',{list,start:k,opened:1}))};
- B.onclick=e=>{/*FND*/if(e.target.closest('[data-cir=add]')){invite();return}const w=e.target.closest('[data-who]');if(w){arcWho=w.dataset.who;paintArc(s);return}const v=e.target.closest('[data-view]');if(v){arcView=v.dataset.view;paintArc(s);return}
+ B.onclick=e=>{/*FND*/if(e.target.closest('[data-cir=add]')){invite();return}const w=e.target.closest('[data-who]');/*MOT*/const mv=(q,f,d)=>window.happyMove?happyMove.swap(q,f,d):f();if(w){if(arcWho===w.dataset.who)return;arcWho=w.dataset.who;mv(B.querySelector('.fru-arc-g'),()=>paintArc(s));return}const v=e.target.closest('[data-view]');if(v){arcView=v.dataset.view;mv(B.querySelector('.fru-arc-g').parentNode,()=>paintArc(s),arcView==='out'?1:-1);return}
   const a=e.target.closest('[data-a]');if(a){if(a.dataset.a==='write'){closeSheet(s);after(openCompose)}else invite();return}if(e.target.closest('.det-out')){closeSheet(s);after(leaveSheet);return}const ow=e.target.closest('[data-own]');if(ow){const n=list[+ow.dataset.own];closeSheet(s);after(()=>ownNote(n));return}const m=e.target.closest('[data-open]');if(m)openAt(m)};
  B.onkeydown=e=>{const m=e.target.closest&&e.target.closest('[data-open],[data-own]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.dataset.own?m.click():openAt(m)}}}
 /* ---------- DET: a note you sent opens. Fix the words, or take it back ---------- */
@@ -9800,7 +9804,7 @@ function emhKept(){return LS.get('happy-kept',[])||[]}
 function emhJar(){return (LS.get('happy.jar',[])||[]).filter(x=>!x.happy&&!(x.tuck&&Date.now()-x.tuck<30*864e5))}/*ACC*/
 function emhNew(){const s=LS.get('happy.emh.seen',0);return emhKept().filter(x=>(x.at||0)>s).length+emhJar().filter(x=>(x.at||0)>s).length}
 function emhDot(){let d=HIT.querySelector('.emh-dot');if(!d){d=document.createElement('span');d.className='emh-dot';HIT.appendChild(d)}HIT.classList.toggle('emh-has',!sheetOn&&emhNew()>0)}
-function goFeed(){closeSheet();setTimeout(()=>{if(window.happyHome&&happyHome.isOpen)happyHome.close();const H=window.happyFeed;if(H&&H.hidden){const t=document.getElementById('t-news');if(t)t.click()}if(H&&H.feed)H.feed.scrollTop=0},350)}
+function goFeed(){/*MOT*/via(()=>{if(window.happyHome&&happyHome.isOpen)happyHome.close();const go=()=>{const H=window.happyFeed;if(H&&H.hidden){const t=document.getElementById('t-news');if(t)t.click()}if(H&&H.feed)H.feed.scrollTop=0};window.happyMove&&happyMove.page?happyMove.page('news',go):go()},350)}
 function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),J=emhJar();
  const kn=K.filter(x=>(x.at||0)>seen).length,jn=J.filter(x=>(x.at||0)>seen).length;
  const IMG=['img/home/park.jpg','img/home/poppy.jpg','img/home/sunset.jpg'];
@@ -9831,25 +9835,25 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
  <div class="tdy-hard"><button type="button" data-d="heavy"><img src="img/worlds/o-heal.webp" alt="">It\u2019s a heavy day</button><button type="button" data-d="help"><img src="img/worlds/o-people.webp" alt="">Talk to someone</button></div>
  <button type="button" class="tdy-gear" data-d="set" aria-label="Ember settings" title="Ember settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button>`;/*TDY*/
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
- on('lot',()=>{E.hop=8;express('happy',1.4);closeSheet();setTimeout(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
- on('story',()=>{closeSheet();const k=story();setTimeout(()=>window.happyReader?happyReader.open(k):toast('Stories live in Unwind, Read'),350)});
+ on('lot',()=>{E.hop=8;express('happy',1.4);/*MOT*/via(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
+ on('story',()=>{const k=story();/*MOT*/via(()=>window.happyReader?happyReader.open(k):toast('Stories live in Unwind, Read'),350)});
  on('feed',()=>{E.hop=6;express('happy',1.2);goFeed()});/*ACC*/on('rem',()=>{E.hop=6;happyAcc.open(0,S)});
- on('past',()=>{closeSheet();setTimeout(()=>happyFuture.openLow(),350)});
- on('kept',()=>{closeSheet();setTimeout(()=>window.happyKeep&&happyKeep.open&&happyKeep.open(),350)});
- on('jar',()=>{closeSheet();setTimeout(()=>{/*ACC*/window.happyJar&&happyJar.open()},350)});
- on('fru',()=>{closeSheet();setTimeout(()=>{const F=window.happyFromUs;if(!F)return;if(F.member)F.open();else F.start()},350)});
- on('all',()=>{closeSheet();setTimeout(()=>happyKeep.open(),350)});S.querySelectorAll('.gr-p').forEach(b=>b.onclick=()=>{closeSheet();setTimeout(()=>happyKeep.open(),350)});
- on('heavy',()=>{closeSheet();setTimeout(heavyDay,420)/*BUG3*/});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
- on('breath',()=>{closeSheet();setTimeout(startBreath,450)});
+ on('past',()=>{/*MOT*/via(()=>happyFuture.openLow(),350)});
+ on('kept',()=>{/*MOT*/via(()=>window.happyKeep&&happyKeep.open&&happyKeep.open(),350)});
+ on('jar',()=>{/*MOT*/via(()=>{/*ACC*/window.happyJar&&happyJar.open()},350)});
+ on('fru',()=>{/*MOT*/via(()=>{const F=window.happyFromUs;if(!F)return;if(F.member)F.open();else F.start()},350)});
+ on('all',()=>{/*MOT*/via(()=>happyKeep.open(),350)});S.querySelectorAll('.gr-p').forEach(b=>b.onclick=()=>{/*MOT*/via(()=>happyKeep.open(),350)});
+ on('heavy',()=>{/*MOT*/via(heavyDay,420)/*BUG3*/});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
+ on('breath',()=>{/*MOT*/via(startBreath,450)});
  on('set',()=>{E.hop=5;setView()});/*TDY*/
  on('stay',()=>{E.hop=5;openPet('stay')});/*WME*/
  on('sit',()=>{E.hop=9;openPet('sheet')});
- on('help',()=>{closeSheet();setTimeout(()=>window.happyHelp&&happyHelp.open(),420)});
+ on('help',()=>{/*MOT*/via(()=>window.happyHelp&&happyHelp.open(),420)});
  bindCommon()}
 function emhOpen(){LS.set('happy.emh.seen',Date.now());emhDot();if(RM||!S.animate)return;
  const r=S.getBoundingClientRect(),ox=Math.round(E.x-r.left),oy=Math.round(E.y-r.top),R=Math.ceil(Math.hypot(Math.max(ox,r.width-ox),Math.max(oy,r.height-oy)));
- S.animate([{clipPath:`circle(24px at ${ox}px ${oy}px)`},{clipPath:`circle(${R}px at ${ox}px ${oy}px)`}],{duration:800,easing:'cubic-bezier(.22,1,.36,1)'});
- S.querySelectorAll('.emh-d,.emh-lab,.emh-row').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(18px) scale(.96)'},{opacity:1,transform:'none'}],{duration:500,delay:160+i*55,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+ /*MOT*/if(ox<-8||oy<-8||ox>r.width+8||oy>r.height+8)S.animate([{opacity:0,scale:'.82',transformOrigin:`${ox}px ${oy}px`},{opacity:1,offset:.35},{opacity:1,scale:'1',transformOrigin:`${ox}px ${oy}px`}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});else S.animate([{clipPath:`circle(24px at ${ox}px ${oy}px)`},{clipPath:`circle(${R}px at ${ox}px ${oy}px)`}],{duration:600,easing:'cubic-bezier(.22,1,.36,1)'});
+ S.querySelectorAll('.emh-d,.emh-lab,.emh-row').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(18px) scale(.96)'},{opacity:1,transform:'none'}],{duration:420,delay:/*MOT*/90+i*35,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
  S.querySelectorAll('.emh-pr').forEach(p=>p.animate([{transform:'rotate(0)'},{transform:'var(--r)'}],{duration:600,delay:480,easing:'cubic-bezier(.3,1.6,.5,1)',fill:'backwards'}))}
 /* a new happy thing landed: soft dot on Ember, and once ever a small hint */
 function emhLanded(){setTimeout(emhDot,60);if(LS.get('happy.emh.hint',0)||sheetOn)return;LS.set('happy.emh.hint',1);
@@ -9862,8 +9866,8 @@ function lotView(){
  <div class="emb-lake"><div class="emb-fl"><img src="img/home/sunrise.jpg" alt=""></div><button type="button" class="emb-go" id="embLake">Go to the lake</button></div>
  <div class="emb-row"><button type="button" class="emb-lnk" id="embOne">Just one slow minute here</button><button type="button" class="emb-lnk" data-back="1">Back</button></div>`;
  if(window.firstLight&&firstLight.preview){const c=firstLight.preview(S.querySelector('.emb-fl'));if(c)c.tabIndex=-1}
- $('embLake').onclick=()=>{E.hop=8;express('happy',1.4);closeSheet();setTimeout(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)};
- $('embOne').onclick=()=>{closeSheet();setTimeout(startBreath,450)};bindCommon()}
+ $('embLake').onclick=()=>{E.hop=8;express('happy',1.4);/*MOT*/via(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)};
+ $('embOne').onclick=()=>{/*MOT*/via(startBreath,450)};bindCommon()}
 function gentleView(){const J=LS.get('happy.jar',[]);const D2=[];
  const past=window.happyFuture&&happyFuture.lowNote&&happyFuture.lowNote();if(past)D2.push(door('past','img/home/leaves.jpg','A note from you','written for a day like this'));
  const pc=window.happyPostcard&&happyPostcard.current&&happyPostcard.current();if(pc)D2.push(door('card',pc.img||'img/home/path.jpg','This week\u2019s postcard',pc.by==='manu'?'from Manu':'picked for you'));
@@ -9874,10 +9878,10 @@ function gentleView(){const J=LS.get('happy.jar',[]);const D2=[];
  <div class="emb-jar"><input id="embJl" placeholder="One line for your Smile jar" autocomplete="off" enterkeyhint="done" maxlength="280"><button type="button" id="embJk">Add</button></div>
  <div class="emb-row"><button type="button" class="emb-lnk" data-back="1">Back</button></div>`;
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
- on('past',()=>{closeSheet();setTimeout(()=>happyFuture.openLow(),350)});
- on('card',()=>{closeSheet();setTimeout(()=>happyPostcard.open(),350)});
- on('story',()=>{closeSheet();const k=story();setTimeout(()=>window.happyReader?happyReader.open(k):toast('Stories live in Unwind, Read'),350)});
- on('kept',()=>{closeSheet();setTimeout(()=>{if(J.length&&window.happyJar&&happyJar.show)happyJar.show();else if(window.happyKeep&&happyKeep.open)happyKeep.open();},350)});
+ on('past',()=>{/*MOT*/via(()=>happyFuture.openLow(),350)});
+ on('card',()=>{/*MOT*/via(()=>happyPostcard.open(),350)});
+ on('story',()=>{const k=story();/*MOT*/via(()=>window.happyReader?happyReader.open(k):toast('Stories live in Unwind, Read'),350)});
+ on('kept',()=>{/*MOT*/via(()=>{if(J.length&&window.happyJar&&happyJar.show)happyJar.show();else if(window.happyKeep&&happyKeep.open)happyKeep.open();},350)});
  const jl=$('embJl');jl.oninput=()=>{touched();const r=jl.getBoundingClientRect();lookAt(r.left+Math.min(r.width-20,30+jl.value.length*8),r.top+r.height/2,2.5);E.lean=Math.max(-1,Math.min(1,(r.left+40-E.x)/150))*.5;E.flare=Math.max(E.flare,.15)};
  $("embJk").onclick=keepLine;jl.onkeydown=e=>{if(e.key==='Enter')keepLine()};bindCommon()}
 function openSheet(view){
@@ -9887,7 +9891,7 @@ function openSheet(view){
  if(E.expr==='sleep'||E.expr==='sleepy')E.expr='open';
  if(!history.state||history.state.hx!=='emb')history.pushState({hx:'emb'},'',location.href);
  touched();lineT=performance.now();S.onpointerdown=touched;S.onkeydown=touched;stayTick();emhOpen()}
-function closeSheet(fromPop){if(!sheetOn)return;clearTimeout(stayT);stayOn=false;S.classList.remove('emb-stay');S.classList.remove('emb-on');SC.classList.remove('emb-on');sheetOn=false;emhDot();setTimeout(lower,500);
+/*MOT*/const via=(f,ms)=>{const m=window.happyMove;if(m&&m.ember)m.ember(f);else{closeSheet();setTimeout(f,ms)}};function closeSheet(fromPop){if(!sheetOn)return;clearTimeout(stayT);stayOn=false;S.classList.remove('emb-stay');S.classList.remove('emb-on');SC.classList.remove('emb-on');sheetOn=false;emhDot();setTimeout(lower,500);
  /*ACC*/S.style.bottom='';S.style.maxHeight='';S.classList.remove('acc-big');if(!fromPop&&history.state&&history.state.hx==='emb')history.back()}
 addEventListener('popstate',()=>{if(sheetOn&&!(history.state&&history.state.hx==='emb'))closeSheet(true)});
 /* close only on a tap that starts on the scrim (not the click left over from the tap that opened the sheet) */
@@ -9931,7 +9935,7 @@ function petScene(){const G=pet.G;PB.style.width=G.w+'px';PB.style.height=G.h+'p
 function petCam(e){const G=pet.G,f=pet.from,z=v=>v.toFixed(2),cam=!!f&&e<1&&!f.n;PB.classList.toggle('cam',cam);if(cam)PB.style.setProperty('--mk',(1-e).toFixed(3));if(!f){PB.style.transform=`translate(${z(G.l)}px,${z(G.t)}px)`;return}
  PB.style.transform=`translate(${z(mix(f.l,G.l,e))}px,${z(mix(f.t,G.t,e))}px) scale(${mix(f.w/G.w,1,e).toFixed(5)},${mix(f.h/G.h,1,e).toFixed(5)})`}
 function openPet(how){if(pet||party||breathing||hidden)return false;
- if(sheetOn){closeSheet();setTimeout(()=>openPet(how),380);return true}
+ if(sheetOn){/*MOT*/via(()=>openPet(how),380);return true}
  if(BG)bringEnd();if(peek){peek=null;clearTimeout(feedHer.up)}meal=null;dance=null;HRT.style.opacity=0;petTipEnd();LS.set('happy.pet.did',1);
  const now=performance.now(),f=homeRect();
  pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,hello:petHello,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};if(how==='stay')Object.assign(pet,{calm:1,shown:.55,touched:true,said:1,done:1,doneT:0,sung:1,sungT:0,stay:1,next:19});/*WME*/if(how!=='stay'&&how!=='help')plyStart(pet,how);
@@ -10838,7 +10842,7 @@ function compose(){const D0=draft;let when=D0?D0.when:'low',sealed=false,hush=fa
  const t=L.v.querySelector('#futT'),go=L.v.querySelector('#futGo'),dt=L.v.querySelector('#futD');
  const keep=()=>hold(t.value.trim()?{t:t.value,when,date:dt.value}:null),ok=()=>{go.disabled=!t.value.trim()||(when==='date'&&!dt.value);if(!sealed)keep()};/*BUG3*/const say=m=>{L.v.querySelector('.fut-er').textContent=m||''};t.oninput=ok;dt.oninput=()=>{say();ok()};if(D0){t.value=D0.t;dt.value=D0.date||'';ok()}setTimeout(()=>t.focus(),400);
  L.v.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{say();/*BUG3*/when=b.dataset.w;L.v.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));dt.hidden=when!=='date';if(when==='date'&&!dt.value){const d=new Date(Date.now()+30*864e5);dt.value=today(d)}ok()});
- L.v.querySelector('#futC').onclick=()=>{hush=true;/*BUG3*/L.close();setTimeout(()=>{const F=window.happyFromUs;if(F&&F.member&&F.compose)F.compose();else if(F&&F.start)F.start()},420)};
+ L.v.querySelector('#futC').onclick=()=>{hush=true;/*MOT*/const m=window.happyMove,hd=m&&m.hold(L.v);let d=0;const k=()=>{if(d)return;d=1;removeEventListener('popstate',pp);const F=window.happyFromUs;if(F&&F.member&&F.compose)F.compose();else if(F&&F.start)F.start();if(hd)m.land(hd)},pp=()=>setTimeout(k,0);if(hd)addEventListener('popstate',pp);/*BUG3*/L.close();setTimeout(k,420)};
 /*BUG3*/go.onclick=()=>{const v=t.value.trim();if(!v||sealed)return;if(when==='date'&&!(dt.value.length===10&&dt.value>=today()&&dt.value<=max)){say('Pick today, or a later day.');return}
   const n=raw();n.push({id:Date.now().toString(36),t:v,at:Date.now(),open:when,date:when==='date'?dt.value:'',done:false});
   if(!put(n)){say('This phone has no room left, so your letter is not saved. Your words are still here, so you can copy them.');return}sealed=true;go.disabled=true;hold(null);
@@ -11385,7 +11389,7 @@ function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)ret
  <span class="ftu-tx"><span class="ftu-k">Sunday postcard</span><span class="ftu-t">${seen?'This week\u2019s postcard':'A postcard came'}</span><span class="ftu-s">${esc(seen?from+' \u00b7 and a quiet chapter':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'Open'}</span>`}
 function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!el.classList.contains('ftu-seen');
  LS.set('happy.ftu.pc',key(p));
- if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},620)}else{happyPostcard.open();setTimeout(env,500)}}
+ if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},/*MOT*/380)}else{happyPostcard.open();setTimeout(env,500)}}
 /* the evening Tonight card also goes above the question (Manu 21 Dec), so the tabs stay on their tiles */
 /* keep: envelope, owner link, Tonight strip, then the question. Move nodes only when out of order (no observer loop). */
 function order(){const q=$('ldQ');if(!q)return;const want=[$('ftuEnv'),$('ftuOwn'),$('tntCard')].filter(Boolean);
@@ -11592,7 +11596,7 @@ function press(p){if(p.on||p.dead)return;p.on=true;p.t=performance.now();const r
  if(!RM.matches)p.a=p.el.animate([{scale:1},{scale:p.s}],{duration:90,easing:OUT,fill:'forwards'});
  const g=document.createElement('i');g.className='fel-glow';g.setAttribute('aria-hidden','true');
  g.style.cssText=`left:${r.left+scrollX}px;top:${r.top+scrollY}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(p.el).borderRadius};--gx:${p.x-r.left}px;--gy:${p.y-r.top}px;--gr:${Math.max(56,Math.min(150,r.width*.6))}px`;
- if(!p.el.closest('dialog')){document.body.appendChild(g);p.g=g;p.ga=g.animate([{opacity:0,scale:1},{opacity:1,scale:RM.matches?1:p.s}],{duration:90,easing:OUT,fill:'forwards'})}}
+ if(!p.el.closest('dialog')){document.body.appendChild(g);p.g=g;p.ga=g.animate([{opacity:0,scale:1},{opacity:1,scale:RM.matches?1:p.s}],{duration:90,easing:OUT,fill:'forwards'});/*MOT*/const go=()=>{if(!g.isConnected)return;const q=p.el.isConnected&&p.el.checkVisibility({visibilityProperty:true,opacityProperty:true})?p.el.getBoundingClientRect():null;if(!q||Math.hypot(q.left+q.width/2-r.left-r.width/2,q.top+q.height/2-r.top-r.height/2)>14){g.animate([{opacity:getComputedStyle(g).opacity},{opacity:0}],{duration:70,fill:'forwards'}).onfinish=()=>g.remove();return}requestAnimationFrame(go)};requestAnimationFrame(go)}}
 function release(p,cancel){if(!p||p.done)return;p.done=true;clearTimeout(p.w);if(cancel&&!p.on){p.dead=true;return}
  press(p);const left=cancel?0:Math.max(0,95-(performance.now()-p.t));                    /* a quick tap still shows a full press */
  setTimeout(()=>{if(p.a){const s=p.s;p.a.cancel();p.el.isConnected&&p.el.animate([{scale:s},{scale:1}],{duration:cancel?160:340,easing:cancel?OUT:SPR})}
@@ -11607,9 +11611,9 @@ addEventListener('pointerup',()=>{release(P);P=null},{passive:true,capture:true}
 
 /* ================= 2 Screen change ================= */
 let lastRect=null,lastPic='';const rectFor=t=>{const c=t.closest&&t.closest('[data-yt],.wmini,.mc');if(!c)return null;const im=c.querySelector('img');lastPic=im?im.currentSrc||im.src:'';return (im&&im.offsetWidth?im:c).getBoundingClientRect()};
-const NAV='.tabs button:not([aria-haspopup]),#spRow button,[data-hnv],.hnv-go[data-to],.hnv-ff,.phn-next button,.logo';
+const NAV='.tabs button:not([aria-haspopup]),#spRow button,[data-hnv],.hnv-go[data-to],.hnv-ff,.phn-next button,.logo,/*MOT*/[data-lbgo],[data-fxto]';
 const TILE='#ldGrid [data-go]:not([data-go=calm])';
-const STEP='.m2-back,#hbPicks .hb-pick,#hbWhen button,#hbBack,#hbChange,#hbKeep',SOFT='.wx-more,#tntCard.ftu-mini';
+const STEP='/*MOT*/#hbCols [data-a=add],#hbCols .h4-add .h4-im,#hbTime,#simple [data-all],#simple [data-home],#simple .m3-next,#simple .m3-links [data-back],.m2-back,#hbPicks .hb-pick,#hbWhen button,#hbBack,#hbChange,#hbKeep',SOFT='.wx-more,#tntCard.ftu-mini';
 const ORDER=['ld','news','slow','sunrise','shake','simple','feedfix','movies','read','onestep','habits','learn'];
 const panels=()=>[...document.querySelectorAll('[role=tabpanel]:not(#ldGrid)')];
 const now=()=>R.classList.contains('ld-open')?'ld':(panels().find(p=>!p.hidden)||{}).id||'';
@@ -11623,17 +11627,33 @@ function sunTo(){if(!tabs)return;const b=R.classList.contains('ld-open')?$('t-ho
  const c=getComputedStyle(b,'::after'),w=parseFloat(c.width)||14,h=parseFloat(c.height)||7,phone=innerWidth<=820;
  const left=b.offsetLeft+(phone?b.offsetWidth/2-w/2:(parseFloat(c.left)||0)),bot=parseFloat(c.bottom),top=b.offsetTop+b.offsetHeight-(isNaN(bot)?0:bot)-h;
  sun.style.cssText=`left:${left}px;top:${top}px;width:${w}px;height:${h}px;border-radius:${c.borderRadius};background:${c.backgroundImage!=='none'?c.backgroundImage:c.backgroundColor}`}
+/*MOT*/const low=()=>{const h=document.querySelector('#movies .wld-hh');return !!h&&h.offsetHeight>0&&h.getBoundingClientRect().top<-innerHeight*.2};
 let vt=null,replay=false,from=null; /* from: which tile opened this screen */
 const clip=(r,rad)=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px round ${rad}px)`;
 const pseudo=(n,k,o)=>R.animate(k,{pseudoElement:`::view-transition-${n}(root)`,fill:'both',...o});
 /*BAR2*//* iPhone page scroll: no View Transition. While one runs Safari shows pictures of the page, cut off at its address bar, and the bar turns
    solid. Here the new screen itself fades in: it moves in from the side, or grows out of the Home tile. The half sun still travels. */
 let swEnd=null;
+/*MOT*/const SEEN={},solid=e=>{const c=getComputedStyle(e).backgroundColor,m=c.match(/[\d.]+/g)||[];return m.length===3||+m[3]>.9?c:''},midOf=p=>{for(const e of document.elementsFromPoint(3,innerHeight/2))if(p.contains(e)&&!e.closest('.mot-veil')){const c=solid(e);if(c)return c}return ''};
+const TINT={news:'#1C2036',slow:'#C9553A'},tint=id=>{const h=$(id)&&$(id).querySelector('.wld-hh,.wld-sky'),c=h&&(h.style.getPropertyValue('--hc')||h.style.getPropertyValue('--ws')).trim();/* the picture says its colour; Home's follows the time of day */return TINT[id]||c||SEEN[id]||bgOf(id)};
+/* a sheet of colour over what you see of a page. It lies in the page, not on the screen: a fixed one would turn Safari's bars solid */
+function veil(p,c,wide){const r=p.getBoundingClientRect(),b=p.clientTop,y=Math.max(0,-r.top-b)-(r.top+b>0?b:0),i=document.createElement('i');i.className='mot-veil';i.setAttribute('aria-hidden','true');i.style.cssText=`position:absolute;left:0;right:0;top:${y+(R.classList.contains('phn-doc')?0:p.scrollTop)}px;height:${Math.max(0,Math.min(innerHeight+120,Math.max(r.height-b-y,innerHeight-Math.max(0,r.top+b))))}px;z-index:2147483000;pointer-events:none`;i.appendChild(document.createElement('i')).style.cssText=`position:absolute;inset:0;background:${c};${wide?`box-shadow:0 0 0 90px ${c}`:''}`;p.appendChild(i);return i}
+const dest=(el,tile,step)=>{if(step)return now();if(tile&&tile.dataset.go)return tile.dataset.go;if(!el)return '';if(el.id==='t-home'||el.classList.contains('logo'))return 'ld';const d=el.dataset,t=el.getAttribute('aria-controls')||d.id||d.lbgo||d.fxto||d.to||(d.t?d.t==='t-home'?'ld':($(d.t)||el).getAttribute('aria-controls'):'');return t||''};
+/* the picture of the next page, fetched and unpacked while the old one leaves. Safari unpacks it only when it is drawn, so it came a moment after its page */
+let hot=null;const pic=id=>{const h=$(id)&&$(id).querySelector('.wld-hh'),k=h&&h.querySelector('i');if(!k||getComputedStyle(h).display==='none')return null;const m=/url\("?([^")]+)/.exec(getComputedStyle(k).backgroundImage),u=m?m[1]:new URL(`img/worlds/${h.dataset.w}-${innerWidth<600?'p':'w'}.webp`,location.href).href;if(hot&&hot.u===u)return hot.p;const i=new Image();i.src=u;return(hot={u,i,p:i.decode?i.decode().catch(()=>{}):Promise.resolve()}).p};
+addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.tabs button,.sp-row button');if(t)pic(dest(t))},{capture:true,passive:true});
+let dipTo='';
+/* the colour behind the page and Safari's bars change in the same step as the page. PHN read them a frame or two later: a cream flash on the iPhone */
+const bars=c=>{const b=window.happyBars;if(b)typeof c==='string'?b.hold(c):b.free()};
 function swap(run,opt){
- if(swEnd)swEnd();
+ if(dipTo&&opt&&opt.to===dipTo&&!opt.step)return;const quick=!!dipTo;if(swEnd)swEnd();
+ {const to=opt&&!opt.dip&&!quick&&opt.to,p=to&&$(now()),n=to&&$(to),c=p&&n&&(to==='ld'||n.getAttribute('role')==='tabpanel')&&(opt.tile&&opt.tile.matches('.m4-p')&&solid(opt.tile)||opt.c||tint(to));
+  if(c){const i=veil(p,c),w=i.firstChild,q=!RM.matches&&opt.tile&&opt.tile.getBoundingClientRect(),r=i.getBoundingClientRect(),D=q?240:110;let ok=0,tm=0;dipTo=to;R.classList.add('mot-dip');bars(c);
+   w.animate(q?[{clipPath:`inset(${Math.max(0,q.top-r.top)}px ${Math.max(0,r.right-q.right)}px ${Math.max(0,r.bottom-q.bottom)}px ${Math.max(0,q.left-r.left)}px round 22px)`,opacity:0},{opacity:1,offset:.16},{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1}]:[{opacity:0},{opacity:1}],{duration:D,easing:q?'cubic-bezier(.32,.72,0,1)':'cubic-bezier(.3,0,.7,1)',fill:'forwards'});
+   const go=()=>{if(ok)return;ok=1;clearTimeout(tm);dipTo='';swEnd=null;R.classList.remove('mot-dip');i.remove();swap(run,{...opt,dip:c})};const P=pic(to);let rd=!P,due=0;if(P)P.then(()=>{rd=1;if(due)go()});tm=setTimeout(()=>{if(rd)return go();due=1;tm=setTimeout(go,130)},D);/* another tap before the page has changed: the last one counts */swEnd=()=>{ok=1;clearTimeout(tm);dipTo='';swEnd=null;R.classList.remove('mot-dip');i.remove()};return}}
  const a=now(),tile=opt&&opt.tile,step=opt&&opt.step,tr=tile&&tile.getBoundingClientRect(),A=[];let live=true,tm=0,n=0;
  sunTo();const x0=sun.offsetLeft,y0=sun.offsetTop;
- const end=swEnd=()=>{if(!live)return;live=false;clearTimeout(tm);A.forEach(m=>m.cancel());swEnd=null;R.classList.remove('fel-vt','fel-w')};
+ /*MOT*/const hid=R.classList.contains('phn-sp-hide');if(hid||opt&&opt.dip)R.classList.add('mot-hd');const end=swEnd=()=>{if(!live)return;live=false;clearTimeout(tm);A.forEach(m=>m.cancel());swEnd=null;R.classList.remove('fel-vt','fel-w','mot-hd')};
  const play=()=>{if(!live)return;const b=now();
   /* a Home tile opens the Feed for a moment before its own screen: wait for that one, unseen */
   const to=tile&&tile.dataset.go,late=!step&&(b===a||to&&b!==to&&$(to)&&$(to).getAttribute('role')==='tabpanel');
@@ -11641,19 +11661,22 @@ function swap(run,opt){
   R.classList.remove('fel-w');if(!step&&b===a){end();return}
   let q=tr;if(!step&&!tile&&b==='ld'&&from&&from.to===a){const t=document.querySelector(`#ldGrid [data-go="${from.go}"]`),r=t&&t.getBoundingClientRect();if(r&&r.width&&r.bottom>60&&r.top<innerHeight-20)q=r}
   if(!step)from=tile&&b!=='ld'?{to:b,go:tile.dataset.go}:null;
-  requestSync();sunTo();
+  requestSync();/*MOT*/if(hid){R.classList.remove('phn-sp-hide','phn-bar-min');void sun.offsetWidth;document.querySelectorAll('.top,.sp-row').forEach(e=>A.push(e.animate([{opacity:.35},{opacity:getComputedStyle(e).opacity}],{duration:220,easing:'ease-out'})))}sunTo();
   const p=$(b),o={duration:step==='soft'?200:q?320:280,easing:'cubic-bezier(.22,1,.36,1)'};if(!p){end();return}
-  A.push(p.animate([{opacity:0},{opacity:1}],{...o,easing:'ease-out',duration:step==='soft'?200:220}));
+  /*MOT*/{const d=opt&&opt.dip,c=d||(tile&&tile.matches('.m4-p')?solid(tile):midOf(p)),oo={easing:'ease-out',duration:d?250:220};if(!step){const m=midOf(p);if(m)SEEN[b]=m}
+   if(c&&!step){bars(c);/* the bars get the page's own colour while it clears up */const ft=setTimeout(bars,160);A.push({cancel(){clearTimeout(ft);bars()}})}
+   if(c){const i=veil(p,c,1),m=i.firstChild.animate([{opacity:d?1:.65},{opacity:0}],{...oo,fill:'forwards'});/* it goes at once with end(), it never waits for the browser to say so: a busy phone says it late */i.firstChild.style.opacity=0;A.push({cancel(){i.remove();m.cancel()}})}
+   else A.push(p.animate([{opacity:.35},{opacity:1}],oo))}
   /* a moved box takes its fixed parts with it: those screens only fade */
-  if(step!=='soft'&&!p.querySelector('.ffnav')){
+  if(step!=='soft'&&/*MOT*/!RM.matches&&p.offsetHeight<innerHeight*8/* the Feed is 33 screens long: moving it is one giant layer for the phone, so it only fades */&&!p.querySelector('.ffnav')){
    if(q){const r=p.getBoundingClientRect();A.push(p.animate([{transformOrigin:`${q.left+q.width/2-r.left}px ${q.top+q.height/2-r.top}px`,transform:`scale(${tile?.93:1.05})`},{transformOrigin:`${q.left+q.width/2-r.left}px ${q.top+q.height/2-r.top}px`,transform:'none'}],o))}
    else A.push(p.animate([{transform:`translateX(${(step||Math.sign(ORDER.indexOf(b)-ORDER.indexOf(a)))*18}px)`},{transform:'none'}],o))}
-  const dx=x0-sun.offsetLeft,dy=y0-sun.offsetTop;if(dx||dy)A.push(sun.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'}));
+  const dx=x0-sun.offsetLeft,dy=y0-sun.offsetTop;if((dx||dy)&&/*MOT*/!RM.matches)A.push(sun.animate([{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'}));
   tm=setTimeout(end,440)};
  R.classList.add('fel-vt');replay=true;try{run()}catch(e){end();throw e}finally{replay=false}
  queueMicrotask(play)} /* after the page has switched, before the next picture is drawn */
 function change(run,opt){
- if(R.classList.contains('phn-doc'))return swap(run,opt);
+ /*MOT*/if(opt&&opt.step&&!opt.to)opt.to=now();if(R.classList.contains('phn-doc')||RM.matches)return swap(run,opt);
  if(vt){try{vt.skipTransition()}catch(e){}}
  const a=now(),tile=opt&&opt.tile,tr=tile&&tile.getBoundingClientRect();let mode='',back=null;const step=opt&&opt.step;
  sunTo();R.classList.add('fel-vt');if(step==='soft')R.classList.add('fel-soft');if(tile){R.classList.add('fel-tile');mode='in'}
@@ -11666,7 +11689,7 @@ function change(run,opt){
    from=tile&&b!=='ld'?{to:b,go:tile.dataset.go}:null;
    requestSync();sunTo();res()};
   /* ready as soon as the new screen is up and has not changed again for one check */
-  const wait=()=>{const b=now(),el=performance.now()-t0;same=b===last?same+1:0;last=b;const ok=step?el>=16:tile?b!=='ld':b!==a;if((ok&&same>=1)||el>(ok?160:120))end();else setTimeout(wait,8)};
+  const wait=()=>{const b=now(),el=performance.now()-t0;same=b===last?same+1:0;last=b;/*MOT*/const to=tile&&tile.dataset.go,ok=step?el>=16:to&&$(to)&&$(to).getAttribute('role')==='tabpanel'?b===to:tile?b!=='ld':b!==a;if((ok&&same>=1)||el>(ok?160:120))end();else setTimeout(wait,8)};
   setTimeout(wait,0)}));
  me.ready.then(()=>{
   if(mode==='in'){pseudo('old',[{opacity:1},{opacity:1}],{duration:380});pseudo('new',[{clipPath:clip(tr,22),opacity:0},{opacity:1,offset:.22},{clipPath:clip({top:0,left:0,right:innerWidth,bottom:innerHeight},0),opacity:1}],{duration:380,easing:'cubic-bezier(.32,.72,0,1)'})}
@@ -11677,14 +11700,14 @@ function change(run,opt){
 /* section row + marker are normally redrawn a frame later; draw them inside the change so they move with it */
 function requestSync(){const s=window.happySpacesSync;if(s)try{s()}catch(e){}}
 addEventListener('click',e=>{
- if(replay||!e.isTrusted||!document.startViewTransition||RM.matches)return;
- const q=s=>e.target.closest?e.target.closest(s):null,t=q(TILE),st=t?null:q(STEP)||q(SOFT),el=t||st||q(NAV);if(!el||el.disabled)return;
+ if(replay||!e.isTrusted||!document.startViewTransition||RM.matches&&/*MOT*/!window.happyMove)return;
+ const q=s=>e.target.closest?e.target.closest(s):null,t=q(TILE),st=t?null:q(STEP)||/*MOT*/low()&&q('#movies .tm')||q(SOFT),el=t||st||q(NAV);if(!el||el.disabled)return;/*MOT*/if(st&&st.matches(SOFT)&&window.happyMove)return;
  if(!t&&!st){if(el.id==='t-home'||el.classList.contains('logo')){if(R.classList.contains('ld-open'))return}
-  else if(!R.classList.contains('ld-open')&&(el.getAttribute('aria-selected')==='true'||el.getAttribute('aria-current')==='true'))return;
+  else if(!R.classList.contains('ld-open')&&(el.getAttribute('aria-selected')==='true'||el.getAttribute('aria-current')==='true')&&/*MOT*/!(window.happyMove&&el.closest('.tabs')&&$(dest(el))&&dest(el)!==now()))return;
   if(R.classList.contains('phn-bar-min')&&el.closest('.tabs'))return;
   if(R.classList.contains('fl-open'))return}
  e.preventDefault();e.stopImmediatePropagation();
- try{const g=st&&!st.matches(SOFT)?st:el,x=st&&st.matches('#tntCard')?e.target:g;change(()=>x.click?x.click():x.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})),{tile:t,step:st?(st.matches(SOFT)?'soft':st.matches('.m2-back,#hbBack,#hbChange,#hbKeep')?-1:1):0})}catch(err){R.classList.remove('fel-vt','fel-tile','fel-soft');replay=true;el.click();replay=false}
+ try{const g=st&&!st.matches(SOFT)?st:el,x=st&&st.matches('#tntCard')?e.target:g;change(()=>x.click&&/*MOT*/!(x.closest('.tabs')&&x.getAttribute('aria-selected')==='true')/* the open space's own word presses itself once more; a scripted click() may not do that, an event may */?x.click():x.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})),{tile:t||/*MOT*/el.closest('.hnv-pick'),to:dest(el,t,st),c:st&&st.matches('#movies .tm')?midOf($('movies')):'',step:st?(st.matches(SOFT)?'soft':st.matches('/*MOT*/#simple [data-home],#simple .m3-links [data-back],.m2-back,#hbBack,#hbChange,#hbKeep')?-1:1):0})}catch(err){R.classList.remove('fel-vt','fel-tile','fel-soft');replay=true;el.click();replay=false}
 },true);
 
 /* a second tap while a screen is still changing: the browser reports it on the whole page, so find the button under the finger and go there */
@@ -11698,7 +11721,7 @@ addEventListener('pointerup',e=>{if(!vt||e.target!==R||!dn||Math.hypot(e.clientX
  me.finished.catch(()=>{}).then(()=>setTimeout(after,0))},{passive:true,capture:true});
 
 /* ================= 4 Trailer out of its poster ================= */
-{const d=$('wPl');if(d)new MutationObserver(()=>{if(!d.open||RM.matches)return;const f=$('wPlF')||d;f.style.background=lastPic?`#000 url("${lastPic}") center/cover`:'';const q=f.getBoundingClientRect(),r=lastRect;if(!r||!q.width)return d.animate([{opacity:0},{opacity:1}],{duration:200});
+/*MOT*/for(const [wa,wb] of [['wPl','wPlF'],['osPl','osPlF']]){const d=$(wa);if(d)new MutationObserver(()=>{if(!d.open||RM.matches)return;const f=$(wb)||d;f.style.background=lastPic?`#000 url("${lastPic}") center/cover`:'';const q=f.getBoundingClientRect(),r=lastRect;if(!r||!q.width)return d.animate([{opacity:0},{opacity:1}],{duration:200});
  f.animate([{transform:`translate(${r.left+r.width/2-q.left-q.width/2}px,${r.top+r.height/2-q.top-q.height/2}px) scale(${r.width/q.width},${r.height/q.height})`,borderRadius:'14px',opacity:.2},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.32,.72,0,1)'})}).observe(d,{attributes:true,attributeFilter:['open']})}
 /* music sheet: a real close button; "Sound off" used to sit where people reach to close */
 {const s=$('sndSheet');if(s){const add=()=>{const h=s.querySelector('.hd');if(!h||h.querySelector('.fel-x'))return;const b=document.createElement('button');b.type='button';b.className='fel-x';b.setAttribute('aria-label','Close');b.textContent='\u00d7';b.addEventListener('click',e=>{e.stopPropagation();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))});h.appendChild(b)};
@@ -11707,7 +11730,7 @@ addEventListener('pointerup',e=>{if(!vt||e.target!==R||!dn||Math.hypot(e.clientX
 {const seen=el=>{if(RM.matches||R.classList.contains('fel-vt')||el.matches('[role=tabpanel],[role=dialog],dialog,.hb-step,.hb-main,.hb-setup,#m2Ans,.snd-sheet,.toast,.sp-row,.phn-next,.hnv-top')||!el.closest('[role=tabpanel],#ld'))return;const h=el.offsetHeight;if(h<30||h>innerHeight*3)return;
   el.animate([{opacity:0,clipPath:'inset(0 0 100% 0)',translate:'0 -6px'},{opacity:1,clipPath:'inset(0 0 0 0)',translate:'0 0'}],{duration:260,easing:OUT})};
  new MutationObserver(ms=>{for(const m of ms)if(m.oldValue!==null&&!m.target.hidden)seen(m.target)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true})}
-window.happyFeel={change};
+window.happyFeel={change/*MOT*/,tint,pic};
 })();
 </script>
 <!-- FEL END -->
@@ -13200,7 +13223,7 @@ async function welcome(S,neu){drop();drop=()=>{};const open=S.classList.contains
 /* signed in: your name, sign out */
 function me(S){S.classList.add('acc-big');S.innerHTML=`<h2>You and me</h2><p class="acc-s">Signed in as ${esc(A.mail()||'you')}</p><form class="acc-f" novalidate><label>What I call you<input type="text" name="nick" autocomplete="given-name" maxlength="24" value="${esc(nm())}"></label><button class="acc-go" type="submit">Save</button></form><p class="acc-m" role="alert" style="margin-top:10px"></p><div class="acc-lk"><button type="button" data-x="pw">Password</button><button type="button" data-x="out">Sign out</button></div><div class="acc-lk acc-del"><button type="button" data-x="del">Delete my account</button></div>`;S.scrollTop=0;
  S.querySelector('form').onsubmit=e=>{e.preventDefault();LS.set(NAME,e.target.nick.value.trim().slice(0,24));hello();sync();happyEmber.closeSheet();tell(nm()?'Hi, '+nm()+'!':'Saved.')};
- S.querySelector('[data-x=pw]').onclick=()=>{happyEmber.closeSheet();setTimeout(()=>K.open(),380)};
+ S.querySelector('[data-x=pw]').onclick=()=>{/*MOT*/const o=()=>K.open();window.happyMove&&happyMove.ember?happyMove.ember(o):(happyEmber.closeSheet(),setTimeout(o,380))};
  S.querySelector('[data-x=del]').onclick=()=>wipe(S);
  const o=S.querySelector('[data-x=out]');o.onclick=()=>{o.disabled=true;A.out().then(()=>{happyEmber.closeSheet();tell('See you soon. Your things are safe.')}).catch(e=>{o.disabled=false;S.querySelector('.acc-m').textContent=A.err(e)})}}
 
@@ -13799,5 +13822,282 @@ html body .ln-sm button{display:block;margin:12px 0 0!important}
 html body .ln-not{margin:6px 0 0}
 </style>
 <!-- BTN END -->
+<!-- MOT START: how things move (23 Dec 2026, Manu: it jumps from one box to another). One pop-up that changes, not one that closes and another that opens. Source: happy-web/extras/motion/ -->
+<style id="motCss">
+/* the three tabs share one panel: same place, same size, same paper, same cross */
+#fruArc .kep-pan,#detFut .kep-pan,.kep-sh:has(#kepH) .kep-pan{background:#F4EEE3;height:88vh;height:88dvh;display:flex;flex-direction:column}
+.kep-sh:has(#kepH) .kep-pan>*,#fruArc .kep-pan>*,#detFut .kep-pan>*{flex:none}
+#fruArcB,#detFutB{flex:1 0 auto!important;display:flex;flex-direction:column}
+#fruArcB>.fru-arc-ft,#detFutB>.fru-arc-ft{margin-top:auto}
+#detFutB{margin-top:14px}
+.kep-sh:has(#kepH) .kep-acc{background:#FFFCF6}
+.kep-sh:has(#kepH) .kep-hd .kep-x{position:absolute;right:20px;top:24px}
+.kep-sh:has(#kepH) .kep-x,#fruArc .kep-x,#detFut .kep-x{background:#E9E1D3}
+.kep-sh .fru-seg{background:#E6DDCD;margin-bottom:4px;flex:none}
+.kep-sh .fru-seg-k{margin-bottom:14px}
+@media(min-width:821px){.kep-pan>.grab{visibility:hidden}}
+@media(min-width:821px){
+ #fruArc .kep-pan,#detFut .kep-pan,.kep-sh:has(#kepH) .kep-pan{width:min(860px,92vw);height:min(720px,86vh);max-height:none;padding:24px 36px 0}
+ .kep-sh:has(#kepH) .kep-pan{padding-bottom:28px}
+ #fruArcB.fru-has-a{display:grid;grid-template-columns:220px 1fr;grid-template-rows:1fr auto;gap:0 36px}
+ .kep-sh:has(#kepH) .kep-pan>*{align-self:stretch}
+ .kep-sh:has(#kepH) .fru-seg{align-self:flex-start}
+}
+/* the copy of the old panel, only while it changes */
+.mot-g.mot-g.mot-g{pointer-events:none!important;visibility:visible!important;opacity:1}
+.mot-g,.mot-g *,.mot-now,.mot-now *{transition:none!important}
+.mot-g *{animation:none!important}
+/* the old screen stays until the next one stands: no other page in between */
+#lnPl{opacity:0;transform:scale(.96);transition:opacity .26s ease-out,transform .3s cubic-bezier(.32,.72,0,1),display .26s allow-discrete,overlay .26s allow-discrete}#lnPl[open]{opacity:1;transform:none}#lnPl::backdrop{opacity:0;transition:opacity .26s ease-out,display .26s allow-discrete,overlay .26s allow-discrete}#lnPl[open]::backdrop{opacity:1}
+@starting-style{#lnPl[open]{opacity:0;transform:scale(.96)}#lnPl[open]::backdrop{opacity:0}}
+@media(prefers-reduced-motion:reduce){#lnPl{transform:none}}
+.mot-cv.mot-cv.mot-cv{visibility:visible!important;opacity:1;pointer-events:none!important;transition:none!important}
+.mot-off,.mot-off .kep-pan.kep-pan,.mot-off .dim{transition:none!important}
+.emb-scr.mot-cv{background:radial-gradient(120% 70% at 50% 100%,rgba(40,20,8,.55),rgba(12,8,6,.72))!important;-webkit-backdrop-filter:blur(10px) saturate(.8);backdrop-filter:blur(10px) saturate(.8)}
+html.phn-doc .emb-scr.mot-cv{background:linear-gradient(#140D09,transparent 72px),linear-gradient(0deg,#140D09,transparent 44px),radial-gradient(120% 70% at 50% 100%,rgba(40,20,8,.55),rgba(12,8,6,.72))!important}
+.emb-sh.mot-cv .gr-br u{animation:grB 10.9s ease-in-out infinite}.emb-sh.mot-cv .gr-br u+u{animation-delay:.2s}/* it goes on while her page waits: stopping it makes Safari paint the cards next to it again */
+.fnd.mot-cv .kep-pan.kep-pan{opacity:1!important;clip-path:none!important;transition:none!important}
+.mot-fl.mot-fl.mot-fl .kep-pan,.mot-fl.mot-fl.mot-fl .kep-pan *{visibility:hidden!important}/* under the full colour the house has nothing to do: 180 layers less while the page comes */
+.mot-n{transition:none!important}
+.mot-gl{overflow:hidden!important}
+.mot-pl{position:fixed;pointer-events:none;box-shadow:0 -20px 60px -30px rgba(0,0,0,.45)}
+/* a topic in Make it simple: its colour runs on under the menu (there was a cream strip, with dark menu words half on blue) */
+#simple.story.story .m3-s1.m3-s1.m3-s1{background-color:var(--c)!important}
+html.phn-doc #simple.story #m2Ans::before{content:"";position:absolute;left:0;right:0;top:-78px;height:79px;background:var(--c);pointer-events:none}
+html.mot-hd.mot-hd.mot-hd.mot-hd :is(.top,.top *,.hnv-lab,.sclk),html.mot-hd #spRow#spRow#spRow,html.mot-hd #spRow#spRow#spRow *{transition:none!important}
+#osPl::backdrop{transition:opacity .24s,display .24s allow-discrete,overlay .24s allow-discrete}#osPl:not([open])::backdrop{opacity:0}@starting-style{#osPl[open]::backdrop{opacity:0}}
+@media(prefers-reduced-motion:reduce){#osPl::backdrop{transition:none}}
+/* Fix your feed: the words of a tapped card change with its colour (they were dark on dark for a moment); the picked weather can be read (it was cream on white) */
+#feedfix#feedfix :is(.post,.mc){transition:transform .3s cubic-bezier(.32,.72,0,1),background-color .3s cubic-bezier(.32,.72,0,1),box-shadow .3s cubic-bezier(.32,.72,0,1),color .3s cubic-bezier(.32,.72,0,1)}
+#feedfix#feedfix #ffWeek button[aria-pressed=true]{color:#18181B}
+/* the sheet of Habits: the page behind darkens softly, and the sheet leaves the way it came */
+#hbSheet{transition:opacity .26s cubic-bezier(.32,.72,0,1),display .26s allow-discrete}#hbSheet .h4-bx{transition:translate .26s cubic-bezier(.32,.72,0,1)}
+#hbSheet[hidden]{opacity:0;pointer-events:none}#hbSheet[hidden] .h4-bx{translate:0 40px}@starting-style{#hbSheet:not([hidden]){opacity:0}}
+html.fel-vt #hbSheet,html.fel-vt #hbSheet .h4-bx{transition:none}@media(prefers-reduced-motion:reduce){#hbSheet .h4-bx{transition:none}}
+/* the three picks fly in from the right: they made the whole page wider for a moment, so the menu jumped */
+html.phn-doc #movies#movies.phn-act{overflow-x:clip!important}
+</style>
+<script id="motJs">
+(()=>{
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* three speeds and one curve for the whole app: small 140, panel 300, page 420 */
+/* the curve of iPhone sheets: it starts a little softer, so a big part is seen to move, it does not jump. far(): what travels far gets the page's time */
+const S=140,M=300,L=420,C=260,OUT='cubic-bezier(.32,.72,0,1)',far=d=>Math.abs(d)>150?L:M;
+const OPEN='.kep-sh.on,.fru-sh.on,.fru-ly.on,.futv.on,.futv.fut-on';
+const pan=r=>r.querySelector(':scope>.kep-pan,:scope>.futv-in,:scope>.pcv-in');
+let tap=null,held=null,runs=0;
+/* remember what was pressed, and where it was: things open from there */
+addEventListener('click',e=>{if(!e.isTrusted&&!window.__motTest)return;const t=e.target.closest&&e.target.closest('button,[role=button],a');if(t)tap={el:t,r:t.getBoundingClientRect(),at:performance.now()}},true);
+function copy(root,mark){
+ const c=root.cloneNode(true);c.classList.remove('on');c.classList.add('mot-g');['role','aria-modal','aria-labelledby','aria-label'].forEach(a=>c.removeAttribute(a));c.setAttribute('aria-hidden','true');c.inert=true;
+ const a=[root,...root.querySelectorAll('*')],b=[c,...c.querySelectorAll('*')];
+ const cv=[],sc=[];a.forEach((x,i)=>{if(x.scrollTop||x.scrollLeft)sc.push([b[i],x.scrollTop,x.scrollLeft]);if(x.tagName==='TEXTAREA'||x.tagName==='INPUT'&&x.type!=='file')b[i].value=x.value;if(x.tagName==='CANVAS')cv.push([x,b[i]]);if(x.tagName==='VIDEO'||x.tagName==='AUDIO'){b[i].removeAttribute('autoplay');b[i].muted=true}});
+ const p=pan(c);if(p){const d=c.querySelector(':scope>.dim');if(d)d.style.setProperty('opacity','1','important');p.style.setProperty('opacity','1','important');p.style.setProperty('transform',p.matches('.kep-pan')&&matchMedia('(min-width:821px)').matches?'translate(-50%,-50%)':'none','important')}
+ if(mark){const k=a.indexOf(mark);c._m=k<0?null:b[k]}
+ document.body.appendChild(c);sc.forEach(([e,t,l])=>{e.scrollTop=t;e.scrollLeft=l});cv.forEach(([x,y])=>{try{y.getContext('2d').drawImage(x,0,0)}catch(e){}});
+ return c}
+function drop(){if(!held)return;const h=held;held=null;clearTimeout(h.t);cancelAnimationFrame(h.f);h.A.forEach(a=>a.cancel());h.X.forEach(f=>f());h.g.remove()}
+/* the pressed tab: its black pill glides there at once */
+function pill(h,to){const seg=h.g.querySelector('.fru-seg');if(!seg)return;const a=seg.querySelector('[aria-selected=true]'),b=[...seg.children].find(x=>x.dataset.tab===to);if(!a||!b)return;
+ seg.style.position='relative';const q=a.offsetLeft,w=a.offsetWidth,i=document.createElement('i');i.style.cssText=`position:absolute;left:0;top:${a.offsetTop}px;height:${a.offsetHeight}px;width:${w}px;border-radius:99px;background:#18181B;z-index:0;transform:translateX(${q}px)`;
+ [...seg.children].forEach(x=>{x.style.position='relative';x.style.zIndex=1});seg.appendChild(i);a.style.background='none';
+ h.A.push(i.animate([{transform:`translateX(${q}px)`,width:w+'px'},{transform:`translateX(${b.offsetLeft}px)`,width:b.offsetWidth+'px'}],{duration:M,easing:OUT,fill:'forwards'}),
+  a.animate([{color:'#FFFCF6'},{color:'#6b665e'}],{duration:S,fill:'forwards'}),b.animate([{color:'#6b665e'},{color:'#FFFCF6'}],{duration:S,delay:40,fill:'both'}))}
+/* call right after a pop-up was closed, before the next one opens */
+function hold(root){
+ if(!root||document.hidden)return null;const fresh=tap&&performance.now()-tap.at<400&&root.contains(tap.el)?tap:null;
+ drop();const card=fresh&&(fresh.el.querySelector('.det-e')||fresh.el.closest('.fru-mini')),h=held={root,card,src:card&&card.getBoundingClientRect(),g:copy(root,card),A:[],X:[],tap:fresh,seg:null};
+ h.seg=root.querySelector('.fru-seg');h.tab=fresh&&fresh.el.closest('.fru-seg')?fresh.el.dataset.tab:'';
+ root.classList.add('mot-now');h.X.push(()=>root.classList.remove('mot-now'));
+ if(h.tab&&!RM()){const T=[...h.seg.children],d=h.dir=Math.sign(T.indexOf(fresh.el)-T.findIndex(x=>x.getAttribute('aria-selected')==='true'));pill(h,h.tab);
+  /* it goes back, but stays there until the next one stands (see to): on a slow phone the box would be empty for a moment */rest(pan(h.g)).forEach(x=>h.A.push(x.animate([{opacity:1,transform:'none'},{opacity:.3,transform:`translateX(${-d*10}px)`}],{duration:S,easing:'ease-out',fill:'forwards'})))}
+ /* the second tap of a double tap would hit the page behind (it picked a habit there) or the dimmed edge of the new one. A tab waits only until the next panel stands, so tab after tab stays quick */
+ if(fresh){const s=document.createElement('i');s.className='mot-sh';s.style.cssText='position:fixed;inset:0;z-index:2147483647';document.body.appendChild(s);if(h.tab){h.sh=()=>s.remove();h.X.push(h.sh)}else setTimeout(()=>s.remove(),420)}
+ h.t=setTimeout(()=>held===h&&leave(h),1500);return h}
+const rest=p=>p?[...p.children].filter(x=>!x.matches('.grab,.fru-seg,.kep-x')).flatMap(x=>x.matches('.kep-hd')?[...x.children].filter(y=>!y.matches('.kep-x')):[x]):[];
+/* the cross hangs on the panel itself: it only fades, so that it never leaves its corner */
+const come=(A,p,x0,y0)=>{const seg=p.querySelector(':scope>.fru-seg'),o={duration:M-40,delay:70,easing:OUT,fill:'backwards'};[seg,...rest(p)].filter(Boolean).forEach(x=>A.push(x.animate([{opacity:0,transform:`translate(${x0}px,${y0}px)`},{opacity:1,transform:'none'}],o)));p.querySelectorAll(':scope>.kep-x,:scope>.kep-hd>.kep-x').forEach(x=>A.push(x.animate([{opacity:0},{opacity:1}],o)))};
+/* nothing came: the old panel leaves the normal way */
+function leave(h){const p=pan(h.g);const e=p?p.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}):h.g.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});h.A.push(e);const g=()=>held===h&&drop();e.onfinish=g;setTimeout(g,600)}
+/* call when the next one was asked to open: wait until it stands, then glide over */
+function land(h){let n=0;const look=()=>{if(held!==h)return;const r=[...document.querySelectorAll(OPEN)].filter(x=>x!==h.g).pop();if(r){to(h,r);return}if(n++<40)h.f=requestAnimationFrame(look);else leave(h)};look()}
+function to(h,r){
+ if(h.sh)h.sh();
+ if(RM()){/* less motion: the new one only fades in over the old one */r.classList.add('mot-now');h.X.push(()=>r.classList.remove('mot-now'));h.g.style.zIndex=(+getComputedStyle(r).zIndex||70)-1;h.A.push(r.animate([{opacity:0},{opacity:1}],{duration:S,easing:'ease-out'}));clearTimeout(h.t);h.t=setTimeout(()=>held===h&&drop(),S+20);return}
+ const b=pan(r),a=pan(h.g);r.classList.add('mot-now');h.X.push(()=>{r.classList.remove('mot-now')});h.r=r;
+ const gone=new MutationObserver(()=>{if(!r.classList.contains('on')&&held===h)drop()});gone.observe(r,{attributes:true,attributeFilter:['class']});h.X.push(()=>gone.disconnect());
+ const end=ms=>{clearTimeout(h.t);h.t=setTimeout(()=>held===h&&drop(),ms+30)};
+ if(!a||!b){/* to or from a whole screen: it comes over the old one, the page behind never shows */
+  h.g.style.zIndex=(+getComputedStyle(r).zIndex||70)-1;if(!b)h.X.push(()=>{});
+  if(h.src&&!b)grow(h,r);else h.A.push(r.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'}));end(L);return}
+ const A=a.getBoundingClientRect(),B=b.getBoundingClientRect(),same=Math.abs(A.left-B.left)+Math.abs(A.top-B.top)+Math.abs(A.width-B.width)+Math.abs(A.height-B.height)<3;
+ const cb=getComputedStyle(b),rad=cb.borderRadius,bgA=getComputedStyle(a).backgroundColor,bgB=cb.backgroundColor,gd=h.g.querySelector(':scope>.dim');if(gd)gd.style.setProperty('opacity','0','important');else h.g.style.background='none';
+ h.g.style.zIndex=(+getComputedStyle(r).zIndex||70)+1;a.style.background='none';a.style.boxShadow='none';a.style.overflow='hidden';
+ const back=!h.tab&&h.seg==null&&r.querySelector('.fru-seg'),d=h.tab?h.dir:back?-1:1,o={duration:M,easing:OUT};
+ if(!same){const [dx,dy]=morph(h,r,b,A,bgA,rad),oa=getComputedStyle(a).transform,ba=oa==='none'?'':oa;
+  a.style.removeProperty('transform');a.style.transform=ba||'none';h.A.push(a.animate([{transform:`translate(0px,0px) ${ba}`,clipPath:`inset(0 0px 0px 0 round ${rad})`},{transform:`translate(${-dx}px,${-dy}px) ${ba}`,clipPath:`inset(0 ${A.width-B.width}px ${A.height-B.height}px 0 round ${rad})`}],{...o,fill:'forwards'}))}
+ if(!h.tab)[...a.children].forEach(x=>h.A.push(x.animate([{opacity:1},{opacity:0}],{duration:110,easing:'ease-out',fill:'forwards'})));
+ else{rest(a).forEach(x=>{const c=getComputedStyle(x);h.A.push(x.animate([{opacity:c.opacity,transform:c.transform},{opacity:0,transform:`translateX(${-d*18}px)`}],{duration:120,easing:'ease-out',fill:'forwards'}))});const s=b.querySelector('.fru-seg');if(s){s.style.opacity=0;h.X.push(()=>{s.style.opacity=''})}}
+ if(h.tab)rest(b).forEach(x=>h.A.push(x.animate([{opacity:0,transform:`translateX(${d*18}px)`},{opacity:1,transform:'none'}],{duration:M-40,delay:70,easing:OUT,fill:'backwards'})));else come(h.A,b,d*18,0);
+ end(M+40)}
+/* one paper that changes its place, size and colour; the panel b is laid over it */
+function morph(h,r,b,A,bgA,ra){const B=b.getBoundingClientRect(),cb=getComputedStyle(b),rad=cb.borderRadius,bgB=cb.backgroundColor,o={duration:M,easing:OUT},pl=document.createElement('div');
+ pl.className='mot-pl';pl.style.cssText=`left:0;top:0;border-radius:${rad};background:${bgB}`;r.insertBefore(pl,b);h.X.push(()=>pl.remove());
+ const box=q=>({transform:`translate(${q.left}px,${q.top}px)`,width:q.width+'px',height:q.height+'px'});h.A.push(pl.animate([{...box(A),backgroundColor:bgA,borderRadius:ra},{...box(B),backgroundColor:bgB,borderRadius:rad}],{...o,fill:'forwards'}));
+ const T0=cb.transform,base=T0==='none'?'':T0,dx=A.left-B.left,dy=A.top-B.top;
+ b.style.background='none';b.style.boxShadow='none';h.X.push(()=>{b.style.background='';b.style.boxShadow=''});
+ h.A.push(b.animate([{transform:`translate(${dx}px,${dy}px) ${base}`,clipPath:`inset(0 ${B.width-A.width}px ${B.height-A.height}px 0 round ${ra})`},{transform:`translate(0px,0px) ${base}`,clipPath:`inset(0 0px 0px 0 round ${rad})`}],o));return[dx,dy]}
+/* a card or an envelope that was pressed opens into the whole screen: the screen grows out of it, the card flies to its place */
+function grow(h,r){const q=h.src,o={duration:L,easing:OUT};
+ h.A.push(r.animate([{clipPath:`inset(${q.top}px ${innerWidth-q.right}px ${innerHeight-q.bottom}px ${q.left}px round 10px)`},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],o));
+ const fly=()=>{const e=[...r.querySelectorAll('.fru-sl .fru-note,.det-e,.fru-pp-n')].find(x=>{const b=x.getBoundingClientRect();return b.width&&b.left>-5&&b.right<innerWidth+5});if(!e)return;
+  const z=e.getBoundingClientRect(),cs=getComputedStyle(e).transform,b=cs==='none'?'':cs,k=q.width/z.width;if(h.g._m)h.g._m.style.visibility='hidden';
+  h.A.push(e.animate([{transform:`translate(${q.left+q.width/2-z.left-z.width/2}px,${q.top+q.height/2-z.top-z.height/2}px) scale(${k}) ${b}`},{transform:`translate(0px,0px) scale(1) ${b}`}],o))};fly()}
+function swap(box,fn,d=1){if(!box||RM()||!box.isConnected){fn();return}
+ const P=box.offsetParent||box.parentNode,c=box.cloneNode(true),b=box.getBoundingClientRect(),p=P.getBoundingClientRect();c.removeAttribute('id');c.inert=true;c.setAttribute('aria-hidden','true');
+ c.style.cssText+=`;position:absolute;margin:0;left:${b.left-p.left+P.scrollLeft}px;top:${b.top-p.top+P.scrollTop}px;width:${b.width}px;height:${b.height}px;pointer-events:none;z-index:1`;
+ const at=box.parentNode,sel=[...at.children].indexOf(box),cls=box.className;fn();const n=box.isConnected?box:at.isConnected&&at.children[sel]||document.querySelector('.kep-sh.on .'+(cls.split(' ')[0]||'x'));if(!n){return}
+ n.parentNode.appendChild(c);c.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-d*18}px)`}],{duration:S,easing:'ease-out',fill:'forwards'}).onfinish=()=>c.remove();setTimeout(()=>c.remove(),600);
+ n.animate([{opacity:0,transform:`translateX(${d*18}px)`},{opacity:1,transform:'none'}],{duration:M-40,delay:70,easing:OUT,fill:'backwards'})}
+/* ---------- no detours: the screen you leave stays until the next one is there ---------- */
+let cov=null;const R=document.documentElement;
+const big=e=>{let n=null;for(let x=e;x&&x!==document.body&&x!==R;x=x.parentElement){if(getComputedStyle(x).position==='fixed'){const r=x.getBoundingClientRect();if(r.width>=innerWidth*.9&&r.height>=innerHeight*.8)n=x}}return n};
+/* a second quick tap must not fall through to the page behind */
+const guard=(X)=>{const g=document.createElement('i');g.className='mot-sh';g.style.cssText='position:fixed;inset:0;z-index:2147483647';document.body.appendChild(g);const t0=performance.now();X.push(()=>{const w=320-performance.now()+t0;w>0?setTimeout(()=>g.remove(),w):g.remove()})};
+const layers=()=>{const s=new Set();for(const y of [.5,.12,.88])for(const e of document.elementsFromPoint(innerWidth/2,innerHeight*y)){if(e.className==='mot-sh')continue;const f=big(e);if(f)s.add(f)}return s};
+const where=()=>R.classList.contains('ld-open')?'ld':([...document.querySelectorAll('[role=tabpanel]')].find(p=>!p.hidden&&!p.closest('#ld'))||{}).id||'';
+function bare(){if(!cov)return;const c=cov;cov=null;clearTimeout(c.t);cancelAnimationFrame(c.f);c.A.forEach(a=>a.cancel());c.X.forEach(f=>f());/* gone at once: it must not fade out over the new one */c.els.forEach(e=>{e.classList.add('mot-off');e.classList.remove('mot-cv')});if(c.els.length){void c.els[0].offsetWidth;c.els.forEach(e=>e.classList.remove('mot-off'))}}
+/* els: what stays on screen. shut(cb): closes it and calls cb when the browser's Back step is done. fn: opens the next one */
+function over(els,shut,fn,to){
+ bare();const young=els.find(e=>e&&e.id==='embSh'&&e.getAnimations().some(a=>a.playState!=='finished'&&(a.currentTime||0)<200));if(young){young.getAnimations({subtree:true}).forEach(a=>a.cancel());const y=els.filter(Boolean);y.forEach(e=>e.classList.add('mot-off'));setTimeout(()=>y.forEach(e=>e.classList.remove('mot-off')),700);els=[]}
+ els=els.filter(Boolean);const t=tap&&performance.now()-tap.at<700?tap:null,c=cov={els,A:[],X:[],q:t&&t.r,el:t&&t.el,was:layers(),at:where(),t0:performance.now()};
+ if(els.length)guard(c.X);
+ /* Find to a page: the room you walk into turns into the page's own colour, and the page clears up out of it. Without it Safari can lose the house for a moment while it draws it big */
+ const F=window.happyFeel,pg=to&&!RM()&&F&&F.tint&&els[0]&&document.getElementById(to);if(pg&&pg.getAttribute('role')==='tabpanel'){const i=document.createElement('i');i.className='mot-tn';i.style.cssText=`position:absolute;inset:0;z-index:2147483000;pointer-events:none;background:${F.tint(to)}`;els[0].appendChild(i);i.animate([{opacity:0},{opacity:1}],{duration:190,easing:'cubic-bezier(.3,0,.7,1)',fill:'forwards'}).onfinish=()=>{if(cov===c)els[0].classList.add('mot-fl')};c.X.push(()=>{i.remove();els[0].classList.remove('mot-fl')});c.tn=performance.now()+190;F.pic&&(c.pic=F.pic(to))&&c.pic.then(()=>{c.pic=0})}
+ const css=els.map(e=>[e,e.style.cssText,e.classList.contains('acc-big')]);
+ els.forEach(e=>e.classList.add('mot-cv'));const fresh=()=>c.up?null:[...layers()].filter(x=>!c.was.has(x)&&!els.includes(x)&&x.id!=='ld'&&x.getAttribute('role')!=='tabpanel').pop();
+ c.t=setTimeout(()=>{if(cov===c&&!c.on)bare()},900);shut(()=>{c.on=1;if(cov!==c)return fn();const r=fn();/* it stands already: at once, so it is never seen in full for one picture */if(els.length&&!c.page&&cov===c){const n=fresh();if(n){cancelAnimationFrame(c.f);stand(c,n)}}c.slow=!!(r&&r.then);Promise.resolve(r).catch(()=>{}).then(()=>{c.done=performance.now()})});
+ css.forEach(([e,s,b])=>{if(b){e.classList.add('acc-big');e.style.cssText=s;c.X.push(()=>{e.classList.remove('acc-big');e.style.bottom='';e.style.maxHeight=''})}});
+ const look=()=>{if(cov!==c||c.up)return;const now=performance.now();
+  if(!c.page){const n=fresh();if(n)return stand(c,n)}
+  const w=where();if(!c.lay&&(c.page?w===c.page:c.done&&w!==c.at)){if(++c.ok>2&&!(c.tn&&now<c.tn+(c.pic?130:0)))return uncover(c)}else c.ok=0;
+  if(c.done&&now-c.done>(c.page?900:c.slow?60:500)||now-c.t0>2600)return uncover(c);
+  c.f=requestAnimationFrame(look)};c.ok=0;c.f=requestAnimationFrame(look)}
+const later=(c,ms)=>{clearTimeout(c.t);c.t=setTimeout(()=>cov===c&&bare(),ms)};
+/* the next one is a page (or nothing came): the old screen dissolves over it */
+function uncover(c){const s=window.happySpacesSync;if(s)try{s()}catch(e){}const ms=RM()?140:240;c.els.forEach(e=>c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'})));later(c,ms)}
+/* the next one is a screen: it grows out of what was tapped, over the old one */
+function stand(c,n){c.up=1;const p=pan(n),z=+getComputedStyle(n).zIndex||0;if(c.el)home.set(n,c.el);
+ c.els.forEach(e=>{const y=+getComputedStyle(e).zIndex||0;if(y>=z){const o=e.style.zIndex;e.style.zIndex=z-1;c.X.push(()=>{e.style.zIndex=o})}});
+ const e0=c.els.find(e=>e.matches('.emh'));
+ if(p&&e0&&!RM()){/* Ember's page turns into the next panel: one box */const A=e0.getBoundingClientRect();n.classList.add('mot-now');c.X.push(()=>n.classList.remove('mot-now'));morph(c,n,p,A,'rgb(26,17,11)','34px');
+  e0.style.zIndex=z+1;c.X.push(()=>{e0.style.zIndex=''});c.A.push(e0.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-out',fill:'forwards'}));c.els.forEach(e=>e!==e0&&c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:M,easing:'ease-out',fill:'forwards'})));
+  come(c.A,p,0,10);later(c,M+40);return}
+ /* a card on a dimmed page: the card itself comes out of what was tapped */
+ if(p&&!p.matches('.kep-pan')&&c.q&&!RM()){const q=c.el.isConnected&&c.el.offsetWidth?c.el.getBoundingClientRect():c.q;n.classList.add('mot-now');c.X.push(()=>n.classList.remove('mot-now'));const b=p.getBoundingClientRect(),k=Math.max(.2,Math.min(1,q.width/b.width));
+  c.A.push(n.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'}),p.animate([{transform:`translate(${q.left+q.width/2-b.left-b.width/2}px,${q.top+q.height/2-b.top-b.height/2}px) scale(${k})`},{transform:'none'}],{duration:L,easing:OUT}));c.els.forEach(e=>c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'})));later(c,L+20);return}
+ if(p){c.els.forEach(e=>c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'})));later(c,220);return}
+ shrinks(n);n.classList.add('mot-n');c.X.push(()=>n.classList.remove('mot-n'));
+ if(RM()||!c.q){c.A.push(n.animate([{opacity:0},{opacity:1}],{duration:RM()?140:260,easing:'ease-out'}));later(c,RM()?160:280);return}
+ const q=c.el.isConnected&&c.el.getBoundingClientRect().width?c.el.getBoundingClientRect():c.q;document.querySelectorAll('.fel-glow').forEach(g=>g.animate([{opacity:getComputedStyle(g).opacity},{opacity:0}],{duration:80,fill:'forwards'}));c.A.push(n.animate([{opacity:0,clipPath:`inset(${Math.max(0,q.top)}px ${Math.max(0,innerWidth-q.right)}px ${Math.max(0,innerHeight-q.bottom)}px ${Math.max(0,q.left)}px round 22px)`},{opacity:1,offset:.22},{opacity:1,clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:L,easing:'cubic-bezier(.32,.72,0,1)'}));later(c,L+20)}
+/* closing: a screen that grew out of a card goes back into that card, if the card is still there */
+const home=new WeakMap(),watched=new WeakSet();
+function shrinks(n){if(watched.has(n))return;watched.add(n);const k=['on','jar-on'],is=()=>k.some(x=>n.classList.contains(x));let was=is();
+ new MutationObserver(()=>{const now=is();if(was&&!now&&!RM()&&!cov&&!held){const el=home.get(n);if(el&&el.isConnected&&el.checkVisibility({visibilityProperty:true})&&n.isConnected&&!n.hidden){const q=el.getBoundingClientRect();
+   if(q.width&&q.bottom>0&&q.top<innerHeight){const at=document.elementFromPoint(q.left+q.width/2,Math.max(1,Math.min(innerHeight-1,q.top+q.height/2)));if(at===null||n.contains(at)||el.contains(at)||at.contains(el))n.animate([{visibility:'visible',opacity:1,clipPath:'inset(0px 0px 0px 0px round 0px)'},{visibility:'visible',opacity:1,offset:.6},{visibility:'visible',opacity:0,clipPath:`inset(${Math.max(0,q.top)}px ${Math.max(0,innerWidth-q.right)}px ${Math.max(0,innerHeight-q.bottom)}px ${Math.max(0,q.left)}px round 22px)`}],{duration:M,easing:'cubic-bezier(.32,.72,0,1)',fill:'forwards'}).finished.then(a=>setTimeout(()=>a.cancel(),260)).catch(()=>{})}}}was=now}).observe(n,{attributes:true,attributeFilter:['class']})}
+/* inside a door that leads to a page: Home leaves at once, unseen */
+/* a door that leads to a page AND a screen on it (Find to a lesson): wait for the screen, the page under it is not shown */
+function layer(go){if(cov)cov.lay=1;go()}
+/* from a lesson to another page (Grow it in Habits, Not behind ...): it leaves into that page's colour, the lesson and the reader close under it, and the page clears up out of it. Learn itself is not shown in between */
+let thr=0;
+function through(id,c,run){const i=document.createElement('i'),Q=['lnS','rdR'].map(k=>document.getElementById(k)).filter(Boolean);thr=1;Q.forEach(e=>{e.animate=null});/* nobody sees them close: at once */i.className='mot-old mot-thr';i.style.setProperty('--bar',c);i.style.cssText+=`;position:fixed;inset:0;z-index:2147483000;background:${c}`;document.body.appendChild(i);i.animate([{opacity:0},{opacity:1}],{duration:150,easing:'cubic-bezier(.3,0,.7,1)',fill:'forwards'});let ok=0,t1=0;
+ const off=()=>{if(ok)return;ok=1;thr=0;Q.forEach(e=>{delete e.animate});clearTimeout(t);i.animate([{opacity:1},{opacity:0}],{duration:RM()?140:250,easing:'ease-out',fill:'forwards'});setTimeout(()=>i.remove(),260)},there=()=>id==='light'?R.classList.contains('fl-open'):where()===id&&!document.querySelector('#lnS.on')&&!R.classList.contains('rd-on')&&(id!=='simple'||performance.now()-t1>900||(a=>a&&!a.hidden)(document.getElementById('m2Ans'))/* "Paying the bills" itself, not the list before it */),t=setTimeout(off,3000);
+ setTimeout(()=>{t1=performance.now();run();let n=0;const look=()=>{if(ok)return;if(there()&&++n>2)return off();requestAnimationFrame(look)};look()},150)}
+{const TO={'small-habit':'habits',money:'simple',start:'slow','switch-off':'light'},G={habits:'habits',slow:'slow',light:'light'};let rp=0;
+ addEventListener('click',e=>{if(rp||!e.isTrusted||!e.target.closest)return;const b=e.target.closest('#lnS .ln-nx,#rdR .ln-help[data-go]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(thr)return;
+  const id=b.dataset.go?G[b.dataset.go]||'simple':TO[b.closest('#lnS').dataset.k]||'simple',F=window.happyFeel,w=id==='simple'&&document.querySelector('#m4Sh .m4-p[data-id=bills]');through(id,w?getComputedStyle(w).backgroundColor:id==='light'?'#141B33':F&&F.tint&&F.tint(id)||'#11131D',()=>{rp=1;try{b.click()}finally{rp=0}})},true)}
+function page(id,go){if(cov){cov.page=id;if(!R.classList.contains('fel-vt')){R.classList.add('fel-vt');cov.X.push(()=>R.classList.remove('fel-vt'))}}go()}
+/* the usual way back out of Ember's page */
+function ember(fn){const E=window.happyEmber,S=document.getElementById('embSh');if(!E||!S||!S.classList.contains('emb-on'))return fn();
+ over([document.getElementById('embScr'),S],cb=>{const w=history.state&&history.state.hx==='emb';let ok=0;const go=()=>{if(ok)return;ok=1;removeEventListener('popstate',pop);cb()},pop=()=>setTimeout(go,0);if(w)addEventListener('popstate',pop);E.closeSheet();setTimeout(go,w?500:0)},fn)}
+/* ---------- room is made: what is around a fold slides aside, a panel grows to its new size ---------- */
+const BOX='[role=tabpanel]:not(#ldGrid),.kep-pan,.futv-in,#jarAll,.jar-sh,#embSh,#ld',NOT='#habits'/* the plants, pots and light have their own movements (HB4): only its folds make room here */;
+const seen=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>-40&&r.top<innerHeight+40};
+/* a panel that changes its height: from the old height to the new one, for a moment also when the net answers later */
+function grower(p){let last=p.offsetHeight,vh=innerHeight,an=null;const ro=new ResizeObserver(()=>{if(an||held||cov)return;const h=p.offsetHeight;if(!h||innerHeight!==vh){last=h;vh=innerHeight;return}if(Math.abs(h-last)<3)return;
+  const cs=getComputedStyle(p),x=cs.boxSizing==='border-box'?0:['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((a,k)=>a+parseFloat(cs[k]),0),a=last;last=h;p.classList.add('mot-gl');
+  an=p.animate([{height:a-x+'px'},{height:h-x+'px'}],{duration:h>a?far(h-a):C,easing:OUT});an.onfinish=an.oncancel=()=>{an=null;p.classList.remove('mot-gl');last=p.offsetHeight}});ro.observe(p);setTimeout(()=>ro.disconnect(),2500)}
+const grown=new WeakMap();
+/* what is on screen before the tap */
+function snap(t,box){const L=[];let x=t;while(x&&x!==box&&x.parentElement){const P=x.parentElement;L.push({P,on:x,sib:new Map([...P.children].slice(0,120).map(c=>{const r=c.getBoundingClientRect(),o={r,h:c.offsetHeight};if(c===x)o.self=1;else if(r.height&&/^H[1-3]$/.test(c.tagName)&&r.bottom>0&&r.top<innerHeight){o.fs=getComputedStyle(c).fontSize;o.cl=c.cloneNode(true)}else if(r.height&&r.bottom>0&&r.top<innerHeight&&c.children.length&&c.children.length<13)o.k=[...c.children].map(k=>[k,k.getBoundingClientRect()]);return[c,o]}))});x=P}return L}
+function slide(L){let any=0;for(const l of L){if(!l.P.isConnected)continue;const kids=[...l.P.children],same=kids.filter(k=>l.sib.has(k)).length;if(!same)continue;
+  for(const k of kids){const o=l.sib.get(k),cs=getComputedStyle(k);if(cs.position==='fixed'||cs.display==='none'||!k.animate||k.className==='mot-veil')continue;const n=k.getBoundingClientRect();
+   if(!o||!o.self&&!o.h&&n.height){if(n.height>8&&seen(k)&&!k.getAnimations().length)k.animate([{opacity:0,translate:'0 -8px'},{opacity:1,translate:'0 0'}],{duration:M-60,delay:50,easing:OUT,fill:'backwards'});continue}
+   const g=k.offsetHeight-o.h;if(g>12&&cs.position!=='absolute'&&seen(k)&&!k.matches('.kep-pan,.futv-in')&&g<innerHeight*3){const d=Math.min(g,innerHeight),up=Math.abs(n.bottom-o.r.bottom)<4&&o.r.top-n.top>8;const e=g-d;/* longer than the screen: what is new still starts at the old edge */k.animate([{clipPath:up?`inset(${g}px -60px -60px -60px)`:`inset(-60px -60px ${g}px -60px)`},{clipPath:up?`inset(${e}px -60px -60px -60px)`:`inset(-60px -60px ${e}px -60px)`}],{duration:far(d),easing:OUT})}
+   if(o.self&&l!==L[0])continue;const dy=o.r.top-n.top;
+   /* a title that gets another size: the old one shrinks into the new one */
+   if(o.fs&&n.height){const f=parseFloat(cs.fontSize),z=parseFloat(o.fs)/f;if(Math.abs(z-1)>.06){const p=(k.offsetParent||document.body),b=p.getBoundingClientRect(),c=o.cl,dx=(o.r.left+o.r.width/2)-(n.left+n.width/2),d=(o.r.top+o.r.height/2)-(n.top+n.height/2);c.removeAttribute('id');c.inert=true;c.setAttribute('aria-hidden','true');c.classList.add('mot-old');
+     c.style.cssText+=`;position:absolute!important;margin:0!important;left:${o.r.left-b.left+p.scrollLeft}px;top:${o.r.top-b.top+p.scrollTop}px;width:${o.r.width}px;max-width:none!important;font-size:${o.fs}!important;pointer-events:none`;k.after(c);
+     c.animate([{opacity:1,translate:'0 0',scale:1},{opacity:0,translate:`${-dx}px ${-d}px`,scale:1/z}],{duration:S+40,easing:'ease-out',fill:'forwards'}).onfinish=()=>c.remove();setTimeout(()=>c.remove(),500);
+     k.animate([{opacity:0,translate:`${dx}px ${d}px`,scale:z},{opacity:1,translate:'0 0',scale:1}],{duration:M,easing:OUT});any=1;continue}}
+   if(o.k&&Math.abs(n.height-o.r.height)>4)for(const[c,r]of o.k){if(!c.isConnected||!r.height)continue;const q=c.getBoundingClientRect(),z=(r.top+r.height/2)-(q.top+q.height/2)-dy;if(q.height&&Math.abs(z)>3&&Math.abs(z)<innerHeight){c.animate([{translate:`0 ${z}px`},{translate:'0 0'}],{duration:M,easing:OUT});any=1}}if(Math.abs(dy)<4||!o.h||!n.height)continue;const on=o.r.top<innerHeight&&o.r.bottom>0;if(!on&&!seen(k))continue;const d=Math.max(-innerHeight,Math.min(innerHeight,dy));
+   const z=on?dy:d;/* pushed far off the screen: it still leaves from where it stood */
+   k.animate([{translate:`0 ${z}px`},{translate:`0 ${z-d}px`}],{duration:dy<0?far(dy):C,easing:OUT});any=1}}return any}
+/* a part that comes a moment after the tap (the microphone starts, the net answers): its neighbours slide aside too */
+let wm=null;function later2(t,box,ms){if(wm)wm();let L=null,s=0,y=0,I=null;const pan=box.matches('.kep-pan'),its=()=>pan?new Map([...box.querySelectorAll('.kep-it')].map(e=>[e.textContent,e])):new Map(),
+  take=()=>{if(!t.isConnected||!box.isConnected)return off();L=snap(t,box);s=box.scrollTop;y=scrollY;I=new Map([...its()].map(([k,e])=>[k,e.getBoundingClientRect().top]))};
+ const mo=new MutationObserver(()=>{if(!I||held||cov||going())return;if(box.scrollTop!==s||scrollY!==y||!box.offsetHeight)return off();const a=L;L=null;if(a&&slide(a))return off();if(t.isConnected)return a&&off();
+   /* the whole list was painted again: the same things glide to their new place; if it is empty now, that comes softly */
+   const n=its();if(I.size&&!n.size){[...box.children].forEach(k=>k.animate([{opacity:.25},{opacity:1}],{duration:M-60,easing:'ease-out'}));return off()}
+   if(a)for(const[k,e]of n){const o=I.get(k),d=o-e.getBoundingClientRect().top;if(Math.abs(d)>3)e.animate([{translate:`0 ${d}px`},{translate:'0 0'}],{duration:M,easing:OUT})}});
+ const k=setTimeout(take,ms),e=setTimeout(()=>off(),2600),off=wm=()=>{clearTimeout(k);clearTimeout(e);mo.disconnect();if(wm===off)wm=null};
+ mo.observe(box,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+/* parts that are painted anew: the old one leaves, the new one comes */
+const first=q=>[...document.querySelectorAll(q)].find(e=>!e.closest('.mot-old')&&e.offsetHeight&&e.checkVisibility());
+const nth=(q,t)=>[...document.querySelectorAll(q)].indexOf(t);
+const TURN=[
+ {tap:'#ldDoors button',box:'#ldGrid,#hnvIdk',dir:t=>Math.sign(nth('#ldDoors button',t)-[...document.querySelectorAll('#ldDoors button')].findIndex(b=>b.getAttribute('aria-selected')==='true'))},
+ {tap:'.hnv-again',box:'#hnvIdk .hnv-pick',dir:()=>1},
+ {tap:'#embSh button',box:'#embSh',panel:1},
+ {tap:'.hlp button',box:'.hlp',ink:1,dir:()=>1},
+ {tap:'#lbShuf',box:'#lbRiver',dir:()=>1},
+ {tap:'#wLuck,#movies .tm,#movies [data-skip],#wAgain',box:'#movies .stepq,#movies .wres',also:'#movies .wld-hh',dir:()=>1}
+];
+function old(box,panel){const c=box.cloneNode(true),b=box.getBoundingClientRect();c.classList.add('mot-old');c.inert=true;c.setAttribute('aria-hidden','true');c.removeAttribute('role');if(panel)c.removeAttribute('id');return{c,b,k:box.firstElementChild,st:box.scrollTop}}
+function lay(o,box,panel){const c=o.c;if(panel){c.style.cssText=`position:fixed;left:${o.b.left}px;top:${o.b.top}px;bottom:auto;right:auto;width:${o.b.width}px;height:${o.b.height}px;max-height:none;margin:0;transform:none;z-index:73;pointer-events:none;box-shadow:none;background:none;overflow:hidden;box-sizing:border-box;visibility:visible;opacity:1;transition:none`;document.body.appendChild(c);c.scrollTop=o.st;return}
+ const P=box.offsetParent||document.body,p=P.getBoundingClientRect();c.style.cssText+=`;position:absolute!important;margin:0!important;left:${o.b.left-p.left+P.scrollLeft}px;top:${o.b.top-p.top+P.scrollTop}px;width:${o.b.width}px;height:${o.b.height}px;box-sizing:border-box;pointer-events:none;z-index:1`;box.after(c)}
+function turned(w){const n=w.rule.panel?w.b:first(w.rule.box),o=w.o;if(!n||!n.offsetHeight)return;if(n===w.b&&n.firstElementChild===o.k)return;const d=w.dir;
+ lay(o,n,w.rule.panel);if(w.a&&n!==w.b){const c=w.a.c;lay(w.a,n);/* under the new cards, not over them */n.before(c);c.style.zIndex=0;o.c.style.zIndex=2;c.animate([{opacity:1},{opacity:0}],{duration:M-60,easing:'ease-out',fill:'forwards'}).onfinish=()=>c.remove();setTimeout(()=>c.remove(),500)}const x=RM()?0:18;o.c.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-d*x}px)`}],{duration:S,easing:'ease-out',fill:'forwards'}).onfinish=()=>o.c.remove();setTimeout(()=>o.c.remove(),400);
+ if(w.rule.panel){if(!n.classList.contains('emb-on')){o.c.remove();return}[...n.children].forEach(k=>{k.getAnimations().forEach(a=>a.cancel());k.animate([{opacity:0,translate:RM()?'0 0':'0 10px'},{opacity:1,translate:'0 0'}],{duration:M-40,delay:60,easing:OUT,fill:'backwards'})});return}
+ if(w.rule.ink){o.c.style.background='none';o.c.style.zIndex=3}const m=w.rule.ink?n.firstElementChild:n;m.classList.remove('in');if(w.rule.ink)m.style.animation='none';m.animate([{opacity:0,transform:`translateX(${d*x}px)`},{opacity:1,transform:'none'}],{duration:M-40,delay:50,easing:OUT,fill:'backwards'})}
+/* Home cards that open a whole screen: it grows out of the card */
+const GROW='#ld button:not([data-go]):not(#ldDoors *):not(#hnvIdk *):not(.ld-skip):not(.ld-sur),#ld .fl-hero,#ld [role=button]';
+const going=()=>R.classList.contains('fel-vt')||R.classList.contains('mot-dip');
+addEventListener('click',e=>{if(!e.isTrusted||document.hidden||going())return;const t=e.target.closest&&e.target.closest('button,[role=button],summary,a,label');if(!t||t.closest('.mot-cv,.mot-g,.mot-old'))return;
+ const rule=TURN.find(r=>t.closest(r.tap));let w=null;if(rule){const el=t.closest(rule.tap),b=first(rule.box);if(b){const a=rule.also&&first(rule.also);w={rule,b,o:old(b,rule.panel),a:a&&old(a),dir:rule.dir?rule.dir(el)||0:0}}}
+ const box=RM()?null:t.closest(BOX),L=box&&!w&&(!box.matches(NOT)||t.matches('summary'))?snap(t,box):null,pn=box&&box.matches('.kep-pan,.futv-in,#embSh')?box:null,s0=box&&box.scrollTop,y0=scrollY;
+ if(pn&&(performance.now()-(grown.get(pn)||-1e9)>2400)){grown.set(pn,performance.now());grower(pn)}
+ if(!cov&&!RM()&&t.matches(GROW))over([],f=>f(),()=>{});
+ requestAnimationFrame(()=>{if(going()){if(cov&&!cov.els.length)bare();return}if(held||cov&&cov.els.length)return;if(w)turned(w);else if(L&&box.isConnected&&box.offsetHeight&&box.scrollTop===s0&&scrollY===y0){const n=slide(L);later2(t,box,n?M+60:0)}})},true);
+/* the list of all memories comes from the right and leaves there again */
+{const A=document.getElementById('jarAll');if(A)new MutationObserver(()=>{if(RM()||!document.documentElement.classList.contains('jar-open'))return;if(!A.hidden){A.animate([{opacity:0,transform:'translateX(28px)'},{opacity:1,transform:'none'}],{duration:M,easing:OUT});return}
+ const c=A.cloneNode(true);c.hidden=false;c.removeAttribute('id');c.inert=true;c.style.pointerEvents='none';A.after(c);c.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(28px)'}],{duration:200,easing:'ease-out',fill:'forwards'}).onfinish=()=>c.remove();setTimeout(()=>c.remove(),500)}).observe(A,{attributes:true,attributeFilter:['hidden']})}
+/* a video starts on its own picture, not on a black box */
+new MutationObserver(ms=>{for(const m of ms)for(const f of m.addedNodes)if(f.tagName==='IFRAME'&&f.src.includes('youtube')&&!f.closest('dialog')){f.style.opacity=0;let ok=0;const go=()=>{if(ok)return;ok=1;f.style.opacity='';f.animate([{opacity:0},{opacity:1}],{duration:RM()?0:M,easing:'ease-out'})};f.addEventListener('load',go);setTimeout(go,1800)}}).observe(document.body,{childList:true,subtree:true});
+/* ---------- three speeds and one curve: small 140, box 300 (closing 260), page 420. Ember, books, the lake and Find's lens keep their own ---------- */
+function pace(){const KEEP=/\.h3-|\.hb-|#hb|\.fl-|\.fnd|\.pet-|\.emb-(?!sh)|\.wld-|#wld|\.bk-|\.rd-|\.sstrip|\.fh|\.jar-(lid|slip|glow)|\.mot-|\.fel-/,
+ to=x=>{const v=/ms$/.test(x)?parseFloat(x)/1000:parseFloat(x);if(!(v>.1&&v<=.8))return x.trim();return(v<.2?.14:v<.29?.26:v<=.36?.3:.42)+'s'},
+ list=v=>v.split(/,(?![^(]*\))/).map(x=>x.trim());
+ const go=rs=>{for(const r of rs){const st=r.style;if(st&&st.transitionDuration&&!KEEP.test(r.selectorText||'')){const d=list(st.transitionDuration),f=list(st.transitionTimingFunction||'ease'),w=list(st.transitionDelay||'0s'),set=(k,v)=>st.setProperty(k,v,st.getPropertyPriority(k));
+   const n=d.map(to),e=d.map((_,i)=>{const x=f[i%f.length];if(x==='linear'||/^steps|^var/.test(x))return x;const m=x.match(/cubic-bezier\(([^)]*)\)/),q=m&&m[1].split(',').map(Number);return q&&(q[1]>1||q[3]>1)?x:OUT});
+   if(n.join()!==d.join())set('transition-duration',n.join(', '));if(e.join()!==f.join())set('transition-timing-function',e.join(', '));
+   if(d.some((x,i)=>parseFloat(x)===0&&parseFloat(w[i%w.length])>0))set('transition-delay',d.map((x,i)=>parseFloat(x)===0?to(w[i%w.length]):w[i%w.length]).join(', '))}
+  if(r.cssRules&&r.cssRules.length)go(r.cssRules)}};
+ for(const s of document.styleSheets){try{go(s.cssRules)}catch(e){}}}
+pace();
+window.happyMove={hold,land,drop,swap,over,page,layer,ember,get on(){return !!held},get cover(){return !!cov}};
+})();
+</script>
+<!-- MOT END -->
 </body>
 </html>
