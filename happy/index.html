@@ -9816,11 +9816,11 @@ PE.addEventListener('pointermove',e=>{if(!pet)return;if(PP.on){PP.x=e.clientX;PP
 PE.addEventListener('pointerup',petUp);PE.addEventListener('pointercancel',()=>{const w=PP.on;PP.on=false;if(w&&pet&&pet.play)plyUp(true)});PE.addEventListener('contextmenu',e=>e.preventDefault());
 let ps=null;
 HIT.addEventListener('pointerdown',e=>{ps=pet||breathing||resting||sheetOn||lastK!=='home'||e.button>0?null:{x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),d:0,go:0}});
-HIT.addEventListener('pointermove',e=>{if(pet&&PP.on){PP.x=e.clientX;PP.y=e.clientY;return}if(!ps||breathing||pet)return;
+HIT.addEventListener('pointermove',e=>{if(pet&&PP.on){PP.x=e.clientX;PP.y=e.clientY;return}if(ps&&e.pointerType==='mouse'&&!(e.buttons&1))ps=null;/*PLY*/if(!ps||breathing||pet)return;
  if(!ps.go){if(Math.hypot(e.clientX-ps.x,e.clientY-ps.y)<10)return;ps.go=1;clearTimeout(holdT);downAt=0;E.ts=1;sound(.12,.5);petTipEnd();try{HIT.setPointerCapture(e.pointerId)}catch(_){}}
  ps.d+=Math.hypot(e.clientX-ps.lx,e.clientY-ps.ly);ps.lx=e.clientX;ps.ly=e.clientY;lookAt(e.clientX,e.clientY,.5);express('happy',.9);E.lean=clamp((e.clientX-E.x)/E.r,-1,1)*.8;E.flare=Math.max(E.flare,.12);
  if(ps.d>E.r*3&&performance.now()-ps.t>380&&openPet('home')){petDown(e);PP.over=false}});
-{const off=()=>{if(ps&&ps.go&&!pet){E.hop=6;express('happy',1.4)}ps=null;petUp()};HIT.addEventListener('pointerup',off);HIT.addEventListener('pointercancel',off)}
+{const off=()=>{if(ps&&ps.go&&!pet){E.hop=6;express('happy',1.4)}ps=null;petUp()};HIT.addEventListener('pointerup',off);HIT.addEventListener('pointercancel',off);for(const k of['pointerup','pointercancel','blur'])addEventListener(k,()=>setTimeout(()=>ps=null),true)}
 addEventListener('keydown',e=>{if(!pet||pet.end)return;if(e.key==='Escape'){e.stopPropagation();pet.sub?history.back():closePet()}
  else if(e.key===' '&&!e.target.closest('button,.hlp,textarea')){e.preventDefault();petBed();petKey=true}
  else if(e.key==='Tab'){const L=[...PE.querySelectorAll('button:not(:disabled),a[href],select,textarea')].filter(b=>b.offsetParent&&getComputedStyle(b).visibility!=='hidden'),i=L.indexOf(document.activeElement);e.preventDefault();L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus()}},true);
@@ -10102,7 +10102,7 @@ const LN={
 'dance.open.low':['Small moves are fine. Even one.']};
 /* this week's own lines and toy */
 const WK={x:{},toy:null},SDK='happy.ember.said';let SAID=[];const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
-function weekLoad(){if(weekLoad.d===ymd())return;weekLoad.d=ymd();fetch('ember/week.json?d='+ymd()).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.packs))return;WK.x={};WK.toy=null;const t=ymd();for(const p of j.packs){if(!p||p.from>t)continue;const live=!p.to||p.to>=t;if(live&&p.toy)WK.toy=p.toy;for(const k in p.lines||{})if(LN[k]||k==='week')for(const s of p.lines[k])if(typeof s==='string'&&s.length<160)(WK.x[k]=WK.x[k]||[]).push(s);if(live)for(const k in p.now||{})for(const s of p.now[k])if(typeof s==='string'&&s.length<160)(WK.x[k]=WK.x[k]||[]).push(s)}if(pet&&!pet.end&&pet.play)toyOn()}).catch(()=>{weekLoad.d=''})}
+function weekLoad(){if(weekLoad.d===ymd())return;weekLoad.d=ymd();fetch('ember/week.json?v=2&d='+ymd()).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.packs))return;WK.x={};WK.toy=null;const t=ymd();for(const p of j.packs){if(!p||p.from>t)continue;const live=!p.to||p.to>=t;if(live&&p.toy)WK.toy=p.toy;for(const k in p.lines||{})if(LN[k]||k==='week')for(const s of p.lines[k])if(typeof s==='string'&&s.length<160)(WK.x[k]=WK.x[k]||[]).push(s);if(live)for(const k in p.now||{})for(const s of p.now[k])if(typeof s==='string'&&s.length<160)(WK.x[k]=WK.x[k]||[]).push(s)}if(pet&&!pet.end&&pet.play)toyOn()}).catch(()=>{weekLoad.d=''})}
 /* what fits right now. A heavy day and a first time go before everything else */
 const TOY={ball:1,mal:1,ride:1,dance:1,burn:1};
 function tagsOf(k){const p=pet,t=k.split('.')[0],h=new Date().getHours(),a=[];if(!p)return a;if(p.how==='low')a.push(['low',.85]);if(TOY[t]&&!(PD.n[t]>0)||k.startsWith('mal.eat.')&&!((PD.ks||'').includes(k.slice(8,9))))a.push(['first',1]);if(p.vk&&p.vk[k])a.push(['again',.75]);if(h<5||h>=22)a.push(['night',.55]);else if(h<11)a.push(['morning',.55]);return a}
@@ -10187,8 +10187,8 @@ function malPaint(M){const p=MC.px,D=MC.D.data,N=MC.N,B=M.B,T=M.T,ro=((M.roll/TA
  const x=MC.getContext('2d');x.globalCompositeOperation='source-over';x.putImageData(MC.D,0,0);if(M.cut){const e=k=>{x.beginPath();x.rect(0,0,(M.cut-.03+k)*MPX,MPX);x.fill();for(let i=0;i<6;i++){x.beginPath();x.arc((M.cut-.035+.018*Math.sin(i*2.3+M.cut*9))*MPX,(.20+i*.12)*MPX,(.07+k)*MPX,0,7);x.fill()}};x.globalCompositeOperation='source-atop';x.fillStyle='rgba(232,196,140,.9)';e(.055);x.fillStyle='#FFF8EA';e(.042);x.globalCompositeOperation='destination-out';e(0);x.globalCompositeOperation='source-over'}}
 /* goes round the skin once a frame: heat in, colour on */
 function malHeat(M,dt,hx,hy){const R=E.r,dx=hx-M.x,dy=hy-M.y,d=Math.hypot(dx,dy)||1,I=M.s==='back'||M.s==='eat'?0:clamp(1.36-d/(R*1.5),0,1.35),c=Math.cos(MTH),s=Math.sin(MTH),lf=(dx*c-dy*s)/d,af=(-dx*s-dy*c)/d;M.h=I;let sb=0,mn=9,mx=0,pk=0,st=0;const fi=M.fire,sec=M.sec||(M.sec=new Float32Array(MNU));sec.fill(0);
- for(let j=0;j<MNV;j++){const v=j/(MNV-1)*2-1,cv=Math.sqrt(1-v*v*.6);for(let i=0;i<MNU;i++){const q=j*MNU+i,ph=(i/MNU*TAU)-M.roll,face=Math.max(0,Math.sin(ph)*lf*cv+v*af*.40),tg=Math.max(I*(.46+.84*face),fi*1.25);let t=M.T[q];t+=(tg-t)*Math.min(1,dt*(tg>t?2.6:1.1));M.T[q]=t;if(t>.30)M.B[q]=Math.min(3,M.B[q]+dt*(t-.30)*(M.B[q]<.9?.86:.52));const b=M.B[q];sb+=b;st+=t;sec[i]+=b/MNV;if(b>pk)pk=b}}
- for(const b of sec){if(b<mn)mn=b;if(b>mx)mx=b}const n=MNU*MNV;M.av=sb/n;M.mn=mn;M.mx=mx;M.pk=pk;M.hot=st/n;M.core=Math.min(3,M.core+dt*M.hot*.27)}
+ for(let j=0;j<MNV;j++){const v=j/(MNV-1)*2-1,cv=Math.sqrt(1-v*v*.6);for(let i=0;i<MNU;i++){const q=j*MNU+i,ph=(i/MNU*TAU)-M.roll,face=Math.max(0,Math.sin(ph)*lf*cv+v*af*.40),tg=Math.max(I*(.46+.84*face),fi*1.25);let t=M.T[q];t+=(tg-t)*Math.min(1,dt*(tg>t?1.6:.9));M.T[q]=t;if(t>.30)M.B[q]=Math.min(3,M.B[q]+dt*(t-.30)*(M.B[q]<.9?.40:.27));const b=M.B[q];sb+=b;st+=t;sec[i]+=b/MNV;if(b>pk)pk=b}}
+ for(const b of sec){if(b<mn)mn=b;if(b>mx)mx=b}const n=MNU*MNV;M.av=sb/n;M.mn=mn;M.mx=mx;M.pk=pk;M.hot=st/n;M.core=Math.min(3,M.core+dt*M.hot*.135)}
 const kindOf=M=>M.fired&&M.av>2.1?'burnt':M.av<.30?'white':M.mx>1.05&&M.mn<.28?'half':M.av<.78?'blonde':M.av<1.5?'golden':M.av<2.1?'dark':'burnt';
 function malTick(dt){const p=pet,M=p.mal,R=E.r,S=MS();if(M.s==='dock')return;if(!MC)return;
  const hx=E.x+E.lean*R*.4,hy=tipY()-R*.05;let tx=M.x,ty=M.y;const ox=M.x;
@@ -10207,7 +10207,7 @@ function malTick(dt){const p=pet,M=p.mal,R=E.r,S=MS();if(M.s==='dock')return;if(
  if(M.av>1.55&&!M.fire&&once('dark')){petBell(392,.035)}
  if(h>.2&&M.pk>.55&&Math.random()<dt*(1+M.pk*3.2)){nz(rnd(1500,4200),{q:5,d:.03,v:rnd(.04,.12),at:.001});if(Math.random()<.4)fxAdd({k:'cr',x:M.x+rnd(-.2,.2)*S,y:M.y+rnd(-.1,.2)*S,vx:rnd(-40,40),vy:-rnd(20,90),m:.4,s:1.3,c:M.av>1.4?'#6B3A1C':'#F0C078'})}
  if((M.pk>1.2||M.fire)&&Math.random()<dt*(M.pk*2+M.fire*9))smoke(M.x+rnd(-.1,.1)*S,M.y-S*.2,.55+M.fire*.5);else if(h>.4&&M.pk<1.2&&Math.random()<dt*2.4)smoke(M.x,M.y-S*.2,.4);
- if(!M.fire&&(h>1.06&&M.pk>1.45||h>.5&&M.mx>1.95)&&(M.ft+=dt*(h>1.05?1.5:.8))>.8){M.fire=.05;M.fired=1;M.bl=0;whoof(.36);E.flare=1.2;tell('mal.fire',3200);p.expr='lively';p.exprEnd=p.t+1.4;for(let i=0;i<14;i++)spark1(M.x+rnd(-.2,.2)*S,M.y,1)}
+ if(!M.fire&&(h>1.06&&M.pk>1.45||h>.5&&M.mx>1.95)&&(M.ft+=dt*(h>1.05?.9:.6))>.8){M.fire=.05;M.fired=1;M.bl=0;whoof(.36);E.flare=1.2;tell('mal.fire',3200);p.expr='lively';p.exprEnd=p.t+1.4;for(let i=0;i<14;i++)spark1(M.x+rnd(-.2,.2)*S,M.y,1)}
  if(M.fire){M.fire=Math.min(1,M.fire+dt*2.2);M.bt=(M.bt||0)+dt;/* shake it out */const sg=Math.sign(vx);if(Math.abs(vx)>R*3.2&&sg!==M.sg){M.sg=sg;M.bl=(M.bl||0)+1;nz(700,{to:300,d:.16,v:.10})}M.bl=Math.max(0,(M.bl||0)-dt*1.3);if(M.bl>2.6||M.s==='auto'&&M.bt>3.4||M.av>2.8)malOut(M)}
  plySnd.z=clamp(h*(.2+M.pk*.3)+M.fire*.6,0,1);plySnd.r=M.fire*.7;
  /* too soft: it droops, drips, and slides off. She catches it */
@@ -10333,7 +10333,7 @@ function fireStep(h,a,H){const P=PAP,{U,V,F,S,N,GH}=P,sp=1,B=4.6,vx=-Math.sin(a)
   let v=u+h*((l+r-2*u)*27+(t+b-2*u)*17-vx*(vx>0?u-l:r-u)-vy*(vy>0?u-t:b-u)+(f>0?K*N[i]*u*(1-u)*(u-.1)+q:-6*u));v=v<0?0:v>1?1:v;V[i]=v;if(v>.02)S[i]=Math.min(1,S[i]+h*v*7);if(v>.42&&f>0)F[i]=Math.max(0,f-h*(1.7+v*1.3))}
  P.U=V;P.V=U}
 /* always the same small steps, so it burns the same on a slow phone. It gets quicker as there is less left */
-function fireRun(dt,a,H){const P=PAP;P.acc=Math.min(.09,(P.acc||0)+dt*(1+1.7*(1-P.left)));while(P.acc>0){P.acc-=1/60;fireStep(1/60*.55,a,H)}}
+function fireRun(dt,a,H){const P=PAP;P.acc=Math.min(.09,(P.acc||0)+dt*(1+.9*(1-P.left)));while(P.acc>0){P.acc-=1/60;fireStep(1/60*.30,a,H)}}
 /* what is left, where the fire is now, and which pieces hang on nothing any more */
 function fireLook(gi){const P=PAP,{U,F,GH,n}=P;P.fr.length=0;let fuel=0,mx=0,my=0;for(let i=0;i<n;i++){const f=F[i];if(f>.04){fuel+=f;mx+=f*(i%GW);my+=f*(i/GW|0);if(U[i]>.40&&f<.97)P.fr.push(i)}}P.left=fuel/n;if(fuel>0){P.cx=mx/fuel-GW/2;P.cy=my/fuel-GH/2}
  if((P.tk=(P.tk||0)+1)%6||P.left>.97||P.left<.05)return;const lb=P.lb||(P.lb=new Int16Array(n));lb.fill(0);const st=[],sz=[0];let c=0;for(let i=0;i<n;i++){if(lb[i]||F[i]<.10)continue;c++;let k=0;st.push(i);lb[i]=c;while(st.length){const j=st.pop(),x=j%GW;k++;for(const q of[x?j-1:-1,x<GW-1?j+1:-1,j-GW,j+GW])if(q>=0&&q<n&&!lb[q]&&F[q]>=.10){lb[q]=c;st.push(q)}}sz.push(k)}
@@ -10393,7 +10393,7 @@ function papEnd(dt){const p=pet,A=p.pap,P=PAP,R=E.r;A.e+=dt;const u=Math.min(1,A
  p.act=seq([[.95,(u,s)=>{E.mouth=.22+.24*Math.abs(Math.sin(s*13));if(Math.random()<dt*9)nz(rnd(900,2200),{d:.05,v:.09});return{...home(),ex:'happy',rot:.03*Math.sin(s*6.5),sy:1+.06*Math.sin(s*13)}}],
   [.40,u=>({...home(),sy:1-.10*u,ex:'open'}),0,()=>{E.mouth=0}],
   [.36,u=>({...home(),y:E.y-R*.42*4*u*(1-u),sy:1+.2*Math.sin(u*Math.PI),ex:'lively'}),0,()=>{burst(18);E.flare=1.3;whoof(.2);petBell(880,.05);say(any(['Hic!','Hic! Oops.','Hup!']),1100);for(let i=0;i<9;i++)flake(E.x+rnd(-.2,.2)*R,E.y-R*1.7,1);for(let i=0;i<4;i++)smoke(E.x,E.y-R*1.9,1.2);star()}],
-  [2.7,(u,t)=>({...home(),ex:u<.5?'open':'happy',sy:1+.02*Math.sin(t*3)}),()=>{done1('burn');E.lookY=0;tell(two&&Math.random()<.5?'burn.done2':dur>11?'burn.slow':'burn.done',3800);subEnd()},()=>{p.ty=-1}]])}
+  [2.7,(u,t)=>({...home(),ex:u<.5?'open':'happy',sy:1+.02*Math.sin(t*3)}),()=>{done1('burn');E.lookY=0;tell(two&&Math.random()<.5?'burn.done2':dur>19?'burn.slow':'burn.done',3800);subEnd()},()=>{p.ty=-1}]])}
 function papDraw(dt){const p=pet,A=p.pap;if(!A)return;const P=PAP;if((A.sc||P.dirty)&&(P.dirty||p.t-(P.pt||0)>.030)){P.pt=p.t;firePaint(p.t)}const W=P.w*A.k,H=P.h*A.k;fx.save();fx.translate(A.x,A.y);fx.rotate(A.a);
  /* light from the flame below */
  fx.shadowColor='rgba(4,8,22,.45)';fx.shadowBlur=(A.lit?0:16)*fxD;fx.shadowOffsetY=(A.lit?0:8)*fxD;fx.drawImage(P.out,-W/2,-H/2,W,H);fx.restore();fx.shadowBlur=0;
