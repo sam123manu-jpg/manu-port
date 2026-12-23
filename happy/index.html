@@ -5073,6 +5073,21 @@ html.phn-doc .sclk,html.phn-doc .sclk .sl{font-size:12.5px!important}
 @media (max-width:359px){html.phn-doc body .fl-btn.m{right:62px!important;height:34px!important;padding:0 12px 0 10px!important;top:calc(var(--mb-st,0px) + 7px)!important}html.phn-doc .snd-mp{left:111px!important}}
 /* nothing invisible pinned at the bottom either (Safari counts hidden overlays) */
 html.phn-doc body{background-color:var(--phn-bg,#0b0d14)!important}
+/*BAR*//* Safari keeps the bars solid for as long as the last full-width layer is visible, also at opacity 0. A closed layer must be visibility:hidden. */
+html.phn-doc .emb-scr:not(.emb-on){visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+html.phn-doc .emb-br:not(.emb-on){visibility:hidden;transition:opacity 1.1s,visibility 0s 1.1s}
+html.phn-doc .frs-sh:not(.on){visibility:hidden;transition:visibility 0s .34s}
+/* --bar = colour behind the address bar while this layer is open, --bar-t = behind the clock (left out: the same) */
+.emb-scr{--bar:#140D09}
+html.phn-doc .emb-scr.emb-on{background:linear-gradient(#140D09,transparent 72px),linear-gradient(0deg,#140D09,transparent 44px),radial-gradient(120% 70% at 50% 100%,rgba(40,20,8,.55),rgba(12,8,6,.72))}
+.emb-br{--bar:#0E0907}
+.emb-pet{--bar:#2B3527;--bar-t:#1F4280}
+.emb-pet.hlp-on,.hlp-solo{--bar:#0B1638;--bar-t:#13478F}
+.jar-sh,.jar-all{--bar:#3A2E9C;--bar-t:#352A93}
+#sstrip{--bar-t:#1E223F}
+.fru-sh.fru-occ{--bar:#FFD27A;--bar-t:#2A1F4A}
+#phnTop{display:none;position:fixed;left:0;right:0;top:0;height:12px;pointer-events:none;z-index:43;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+html.phn-doc #phnTop.on{display:block}#phnTop.over{z-index:2147483001}
 html.phn-doc :is(#ld,#news,#simple,#slow,#habits,#read,#movies,#feedfix,#onestep):not(.phn-act){visibility:hidden!important;pointer-events:none!important}
 /* No pinned full-screen layers (same fix as the root site): Sunrise and Shake it off sit in the page at 100lvh,
    so they run under Safari's bars; controls stay above the small-viewport line. */
@@ -5140,8 +5155,33 @@ document.querySelectorAll('.tabs button').forEach(b=>{if(b.querySelector('.sm'))
 const fl=document.createElement('div');fl.id='phnFloor';fl.setAttribute('aria-hidden','true');document.body.appendChild(fl);
 const solid=c=>{const m=c.match(/[\d.]+/g);return m&&(m.length<4||+m[3]>=.9)};
 let lastBg='',bq=0,glBg='';
+/*BAR*/const tp=document.createElement('div');tp.id='phnTop';tp.hidden=true;tp.setAttribute('aria-hidden','true');document.body.appendChild(tp);
+const bc=document.createElement('canvas');bc.width=bc.height=1;const bx=bc.getContext('2d',{willReadFrequently:true});
+/* paint the colours over each other, the lowest first; one solid colour comes out */
+const mix=(...a)=>{bx.clearRect(0,0,1,1);for(const c of a){if(!c)continue;bx.fillStyle='rgba(0,0,0,0)';bx.fillStyle=c;bx.fillRect(0,0,1,1)}const d=bx.getImageData(0,0,1,1).data;return`rgb(${d[0]},${d[1]},${d[2]})`};
+/* the layer that covers the page now, if there is one */
+const cover=el=>{let o=null;for(;el&&el!==document.body&&el!==R;el=el.parentElement){if(el.tagName==='DIALOG'||getComputedStyle(el).position==='fixed'&&el.offsetHeight>=innerHeight*.9)o=el}return o};
+/* what a layer adds to the page at one spot: its half-clear colours, the lowest first */
+const veil=(o,x,y)=>document.elementsFromPoint(x,y).filter(e=>o.contains(e)).map(e=>getComputedStyle(e).backgroundColor).reverse();
+/* colour of the picture at the top of the open page: Home's sky is a known colour, the other pictures are read once */
+const pics={};
+function picTop(){
+ {const q=document.querySelector('#sstrip.open');if(q)return getComputedStyle(q).getPropertyValue('--bar-t').trim()}
+ if(scrollY>4)return'';
+ if(R.classList.contains('ld-open')){const k=document.querySelector('#ld .wld-sky');return k?k.style.getPropertyValue('--ws').trim():''}
+ const i=document.querySelector('.phn-act .wld-hh i');if(!i||!i.offsetHeight)return'';
+ const u=(getComputedStyle(i).backgroundImage.match(/url\("?([^")]+)/)||[])[1];if(!u)return'';
+ if(pics[u]===undefined){pics[u]='';const m=new Image;m.onload=()=>{try{bx.clearRect(0,0,1,1);bx.drawImage(m,m.naturalWidth*.3,0,m.naturalWidth*.4,m.naturalHeight*.02,0,0,1,1);const d=bx.getImageData(0,0,1,1).data;pics[u]=`rgb(${d[0]},${d[1]},${d[2]})`;fq()}catch(e){}};m.src=u}
+ return pics[u]}
+let pageBg='',over=null;
+function topBar(t,c){const on=!!t&&mix(t)!==mix(c);if(on&&tp.__t!==t){tp.__t=t;tp.style.backgroundColor=t}tp.classList.toggle('over',!!over);tp.classList.toggle('on',on);tp.hidden=!on||!R.classList.contains('phn-doc')}
 function floor(){
  bq=0;let c;
+ const hit=document.elementFromPoint(3,innerHeight-3);over=R.classList.contains('fl-open')?null:cover(hit);
+ if(over){
+  const b=pageBg||(R.classList.contains('mb-day')?'#FCFAF5':'#11131D'),g=n=>getComputedStyle(hit).getPropertyValue(n).trim(),k=g('--bar');
+  c=k||mix(b,...veil(over,3,innerHeight-3));topBar(k?g('--bar-t')||k:mix(picTop()||b,...veil(over,3,2)),c);
+  if(c!==lastBg){lastBg=c;R.style.setProperty('--phn-bg',c)}return}
  if(R.classList.contains('fl-open'))c='#060814';
  else if(R.classList.contains('phn-feed')&&glBg)c=glBg;
  else{
@@ -5149,11 +5189,15 @@ function floor(){
   while(el&&el!==document.body&&el!==R){const b=getComputedStyle(el).backgroundColor;if(b&&solid(b)&&!/rgba\(0, 0, 0, 0\)/.test(b)){c=b;break}el=el.parentElement}
   if(!c)c=R.classList.contains('mb-day')||R.classList.contains('ld-open')?'#FCFAF5':'#11131D';
  }
+ /*BAR*/pageBg=c;topBar(R.classList.contains('fl-open')?'':picTop(),c);
  if(c!==lastBg){lastBg=c;R.style.setProperty('--phn-bg',c)}
 }
 const fq=()=>{if(!bq)bq=requestAnimationFrame(floor)};
 document.addEventListener('scroll',fq,{capture:true,passive:true});
 new MutationObserver(fq).observe(R,{attributes:true,attributeFilter:['class']});
+/*BAR*//* a pop-up opens or closes: set the colour in the same frame */
+{const lo=new MutationObserver(fq),see=n=>{if(n.nodeType===1&&n!==tp&&!/^(SCRIPT|STYLE)$/.test(n.tagName))lo.observe(n,{attributes:true,attributeFilter:['class','hidden','open']})};[...document.body.children].forEach(see);
+ new MutationObserver(l=>{l.forEach(m=>m.addedNodes.forEach(see));fq()}).observe(document.body,{childList:true})}
 addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600);floor();
 /* iPhone Safari: the open screen scrolls the page itself (so Safari can shrink its bar). Old code still reads
    screen.scrollTop / scrollTo / clientHeight, so those are mapped to the page scroll for the open screen. */
@@ -5183,7 +5227,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
     const mv=()=>{const sun=document.getElementById('sndSun'),g=document.getElementById('sndGame');if(sun&&sun.parentElement!==bk)bk.appendChild(sun);if(g&&g.parentElement!==fr)fr.appendChild(g);return sun&&g};
     if(!mv()){let n=0;const t=setInterval(()=>{if(mv()||++n>40)clearInterval(t)},250)}}}
   const glc=document.getElementById('gl'),gs=document.createElement('canvas');gs.width=gs.height=1;const gx=gs.getContext('2d',{willReadFrequently:true});
-  const sampleGL=()=>{if(!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
+  const sampleGL=()=>{if(/*BAR*/over||!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;R.style.setProperty('--phn-bg',c);lastBg=c}}}catch(e){}};
   setInterval(()=>requestAnimationFrame(sampleGL),500);
   /* Where next: the other spaces at the end of the open page */
   const SP=[['t-home','Home','What would help right now?'],['t-news','Feel better','Good news, First Light, sunrise, sunset'],['t-simple','Understand','Scary news, made simple'],['t-movies','Unwind','Something to watch or read'],['t-onestep','Grow','One small step, habits']];
