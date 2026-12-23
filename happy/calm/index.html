@@ -251,7 +251,7 @@ function audioInit(){
  AU.lp=ac.createBiquadFilter();AU.lp.type='lowpass';AU.lp.frequency.value=14000;AU.lp.Q.value=.5;
  AU.mg=ac.createGain();AU.mg.gain.value=0;
  try{ac.createMediaElementSource(m).connect(AU.lp)}catch(e){}
- AU.lp.connect(AU.mg).connect(AU.master);
+ AU.dk=ac.createGain();AU.lp.connect(AU.mg).connect(AU.dk).connect(AU.master);
  m.play().catch(()=>{});
  AU.mg.gain.setTargetAtTime(.55,ac.currentTime,2.5);
  // water bed: brown noise
@@ -280,12 +280,18 @@ function breatheIn(){if(!AU.lp)return;AU.lp.frequency.cancelScheduledValues(now(
 function breatheOut(){if(!AU.lp)return;AU.lp.frequency.cancelScheduledValues(now());AU.lp.frequency.setTargetAtTime(14000,now(),1.6);AU.mg.gain.setTargetAtTime(.55,now(),1.5)}
 const PENTA=[0,2,4,7,9];
 function note(i,oct=5){const d=74+(oct-5)*12;const st=PENTA[((i%5)+5)%5]+12*Math.floor(i/5);return 440*Math.pow(2,(d+st-69)/12)}
-function bell(f,v=.14,dur=2.8,pan=0){
+function bell(f,v=.14,dur=2.8,pan=0,att=.006){
  const ac=AU.ac;if(!ac)return;const t=ac.currentTime;
- const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  const p=ac.createStereoPanner?ac.createStereoPanner():null;
  [[1,1],[2,.28],[3.01,.1],[4.16,.05]].forEach(([m,a])=>{const o=ac.createOscillator();o.frequency.value=f*m;const og=ac.createGain();og.gain.value=a;o.connect(og).connect(g);o.start(t);o.stop(t+dur)});
  if(p){p.pan.value=pan;g.connect(p);p.connect(AU.dry);p.connect(AU.rv)}else{g.connect(AU.dry);g.connect(AU.rv)}
+}
+/*BEL*//* the bell that keeps the breath: high = in, low = out, so closed eyes can tell. Notes that small speakers can play, and the music steps back for a moment */
+function breathBell(out){
+ const ac=AU.ac;if(!ac)return;const t=ac.currentTime;
+ if(AU.dk){const g=AU.dk.gain;g.cancelScheduledValues(t);g.setTargetAtTime(.5,t,.09);g.setTargetAtTime(1,t+1.3,.9)}
+ bell(note(out?0:3,5),out?.145:.105,5.2,out?.12:-.12,.02);
 }
 function noiseHit(type,f,q,v,dur,att=.005){
  const ac=AU.ac;if(!ac)return;const t=ac.currentTime;
@@ -624,8 +630,8 @@ function lampOn(i){const l=$('lamps').children[i];if(l)l.classList.add('on');bel
 function fiveTick(dt){
  if(S.br>=0)FIVE.t+=dt;const c=S.br<0?-1:S.br%9.5,p=c<0?-1:c<4?0:c<8?1:2;
  if(p!==FIVE.p){FIVE.p=p;
-  if(p===0){bell(note(2,4),.075,3.6,-.12);breatheIn()}
-  else if(p===1){bell(note(0,4),.075,4.2,.12);breatheOut()}
+  if(p===0){breathBell(false);breatheIn()}
+  else if(p===1){breathBell(true);breatheOut()}
   else if(FIVE.t>=FIVE.len){fiveEnd();return}}
  const m=Math.min(4,Math.floor(FIVE.t/60));if(m>FIVE.m&&p===2){FIVE.m=m;lampOn(m-1);say(FLINE[m],4600)}
 }
