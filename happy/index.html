@@ -405,6 +405,7 @@ input{flex:1 1 160px;font:inherit;font-size:16px;padding:14px 20px;border-radius
   <button role="tab" id="t-feedfix" aria-selected="false" aria-controls="feedfix">Fix<span class="lg"> your</span> feed</button>
   <button role="tab" id="t-onestep" aria-selected="false" aria-controls="onestep"><span class="lg">Grow</span><span class="sm">Grow</span></button>
   <button role="tab" id="t-habits" aria-selected="false" aria-controls="habits" tabindex="-1">Habits</button>
+  <button role="tab" id="t-learn" aria-selected="false" aria-controls="learn" tabindex="-1">Learn</button>
   <button role="tab" id="t-slow" aria-selected="false" aria-controls="slow"><span class="lg">Not behind</span><span class="sm">Slow</span></button>
  </nav>
 </header>
@@ -916,7 +917,7 @@ html.ld-open #news{visibility:hidden}
 <!-- SPC-SEC START: 4 spaces (Feel better, Understand, Watch, Grow) + Habits section (19 Dec 2026). Source: happy-web/extras/spaces/ (spc.html, splice.py). Owner: "Simplify into 4 spaces and add habits" thread. Prefixes: sp- (spaces), hb- (habits). -->
 <style id="spcCss">
 /* ---------- spaces: 4 space buttons, sub-sections hidden from the bar ---------- */
-.tabs #t-feedfix,.tabs #t-slow,.tabs #t-habits{display:none!important}
+.tabs #t-feedfix,.tabs #t-slow,.tabs #t-habits,.tabs #t-learn{display:none!important}
 /* laptop: every space gets the same line icon as the phone bar (Home already has one) */
 @media(min-width:821px){.tabs #t-news,.tabs #t-simple,.tabs #t-movies,.tabs #t-onestep{display:inline-flex;align-items:center;gap:7px}.tabs #t-news::before,.tabs #t-simple::before,.tabs #t-movies::before,.tabs #t-onestep::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--dk) center/17px 17px no-repeat;mask:var(--dk) center/17px 17px no-repeat}}
 .tabs #t-news{--dk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 16.5a5.5 5.5 0 0 1 11 0'/%3E%3Cpath d='M3 16.5h18M12 6.5v2M5.6 9.6l1.4 1.4M18.4 9.6 17 11M7.5 20h9'/%3E%3C/svg%3E")}
@@ -1198,6 +1199,7 @@ html.phn-doc #habits .hb-main.h4{margin-top:calc(var(--phn-tr,52px)*-1)}
 
 <nav class="sp-row" id="spRow" aria-label="Sections" hidden></nav>
 
+<section id="learn" role="tabpanel" aria-labelledby="t-learn" hidden></section>
 <section id="habits" role="tabpanel" aria-labelledby="t-habits" hidden>
  <div class="hb-setup hb-wrap" id="hbSetup" hidden>
   <div class="hb-step" id="hbStep1">
@@ -2326,10 +2328,11 @@ let osDays=store.get('os-days',[]);if(!Array.isArray(osDays))osDays=[];
 let osR=store.get('os-r',0);if(!(osR>=0&&osR<LAD.length))osR=0;
 let osRD=store.get('os-rd',{});if(typeof osRD!=='object'||!osRD)osRD={};
 const doneToday=()=>osDays.includes(today);
-function drawOS(){
- $('osRung').innerHTML=`<span>${esc(LAD[osR][0])}</span> ${esc(LAD[osR][1])}`;
+/*LRN*/const tryNow=()=>window.happyLearn?happyLearn.now(today,doneToday()):null;
+function drawOS(){const T=tryNow();
+ $('osRung').classList.toggle('ln-try',!!T);$('osRung').innerHTML=T?`<span class="ln-from">From “${esc(T.t)}”</span>${esc(T.tri)}`:`<span>${esc(LAD[osR][0])}</span> ${esc(LAD[osR][1])}`;
  {const hr=new Date().getHours(),a=LAD[osR][0].toLowerCase(),slot=/wake|teeth|coffee|morning/.test(a)?11:/lunch/.test(a)?16:/dinner/.test(a)?22:99,late=hr>=21||hr<4;
-  $('osWhen').textContent=doneToday()?'':late&&slot<99?'Late? That is fine. Any time today counts, or start fresh tomorrow.':hr>=slot?'Not yet today? Any time still counts.':''}
+  $('osWhen').textContent=doneToday()?'':late&&slot<99?'Late? That is fine. Any time today counts, or start fresh tomorrow.':hr>=slot?'Not yet today? Any time still counts.':'';if(T)$('osWhen').innerHTML=doneToday()?'':'<button type="button" class="ln-not" id="osNot">Not for me</button>'}
  const c=Object.values(osRD).filter(v=>v>=3).length;
  $('osLadB').textContent=`Your ladder: ${c} of ${LAD.length} steps learned`;
  $('osLad').innerHTML=LAD.map(([a,b],k)=>`<li><button type="button" data-r="${k}" aria-current="${k===osR}"><span>${esc(a)} ${esc(b)}</span><span>${osRD[k]>=3?'Learned':osRD[k]?osRD[k]+'/3':''}</span></button></li>`).join('')+`<li class="os-reset"><button type="button" data-reset>Start over</button></li>`;
@@ -2337,23 +2340,28 @@ function drawOS(){
  if(doneToday()){h.disabled=true;$('osHoldT').innerHTML='Done today<small>See you tomorrow</small>';os.style.setProperty('--w',1);os.classList.add('osgold');$('osArc').style.strokeDashoffset=0}
  else{h.disabled=false;$('osHoldT').innerHTML='Hold to mark done<small>Press and hold 1 second</small>';os.style.setProperty('--w',0);os.classList.remove('osgold');$('osArc').style.strokeDashoffset=100}
  $('osCnt').innerHTML=(osN?`<b>${osN}</b>${osN===1?'step taken':'steps taken'}`:'')+(doneToday()?'<button type="button" class="lnk os-undo" id="osUndo">Undo today</button>':'');
- if(doneToday()&&(osRD[osR]||0)>=3&&osR<LAD.length-1)$('osKind').innerHTML=`${esc(KIND[osN%KIND.length])} <button type="button" class="sq" id="osNext" style="display:block;margin:14px auto 0;background:#18181B;color:#FFE2A8;font-size:15px;letter-spacing:0">Ready for the next step?</button>`;
+ if(doneToday()&&!T&&(osRD[osR]||0)>=3&&osR<LAD.length-1)$('osKind').innerHTML=`${esc(KIND[osN%KIND.length])} <button type="button" class="sq" id="osNext" style="display:block;margin:14px auto 0;background:#18181B;color:#FFE2A8;font-size:15px;letter-spacing:0">Ready for the next step?</button>`;
 }
 $('osLadB').addEventListener('click',()=>{const l=$('osLad');l.hidden=!l.hidden;$('osLadB').setAttribute('aria-expanded',!l.hidden)});
 let osArm=0;
 $('osLad').addEventListener('click',e=>{const rs=e.target.closest('[data-reset]');if(rs){if(!osArm){osArm=setTimeout(()=>{osArm=0;rs.textContent='Start over'},4000);rs.textContent='Tap again to clear all steps';return}clearTimeout(osArm);osArm=0;osN=0;osDays=[];osRD={};osR=0;['os-n','os-days','os-rd','os-r'].forEach(k=>store.set(k,k==='os-days'?[]:k==='os-rd'?{}:0));$('osKind').textContent='Fresh start. Tiny as ever.';drawOS();return}
- const b=e.target.closest('[data-r]');if(!b)return;osR=+b.dataset.r;store.set('os-r',osR);drawOS()});
+ const b=e.target.closest('[data-r]');if(!b)return;/*LRN*/{const T=!doneToday()&&tryNow();if(T){happyLearn.aside(T.k);$('osKind').textContent='Your try is still in Learn.'}}osR=+b.dataset.r;store.set('os-r',osR);drawOS()});
 addEventListener('happy:step',()=>{osN=store.get('os-n',0);osDays=store.get('os-days',[]);osRD=store.get('os-rd',{});osR=store.get('os-r',0);drawOS();
  stepsDone=store.get('ff-steps',{})||{};done=store.get('ff-done',[])||[];weeks=store.get('ff-weeks',{})||{};seen=store.get('ff-seen',[])||[];const pk=(store.get('ff-apps',[])||[]).filter(a=>APPS[a]);if(pk.length){picked=pk;if(!picked.includes(app))app=picked[0]}drawApp();drawDays();drawWeek();drawVids()});
 addEventListener('happy:os',e=>{osRD=e.detail||{};osR=0;store.set('os-rd',osRD);store.set('os-r',0);$('osKind').textContent='';drawOS()});/*DET*/
-os.addEventListener('click',e=>{if(e.target.id==='osUndo'){osDays=osDays.filter(d=>d!==today);osN=Math.max(0,osN-1);{const l=store.get('os-last',null),r=l&&l.d===today&&LAD[l.r]?l.r:osR;osRD[r]=Math.max(0,(osRD[r]||1)-1)}/*BUG3*/store.set('os-days',osDays);store.set('os-n',osN);store.set('os-rd',osRD);$('osKind').textContent='Undone. Hold it again any time today.';drawOS();return}
+/*LRN: a try ticked on its lesson page is today's step too, if there was none yet. One day, one step */
+addEventListener('happy:try',e=>{const{k,un}=e.detail;if(un){if(happyLearn.undid(k)&&doneToday()){osDays=osDays.filter(d=>d!==today);osN=Math.max(0,osN-1);store.set('os-days',osDays);store.set('os-n',osN)}$('osKind').textContent=''}
+ else{const c=!doneToday();if(!happyLearn.did(k,c))return;if(c){osDays.push(today);osDays=osDays.slice(-400);osN++;store.set('os-last',{d:today,t:k});store.set('os-days',osDays);store.set('os-n',osN);$('osKind').textContent=KIND[(osN-1)%KIND.length]}}drawOS()});
+addEventListener('happy:learn',()=>{if(!hRaf&&!os.classList.contains('os-yay'))drawOS()});
+os.addEventListener('click',e=>{if(e.target.id==='osNot'){const T=tryNow();if(T)happyLearn.aside(T.k);$('osKind').textContent='Okay. It stays in Learn.';drawOS();return}
+ if(e.target.id==='osUndo'){osDays=osDays.filter(d=>d!==today);osN=Math.max(0,osN-1);{const l=store.get('os-last',null),T=tryNow(),tk=l&&l.d===today?l.t:T&&T.k;if(tk)happyLearn.undid(tk);/*LRN*/else{const r=l&&l.d===today&&LAD[l.r]?l.r:osR;osRD[r]=Math.max(0,(osRD[r]||1)-1)}}/*BUG3*/store.set('os-days',osDays);store.set('os-n',osN);store.set('os-rd',osRD);$('osKind').textContent='Undone. Hold it again any time today.';drawOS();return}
  if(e.target.id==='osNext'){osR=Math.min(LAD.length-1,osR+1);store.set('os-r',osR);$('osKind').textContent='New step. Start tomorrow, tiny as ever.';drawOS()}});
 let hRaf=0,hT0=0;
 const HOLD=reduce?400:1000;
 function finish(){
  cancelAnimationFrame(hRaf);hRaf=0;os.classList.remove('os-hold');
  if(doneToday())return;
- osDays.push(today);osDays=osDays.slice(-400);osN++;osRD[osR]=(osRD[osR]||0)+1;store.set('os-last',{d:today,r:osR});/*BUG3*/
+ const T=tryNow();osDays.push(today);osDays=osDays.slice(-400);osN++;if(T){happyLearn.did(T.k,true);store.set('os-last',{d:today,t:T.k})}/*LRN*/else{osRD[osR]=(osRD[osR]||0)+1;store.set('os-last',{d:today,r:osR})}/*BUG3*/
  store.set('os-days',osDays);store.set('os-n',osN);store.set('os-rd',osRD);
  $('osKind').textContent=KIND[(osN-1)%KIND.length];
  drawOS();
@@ -2874,7 +2882,7 @@ document.addEventListener('visibilitychange',skyKick);
 addEventListener('hashchange',()=>setTimeout(skyKick,0));
 
 // tabs
-const tabs=[['t-news','news'],['t-sunrise','sunrise'],['t-shake','shake'],['t-simple','simple'],['t-movies','movies'],['t-read','read'],['t-feedfix','feedfix'],['t-onestep','onestep'],['t-habits','habits'],['t-slow','slow']];
+const tabs=[['t-news','news'],['t-sunrise','sunrise'],['t-shake','shake'],['t-simple','simple'],['t-movies','movies'],['t-read','read'],['t-feedfix','feedfix'],['t-onestep','onestep'],['t-habits','habits'],['t-learn','learn'],['t-slow','slow']];
 function show(id){
  /*MOT*/const cold=id==='news'&&feed.hidden;
  tabs.forEach(([t,p])=>{const on=p===id;$(t).setAttribute('aria-selected',on);$(p).hidden=!on});
@@ -3652,7 +3660,7 @@ function filterAll(s){const hits=s.length<2?null:new Set(find(s).map(x=>x.id));l
  emptyEl.hidden=!!n;if(!n)emptyEl.innerHTML=`<p>Not in our list yet. Try another word.</p>${sample?'<button type="button" data-ai>Ask AI instead</button>':''}`}
 function showAll(on){allv.hidden=!on;sh.hidden=on;bar.hidden=on;sec.scrollTop=0;if(on){q.value='';filterAll('');if(matchMedia('(hover: hover)').matches)setTimeout(()=>q.focus({preventScroll:true}),60)}}
 q.addEventListener('input',()=>filterAll(q.value.trim()));
-$('m3Form').addEventListener('submit',e=>{e.preventDefault();const r=find(q.value);if(r.length)open(r[0])});
+window.happySimple={open:id=>open(byId(id))};/*LRN*/$('m3Form').addEventListener('submit',e=>{e.preventDefault();const r=find(q.value);if(r.length)open(r[0])});
 function grow(el,x){if(!x)return;if(reduce){open(x);return}
  const r=el.getBoundingClientRect(),o=document.createElement('div');o.className='m4-grow';o.setAttribute('aria-hidden','true');
  o.style.cssText=`--c:${col(x)};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(o);
@@ -4282,6 +4290,7 @@ const D={
  calm:{n:'First Light',h:'A 3-minute breathing game. Sound on.',p:'sunrise'},
  slow:{n:'Not behind',h:'You are not late. Here is proof.',p:'path'},
  habits:{n:'Habits',h:'Build small habits, slowly.',p:'leaves'},
+ learn:{n:'Learn',h:'One useful thing from a good book.',p:'park'},
  shake:{n:'Shake it off',h:'60 seconds of this week\'s song.',p:'sunfl'},
  read:{n:'Read',h:'A happy book for the time you have.',p:'park'},
  sunrise:{n:'Sky',h:'Watch the sun rise somewhere right now.',p:'sunrise'}
@@ -4289,7 +4298,7 @@ const D={
 const DOORS=[
  {w:'I feel',c:'#E6396B',o:[['behind','slow'],['worried by news','simple'],["like it's too much",'calm'],['stuck on my phone','feedfix'],['bored','news'],['pretty good','habits']]},
  {w:'I have',c:'#1E88E5',o:[['a minute','shake'],['three minutes','calm'],['five minutes','slow'],['ten minutes','news'],['fifteen minutes','simple'],['all evening','read']]},
- {w:'I want to',c:'#228B44',o:[['laugh','news'],['understand a worry','simple'],['watch something','movies'],['breathe','calm'],['do one small thing','onestep'],['see the sun rise','sunrise']]}
+ {w:'I want to',c:'#228B44',o:[['laugh','news'],['learn something','learn'],['watch something','movies'],['breathe','calm'],['do one small thing','onestep'],['see the sun rise','sunrise']]}
 ];
 /* ---------- Landing ---------- */
 const ld=$('ld');
@@ -4335,7 +4344,7 @@ function route(id){
 }
 function go(id){if(document.documentElement.classList.contains('fel-vt')){close();route(id);return}ld.classList.add('ld-go-out');setTimeout(()=>{close();route(id)},reduce?0:240)}
 $('ldSkip').addEventListener('click',()=>go('news'));
-$('ldSur').addEventListener('click',()=>{const ids=Object.keys(D).filter(k=>k!=='calm'||window.firstLight);go(ids[Math.floor(Math.random()*ids.length)])});
+$('ldSur').addEventListener('click',()=>{const ids=Object.keys(D).filter(k=>k!=='learn'&&(k!=='calm'||window.firstLight));go(ids[Math.floor(Math.random()*ids.length)])});
 /*BUG3*//* Escape closes one thing at a time: look first (before any panel closes itself), then leave Home only if nothing was open on top of it */
 let escOver=false;addEventListener('keydown',e=>{if(e.key==='Escape')escOver=(window.happyOver&&happyOver())||!!document.querySelector('.emb-bg.on')},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!escOver&&!document.documentElement.classList.contains('jar-open')&&!ld.hidden&&!ld.classList.contains('ld-out'))go(location.hash&&location.hash!=='#home'?location.hash.slice(1):'news')});
@@ -4775,9 +4784,9 @@ const SP=[
  {k:'feel',b:'t-news',secs:[['news','Feed'],['slow','Not behind'],['sunrise','Sky'],['shake','Shake it off']]},
  {k:'und',b:'t-simple',secs:[['simple','Make it simple'],['feedfix','Fix your feed']]},
  {k:'watch',b:'t-movies',secs:[['movies','Watch'],['read','Read']]},
- {k:'grow',b:'t-onestep',secs:[['onestep','One step'],['habits','Habits']]}
+ {k:'grow',b:'t-onestep',secs:[['onestep','One step'],['habits','Habits'],['learn','Learn']]}
 ];
-const TAB={news:'t-news',sunrise:'t-sunrise',shake:'t-shake',simple:'t-simple',feedfix:'t-feedfix',movies:'t-movies',read:'t-read',onestep:'t-onestep',habits:'t-habits',slow:'t-slow'};
+const TAB={news:'t-news',sunrise:'t-sunrise',shake:'t-shake',simple:'t-simple',feedfix:'t-feedfix',movies:'t-movies',read:'t-read',onestep:'t-onestep',habits:'t-habits',learn:'t-learn',slow:'t-slow'};
 const ALL=Object.keys(TAB).filter(id=>$(id)&&$(TAB[id]));
 const spaceOf=id=>SP.find(s=>s.secs.some(([x])=>x===id));
 let mem={};try{mem=JSON.parse(localStorage.getItem('happy.sp')||'{}')}catch(e){}
@@ -5681,6 +5690,7 @@ const L=[
  {k:'wpl',el:()=>$('wPl'),open:()=>$('wPl')?.open,close:()=>$('wPl').close()},
  {k:'ospl',el:()=>$('osPl'),open:()=>$('osPl')?.open,close:()=>$('osPl').close()},
  {k:'ans',el:()=>$('m2Ans'),open:()=>{const a=$('m2Ans');return !!a&&!a.hidden},close:()=>{const b=$('m2Ans').querySelector('[data-back]');b&&b.click()}},
+ {k:'ln',el:()=>$('lnS'),open:()=>!!$('lnS')&&$('lnS').classList.contains('on'),close:()=>happyLearn.close()},{k:'lnpl',el:()=>$('lnPl'),open:()=>!!$('lnPl')&&$('lnPl').open,close:()=>$('lnPl').close()},/*LRN*/
  {k:'clk',el:strip,open:()=>!!strip()&&strip().classList.contains('open'),close:()=>window.happyClock&&window.happyClock.close()},
  /*BUG3*/{k:'br',el:()=>$('embBr'),open:()=>!!$('embBr')&&$('embBr').classList.contains('emb-on'),close:()=>window.happyEmber&&happyEmber.stopBreath()},
  {k:'snd',el:()=>$('sndSheet'),open:()=>!!$('sndSheet')&&!$('sndSheet').hidden,close:()=>{$('sndSheet').hidden=true;$('sndDisc').setAttribute('aria-expanded','false')}}
@@ -5692,7 +5702,7 @@ function sync(l){const o=!!l.open();
 function watch(){L.forEach(l=>{const el=l.el();if(!el||l.w)return;l.w=1;new MutationObserver(()=>sync(l)).observe(el,{attributes:true,attributeFilter:['open','hidden','class']})})}
 watch();addEventListener('load',watch);setTimeout(watch,1500);
 addEventListener('popstate',e=>{if(skip){skip--;return}
- const k=e.state&&e.state.hx;L.forEach(l=>{if(l.on&&l.k!==k&&l.open()){l.on=false;l.close()}})});
+ const k=e.state&&e.state.hx;L.forEach(l=>{if(l.on&&l.k!==k&&!(l.k==='ln'&&k)/*LRN: still under the page you came back to*/&&l.open()){l.on=false;l.close()}})});
 /* Home gets its own history entry, so Back from a space goes Home, and Back from Home goes to the space */
 let ldWas=R.classList.contains('ld-open');
 new MutationObserver(()=>{const now=R.classList.contains('ld-open');
@@ -6144,9 +6154,10 @@ const P={
  movies:['Watch','sunset','A happy film or show for your time.'],
  read:['Read','park','Feel-good books and short stories.'],
  onestep:['One step','sunfl','One tiny thing for today.'],
- habits:['Habits','leaves','Build small habits, slowly.']
+ habits:['Habits','leaves','Build small habits, slowly.'],
+ learn:['Learn','park','One useful thing from a good book.']
 };
-const SPACES=[['Feel better',['news','slow','sunrise','shake'],'t-news'],['Understand',['simple','feedfix'],'t-simple'],['Unwind',['movies','read'],'t-movies'],['Grow',['onestep','habits'],'t-onestep']];
+const SPACES=[['Feel better',['news','slow','sunrise','shake'],'t-news'],['Understand',['simple','feedfix'],'t-simple'],['Unwind',['movies','read'],'t-movies'],['Grow',['onestep','habits','learn'],'t-onestep']];
 const spaceOf=id=>SPACES.find(s=>s[1].includes(id));
 const vis=()=>Object.keys(P).find(id=>$(id)&&!$(id).hidden)||'news';
 const go=id=>{if(location.hash!=='#'+id)location.hash=id;else{const b=document.querySelector('#spRow button[data-id="'+id+'"]');b&&b.click()}};
@@ -6969,10 +6980,11 @@ const P=[
  ['min','One slow minute','fnd-r-min','','calm','Breathe with Ember','breathe breathing breath minute calm quick panic stress sleep',ember(()=>{E().startBreath()})],
  ['sit','Sit with Ember','fnd-ember','','calm','Pet her, throw a ball, toast a marshmallow','pet ember company alone lonely quiet cuddle flame sleep play ball fetch marshmallow toast draw ride dance teach burn thought worry paper anxious calm flowers',ember(()=>E().openPet('find'))],
  ['heavy','A heavy day','fnd-r-heavy','','calm','Something gentle','sad cry bad day heavy low down hurt depressed worry tired heartbreak',ember(()=>{E().heavyDay()})],
- ['simple','Make it simple','simple','','und','Calm facts about a worry','worry scared war ai money climate news explain fear facts',page('simple')],
+ ['simple','Make it simple','simple','','und','Calm facts about a worry','worry scared war ai money climate news explain fear facts bill bills rent debt',page('simple')],
  ['feedfix','Fix your feed','feedfix','','und','A kinder phone','instagram tiktok youtube algorithm phone doomscroll scroll mute unfollow notifications',page('feedfix')],
  ['onestep','One step','onestep','','grow','One tiny thing today','today task small thing motivation start',page('onestep')],
  ['habits','Habits','habits','','grow','Small habits, slowly','habit walk exercise sleep reading routine tracker',page('habits')],
+ ['learn','Learn','fnd-r-learn','','grow','One useful thing','learn lesson lessons skill skills self help grow useful study better',page('learn')],
  ['movies','Watch','movies','','rest','A film for your time','film films movie movies show series tv netflix cinema',page('movies')],
  ['read','Read','read','','rest','Books and short stories','book books story stories novel bedtime chapter sleep',page('read')],
  ['ton','Tonight','fnd-r-ton','','rest','One pick for this evening','tonight evening pick film choose',()=>$('tntCard')?home(()=>{const t=$('tntCard');t.scrollIntoView({block:'center'});t.click()})():page('movies')()],
@@ -6981,7 +6993,7 @@ const P=[
  ['jar','Smile jar','fnd-r-jar','','mine','Your happy memories','memory memories jar smile photo diary journal gratitude moment',()=>happyJar.open()],
  ['cir','Your circle','fnd-r-cir','','mine','Notes from your people','circle people friends family notes from us messages share private',circle],
  ['fut','Note to future you','fnd-r-fut','','mine','Write now, open it later','future letter later myself time capsule note sealed',()=>window.happyLetters?happyLetters.open():happyFuture.compose()],
- ['help','Talk to someone','fnd-r-help','','','Real people, free','help helpline hotline talk therapist crisis suicide suicidal die harm sad depressed lonely alone emergency doctor call',()=>happyHelp.open()]
+ ['help','Talk to someone','fnd-r-help','','','Real people, free','help helpline hotline talk therapist crisis suicide suicidal die harm sad depressed lonely alone emergency doctor call hopeless hurt hurts hurting scare scares scared afraid unsafe threat threaten threatens abuse abused abusive violent violence',()=>happyHelp.open()]
 ];
 /* things you do, found by typing */
 const A=[
@@ -7000,9 +7012,10 @@ window.happyFaces=faces;
 /* ---------- matching: every typed word must fit a word we know; small typos are fine ---------- */
 const STOP=new Set('a an the to my me i in of for on is it do how can want need with and some something where find open go show please'.split(' '));
 const near=(a,b)=>{if(b.startsWith(a))return a.length===b.length?3:2;if(a.length<4||Math.abs(a.length-b.length)>1)return 0;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return 0;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return 1};
+/*LRN: a lesson opens on its own page*/const lesGo=k=>()=>{page('learn')();let n=0;const t=setInterval(()=>{const s=$('learn');if(s&&!s.hidden&&!(window.happyHome&&happyHome.isOpen)){clearInterval(t);happyLearn.open(k)}else if(n++>30)clearInterval(t)},80)};
 function find(q){const w=q.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(x=>x&&!STOP.has(x));if(!w.length)return[];
- const all=[...A.filter(a=>!a[6]||a[6]()).map((a,i)=>({id:a[0],t:a[1],s:a[2](),k:a[3],im:a[4],go:a[5],act:1,i})),...P.filter(ok).map((p,i)=>({id:p[0],t:p[1],s:p[5],k:p[6],im:p[2],c:p[3],go:p[7],i:i+9}))];
- return all.map(o=>{const T=o.t.toLowerCase().split(' '),K=o.k.split(' ');let s=0,hit=0,sure=0;for(const x of w){const a=Math.max(0,...T.map(t=>near(x,t))),b=Math.max(0,...K.map(t=>near(x,t)));if(a||b){hit++;if(a>1||b>1)sure=1;s+=Math.max(a*2,b*1.5)}}return{...o,sure,n:hit?s+(hit===w.length?6:0):0}}).filter((o,i,l)=>o.n>0&&(o.sure||!l.some(x=>x.sure))).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,5)}
+ const all=[...A.filter(a=>!a[6]||a[6]()).map((a,i)=>({id:a[0],t:a[1],s:a[2](),k:a[3],im:a[4],go:a[5],act:1,i})),...P.filter(ok).map((p,i)=>({id:p[0],t:p[1],s:p[5],k:p[6],im:p[2],c:p[3],go:p[7],i:i+9})),.../*LRN*/((window.happyLearn&&happyLearn.find)||[]).map(([k,t,w,im],i)=>({id:'ln-'+k,t,s:'A short lesson',k:w,im,les:1,go:lesGo(k),i:i+60}))];const safe=/\b(hurt|hopeless|scare|afraid|unsafe|threat|abus|violen)/i.test(q);
+ return all.map(o=>{const T=o.t.toLowerCase().split(' '),K=o.k.split(' ');let s=0,hit=0,sure=0;for(const x of w){const a=Math.max(0,...T.map(t=>near(x,t))),b=Math.max(0,...K.map(t=>near(x,t)));if(a||b){hit++;if(a>1||b>1)sure=1;s+=Math.max(a*2,b*1.5)}}if(safe&&o.id==='help')s+=40;/* these words: real people first */if(o.les)s*=.7;/* a page comes before a lesson with the same word */return{...o,sure,n:hit?s+(hit===w.length?6:0):0}}).filter((o,i,l)=>o.n>0&&(o.sure||!l.some(x=>x.sure))).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,5)}
 window.happyFind={find:q=>find(q).map(o=>o.t),open};
 /* ---------- Happy is one little house: every place is a lit room. Drawn by house.py, the numbers below are house-*.json ---------- */
 const HOUSE={
@@ -7021,8 +7034,9 @@ function house(){
    if(!q){h+=`<span class="fhr fhw fhx" style="${at}"><span class="fhi" style="${inn}"><img src="${W}${i===5?'o3-daisy':'o3-candle'}.webp" alt=""></span></span>`;return}
    const act=typeof q[2]==='string';h+=`<button type="button" class="fhr fhw" data-cir="${q[0]}" style="${at}"${q[0]==='add'?' aria-label="Add someone to your circle"':q[0]==='write'?' aria-label="Write a note to your circle"':''}><span class="fhi" style="${inn}"><i style="--c:${act?'#18181B':HUE[q[2]%6]}">${act?q[2]:esc(q[1][0]||'Y')}</i></span><b>${esc(q[0]==='me'?'You':q[1])}</b></button>`})}
  else{const[x,y,r]=WINS[K+'1'][0],R=r+2;h+=`<span class="fh-em" style="${box((x-R).toFixed(1),(y-R).toFixed(1),2*R,2*R)}"><img src="${W}fnd-ember.webp" alt=""></span>`}
- o.rows.forEach((gs,r)=>{let c=0;const y=o.eb+r*o.fp+o.g;gs.forEach(g=>{const half=Math.floor(c/4),X=i=>o.x0[Math.floor(i/4)]+(i%4)*o.p;h+=`<h3 style="${box(X(c)+2,y-o.g+1,o.p*2,o.g-6)}">${NAME[g]}</h3>`;
-  P.filter(p=>p[4]===g).forEach(p=>{const x=X(c);c++;   h+=`<button type="button" class="fhr" data-go="${p[0]}" style="${box(x,y,o.w,o.h+o.lb)};--d:${Math.round((o.rows.length-1-r)*75+(c%4)*35)}ms"><span class="fhi" style="height:calc(var(--u)*${o.h})"><span class="fhs">${pic(p[2])}</span></span><b style="height:calc(var(--u)*${o.lb-2})">${esc(p[1])}</b></button>`})})});
+ o.rows.forEach((gs,r)=>{let c=0;const y=o.eb+r*o.fp+o.g;/*LRN: a wall has four rooms, or five narrower ones*/const wall=[];gs.forEach(g=>{const k=P.filter(p=>p[4]===g).length,w=wall[wall.length-1];if(w&&w.n<4)w.n+=k;else wall.push({n:k})});{let f=0;wall.forEach((w,i)=>{w.f=f;f+=w.n;w.x=o.x0[i];w.p=4*o.p/Math.max(4,w.n)})}const at=i=>wall.find(w=>i<w.f+w.n)||wall[0],X=i=>{const w=at(i);return +(w.x+(i-w.f)*w.p).toFixed(2)};
+  gs.forEach(g=>{h+=`<h3 style="${box(X(c)+2,y-o.g+1,o.p*2,o.g-6)}">${NAME[g]}</h3>`;
+  P.filter(p=>p[4]===g).forEach(p=>{const x=X(c);c++;   h+=`<button type="button" class="fhr" data-go="${p[0]}" style="${box(x,y,+(at(c-1).p-o.p+o.w).toFixed(2),o.h+o.lb)};--d:${Math.round((o.rows.length-1-r)*75+(c%4)*35)}ms"><span class="fhi" style="height:calc(var(--u)*${o.h})"><span class="fhs">${pic(p[2])}</span></span><b style="height:calc(var(--u)*${o.lb-2})">${esc(p[1])}</b></button>`})})});
  const[dx,dy,dw,dh]=o.door,[tx,ty,tw]=o.dt;h+=`<button type="button" class="fhr fhd" data-go="help" style="${box(dx-4,dy-6,tx+tw-dx,dh+10)}"><b style="left:calc(var(--u)*${tx-dx+4});top:calc(var(--u)*${ty-dy+6})">Talk to someone<small>Real people, free</small></b></button>`;
  return `<div class="fh fh-off" data-k="${K}" style="--W:${o.W};--H:${o.H};--BL:${o.BL};--lb:${o.lb};--m:url(${im})">${RM?'':`<i class="fh-sm" style="left:calc(var(--u)*${o.sm[0]});top:calc(var(--u)*${o.sm[1]-18})"></i>`.repeat(4)}${h}<img src="${im}" alt="" decoding="async"><span class="fh-nt"></span></div>`}
 function size(){const h=S&&S.querySelector('.fh');if(!h)return;const o=HOUSE[h.dataset.k],w=innerWidth,u=h.dataset.k==='phone'?Math.min(w,470)/o.W:Math.max(.78,Math.min((w-60)/o.W,(innerHeight-83)/o.H,1.5)),free=innerHeight-83-o.H*u;h.style.marginTop=h.dataset.k==='lap'&&free>80?Math.min(free*.42,260).toFixed(0)+'px':'';S.style.setProperty('--u',u.toFixed(4)+'px');h.style.setProperty('--fs',Math.max(h.dataset.k==='phone'?11.6:12,o.fs*u).toFixed(2))}
@@ -7075,7 +7089,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&S&&S.classList.contains('on'
 const cirGo=k=>k==='add'?()=>F().invite():k==='write'?()=>F().compose():()=>F().notes();
 function click(e){if(e.target.closest('.kep-x'))return close();
  const c=e.target.closest('[data-cir]');if(c){if(c.dataset.cir==='add'){F().invite();return}return walk(c,cirGo(c.dataset.cir))}
- const g=e.target.closest('[data-go]');if(!g)return;const id=g.dataset.go,o=P.find(p=>p[0]===id),a=A.find(p=>p[0]===id);if(id==='add'&&F().member){F().invite();return}walk(g,o?o[7]:a[5])}
+ const g=e.target.closest('[data-go]');if(!g)return;const id=g.dataset.go,o=P.find(p=>p[0]===id),a=A.find(p=>p[0]===id);if(id==='add'&&F().member){F().invite();return}walk(g,o?o[7]:a?a[5]:lesGo(id.slice(3))/*LRN*/)}
 /* ---------- the button ---------- */
 const b=document.createElement('button');b.id='fndB';b.type='button';b.setAttribute('aria-label','Find anything');b.innerHTML=LENS+'<span>Find</span>';b.onclick=()=>open();document.querySelector('.top').appendChild(b);
 setTimeout(()=>b.classList.add('fnd-gl'),1800);
@@ -8255,11 +8269,11 @@ function load(k){return cache[k]||(cache[k]=fetch('books/'+k+'.json').then(r=>{i
 function label(c,i){if(!c.n&&BOOK.ch.length===1)return '';return (c.lb||'Chapter')+(c.n?' '+c.n:'')}
 let GIFT=null;
 function chHtml(i){const c=BOOK.ch[i],one=BOOK.ch.length===1;
- const head=one?`<div class="rd-chh rd-one"><div class="rd-tt">${esc(c.t||BOOK.title)}</div><div class="rd-lb">${esc(BOOK.author)}</div></div>`
+ const head=META&&META.ln?`<div class="rd-chh${c.pic==null?' ln-no':''}">${c.pic==null?'':`<div class="rd-im" style="--lni:url(img/learn/${c.pic}.webp)"></div>`}<div class="rd-lb">${esc(c.n?c.lb+' '+c.n:c.lb||'')}</div><div class="rd-tt">${esc(c.t)}</div></div>`:one?`<div class="rd-chh rd-one"><div class="rd-tt">${esc(c.t||BOOK.title)}</div><div class="rd-lb">${esc(BOOK.author)}</div></div>`
   :`<div class="rd-chh">${c.n?`<div class="rd-num">${esc(c.n)}</div>`:''}<div class="rd-lb">${esc(label(c,i))}</div>${c.t?`<div class="rd-tt">${esc(c.t)}</div>`:''}</div>`;
  const gend=GIFT&&GIFT.k===META.k&&GIFT.c===i&&i<BOOK.ch.length-1?`<div class="rd-gend"><span>\u2042</span><p>That was this week\u2019s gift.</p><p>Turn the page to keep reading. Your place is saved.</p></div>`:'';
  return `<div class="rd-ch" data-c="${i}">${head}${c.h.replace(/class="pl"/g,'class="rd-pl"').replace(/class="sp"/g,'class="rd-sp"')}${gend}</div>`}
-function endHtml(){const L1=firstLine(0),L2=lastLine();
+function endHtml(){if(META&&META.ln)return happyLearn.end(META.k);const L1=firstLine(0),L2=lastLine();
  return `<div class="rd-end"><div class="rd-the">The end</div><p class="rd-q">Save a line from it? It goes in your Smile jar.</p>`+
  (L1?`<button type="button" class="rd-ln" data-l="${esc(L1)}"><small>The first line</small>${esc(L1)}</button>`:'')+
  (L2&&L2!==L1?`<button type="button" class="rd-ln" data-l="${esc(L2)}"><small>The last line</small>${esc(L2)}</button>`:'')+
@@ -8314,7 +8328,7 @@ function rewin(c,a){const n=BOOK.ch.length,lo=Math.max(0,c-1),hi=Math.min(n-1,c+
 function edge(){const c=curCh();if((c===win[0]&&c>0)||(c===win[1]&&c<BOOK.ch.length-1)){rewin(c,anchor())}}
 /* saving */
 let saveT;function save(now){clearTimeout(saveT);const put=()=>{if(!META||!BOOK)return;const P=LS.get('happy.rd.pos',{}),a=anchor();
- P[META.k]={c:a.c,i:a.i,o:a.o||0,at:Date.now()};LS.set('happy.rd.pos',P);dispatchEvent(new CustomEvent('happy:reader',{detail:{k:META.k}}))};if(now===true)put();else saveT=setTimeout(put,350)}
+ P[META.k]={c:a.c,i:a.i,o:a.o||0,at:Date.now()};if(BOOK.v)P[META.k].v=BOOK.v;/*LRN*/LS.set('happy.rd.pos',P);dispatchEvent(new CustomEvent('happy:reader',{detail:{k:META.k}}))};if(now===true)put();else saveT=setTimeout(put,350)}
 function mkey(){const a=anchor();return a.c+':'+a.i}
 function isMarked(){if(!META)return false;return (LS.get('happy.rd.marks',{})[META.k]||[]).includes(mkey())}
 
@@ -8438,7 +8452,7 @@ function flare(e){if(RM.matches)return;const f=document.createElement('div');f.c
 /* ---------- open / close ---------- */
 async function open(k,o){o=o||{};
  if(R.classList.contains('rd-on'))return;
- const list=(window.happyBooks&&happyBooks.list)||[];META=o.book||list.find(b=>b.k===k)||{k,t:'',a:''};
+ const list=(window.happyBooks&&happyBooks.list)||[];META=o.book||list.find(b=>b.k===k)||(window.happyLearn&&happyLearn.book(k))||{k,t:'',a:''};R.classList.toggle('ln-les',!!META.ln);R.dataset.les=META.ln?META.k:'';$('rdBack').innerHTML='&larr; '+(META.ln?'Back':'Shelf');/*LRN*/
  BOOK=null;FL.innerHTML='';$('rdFoot').textContent='';ctl(false);$('rdWrite').classList.remove('rd-v');
  const ti=$('rdTitle');ti.classList.remove('rd-gone');ti.querySelector('.rd-tb').textContent=META.t||'';ti.querySelector('.rd-ta').textContent=META.a||'';
  $('rdBt').textContent=META.t||'';
@@ -8450,15 +8464,15 @@ async function open(k,o){o=o||{};
   R.animate([{clipPath:ins,opacity:.6},{clipPath:'inset(0 0 0 0 round 0)',opacity:1}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'})}
  else R.animate&&R.animate([{opacity:0},{opacity:1}],{duration:240});
  const t0=performance.now();
- let got;try{got=await load(k)}catch(e){if(META.k===k)ti.querySelector('.rd-ta').textContent='Could not open this book. Check your connection and try again.';return}
+ let got;try{got=await load(k)}catch(e){if(META.k===k)ti.querySelector('.rd-ta').textContent=META.ln?'This lesson needs a connection. The card and the small try work without one.':'Could not open this book. Check your connection and try again.';return}
  if(META.k!==k||!R.classList.contains('rd-on')||closing)return;BOOK=got;
  $('rdChs').innerHTML=BOOK.ch.length>1?BOOK.ch.map((c,i)=>`<button type="button" data-c="${i}"><small>${esc(c.n||i+1)}</small><span>${esc(c.t||label(c,i))}</span></button>`).join(''):'';
  $('rdChB').hidden=BOOK.ch.length<2;
  GIFT=o.ch!=null&&o.gift?{k,c:o.ch}:null;
- let pos=o.ch!=null&&BOOK.ch[o.ch]?{c:o.ch,i:0,o:0,fresh:1}:LS.get('happy.rd.pos',{})[k];if(pos&&pos.i===-1)pos=null;/*BUG3: finished, so start again*/
+ let pos=o.ch!=null&&BOOK.ch[o.ch]?{c:o.ch,i:0,o:0,fresh:1}:LS.get('happy.rd.pos',{})[k];if(pos&&pos.i===-1)pos=null;/*BUG3: finished, so start again*/if(pos&&BOOK.v&&pos.v!==BOOK.v)pos={c:pos.c,i:0,o:0};/*LRN: the text was corrected, so the start of that part*/
  const c=pos&&BOOK.ch[pos.c]?pos.c:0;
  render(Math.max(0,c-1),Math.min(BOOK.ch.length-1,c+1));
- if(document.fonts&&document.fonts.load){try{await Promise.race([document.fonts.load(`${fs}px Literata`),new Promise(r=>setTimeout(r,900))])}catch(e){}}
+ if(document.fonts&&document.fonts.load){try{await Promise.race([META.ln?Promise.all([`${fs}px Literata`,`600 ${fs}px Literata`,'600 16px "Schibsted Grotesk"','800 30px "Schibsted Grotesk"'].map(f=>document.fonts.load(f))):document.fonts.load(`${fs}px Literata`),new Promise(r=>setTimeout(r,900))])}catch(e){}}
  if(META.k!==k||BOOK!==got||closing)return;
  layout();goAnchor(pos?{c,i:pos.i,o:pos.o||0}:{c:0,i:0},false);
  const wait=Math.max(0,700-(performance.now()-t0));
@@ -8471,7 +8485,7 @@ function close(fromPop){if(!R.classList.contains('rd-on'))return;/*BUG4*/window.
  R.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.97)'}],{duration:300,easing:'ease-in'}).onfinish=done}
 addEventListener('popstate',()=>{if(pushed&&!(history.state&&history.state.hx==='rd')){pushed=false;close(true)}});
 /*BUG4*/window.happyLeave.room('book',()=>R.classList.contains('rd-on')&&!closing&&BOOK&&META?{k:META.k,t:META.t,a:META.a,w:$('rdWrite').classList.contains('rd-v')?$('rdWt').value:null}:0,
- async d=>{const known=((window.happyBooks&&happyBooks.list)||[]).some(b=>b.k===d.k);await open(d.k,known?{}:{book:{k:d.k,t:d.t||'',a:d.a||''}});if(d.w!=null&&BOOK&&META.k===d.k){$('rdWt').value=d.w;openWrite()}});
+ async d=>{const les=window.happyLearn&&happyLearn.book(d.k),known=les||((window.happyBooks&&happyBooks.list)||[]).some(b=>b.k===d.k);if(les){happyLearn.open(d.k,{still:1});await window.happyLeave.nap(60)}/*LRN: its page under it, with its own Back step*/await open(d.k,known?{}:{book:{k:d.k,t:d.t||'',a:d.a||''}});if(d.w!=null&&BOOK&&META.k===d.k){$('rdWt').value=d.w;openWrite()}});
 window.happyReader={open,close,get book(){return META}};
 })();
 </script>
@@ -9184,7 +9198,7 @@ function seatList(){
  /*LNK*/const tp=!resting&&window.happyTip&&happyTip();if(tp)return[tp];const h=homeSeat()||pageSeat();return h?[h]:[barSeat()]}
 function seatTarget(){return seatList()[0]}
 /* Ember steps aside where it would get in the way */
-function shouldHide(){const c=D.classList;if(c.contains('fl-open')||c.contains('rd-on')||c.contains('bk-on'))return true;
+function shouldHide(){const c=D.classList;if(c.contains('fl-open')||c.contains('rd-on')||c.contains('bk-on')||c.contains('ln-on')/*LRN*/)return true;
  const n=performance.now();if(n-(shouldHide.at||0)>140){shouldHide.at=n;shouldHide.ov=!!document.querySelector('.fru-ly.on,.kep-sh.on')}
  return shouldHide.ov}
 
@@ -11488,7 +11502,7 @@ let lastRect=null,lastPic='';const rectFor=t=>{const c=t.closest&&t.closest('[da
 const NAV='.tabs button:not([aria-haspopup]),#spRow button,[data-hnv],.hnv-go[data-to],.hnv-ff,.phn-next button,.logo';
 const TILE='#ldGrid [data-go]:not([data-go=calm])';
 const STEP='.m2-back,#hbPicks .hb-pick,#hbWhen button,#hbBack,#hbChange,#hbKeep',SOFT='.wx-more,#tntCard.ftu-mini';
-const ORDER=['ld','news','slow','sunrise','shake','simple','feedfix','movies','read','onestep','habits'];
+const ORDER=['ld','news','slow','sunrise','shake','simple','feedfix','movies','read','onestep','habits','learn'];
 const panels=()=>[...document.querySelectorAll('[role=tabpanel]:not(#ldGrid)')];
 const now=()=>R.classList.contains('ld-open')?'ld':(panels().find(p=>!p.hidden)||{}).id||'';
 const BG={news:'#1f2338',sunrise:'#2a2136',shake:'#c9cdd2',slow:'#e98a5b',ld:'#fcfbf8'};
@@ -11589,6 +11603,362 @@ window.happyFeel={change};
 })();
 </script>
 <!-- FEL END -->
+<!-- LRN START: Learn, the third part of Grow: six goals, each with a card, a short lesson, a talk, the book and one small try (23 Dec 2026). Source: happy-web/extras/learn/ (README.md, splice.py) -->
+<style id="lnCss">
+/* ---------- the page: six small worlds, wall to wall ---------- */
+/* like every page of Happy: on a laptop the page itself scrolls, on a phone block PHN lets the whole document scroll */
+#learn{--lnk:#101512;position:fixed;inset:0;z-index:3;overflow-x:hidden;overflow-y:auto;background:linear-gradient(#A83461,#A83461) 0 0/100% 760px no-repeat local var(--lnk);color:#fff;padding:0!important;font-family:var(--ft),system-ui,sans-serif}
+#learn .ln-hd{padding:clamp(222px,64vw,300px) 21px 24px;box-sizing:border-box;position:relative}
+/* a soft shade under the white words, no edge to see */
+#learn .ln-hd::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:44%;bottom:-30px;background:linear-gradient(180deg,rgba(120,24,62,0),rgba(120,24,62,.42) 40%,rgba(120,24,62,.42))}
+#learn .ln-hd h2,#learn .ln-hd p{text-shadow:0 1px 14px rgba(92,10,44,.45)}
+#learn .ln-hd h2{margin:0;font-size:43px;line-height:.96;letter-spacing:-.045em;font-weight:800;max-width:9.4ch;text-wrap:balance}
+#learn .ln-hd h2 br{display:none}
+#learn .ln-hd p{margin:12px 0 0;font-size:17px;line-height:1.35;font-weight:500;max-width:30ch}
+.ln-wall{display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:1}
+.ln-g{appearance:none;border:0;margin:0;padding:0;position:relative;display:block;overflow:hidden;height:288px;background:var(--lnc);color:var(--lnt,#fff);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ln-g:nth-child(3n+1){grid-column:1/-1;height:304px}
+.wld-hh[data-w=learn]::after{display:none}
+.ln-g:first-child{border-radius:26px 26px 0 0}
+.ln-g i{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ln-g::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,transparent,var(--lnf) 88%)}
+.ln-g b{position:absolute;left:18px;right:4px;bottom:18px;z-index:1;font-size:clamp(19px,5.65vw,24px);line-height:1.02;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.ln-g:nth-child(3n+1) b{left:21px;bottom:22px;font-size:36px;letter-spacing:-.045em}
+@media(max-width:350px){.ln-wall .ln-g:not(:nth-child(3n+1)) b{left:14px;font-size:18px}}
+.ln-g:active i{transform:scale(1.03)}
+.ln-g:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.ln-g u{position:absolute;z-index:2;top:-4px;right:24px;width:22px;height:74px;background:linear-gradient(90deg,#C94A2C,#E4633F 40%,#C94A2C);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 11px),0 100%)}
+.ln-g u{display:none}.ln-g.ln-rib u{display:block}
+.ln-ft{margin:0;padding:30px 21px 150px;font-size:15px;line-height:1.45;color:rgba(255,255,255,.72)}
+@media(hover:hover){.ln-g:hover i{transform:scale(1.035)}}
+@media(min-width:900px){
+ #learn .ln-hd{padding:160px 0 40px max(30px,calc(50vw - 600px))}
+ #learn .ln-hd::before{top:0;bottom:0;right:36%;background:radial-gradient(75% 90% at 18% 66%,rgba(120,24,62,.62),rgba(120,24,62,.34) 55%,rgba(120,24,62,0))}
+ #learn .ln-hd h2{font-size:76px;max-width:none;text-wrap:wrap}#learn .ln-hd h2 br{display:inline!important}#learn .ln-hd p{font-size:19px;margin-top:18px}
+ .ln-wall{grid-template-columns:repeat(3,1fr)}
+ .ln-g,.ln-g:nth-child(3n+1){grid-column:auto;height:clamp(350px,calc(100vh - 505px),460px)} /* the music button sits bottom left: the first row ends above it */
+ .ln-g:first-child{border-radius:26px 0 0 0}.ln-g:nth-child(3){border-radius:0 26px 0 0}
+ .ln-g b,.ln-g:nth-child(3n+1) b{left:34px;right:34px;bottom:32px;font-size:37px;letter-spacing:-.045em;max-width:9em}
+ .ln-ft{padding:36px max(30px,calc(50vw - 600px)) 80px}
+}
+/* a low screen: a shorter opening, so the first row ends well above the music button */
+@media(min-width:900px) and (max-height:810px){
+ #learn .ln-hd{padding-top:128px;padding-bottom:28px}#learn .ln-hd h2{font-size:66px}
+ .ln-g,.ln-g:nth-child(3n+1){height:300px}.ln-g b,.ln-g:nth-child(3n+1) b{bottom:26px}
+}
+/* ---------- a lesson ---------- */
+#lnS{position:fixed;inset:0;z-index:210;display:none;overflow:auto;overscroll-behavior:contain;background:rgb(var(--lnd));color:#fff;font-family:var(--ft),system-ui,sans-serif;--lnd:15,81,80;--lnl:20,108,107;--lns:10,66,65;--lnx:6,40,40;--lnq:#CDE9E4;--lni:#0E6B67;--lnj:#0C4443;--bar:#0F5150;--bar-t:#1B817D;-webkit-font-smoothing:antialiased}
+#lnS.on{display:block}#lnS.ln-away{visibility:hidden}
+html.ln-on #fndB,html.ln-on #sndDisc{visibility:hidden}
+#lnS button,#lnS a{font:inherit;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ln-pic{position:relative;height:calc(100vw*.98);background:var(--lnh) 50% 52%/cover no-repeat}
+.ln-pic::after{content:"";position:absolute;inset:auto 0 -1px;height:58%;background:linear-gradient(180deg,rgba(var(--lnd),0),rgb(var(--lnd)) 88%)}
+#lnS .ln-x{position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));left:14px;height:44px;padding:0 16px 0 12px;border:0;border-radius:99px;background:rgba(var(--lnx),.62);display:flex;align-items:center;gap:7px;font-size:15px;font-weight:650;cursor:pointer}
+.ln-x svg{width:17px;height:17px}
+.ln-in{position:relative;z-index:2;margin-top:-92px;padding:0 21px 48px}
+.ln-in h2{margin:0;font-size:46px;line-height:.93;letter-spacing:-.05em;font-weight:800;text-wrap:balance;text-shadow:0 2px 18px rgba(4,34,34,.45)}
+.ln-in .ln-by{text-wrap:balance;margin:12px 0 0;font-size:15.5px;line-height:1.35;font-weight:500;color:var(--lnq)}
+/* the card: real paper, ruled, small enough for a pocket */
+.ln-card{margin:22px -5px 0;padding:19px 20px 18px;list-style:none;background:#FFFAEE;color:#152A29;border-radius:5px;transform:rotate(-1.1deg);box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(0,30,30,.35),0 18px 34px -10px rgba(0,26,26,.6);background-image:linear-gradient(180deg,rgba(255,255,255,.7),transparent 40%),none}
+.ln-card li{margin:0;padding:0 0 13px;display:block}
+.ln-card li:last-child{padding-bottom:0}
+.ln-card b{display:block;font-size:20px;line-height:1.15;letter-spacing:-.03em;font-weight:800}
+.ln-card span{display:block;text-wrap:balance;margin-top:3px;font-size:16.5px;line-height:1.3;color:var(--lni);font-weight:600}
+#lnS .ln-go{display:flex;width:100%;align-items:center;justify-content:space-between;margin:26px 0 0;height:64px;padding:0 24px;border:0;border-radius:18px;background:#F6BD3C;color:#241703;font-size:20px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 12px 24px -12px rgba(0,20,20,.7)}
+.ln-go small{font-size:15px;font-weight:650;letter-spacing:0}
+.ln-go:active{transform:scale(.985)}
+.ln-more{margin:20px 0 0;padding:0;list-style:none}
+.ln-more>*{display:flex;align-items:center;gap:15px;min-height:76px;border-top:1px solid rgba(255,255,255,.17)}
+.ln-more>*:first-child{border-top:0}
+.ln-more img{width:74px;height:56px;object-fit:cover;border-radius:9px;flex:none}
+.ln-more .ln-bk{object-fit:contain;border-radius:0}
+.ln-more b{display:block;font-size:17px;letter-spacing:-.02em;font-weight:750;line-height:1.2}
+.ln-more span{display:block;font-size:14.5px;line-height:1.3;color:var(--lnq);margin-top:2px}
+/* the small try: it shows here once you know it, or when the lesson itself can't load */
+.ln-tr{margin:24px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.17)}
+.ln-tr[hidden]{display:none}
+.ln-tr small{display:block;font-size:15px;font-weight:650;color:var(--lnq)}
+.ln-tr b{display:block;margin-top:5px;font-size:25px;line-height:1.08;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
+.ln-tr p{margin:9px 0 0;font-size:15.5px;line-height:1.4;color:var(--lnq)}
+.ln-tr div{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+#lnS .ln-tr button{height:50px;padding:0 20px;border:0;border-radius:15px;background:rgba(255,255,255,.15);font-size:17px;font-weight:750;letter-spacing:-.015em;cursor:pointer}
+#lnS .ln-tr .ln-did{background:#FFFAEE;color:var(--lnj)}
+#lnS .ln-tr button:active{transform:scale(.97)}
+#lnS :focus-visible,#lnPl :focus-visible{outline:3px solid #FFE08A;outline-offset:3px}
+.ln-more button{appearance:none;border:0;background:none;padding:0;text-align:left;width:100%;cursor:pointer}
+/* each goal has its own colours, taken from its picture. lnd: under the words, lnl: laptop, lns: shade and panel, lnq: small words, lni: ink on the card */
+#lnS[data-k=small-habit]{--lnd:104,60,6;--lnl:150,98,18;--lns:84,46,4;--lnx:66,36,2;--lnq:#FCE9C4;--lni:#8A4E00;--lnj:#5B3303;--bar:#683C06;--bar-t:#E9B65B}
+#lnS[data-k=money]{--lnd:27,80,60;--lnl:58,128,98;--lns:19,62,46;--lnx:12,46,34;--lnq:#D5F0E1;--lni:#17684A;--lnj:#134533;--bar:#1B503C;--bar-t:#7DBB99}
+#lnS[data-k=speak]{--lnd:74,21,11;--lnl:112,20,20;--lns:52,12,8;--lnx:38,8,6;--lnq:#F8D5C8;--lni:#A3131F;--lnj:#5E0D14;--bar:#4A150B;--bar-t:#7C0B12}
+#lnS[data-k=start]{--lnd:23,82,126;--lnl:62,130,180;--lns:14,58,92;--lnx:8,42,68;--lnq:#D5EAF8;--lni:#1A5F93;--lnj:#0F3F63;--bar:#17527E;--bar-t:#6DB0DE}
+#lnS[data-k=switch-off]{--lnd:20,21,59;--lnl:42,44,104;--lns:14,15,44;--lnx:9,10,32;--lnq:#D3D5F5;--lni:#3B3E8C;--lnj:#22245C;--bar:#14153B;--bar-t:#26285E}
+/* the author's talk */
+#lnPl{border:0;padding:0;margin:auto;width:min(100% - 24px,960px);background:#000;overflow:visible;box-shadow:0 30px 80px rgba(0,0,0,.6)}#lnPl::backdrop{background:rgba(4,26,26,.86)}
+#lnPl div{position:relative;aspect-ratio:16/9}#lnPl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#lnPl button{position:absolute;right:0;top:-58px;height:46px;padding:0 18px;border:0;border-radius:99px;background:#FFFAEE;color:#0C4443;font:700 16px/1 var(--ft),system-ui,sans-serif;cursor:pointer}
+#lnTo{position:fixed;z-index:2147482000;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(84vw,420px);width:max-content;box-sizing:border-box;padding:14px 20px;border-radius:16px;background:#FFFAEE;color:#152A29;font:650 16px/1.3 var(--ft),system-ui,sans-serif;box-shadow:0 14px 34px -8px rgba(0,20,20,.6);text-align:center;text-wrap:balance}#lnTo[hidden]{display:none}
+.ln-sm{margin:18px 0 0;font-size:14.5px;line-height:1.5;color:var(--lnq)}
+.ln-sm button{border:0;background:none;padding:10px 0;margin:-10px 0;text-decoration:underline!important;text-underline-offset:3px;font-weight:700!important;color:#fff!important;cursor:pointer}
+@media(min-width:900px){
+ #lnS{overflow:auto;background:rgb(var(--lnl))}
+ .ln-pic{position:absolute;inset:0;height:max(100%,800px);background:var(--lnw) 50% 60%/cover no-repeat}
+ .ln-pic::after{inset:0;height:auto;background:linear-gradient(90deg,rgba(var(--lns),.78),rgba(var(--lns),.35) 40%,transparent 58%),linear-gradient(0deg,rgba(var(--lns),.94),rgba(var(--lns),0) 27%)}#lnS:is([data-k=small-habit],[data-k=start]) .ln-pic::after{background:linear-gradient(90deg,rgba(var(--lns),.95),rgba(var(--lns),.88) 27%,rgba(var(--lns),.6) 40%,rgba(var(--lns),0) 58%),linear-gradient(0deg,rgba(var(--lns),.97),rgba(var(--lns),.84) 14%,rgba(var(--lns),0) 33%)}
+ #lnS .ln-x{top:26px;left:max(30px,calc(50vw - 600px))}
+ .ln-in{margin:0;min-height:max(100vh,800px);box-sizing:border-box;padding:104px max(30px,calc(50vw - 600px)) 30px;display:grid;grid-template-columns:440px 1fr;grid-template-rows:auto auto auto auto 1fr auto auto}
+ .ln-tr{grid-column:2;grid-row:3/8;align-self:end;justify-self:end;width:330px;box-sizing:border-box;margin:0;padding:22px 24px 24px;border:0;border-radius:5px;background:rgb(var(--lns))}.ln-tr b{font-size:26px}
+ .ln-in h2{font-size:80px;grid-column:1/-1;max-width:7.4ch}#lnS:not([data-k=hard-talk]) h2{max-width:11.6ch;text-wrap:balance}.ln-in .ln-by{font-size:18px;grid-column:1/-1;margin-top:18px}
+ .ln-card{grid-column:1;margin-top:28px;padding:24px 28px 22px}.ln-card b{font-size:23px}.ln-card span{font-size:18px}
+ #lnS .ln-go{grid-column:1;margin-top:26px}
+ .ln-more{grid-column:1/-1;grid-row:6;display:flex;gap:52px;margin-top:26px}.ln-more>*,.ln-more button{border:0;min-height:0;width:auto}.ln-more{flex-wrap:wrap;row-gap:18px}
+ .ln-tr:not([hidden])~.ln-more,.ln-tr:not([hidden])~.ln-sm{margin-right:360px}
+ .ln-sm{grid-column:1/-1;grid-row:7;margin-top:18px}
+}
+/* a tablet held upright: the picture stops at half the screen, the words stand in one calm column */
+@media(min-width:600px) and (max-width:899px){
+ .ln-pic{height:62vw}.ln-in{margin-top:-120px;padding:0 max(40px,calc(50vw - 300px)) 60px}.ln-in h2{font-size:64px}
+}
+/* a phone on its side */
+@media(max-height:500px) and (max-width:899px){
+ #learn .ln-hd{padding-top:118px}.ln-pic{height:88vh;background-position:50% 64%}.ln-in{margin-top:-128px;padding:0 max(40px,calc(50vw - 300px)) 40px}.ln-in h2{font-size:52px}
+}
+/* ---------- inside the reader ---------- */
+#rdR.ln-les{--rser:'Literata',Georgia,serif;--lnink:#0E6B67}
+#rdR.ln-les[data-tint="night"]{--lnink:#7FD1C6}
+#rdR.ln-les[data-les=small-habit]{--lnink:#8A4E00}#rdR.ln-les[data-les=small-habit][data-tint="night"]{--lnink:#F2C46A}
+#rdR.ln-les[data-les=money]{--lnink:#17684A}#rdR.ln-les[data-les=money][data-tint="night"]{--lnink:#8FD6B2}
+@media(max-width:480px){#rdR.ln-les .rd-t{visibility:hidden}}/* a name that is cut in half says nothing */
+#rdR.ln-les[data-les=speak]{--lnink:#A3131F}#rdR.ln-les[data-les=speak][data-tint="night"]{--lnink:#F5A08F}
+#rdR.ln-les[data-les=start]{--lnink:#1A5F93}#rdR.ln-les[data-les=start][data-tint="night"]{--lnink:#8CC8F0}
+#rdR.ln-les[data-les=switch-off]{--lnink:#3B3E8C}#rdR.ln-les[data-les=switch-off][data-tint="night"]{--lnink:#B3B6F5}
+.ln-les .rd-title .rd-tb{font-family:var(--ft),system-ui,sans-serif;font-style:normal;font-weight:800;line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+.ln-les .rd-title .rd-ta{font-size:16.5px;line-height:1.4;letter-spacing:0;text-transform:none;font-weight:500;max-width:27ch;text-wrap:balance}
+.ln-les .rd-flow{line-height:1.6;hyphens:manual;-webkit-hyphens:manual;text-align:left}
+.ln-les .rd-flow p{text-indent:0;margin:0 0 .82em}
+.ln-les .rd-flow .rd-ch>p:first-of-type::first-line{font-variant:normal;letter-spacing:0}
+.ln-les .rd-chh{padding-top:0;margin-bottom:1.15em}
+.ln-les .rd-chh .rd-num{display:none}
+.ln-les .rd-chh .rd-im{height:min(31vh,250px);margin:0 0 22px;border-radius:5px;background:var(--lni) 50% 56%/cover no-repeat;position:relative}
+.ln-les.rd-spread .rd-chh .rd-im{background-position:50% 52%;height:min(33vh,300px);margin:0 0 28px;border-radius:4px}
+.ln-les .rd-chh.ln-no{padding-top:34px}
+.ln-les .rd-chh .rd-lb{letter-spacing:0;text-transform:none;font-size:15px;font-weight:700;color:var(--lnink);margin-bottom:.35em}
+.ln-les .rd-chh .rd-tt{font-family:var(--ft),system-ui,sans-serif;font-style:normal;font-weight:800;font-size:1.86em;line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.ln-les .ln-say{margin:.35em 0 1.15em;break-inside:avoid;font-family:var(--ft),system-ui,sans-serif;color:var(--lnink)}
+.ln-les .rd-flow .ln-say p{margin:0 0 .5em;font-size:1.3em;line-height:1.16;letter-spacing:-.032em;font-weight:750;text-indent:-.44em;padding-left:.44em}
+.ln-les .rd-flow .ln-do p{text-indent:0;padding-left:0}
+.ln-les .rd-flow p.ln-to{margin:0 0 -.05em;font-family:var(--ft),system-ui,sans-serif;font-size:.84em;font-weight:650;color:var(--rtx2);break-after:avoid}
+.ln-les .rd-flow blockquote{margin:.2em 0 1.2em;break-inside:avoid}.ln-les .rd-flow blockquote p{font-size:1.24em;line-height:1.36;margin:0}
+.ln-safe{break-inside:avoid;margin:1.5em 0 0;padding:1.05em 0 0;border-top:2px solid var(--rtx);font-family:var(--ft),system-ui,sans-serif}
+.ln-safe>b{display:block;font-size:1.1em;letter-spacing:-.02em;margin-bottom:.3em}.ln-les .rd-flow .ln-safe p{font-size:.92em;line-height:1.48;margin:0}
+#rdR .ln-help{display:inline-flex;align-items:center;height:46px;margin:14px 0 0;padding:0 20px;border-radius:14px;background:var(--rtx);color:var(--rbg);font-family:var(--ft),system-ui,sans-serif;font-size:16px;font-weight:700}
+.ln-if{break-inside:avoid;margin:0 0 1em;padding-top:.85em;border-top:1px solid color-mix(in srgb,var(--rtx) 20%,transparent)}
+.ln-if b{font-family:var(--ft),system-ui,sans-serif;font-weight:800;font-size:1.06em;letter-spacing:-.025em}.ln-les .rd-flow .ln-if p{margin:.15em 0 0;font-size:.96em}
+.ln-les .rd-flow .ln-src{font-size:.88em;line-height:1.5}.ln-les .rd-flow .ln-src ul{margin:0 0 1em;padding:0 0 0 1.1em}.ln-les .rd-flow .ln-src li{margin:0 0 .35em}
+/* the last page: one small try */
+.ln-les .ln-end{padding-top:0}.ln-end{break-before:column;font-family:var(--ft),system-ui,sans-serif;text-align:left;text-indent:0}
+.ln-end .rd-im{height:min(33vh,300px);margin:0 0 24px;border-radius:5px;background:var(--lni) 50% 56%/cover no-repeat}
+.ln-les.rd-spread .ln-end .rd-im{height:min(38vh,360px);margin:0 0 30px;border-radius:4px}
+.ln-end small{display:block;font-size:15px;font-weight:700;color:var(--lnink);margin-bottom:8px}
+.ln-les .rd-flow .ln-end h3{margin:0;font-size:33px;line-height:1.02;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
+.ln-les .rd-flow .ln-end p{text-wrap:balance;font-size:16px;line-height:1.4;margin:12px 0 0;color:color-mix(in srgb,var(--rtx) 78%,transparent)}
+@media(max-height:640px){.ln-end .rd-im{height:23vh;margin-bottom:14px}.ln-les .rd-flow .ln-end h3{font-size:27px}}
+@media(max-height:500px){.ln-les .ln-end .rd-im{display:none}}
+.ln-end div.ln-bt{display:flex;gap:10px;margin-top:24px}
+#rdR .ln-bt button{height:58px;border-radius:18px;font-size:18px;font-weight:800;letter-spacing:-.02em;padding:0 24px;pointer-events:auto}
+#rdR .ln-bt .ln-yes{flex:1;background:#F6BD3C;color:#241703;box-shadow:0 10px 20px -12px rgba(60,30,0,.7)}
+#rdR .ln-bt .ln-nah{color:var(--rtx);font-weight:650}
+.ln-end .ln-ok{display:none;margin-top:24px}.ln-end .ln-ok b{display:block;font-size:19px;line-height:1.25;font-weight:750;letter-spacing:-.025em;color:var(--lnink);text-wrap:balance}
+#rdR .ln-ok button{height:52px;margin-top:16px;padding:0 22px;border-radius:16px;background:var(--rtx);color:var(--rbg);font-size:17px;font-weight:750;letter-spacing:-.015em}
+.ln-end.ln-said .ln-bt{display:none}.ln-end.ln-said .ln-ok{display:block}
+/* the try in One step */
+.ln-from{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em;margin-bottom:5px}
+#osRung.ln-try{max-width:15.5em}#onestep #osRung.ln-try .ln-from{color:inherit!important;font-weight:750;opacity:1}
+.ln-not{border:0;background:none;font:inherit;font-size:16px;font-weight:650;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:12px 0;margin:-4px 0;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ln-g i{transition:none}}
+</style>
+<script id="lnJs">
+(()=>{
+const $=id=>document.getElementById(id),sec=$('learn');if(!sec||!window.happyLeave)return;
+const LV=window.happyLeave,D=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* The six goals. pic: the picture, at: which part of it stays in view, c/f/x: wall, floor under the words, words.
+   A lesson is there when it has a card. Its text is books/<k>.json and loads only when you open it.
+   tri = the small try: under two minutes, free, and it works when you are alone */
+const G=[
+ {k:'hard-talk',t:'Have a hard talk',pic:'talk3',at:'50% 62%',c:'#1D8A86',f:'#0C5655',x:'#fff',
+  by:'With ideas from Never Split the Difference, by Chris Voss',min:7,
+  end:'talk4',
+  card:[['Say their side first.','It sounds like…'],['Ask for one thing.','I’d like…'],['Stuck? Ask how.','How can we make this work for both of us?']],
+  tri:'Say your ask out loud once, alone, in one sentence.',sub:'It takes less than a minute. Nobody has to hear it.',
+  talk:{yt:'MjhDkNmtjy0',t:'Watch Chris Voss',s:'His free talk, 12 min',im:'voss.jpg'},isbn:'9780062407801',im:'book.webp',fnd:'fnd-r-talk',
+  calm:'Right before the talk',safe:'Does this person scare or hurt you?',
+  find:'negotiate negotiation raise salary pay boss manager conversation conversations confront argue argument fight flatmate roommate conflict ask difficult honest speak say no lesson learn'},
+ {k:'small-habit',t:'Keep a small habit',pic:'door',at:'62% 78%',c:'#F3CC4E',f:'#F0BC3C',x:'#2B1B02',
+  by:'With ideas from Atomic Habits, by James Clear',min:6,end:'door5',
+  card:[['Make it tiny.','I read one page.'],['Hang it on something.','After I brush my teeth…'],['Put it in sight.','The book is on my pillow.']],
+  tri:'Put the thing you need where you will see it tomorrow.',sub:'Shoes by the door, a book on your pillow. It takes less than a minute.',
+  talk:{yt:'mNeXuCYiE0U',t:'Watch James Clear',s:'His free talk about small habits',im:'clear.jpg'},isbn:'9780735211292',im:'book.webp',fnd:'fnd-r-habit',
+  go:{to:'habits',t:'Grow it in Habits',s:'Move, sleep or read, as a plant',im:'img/worlds/habits.webp'},
+  find:'routine discipline willpower motivation start exercise gym run running walk yoga floss keep going stick atomic james clear tiny two minutes lesson learn'},
+ {k:'money',t:'Feel calmer about money',pic:'purse',at:'50% 66%',c:'#8CC9A6',f:'#86C3A0',x:'#0C2B1F',
+  by:'With ideas from The Psychology of Money, by Morgan Housel',min:6,end:'mug2',
+  card:[['Buy it for you.','Would I want this if nobody saw it?'],['Keep a little apart.','The first five go in the jar.'],['Choose your enough.','Enough for me is…']],
+  tri:'Write down one thing you bought that still makes you happy.',sub:'On paper or in your phone. Nobody else sees it.',
+  isbn:'9780857197689',im:'book.webp',fnd:'fnd-r-money',
+  go:{to:'bills',t:'Paying the bills',s:'If rent, a bill or a debt worries you',im:'img/worlds/simple.webp'},
+  find:'money worry save saving savings spend spending buy shopping rich poor compare jealous neighbour enough salary bank account psychology morgan housel lesson learn'},
+ {k:'speak',t:'Speak in front of people',pic:'mic',at:'50% 52%',c:'#A3131F',f:'#4A150B',x:'#fff',
+  by:'With ideas from TED Talks, by Chris Anderson',min:5,end:'mic2',
+  card:[['Bring one thing.','The one thing I want you to remember is…'],['Trust your face.','They see less than I feel.'],['Find a friendly face.','I talk to one person at a time.']],
+  tri:'Say your one idea out loud to your phone, then delete it.',sub:'One sentence is enough. Nobody else hears it.',
+  talk:{yt:'-FOCpMAww28',t:'Watch Chris Anderson',s:'His free talk, 8 min',im:'anderson.jpg'},isbn:'9780544634497',im:'book.webp',fnd:'fnd-r-speak',
+  calm:'Right before you speak',
+  find:'speech presentation present toast wedding stage audience nervous nerves shy stage fright public talk class ted chris anderson voice shake lesson learn'},
+ {k:'start',t:'Start something small',pic:'stand',at:'48% 64%',c:'#6DB4E2',f:'#8CC3E8',x:'#08263F',
+  by:'With ideas from The Lean Startup, by Eric Ries',min:5,end:'lemon',
+  card:[['Make it smaller.','One cake for six people.'],['Begin with one person.','Can I try something out on you?'],['Know your question.','Does anybody want a second piece?']],
+  tri:'Write down the smallest version you could show to one person.',sub:'One line is enough. You do not have to show it yet.',
+  talk:{yt:'TK5oi8YfMWY',t:'Watch Eric Ries',s:'A free clip from Stanford',im:'ries.jpg'},isbn:'9780307887894',im:'book.webp',fnd:'fnd-r-start',
+  go:{to:'slow',t:'Not behind',s:'People began at every age',im:'img/worlds/slow.webp'},
+  find:'startup business company founder idea dream project plan shop side hustle money customer entrepreneur eric ries lean lesson learn'},
+ {k:'switch-off',t:'Switch off after a long day',pic:'rest',at:'46% 44%',c:'#22234F',f:'#14153B',x:'#fff',
+  by:'With ideas from The Gospel of Relaxation, by William James',min:5,end:'moon',eve:1,
+  card:[['Let your body go first.','The chair can hold me now.'],['Hang up the day.','The day is on the hook.'],['Put tomorrow on paper.','The list stays awake. I don’t have to.']],
+  tri:'Let your jaw and shoulders go soft for one minute.',sub:'You can sit, stand or lie down. Nobody sees it.',
+  free:{u:'https://www.gutenberg.org/ebooks/16287',t:'Read the whole talk',s:'Free, from 1899, in old words',im:'book.webp'},fnd:'fnd-r-off',
+  go:{to:'light',t:'First Light',s:'A quiet game by the lake',im:'img/worlds/calm.webp'},
+  find:'relax relaxation rest evening night sleep asleep tired stress work tense tension shoulders jaw unwind switch off detach body list william james gospel lesson learn'}];
+const by=k=>G.find(g=>g.k===k&&g.card);
+
+/* ---------- what Learn remembers: happy.learn = {lesson:{s:'on'|'off'|'done', at:last change, d:[days you did it], o:the day it was your One step}} ----------
+   Your place in a lesson lives with the places in books (happy.rd.pos), and never shows up in Read, because a lesson is not in its list */
+const KEY='happy.learn',obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},iso=/^\d{4}-\d\d-\d\d$/;
+const day=t=>{const d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const num=s=>Math.round(Date.parse(s+'T00:00:00Z')/864e5);
+/* also used for what comes back from the account: only what fits gets in. A lesson this page does not know yet is kept */
+const clean=a=>{const o={};for(const k of Object.keys(obj(a)).sort()){const e=obj(a[k]);if(!/^[a-z][a-z-]{1,30}$/.test(k)||!['on','off','done'].includes(e.s))continue;
+ o[k]={s:e.s,at:+e.at||0,d:[...new Set((Array.isArray(e.d)?e.d:[]).filter(x=>iso.test(x)))].sort().slice(-60),o:iso.test(e.o)?e.o:''}}return o};
+const all=()=>clean(LV.get(KEY,{}));
+/* true only when it is really there: a phone can be full */
+function put(k,p){const a=all();a[k]=Object.assign({s:'off',at:0,d:[],o:''},a[k],p,{at:Date.now()});const n=JSON.stringify(clean(a)),ok=LV.set(KEY,clean(a))&&JSON.stringify(all())===n;tell();return ok}
+let telling=false;function tell(){if(telling)return;telling=true;dispatchEvent(new Event('happy:learn'));telling=false}
+/* two phones: the newest answer wins, and every day you did it counts, unless one side took it back */
+const join=(r,l,b)=>{r=clean(r);l=clean(l);b=clean(b);const o={};for(const k of [...new Set([...Object.keys(r),...Object.keys(l)])].sort()){const x=r[k],y=l[k];if(!x||!y){o[k]=x||y;continue}
+ const was=(b[k]||{d:[]}).d,n=x.at>y.at?x:y;o[k]={s:n.s,at:n.at,d:[...new Set([...x.d,...y.d])].filter(q=>!was.includes(q)||(x.d.includes(q)&&y.d.includes(q))).sort().slice(-60),o:n.o}}return o};
+
+/* ---------- the try in One step: the newest one you said yes to, for seven days ---------- */
+const due=t=>{const a=all(),n=num(t||day()),k=Object.keys(a).filter(k=>by(k)&&a[k].s==='on'&&n-num(day(a[k].at))<7).sort((x,y)=>a[y].at-a[x].at)[0];return k?by(k):null};
+const now=(t,done)=>{if(!done)return due(t);const a=all(),k=Object.keys(a).find(k=>by(k)&&a[k].s==='done'&&a[k].o===t);return k?by(k):null};
+const did=(k,step)=>{const t=day(),e=all()[k]||{d:[]};return put(k,{s:'done',d:[...e.d,t],o:step?t:''})};
+const undid=k=>{const t=day(),e=all()[k];if(!e)return false;const c=e.o===t;put(k,{s:'on',d:e.d.filter(x=>x!==t),o:''});return c};
+const stepDone=()=>{const d=LV.get('os-days',[]);return Array.isArray(d)&&d.includes(day())};
+const waits=()=>stepDone()?'It waits for you in One step tomorrow.':'It waits for you in One step.';
+const FULL='This phone has no room left, so Happy can’t keep the try. The sentence still works without us.';
+
+/* ---------- the page: six small worlds, wall to wall ---------- */
+sec.innerHTML=`<div class="ln-hd"><h2>Learn one <br>useful thing.</h2><p>Short lessons from good books. Each one ends in a small try.</p></div>
+<div class="ln-wall">${G.map(g=>`<button type="button" class="ln-g" data-k="${g.k}" style="--lnc:${g.c};--lnf:${g.f};--lnt:${g.x}"><i style="background-image:url(img/learn/${g.pic}.webp);background-position:${g.at}"></i><u aria-hidden="true"></u><b>${g.t}</b></button>`).join('')}</div>
+<p class="ln-ft">Every lesson is written by Happy and says where its ideas come from.</p>`;
+const place=k=>obj(LV.get('happy.rd.pos',{}))[k],half=k=>{const p=place(k);return !!p&&p.i!==-1&&(p.c>0||p.i>0||p.o>0)};
+const ribbons=()=>sec.querySelectorAll('.ln-g').forEach(b=>{const h=half(b.dataset.k);b.classList.toggle('ln-rib',h);if(h)b.setAttribute('aria-label',b.textContent+'. Your place is saved.');else b.removeAttribute('aria-label')});
+
+/* ---------- a lesson: the card first, then the lesson, the talk, the book ---------- */
+const S=document.createElement('div');S.id='lnS';S.setAttribute('role','dialog');S.setAttribute('aria-modal','true');S.setAttribute('aria-labelledby','lnT');document.body.appendChild(S);
+let cur=null,from=null,closing=false,off={},gone={};
+const ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function draw(g){S.dataset.k=g.k;
+ S.innerHTML=`<div class="ln-pic" style="--lnh:url(img/learn/${g.pic}.webp);--lnw:url(img/learn/${g.pic}-f.webp)"></div><button type="button" class="ln-x">${ARW}Learn</button>
+<div class="ln-in"><h2 id="lnT">${g.t}</h2><p class="ln-by">${g.by}</p>
+<ol class="ln-card">${g.card.map(([a,b])=>`<li><b>${a}</b><span>“${b}”</span></li>`).join('')}</ol>
+<button type="button" class="ln-go"></button><div class="ln-tr" aria-live="polite" hidden></div>
+<div class="ln-more">${g.talk?`<button type="button" class="ln-tk"><img alt="" src="img/learn/${g.talk.im}"><div><b>${g.talk.t}</b><span>${g.talk.s}</span></div></button>`:''}${g.isbn?`<a href="https://openlibrary.org/isbn/${g.isbn}" target="_blank" rel="noopener"><img class="ln-bk" alt="" src="img/learn/${g.im}"><div><b>Get the whole book</b><span>At a library or bookshop</span></div></a>`:''}${g.free?`<a href="${g.free.u}" target="_blank" rel="noopener"><img class="ln-bk" alt="" src="img/learn/${g.free.im}"><div><b>${g.free.t}</b><span>${g.free.s}</span></div></a>`:''}${g.calm?`<button type="button" class="ln-min"><img alt="" src="img/worlds/fnd-r-min.webp"><div><b>Take one slow minute</b><span>${g.calm}</span></div></button>`:''}${g.go?`<button type="button" class="ln-nx"><img alt="" src="${g.go.im}"><div><b>${g.go.t}</b><span>${g.go.s}</span></div></button>`:''}</div>
+<p class="ln-sm">Written by Happy, not by the author.${g.safe?`<br>${g.safe} <button type="button" class="ln-hp">Talk to someone</button>`:''}</p></div>`;
+ paint();
+ /* a video that is taken down answers with a tiny grey picture: then the button goes away */
+ if(g.talk){const rm=()=>{gone[g.k]=1;if(cur===g){const b=S.querySelector('.ln-tk');b&&b.remove()}};if(gone[g.k])rm();else{const im=new Image();im.onload=()=>{if(im.naturalWidth<=120)rm()};im.src=`https://i.ytimg.com/vi/${g.talk.yt}/mqdefault.jpg`}}
+ look(g)}
+/* fetch the text now, so Read opens at once, also when the signal is gone a minute later */
+function look(g){fetch(`books/${g.k}.json`).then(r=>{if(!r.ok)throw 0;off[g.k]=0}).catch(()=>{off[g.k]=1}).then(()=>{if(cur===g)paint()})}
+const date=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
+function paint(){if(!cur)return;const g=cur,p=place(g.k),go=S.querySelector('.ln-go'),T=S.querySelector('.ln-tr'),e=all()[g.k],t=day();
+ go.innerHTML=half(g.k)?'Keep reading':`${p&&p.i===-1?'Read it again':'Read the lesson'}<small>${g.min} min</small>`;
+ const had=T.contains(document.activeElement);T.hidden=!e&&!off[g.k];
+ if(!T.hidden){const d=e&&e.s==='done'&&e.d[e.d.length-1],on=e&&e.s==='on',D1=due(),up=on&&(stepDone()?D1===g:now(t,false)===g);
+  T.innerHTML=`<small>${d?d===t?'You did it today':'You did this on '+date(d):'One small try'}</small><b>${g.tri}</b>${d===t?'<p>That counts.</p>':d?'':up?`<p>${waits()}</p>`:off[g.k]?'<p>The lesson needs a connection. The card and this try work without one.</p>':''}<div>${d===t?'<button type="button" class="ln-un">Undo</button>':d?'<button type="button" class="ln-put">Do it again</button>':`<button type="button" class="ln-did">I did it</button>${up?'':'<button type="button" class="ln-put">Put it in One step</button>'}`}</div>`;
+  if(had){const b=T.querySelector('button');b&&b.focus({preventScroll:true})}}}
+const box=el=>{const r=el&&el.isConnected&&el.getBoundingClientRect();return r&&r.width&&r.bottom>0&&r.top<innerHeight?`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`:''};
+function open(k,o){const g=by(k);if(!g)return false;if(cur&&!closing)return cur===g;if(closing)shut();
+ o=o||{};cur=g;from=o.from||null;draw(g);S.classList.remove('ln-away');S.classList.add('on');D.classList.add('ln-on');S.scrollTop=0;
+ if(S.animate&&!o.still){const b=!RM.matches&&box(from);S.animate(b?[{clipPath:b,opacity:.7},{clipPath:'inset(0 0 0 0)',opacity:1}]:[{opacity:0},{opacity:1}],{duration:b?420:200,easing:'cubic-bezier(.22,1,.36,1)'})}
+ S.querySelector('.ln-x').focus({preventScroll:true});return true}
+function shut(){closing=false;S.getAnimations&&S.getAnimations().forEach(a=>a.cancel());S.classList.remove('on','ln-away');D.classList.remove('ln-on');cur=null;S.innerHTML='';ribbons()}
+/* the Back step that follows a closing page takes the keyboard's place away (or gives it to the page, which scrolls), so it is put back once more */
+const rest=(f,ok)=>{const g=()=>{const a=document.activeElement;if(f&&f.isConnected&&ok()&&(!a||a===document.body||a===sec||a===f))f.focus({preventScroll:true})};g();setTimeout(g,140)};
+function close(){if(!cur||closing)return;const f=from||sec.querySelector(`.ln-g[data-k="${cur.k}"]`),end=()=>{if(!closing)return;shut();rest(f,()=>!cur)};closing=true;
+ if(!S.animate){end();return}const b=!RM.matches&&box(f);
+ S.animate(b?[{clipPath:'inset(0 0 0 0)',opacity:1},{clipPath:b,opacity:0}]:[{opacity:1},{opacity:0}],{duration:b?260:160,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'}).onfinish=end;setTimeout(end,500)}
+sec.addEventListener('click',e=>{const b=e.target.closest('.ln-g');if(b&&!open(b.dataset.k,{from:b}))say('This lesson is not written yet.')});
+/* leaving Learn by a menu or an address closes the lesson too */
+new MutationObserver(()=>{if(sec.hidden){if(cur)shut()}else ribbons()}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+/* Back closes it (list L in block BUGS). After a reload the old mark must not cost an extra tap */
+if(history.state&&/^ln(pl)?$/.test(history.state.hx))history.replaceState(null,'',location.href);
+
+const read=(k,el)=>window.happyReader&&happyReader.open(k,{from:el});
+/* from a lesson to another page of Happy: the reader and the lesson close first, each with its own Back step */
+let going=0;function leave(to){if(going)return;going=1;const st=()=>(history.state&&history.state.hx)||'',rd=D.classList.contains('rd-on');let n=0;
+ const page=()=>{if((cur||/^(ln|rd)/.test(st()))&&n++<30){setTimeout(page,60);return}going=0;if(to==='light'){window.firstLight&&firstLight.open();return}location.hash='#'+({habits:'habits',slow:'slow'}[to]||'simple');if(to==='bills')setTimeout(()=>window.happySimple&&happySimple.open(to),160)};
+ const les=()=>{if(D.classList.contains('rd-on')&&n++<30){setTimeout(les,60);return}n=0;setTimeout(()=>{from=null;close();setTimeout(page,120)},rd?160:0)};
+ if(rd)happyReader.close();les()}
+const help=()=>window.happyHelp&&happyHelp.open({solo:1});
+const tick=(k,un)=>{dispatchEvent(new CustomEvent('happy:try',{detail:{k,un}}));paint()};/* One step counts it: a day has one step */
+S.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur||closing)return;const c=b.classList,k=cur.k;
+ if(c.contains('ln-x'))close();else if(c.contains('ln-go'))read(k,b);else if(c.contains('ln-hp'))help();else if(c.contains('ln-tk'))watch(cur);else if(c.contains('ln-min'))breathe();else if(c.contains('ln-nx'))leave(cur.go.to);
+ else if(c.contains('ln-did')){tick(k);if((all()[k]||{}).s!=='done')say(FULL)}else if(c.contains('ln-un'))tick(k,1);else if(c.contains('ln-put')&&!put(k,{s:'on',o:''}))say(FULL)});
+
+/* the author's talk, inside Happy. The music makes room for it */
+const P=document.createElement('dialog');P.id='lnPl';P.setAttribute('aria-label','Video');P.innerHTML='<button type="button">Close</button><div></div>';document.body.appendChild(P);
+const vid=on=>dispatchEvent(new CustomEvent('happy:video',{detail:{playing:on}}));
+function watch(g){if(!navigator.onLine){say('The talk needs a connection.');return}const u=g.talk.yt;if(!P.showModal){window.open('https://www.youtube.com/watch?v='+u,'_blank','noopener');return}
+ P.lastElementChild.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${u}?autoplay=1&playsinline=1&rel=0" title="${esc(g.talk.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;P.showModal();vid(true)}
+P.firstElementChild.onclick=()=>P.close();P.addEventListener('click',e=>{if(e.target===P)P.close()});P.addEventListener('close',()=>{P.lastElementChild.innerHTML='';vid(false);if(cur)rest(S.querySelector('.ln-tk'),()=>!!cur&&!P.open)});
+
+/* Ember comes in front (one slow minute, or she just sits with you), and then the card is there again */
+function aside(start,el,cls,sel){const g=cur;let n=0;if(!g)return false;S.classList.add('ln-away');D.classList.remove('ln-on');
+ const back=()=>{if(cur!==g)return;S.classList.remove('ln-away');D.classList.add('ln-on');rest(S.querySelector(sel),()=>cur===g&&!S.classList.contains('ln-away'))};
+ const go=()=>{if(D.classList.contains('emb-hide')&&n++<25){setTimeout(go,120);return}start();if(!el.classList.contains(cls)){back();return}
+  const m=new MutationObserver(()=>{if(!el.classList.contains(cls)){m.disconnect();back()}});m.observe(el,{attributes:true,attributeFilter:['class']})};go();return true}
+const breathe=()=>{const B=$('embBr'),E=window.happyEmber;if(B&&E&&E.startBreath)aside(()=>E.startBreath(),B,'emb-on','.ln-min')};
+/* "Just sit with me" on the help screen, opened from a lesson. Your place in the lesson is saved first */
+function sit(){const E=window.happyEmber;if(!cur||closing||!E||!E.openPet)return false;const go=()=>aside(()=>E.openPet('low'),D,'pet-on','.ln-hp');
+ if(D.classList.contains('rd-on')){happyReader.close();setTimeout(go,450)}else go();return true}
+
+/* ---------- inside the reader: Talk to someone, and the last page ---------- */
+const BK={};G.forEach(g=>{if(g.card)BK[g.k]={k:g.k,t:g.t,a:'Written by Happy',ln:1}});
+function end(k){const g=by(k),h=new Date().getHours(),e=all()[k],said=e&&e.s==='on'&&due()===g;
+ return `<div class="rd-end ln-end${said?' ln-said':''}"><div class="rd-im" style="--lni:url(img/learn/${g.end}.webp)"></div><small>${!g.eve&&(h>=21||h<4)?'One small try, for tomorrow':'One small try'}</small><h3>${g.tri}</h3><p>${g.sub}</p><div class="ln-bt"><button type="button" class="ln-yes">I’ll try it</button><button type="button" class="ln-nah">Not now</button></div><div class="ln-ok" role="status"><b>${said?waits():''}</b><button type="button" class="ln-fin">Back to the card</button></div></div>`}
+$('rdR').addEventListener('click',e=>{const b=e.target.closest('.ln-yes,.ln-nah,.ln-fin,.ln-help');if(!b)return;if(b.classList.contains('ln-help')){b.dataset.go?leave(b.dataset.go):help();return}
+ const m=window.happyReader&&happyReader.book,k=m&&m.ln&&m.k;if(!k)return;
+ if(b.classList.contains('ln-yes')){const ok=put(k,{s:'on',o:''});/* the turning page holds copies of this one */$('rdR').querySelectorAll('.ln-end').forEach(x=>{x.querySelector('.ln-ok b').textContent=ok?waits():FULL;x.classList.add('ln-said')});const f=$('rdFl').querySelector('.ln-fin');f&&f.focus({preventScroll:true})}
+ else{if(b.classList.contains('ln-nah')&&!all()[k])put(k,{s:'off'});happyReader.close()}});
+
+let tt=0;const toEl=document.createElement('div');toEl.id='lnTo';toEl.hidden=true;toEl.setAttribute('role','status');document.body.appendChild(toEl);
+function say(m){toEl.textContent=m;toEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toEl.hidden=true},3200)}
+
+/* ---------- keys ---------- */
+document.addEventListener('keydown',e=>{if(!cur||closing||P.open||S.classList.contains('ln-away')||D.classList.contains('rd-on')||document.querySelector('.hlp-solo'))return;
+ if(e.key==='Escape'){e.preventDefault();close()}
+ else if(e.key==='Tab'){const f=[...S.querySelectorAll('button,a[href]')].filter(x=>x.offsetWidth),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}}});
+/* ---------- it stays true: the reader closed, a new day, another tab, the account ---------- */
+const again=()=>{paint();ribbons();if(cur&&!closing&&!D.classList.contains('rd-on')&&!P.open)rest(S.querySelector('.ln-go'),()=>!!cur&&!D.classList.contains('rd-on')&&!P.open&&!document.querySelector('.hlp-solo'))};
+for(const n of['happy:reader','happy:day','happy:learn','happy:step'])addEventListener(n,again);
+addEventListener('storage',e=>{if(e.key===KEY)tell()});addEventListener('online',()=>{if(cur)look(cur)});
+/* the phone closed Happy while a lesson was open: it is there again (a lesson in the reader comes back through the reader, with this page under it) */
+LV.room('lesson',()=>cur&&!closing&&!D.classList.contains('rd-on')&&!document.querySelector('.hlp-solo')?{k:cur.k}:0,d=>open(d.k,{still:1}));
+ribbons();
+window.happyLearn={open,close,read,sit,now,did,undid,aside:k=>put(k,{s:'off',o:''}),end,book:k=>BK[k]||null,all,join,put:a=>{LV.set(KEY,clean(a));tell()},find:G.filter(g=>g.card).map(g=>[g.k,g.t,g.find,g.fnd])};
+tell();
+})();
+</script>
+<!-- LRN END -->
 <!-- WLD START: Small worlds (21 Dec 2026, Opus 5.6): every place in Happy is one small real 3D scene in the same light. Home stands at a lake that follows your real time of day, Ember sits on the stone. Pictures and loops: happy/img/worlds/. Source: happy-web/extras/worlds/ (kit.py + scenes.py render, wld.html, splice.py). Prefix: wld-. -->
 <style id="wldCss">
 /* ---------- Home: the lake ---------- */
@@ -11847,7 +12217,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint();s
 window.happyStone=()=>{const r=sky.firstChild.getBoundingClientRect();if(!r.width)return null;const s=wide()?STONE.w:STONE.p;
  return{x:r.left+r.width*s[0],y:r.top+r.height*s[1],w:r.width}};
 /* ---------- tiles ---------- */
-const C={news:'#6B3A22',simple:'#123F7A',calm:'#1D2F55',slow:'#1F4A33',feedfix:'#141A3A',habits:'#2C3F2A',onestep:'#7A3F12',shake:'#4A1147',movies:'#5A1F1A',read:'#4A2A18',sunrise:'#6E3A5A'};
+const C={news:'#6B3A22',simple:'#123F7A',calm:'#1D2F55',slow:'#1F4A33',feedfix:'#141A3A',habits:'#2C3F2A',learn:'#7C2447',onestep:'#7A3F12',shake:'#4A1147',movies:'#5A1F1A',read:'#4A2A18',sunrise:'#6E3A5A'};
 const LOOP=new Set([]);
 const g=$('ldGrid');
 function dress(){if(!g)return;g.classList.add('wld-g');g.querySelectorAll('.ld-t[data-go]').forEach(t=>{const n=t.dataset.go;if(!C[n]||t.querySelector('.wld-p'))return;t.classList.add('wld-t');t.style.setProperty('--wc',C[n]);
@@ -11865,7 +12235,7 @@ if(g){let k=0,tm=0,cur=null,seen=false;const turn=()=>{const T=[...g.querySelect
 /* ---------- every page opens with its place ---------- */
 const ob=(n,c)=>{const e=document.createElement('i');e.className='wld-o'+(c?' '+c:'');e.setAttribute('aria-hidden','true');e.style.setProperty('--oi',`url(${D}o-${n}.webp)`);return e};
 /* id: [picture colour at the bottom edge, page colour, title parts, last part inside the picture, where it lives, x on wide] */
-const P={simple:['#0B3F92','#FAF3E6','.m4-h,.m4-sb','#m4Bar','',78],feedfix:['#231F66','#12131A','.c1 .kn>h2','.c1 .kn>h2','.ch.c1',50],movies:['#0A1550','#12131A','#wQ1>h2','#wLuck','',80],read:['#0E4A3C','#12131A','.bk-hd>h2','#bkTime','',80],onestep:['#D97F22','#22263F','.ost h2,#osRung,#osWhen','#osWhen','',80],habits:['#5B3BA6','#11142A','#hbStep1>h2,#hbStep1>.hb-lead','#hbStep1>.hb-lead','',80]};
+const P={simple:['#0B3F92','#FAF3E6','.m4-h,.m4-sb','#m4Bar','',78],feedfix:['#231F66','#12131A','.c1 .kn>h2','.c1 .kn>h2','.ch.c1',50],movies:['#0A1550','#12131A','#wQ1>h2','#wLuck','',80],read:['#0E4A3C','#12131A','.bk-hd>h2','#bkTime','',80],onestep:['#D97F22','#22263F','.ost h2,#osRung,#osWhen','#osWhen','',80],habits:['#5B3BA6','#11142A','#hbStep1>h2,#hbStep1>.hb-lead','#hbStep1>.hb-lead','',80],learn:['#A83461','#1D8A86','.ln-hd h2,.ln-hd p','.ln-hd p','',80]};
 const done=[];
 Object.entries(P).forEach(([id,[c,pg,ti,last,host,x]])=>{const s=$(id);if(!s)return;const h=host?s.querySelector(host):s;if(!h)return;s.classList.add('wld-pg');h.classList.add('wld-pg');
  const e=document.createElement('div');e.className='wld-hh';e.dataset.w=id;e.setAttribute('aria-hidden','true');e.innerHTML='<i></i><b></b>';e.style.setProperty('--hc',c);e.style.setProperty('--pg',pg);h.prepend(e);
@@ -12359,7 +12729,7 @@ function place(){const p=window.happyEmber&&happyEmber.pet;if(!p||!root||solo)re
 function show(k,quiet){if(!root)return;net=navigator.onLine;step=k;root.innerHTML='<div>'+V[k]()+'</div>';if(quiet)root.firstChild.style.animation='none';root.scrollTop=0;place();const h=root.querySelector('h2');if(!quiet&&h)h.focus({preventScroll:true})}
 const PEl=()=>document.querySelector('.emb-pet');
 function drop(){if(root){root.remove();root=null}step='';const P=PEl();if(P)P.classList.remove('hlp-on')}
-function sit(){if(solo){close();setTimeout(()=>window.happyEmber&&happyEmber.openPet('low'),200);return}const p=happyEmber.pet;drop();if(!p)return;if(p.lift)p.lift.on=0;Object.assign(p,{how:'low',awake:0,calm:.3,done:0,stay:0,said:.1,touched:false,b0:null,bw:'',hintOff:0,exprEnd:0,t:0});p.hello&&p.hello()}
+function sit(){if(solo){close();setTimeout(()=>window.happyLearn&&happyLearn.sit()/*LRN*/||window.happyEmber&&happyEmber.openPet('low'),200);return}const p=happyEmber.pet;drop();if(!p)return;if(p.lift)p.lift.on=0;Object.assign(p,{how:'low',awake:0,calm:.3,done:0,stay:0,said:.1,touched:false,b0:null,bw:'',hintOff:0,exprEnd:0,t:0});p.hello&&p.hello()}
 function close(pop){if(!solo)return;solo.remove();solo=null;root=null;step='';if(!pop&&history.state&&history.state.hx==='hlp')history.back()}
 addEventListener('popstate',()=>{if(solo&&!(history.state&&history.state.hx==='hlp'))close(true)});
 async function send(b){const t=LINES[line];if(navigator.share){try{await navigator.share({text:t});if(root)show('sent');return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -12594,7 +12964,8 @@ const more=()=>({seen:seenMix(LS.get('happy.feed.sync',{}),{}),pos:obj(LS.get('h
 const joinMore=(r,l,b)=>{r=obj(r);b=obj(b);return{seen:seenMix(r.seen,l.seen),pos:joinPos(r.pos,l.pos),marks:joinMarks(r.marks,l.marks,b.marks),fav:joinFav(r.fav,l.fav,b.fav),habit:mergeHabit(r.habit,l.habit,b.habit),feed:joinFeed(r.feed,l.feed,b.feed),step:joinStep(r.step,l.step,b.step)}};
 function putMore(m){LS.set('happy.feed.seen',m.seen?seenMix(m.seen,LS.get('happy.feed.seen',{})):{});LS.set('happy.feed.sync',m.seen||{});LS.set('happy.rd.pos',m.pos);LS.set('happy.rd.marks',m.marks);LS.set('happy.always',m.fav);if(m.habit)LS.set('happy.habit.v1',m.habit);else LS.del('happy.habit.v1');const S=m.step||stp(),Q=fd(obj(m.feed));LS.set('ff-steps',Q.s);LS.set('ff-done',Q.d);LS.set('ff-start',Q.b);LS.set('ff-weeks',Q.w);LS.set('ff-seen',Q.v);if(Q.a.length)LS.set('ff-apps',Q.a);LS.set('happy.lifts',Q.l);LS.set('os-n',S.n);LS.set('os-days',S.d);LS.set('os-rd',S.rd);LS.set('os-r',S.r);dispatchEvent(new CustomEvent('happy:step'));
  if(window.happyHabits&&happyHabits.reload)happyHabits.reload();dispatchEvent(new CustomEvent('happy:always'));dispatchEvent(new CustomEvent('happy:reader',{detail:{}}))}
-const mineNow=()=>({more:more(),ember:clean(window.happyEmber?happyEmber.state():{}),name:String(LS.get(NAME,'')||'').slice(0,24),future:list('happy.future').slice(-60)});
+/*LRN: its own key next to more, so an older page can't drop it*/const lrn=()=>window.happyLearn?happyLearn.all():{};
+const mineNow=()=>({learn:lrn(),more:more(),ember:clean(window.happyEmber?happyEmber.state():{}),name:String(LS.get(NAME,'')||'').slice(0,24),future:list('happy.future').slice(-60)});
 /* two Embers become one: what grew on each side since the last visit is added up */
 function join(rem,loc,base){const r=clean(rem),b=base?clean(base):null,t={};for(const k of new Set([...Object.keys(r.taste),...Object.keys(loc.taste)]))t[k]=Math.max(0,Math.min(99,(r.taste[k]||0)+(loc.taste[k]||0)-(b?b.taste[k]||0:0)));
  return{fed:Math.max(0,r.fed+loc.fed-(b?b.fed:0)),en:!b?Math.max(r.en,loc.en):loc.en!==b.en?loc.en:r.en,taste:t,bday:!b?loc.bday||r.bday:JSON.stringify(loc.bday)!==JSON.stringify(b.bday)?loc.bday:r.bday,ate:[...new Set([...r.ate,...loc.ate])].slice(-300),play:joinP(r.play,loc.play,b&&b.play),days:cleanD([...new Map([...loc.days,...r.days]).entries()].sort((x,y)=>x[0]<y[0]?-1:1))}}
@@ -12603,11 +12974,11 @@ function joinNotes(a,b){const m={};for(const n of [...(Array.isArray(a)?a:[]),..
 async function stateSync(sb,uid){
  const q=await sb.from('user_state').select('data').eq('user_id',uid).maybeSingle();if(q.error)throw q.error;
  const rem=q.data&&q.data.data||{},loc=mineNow(),B=LS.get(BASE,null),base=B&&B.uid===uid?B:null;
- const next=Object.assign({},rem,{ember:join(rem.ember,loc.ember,base&&base.ember),name:base?(loc.name!==base.name?loc.name:String(rem.name||'')):loc.name||String(rem.name||''),future:joinNotes(rem.future,loc.future),more:joinMore(rem.more,loc.more,base&&base.more)});
+ const next=Object.assign({},rem,{ember:join(rem.ember,loc.ember,base&&base.ember),name:base?(loc.name!==base.name?loc.name:String(rem.name||'')):loc.name||String(rem.name||''),future:joinNotes(rem.future,loc.future),more:joinMore(rem.more,loc.more,base&&base.more)});if(window.happyLearn)next.learn=happyLearn.join(rem.learn,loc.learn,base&&base.learn);/*LRN*/
  if(JSON.stringify(next)!==JSON.stringify(rem)){const w=await sb.from('user_state').upsert({user_id:uid,data:next,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(w.error)throw w.error}
  /* things you did while this was on its way are kept: they count again next time */
  const later=mineNow(),e=join(next.ember,later.ember,loc.ember);
- LS.set(BASE,{uid,ember:next.ember,name:next.name,more:next.more});{const w=joinMore(next.more,later.more,loc.more);if(JSON.stringify(w)!==JSON.stringify(later.more))putMore(w)}LS.set(NAME,later.name!==loc.name?later.name:next.name);LS.set('happy.future',joinNotes(next.future,later.future));
+ LS.set(BASE,{uid,ember:next.ember,name:next.name,more:next.more,learn:next.learn});if(window.happyLearn){const w=happyLearn.join(next.learn,later.learn,loc.learn);if(JSON.stringify(w)!==JSON.stringify(later.learn))happyLearn.put(w)}/*LRN*/{const w=joinMore(next.more,later.more,loc.more);if(JSON.stringify(w)!==JSON.stringify(later.more))putMore(w)}LS.set(NAME,later.name!==loc.name?later.name:next.name);LS.set('happy.future',joinNotes(next.future,later.future));
  if(window.happyEmber&&JSON.stringify(e)!==JSON.stringify(later.ember))happyEmber.setState(e);if(window.happyFuture)happyFuture.paint();hello()}
 
 /* one sync at a time; another one follows if something changed meanwhile */
@@ -12619,7 +12990,7 @@ function sync(first){firstDue=firstDue||!!first;if(run){again=true;return run}
    if(window.happyJar)await jarSync(sb,u.id,f);if(f)firstDue=false;await stateSync(sb,u.id)}while(again);failed=false;if(full){full=0;tell('Your jar is out of room for photos and voices. Words still fit.')}return true}catch(e){failed=true;return false}finally{run=null}})();return run}
 const soon=(ms=1500)=>{if(!isOn())return;clearTimeout(timer);timer=setTimeout(()=>sync(),ms)};
 const tell=m=>window.happyEmber&&happyEmber.toast(m);
-const dirty=()=>{const B=LS.get(BASE,null);if(!B)return true;const n=mineNow();return JSON.stringify([n.ember,n.name])!==JSON.stringify([clean(B.ember),B.name])||JSON.stringify(n.more)!==JSON.stringify(B.more)||failed||!!list(UP).length||!!list(GONE).length};
+const dirty=()=>{const B=LS.get(BASE,null);if(!B)return true;const n=mineNow();return JSON.stringify([n.ember,n.name])!==JSON.stringify([clean(B.ember),B.name])||JSON.stringify(n.more)!==JSON.stringify(B.more)||JSON.stringify(n.learn)!==JSON.stringify(B.learn||{})/*LRN*/||failed||!!list(UP).length||!!list(GONE).length};
 setInterval(()=>{if(!document.hidden&&isOn()&&dirty())sync()},30000);
 document.addEventListener('visibilitychange',()=>{if(isOn()&&(document.hidden?dirty():true))sync()});addEventListener('online',()=>soon(400));
 /* only shown as saved when it is: closing right after a change is caught on the next visit, the list of what waits stays here */
@@ -12742,7 +13113,7 @@ const api=window.happyAcc={get on(){return isOn()},
  async file(p){const sb=await cli(),r=await sb.storage.from('jar').download(p);if(r.error)throw r.error;return r.data},
  /* before sign-out everything must be in the account; nothing is cleared until it is */
  async leave(){const ok=await sync();if(!ok||list(UP).length||list(GONE).length)throw{code:'acc_pending'};if(jar().some(x=>x.nofit)&&Date.now()-warned>60000){warned=Date.now();throw{code:'acc_nofit'}}},
- async left(){clearTimeout(timer);for(const k of['happy.jar',UP,GONE,BASE,NAME,'happy.future','happy.jar.last','happy.jar.back','happy.rd.pos','happy.rd.marks','happy.always'])LS.del(k);putMore({pos:{},marks:{},fav:[],habit:null});await happyJar.forget();if(window.happyEmber)happyEmber.setState({fed:0,en:0,taste:{},bday:null,ate:[]});if(window.happyFuture)happyFuture.paint();paint()}};
+ async left(){clearTimeout(timer);for(const k of['happy.jar',UP,GONE,BASE,NAME,'happy.future','happy.jar.last','happy.jar.back','happy.rd.pos','happy.rd.marks','happy.always','happy.learn','os-last'/*LRN*/])LS.del(k);dispatchEvent(new Event('happy:learn'));putMore({pos:{},marks:{},fav:[],habit:null});await happyJar.forget();if(window.happyEmber)happyEmber.setState({fed:0,en:0,taste:{},bday:null,ate:[]});if(window.happyFuture)happyFuture.paint();paint()}};
 addEventListener('happy:in',()=>{LS.del(CODE);LS.set('happy.acc.met',1);paint();sync(true)});api.landed=()=>{LS.set('happy.acc.met',1);paint();return A.land().then(()=>sync(true)).catch(()=>{})};
 addEventListener('happy:gone',paint);
 /*BUG4*/window.happyLeave.room('code',()=>{const S=$('embSh');return S&&S.classList.contains('emb-on')&&S.querySelector('.acc-code')&&sent()?1:0},()=>{if(sent()&&!isOn())api.open()});
@@ -12873,7 +13244,7 @@ window.happyLetters={open,one,gone,paint,undo};
 const G=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const learned=()=>Math.min(7,Object.values(G('os-rd',{})||{}).filter(v=>v>=3).length);let one1=false;
 function step(){const o=$('onestep'),n=learned(),R=document.documentElement;if(!o||o.classList.contains('os-yay'))return;R.dataset.os=n;
- const top=n===7&&!one1,h=o.querySelector('.ost h2'),hw=o.querySelector('.holdw');let f=$('detFin');hw.hidden=top;hw.style.display=top?'none':'';
+ const top=n===7&&!one1&&!(window.happyLearn&&happyLearn.now(F.today(),(G('os-days',[])||[]).includes(F.today())))/*LRN*/,h=o.querySelector('.ost h2'),hw=o.querySelector('.holdw');let f=$('detFin');hw.hidden=top;hw.style.display=top?'none':'';
  if(!top){if(f)f.remove();if(h.dataset.det){h.textContent='One small step.';delete h.dataset.det}return}
  if(!h.dataset.det){h.textContent='You learned all seven.';h.dataset.det=1}
  const D=(G('os-days',[])||[]).slice().sort(),N=+G('os-n',0)||0,g=$('osRung');g.innerHTML=`${N} small steps${D.length?' since '+esc(D[0]===F.today()?'today':dt(D[0]).replace(/ /g,'\u00a0')):''}.`;$('osWhen').textContent='';
