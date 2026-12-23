@@ -8571,10 +8571,16 @@ html.pet-on #embCv{z-index:76}html.pet-on #embHit{pointer-events:none}
 .pet-e{position:absolute;left:50%;bottom:calc(5% + env(safe-area-inset-bottom));transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
 .pet-e.on{opacity:1;visibility:visible;transition-delay:0s}
 .emb-pet .pet-e button{border-bottom:1.5px solid;padding:10px 2px 6px;white-space:nowrap;text-shadow:0 1px 14px rgba(6,8,34,.9)}
-.emh-d.pet-d{display:block;width:100%;height:132px;margin:0 0 10px;background:#0B1C46 url(img/ember/pet.webp) right center/cover}
-.pet-d::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,14,40,.78),rgba(8,14,40,0) 60%)}
-.pet-d canvas{position:absolute;inset:0;width:100%;height:100%}
-.emb-sh.emh .pet-d .emh-cap b{font-size:21px;white-space:nowrap}
+/*WME*/.wm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 10px}
+.wm .emh-d{height:132px;background:#0A1320}
+.wm i{position:absolute;inset:0;background:url(img/ember/pet.webp) no-repeat 74% 72%/320%}
+.wm-s i{background:url(img/ember/night-s.webp) no-repeat 68% 78%/160%;-webkit-mask:linear-gradient(#000 70%,transparent 92%);mask:linear-gradient(#000 70%,transparent 92%)}
+.wm-g i{background:url(img/ember/lake.webp) 70% 50%/112%}
+.wm canvas{position:absolute;inset:0;width:100%;height:100%}
+.wm .emh-d::after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(transparent,rgba(9,14,24,.62) 52%,rgba(9,14,24,.92))}
+.wm-g.emh-d::after{background:linear-gradient(transparent,rgba(74,34,22,.6) 52%,rgba(58,26,18,.92))}
+.wm .emh-cap{left:12px;right:4px;bottom:10px}
+.emb-sh.emh .wm .emh-cap b{font-size:18px;white-space:nowrap}.wm .emh-cap small{white-space:nowrap;opacity:.9}
 .pet-tip{position:fixed;left:0;top:0;z-index:47;border:0;min-height:44px;padding:0 15px;background:#FFF8EC;color:#2A1A10;font:700 16px/1 var(--ft),system-ui,sans-serif;border-radius:16px 16px 4px 16px;box-shadow:0 10px 24px -6px rgba(20,30,60,.45);opacity:0;transition:opacity .35s;cursor:pointer;touch-action:manipulation}
 .pet-tip.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.emb-pet,.emb-pet.on,.pet-say,.pet-hint{transition-duration:.01s}}
@@ -9156,7 +9162,7 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
   <button type="button" class="emh-d gr-t" data-d="fru"><div class="emh-env"></div><span class="emh-cap"><b>Your circle</b><small>Notes for you</small></span></button>
  </div>
  <div class="emh-lab" style="margin-top:18px">With me</div>
- <button type="button" class="emh-d pet-d" data-d="sit"><canvas aria-hidden="true"></canvas><span class="emh-cap"><b>Sit with me</b><small>Pet me till I settle</small></span></button>
+ <div class="wm"><button type="button" class="emh-d wm-p" data-d="sit"><i></i><canvas aria-hidden="true"></canvas><span class="emh-cap"><b>Pet me</b><small>till I settle</small></span></button><button type="button" class="emh-d wm-s" data-d="stay"><i></i><canvas aria-hidden="true"></canvas><span class="emh-cap"><b>Stay</b><small>just us two</small></span></button><button type="button" class="emh-d wm-g" data-d="lot"><i></i><span class="emh-cap"><b>Play</b><small>on the lake</small></span></button></div>
  <div class="gr-two">
   <button type="button" class="emh-d emh-book" data-d="story"><div class="emh-pg"><em>${nt?'Bedtime':'Chapter one'}</em>The morning came in slowly, the way good things do, and nobody was in a hurry at all\u2026</div><span class="emh-cap"><b>Tell me a story</b><small>5 quiet minutes</small></span></button>
   <button type="button" class="emh-d gr-br" data-d="breath"><u></u><u></u><span class="emh-cap"><b>Breathe with me</b><small>One slow minute</small></span></button>
@@ -9175,6 +9181,7 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
  on('heavy',()=>{closeSheet();setTimeout(heavyDay,420)/*BUG3*/});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
  on('breath',()=>{closeSheet();setTimeout(startBreath,450)});
  on('set',()=>{E.hop=5;setView()});/*TDY*/
+ on('stay',()=>{E.hop=5;openPet('stay')});/*WME*/
  on('sit',()=>{E.hop=9;openPet('sheet')});
  on('help',()=>{closeSheet();setTimeout(()=>window.happyHelp&&happyHelp.open(),420)});
  bindCommon()}
@@ -9266,12 +9273,12 @@ function openPet(how){if(pet||party||breathing||hidden)return false;
  if(sheetOn){closeSheet();setTimeout(()=>openPet(how),380);return true}
  if(BG)bringEnd();if(peek){peek=null;clearTimeout(feedHer.up)}meal=null;dance=null;HRT.style.opacity=0;petTipEnd();LS.set('happy.pet.did',1);
  const now=performance.now(),f=homeRect();
- pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,hello:petHello,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};
+ pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,hello:petHello,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};if(how==='stay')Object.assign(pet,{calm:1,shown:.55,touched:true,said:1,done:1,doneT:0,sung:1,sungT:0,stay:1,next:19});/*WME*/
  petScene();petCam(0);PEND.classList.remove('on');PSAY.classList.remove('on');PHI.classList.remove('on');PE.hidden=false;void PE.offsetWidth;PE.classList.add('on');D.classList.add('pet-on');
  LV.stay('pet',true);/*BUG4*/lastK='pet';TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:pet.d};E.ts=1;E.a=Math.max(E.a,.6);
  history.pushState({hx:'pet'},'',location.href);openPet.f=document.activeElement;PE.focus({preventScroll:true});petBed();
- setTimeout(()=>{if(pet&&!pet.end&&!pet.said)petHello()},RM?100:pet.d*.7);return true}
-function petHello(){if(pet.how==='help')return;petSay(pet.how==='low'?'I\u2019m here.':night()?'I can\u2019t sleep yet.':'I can\u2019t sit still!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Pet me slowly')},1400)}
+ setTimeout(()=>{if(pet&&!pet.end&&(!pet.said||pet.how==='stay'/*WME*/))petHello()},RM?100:pet.d*.7);return true}
+function petHello(){if(pet.how==='help')return;if(pet.how==='stay'){petSay('I\u2019m here. Stay as long as you like.',6500);return}/*WME*/petSay(pet.how==='low'?'I\u2019m here.':night()?'I can\u2019t sleep yet.':'I can\u2019t sit still!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Pet me slowly')},1400)}
 function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p=pet;p.end=now;LV.stay('pet',false);/*BUG4*/if(p.shown>.5)petAfter=now+60000;PP.on=petKey=false;clearTimeout(petSayT);PSAY.classList.remove('on');PHI.classList.remove('on');PEND.classList.remove('on');
  p.from=RM?null:homeRect();const d=RM?1:p.from?1150:640,tg=seatTarget();p.t0=now;p.d=d;lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d};PE.style.transitionDelay=p.from&&!RM?'.35s':'';PE.classList.remove('on');
  if(pout&&ac)pout.gain.setTargetAtTime(0,ac.currentTime,.15);sound(0,1);E.ts=1;
@@ -9388,10 +9395,18 @@ function petSky(now,dt,P,f){const p=pet,r=E.r*E.s,x=E.x+P.x*r,b=p.beatK*.4*(1-p.
  const F=p.flies,want=Math.round(p.shown*p.shown*(VW>800?26:16));if(F.length<want)F.push({x:Math.random()*VW,y:VH*(.42+Math.random()*.42),p:Math.random()*6.3,s:.5+Math.random()*.8,a:0,v:.4+Math.random()*.6});if(F.length>want)F.pop();
  g.globalCompositeOperation='lighter';F.forEach((q,i)=>{q.a=Math.min(1,q.a+dt*.5);const a=q.a*Math.pow(Math.max(0,Math.sin(p.t*q.v+q.p)),2),w=26*q.s;if(a>.02){g.globalAlpha=a;g.drawImage(PFLY,q.x+Math.sin(p.t*.31*q.v+q.p)*46-w/2,q.y+Math.sin(p.t*.47*q.v+i)*22-w/2,w,w)}});g.globalCompositeOperation='source-over';g.globalAlpha=1;
  drawSparks(dt,f);g=G}
-/* the door in her sheet: a small live picture of what happens inside */
-function petArt(now){const c=S.querySelector('.pet-d canvas');if(!c||now-(petArt.at||0)<30)return;petArt.at=now;const w=c.offsetWidth,h=c.offsetHeight;if(!w)return;const q=Math.min(2,DPR);if(c.width!==Math.round(w*q)){c.width=Math.round(w*q);c.height=Math.round(h*q)}
- const z=Math.max(w/760,h/300),r=h*.215,x=w-760*z+562*z,y=(h-300*z)/2+216*z-r*.86,G=g,K={...E},t=RM?1.1:now/1000%3.4,k=clamp(t/2.4,0,1),B=burst;g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);
- Object.assign(E,{x,y,r,s:1,a:1,hop:0,flare:0,mouth:0,blink:1,expr:'happy',lean:Math.sin(k*3.1)*.5,lookX:.1,lookY:-.1});drawEmber(0,{...REST,rot:Math.sin(k*3.1)*.06});petGhost(x,y,r,t);Object.assign(E,K);g=G}
+/*WME*//* the doors in her sheet: Pet me = her close, with the fingertip. Stay = small under the moon, eyes closed. */
+function petArt(now){if(now-(petArt.at||0)<30)return;petArt.at=now;for(const k of['p','s'])wmArt(S.querySelector('.wm-'+k),k==='p',now)}
+function wmArt(b,pt,now){const c=b&&b.querySelector('canvas'),w=c?c.offsetWidth:0,h=c?c.offsetHeight:0;if(!w||!h)return;const q=Math.min(2,DPR),u=Math.min(w,120),r=u*(pt?.205:.1),gx=w*(pt?.56:.66),gy=h*(pt?.64:.66);
+ if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){c.width=Math.round(w*q);c.height=Math.round(h*q);
+  /* where her stone is in each picture: 74% / 72% close, 68.3% / 78% far */
+  const W=pt?441:Math.max(w*1.5,155),H=pt?174:W*11/12,I=b.querySelector('i').style;I.backgroundSize=W+'px '+H+'px';I.backgroundPosition=(gx-W*(pt?.7395:.683))+'px '+(gy-H*(pt?.72:.78))+'px'}
+ const x=gx,y=gy-r*.86,G=g,K={...E},t=RM?1.1:now/1000%3.4,m=clamp(t/2.4,0,1),f=RM?0:now/1500;g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);
+ g.drawImage(PWARM,x-r*3,y-r*3,r*6,r*6);
+ if(!pt){const X=w*.25,Y=h*.155,R=u*.06,a=g.createRadialGradient(X,Y,R*.8,X,Y,R*4);a.addColorStop(0,'rgba(214,228,255,.5)');a.addColorStop(1,'rgba(190,210,255,0)');g.fillStyle=a;g.fillRect(0,0,w,h*.6);g.fillStyle='#F6F3E6';g.beginPath();g.arc(X,Y,R,0,7);g.fill()}
+ Object.assign(E,{x,y,r,s:1,a:1,hop:0,flare:0,mouth:0,blink:1,expr:pt?'happy':'sleep',lean:pt?Math.sin(m*3.1)*.5:0,lookX:.1,lookY:-.1});drawEmber(0,{...REST,rot:pt?Math.sin(m*3.1)*.06:0});
+ if(pt)petGhost(x,y,r,t);else for(let i=0;i<8;i++){const d=9+i%3*3;g.globalAlpha=.3+.7*Math.pow(Math.sin(f+i*1.9),2);g.drawImage(PFLY,w*((i*.618+.12)%1)-d/2,h*(.4+i*.371%1*.26)-d/2,d,d)}
+ g.globalAlpha=1;Object.assign(E,K);g=G}
 /* the first few times at Home: "Pet me" beside her, with the fingertip. Gone for good once you have done it. */
 let petTipT=0;
 function petTipEnd(){if(!petTipOn)return;petTipOn=0;clearTimeout(petTipT);const b=document.querySelector('.pet-tip');if(b){b.classList.remove('on');setTimeout(()=>b.remove(),380)}}
