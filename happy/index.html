@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://manupratap.com/happy/">
 <meta property="og:image" content="https://manupratap.com/happy/img/home/sunrise.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple opens on one big self-drawing chart of a weekly worry with its calm headline number, then a hairline grid of top worries (all 30, such as AI, money, war and health), each with a big number; an answer plays as five full screens: chart and truth, a counting number, a real example, a video, one thing to do. A small sun on a horizon under the logo counts down to the weekly Saturday update and opens a sunrise countdown strip. Watch shows feel-good and funny films as colourful posters that flip, a 2-tap spinner that picks one for you, and curious science question cards that flip to a short video. Fix your feed is a 7-chapter swipe guide: a tap-to-try feed simulator, animated bars on creator accuracy, tap-to-check reset steps per app, 10 happy videos to tick off, a prompt for your AI, a 60-second daily fix and a Sunday mood check."pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
+<meta name="claude:search" content="A sleek app-style feed of only happy things. Scroll full-screen cards like reels: real good-news stories and feel-good video clips, with animated pictures and facts that pop out in 3D, light jokes that flip over, calm explainers of scary topics and a breathing moment. A quick mood check at the start and end shows if you feel lighter, you can pick what lifts you so those cards come first, and every card has a Send to a friend button. Behind it, a foggy night sea turns into a clear sunrise as you scroll. Make it simple opens on one big self-drawing chart of a weekly worry with its calm headline number, then a hairline grid of top worries (all 30, such as AI, money, war and health), each with a big number; an answer plays as five full screens: chart and truth, a counting number, a real example, a video, one thing to do. A small sun under the logo shows when new stories are in. Watch shows feel-good and funny films as colourful posters that flip, a 2-tap spinner that picks one for you, and curious science question cards that flip to a short video. Fix your feed is a 7-chapter swipe guide: a tap-to-try feed simulator, animated bars on creator accuracy, tap-to-check reset steps per app, 10 happy videos to tick off, a prompt for your AI, a 60-second daily fix and a Sunday mood check."pick one for me", and curious science videos that answer odd questions like what a kilo really is. Fix your feed is a step-by-step guide to make Instagram, TikTok, YouTube, Facebook and X calmer: why feeds turn negative, how to check influencers, reset steps per app, 10 happy videos, happy accounts to follow, a prompt for your AI, a 60-second daily reset and a Sunday check."
 <!-- SMO: Schibsted Grotesk served from this site (same files as Google Fonts, no render-blocking request) -->
 <link rel="preload" href="fonts/sg-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>/* SMO: the old photos on the Home tiles are always covered by the drawn tiles (GLN .pv), so they are hidden from the start and, being lazy, never downloaded */html #ld .ld-grid .ld-t img{display:none!important}</style>
@@ -2546,7 +2546,7 @@ const HAND='num clip joke story smart story simple story joke story breathe clip
 /* you left in the middle of the Feed less than 30 minutes ago: the same cards again */
 let back=(()=>{const h=store.get('feed.hand',null);store.set('feed.hand',null);return h&&Date.now()-h.t>=0&&Date.now()-h.t<18e5&&Array.isArray(h.c)?h.c:null})();
 let fresh=0,rest=0,dealt=Date.now();
-const liftMsg=()=>{if(!lifts.length)return 'Pick one or more. Or skip.';const S=seenAll(),n=ORDER.filter(f=>lifts.includes(topicOf(f))&&!S[idOf(f)]).length;return n?`${n} card${n===1?'':'s'} moved to the front.`:'You have seen all of those. New ones come on Saturday.'};
+const liftMsg=()=>{if(!lifts.length)return 'Pick one or more. Or skip.';const S=seenAll(),n=ORDER.filter(f=>lifts.includes(topicOf(f))&&!S[idOf(f)]).length;return n?`${n} card${n===1?'':'s'} moved to the front.`:'You have seen all of those. Pick another one?'};
 function order(song){
  const S=seenAll(),like=f=>lifts.includes(topicOf(f)),P={},by={};for(const f of F)(by[f.k]=by[f.k]||[]).push(f);
  let fv='';try{fv=localStorage.getItem('happy.fvs')}catch(e){}
@@ -2565,7 +2565,7 @@ function order(song){
  const nw=f=>f.k==='story'&&!S[idOf(f)];fresh=mid.filter(nw).length;rest=F.filter(nw).length-fresh;
  return [...by.intro,...by.lifts,...mid,song?by.gold[0]:P.gold[0],...by.end];
 }
-const newLine=()=>fresh?`${fresh} ${fresh===1?'story':'stories'} you have not seen yet.`:'You have seen every story. New ones come on Saturday.';
+const newLine=()=>fresh?`${fresh} ${fresh===1?'story':'stories'} you have not seen yet.`:'You have seen every story. Here are the ones from longest ago.';
 /*DECK END*/
 let ORDER=order();
 const VIZ={"salmon": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 118 C70 68 130 148 230 78\" stroke=\"#5ec8ff\" stroke-width=\"26\" opacity=\".28\"/><path class=\"flow\" d=\"M10 118 C70 68 130 148 230 78\" stroke=\"#bfe9ff\" stroke-dasharray=\"6 12\" stroke-width=\"2\" opacity=\".8\"/><path class=\"dr\" pathLength=\"1\" style=\"--k:0\" stroke-width=\"4\" d=\"M48.8 118.2L46.9 105.3M45.7 97.4L43.8 84.5\"/><path class=\"dr\" pathLength=\"1\" style=\"--k:1\" stroke-width=\"4\" d=\"M86.1 119.9L88.0 107.0M89.1 99.1L91.0 86.2\"/><path class=\"dr\" pathLength=\"1\" style=\"--k:2\" stroke-width=\"4\" d=\"M135.3 125.3L135.6 112.3M135.8 104.3L136.1 91.3\"/><path class=\"dr\" pathLength=\"1\" style=\"--k:3\" stroke-width=\"4\" d=\"M190.2 117.4L186.2 105.0M183.7 97.4L179.6 85.1\"/><g><path d=\"M-15 0Q-2-10 14 0Q-2 10-15 0ZM-14 0L-24-9L-24 9Z\" fill=\"#ff8a65\" stroke=\"none\"/><circle cx=\"7\" cy=\"-2\" r=\"1.6\" fill=\"#0b0d14\" stroke=\"none\"/><animateMotion dur=\"7s\" repeatCount=\"indefinite\" rotate=\"auto-reverse\" keyPoints=\"1;0\" keyTimes=\"0;1\" calcMode=\"linear\" path=\"M10 118 C70 68 130 148 230 78\"/></g><g><path d=\"M-15 0Q-2-10 14 0Q-2 10-15 0ZM-14 0L-24-9L-24 9Z\" fill=\"#ff8a65\" stroke=\"none\"/><circle cx=\"7\" cy=\"-2\" r=\"1.6\" fill=\"#0b0d14\" stroke=\"none\"/><animateMotion dur=\"7s\" begin=\"-3.5s\" repeatCount=\"indefinite\" rotate=\"auto-reverse\" keyPoints=\"1;0\" keyTimes=\"0;1\" calcMode=\"linear\" path=\"M10 118 C70 68 130 148 230 78\"/></g></svg>", "roam": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect class=\"dr\" pathLength=\"1\" x=\"22\" y=\"22\" width=\"196\" height=\"120\" rx=\"14\" stroke-dasharray=\"1\" opacity=\".6\"/><path d=\"M22 120h196M22 96h196\" opacity=\".18\"/><path class=\"dr\" pathLength=\"1\" d=\"M34 128Q52 74 70 128Q88 74 106 128Q124 74 142 128Q160 74 178 128Q196 74 210 116\" stroke=\"var(--ca)\" stroke-dasharray=\"2 7\" stroke-width=\"2.6\"/><circle r=\"7\" fill=\"var(--ca)\" stroke=\"none\"><animateMotion dur=\"4.5s\" repeatCount=\"indefinite\" path=\"M34 128Q52 74 70 128Q88 74 106 128Q124 74 142 128Q160 74 178 128Q196 74 210 116\"/></circle></svg>", "hear": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect class=\"dr\" pathLength=\"1\" x=\"78\" y=\"8\" width=\"84\" height=\"146\" rx=\"16\"/><path d=\"M108 18h24\" opacity=\".5\"/><circle cx=\"120\" cy=\"58\" r=\"16\" stroke=\"var(--ca)\"/><path d=\"M98 96q22-18 44 0\" stroke=\"var(--ca)\"/><path class=\"wave\" d=\"M58 50q-8 10 0 20M46 42q-14 18 0 36M34 34q-20 26 0 52\"/><rect x=\"88\" y=\"108\" width=\"64\" height=\"11\" rx=\"5.5\" fill=\"currentColor\" stroke=\"none\" class=\"typ\" style=\"--k:0\"/><rect x=\"88\" y=\"124\" width=\"44\" height=\"11\" rx=\"5.5\" fill=\"currentColor\" stroke=\"none\" class=\"typ\" style=\"--k:1\" opacity=\".6\"/></svg>", "elders": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"120\" cy=\"140\" rx=\"54\" ry=\"10\"/><path d=\"M70 138L94 34M170 138L146 34\" opacity=\".35\" stroke=\"var(--ca)\"/><path d=\"M74 136L146 36H94L166 136Z\" fill=\"var(--ca)\" opacity=\".12\" stroke=\"none\"/><circle class=\"dr\" pathLength=\"1\" cx=\"120\" cy=\"56\" r=\"16\"/><path class=\"dr\" pathLength=\"1\" d=\"M90 112q30-44 60 0\"/><g class=\"scan\" stroke=\"var(--ca)\" opacity=\".7\"><path d=\"M96 70h48M92 88h56M88 104h64\"/></g></svg>", "sentient": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g transform=\"translate(46 78) scale(1.15)\" fill=\"var(--ca)\" stroke=\"none\"><circle cx=\"-13\" cy=\"-8\" r=\"4.6\"/><circle cx=\"-5\" cy=\"-16\" r=\"4.6\"/><circle cx=\"5\" cy=\"-16\" r=\"4.6\"/><circle cx=\"13\" cy=\"-8\" r=\"4.6\"/><ellipse cx=\"0\" cy=\"5\" rx=\"11\" ry=\"9\"/></g><path class=\"dr\" pathLength=\"1\" d=\"M12 104H84L96 76L110 128L124 52L138 112L148 104H230\"/><path class=\"beat\" d=\"M190 70c-8-14-30-10-30 6c0 16 30 30 30 30s30-14 30-30c0-16-22-20-30-6Z\" fill=\"var(--ca)\" stroke=\"none\"/></svg>", "safer": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M26 18V140H226\" opacity=\".5\"/><path d=\"M26 108H226M26 76H226M26 44H226\" opacity=\".12\"/><path class=\"dr\" pathLength=\"1\" d=\"M34 34L72 52L108 48L146 82L184 98L214 128\" stroke=\"var(--ca)\" stroke-width=\"3\"/><circle cx=\"214\" cy=\"128\" r=\"6\" fill=\"var(--ca)\" stroke=\"none\"/><circle class=\"ping\" cx=\"214\" cy=\"128\" r=\"6\" stroke=\"var(--ca)\"/></svg>", "feast": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"dr\" pathLength=\"1\" d=\"M62 92H178Q172 140 120 140Q68 140 62 92Z\" fill=\"var(--ca)\" fill-opacity=\".25\"/><path d=\"M80 92q10-16 22 0q10-16 22 0q10-16 22 0q10-14 20 0\"/><path class=\"steam\" d=\"M96 64q-8-10 0-20t0-20M120 60q-8-10 0-20t0-20M144 64q-8-10 0-20t0-20\" opacity=\".6\"/><g transform=\"translate(196 52) scale(0.85)\" fill=\"var(--ca)\" stroke=\"none\"><circle cx=\"-13\" cy=\"-8\" r=\"4.6\"/><circle cx=\"-5\" cy=\"-16\" r=\"4.6\"/><circle cx=\"5\" cy=\"-16\" r=\"4.6\"/><circle cx=\"13\" cy=\"-8\" r=\"4.6\"/><ellipse cx=\"0\" cy=\"5\" rx=\"11\" ry=\"9\"/></g></svg>", "lunch": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect class=\"dr\" pathLength=\"1\" x=\"26\" y=\"40\" width=\"188\" height=\"104\" rx=\"18\"/><path d=\"M120 40V144M120 92H214\" opacity=\".45\"/><g transform=\"rotate(-28 72 92)\"><ellipse cx=\"72\" cy=\"92\" rx=\"16\" ry=\"38\" fill=\"var(--ca)\" stroke=\"none\" opacity=\".85\"/><path d=\"M62 70h20M60 84h24M60 98h24M62 112h20M72 58v68\" stroke=\"#0000004d\" stroke-width=\"1.6\"/><path d=\"M72 128q-22-8-26-34M72 128q22-8 26-34\" /></g><circle cx=\"150\" cy=\"66\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"166\" cy=\"72\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"182\" cy=\"64\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M144 112q23 22 46 0\" stroke=\"var(--ca)\" stroke-width=\"3\"/></svg>", "trees": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"dr\" pathLength=\"1\" d=\"M8 96L52 40L84 76L128 22L170 84L200 54L232 96\" opacity=\".45\"/><path d=\"M8 140H232\"/><g class=\"grow\" style=\"--k:0;transform-origin:40px 140px\"><path d=\"M40 140V122\" /><path d=\"M29 124L40 100L51 124Z\" fill=\"var(--ca)\" stroke=\"none\"/></g><g class=\"grow\" style=\"--k:1;transform-origin:78px 140px\"><path d=\"M78 140V114\" /><path d=\"M67 116L78 84L89 116Z\" fill=\"var(--ca)\" stroke=\"none\"/></g><g class=\"grow\" style=\"--k:2;transform-origin:116px 140px\"><path d=\"M116 140V120\" /><path d=\"M105 122L116 96L127 122Z\" fill=\"var(--ca)\" stroke=\"none\"/></g><g class=\"grow\" style=\"--k:3;transform-origin:154px 140px\"><path d=\"M154 140V112\" /><path d=\"M143 114L154 80L165 114Z\" fill=\"var(--ca)\" stroke=\"none\"/></g><g class=\"grow\" style=\"--k:4;transform-origin:192px 140px\"><path d=\"M192 140V118\" /><path d=\"M181 120L192 92L203 120Z\" fill=\"var(--ca)\" stroke=\"none\"/></g><path class=\"drop\" d=\"M216 18q-8 12-8 18a8 8 0 0016 0q0-6-8-18Z\" fill=\"var(--ca)\" stroke=\"none\"/></svg>", "help": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect class=\"dr\" pathLength=\"1\" x=\"72\" y=\"10\" width=\"96\" height=\"140\" rx=\"10\"/><rect x=\"82\" y=\"22\" width=\"76\" height=\"76\" rx=\"6\" opacity=\".5\"/><rect x=\"88\" y=\"28\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"112\" y=\"28\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"136\" y=\"28\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"88\" y=\"51\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"112\" y=\"51\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"136\" y=\"51\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"88\" y=\"74\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"112\" y=\"74\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"136\" y=\"74\" width=\"16\" height=\"14\" rx=\"3\" fill=\"currentColor\" stroke=\"none\" opacity=\".35\"/><rect x=\"90\" y=\"112\" width=\"60\" height=\"22\" rx=\"5\"/><path class=\"beat\" d=\"M120 128c-4-7-15-5-15 3c0 8 15 15 15 15s15-7 15-15c0-8-11-10-15-3Z\" fill=\"var(--ca)\" stroke=\"none\"/><path class=\"wave\" d=\"M190 40q10 10 0 20M200 32q18 18 0 36\" stroke=\"var(--ca)\"/></svg>", "lakota": "<svg viewBox=\"0 0 240 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect class=\"dr\" pathLength=\"1\" x=\"18\" y=\"28\" width=\"132\" height=\"104\" rx=\"8\"/><rect x=\"26\" y=\"34\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"26\" y=\"118\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"48\" y=\"34\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"48\" y=\"118\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"70\" y=\"34\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"70\" y=\"118\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"92\" y=\"34\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"92\" y=\"118\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"114\" y=\"34\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"114\" y=\"118\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"136\" y=\"34\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><rect x=\"136\" y=\"118\" width=\"10\" height=\"8\" rx=\"2\" fill=\"currentColor\" stroke=\"none\" opacity=\".45\"/><path d=\"M72 62v36l30-18Z\" fill=\"var(--ca)\" stroke=\"none\"/><rect class=\"eq\" x=\"168\" y=\"56\" width=\"6\" height=\"48\" rx=\"3\" fill=\"var(--ca)\" stroke=\"none\" style=\"--k:0\"/><rect class=\"eq\" x=\"180\" y=\"56\" width=\"6\" height=\"48\" rx=\"3\" fill=\"var(--ca)\" stroke=\"none\" style=\"--k:1\"/><rect class=\"eq\" x=\"192\" y=\"56\" width=\"6\" height=\"48\" rx=\"3\" fill=\"var(--ca)\" stroke=\"none\" style=\"--k:2\"/><rect class=\"eq\" x=\"204\" y=\"56\" width=\"6\" height=\"48\" rx=\"3\" fill=\"var(--ca)\" stroke=\"none\" style=\"--k:3\"/><rect class=\"eq\" x=\"216\" y=\"56\" width=\"6\" height=\"48\" rx=\"3\" fill=\"var(--ca)\" stroke=\"none\" style=\"--k:4\"/></svg>", "ozone": "", "jaguar": "", "steps": "", "galileo": "", "whales": "", "lights": "", "sloths": "", "meals": "", "crocs": "", "orchids": "", "chapel": "", "mantas": "", "carol": "", "bridge": "", "lyon": "", "tigers": "", "koalas": "", "squirrel": "", "calf": "", "bison": "", "giants": "", "bears": "", "glow": "", "mcgee": "", "dark": "", "iguana": "", "otters": "", "six": "", "beak": "", "walrus": "", "acorns": "", "oysters": "", "peat": "", "atolls": "", "cans": "", "garden": "", "crane": "", "truck": "", "coins": "", "paper": "", "gifts": "", "drain": "", "stars": "", "painted": "", "berries": "", "tower": "", "breath": "", "roman": "", "vines": ""};
@@ -2620,7 +2620,7 @@ function card(f,i){
  else if(f.k==='breathe'){
   col=`<div class="vis"><div class="orb2"><div class="bw" aria-hidden="true"><span>Breathe in</span><span>Breathe out</span></div></div></div><div class="pan">${lab('Happy moment')}${head('h2','Take one *slow breath* with the circle.')}</div>`;}
  else{
-  col=`<div class="pan">${head('h1',rest?'That is your good news *for now.*':'You are all *caught up.*')}<p class="up" style="--d:1">${rest?'The fog is gone and the sun is up. Go and enjoy your day.':'You have seen every story. New ones come on Saturday.'}</p>${moodRow('out','How do you feel now?')}<p class="moodres" id="moodRes" aria-live="polite"></p><div class="acts"><button class="btn up" style="--d:3" type="button" data-top>Back to the top</button>${rest?`<button class="send up more" style="--d:3" type="button" data-more>Show ${Math.min(12,rest)} more stories</button>`:''}</div></div>`;}
+  col=`<div class="pan">${head('h1',rest?'That is your good news *for now.*':'You are all *caught up.*')}<p class="up" style="--d:1">${rest?'The fog is gone and the sun is up. Go and enjoy your day.':'You have seen every story here. Go and enjoy your day.'}</p>${moodRow('out','How do you feel now?')}<p class="moodres" id="moodRes" aria-live="polite"></p><div class="acts"><button class="btn up" style="--d:3" type="button" data-top>Back to the top</button>${rest?`<button class="send up more" style="--d:3" type="button" data-more>Show ${Math.min(12,rest)} more stories</button>`:''}</div></div>`;}
  return `<section class="r ${f.k}" style="--ca:${PAL[f.pal][0]}" data-i="${i}" aria-label="Card ${i+1} of ${ORDER.length}">${pre}<div class="col">${col}</div></section>`;
 }
 const feed=$('news');
@@ -2883,9 +2883,10 @@ function look(){const H=window.happyHome;if(document.hidden||feed.hidden||H&&H.i
  const now=Date.now();if(now-lookedAt>108e5&&active>0&&now-dealt>108e5)redeal();lookedAt=now;/* you were away for 3 hours: new cards */
  const f=ORDER[active];if(f!==lookAt){lookAt=f;looks=0;return}
  if(++looks!==2||!f||!/story|clip|joke|smart|simple|num|gold/.test(f.k))return;
- const S=seenAll(),m=Math.floor(now/6e4),names=new Set(F.map(idOf));for(const k in S)if(!names.has(k)&&m-S[k]>86400)delete S[k];/* cards that left the site 60 days ago */
+ const S=seenAll(),m=Math.floor(now/6e4),names=new Set(F.map(idOf));/*CNT*/const was=S[idOf(f)];if(f.k==='story'&&!(was&&m-was<30))dispatchEvent(new CustomEvent('happy:story',{detail:{again:!!was}}));for(const k in S)if(!names.has(k)&&m-S[k]>86400)delete S[k];/* cards that left the site 60 days ago */
  S[idOf(f)]=m;store.set('feed.seen',S)}
 setInterval(look,1000);
+/*CNT*/window.happyFeedShare=()=>{const S=seenAll(),a=F.filter(f=>f.k==='story');return a.length?a.filter(f=>S[idOf(f)]).length/a.length:null};
 function keepHand(){const H=window.happyHome,on=!feed.hidden&&active>0&&!(H&&H.isOpen);store.set('feed.hand',on?{t:Date.now(),c:ORDER.slice(2,-2).map(idOf)}:null);store.set('feed.sync',seenAll())}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)keepHand();else{store.set('feed.hand',null);look()}});addEventListener('pagehide',keepHand);
 window.happyFeed={song:keys=>{if(keys.some(k=>F.some(f=>f.w===k)&&!ORDER.some(f=>f.w===k)))redeal(keys)},get rest(){return rest},get fresh(){return fresh},get active(){return active},get secs(){return secs},get order(){return ORDER},go,get day(){return day},get hidden(){return feed.hidden},get live(){return !!skyRaf},feed,tap};
@@ -3250,27 +3251,8 @@ html.hd-simple.hd-sd .top{color:#FAF3E6;--fg:#FAF3E6;--fg2:rgba(250,243,230,.8);
 .sclk:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
 @media(prefers-reduced-motion:no-preference){.sclk .sn{animation:sclkPulse 3.6s ease-in-out 1.2s 2}}
 @keyframes sclkPulse{50%{opacity:.55}}
-.sstrip{position:fixed;left:0;right:0;top:0;z-index:9;padding:78px max(18px,4vw) 0;color:#FFF6E6;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.16,1,.3,1);box-shadow:0 30px 60px -30px rgba(10,10,30,.6)}
-.sstrip.open{clip-path:inset(0 0 0 0)}
-.sstrip .bgN,.sstrip .bgD{position:absolute;inset:0;z-index:-1}
-.sstrip .bgN{background:linear-gradient(180deg,#141729 0%,#262B45 55%,#3D3A5A 100%)}
-.sstrip .bgD{background:linear-gradient(180deg,#1E2240 0%,#4E4466 42%,#C9727A 78%,#FFC58A 100%);opacity:0;transition:opacity 1.2s ease}
-.sstrip.lit .bgD{opacity:1}
-.ss-in{position:relative;width:min(100%,780px);margin:0 auto}
-.ss-x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;border-radius:50%}
-.ss-x svg{width:20px;height:20px}
-.ss-x:focus-visible{outline:2px solid #FFF6E6}
-.ss-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.ss-n{margin:8px 0 0;font:700 clamp(40px,7.5vw,76px)/1 var(--fd),sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:0 .32em}
-.ss-n span{display:inline-flex;align-items:baseline;gap:.04em}.ss-n b{font-weight:inherit}
-.ss-n small{font-size:.42em;font-weight:600;opacity:.75;letter-spacing:0}
-.ss-n .sec{opacity:.55}
-.ss-t{margin:12px 0 0;font-size:clamp(16px,2vw,19px);line-height:1.45;max-width:34em;opacity:.92}
-.ss-hz{display:block;width:100%;height:96px;margin-top:10px;overflow:visible}
-.ss-hz text{fill:#FFF6E6;font:600 11px var(--ft),sans-serif;opacity:.78}
-.ss-hz text.now{opacity:1;font-weight:800}
-@media(prefers-reduced-motion:no-preference){.sstrip.open .ss-n span{animation:ssRoll .7s cubic-bezier(.16,1,.3,1) backwards}.sstrip.open .ss-n span:nth-child(2){animation-delay:.08s}.sstrip.open .ss-n span:nth-child(3){animation-delay:.16s}.sstrip.open .ss-n span:nth-child(4){animation-delay:.24s}}
-@keyframes ssRoll{from{opacity:0;transform:translateY(.4em);filter:blur(6px)}}
+.sclk[hidden],html:not(.ld-open) .sclk{display:none!important}
+@media(max-width:820px){html.ld-open body .sclk{left:124px!important;right:auto!important}}
 @media(max-width:430px){.sclk .sl{display:none}.sclk svg{width:54px}}
 html.ss-open.ss-open .top{color:#F4EFE6;--fg:#F4EFE6;--fg2:rgba(244,239,230,.8);--tsh:none}
 </style>
@@ -3652,7 +3634,7 @@ function find(s){const all=norm(s),big=all.filter(w=>!LITTLE.has(w)),qs=big.leng
 let sample=null;window.claude?.use?.('sample').then(s=>{sample=s}).catch(()=>{});
 function filterAll(s){const hits=s.length<2?null:new Set(find(s).map(x=>x.id));let n=0;
  allv.querySelectorAll('.m4-gb').forEach(g=>{let k=0;g.querySelectorAll('li').forEach(li=>{const on=!hits||hits.has(li.firstElementChild.dataset.id);li.hidden=!on;if(on)k++});g.hidden=!k;n+=k});
- emptyEl.hidden=!!n;if(!n)emptyEl.innerHTML=`<p>Not in our list yet. We add worries with each weekly update.</p>${sample?'<button type="button" data-ai>Ask AI instead</button>':''}`}
+ emptyEl.hidden=!!n;if(!n)emptyEl.innerHTML=`<p>Not in our list yet. Try another word.</p>${sample?'<button type="button" data-ai>Ask AI instead</button>':''}`}
 function showAll(on){allv.hidden=!on;sh.hidden=on;bar.hidden=on;sec.scrollTop=0;if(on){q.value='';filterAll('');if(matchMedia('(hover: hover)').matches)setTimeout(()=>q.focus({preventScroll:true}),60)}}
 q.addEventListener('input',()=>filterAll(q.value.trim()));
 $('m3Form').addEventListener('submit',e=>{e.preventDefault();const r=find(q.value);if(r.length)open(r[0])});
@@ -3721,58 +3703,16 @@ async function askAI(s){if(!sample||!s)return;emptyEl.hidden=false;emptyEl.inner
  catch(err){emptyEl.innerHTML='<p>Could not get an answer. Pick a worry instead.</p>'}}
 }
 
-/* ================= Sun clock: weekly countdown ================= */
+/*SAT*//* ================= The sun by the logo: only on Home, for two days after new stories came in ================= */
 const logo=document.querySelector('.top .logo');
 if(logo){
- const HOUR=9,DAY=864e5;const EDITION='2026-12-23T11:37:00Z',ED=new Date(EDITION);/* time the feed edition went live: extras/feed-next/splice.py sets it */
- function times(now){const n=new Date(now);n.setHours(HOUR,0,0,0);n.setDate(n.getDate()+((6-n.getDay()+7)%7));if(n<=now)n.setDate(n.getDate()+7);const p=new Date(n);p.setDate(p.getDate()-7);return{next:n,prev:p}}
- function split(ms){ms=Math.max(0,ms);const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return{d,h,m,s}}
- const btn=document.createElement('button');btn.type='button';btn.className='sclk';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','sstrip');
- const ticks=[...Array(8)].map((_,i)=>`<line class="tk" data-i="${i}" x1="${(i*66/7).toFixed(1)}" x2="${(i*66/7).toFixed(1)}" y1="13.5" y2="16.5"/>`).join('');
- btn.innerHTML=`<svg viewBox="0 0 66 18" aria-hidden="true"><defs><radialGradient id="sclkG" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".6" stop-color="#FFB54D"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient></defs><line class="hz" x1="0" x2="66" y1="15" y2="15"/>${ticks}<circle class="sn" cx="0" cy="0" r="3.4"/></svg><span class="sh"><span class="sl">New stories </span><span class="sv"></span></span>`;
+ const EDITION='2026-12-23T11:37:00Z',ED=new Date(EDITION);/* time the feed edition went live: extras/feed-next/splice.py sets it */
+ const btn=document.createElement('button');btn.type='button';btn.className='sclk';btn.hidden=true;
+ btn.innerHTML=`<svg viewBox="0 0 66 18" aria-hidden="true"><defs><radialGradient id="sclkG" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".6" stop-color="#FFB54D"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient></defs><line class="hz" x1="0" x2="66" y1="15" y2="15"/><circle class="sn" cx="33" cy="6" r="3.4"/></svg><span class="sh"><span class="sv">New stories are in</span></span>`;
  logo.appendChild(btn);
- const sun=btn.querySelector('.sn'),sv=btn.querySelector('.sv');
- const strip=document.createElement('div');strip.className='sstrip';strip.id='sstrip';strip.hidden=true;strip.setAttribute('role','region');strip.setAttribute('aria-label','When the next stories come');
- const DN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
- strip.innerHTML=`<i class="bgN"></i><i class="bgD"></i><div class="ss-in"><button type="button" class="ss-x" aria-label="Close countdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="ss-k" id="ssK">New stories in</p><p class="ss-n" id="ssN" aria-live="off"></p><p class="ss-t" id="ssT"></p><svg class="ss-hz" aria-hidden="true"></svg></div>`;
- document.body.appendChild(strip);
- const ssN=strip.querySelector('#ssN'),ssT=strip.querySelector('#ssT'),ssK=strip.querySelector('#ssK'),hz=strip.querySelector('.ss-hz');
- let HW=780,ssSun,ssGhost;
- const arcY=p=>70-6-Math.pow(p,1.15)*52;
- function buildHz(){HW=Math.max(260,strip.querySelector('.ss-in').clientWidth||780);hz.setAttribute('viewBox',`0 0 ${HW} 96`);
-  const arc=[...Array(41)].map((_,i)=>{const p=i/40;return `${i?'L':'M'}${(p*HW).toFixed(1)} ${arcY(p).toFixed(1)}`}).join(' ');
-  const small=HW<480;
-  hz.innerHTML=`<defs><radialGradient id="ssG" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".55" stop-color="#FFC56B"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient></defs><path d="${arc}" fill="none" stroke="rgba(255,246,230,.3)" stroke-width="1.2" stroke-dasharray="3 5"/><line x1="0" x2="${HW}" y1="70" y2="70" stroke="#FFF6E6" stroke-width="1.4" opacity=".8"/>`+DN.map((n,i)=>{const x=i*HW/7;return `<line x1="${x}" x2="${x}" y1="64" y2="76" stroke="#FFF6E6" stroke-width="1.2" opacity=".7"/><text x="${x}" y="92" text-anchor="${i===0?'start':i===7?'end':'middle'}" data-i="${i}">${small?n[0]:n}</text>`}).join('')+`<circle id="ssGhost" r="6" fill="none" stroke="#FFF6E6" stroke-width="1.4" opacity=".75"/><circle id="ssSun" r="13" fill="url(#ssG)"/>`;
-  ssSun=hz.querySelector('#ssSun');ssGhost=hz.querySelector('#ssGhost')}
- const place=(el,p)=>{el.setAttribute('cx',(p*HW).toFixed(1));el.setAttribute('cy',arcY(p).toFixed(1))};
- let state={};
- function compute(){const now=new Date(),{next,prev}=times(now),fresh=now>=ED&&now-ED<15*36e5,p=Math.min(1,(now-prev)/(next-prev));let di=(now.getDay()+1)%7;if(now.getDay()===6&&now<next&&!fresh)di=7;return{now,next,prev,fresh,p,di}}
- function tickMini(){state=compute();const {p,di,fresh,next,now,prev}=state;if(prev>ED&&now-prev>6*36e5){btn.hidden=true;strip.hidden=true;return}btn.hidden=false;const x=p*66,y=15-3.4-p*9;sun.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-  btn.querySelectorAll('.tk').forEach(t=>t.classList.toggle('now',+t.dataset.i===di));
-  const t=split(next-now);sv.textContent=fresh?'are in':(t.d>0?`Sat · ${t.d}d ${t.h}h`:`Sat · ${t.h}h ${t.m}m`);
-  btn.setAttribute('aria-label',fresh?'New stories are in. Show when the next ones come':`New stories come on Saturday at 9 AM, in ${t.d} days ${t.h} hours. Show the countdown`);
-  if(!strip.hidden)tickStrip()}
- const pad=n=>String(n).padStart(2,'0');
- function tickStrip(){const {next,now,fresh}=state,t=split(next-now);
-  ssK.textContent=fresh?'More stories in':'New stories in';
-  const sig=t.d?'d':'h';if(ssN.dataset.sig!==sig){ssN.dataset.sig=sig;ssN.innerHTML=(t.d?'<span><b data-k="d"></b><small>d</small></span>':'')+'<span><b data-k="h"></b><small>h</small></span><span><b data-k="m"></b><small>m</small></span><span class="sec"><b data-k="s"></b><small>s</small></span>'}
-  ssN.querySelectorAll('b').forEach(b=>{const k=b.dataset.k;b.textContent=k==='d'||k==='h'?t[k]:pad(t[k])});
-  ssT.textContent=fresh?'This week\'s stories are in the Feed now.':'New stories every Saturday at 9:00 your time. Come back Saturday!';
-  strip.querySelectorAll('.ss-hz text').forEach(x=>x.classList.toggle('now',+x.dataset.i===state.di))}
- let anim=0,secT=0;
- function openStrip(){state=compute();strip.hidden=false;buildHz();document.documentElement.classList.add('ss-open');tickStrip();btn.setAttribute('aria-expanded','true');place(ssGhost,state.p);place(ssSun,state.p);
-  requestAnimationFrame(()=>{strip.classList.add('open');
-   if(reduce){place(ssSun,1);strip.classList.add('lit');return}
-   const p0=state.p,t0=performance.now()+250,D=1200;cancelAnimationFrame(anim);
-   const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;place(ssSun,p0+(1-p0)*e);if(k>.2)strip.classList.add('lit');if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)});
-  clearInterval(secT);secT=setInterval(()=>{state=compute();tickStrip()},1000)}
- function closeStrip(){strip.classList.remove('open','lit');document.documentElement.classList.remove('ss-open');btn.setAttribute('aria-expanded','false');clearInterval(secT);cancelAnimationFrame(anim);setTimeout(()=>{if(!strip.classList.contains('open'))strip.hidden=true},560)}
- btn.addEventListener('click',e=>{e.stopPropagation();strip.classList.contains('open')?closeStrip():openStrip()});
- strip.querySelector('.ss-x').addEventListener('click',closeStrip);
- addEventListener('keydown',e=>{if(e.key==='Escape'&&strip.classList.contains('open'))closeStrip()});
- document.addEventListener('pointerdown',e=>{if(strip.classList.contains('open')&&!strip.contains(e.target)&&!btn.contains(e.target))closeStrip()});
- tickMini();setInterval(tickMini,30000);
- window.happyClock={open:openStrip,close:closeStrip,get next(){return compute().next}};
+ btn.addEventListener('click',e=>{e.stopPropagation();const n=document.getElementById('t-news');if(n)n.click()});
+ const tick=()=>{const a=Date.now()-ED;btn.hidden=!(a>=0&&a<54*36e5)};
+ tick();setInterval(tick,6e4);
 }
 })();
 </script>
@@ -13223,5 +13163,45 @@ html.wld-clear:not(.wld-lt) body #spRow.sp-row button:not([aria-current=true]){o
 .vt .tk:not([aria-pressed=true])::before{content:"";width:22px;height:22px;box-sizing:border-box;border:2px solid #77716a;border-radius:50%;grid-area:1/1}.vt .tk svg{grid-area:1/1}
 </style>
 <!-- HNT END -->
+<!-- CNT START: how much Happy is used, without names (23 Dec 2026, Manu said yes). Only totals leave the phone: visits, Feed stories seen, Ember lines heard. No id, no text, no topic. Source: happy-web/extras/count/ (cnt.html, counts.sql, splice.py, numbers/) -->
+<script id="cntJs">
+(()=>{
+const URL_='https://wjkqnuhoptscpxlwirwf.supabase.co/rest/v1/rpc/count_up',KEY='sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',K='happy.cnt';
+const N=navigator;
+/* not counted: test copies, robots, people whose browser asks not to be counted, and phones switched off on the numbers page */
+if(!/^(www\.)?manupratap\.com$/.test(location.hostname)&&!window.__cntTest||N.webdriver&&!window.__cntTest||N.globalPrivacyControl||N.doNotTrack==='1')return;
+try{if(localStorage.getItem('happy.cnt.off'))return}catch(e){return}
+/* {d,w,m: last day, week, month counted; t: last sign of life; q: totals not sent yet} */
+const get=()=>{try{const o=JSON.parse(localStorage.getItem(K));return o&&typeof o==='object'?o:null}catch(e){return null}};
+const put=o=>{try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){return false}};
+const add=(o,k,n=1)=>{o.q=o.q&&typeof o.q==='object'?o.q:{};o.q[k]=Math.min(500,(o.q[k]||0)+n)};
+const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const mon=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
+/* a part 0..1 in five steps; the last one = all of it */
+const fifth=x=>x>=.999?5:Math.min(4,1+Math.floor(Math.max(0,x)*4));
+function visit(){const old=get(),o=old||{},now=Date.now(),d=ymd(new Date());
+ if(o.t&&now-o.t>=0&&now-o.t<18e5&&o.d===d){o.t=now;put(o);return}/* back within 30 minutes: the same visit */
+ add(o,'visit');
+ if(o.d!==d)add(o,'day');
+ if(o.w!==mon()){add(o,'week');
+  /* once a week: how much of the Feed this phone knows by now */
+  const f=window.happyFeedShare?happyFeedShare():null;if(f!=null)add(o,'feed.q'+fifth(f))}
+ if(o.m!==d.slice(0,7))add(o,'month');
+ if(!old){let was=null;try{was=localStorage.getItem('ld-last')||localStorage.getItem('happy.fvs')==='done'||localStorage.getItem('happy.feed.seen')}catch(e){}if(!was)add(o,'new')}
+ o.d=d;o.w=mon();o.m=d.slice(0,7);o.t=now;if(put(o))setTimeout(send,4000)}
+let busy=false;
+function send(){if(busy||N.onLine===false)return;const o=get();if(!o||!o.q||!Object.keys(o.q).length)return;
+ const q=o.q;o.q={};if(!put(o))return;busy=true;/* taken out first: rather one too few than one twice */
+ const back=()=>{const n=get();if(!n)return;for(const k in q)add(n,k,q[k]);put(n)};
+ fetch(URL_,{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({items:q})}).then(r=>{if(!r.ok)back()},back).finally(()=>{busy=false})}
+const one=(k,again)=>{const o=get();if(!o)return;add(o,k+(again?'.again':'.new'));o.t=Date.now();put(o)};
+addEventListener('happy:story',e=>one('story',e.detail&&e.detail.again));
+addEventListener('happy:heard',e=>one('ember',e.detail&&e.detail.again));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){const o=get();if(o){o.t=Date.now();put(o)}send()}else visit()});
+addEventListener('pagehide',send);setInterval(()=>{if(!document.hidden){const o=get();if(o){o.t=Date.now();put(o)}send()}},12e4);
+visit();
+})();
+</script>
+<!-- CNT END -->
 </body>
 </html>
