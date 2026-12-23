@@ -7,6 +7,8 @@
 <meta name="description" content="Only happy things: real good news, feel-good clips, calm explainers and small daily habits.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FBF3E6%22/%3E%3Cpath d=%22M14 42a18 18 0 0 1 36 0z%22 fill=%22%23FF9A3D%22/%3E%3Crect x=%2210%22 y=%2245%22 width=%2244%22 height=%225%22 rx=%222.5%22 fill=%22%23261815%22/%3E%3C/svg%3E">
 <meta name="theme-color" content="#FBF3E6">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Happy">
 <meta property="og:title" content="Happy">
 <meta property="og:description" content="Only happy things: real good news, feel-good clips and calm explainers.">
 <meta property="og:type" content="website">
@@ -1921,7 +1923,7 @@ details.more{background:var(--sf);padding:0 14px}details.more summary{cursor:poi
     <li><b>12,000</b><span>work diaries showed the best days were the ones with a small bit of progress.</span><small>Amabile & Kramer, Harvard</small></li>
    </ul>
   </div>
-  <p style="font-size:14px;opacity:.75">Saved on this device only. No streaks to lose. Videos checked on YouTube, 18 Dec 2026.</p>
+  <p style="font-size:14px;opacity:.75"><span id="osSaved">Saved on this device only.</span> No streaks to lose. Videos checked on YouTube, 18 Dec 2026.</p>
  </div>
  <dialog class="pl" id="osPl"><button type="button" class="sq x" id="osPlX">Close</button><div class="fr" id="osPlF"></div></dialog>
 </section>
@@ -2271,6 +2273,9 @@ $('osLadB').addEventListener('click',()=>{const l=$('osLad');l.hidden=!l.hidden;
 let osArm=0;
 $('osLad').addEventListener('click',e=>{const rs=e.target.closest('[data-reset]');if(rs){if(!osArm){osArm=setTimeout(()=>{osArm=0;rs.textContent='Start over'},4000);rs.textContent='Tap again to clear all steps';return}clearTimeout(osArm);osArm=0;osN=0;osDays=[];osRD={};osR=0;['os-n','os-days','os-rd','os-r'].forEach(k=>store.set(k,k==='os-days'?[]:k==='os-rd'?{}:0));$('osKind').textContent='Fresh start. Tiny as ever.';drawOS();return}
  const b=e.target.closest('[data-r]');if(!b)return;osR=+b.dataset.r;store.set('os-r',osR);drawOS()});
+addEventListener('happy:step',()=>{osN=store.get('os-n',0);osDays=store.get('os-days',[]);osRD=store.get('os-rd',{});osR=store.get('os-r',0);drawOS();
+ stepsDone=store.get('ff-steps',{})||{};done=store.get('ff-done',[])||[];weeks=store.get('ff-weeks',{})||{};seen=store.get('ff-seen',[])||[];const pk=(store.get('ff-apps',[])||[]).filter(a=>APPS[a]);if(pk.length){picked=pk;if(!picked.includes(app))app=picked[0]}drawApp();drawDays();drawWeek();drawVids()});
+addEventListener('happy:os',e=>{osRD=e.detail||{};osR=0;store.set('os-rd',osRD);store.set('os-r',0);$('osKind').textContent='';drawOS()});/*DET*/
 os.addEventListener('click',e=>{if(e.target.id==='osUndo'){osDays=osDays.filter(d=>d!==today);osN=Math.max(0,osN-1);{const l=store.get('os-last',null),r=l&&l.d===today&&LAD[l.r]?l.r:osR;osRD[r]=Math.max(0,(osRD[r]||1)-1)}/*BUG3*/store.set('os-days',osDays);store.set('os-n',osN);store.set('os-rd',osRD);$('osKind').textContent='Undone. Hold it again any time today.';drawOS();return}
  if(e.target.id==='osNext'){osR=Math.min(LAD.length-1,osR+1);store.set('os-r',osR);$('osKind').textContent='New step. Start tomorrow, tiny as ever.';drawOS()}});
 let hRaf=0,hT0=0;
@@ -2385,6 +2390,7 @@ const LIFTS=[['people','People'],['nature','Nature'],['animals','Animals'],['ide
 const MOODS=['Heavy','Low','Okay','Good','Light'];
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('happy.'+k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem('happy.'+k,JSON.stringify(v))}catch(e){}}};
 let lifts=store.get('lifts',[]);if(!Array.isArray(lifts))lifts=[];
+addEventListener('happy:step',()=>{const v=store.get('lifts',[]);if(Array.isArray(v)&&JSON.stringify(v)!==JSON.stringify(lifts)){lifts=v;ORDER=order();document.querySelectorAll('[data-lift]').forEach(b=>b.setAttribute('aria-pressed',lifts.includes(b.dataset.lift)))}});/*DET*/
 const liftMsg=()=>{if(!lifts.length)return 'Pick one or more. Or skip.';const n=F.filter(f=>lifts.includes(topicOf(f))).length;return `${n} card${n===1?'':'s'} moved to the front.`};
 const topicOf=f=>f.k==='joke'?'laughs':(f.t||'');
 function order(){
@@ -6699,7 +6705,7 @@ const P=[
  ['kept','Saved','fnd-r-kept','','mine','Everything you liked','saved hearts liked likes favourites favorites kept',()=>happyKeep.open()],
  ['jar','Smile jar','fnd-r-jar','','mine','Your happy memories','memory memories jar smile photo diary journal gratitude moment',()=>happyJar.open()],
  ['cir','Your circle','fnd-r-cir','','mine','Notes from your people','circle people friends family notes from us messages share private',circle],
- ['fut','Note to future you','fnd-r-fut','','mine','Write now, open it later','future letter later myself time capsule note sealed',()=>happyFuture.compose()],
+ ['fut','Note to future you','fnd-r-fut','','mine','Write now, open it later','future letter later myself time capsule note sealed',()=>window.happyLetters?happyLetters.open():happyFuture.compose()],
  ['help','Talk to someone','fnd-r-help','','','Real people, free','help helpline hotline talk therapist crisis suicide suicidal die harm sad depressed lonely alone emergency doctor call',()=>happyHelp.open()]
 ];
 /* things you do, found by typing */
@@ -7201,7 +7207,7 @@ async function who(){const was=isIn(),u0=user&&user.id;lost=false;
  if(m.error){lost=true;return user}if(!m.data.length){me=null;circle=null;LS.set('mem',0);return user}
  me=m.data[0];LS.set('mem',1);const [c,ms]=await Promise.all([sb.from('circles').select('id,name,invite_code').eq('id',me.circle_id).single(),sb.from('circle_members').select('user_id,display_name,joined_at').eq('circle_id',me.circle_id).order('joined_at')/*JOI*/]);
  circle=c.data||circle;members=ms.data||members;/*JOI*/if(ms.data)joinedSee();return user}
-const nameOf=id=>(members.find(x=>x.user_id===id)||{}).display_name||'Someone';
+const left={},nameOf=id=>(members.find(x=>x.user_id===id)||{}).display_name||left[id]||'Someone';/*DET*/
 /*JOI*//* ---------- JOI: someone joined your circle ----------
    met: the people this phone has already told you about, {k: you + circle, ids: {person: joined_at}, nw: [{id, at, sh}]}. nw = new and not greeted yet, sh = the card was on screen.
    First time on this phone: only people who came after you, in the last 2 days, count as new. */
@@ -7323,24 +7329,24 @@ function boxClick(e){const a=e.target.closest('[data-a]');if(!a)return;const k=a
  else if(k==='hide'){LS.set('hide',1);paintRow();toast('Find it any time in Saved.')}}
 /* ---------- From us tab (next to Kept): every note ---------- */
 let arcAll=[],arcSent=[],arcRs=[],arcView='in',arcWho='';
-async function fetchAll(){const r=await sb.from('moments').select('id,author_id,recipient_id,body,kind,media_path,link_url,lock_kind,open_at,created_at,occasion').neq('author_id',user.id).order('created_at',{ascending:false}).limit(120);if(r.error)throw r.error;/*BUG3*/
- arcAll=(r.data||[]).map(n=>({...n,t:n.lock_kind==='date'?n.open_at:n.created_at})).sort((a,b)=>new Date(b.t)-new Date(a.t));
+async function fetchAll(){const r=await sb.from('moments').select('id,author_id,recipient_id,body,kind,media_path,link_url,lock_kind,open_at,created_at,occasion,by_name').neq('author_id',user.id).order('created_at',{ascending:false}).limit(120);if(r.error)throw r.error;/*BUG3*/
+ (r.data||[]).forEach(n=>{if(n.by_name)left[n.author_id]=n.by_name});arcAll=(r.data||[]).map(n=>({...n,t:n.lock_kind==='date'?n.open_at:n.created_at})).sort((a,b)=>new Date(b.t)-new Date(a.t));
  const m=await sb.from('moments').select('id,recipient_id,body,kind,media_path,link_url,lock_kind,open_at,created_at,occasion').eq('author_id',user.id).order('created_at',{ascending:false}).limit(120);if(m.error)throw m.error;arcSent=m.data||[];
  const ids=arcSent.map(x=>x.id);arcRs=[];if(ids.length){const rs=await sb.from('moment_reactions').select('moment_id,user_id').in('moment_id',ids);arcRs=rs.data||[]}}
 function segKept(){const h=$('kepH');if(!h)return;const pan=h.closest('.kep-pan');if(!pan||pan.querySelector('.fru-seg'))return;const g=document.createElement('div');g.className='fru-seg fru-seg-k';g.setAttribute('role','tablist');g.setAttribute('aria-label','Saved or Your circle');
- g.innerHTML='<button type="button" role="tab" aria-selected="true">Saved</button><button type="button" role="tab" aria-selected="false" data-tab="us">Your circle</button>';(pan.querySelector('.kep-hd')||pan.firstChild).before(g);
- g.querySelector('[data-tab=us]').addEventListener('click',()=>{const x=pan.querySelector('.kep-x');x&&x.click();after(()=>openArchive())})}
+ g.innerHTML='<button type="button" role="tab" aria-selected="true">Saved</button><button type="button" role="tab" aria-selected="false" data-tab="us">Your circle</button><button type="button" role="tab" aria-selected="false" data-tab="fut">Future you</button>';(pan.querySelector('.kep-hd')||pan.firstChild).before(g);
+ g.querySelector('[data-tab=us]').addEventListener('click',()=>{const x=pan.querySelector('.kep-x');x&&x.click();after(()=>openArchive())});g.querySelector('[data-tab=fut]').addEventListener('click',()=>{const x=pan.querySelector('.kep-x');x&&x.click();after(()=>window.happyLetters&&happyLetters.open())})/*DET*/}
 async function openArchive(view){arcView=view||'in';arcWho='';
- const s=sheet('fruArc',`<div class="fru-seg" role="tablist" aria-label="Saved or Your circle"><button type="button" role="tab" aria-selected="false" data-tab="kept">Saved</button><button type="button" role="tab" aria-selected="true">Your circle</button></div><button class="kep-x fru-arcx" type="button" aria-label="Close">\u00d7</button><div id="fruArcB"><p class="fru-bs" style="padding:24px 0">Opening your notes\u2026</p></div>`);
- s.querySelector('[data-tab=kept]').addEventListener('click',()=>{closeSheet(s);after(()=>window.happyKeep&&window.happyKeep.open&&window.happyKeep.open())});
+ const s=sheet('fruArc',`<div class="fru-seg" role="tablist" aria-label="Saved or Your circle"><button type="button" role="tab" aria-selected="false" data-tab="kept">Saved</button><button type="button" role="tab" aria-selected="true">Your circle</button><button type="button" role="tab" aria-selected="false" data-tab="fut">Future you</button></div><button class="kep-x fru-arcx" type="button" aria-label="Close">\u00d7</button><div id="fruArcB"><p class="fru-bs" style="padding:24px 0">Opening your notes\u2026</p></div>`);
+ s.querySelector('[data-tab=kept]').addEventListener('click',()=>{closeSheet(s);after(()=>window.happyKeep&&window.happyKeep.open&&window.happyKeep.open())});s.querySelector('[data-tab=fut]').addEventListener('click',()=>{closeSheet(s);after(()=>window.happyLetters&&happyLetters.open())});/*DET*/
  /*BUG3*/let bad=false;if(!me&&isIn())try{await who();paintRow()}catch(e){}
  if(me)try{await fetchAll()}catch(e){if(!arcAll.length)arcAll=notes.slice();bad=!arcAll.length&&!arcSent.length}paintArc(s,bad||!me&&lost)}
 function mini(n,i,mine){const rot=['-2deg','1.6deg','1deg','-1.4deg'][i%4];
- const cap=mine?(n.recipient_id?'To '+nameOf(n.recipient_id):'To everyone')+' · '+when(n.created_at):nameOf(n.author_id)+' · '+when(n.t)+(n.lock_kind==='low'?' · for a low day':'');
+ const cap=mine?(n.recipient_id?'To '+nameOf(n.recipient_id):members.length===2?'To '+mates()[0].display_name:'To everyone')+' · '+when(n.created_at):nameOf(n.author_id)+' · '+when(n.t)+(n.lock_kind==='low'?' · for a low day':'');
  let sub='';if(mine){const rs=arcRs.filter(r=>r.moment_id===n.id);if(n.lock_kind==='date'&&new Date(n.open_at)>new Date())sub='Opens '+new Date(n.open_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});else if(rs.length)sub=n.recipient_id?nameOf(n.recipient_id)+' smiled':'Made someone smile';else if(n.lock_kind==='low')sub='Waits for a low day'}
  const pic=n.media_path&&(n.kind==='photo'||n.kind==='video');const media=pic?`<i class="fru-mi" data-mp="${i}"></i>`:n.kind==='voice'&&n.media_path?`<span class="fru-mv">${ICO.voice}Voice note</span>`:'';
  const occ=n.occasion?`<span class="fru-mc" style="color:#C2410C;font-weight:700">${esc(n.occasion)}</span>`:'';
- return `<div class="fru-mini${pic?'':' fru-mt'}" style="--r:${rot}"${mine?'':` data-open="${i}" role="button" tabindex="0" aria-label="Open note from ${esc(nameOf(n.author_id))}"`}>${media}${n.body?`<p>${esc(n.body)}</p>`:n.link_url?'<p>A link</p>':''}${occ}<span class="fru-mc">${esc(cap)}</span>${sub?`<span class="fru-ms">${ICO.sun}${esc(sub)}</span>`:''}</div>`}
+ return `<div class="fru-mini${pic?'':' fru-mt'}" style="--r:${rot};cursor:pointer"${mine?` data-own="${i}" role="button" tabindex="0" aria-label="Open the note you sent"`:` data-open="${i}" role="button" tabindex="0" aria-label="Open note from ${esc(nameOf(n.author_id))}"`}>${media}${n.body?`<p>${esc(n.body)}</p>`:n.link_url?'<p>A link</p>':''}${occ}<span class="fru-mc">${esc(cap)}</span>${sub?`<span class="fru-ms">${ICO.sun}${esc(sub)}</span>`:''}</div>`}
 /*BUG3*//* whole days between today and a day: 0 today, 1 tomorrow */
 const inDays=d=>{const m=x=>new Date(x).setHours(0,0,0,0);return Math.round((m(d)-m(Date.now()))/864e5)},inTxt=d=>{const n=inDays(d);return n<1?'today':n===1?'tomorrow':'in '+n+' days'};
 function paintArc(s,bad){const B=s.querySelector('#fruArcB');if(!B)return;/*JOI*/if(me&&!bad&&joinedNew().length)s.jnw=1;B.className='';
@@ -7352,13 +7358,35 @@ function paintArc(s,bad){const B=s.querySelector('#fruArcB');if(!B)return;/*JOI*
   return `<div class="fru-arc-e"><div class="fru-env fru-es"><i class="fru-fl"></i><i class="fru-wx">${ICO.seal}</i><span>${esc(x.occasion||'From '+x.author_name)}</span></div><b>${esc(x.author_name)} · ${low?'on a low day':inTxt(x.open_at)}</b></div>`}).join('')}</div></aside>`:'';
  B.className=aside?'fru-has-a':'';
  B.innerHTML=aside+`<div><div class="fru-arc-bar">${out?`<button type="button" class="fru-lnk" data-view="in">\u2039 Received</button><p class="fru-lab" style="color:#8a847a">Sent by you</p>`:`<div class="fru-arc-cir">${happyFaces(members.filter(m=>m.user_id!==user.id).map(m=>m.user_id),arcWho)}</div><button type="button" class="fru-lnk" data-view="out">Sent \u203a</button>`}</div>
- <div class="fru-arc-g">${list.length?list.map((n,i)=>mini(n,i,out)).join(''):`<p class="fru-arc-0">${out?'You have not left a note yet.':'No notes yet. When your people leave one, it lives here.'}</p>`}</div></div>
+ <div class="fru-arc-g">${list.length?list.map((n,i)=>mini(n,i,out)).join(''):`<p class="fru-arc-0">${out?'You have not left a note yet.':'No notes yet. When your people leave one, it lives here.'}</p>`}</div>${out?'':'<button type="button" class="det-out">Leave this circle</button>'}</div>
  <div class="fru-arc-ft" style="grid-column:1/-1"><button type="button" class="fru-go" data-a="write">Write a note</button></div>`;
  B.querySelectorAll('[data-mp]').forEach(async el=>{const n=list[+el.dataset.mp];const u=await msrc(n).catch(()=>'');if(!u)return;if(n.kind==='photo')el.style.backgroundImage='url("'+u.replace(/["\\\n\r]/g,encodeURIComponent)+'")';else el.innerHTML=`<video muted playsinline preload="metadata" src="${esc(u)}#t=0.1"></video>`});
  const openAt=m=>{const k=+m.dataset.open;closeSheet(s);after(()=>openLayer(false,'',{list,start:k,opened:1}))};
  B.onclick=e=>{/*FND*/if(e.target.closest('[data-cir=add]')){invite();return}const w=e.target.closest('[data-who]');if(w){arcWho=w.dataset.who;paintArc(s);return}const v=e.target.closest('[data-view]');if(v){arcView=v.dataset.view;paintArc(s);return}
-  const a=e.target.closest('[data-a]');if(a){if(a.dataset.a==='write'){closeSheet(s);after(openCompose)}else invite();return}const m=e.target.closest('[data-open]');if(m)openAt(m)};
- B.onkeydown=e=>{const m=e.target.closest&&e.target.closest('[data-open]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openAt(m)}}}
+  const a=e.target.closest('[data-a]');if(a){if(a.dataset.a==='write'){closeSheet(s);after(openCompose)}else invite();return}if(e.target.closest('.det-out')){closeSheet(s);after(leaveSheet);return}const ow=e.target.closest('[data-own]');if(ow){const n=list[+ow.dataset.own];closeSheet(s);after(()=>ownNote(n));return}const m=e.target.closest('[data-open]');if(m)openAt(m)};
+ B.onkeydown=e=>{const m=e.target.closest&&e.target.closest('[data-open],[data-own]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.dataset.own?m.click():openAt(m)}}}
+/* ---------- DET: a note you sent opens. Fix the words, or take it back ---------- */
+const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4.500 12H15a5 5 0 0 1 0 10"/></svg>',EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg>',LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>';
+const listNames=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'';
+let ownIs=null;if(window.happyLeave)happyLeave.room('own',()=>{const t=document.querySelector('#fruOwn.on textarea');return t&&ownIs?{id:ownIs,v:t.value}:null},async d=>{try{if(!me)await who();await fetchAll();const n=arcSent.find(x=>x.id===d.id);if(n)ownNote(n,d.v)}catch(e){}});
+/* Manu 23 Dec: the words can change only in the first 3 hours. The database checks it too */
+function ownNote(n,v){ownIs=n.id;const till=new Date(n.created_at).getTime()+3*36e5,can=()=>Date.now()<till&&(n.kind==='text'||!!n.body);const oth=members.filter(m=>m.user_id!==user.id),to=n.recipient_id?nameOf(n.recipient_id):oth.length===1?oth[0].display_name:'Everyone in your circle',rs=arcRs.filter(q=>q.moment_id===n.id);
+ const later=n.lock_kind==='date'&&new Date(n.open_at)>new Date(),st=later?[LOCK,to+' can read it on '+new Date(n.open_at).toLocaleDateString('en-GB',{day:'numeric',month:'long'}).replace(' ',' ')+'. Not before.']:rs.length?[ICO.sun.replace('#18181B','currentColor'),listNames(rs.map(q=>nameOf(q.user_id)))+' smiled at it.']:n.lock_kind==='low'?[LOCK,to+' can read it on a low day.']:[EYE,to+' can read it now.'];
+ const s=full('fruOwn',`<p class="det-hd">Sent by you</p><div class="det-sh"><div class="fru-pp-n"><div class="det-md"></div><p class="t">${esc(n.body)}</p>${n.occasion?`<span class="oc">${esc(n.occasion)}</span>`:''}<div class="by">To ${esc(n.recipient_id?nameOf(n.recipient_id):oth.length===1?oth[0].display_name:'everyone')} \u00b7 ${esc(when(n.created_at))}</div></div></div><p class="det-st">${st[0]}<span>${esc(st[1])}${can()?`<small>You can fix the words until ${new Date(till).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}.</small>`:''}</span></p><div class="det-act"></div><button class="kep-x" type="button" aria-label="Close">\u00d7</button>`,'det-one det-own');
+ const act=s.querySelector('.det-act'),P=s.querySelector('.t');if(n.media_path)msrc(n).then(u=>{s.querySelector('.det-md').innerHTML=mhtml(n,u)}).catch(()=>{});
+ const rest=()=>{s.classList.remove('det-ed');act.innerHTML=`${can()?`<button type="button" class="det-pill" data-a="fix">${PEN}Fix the words</button>`:''}<button type="button" class="det-lk" data-a="back">${BACK}Take it back</button>`};
+ const back2=()=>{closeSheet(s);after(()=>openArchive('out'))};
+ const fix=()=>{s.classList.add('det-ed');const t=document.createElement('textarea');t.maxLength=140;t.value=n.body;t.setAttribute('aria-label','Your note');P.replaceWith(t);const gr=()=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};t.oninput=gr;gr();t.focus();t.setSelectionRange(t.value.length,t.value.length);
+  act.innerHTML='<button type="button" class="det-pill" data-a="save">Save</button><button type="button" class="det-lk" data-a="no">Cancel</button>';
+  act.querySelector('[data-a=no]').onclick=()=>{t.replaceWith(P);rest()};act.querySelector('[data-a=save]').onclick=async e=>{const v=t.value.trim();if(!v)return t.focus();if(!can()){t.replaceWith(P);rest();const q=s.querySelector('.det-st small');if(q)q.remove();toast('The 3 hours are over. The words stay as they were.');return}e.target.disabled=true;const r=await sb.from('moments').update({body:v}).eq('id',n.id).select('id');if(r.error||!r.data.length){e.target.disabled=false;toast('Could not save. Try again in a moment.');return}n.body=v;toast('Saved. '+(oth.length===1||n.recipient_id?to+' gets':'They get')+' the new words.');back2()}};
+ act.onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='fix')fix();else if(a.dataset.a==='back'){a.disabled=true;const r=await sb.from('moments').delete().eq('id',n.id).select('id');if(r.error||!r.data.length){a.disabled=false;toast('Could not take it back. Try again in a moment.');return}back2();
+   const row={id:n.id,circle_id:circle.id,body:n.body,kind:n.kind,media_path:n.media_path,link_url:n.link_url,recipient_id:n.recipient_id,lock_kind:n.lock_kind,open_at:n.open_at,occasion:n.occasion,created_at:n.created_at};
+   setTimeout(()=>happyLetters.undo('Taken back.',async()=>{const q=await sb.from('moments').insert(row);if(q.error)toast('Could not bring it back.');openArchive('out')},()=>{if(n.media_path)sb.storage.from(BUCKET).remove([n.media_path]).catch(()=>{})}),700)}};rest();if(v!=null&&can()){fix();const t=s.querySelector('textarea');t.value=v;t.oninput()}}
+/* ---------- DET: leave the circle ---------- */
+const mates=()=>members.filter(m=>m.user_id!==user.id);
+function leaveSheet(){const o=mates(),nm=listNames(o.map(m=>m.display_name)),s=sheet('fruCir',`<div class="kep-hd"><div><h2>Leave the circle?</h2></div><button class="kep-x" type="button" aria-label="Close">\u00d7</button></div><div class="det-q"><p>You and ${esc(nm||'your people')} stop getting each other\u2019s notes. An invite link brings you back.</p><div class="det-ch" role="group" aria-label="Your notes"><button type="button" data-t="0" aria-pressed="true"><span><b>Leave my notes with them</b><small>They can still read what you sent.</small></span></button><button type="button" data-t="1" aria-pressed="false"><span><b>Take my notes with me</b><small>What you sent goes away for everyone.</small></span></button></div><div class="det-act"><button type="button" class="det-lk" data-a="stay">Stay</button><button type="button" class="det-pill" data-a="go">Leave the circle</button></div></div>`),B=s.querySelector('.det-q');
+ B.onclick=async e=>{const t=e.target.closest('[data-t]'),b=e.target.closest('[data-a]');if(t){B.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===t));return}if(!b)return;if(b.dataset.a==='stay'){closeSheet(s);after(()=>openArchive());return}
+  b.disabled=true;const r=await sb.rpc('leave_circle',{take:B.querySelector('[data-t="1"]').getAttribute('aria-pressed')==='true'});if(r.error){b.disabled=false;toast('Could not leave. Try again in a moment.');return}await who();notes=[];sealed=[];arcAll=[];arcSent=[];paintRow();closeSheet(s);toast('You left the circle.')}}
 /* ---------- special days: notes for the same day open together ---------- */
 function occGroup(){const seen=LS.get('seen',[]),shown=LS.get('occ',[]);const d=notes.filter(n=>n.lock_kind==='date'&&n.open_at&&!seen.includes(n.id)&&!shown.includes(n.id)&&Date.now()-new Date(n.open_at)<3*864e5);
  if(!d.length)return null;const day=new Date(d[0].open_at).toDateString();return d.filter(n=>new Date(n.open_at).toDateString()===day)}
@@ -7506,12 +7534,12 @@ async function send(s,force){const er=s.querySelector('#fruEr'),go=s.querySelect
 let ly=null,notes=[],sealed=[];
 /*BUG3*//* t: the day on the note. u: since when you can read it (written, or opened). New notes, notes whose day came, and notes for a low day are asked for one by one:
    a note can be written long before its day */
-async function fetchNotes(){if(!me)return;const since=new Date(Date.now()-30*864e5).toISOString(),T=()=>sb.from('moments').select('id,author_id,recipient_id,body,kind,media_path,link_url,lock_kind,open_at,created_at,occasion').neq('author_id',user.id);
+async function fetchNotes(){if(!me)return;const since=new Date(Date.now()-30*864e5).toISOString(),T=()=>sb.from('moments').select('id,author_id,recipient_id,body,kind,media_path,link_url,lock_kind,open_at,created_at,occasion,by_name').neq('author_id',user.id);
  const [a,d,l,w,sl,mine]=await Promise.all([T().gte('created_at',since).order('created_at',{ascending:false}).limit(20),T().eq('lock_kind','date').gte('open_at',since).order('open_at',{ascending:false}).limit(20),T().eq('lock_kind','low').order('created_at',{ascending:false}).limit(60),
   sb.from('moment_unlocks').select('moment_id,created_at').eq('user_id',user.id),sb.rpc('sealed_moments'),sb.from('moments').select('id').eq('author_id',user.id).order('created_at',{ascending:false}).limit(120)]);
  if(a.error||d.error||l.error||sl.error)throw a.error||d.error||l.error||sl.error;   /* no signal: keep what is here */
  const at=new Map((w.data||[]).map(x=>[x.moment_id,x.created_at])),one=new Map([...a.data,...d.data,...l.data].map(n=>[n.id,n]));
- notes=[...one.values()].map(n=>({...n,t:n.lock_kind==='date'?n.open_at:n.created_at,u:n.lock_kind==='date'?n.open_at:n.lock_kind==='low'&&at.get(n.id)||n.created_at})).filter(n=>Date.now()-new Date(n.u)<30*864e5).sort((x,y)=>new Date(y.u)-new Date(x.u)).slice(0,30);
+ one.forEach(n=>{if(n.by_name)left[n.author_id]=n.by_name});notes=[...one.values()].map(n=>({...n,t:n.lock_kind==='date'?n.open_at:n.created_at,u:n.lock_kind==='date'?n.open_at:n.lock_kind==='low'&&at.get(n.id)||n.created_at})).filter(n=>Date.now()-new Date(n.u)<30*864e5).sort((x,y)=>new Date(y.u)-new Date(x.u)).slice(0,30);
  sealed=sl.data||[];const seen=LS.get('seen',[]);unseen=notes.filter(n=>!seen.includes(n.id)&&Date.now()-new Date(n.u)<7*864e5).length;sealedN=sealed.length;
  const ids=(mine.data||[]).map(x=>x.id);smiles=[];
  if(ids.length){const rs=await sb.from('moment_reactions').select('moment_id,user_id,created_at').in('moment_id',ids).gte('created_at',since);const sm=LS.get('smiles',[]);
@@ -7576,7 +7604,7 @@ addEventListener('storage',e=>{if(e.key===TOK&&tokId(e.newValue)!==tokId(e.oldVa
  ly._ns.forEach(async(z,k)=>{const el=ly._sls[k]&&ly._sls[k].querySelector('.m>*');if(!el||(el.tagName==='IMG'?el.naturalWidth:!el.paused))return;const u=await msrc(z.n).catch(()=>'');if(!u)return;z.src=u;const t=el.currentTime||0;el.src=u;if(t)el.currentTime=t})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rec&&rec.cut)rec.cut();return}renew();if(me)/*JOI*/joinedLook().catch(()=>{}).then(()=>me&&fetchNotes()).catch(()=>{});else again()/*BUG3*/});
 let ready=Promise.resolve();const go0=()=>{ready=start()};if(document.readyState==='loading')addEventListener('DOMContentLoaded',go0);else go0();
-window.happyFromUs={/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:()=>me?openCompose():toast('No connection right now. Try again in a moment.'),get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>openJoin('up',true)};/*FND*/window.happyFromUs.invite=invite;/*JOI*/window.happyFromUs.isNew=i=>{const m=user&&members.filter(p=>p.user_id!==user.id)[i];return !!m&&joinedNew().includes(m.user_id)};
+window.happyFromUs={/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:()=>me?openCompose():toast('No connection right now. Try again in a moment.'),get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>openJoin('up',true),/*DET*/ui:{sheet,full,close:closeSheet,after}};/*FND*/window.happyFromUs.invite=invite;/*JOI*/window.happyFromUs.isNew=i=>{const m=user&&members.filter(p=>p.user_id!==user.id)[i];return !!m&&joinedNew().includes(m.user_id)};
 })();
 </script>
 <!-- FRU END -->
@@ -9781,7 +9809,7 @@ window.happyTonight={pick:current,always:AW,toggle:toggleAW};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const K='happy.future';
-const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}};
+/*DET*//* a deleted letter stays in the list as an empty line, so it does not come back from another phone */const raw=()=>{try{const v=JSON.parse(localStorage.getItem(K)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}},get=()=>raw().filter(x=>x&&!x.gone);
 const put=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){return false}if(window.happyAcc)happyAcc.soon();return true};/*BUG3*//*ACC*/
 const today=(d=new Date())=>{/*BUG3*/return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ago=t=>{const d=Math.round((Date.now()-t)/864e5);return d<1?'today':d===1?'yesterday':d<14?d+' days ago':d<60?Math.round(d/7)+' weeks ago':Math.round(d/30)+' months ago'};
@@ -9805,13 +9833,13 @@ function compose(){const D0=draft;let when=D0?D0.when:'low',sealed=false,hush=fa
  L.v.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{say();/*BUG3*/when=b.dataset.w;L.v.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));dt.hidden=when!=='date';if(when==='date'&&!dt.value){const d=new Date(Date.now()+30*864e5);dt.value=today(d)}ok()});
  L.v.querySelector('#futC').onclick=()=>{hush=true;/*BUG3*/L.close();setTimeout(()=>{const F=window.happyFromUs;if(F&&F.member&&F.compose)F.compose();else if(F&&F.start)F.start()},420)};
 /*BUG3*/go.onclick=()=>{const v=t.value.trim();if(!v||sealed)return;if(when==='date'&&!(dt.value.length===10&&dt.value>=today()&&dt.value<=max)){say('Pick today, or a later day.');return}
-  const n=get();n.push({id:Date.now().toString(36),t:v,at:Date.now(),open:when,date:when==='date'?dt.value:'',done:false});
+  const n=raw();n.push({id:Date.now().toString(36),t:v,at:Date.now(),open:when,date:when==='date'?dt.value:'',done:false});
   if(!put(n)){say('This phone has no room left, so your letter is not saved. Your words are still here, so you can copy them.');return}sealed=true;go.disabled=true;hold(null);
   L.v.querySelector('.fut-pap').classList.add('fut-seal');if(window.happyEmber){happyEmber.express('happy',1.6)}
-  setTimeout(()=>{L.close();if(window.happyEmber)happyEmber.toast(when==='low'?'Saved. It opens on a low day.':'Saved. It opens on '+new Date(dt.value+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.')},850)}}
-function show(id){const n=get(),x=n.find(y=>y.id===id);if(!x)return;x.done=true;x.openedAt=Date.now();put(n);
- layer(`<h2>A note from you</h2><p class="fut-s">You wrote this ${esc(ago(x.at))}${x.open==='low'?', for a day like this':''}.</p><div class="fut-pap"><p class="fut-note">${esc(x.t)}</p></div>
- <div class="fut-row"><span class="fut-meta"></span><button type="button" class="fut-go" id="futNew">Write another</button></div>`,'A note from you').v.querySelector('#futNew').onclick=e=>{e.target.closest('.futv').querySelector('.futv-x').click();setTimeout(compose,420)};
+  setTimeout(()=>{L.close();if(window.happyEmber)happyEmber.toast(when==='low'?'Saved. It opens on a low day.':dt.value===today()?'Saved. It opens today, on Home.':'Saved. It opens on '+new Date(dt.value+'T12:00').toLocaleDateString(undefined,Object.assign({day:'numeric',month:'long'},dt.value.slice(0,4)!==today().slice(0,4)&&{year:'numeric'}))+'.');paint();if(window.happyLetters)happyLetters.paint()},850)}}
+function show(id){const n=raw(),x=n.find(y=>y.id===id);if(!x)return;const first=!x.done;if(first){x.done=true;x.openedAt=Date.now();put(n)}
+ const L=layer(`<h2>A note from you</h2><p class="fut-s">You wrote this ${esc(ago(x.at))}${x.open==='low'?', for a day like this':''}.</p><div class="fut-pap"><p class="fut-note">${esc(x.t)}</p></div>
+ <p class="fut-meta">It stays in Saved, under Future you.</p><div class="fut-row"><button type="button" class="fut-lnk" id="futDel">Delete</button><button type="button" class="fut-go" id="futNew">Write another</button></div>`,'A note from you');L.v.querySelector('#futDel').onclick=()=>{L.close();setTimeout(()=>window.happyLetters&&happyLetters.gone(id),420)};L.v.querySelector('#futNew').onclick=e=>{e.target.closest('.futv').querySelector('.futv-x').click();setTimeout(compose,420)};
  if(window.happyEmber)happyEmber.express('happy',1.8);paint()}
 const due=()=>get().filter(x=>!x.done&&x.open==='date'&&x.date&&x.date<=today());
 function paint(){const doors=$('ldDoors');let el=$('futCard');const d=due();
@@ -9824,7 +9852,7 @@ const ld=$('ld');if(ld)new MutationObserver(()=>{if(due().length&&!$('futCard'))
 /*BUG3*//* a low day: you answered Heavy or Low today, or told Ember it is a heavy day. Only then a letter for a low day shows itself */
 let heavy='';document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mood="in"],[data-d="heavy"]');if(b)heavy=b.dataset.d||+b.dataset.v<=2?today():''},true);
 const lowDay=()=>{if(heavy===today())return true;try{const m=JSON.parse(localStorage.getItem('happy.moodIn'));return !!m&&m.d===today()&&m.v<=2}catch(e){return false}};
-window.happyFuture={compose,lowNote:()=>lowDay()&&get().find(x=>!x.done&&x.open==='low')||null,openLow:()=>{const x=get().find(y=>!y.done&&y.open==='low');if(x)show(x.id)},paint};
+window.happyFuture={compose,lowNote:()=>lowDay()&&get().find(x=>!x.done&&x.open==='low')||null,openLow:()=>{const x=get().find(y=>!y.done&&y.open==='low');if(x)show(x.id)},paint,show,today,all:get,set:(id,o)=>{const n=raw(),x=n.find(y=>y.id===id);if(x){Object.assign(x,o);put(n);paint()}}};
 })();
 </script>
 <!-- FUT END -->
@@ -9845,7 +9873,7 @@ window.happyFuture={compose,lowNote:()=>lowDay()&&get().find(x=>!x.done&&x.open=
 .pc-tx{display:block;margin:18px 2px 0;font:italic 400 clamp(19px,4.8vw,23px)/1.4 'Literata',Georgia,serif;color:#2B1B10;white-space:pre-line}
 .pc-by{display:block;margin:8px 2px 0;text-align:right;font:italic 400 17px 'Literata',Georgia,serif;color:#6B5240}
 .pc-ch{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 0;padding:14px 2px 0;border:0;border-top:1.5px dashed rgba(107,82,64,.25);background:none;cursor:pointer;text-align:left;color:inherit;font:inherit}
-.pc-ch span{flex:1;min-width:0;font-size:14px;line-height:1.35;color:#6B5240}.pc-ch b{display:block;font:italic 600 17px 'Literata',Georgia,serif;color:#2B1B10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-ch span{flex:1;min-width:0;font-size:14px;line-height:1.35;color:#6B5240}.pc-ch b{display:block;font:italic 600 17px/1.2 'Literata',Georgia,serif;margin-top:2px;color:#2B1B10;text-wrap:balance}
 .pc-ch i{flex:none;font-style:normal;font-size:14px;font-weight:700;padding:10px 15px;border-radius:999px;background:#2B1B10;color:#FBF4E8}
 .pc-own{display:block;margin:12px auto 0;border:0;background:none;cursor:pointer;font:600 14px var(--ft),system-ui,sans-serif;color:#B5512E;text-decoration:underline;text-underline-offset:4px}
 @media (min-width:900px){.pc{padding:28px 30px 24px}.pc-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center}.pc-tx{margin-top:0}}
@@ -9909,8 +9937,11 @@ const AUTO=[
 function weekStart(){const d=new Date();const s=new Date(d);s.setHours(17,0,0,0);s.setDate(s.getDate()-s.getDay());if(d<s)s.setDate(s.getDate()-7);return s}
 function weekIdx(){const ep=new Date(2026,11,20,17);return Math.floor(Math.round((weekStart()-ep)/864e5)/7)}
 const mod=(n,m)=>((n%m)+m)%m;
-function current(){const [k,c,w]=G[mod(weekIdx(),G.length)];const B=(window.happyBooks&&happyBooks.list)||[],b=B.find(x=>x.k===k);if(!b)return null;return{k,c,why:w,b}}
-const TT={"willows:0":"The River Bank","pooh:5":"In Which Eeyore Has a Birthday and Gets Two Presents","boat:2":"Chapter III","peterkin:0":"The Lady Who Put Salt in Her Coffee","alice:6":"A Mad Tea-Party","willows:4":"Dulce Domum","five:0":"Beautiful as the Day","garden:0":"May 7th","pooh:0":"In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin","peterkin:9":"The Peterkins' Christmas-tree"};
+/*DET*//* Christmas stories come in the weeks around Christmas and the May garden in May. All other chapters take turns */
+const FIX=[[12,5,'peterkin',9],[12,12,'willows',4],[12,19,'gift',null],[12,26,'carbuncle',null],[5,1,'garden',0]],isFix=g=>FIX.some(f=>f[2]===g[0]&&f[3]===g[1]),FREE=G.filter(g=>!isFix(g));
+const seasonal=()=>{const d=weekStart();for(const [m,a,k,c] of FIX){const x=new Date(d.getFullYear()-(m===12&&d.getMonth()===0?1:0),m-1,a),n=Math.round((d.setHours(12)-x.setHours(12))/864e5);if(n>=0&&n<7)return G.find(g=>g[0]===k&&g[1]===c)}return null};
+function current(){const [k,c,w]=seasonal()||FREE[mod(weekIdx(),FREE.length)];const B=(window.happyBooks&&happyBooks.list)||[],b=B.find(x=>x.k===k);if(!b)return null;return{k,c,why:w,b}}
+const TT={"willows:0":"The River Bank","pooh:5":"In Which Eeyore Has a Birthday and Gets Two Presents","boat:2":"Chapter III","peterkin:0":"The Lady Who Put Salt in Her Coffee","alice:6":"A Mad Tea-Party","willows:4":"Dulce Domum","five:0":"Beautiful as the Day","garden:0":"A May garden","pooh:0":"In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin","peterkin:9":"The Peterkins' Christmas-tree"};
 const chTitle=x=>x.c==null?x.b.t:(TT[x.k+':'+x.c]||x.b.t);
 /* Manu's postcard: shown for 8 days after he posts it. Cached so Home paints it at once. */
 const FRESH=8*864e5;
@@ -10901,7 +10932,7 @@ const done=[];
 Object.entries(P).forEach(([id,[c,pg,ti,last,host,x]])=>{const s=$(id);if(!s)return;const h=host?s.querySelector(host):s;if(!h)return;s.classList.add('wld-pg');h.classList.add('wld-pg');
  const e=document.createElement('div');e.className='wld-hh';e.dataset.w=id;e.setAttribute('aria-hidden','true');e.innerHTML='<i></i><b></b>';e.style.setProperty('--hc',c);e.style.setProperty('--pg',pg);h.prepend(e);
  const fit=()=>{if(!h.offsetHeight)return;const w=innerWidth>=900;if(w&&host){e.style.display='none';return}e.style.display='';s.querySelectorAll(ti).forEach(t=>t.classList.contains('wld-ti')||t.classList.add('wld-ti'));
-  const l=id==='onestep'?(w?s.querySelector('.holdw'):$('osWhen').offsetHeight?$('osWhen'):$('osRung')):s.querySelector(last);if(!l||!l.offsetHeight){e.style.display='none';return}const W=h.clientWidth,md=!w&&W>=600,top=0,ph=w?Math.round(W*.38):md?Math.round(W*.5):Math.round(W*1.2);
+  const l=id==='onestep'?(w?$('detFin')||s.querySelector('.holdw'):$('osWhen').offsetHeight?$('osWhen'):$('osRung')):s.querySelector(last);if(!l||!l.offsetHeight){e.style.display='none';return}const W=h.clientWidth,md=!w&&W>=600,top=0,ph=w?Math.round(W*.38):md?Math.round(W*.5):Math.round(W*1.2);
   e.style.top='0';const off=Math.round(e.getBoundingClientRect().top+scrollY);e.style.top=off>0&&off<190?-off+'px':'0';
   const lb=l.getBoundingClientRect().bottom-e.getBoundingClientRect().top;const H=Math.round(w?lb+({simple:0,habits:130}[id]??66):lb+(id==='simple'?0:44));const q=e.style;
   if(e.dataset.h!==H+'|'+W){e.dataset.h=H+'|'+W;q.setProperty('--hh',H+'px');q.setProperty('--ht',top+'px');q.setProperty('--hp',(w||md?Math.max(ph,H-top):ph)+'px');q.setProperty('--hx',w?x+'%':md?'84%':'50%');q.setProperty('--hi',`url(${D}${id}${w||md?'-w':'-p'}.webp)`)}};
@@ -11613,9 +11644,14 @@ const okH=h=>h&&Number.isInteger(h.r)&&h.r>=0&&h.r<({move:4,sleep:3,read:4}[h.l]
 function mergeHabit(r,l,b){r=okH(r);l=l&&l.l?l:null;if(!r||!l)return l||r||null;const R=days(r),N=days(l),B=days(b),H={};
  for(const k of new Set([...Object.keys(R),...Object.keys(N)])){const x=R[k],y=N[k];if(!x||!y){H[k]=x||y;continue}const z=obj((B[k]||{}).d),d={};for(const q of new Set([...Object.keys(x.d||{}),...Object.keys(y.d||{})])){const u=(x.d||{})[q],v=(y.d||{})[q],w=u===v?u:u===z[q]?v:v===z[q]?u:Math.max(u||0,v||0);if(w)d[q]=w}H[k]={s:x.s<y.s?x.s:y.s,d}}
  const same=b&&b.l===l.l&&b.r===l.r&&b.w===l.w,t=same?r:l,c=H[t.l];delete H[t.l];return{l:t.l,r:t.r,w:t.w,s:c.s,rs:t.rs,d:c.d,h:H}}
-const more=()=>({pos:obj(LS.get('happy.rd.pos',{})),marks:obj(LS.get('happy.rd.marks',{})),fav:list('happy.always'),habit:LS.get('happy.habit.v1',null)});
-const joinMore=(r,l,b)=>{r=obj(r);b=obj(b);return{pos:joinPos(r.pos,l.pos),marks:joinMarks(r.marks,l.marks,b.marks),fav:joinFav(r.fav,l.fav,b.fav),habit:mergeHabit(r.habit,l.habit,b.habit)}};
-function putMore(m){LS.set('happy.rd.pos',m.pos);LS.set('happy.rd.marks',m.marks);LS.set('happy.always',m.fav);if(m.habit)LS.set('happy.habit.v1',m.habit);else LS.del('happy.habit.v1');
+/*DET*/const arr=v=>Array.isArray(v)?v:[],fd=x=>({s:obj(x.s),d:arr(x.d),b:x.b||null,w:obj(x.w),v:arr(x.v),a:arr(x.a),l:arr(x.l)});
+const joinFeed=(r,l,b)=>{const R=fd(obj(r)),B=fd(obj(b)),w={};for(const k of new Set([...Object.keys(R.w),...Object.keys(l.w)]))w[k]=l.w[k]!==undefined&&l.w[k]!==B.w[k]?l.w[k]:R.w[k]!==undefined?R.w[k]:l.w[k];return{s:joinMarks(R.s,l.s,B.s),d:m3(R.d,l.d,B.d).sort(),b:[R.b,l.b].filter(Boolean).sort()[0]||null,w,v:m3(R.v,l.v,B.v),a:m3(R.a,l.a,B.a),l:m3(R.l,l.l,B.l)}};
+const stp=(n,d,rd,r)=>{const o={};for(let k=0;k<7;k++)if(num(obj(rd)[k]))o[k]=num(obj(rd)[k]);return{n:num(n),d:(Array.isArray(d)?d:[]).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).slice(-400),rd:o,r:Math.min(6,num(r))}};
+/* steps done on each phone since the last visit are added up; the same day counts once */
+const joinStep=(r,l,b)=>{r=obj(r);b=obj(b);const B=stp(b.n,b.d,b.rd,b.r),R=stp(r.n,r.d,r.rd,r.r),D=m3(R.d,l.d,B.d).sort(),rd={},tw=l.d.filter(x=>R.d.includes(x)&&!B.d.includes(x)).length;for(let k=0;k<7;k++){const v=Math.max(0,(R.rd[k]||0)+(l.rd[k]||0)-(B.rd[k]||0));if(v)rd[k]=v}return stp(Math.max(D.length,R.n+l.n-B.n-tw),D,rd,b.n===undefined&&!l.n?R.r:l.r!==B.r?l.r:R.r)};
+const more=()=>({pos:obj(LS.get('happy.rd.pos',{})),marks:obj(LS.get('happy.rd.marks',{})),fav:list('happy.always'),habit:LS.get('happy.habit.v1',null),feed:fd({s:LS.get('ff-steps',{}),d:LS.get('ff-done',[]),b:LS.get('ff-start',null),w:LS.get('ff-weeks',{}),v:LS.get('ff-seen',[]),a:LS.get('ff-apps',[]),l:LS.get('happy.lifts',[])}),step:stp(LS.get('os-n',0),LS.get('os-days',[]),LS.get('os-rd',{}),LS.get('os-r',0))});
+const joinMore=(r,l,b)=>{r=obj(r);b=obj(b);return{pos:joinPos(r.pos,l.pos),marks:joinMarks(r.marks,l.marks,b.marks),fav:joinFav(r.fav,l.fav,b.fav),habit:mergeHabit(r.habit,l.habit,b.habit),feed:joinFeed(r.feed,l.feed,b.feed),step:joinStep(r.step,l.step,b.step)}};
+function putMore(m){LS.set('happy.rd.pos',m.pos);LS.set('happy.rd.marks',m.marks);LS.set('happy.always',m.fav);if(m.habit)LS.set('happy.habit.v1',m.habit);else LS.del('happy.habit.v1');const S=m.step||stp(),Q=fd(obj(m.feed));LS.set('ff-steps',Q.s);LS.set('ff-done',Q.d);LS.set('ff-start',Q.b);LS.set('ff-weeks',Q.w);LS.set('ff-seen',Q.v);if(Q.a.length)LS.set('ff-apps',Q.a);LS.set('happy.lifts',Q.l);LS.set('os-n',S.n);LS.set('os-days',S.d);LS.set('os-rd',S.rd);LS.set('os-r',S.r);dispatchEvent(new CustomEvent('happy:step'));
  if(window.happyHabits&&happyHabits.reload)happyHabits.reload();dispatchEvent(new CustomEvent('happy:always'));dispatchEvent(new CustomEvent('happy:reader',{detail:{}}))}
 const mineNow=()=>({more:more(),ember:clean(window.happyEmber?happyEmber.state():{}),name:String(LS.get(NAME,'')||'').slice(0,24),future:list('happy.future').slice(-60)});
 /* two Embers become one: what grew on each side since the last visit is added up */
@@ -11772,6 +11808,143 @@ paint();if(isOn()){LS.set('happy.acc.met',1);setTimeout(()=>sync(!LS.get(BASE,nu
 })();
 </script>
 <!-- ACC END -->
+<!-- DET START: features finished to the end (23 Dec 2026): letters to future you have a home, a sent note can be fixed or taken back, a circle can be left, One step has an end. Source: happy-web/extras/detail/ -->
+<style id="detCss">
+/* three tabs in the Kept sheet */
+.fru-seg button:nth-child(2){--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2.5'/%3E%3Cpath d='M3.5 7l8.5 6.5L20.5 7'/%3E%3C/svg%3E")}
+.fru-seg button:nth-child(3){--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3.5h10M7 20.5h10M8 3.5c0 5 8 5 8 8.500s-8 3.500-8 8.500M16 3.500c0 5-8 5-8 8.500s8 3.500 8 8.500'/%3E%3C/svg%3E")}
+@media(max-width:899px){.fru-seg{margin-right:50px;display:flex;width:auto;max-width:330px}.fru-seg button{flex:1 1 auto;justify-content:center;padding:8px 7px;font-size:14px;gap:5px!important;white-space:nowrap}.fru-seg button::before{width:14px!important;height:14px!important}}
+@media(max-width:374px){.fru-seg button::before{display:none!important}.fru-seg button{padding:8px 6px}}
+/* letters to future you */
+#detFut .kep-pan{background:#F4EEE3;padding-bottom:0}
+#detFut .det-x,#fruCir .det-x{position:absolute;right:20px;top:24px}
+.det-g{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;padding:14px 0 4px}
+.det-l{display:block;border:0;background:none;padding:0;text-align:left;color:#18181B;font:inherit;cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
+.det-e{display:block;position:relative;aspect-ratio:772/516;background:var(--e) center/116.6% 120.2% no-repeat;filter:drop-shadow(0 12px 12px rgba(60,40,20,.28));transform:rotate(var(--r,-1.6deg));transition:transform .4s cubic-bezier(.22,1.2,.36,1)}
+.det-l:active .det-e{transform:rotate(0) scale(.97)}
+@media(hover:hover){.det-l:hover .det-e{transform:rotate(0) translateY(-4px)}}
+.det-l b{display:block;margin:12px 0 0 2px;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.det-l small{display:block;margin:2px 0 0 2px;font-size:13.5px;color:#6b665e}
+.det-g.one{grid-template-columns:minmax(0,300px);justify-content:center}.det-g.one .det-l{text-align:center}.det-g.one b{font-size:22px;margin-top:18px}.det-g.one small{font-size:15px}
+.det-lab{margin:20px 0 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C2410C}
+.det-lab.q{color:#77716a;margin-top:28px}
+.det-op{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 2px 20px;align-items:start}
+.det-p{border:0;font:inherit;width:100%;cursor:pointer}
+.det-p p{font:italic 500 16.5px/1.32 'Literata',Georgia,serif!important;letter-spacing:0!important;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.det-dev{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px;padding:14px 16px;border-radius:16px;background:#EBE3D5;font-size:14.5px;line-height:1.35;color:#5c574f}
+.det-dev button{border:0;background:none;padding:6px 0;text-align:right;font:700 14.5px/1.2 var(--ft),system-ui,sans-serif;color:#18181B;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.det-0{display:grid;justify-items:center;text-align:center;padding:26px 10px 22px}.det-0 .det-e{width:min(270px,70vw);--r:-3deg}.det-0 h3{margin:26px 0 0;font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.05}.det-0 p{margin:10px 0 0;font-size:16px;line-height:1.4;color:#6b665e;max-width:28ch}
+/* one closed letter, and one note you sent */
+.fru-sh.det-one{position:fixed;inset:0;z-index:72;display:flex;flex-direction:column;overflow:auto;padding:calc(22px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));color:#fff;font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;background:#10183F}
+.det-one.on{opacity:1;visibility:visible}
+.det-one::before{content:"";position:absolute;inset:0;z-index:0;background:url(img/det/night.webp) 50% 100%/cover no-repeat}
+@media(min-width:700px){.det-one::before{background-image:url(img/worlds/lake-night-w.webp);background-image:url(img/det/night-w.webp)}}
+.det-one::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(rgba(12,18,54,.45),rgba(12,18,54,0) 40%,rgba(9,13,40,.72) 82%)}
+.det-one>*{position:relative;z-index:1}
+.det-one .kep-x{position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top));background:rgba(0,0,0,.3);color:#fff}
+.det-hd{margin:6px 0 0;font-size:15px;font-weight:700;opacity:.85}
+.det-n{margin-top:34px}.det-n span{display:block;font-size:19px;opacity:.88}.det-n b{display:block;font-size:clamp(58px,19vw,84px);font-weight:800;letter-spacing:-.045em;word-spacing:.07em;line-height:.98;margin:4px 0 8px}.det-n b.w{font-size:clamp(46px,14vw,64px);letter-spacing:-.035em}.det-n span,.det-hint,.det-st span{text-wrap:balance}
+.det-one .det-e{width:min(310px,80vw);margin:auto;--r:-3deg;filter:drop-shadow(0 26px 26px rgba(0,0,0,.45))}
+.det-hint{margin:0 0 16px;font-size:15.5px;line-height:1.4;opacity:.9;max-width:34ch}
+.det-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.det-pill{border:0;border-radius:999px;background:#FFFCF6;color:#18181B;font:700 16px var(--ft),system-ui,sans-serif;padding:15px 19px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.det-pill svg,.det-lk svg{width:19px;height:19px;flex:none}
+.det-lk{border:0;background:rgba(255,255,255,.14);border-radius:999px;color:inherit;font:700 16px var(--ft),system-ui,sans-serif;padding:15px 17px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.det-day{display:grid;gap:12px;margin-bottom:4px}.det-day .c{display:flex;gap:8px}.det-day .c button{border:0;cursor:pointer;padding:12px 17px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:700 15px var(--ft),system-ui,sans-serif}.det-day .c button[aria-pressed=true]{background:#FFFCF6;color:#18181B}
+.det-day input{border:0;border-radius:14px;padding:14px 16px;font:600 17px var(--ft),system-ui,sans-serif;background:#FFFCF6;color:#18181B;color-scheme:light;width:100%;box-sizing:border-box}
+/* a note you sent */
+.fru-sh.det-own{background:#43304a}
+.det-own::before{background:url(img/worlds/lake-dusk.webp) 30% 100%/cover no-repeat}
+@media(min-width:700px){.det-own::before{background-image:url(img/worlds/lake-dusk-w.webp)}}
+.det-own::after{background:linear-gradient(rgba(40,18,30,.3),rgba(40,18,30,.06) 34%,rgba(30,12,16,.7) 80%)}
+.det-sh{margin:auto;width:min(100%,400px);padding:22px 0}
+.det-sh .fru-pp-n{position:relative;background:#FFFCF6;color:#18181B;border-radius:6px;padding:24px 22px 18px;box-shadow:0 40px 60px -28px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.15);transform:rotate(-1.8deg);transition:transform .4s}
+.det-sh p.t,.det-sh textarea{margin:0;width:100%;box-sizing:border-box;font:700 27px/1.2 var(--ft),system-ui,sans-serif;letter-spacing:-.025em;color:#18181B;white-space:pre-line;overflow-wrap:anywhere}
+.det-sh textarea,.det-sh textarea:focus,.det-sh textarea:focus-visible{display:block;border:0;outline:0!important;box-shadow:none!important;background:none;resize:none;padding:0;min-height:66px}
+.det-sh .oc{display:block;margin-top:12px;font-size:15px;font-weight:800;color:#C2410C}
+.det-sh .by{display:flex;align-items:center;gap:9px;margin-top:16px;padding-top:12px;border-top:1.5px solid rgba(24,24,27,.08);font-size:14px;color:#77716a}
+.det-own.det-ed .fru-pp-n{transform:none;box-shadow:0 0 0 3px #F97316,0 40px 60px -28px rgba(0,0,0,.7)}
+.det-st{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:17px;font-weight:650;line-height:1.35}.det-st small{display:block;margin-top:3px;font-size:14.5px;font-weight:500;opacity:.88}.det-st svg{width:22px;height:22px;flex:none}
+/* leave the circle */
+#fruCir .kep-pan{background:#F4EEE3}
+.det-out{display:block;margin:6px auto 4px;border:0;background:none;padding:12px;font:700 15px var(--ft),system-ui,sans-serif;color:#77716a;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.det-q>p{margin:10px 0 16px;font-size:16px;line-height:1.4;color:#5c574f}
+.det-ch{display:grid;gap:10px;margin-bottom:18px}.det-ch button{display:flex;gap:14px;align-items:center;border:0;border-radius:18px;background:#FFFCF6;padding:16px;text-align:left;font:inherit;color:#18181B;cursor:pointer}.det-ch button::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #c8bda9}.det-ch button[aria-pressed=true]{box-shadow:0 0 0 2.5px #18181B}.det-ch button[aria-pressed=true]::before{box-shadow:inset 0 0 0 7px #F97316}
+.det-ch b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.015em}.det-ch small{display:block;margin-top:2px;font-size:14px;color:#6b665e;line-height:1.35}
+.det-q .det-act{justify-content:space-between}.det-q .det-pill{background:#B93815;color:#FFFCF6}.det-q .det-lk{background:#E6DDCD}
+/* taken back / deleted: one tap brings it back */
+.det-un{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;background:#18181B;color:#FFFCF6;border-radius:999px;padding:8px 8px 8px 20px;font:650 15px/1.2 var(--ft),system-ui,sans-serif;white-space:nowrap;transition:opacity .3s,transform .3s}
+.det-un.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.det-un button{border:0;border-radius:999px;background:#FFB54D;color:#18181B;font:750 14.5px/1 var(--ft),system-ui,sans-serif;padding:12px 16px;cursor:pointer}
+/* above the button at the bottom of the sheet, never on it */.det-un.up{bottom:calc(104px + env(safe-area-inset-bottom))}
+/* One step: the ball climbs one stair for every step you learn */
+@media(max-width:599px){html[data-os="0"] #onestep .wld-hh i{background-image:url(img/det/os0-p.webp)}html[data-os="1"] #onestep .wld-hh i{background-image:url(img/det/os1-p.webp)}html[data-os="2"] #onestep .wld-hh i{background-image:url(img/det/os2-p.webp)}html[data-os="3"] #onestep .wld-hh i{background-image:url(img/det/os3-p.webp)}html[data-os="4"] #onestep .wld-hh i{background-image:url(img/det/os4-p.webp)}html[data-os="5"] #onestep .wld-hh i{background-image:url(img/det/os5-p.webp)}html[data-os="6"] #onestep .wld-hh i{background-image:url(img/det/os6-p.webp)}html[data-os="7"] #onestep .wld-hh i{background-image:url(img/det/os7-p.webp)}}
+@media(min-width:600px){html[data-os="0"] #onestep .wld-hh i{background-image:url(img/det/os0-w.webp)}html[data-os="1"] #onestep .wld-hh i{background-image:url(img/det/os1-w.webp)}html[data-os="2"] #onestep .wld-hh i{background-image:url(img/det/os2-w.webp)}html[data-os="3"] #onestep .wld-hh i{background-image:url(img/det/os3-w.webp)}html[data-os="4"] #onestep .wld-hh i{background-image:url(img/det/os4-w.webp)}html[data-os="5"] #onestep .wld-hh i{background-image:url(img/det/os5-w.webp)}html[data-os="6"] #onestep .wld-hh i{background-image:url(img/det/os6-w.webp)}html[data-os="7"] #onestep .wld-hh i{background-image:url(img/det/os7-w.webp)}}
+.det-fin{display:grid;gap:6px;margin-top:6px}
+.det-hab{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;width:100%;max-width:460px;aspect-ratio:345/292;border:0;border-radius:26px;overflow:hidden;padding:20px;text-align:left;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(rgba(30,16,70,.5),rgba(30,16,70,0) 58%),url(img/worlds/habits-p.webp) 50% 23%/100% auto;box-shadow:0 26px 40px -26px rgba(60,35,0,.8);transition:transform .25s}
+.det-hab:active{transform:scale(.98)}
+.det-hab b{display:block;font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.04;max-width:10ch}.det-hab span{display:block;margin-top:7px;font-size:16px;line-height:1.35}.det-hab i{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:50%;background:#FFFCF6;color:#18181B;display:grid;place-items:center}
+.det-again{justify-self:start;border:0;background:none;color:inherit;padding:12px 0 6px;font:700 16px var(--ft),system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.det-again.q{font-weight:600;opacity:.75}
+/* laptop: the card is flat, so it ends above the music button, and the whole stair fits in the window */@media(min-width:900px){#onestep .wld-hh i{height:min(var(--hp),100svh)}.det-hab{width:440px;max-width:none;aspect-ratio:auto;height:186px;background:linear-gradient(90deg,#5A4797 39%,rgba(90,71,151,.55) 56%,rgba(90,71,151,0) 78%),url(img/worlds/habits-p.webp) right 40%/270px auto,#5A4797}.det-fin{grid-template-columns:auto auto;justify-content:start;align-items:end;gap:26px}.det-again{color:#2B1306;max-width:140px;text-align:left;line-height:1.35;padding:12px 0 4px}#detFut .kep-pan{width:min(860px,92vw);padding:24px 36px 0}.det-g{grid-template-columns:repeat(4,1fr);gap:26px}.det-op{grid-template-columns:repeat(3,1fr)}.det-one{align-items:center}.det-one>*:not(.kep-x){width:340px}.det-own>*:not(.kep-x){width:420px}.det-one>.det-e{width:330px}.det-act{flex-wrap:nowrap}.det-out{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.det-e,.det-one,.det-un{transition:none}}
+</style>
+<script id="detJs">
+(()=>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=window.happyFuture,U=window.happyFromUs;if(!F||!U||!U.ui)return;const {sheet,full,close,after}=U.ui;
+const IC={cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4"/></svg>',bin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13"/></svg>'};
+/* ---------- one line at the bottom with a way back ---------- */
+let ut=0;function undo(msg,back,done){let u=$('detUn');if(!u){u=document.createElement('div');u.id='detUn';u.className='det-un';u.setAttribute('role','status');document.body.appendChild(u)}
+ clearTimeout(ut);u.innerHTML=`<span>${esc(msg)}</span><button type="button">Undo</button>`;let used=false;u.classList.toggle('up',!!document.querySelector('.fru-sh.on .fru-arc-ft'));requestAnimationFrame(()=>u.classList.add('on'));
+ u.querySelector('button').onclick=()=>{used=true;clearTimeout(ut);u.classList.remove('on');back()};ut=setTimeout(()=>{u.classList.remove('on');if(!used&&done)done()},7000)}
+/* ---------- letters to future you ---------- */
+const DAY=864e5,mid=d=>new Date(d).setHours(0,0,0,0),inD=v=>Math.round((mid(v+'T12:00')-mid(Date.now()))/DAY);
+const far=v=>{const n=inD(v);if(n<1)return'today';if(n===1)return'tomorrow';if(n<60)return'in '+n+' days';const m=Math.round(n/30.44);if(m<12)return'in '+m+' months';const y=Math.round(n/365.25*10)/10,w=Math.round(y);return'in '+w+(w===1?' year':' years')};
+const big=v=>far(v).replace(/^in /,'').replace(/^./,c=>c.toUpperCase());
+const dt=v=>{const d=new Date(v+'T12:00'),o={day:'numeric',month:'long'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';return d.toLocaleDateString('en-GB',o)};
+const ds=t=>{const d=new Date(t),o={day:'numeric',month:'short'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';return mid(t)===mid(Date.now())?'today':d.toLocaleDateString('en-GB',o)};
+const pic=(x,i)=>`img/det/env-${x.open==='low'?'night':['cream','sand'][i%2]}.webp`;
+const TABS=on=>`<div class="fru-seg" role="tablist" aria-label="Saved, Your circle or Future you"><button type="button" role="tab" aria-selected="false" data-tab="kept">Saved</button><button type="button" role="tab" aria-selected="false" data-tab="us">Your circle</button><button type="button" role="tab" aria-selected="true">Future you</button></div>`;
+function open(){const s=sheet('detFut',TABS()+`<button class="kep-x det-x" type="button" aria-label="Close">\u00d7</button><div id="detFutB"></div>`);
+ s.querySelector('[data-tab=kept]').onclick=()=>{close(s);after(()=>happyKeep.open())};s.querySelector('[data-tab=us]').onclick=()=>{close(s);after(()=>U.notes())};paint()}
+function paint(){const B=$('detFutB');if(!B)return;const all=F.all(),wait=all.filter(x=>!x.done).sort((a,b)=>(a.open==='low')-(b.open==='low')||String(a.date).localeCompare(String(b.date))),op=all.filter(x=>x.done).sort((a,b)=>(b.openedAt||0)-(a.openedAt||0));
+ const own=window.happyKeep&&happyKeep.auth&&happyKeep.auth.on();
+ B.innerHTML=(wait.length?`<p class="det-lab">Waiting for you</p><div class="det-g${wait.length===1?' one':''}">${wait.map((x,i)=>`<button type="button" class="det-l" data-w="${esc(x.id)}"><span class="det-e" style="--e:url(${pic(x,i)});--r:${['-2deg','1.6deg','1.2deg','-1.4deg'][i%4]}"></span><b>${x.open==='low'?'A low day':esc(dt(x.date))}</b><small>${x.open==='low'?'when you need it':esc(far(x.date))}</small></button>`).join('')}</div>`:'')
+ +(op.length?`<p class="det-lab q">Opened</p><div class="det-op">${op.map((x,i)=>`<button type="button" class="fru-mini fru-mt det-p" style="--r:${['1.2deg','-1.5deg','-1deg','1.6deg'][i%4]}" data-o="${esc(x.id)}"><p>${esc(x.t)}</p><span class="fru-mc">Written ${esc(ds(x.at))}</span></button>`).join('')}</div>`:'')
+ +(all.length?'':`<div class="det-0"><span class="det-e" style="--e:url(img/det/env-cream.webp)"></span><h3>Write to yourself</h3><p>It stays closed until the day you pick, or until a low day.</p></div>`)
+ +(own||!all.length?'':`<div class="det-dev"><span>On this phone only.</span><button type="button" data-a="acc">Save on all your devices</button></div>`)
+ +`<div class="fru-arc-ft"><button type="button" class="fru-go" data-a="write">Write a note</button></div>`;
+ B.onclick=e=>{const w=e.target.closest('[data-w]'),o=e.target.closest('[data-o]'),a=e.target.closest('[data-a]'),s=$('detFut');
+  if(w){close(s);after(()=>one(w.dataset.w))}else if(o){close(s);after(()=>F.show(o.dataset.o))}else if(a){close(s);after(()=>a.dataset.a==='write'?F.compose():window.happyAcc&&happyAcc.open('up'))}}}
+/* a closed letter: how long still, change the day, delete */
+function one(id,edit){const x=F.all().find(q=>q.id===id);if(!x)return;const i=F.all().filter(q=>!q.done&&q.open!=='low').sort((a,b)=>String(a.date).localeCompare(String(b.date))).findIndex(q=>q.id===id),low=x.open==='low';
+ const s=full('detOne',`<p class="det-hd">For future you</p><div class="det-n"><span>${low?'This one opens':'You can read it in'}</span><b class="${low?'w':''}">${low?'On a low day':esc(big(x.date))}</b><span>${low?'Ember brings it when you say it is a heavy day.':'It opens on '+esc(dt(x.date))+'.'}</span></div>
+  <span class="det-e" style="--e:url(${pic(x,Math.max(0,i))})"></span><p class="det-hint">Written ${esc(ds(x.at))}. The words stay hidden until then.</p><div class="det-b"></div><button class="kep-x" type="button" aria-label="Close">\u00d7</button>`,'det-one');
+ const b=s.querySelector('.det-b');
+ const rest=()=>{b.innerHTML=`<div class="det-act"><button type="button" class="det-pill" data-a="day">${IC.cal}Change the day</button><button type="button" class="det-lk" data-a="del">${IC.bin}Delete</button></div>`};
+ const day=()=>{let w=x.open;const t=F.today();b.innerHTML=`<div class="det-day"><div class="c" role="group" aria-label="When it opens"><button type="button" data-w="date" aria-pressed="${w==='date'}">On a date</button><button type="button" data-w="low" aria-pressed="${w==='low'}">On a low day</button></div><input type="date" min="${t}" value="${esc(x.date||'')}" aria-label="Open on this date"${w==='low'?' hidden':''}><div class="det-act"><button type="button" class="det-pill" data-a="save">Save the day</button><button type="button" class="det-lk" data-a="no">Cancel</button></div></div>`;
+  const d=b.querySelector('input');b.querySelectorAll('[data-w]').forEach(q=>q.onclick=()=>{w=q.dataset.w;b.querySelectorAll('[data-w]').forEach(z=>z.setAttribute('aria-pressed',z===q));d.hidden=w==='low'});
+  b.querySelector('[data-a=save]').onclick=()=>{if(w==='date'&&!(d.value.length===10&&d.value>=t))return d.focus();F.set(id,{open:w,date:w==='date'?d.value:''});close(s);if(w==='date'&&d.value===t)after(()=>F.show(id));else after(open)};b.querySelector('[data-a=no]').onclick=rest};
+ b.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='day')day();else if(a.dataset.a==='del'){close(s);after(()=>{gone(id);open()})}};rest();if(edit)day()}
+function gone(id){const x=Object.assign({},F.all().find(q=>q.id===id));F.set(id,{gone:1,t:''});setTimeout(()=>undo('Letter deleted.',()=>{F.set(id,{gone:0,t:x.t});paint()}),700)}
+window.happyLetters={open,one,gone,paint,undo};
+/* ---------- One step: the ball stands on the stair you reached, and the top is a real end ---------- */
+const G=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const learned=()=>Math.min(7,Object.values(G('os-rd',{})||{}).filter(v=>v>=3).length);let one1=false;
+function step(){const o=$('onestep'),n=learned(),R=document.documentElement;if(!o||o.classList.contains('os-yay'))return;R.dataset.os=n;
+ const top=n===7&&!one1,h=o.querySelector('.ost h2'),hw=o.querySelector('.holdw');let f=$('detFin');hw.hidden=top;hw.style.display=top?'none':'';
+ if(!top){if(f)f.remove();if(h.dataset.det){h.textContent='One small step.';delete h.dataset.det}return}
+ if(!h.dataset.det){h.textContent='You learned all seven.';h.dataset.det=1}
+ const D=(G('os-days',[])||[]).slice().sort(),N=+G('os-n',0)||0,g=$('osRung');g.innerHTML=`${N} small steps${D.length?' since '+esc(D[0]===F.today()?'today':dt(D[0]).replace(/ /g,'\u00a0')):''}.`;$('osWhen').textContent='';
+ if(!f){f=document.createElement('div');f.id='detFin';f.className='det-fin';hw.after(f);f.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+   if(k==='hab'){location.hash='#habits';setTimeout(()=>{const b=document.querySelector('#hbPicks .hb-pick[data-l=move]');if(b&&b.offsetParent)b.click()},700)}
+   else if(k==='un')$('osUndo')&&$('osUndo').click();else if(k==='again'){const old=G('os-rd',{});dispatchEvent(new CustomEvent('happy:os',{detail:{}}));o.scrollIntoView({block:'start'});undo('Back on the first stair.',()=>dispatchEvent(new CustomEvent('happy:os',{detail:old})))}}}
+ f.innerHTML=`<button type="button" class="det-hab" data-a="hab"><b>Next, keep one for good</b><span>Make a 2 minute walk your habit.</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><button type="button" class="det-again" data-a="again">Start again from the first stair</button>${$('osUndo')?'<button type="button" class="det-again q" data-a="un">Undo today</button>':''}`}
+const saved=()=>{const e=$('osSaved'),on=window.happyKeep&&happyKeep.auth&&happyKeep.auth.on();if(e)e.textContent=on?'Saved in your account.':'Saved on this device only.'};addEventListener('happy:in',saved);addEventListener('hashchange',saved);setTimeout(saved,1500);
+const ob=$('osLadB');if(ob){new MutationObserver(step).observe(ob,{childList:true,characterData:true,subtree:true});
+ $('osLad').addEventListener('click',e=>{if(e.target.closest('[data-r]')&&learned()===7){one1=true;step()}});addEventListener('hashchange',()=>{if(one1){one1=false;step()}});step()}
+})();
+</script>
+<!-- DET END -->
 <!-- MOB START: mobile-first layer (18 Dec 2026). Phones/tablets only (max-width 820px). Laptop unchanged. Source: happy-web/extras/mobile/mob.html, re-apply with splice.py. Owner: "Make the whole site great on mobile" thread. -->
 <style id="mobCss">
 @media (max-width:820px){
