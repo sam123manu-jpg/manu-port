@@ -426,7 +426,7 @@ input::placeholder{color:var(--fg2);opacity:.75}
 html.fvs-on,html.fvs-on body{overflow:hidden;background:#0A3D83}
 html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
 #fvs{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#0A3D83;color:#fff;font:500 17px/1.4 'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:0;transition:opacity .6s}
-#fvs::backdrop{background:none}#fvs.bye{opacity:0;pointer-events:none}
+#fvs::backdrop{background:none}#fvs.bye{opacity:0;pointer-events:none}/*LNK*/#fvs.fv-soft{animation:fv-soft .8s ease both}@keyframes fv-soft{from{opacity:0}}#fv-say p{text-wrap:balance}#fvs #fv-all.fv-note{display:flex;width:fit-content;align-items:center;gap:10px;height:52px;margin:16px auto 0;padding:0 24px;border-radius:26px;background:#FFC145;color:#23150A;font-weight:750;text-decoration:none}#fv-all.fv-note svg{width:24px;height:auto;flex:none}
 #fvs *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 #fvs button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;margin:0}
 #fvs button:focus-visible{outline:3px solid #FFD27A;outline-offset:3px}
@@ -473,11 +473,11 @@ html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
 <script>
 (function(){
 const R=document.documentElement;
-function start(){
+function start(o){/*LNK*/o=o&&o.k?o:{};
 if(document.getElementById('fvs')||!window.HTMLDialogElement)return;
 const D=document.createElement('dialog');D.id='fvs';D.tabIndex=-1;D.setAttribute('aria-label','Welcome to Happy');
 D.innerHTML=`<div id="fv-stage"><div class="fv-sky" id="fv-dawn"><div class="fv-pic"></div></div><div class="fv-sky" id="fv-night"><div class="fv-pic"></div></div><div id="fv-sun"></div><div id="fv-lights"></div><canvas id="fv-cv"></canvas><div id="fv-say" aria-live="polite"><h1></h1><p></p></div><div id="fv-taste"></div><button type="button" id="fv-skip">Skip, go straight in</button><button type="button" id="fv-met">I already have an Ember</button><div id="fv-home"><div class="fv-doors"></div><button type="button" id="fv-all">Or see everything</button></div></div>`;
-document.body.appendChild(D);R.classList.add('fvs-on');D.showModal();D.focus();
+document.body.appendChild(D);/*LNK*/if(o.k){D.classList.add('fv-soft');setTimeout(()=>{D.classList.remove('fv-soft');if(!gone)R.classList.add('fvs-on')},820)}else R.classList.add('fvs-on');D.showModal();D.focus();
 const $=i=>document.getElementById('fv-'+i),LSET=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const cv=$('cv'),g=cv.getContext('2d');let W,H,seat,R0,pic;
 const PL=[
@@ -571,22 +571,22 @@ const T={
   if(m!==gen||await go(.8,1.7,4000))return;say('And out.','');if(await go(1.7,.9,4500))return;E.ts=1;E.tx=null;mode='busy';done(p,m)}};
 async function finish(){mode='home';const m=gen;$('skip').style.opacity=0;$('skip').style.visibility='hidden';E.expr='happy';E.ts=1;home()}
 function home(){mode='home';LSET('happy.fvs','done');$('lights').classList.add('fv-hide');shut();nightA=0;if(got<3||!sun)$('night').style.opacity=0;$('skip').style.visibility='hidden';say('What would help right now?','');keepRaven();
- const h=$('home');h.classList.add('on');const y=H-h.offsetHeight-R0*.92-8;if(seat.y>y){E.tx=H<520?W*.9:W*.5;E.ty=y}E.expr='happy';setTimeout(()=>{if(mode==='home')E.expr='open'},1800);E.ts=.9;E.tg=.6;
+ const h=$('home');/*LNK*/const nb=o.k==='in'&&document.querySelector('#fruBox.fru-bn .fru-btx b');if(nb){o.note=1;const a=$('all');a.className='fv-note';a.innerHTML='<svg viewBox="0 0 26 19" aria-hidden="true"><rect x="1" y="1" width="24" height="17" rx="2.500" fill="#FFFDF8"/><path d="M1.500 2.500 13 11 24.500 2.500" fill="none" stroke="#23150A" stroke-width="1.800" stroke-linejoin="round"/></svg>';a.append('Open '+nb.textContent.replace(/^A /,'the '))}h.classList.add('on');const y=H-h.offsetHeight-R0*.92-8;if(seat.y>y){E.tx=H<520?W*.9:W*.5;E.ty=y}E.expr='happy';setTimeout(()=>{if(mode==='home')E.expr='open'},1800);E.ts=.9;E.tg=.6;
  /* the lights you found become the doors */
  const G=[...D.querySelectorAll('.fv-got')],ds=[...D.querySelectorAll('.fv-door')];
  if(G.length===3&&!RM){ds.forEach(d=>d.style.opacity=0);setTimeout(()=>{const top=H-h.offsetHeight;G.forEach(b=>{const i=+b.dataset.i,d=ds[i],x=d.offsetLeft+d.offsetWidth/2,y=top+d.offsetTop+d.offsetHeight/2,q=b.offsetWidth;b.style.zIndex=9;b.style.transition=`transform .8s ${i*.09}s cubic-bezier(.5,0,.2,1),opacity .35s ${.72+i*.09}s`;b.style.transform=`translate(${x-parseFloat(b.style.left)}px,${y-parseFloat(b.style.top)}px) scale(${Math.min(d.offsetWidth,d.offsetHeight)/q})`;b.style.opacity=0;
    d.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:420,delay:640+i*90,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'});d.style.opacity=1});$('lights').style.zIndex=9},450)}else G.forEach(b=>b.style.opacity=0);
  setTimeout(()=>{const f=D.querySelector('.fv-door');f&&f.focus({preventScroll:true,focusVisible:false})},1500)}
-function skip(){if(mode==='home')return;/*ACC*/D.classList.remove('acc-met');if(sun){sun.t=1}gen++;hearts=[];D.querySelectorAll('.fv-sky').forEach(s=>s.style.transitionDuration='.9s');D.querySelectorAll('.fv-got').forEach(b=>b.style.opacity=0);$('lights').classList.add('fv-off');home()}
+function skip(){if(mode==='home')return;/*LNK*/if(o.k==='read'){leave('read');return}/*ACC*/D.classList.remove('acc-met');if(sun){sun.t=1}gen++;hearts=[];D.querySelectorAll('.fv-sky').forEach(s=>s.style.transitionDuration='.9s');D.querySelectorAll('.fv-got').forEach(b=>b.style.opacity=0);$('lights').classList.add('fv-off');home()}
 /* leave: to one place, or to the whole Home */
 let gone=false;
 function leave(to){if(gone)return;gone=true;LSET('happy.fvs','done');const H0=window.happyHome;
  if(to){if(H0&&H0.isOpen)H0.close();if(to==='calm'&&window.firstLight)firstLight.open();else{if(to==='news'&&window.happyFeed)happyFeed.feed.scrollTop=0;if(location.hash!=='#'+to)location.hash=to}}
  else if(H0&&!H0.isOpen)H0.open();
  R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{run=false;D.close();D.remove()},RM?0:740)}
-$('skip').onclick=skip;/*ACC*/if(window.happyKeep&&happyKeep.auth&&!happyKeep.auth.on()||!window.happyKeep&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token')){D.classList.add('acc-met');$('skip').textContent='Skip'}$('met').onclick=()=>{leave('');setTimeout(()=>window.happyAcc&&happyAcc.open('in'),RM?200:900)};
+$('skip').onclick=skip;/*LNK*/const skT=t=>{if(o.k==='read'&&!D.classList.contains('acc-met'))$('skip').textContent=t};/*ACC*/if(window.happyKeep&&happyKeep.auth&&!happyKeep.auth.on()||!window.happyKeep&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token')){D.classList.add('acc-met');$('skip').textContent='Skip'}$('met').onclick=()=>{leave('');setTimeout(()=>window.happyAcc&&happyAcc.open('in'),RM?200:900)};
 D.querySelector('.fv-doors').onclick=e=>{const b=e.target.closest('.fv-door');if(b)leave(b.dataset.p)};
-$('all').onclick=()=>leave('');
+$('all').onclick=()=>{leave('');/*LNK*/if(o.note)setTimeout(()=>{const b=document.querySelector('#fruBox.fru-bn [data-a=open]');b&&b.click()},RM?200:850)};skT('Skip, back to the books');
 $('lights').onclick=e=>{const b=e.target.closest('.fv-lt');if(b)grab(+b.dataset.i)};
 /*BUG3*//* before the first touch, or on a second Escape, the browser closes this window whatever we say: open it again after "Skip", or go on to Home */
 let skipAt=-1e4;
@@ -601,12 +601,41 @@ const up=()=>{if(drag&&mode==='hunt')E.tx=null;drag=null};D.addEventListener('po
 D.addEventListener('keydown',e=>{if(mode==='wake'&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){holding=true;e.preventDefault()}if(e.key==='Escape')e.stopPropagation()});
 D.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('resize',()=>{if(!run)return;const s=E.tx===null;size();if(s){E.x=seat.x;E.y=seat.y}if(mode==='home'){const y=H-$('home').offsetHeight-R0*.92-8;E.tx=H<520?W*.9:W*.5;E.ty=Math.min(y,seat.y)}else orbs()});
-size();E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');say('This is Ember.','Tap to wake her.');requestAnimationFrame(loop);
+size();E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');/*LNK*/o.k==='in'?say('You are in.','Wake Ember. She will show you around.'):say('This is Ember.','Tap to wake her.');requestAnimationFrame(loop);
 window.happyFirst={go:leave,E,get mode(){return mode}};
 }
+/*LNK START: people who come by a link (invite, book, a shared section) see what they came for first. Then Ember offers the game, once, with Skip.
+  When: they joined or closed the invite, they closed the book, or they reach Home. Never in the middle of something, never while a sign-in code is on its way. Source: happy-web/extras/links/ */
+function afterLink(){
+ const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}},q=new URLSearchParams(location.search),A=()=>window.happyKeep&&happyKeep.auth&&happyKeep.auth.on();
+ let want=q.get('join')?'join':q.get('read')?'read':'',seen='',seenIn=false,on0=!!A(),busy=true,home0=!!(window.happyHome&&happyHome.isOpen),armed=0,need=0,last=0,top='',at='';const born=performance.now();
+ addEventListener('pointerdown',()=>{last=performance.now()},{capture:true,passive:true});
+ const T=setInterval(()=>{
+  if(raw('happy.fvs')!=='link'){clearInterval(T);return}
+  if(document.hidden||!window.happyHome)return;const now=performance.now(),on=!!A();
+  if(on&&!on0){on0=true;/* signed in with an account from before: not a new person */let u={};try{u=JSON.parse(raw('sb-wjkqnuhoptscpxlwirwf-auth-token')).user||{}}catch(e){}
+   if(Date.now()-(Date.parse(u.created_at)||Date.now())>36e5){try{localStorage.removeItem('happy.fvs')}catch(e){}clearInterval(T);return}}
+  const o=window.happyOver&&happyOver(),home=happyHome.isOpen,here=home?'home':[...document.querySelectorAll('section[role=tabpanel]')].filter(s=>!s.hidden).map(s=>s.id)[0]||'feed';
+  if(o||R.matches('.rd-on,.fl-open,.jar-open,.fru-open')){busy=true;top=o?o.id:'';if(o&&o.id==='fruJoin'){seen='join';seenIn=on}if(o&&o.id==='bkOpen'&&want==='read')seen='read';home0=home;return}
+  const joined=want==='join'&&seen&&!/[?&]join=/.test(location.search);
+  if(want&&!seen){/* the invite or the book has not opened yet */if(now-born>12e3)want='';home0=home;busy=false;return}
+  if(busy||home&&!home0){busy=false;armed=now;at=here;need=joined?2700:seen==='read'&&!home?900:home&&!home0?800:1700}home0=home;
+  if(!armed)return;
+  if(here!==at){armed=0;return}/* already on the way somewhere else: next time on Home */
+  if(now-armed>need+5e3){armed=0;return}
+  if(now-armed<need||now-last<500)return;
+  const c=(()=>{try{return JSON.parse(raw('happy.acc.code'))}catch(e){return null}})();
+  if(!on&&c&&Date.now()-c.t<9e5){armed=0;return}/* she waits for the six numbers */
+  if(want==='join'&&!joined&&on&&!seenIn)return;/* the invite comes back right after signing in */
+  const books=!home&&seen==='read'&&document.getElementById('read')&&!document.getElementById('read').hidden;
+  if(!home&&!books&&top!=='fruJoin'&&!joined)return;/* the page under an invite can be the Feed */
+  clearInterval(T);try{localStorage.setItem('happy.fvs','on');localStorage.setItem('happy.fvs.n',(+raw('happy.fvs.n')||0)+1)}catch(e){}
+  start({k:joined?'in':books&&!(top==='fruJoin')?'read':'home'})},250)}
+/*LNK END*/
 let show=false;
-try{const v=localStorage.getItem('happy.fvs'),n=+localStorage.getItem('happy.fvs.n')||0,plain=!location.hash&&!location.search;
- show=location.hash==='#welcome'||plain&&v!=='done'&&n<2&&(v==='on'||!localStorage.getItem('ld-last'));
+try{/*LNK*/if((location.hash.length>1&&location.hash!=='#welcome'||/[?&](join|read)=/.test(location.search))&&!localStorage.getItem('happy.fvs')&&!localStorage.getItem('ld-last')&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token'))localStorage.setItem('happy.fvs','link');
+ const v=localStorage.getItem('happy.fvs'),n=+localStorage.getItem('happy.fvs.n')||0,plain=!location.hash&&!location.search;
+ show=location.hash==='#welcome'||plain&&v!=='done'&&n<2&&(v==='on'||/*LNK*/v==='link'||!localStorage.getItem('ld-last'));if(v==='link'&&!show)afterLink();
  if(show&&v!=='done'){localStorage.setItem('happy.fvs','on');localStorage.setItem('happy.fvs.n',n+1)}}catch(e){}
 if(location.hash==='#welcome')history.replaceState(null,'',location.pathname+'#home');
 if(show)start();
@@ -7061,7 +7090,7 @@ function sheet(id,html){let s=$(id);if(!s){s=document.createElement('div');s.id=
  if(!s.dataset.h){s.dataset.h=1;history.pushState({fru:id},'')}return s}
 let quiet=0;
 function closeSheet(s,fromPop){if(!s||!s.classList.contains('on'))return;quiet=Date.now()+900;s.classList.remove('on');if(s.dataset.h){delete s.dataset.h;if(!fromPop&&history.state&&history.state.fru)history.back()}if(s.id==='fruNote')keepDraft(s);/*BUG3*/stopRec()}
-addEventListener('popstate',()=>{document.querySelectorAll('.fru-sh.on').forEach(s=>{delete s.dataset.h;closeSheet(s,true)});if(ly&&ly.classList.contains('on')&&!(history.state&&history.state.fruly))closeLayer(true)});
+addEventListener('popstate',()=>{document.querySelectorAll('.fru-sh.on').forEach(s=>{/*LNK*/if(history.state&&history.state.fru===s.id)return;/* back from the book: the invite stays */delete s.dataset.h;closeSheet(s,true)});if(ly&&ly.classList.contains('on')&&!(history.state&&history.state.fruly))closeLayer(true)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){const s=document.querySelector('.fru-sh.on');if(s)closeSheet(s);else if(ly&&ly.classList.contains('on'))closeLayer()}});
 const when=d=>{const t=new Date(d),now=new Date(),days=Math.floor((now-t)/864e5);const part=t.getHours()<12?'morning':t.getHours()<18?'afternoon':'evening';
  if(days<1&&t.getDate()===now.getDate())return 'today';if(days<7)return t.toLocaleDateString('en-GB',{weekday:'long'})+' '+part;return t.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
@@ -8638,7 +8667,7 @@ function seatList(){
  if(peek)return[{x:peek.x,y:peek.out?VH+peek.r*3.4:peek.y,r:peek.r,k:'pk'}];
  if(breathing)return[{x:VW/2,y:VH*.46,r:22,k:'br'}];
  if(sheetOn){/*ACC*/const G=S.classList.contains('acc-big')&&VH>640?1.7:1,b=VH-S.offsetHeight-(parseFloat(S.style.bottom)||0);return[{x:VW/2,y:b-(G>1?56:44),r:15*G*(.8+.35*gw),k:G>1?'shb':'sh'}]}
- const h=homeSeat()||pageSeat();return h?[h]:[barSeat()]}
+ /*LNK*/const tp=!resting&&window.happyTip&&happyTip();if(tp)return[tp];const h=homeSeat()||pageSeat();return h?[h]:[barSeat()]}
 function seatTarget(){return seatList()[0]}
 /* Ember steps aside where it would get in the way */
 function shouldHide(){const c=D.classList;if(c.contains('fl-open')||c.contains('rd-on')||c.contains('bk-on'))return true;
@@ -9056,6 +9085,7 @@ function ground(to,gone){if(to===gd)return;if(!gone)follow();if(to===gd)return;c
  gd=to;for(const[n,x,y]of at){const o=n.parentNode===GD;put(n,x-(o?gx:0),y-(o?gy:0))}HIT.__k='';if(had&&document.activeElement!==HIT)HIT.focus({preventScroll:true})}
 /* a page change takes a picture of her first: she has to float by then */
 new MutationObserver(()=>{if(gd&&D.classList.contains('fel-vt'))ground(null)}).observe(D,{attributes:true,attributeFilter:['class']});
+/*LNK*/{const h0=hostOf;hostOf=k=>{const n=k==='tip'&&window.happyWake&&happyWake.now,p=n&&$(n);return p?p.classList.contains('phn-act')?document.body:p:h0(k)}}
 function screenKey(){if(homeOpen())return 'home';const t=document.querySelector('nav.tabs > [aria-selected="true"]');return t?t.id:''}
 function watchScreen(now){if(now-scrAt<120)return;scrAt=now;const k=screenKey();if(scrKey===null){scrKey=k;return}if(k===scrKey)return;scrKey=k;
  const tabs=[...document.querySelectorAll('nav.tabs > *')],i=k==='home'?0:tabs.findIndex(t=>t.id===k),dir=i>scrIdx?1:-1;scrIdx=i;
@@ -11730,20 +11760,16 @@ if(sh){let y0=null,dy=0;
 function go(){if(!R.classList.contains('ld-wait'))return;R.classList.add('ld-rev');R.classList.remove('ld-wait');var g=document.getElementById('ldGrid');if(g&&g.classList.contains('in')){g.classList.remove('in');void g.offsetWidth;g.classList.add('in')}setTimeout(function(){R.classList.remove('ld-rev')},600)}
 requestAnimationFrame(function(){requestAnimationFrame(go)})})();
 </script>
-<!-- WKE START: the first time a new person opens one of six places, one tap wakes its picture and shows one real thing. Source: happy-web/extras/wake/ -->
+<!-- WKE START: the first time a new person opens one of six places its picture wakes up by itself, then Ember comes to the button that is always there and says what it does (23 Dec, Manu: "show new features to new users, not teach them something that only happens once"). Source: happy-web/extras/wake/wke2.html -->
 <style>
 .wk{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .8s}
 .wk.end{opacity:0}
 .wk-in,.wk-p{position:absolute;left:0;top:0;transform-origin:0 0}
 .wk-in svg,.wk-in img,.wk-in canvas{position:absolute;display:block}
 .wk-seq{transition:opacity .45s;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
-.wk-foot{position:absolute;inset:auto 0 0 0;height:58%;opacity:0;background:linear-gradient(180deg,transparent,var(--wc) 62%);transition:opacity .7s}.wk.say .wk-foot{opacity:.42}
 /* the thing itself stays bright and clear of the words */
 .wld-hh>b{transition:opacity .8s}.wld-hh.wk-host>b{opacity:.5}
 .wk-dim{position:absolute;inset:0;transition:opacity 1.5s ease-out}.wk.on .wk-dim{opacity:0}
-.wk-gl{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,238,196,.40),rgba(255,224,164,.18) 42%,rgba(255,214,140,0) 70%);animation:wk-br 2.4s ease-in-out infinite alternate;transition:opacity .4s}
-.wk.on .wk-gl{animation:none;opacity:0}
-@keyframes wk-br{from{opacity:.25;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
 /* Watch */
 .wk-off,.wk-line{transition:opacity .5s}
 .wk-line{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
@@ -11765,28 +11791,18 @@ requestAnimationFrame(function(){requestAnimationFrame(go)})})();
 .wk-feedfix .wk-scr,.wk-feedfix .wk-glow{transition:opacity 1.6s ease}.wk-feedfix.on .wk-scr,.wk-feedfix.on .wk-glow{opacity:0}
 .wk-feedfix .wk-f{animation:wk-feed 3.4s linear infinite}.wk-feedfix.on .wk-f{animation-play-state:paused}
 @keyframes wk-feed{to{transform:translateY(-240px)}}
-/* the words stand where the page title is, one thing at a time */
-.wk-h{opacity:0!important;pointer-events:none}
-.wk-back{animation:wk-in .7s both!important}
-.wkT{position:absolute!important;z-index:3;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:14px!important;min-height:0!important;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .3s}
-.wkT.out{opacity:0}
-.wkT:focus-visible{outline:3px solid #ffd67f;outline-offset:6px}
-.wkT.g{text-shadow:0 1px 14px var(--wc),0 0 3px var(--wc)}
-.wkT b{display:block;font:inherit;letter-spacing:inherit;text-wrap:balance}
-.wkT small{display:flex;align-items:center;gap:12px;font:600 17px/1.32 "Schibsted Grotesk",sans-serif;letter-spacing:0;opacity:.96}
-.wkT small i{flex:none;width:44px;height:44px;border-radius:50%;background:#FAF3E6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318181B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/21px no-repeat;transition:transform .2s}
-.wkT:active small i{transform:scale(.92)}
-.wkT.a b{animation:wk-in .8s .15s both}
-.wkT.g b span{display:inline-block;animation:wk-up .75s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--n)*70ms)}
-.wkT.g small{animation:wk-in .8s calc(var(--n)*70ms + .35s) both}
-@keyframes wk-in{from{opacity:0}}
-@keyframes wk-up{from{opacity:0;transform:translateY(-46px) scale(.82)}}
+/* Ember's tip: one sentence, next to the page's real button, with a soft light around that button */
+.wkN{position:absolute;z-index:6;width:max-content;box-sizing:border-box;padding:13px 17px 14px;border-radius:20px 20px 6px 20px;background:#FFFDF8;color:#15120E;font:650 16.5px/1.3 "Schibsted Grotesk",sans-serif;letter-spacing:-.01em;text-align:left;text-wrap:balance;box-shadow:0 10px 30px rgba(8,6,28,.38),0 1px 3px rgba(8,6,28,.25);transform-origin:100% 100%;animation:wk-tip .5s .42s cubic-bezier(.2,1.25,.35,1) both;pointer-events:none;transition:opacity .22s}
+.wkR{position:absolute;z-index:5;pointer-events:none;box-sizing:border-box;border:3px solid #FFD66B;animation:wk-ring 1.9s .5s ease-in-out infinite both;transition:opacity .22s}
+.wkN.out,.wkR.out{opacity:0;animation:none}
+@keyframes wk-tip{from{opacity:0;transform:scale(.7)}}
+@keyframes wk-ring{0%,100%{opacity:.35;box-shadow:0 0 0 0 rgba(255,214,107,0)}50%{opacity:1;box-shadow:0 0 22px 3px rgba(255,214,107,.5)}}
 .wk-wait{opacity:.38!important;transition:opacity .4s}
 .wk-rise{animation:wk-rise 1s cubic-bezier(.2,.9,.25,1) both!important}
 @keyframes wk-rise{from{opacity:.2;transform:translateY(14px) scale(.97)}}
 .wk-beat{animation:wk-beat .7s cubic-bezier(.3,1.4,.5,1)!important}
 @keyframes wk-beat{40%{transform:scale(1.07)}}
-@media(prefers-reduced-motion:reduce){.wk *,.wkT,.wkT *,.wk-back,.wk-rise,.wk-beat{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.2s!important;transition-delay:0s!important}.wk-f,.wk-pan,.wk-gl{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.wk *,.wkN,.wk-rise,.wk-beat{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.2s!important;transition-delay:0s!important}.wk-f,.wk-pan,.wkR{animation:none!important}}
 </style>
 <script>
 (()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.getElementById(i),M='img/wake/',D='img/worlds/';
@@ -11805,36 +11821,26 @@ const FILM=[['Paddington 2',['Paddington','2']],['My Neighbor Totoro',['My Neigh
 let film;const tonight=()=>{if(film)return film;const l=(window.happyWatch&&happyWatch.list)||[],ok=FILM.map(f=>({f,w:l.find(w=>w.t.replace(/'/g,'’')===f[0])})).filter(x=>x.w);return film=ok.length?ok[day%ok.length]:null};
 const posts=()=>{let o='';for(let i=0;i<16;i++){const y=60+i*60,c=['#ff8a7a','#ffd27a','#9fd0ff','#c9b5ff'][i%4];o+=`<rect x="0" y="${y}" width="300" height="42" rx="9" fill="${c}" opacity=".85"/><rect x="14" y="${y+12}" width="${120+i*37%110}" height="7" rx="3" fill="#fff"/><rect x="14" y="${y+25}" width="${70+i*53%90}" height="6" rx="3" fill="#fff" opacity=".7"/>`}return o};
 const svg=(o,b)=>`<svg width="${o.W}" height="${o.H}" viewBox="0 0 ${o.W} ${o.H}">${b}</svg>`;
-const click=q=>{const e=typeof q==='string'?document.querySelector(q):q;if(e)e.click()};
-/* W,H = size of the picture; m = where the drawing sits in it; at = the thing to tap; p2w = from the phone picture to the wide one */
+/* W,H = size of the picture; m = where the drawing sits in it; at = the thing that wakes up; p2w = from the phone picture to the wide one; on = the page's real button, always there; say = what it does */
 const R={
-movies:{t:'#wQ1>h2',rise:30,a:'Turn on the TV.',dur:1900,dim:'rgba(6,8,38,.72)',
+movies:{t:'#wQ1>h2',rise:30,on:'#wLuck',say:'Can\u2019t choose? I\u2019ll pick for you.',dur:1900,dim:'rgba(6,8,38,.72)',
  p:{W:1080,H:1397,m:'translate(300 660) scale(.6341)',at:[724,766],k:[724,766.5,33],c:[492,849]},w:{W:1800,H:684,m:'translate(1135.7 196.15) scale(.4219 .4278)',at:[1419,268],k:[1418.7,268.2,22.3],c:[1263,324]},
- draw(o,k){const f=tonight(),T=f?f.f[1]:[],n=T.length,z=T.some(x=>x.length>11)?64:T.some(x=>x.length>9)?76:88;return svg(o,`<defs><linearGradient id="wkg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#46506e"/><stop offset=".35" stop-color="#1c2236"/><stop offset="1" stop-color="#0b0e1a"/></linearGradient><radialGradient id="wkv"><stop offset="0" stop-color="#1b0b20" stop-opacity=".62"/><stop offset="1" stop-color="#1b0b20" stop-opacity=".18"/></radialGradient><clipPath id="wkc"><path transform="${o.m}" d="${GLASS}"/></clipPath><clipPath id="wkk"><circle cx="${o.k[0]}" cy="${o.k[1]}" r="${o.k[2]}"/></clipPath></defs><g clip-path="url(#wkc)"><g class="wk-film"><image class="wk-pan" style="transform-origin:${o.c[0]}px ${o.c[1]}px" href="${D}movies-${k}.webp" width="${o.W}" height="${o.H}"/></g><g transform="${o.m}"><rect class="wk-shade" x="60" y="110" width="490" height="380" fill="url(#wkv)"/>${T.map((x,i)=>`<text class="wk-ttl" x="303" y="${330+(i-(n-1)/2)*z*1.02}" style="font-size:${z}px">${x}</text>`).join('')}</g></g><g transform="${o.m}"><path class="wk-off" d="${GLASS}" fill="url(#wkg)"/></g><g clip-path="url(#wkc)"><g transform="${o.m}"><rect class="wk-line" x="70" y="116" width="466" height="362" fill="#fff8e6"/></g></g><g class="wk-knob" style="transform-origin:${o.k[0]}px ${o.k[1]}px"><g clip-path="url(#wkk)"><image href="${D}movies-${k}.webp" width="${o.W}" height="${o.H}"/></g></g>`)},
- gift(){const f=tonight();return f&&{h:f.f[0],s:f.w.s,l:'See the trailer',go(){/* the page's own player listens to cards on the wall */const b=document.createElement('button');b.type='button';b.dataset.yt=f.w.yt;$('wWall').append(b);b.click();b.remove()}}}},
-read:{t:'.bk-hd>h2',nar:.8,rise:56,a:'Open the book.',seq:{src:'read',x:20,y:430,w:740,h:650},gl:[375,790,250],p:{W:1080,H:1300,at:[375,790]},w:{W:1800,H:684,p2w:[.6333,954,-137.5],at:[1191,363]},
- gift:()=>({h:'Once upon a time there were four little Rabbits…',s:'Peter Rabbit, 5 min',l:'Read the story',go(){window.happyReader&&happyReader.open('rabbit')}})},
-simple:{t:'.m4-h',foot:'.m4-sb',up:0,rise:54,a:'Pull the thread.',seq:{src:'simple',x:0,y:539,w:1080,h:770},gl:[760,1160,210],p:{W:1080,H:1457,at:[760,1160]},w:{W:1800,H:684,p2w:[.7037,916.2,-332.3],at:[1451,484]},
- gift:()=>({h:'Is the world getting worse?',s:'Extreme poverty: 4 in 10 people to 1.',sc:'#FFD66B',l:'Read the calm answer',go(){const b=document.querySelector('#m2 [data-id="doom"],#simple [data-id="doom"]');b&&b.click()}})},
-feedfix:{t:'.c1 .kn>h2',a:'Put the phone to sleep.',dur:1500,under:1,dim:'rgba(8,8,36,.66)',p:{W:1080,H:1419,m:'translate(400 560) scale(.5366)',at:[590,700]},b:{W:720,H:720,m:'translate(267 148.3) scale(.357)',at:[393,241]},w:{W:1800,H:684,m:'translate(1208.7 139.4) scale(.3364 .3431)',at:[1328,228]},
- draw:o=>svg(o,`<defs><radialGradient id="wkq"><stop offset="0" stop-color="#cfe2ff" stop-opacity=".75"/><stop offset=".5" stop-color="#9fc2ff" stop-opacity=".25"/><stop offset="1" stop-color="#9fc2ff" stop-opacity="0"/></radialGradient><clipPath id="wks"><path d="${SCR}"/></clipPath></defs><g transform="${o.m}"><ellipse class="wk-glow" cx="400" cy="270" rx="700" ry="600" fill="url(#wkq)"/><g class="wk-scr" clip-path="url(#wks)"><path d="${SCR}" fill="#eef3ff"/><g transform="matrix(.98 .22 -.66 .80 400 40)"><g class="wk-f">${posts()}</g></g></g></g>`),
- gift:()=>({h:'Try this today.',s:'Tap “Not interested” on the first post that annoys you.'})},
-habits:{t:'#hbStep1>h2',rise:56,a:'Give them light.',dur:2700,dim:'rgba(24,12,70,.55)',p:{W:1080,H:1300,at:[146,812]},w:{W:1800,H:684,at:[1047,378]},x:{p:[250,440,636,830],w:[1110,1234,1357,1480]},c:{p:[343,538,735,935],w:[1172,1296,1418,1548]},y:{p:450,w:160},
- draw(o,k){return `<img src="${M}empty-${k}.webp" style="left:${this.x[k][0]}px;top:${this.y[k]}px" alt="">`+[0,1,2,3].map(i=>`<img class="wk-pl" src="${M}plant${i+1}-${k}.webp" style="left:${this.x[k][i]}px;top:${this.y[k]}px;--ox:${this.c[k][i]-this.x[k][i]}px;--d:${.25+i*.4}s" alt="">`).join('')},
- gift:()=>({h:'Start with a walk.',s:'2 minutes is enough.',l:'Pick this habit',go(){click('#hbPicks .hb-pick[data-l=move]')}})},
-onestep:{t:'.ost h2',rise:64,a:'Let the ball go.',seq:{src:'onestep',x:229,y:592,w:420,h:600},gl:[331,714,150],p:{W:1080,H:1430,at:[331,714]},w:{W:1800,H:684,p2w:[.7917,868.1,-304],at:[1130,261]},
+ draw(o,k){const f=tonight(),T=f?f.f[1]:[],n=T.length,z=T.some(x=>x.length>11)?64:T.some(x=>x.length>9)?76:88;return svg(o,`<defs><linearGradient id="wkg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#46506e"/><stop offset=".35" stop-color="#1c2236"/><stop offset="1" stop-color="#0b0e1a"/></linearGradient><radialGradient id="wkv"><stop offset="0" stop-color="#1b0b20" stop-opacity=".62"/><stop offset="1" stop-color="#1b0b20" stop-opacity=".18"/></radialGradient><clipPath id="wkc"><path transform="${o.m}" d="${GLASS}"/></clipPath><clipPath id="wkk"><circle cx="${o.k[0]}" cy="${o.k[1]}" r="${o.k[2]}"/></clipPath></defs><g clip-path="url(#wkc)"><g class="wk-film"><image class="wk-pan" style="transform-origin:${o.c[0]}px ${o.c[1]}px" href="${D}movies-${k}.webp" width="${o.W}" height="${o.H}"/></g><g transform="${o.m}"><rect class="wk-shade" x="60" y="110" width="490" height="380" fill="url(#wkv)"/>${T.map((x,i)=>`<text class="wk-ttl" x="303" y="${330+(i-(n-1)/2)*z*1.02}" style="font-size:${z}px">${x}</text>`).join('')}</g></g><g transform="${o.m}"><path class="wk-off" d="${GLASS}" fill="url(#wkg)"/></g><g clip-path="url(#wkc)"><g transform="${o.m}"><rect class="wk-line" x="70" y="116" width="466" height="362" fill="#fff8e6"/></g></g><g class="wk-knob" style="transform-origin:${o.k[0]}px ${o.k[1]}px"><g clip-path="url(#wkk)"><image href="${D}movies-${k}.webp" width="${o.W}" height="${o.H}"/></g></g>`)}},
+read:{t:'.bk-hd>h2',rise:56,on:'#bkTime',say:'Pick a time. I\u2019ll show you the books that fit.',seq:{src:'read',x:20,y:430,w:740,h:650},p:{W:1080,H:1300,at:[375,790]},w:{W:1800,H:684,p2w:[.6333,954,-137.5],at:[1191,363]}},
+simple:{t:'.m4-h',rise:54,on:'.m4-sb',pr:12,say:'Look for your own worry. You get the calm facts.',seq:{src:'simple',x:0,y:539,w:1080,h:770},p:{W:1080,H:1457,at:[760,1160]},w:{W:1800,H:684,p2w:[.7037,916.2,-332.3],at:[1451,484]}},
+feedfix:{t:'.c1 .kn>h2',on:'#ffSim',see:.85,say:'Pick the ones you\u2019d stop on. See what your feed turns into.',dur:1500,under:1,dim:'rgba(8,8,36,.66)',p:{W:1080,H:1419,m:'translate(400 560) scale(.5366)',at:[590,700]},b:{W:720,H:720,m:'translate(267 148.3) scale(.357)',at:[393,241]},w:{W:1800,H:684,m:'translate(1208.7 139.4) scale(.3364 .3431)',at:[1328,228]},
+ draw:o=>svg(o,`<defs><radialGradient id="wkq"><stop offset="0" stop-color="#cfe2ff" stop-opacity=".75"/><stop offset=".5" stop-color="#9fc2ff" stop-opacity=".25"/><stop offset="1" stop-color="#9fc2ff" stop-opacity="0"/></radialGradient><clipPath id="wks"><path d="${SCR}"/></clipPath></defs><g transform="${o.m}"><ellipse class="wk-glow" cx="400" cy="270" rx="700" ry="600" fill="url(#wkq)"/><g class="wk-scr" clip-path="url(#wks)"><path d="${SCR}" fill="#eef3ff"/><g transform="matrix(.98 .22 -.66 .80 400 40)"><g class="wk-f">${posts()}</g></g></g></g>`)},
+habits:{t:'#hbStep1>h2',rise:56,on:'#hbPicks .hb-pick',say:'Pick one. We start very small.',dur:2700,dim:'rgba(24,12,70,.55)',p:{W:1080,H:1300,at:[146,812]},w:{W:1800,H:684,at:[1047,378]},x:{p:[250,440,636,830],w:[1110,1234,1357,1480]},c:{p:[343,538,735,935],w:[1172,1296,1418,1548]},y:{p:450,w:160},
+ draw(o,k){return `<img src="${M}empty-${k}.webp" style="left:${this.x[k][0]}px;top:${this.y[k]}px" alt="">`+[0,1,2,3].map(i=>`<img class="wk-pl" src="${M}plant${i+1}-${k}.webp" style="left:${this.x[k][i]}px;top:${this.y[k]}px;--ox:${this.c[k][i]-this.x[k][i]}px;--d:${.25+i*.4}s" alt="">`).join('')}},
+onestep:{t:'.ost h2',rise:64,on:'#osHold',up:1,say:'One tiny step a day. Hold the ball when it\u2019s done.',seq:{src:'onestep',x:229,y:592,w:420,h:600},p:{W:1080,H:1430,at:[331,714]},w:{W:1800,H:684,p2w:[.7917,868.1,-304],at:[1130,261]},
  land(){const r=$('osRung'),h=$('osHold');[[r,'wk-rise'],[h,'wk-beat']].forEach(([e,c])=>{if(!e)return;e.classList.add(c);setTimeout(()=>e.classList.remove(c),1200)})}}};
 const SEQ={"onestep":{"n":56,"w":315,"h":450,"c":8,"ms":2300},"simple":{"n":44,"w":648,"h":462,"c":8,"ms":2600},"read":{"n":40,"w":481,"h":422,"c":8,"ms":2200}};
 const IDS=Object.keys(R);
-/* ---------- who gets it: new people only, one place per visit, never on a hard day ---------- */
-const S=demo?{}:get('happy.wake',{});let calm=0,direct=location.hash.slice(1),A=null;
+/* ---------- who gets it: new people only, once in every place, never on a hard day ---------- */
+const S=demo?{}:get('happy.wake',{});let calm=0,direct=/[?&]read=/.test(location.search)?'read':'',A=null;
 const save=()=>{if(!demo)put('happy.wake',S)};
 const likes=()=>(window.happyEmber&&happyEmber.fed)||0;
-function may(id){if(S[id])return false;if(demo)return true;if(!raw('happy.fvs')||calm||direct===id||S.old||likes()>12)return false;const n=Date.now();
- if(!S.f&&raw('happy.fvs')==='done'){S.f=n;save()}
- if(id==='simple'&&S.f&&n-S.f<18e5)return false;/* the first visit has just shown it */
- if(S.o&&S.o[0]!==id&&n-S.o[1]<108e5)return false;/* one sleeping place per visit, also when it was left alone */
- return !(S.at&&n-S.at<108e5)}
+function may(id){return !S[id]&&(demo||!!raw('happy.fvs')&&!calm&&direct!==id&&!S.old&&likes()<=12)}
 document.addEventListener('click',e=>{const c=e.target.closest?q=>e.target.closest(q):()=>0;if(c('#fv-met')){S.old=1;save()}/* "I already have an Ember" = not a new person */else if(c('#fv-skip')&&S.old){S.old=0;save()}const t=c('#ldGrid .ld-t');if(!t)return;const s=document.querySelector('#ldDoors [aria-selected=true]');calm=s&&/^I feel/.test(s.textContent.trim())?1:0},true);
 /* ---------- where the picture is on the page ---------- */
 function geom(a){const i=a.pic,W=i.clientWidth,H=i.clientHeight;if(!W||!H)return null;const cs=getComputedStyle(i),u=cs.backgroundImage,k=a.bed?'b':/-w\.webp/.test(u)?'w':'p',o=R[a.id][k],z=cs.backgroundSize.split(' ')[0],s=/%$/.test(z)?W*parseFloat(z)/100/o.W:Math.max(W/o.W,H/o.H),pc=(v,d)=>/%$/.test(v)?parseFloat(v)/100:d;
@@ -11843,58 +11849,62 @@ function lay(a){const g=geom(a);if(!g)return false;const r=R[a.id];
  if(g.k!==a.k){a.k=g.k;const o=g.o,n=a.in;n.style.width=o.W+'px';n.style.height=o.H+'px';n.innerHTML=r.draw?r.draw(o,g.k):'';
   if(r.dim){const d=document.createElement('div'),q=o.W>1200?190:o.W<800?200:300;d.className='wk-dim';d.style.background=`radial-gradient(circle ${q}px at ${o.at[0]}px ${o.at[1]}px,rgba(255,214,140,.10) 0,rgba(20,16,50,.34) 45%,${r.dim} 100%)`;r.under?n.prepend(d):n.append(d)}
   if(r.seq){const q=r.seq,p=a.pl;p.style.transform=o.p2w?`translate(${o.p2w[1]}px,${o.p2w[2]}px) scale(${o.p2w[0]})`:'';n.append(p)}}
- a.in.style.transform=`translate(${g.x}px,${g.y}px) scale(${g.s})`;words(a);return true}
-/* ---------- the words, in the place and the letters of the page title ---------- */
-function words(a){const w=a.w;if(!w)return;const h=a.h,b=h.getBoundingClientRect(),s=a.sec.getBoundingClientRect(),c=getComputedStyle(h);if(!b.width)return;const rg=document.createRange();rg.selectNodeContents(h);const tw=rg.getBoundingClientRect().width,wide=innerWidth>=900,q=R[a.id],on=w.classList.contains('g'),max=wide?Math.min(b.width,Math.max(tw*1.16,a.id==='simple'?620:0)):on&&q.nar?b.width*q.nar:b.width,foot=on&&!wide&&q.foot&&a.s.querySelector(q.foot),bot=foot?foot.getBoundingClientRect().bottom:b.bottom;
- let f=parseFloat(c.fontSize);const lh=parseFloat(c.lineHeight)/f||1;const st=w.style;st.left=b.left-s.left+'px';st.width=max+'px';st.fontFamily=c.fontFamily;st.fontWeight=c.fontWeight;st.letterSpacing=parseFloat(c.letterSpacing)/f+'em'||'0';st.color=c.color;st.lineHeight=Math.max(lh,1);st.top='';st.height='auto';
- const room=bot-b.top+(on?wide?20:innerWidth>=600?a.id==='simple'?10:44:q.up||8:6);for(;f>20;f-=1){st.fontSize=f+'px';if(w.scrollHeight<=room&&w.firstChild.scrollWidth<=max+1)break}
- st.top=bot-s.top-w.offsetHeight+'px'}
-function say(a,cls,x,act){const n=document.createElement(act?'button':'div');if(act)n.type='button';n.className='wkT '+cls;const ws=x.h.split(' ');n.style.setProperty('--n',ws.length);n.innerHTML='<b></b>';const b=n.firstChild;
- if(cls==='g')ws.forEach((t,i)=>{const s=document.createElement('span');s.textContent=t;s.style.setProperty('--n',i);b.append(s,' ')});else b.textContent=x.h;
- if(x.s){const s=document.createElement('small');const t=document.createElement('span');t.textContent=x.s;s.append(t);if(x.sc)t.style.color=x.sc;if(x.go){const i=document.createElement('i');i.setAttribute('aria-hidden','true');s.append(i);n.setAttribute('aria-label',x.h+' '+x.s+' '+x.l)}n.append(s)}
- if(act)n.onclick=e=>{e.stopPropagation();act()};if(cls==='g')n.setAttribute('role',act?'button':'status');const o=a.w;a.w=n;n.style.setProperty('--wc',a.wc);a.sec.append(n);if(cls==='g'){a.o.classList.add('say');const f=innerWidth<900&&R[a.id].foot&&a.s.querySelector(R[a.id].foot);if(f){f.classList.add('wk-h');a.ft=f}}words(a);if(o){o.classList.add('out');setTimeout(()=>o.remove(),320)}}
+ a.in.style.transform=`translate(${g.x}px,${g.y}px) scale(${g.s})`;return true}
 /* ---------- the 3D pictures, frame by frame ---------- */
 function player(a){const q=R[a.id].seq;if(!q)return;const m=SEQ[q.src],p=document.createElement('div');p.className='wk-p';const c=document.createElement('canvas');c.width=m.w;c.height=m.h;const box=e=>{e.className='wk-seq';e.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;return e};
- const still=box(new Image());still.alt='';still.src=M+q.src+'-0.webp';box(c);p.append(still,c);if(q.gl||R[a.id].gl){const[x,y,r]=R[a.id].gl,g=document.createElement('div');g.className='wk-gl';g.style.cssText=`left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px`;p.append(g)}
+ const still=box(new Image());still.alt='';still.src=M+q.src+'-0.webp';box(c);p.append(still,c);
  a.pl=p;const im=new Image();im.src=M+q.src+'.webp';let bm=im;/* unpacked while it sleeps, so the tap starts without a hitch */const rd=im.decode().then(()=>window.createImageBitmap?createImageBitmap(im).then(b=>{bm=b},()=>{}):0).then(()=>1,()=>0),cx=c.getContext('2d');let last=-1;a.free=()=>{bm!==im&&bm.close&&bm.close()};
  const show=f=>{if(f===last)return;last=f;cx.drawImage(bm,f%m.c*m.w,Math.floor(f/m.c)*m.h,m.w,m.h,0,0,m.w,m.h)};
  a.play=()=>new Promise(ok=>{Promise.race([rd,new Promise(r=>setTimeout(()=>r(0),1500))]).then(y=>{if(!y||RM){still.style.opacity=0;setTimeout(ok,RM?250:500);return}
   let t0=0;const tick=t=>{if(!t0)t0=t;const u=Math.min(1,(t-t0)/m.ms);show(Math.min(m.n-1,Math.floor(u*m.n)));if(still.isConnected&&last>=0)still.remove();if(u<1&&a===A)requestAnimationFrame(tick);else{c.style.opacity=0;ok()}};requestAnimationFrame(tick)})})}
-/* ---------- asleep, awake, done ---------- */
-function sleep(id){const s=$(id);if(!s)return;const bed=id==='feedfix'&&innerWidth>=900&&s.querySelector('.ch.c1 .kn>.wld-bed'),pic=bed||s.querySelector('.wld-hh>i'),h=s.querySelector(R[id].t);if(!pic||!h||!pic.clientWidth)return;const sec=bed?bed.parentNode:pic.parentNode.parentNode;
- const a=A={id,s,sec,pic,bed:!!bed,h,k:''};a.o=document.createElement('div');a.o.className='wk wk-'+id;a.in=document.createElement('div');a.in.className='wk-in';const ft=document.createElement('div');ft.className='wk-foot';a.o.append(a.in,ft);a.rise=!bed&&(innerWidth<600?R[id].rise:innerWidth<900&&id==='onestep'?34:0)||0;if(a.rise){pic.style.transition='none';pic.style.transform=`translateY(${-a.rise}px)`}if(!bed)pic.parentNode.classList.add('wk-host');a.wc=bed?'#12131A':getComputedStyle(pic.parentNode).getPropertyValue('--hc').trim()||'#12131A';a.o.style.setProperty('--wc',a.wc);
- if(getComputedStyle(sec).position==='static')sec.style.position='relative';if(getComputedStyle(pic).position==='static')pic.style.position='relative';player(a);pic.append(a.o);h.classList.add('wk-h');if(id==='onestep')$('osRung').classList.add('wk-wait');
- if(!demo){S.o=[id,Date.now()];save()}
- say(a,'a',{h:R[id].a},()=>wake(a));lay(a);
+/* ---------- asleep, awake ---------- */
+const clear=()=>!document.hidden&&!(window.happyOver&&happyOver());/* nothing lies over the page */
+function sleep(id){const s=$(id);if(!s)return;const bed=id==='feedfix'&&innerWidth>=900&&s.querySelector('.ch.c1 .kn>.wld-bed'),pic=bed||s.querySelector('.wld-hh>i');if(!pic||!pic.clientWidth)return;const sec=bed?bed.parentNode:pic.parentNode.parentNode;
+ const a=A={id,s,sec,pic,bed:!!bed,k:''};a.o=document.createElement('div');a.o.className='wk wk-'+id;a.o.setAttribute('aria-hidden','true');a.in=document.createElement('div');a.in.className='wk-in';a.o.append(a.in);a.rise=!bed&&innerWidth<600&&R[id].rise||0;if(a.rise){pic.style.transition='none';pic.style.transform=`translateY(${-a.rise}px)`}if(!bed)pic.parentNode.classList.add('wk-host');
+ if(getComputedStyle(sec).position==='static')sec.style.position='relative';if(getComputedStyle(pic).position==='static')pic.style.position='relative';player(a);pic.append(a.o);if(id==='onestep')$('osRung').classList.add('wk-wait');lay(a);
  /* nothing shows until its pictures are here, so the open book never flashes before the closed one */
- const im=[...a.o.querySelectorAll('img')];if(im.length){pic.style.opacity=0;Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(k=>setTimeout(k,1200))]).then(()=>{pic.style.opacity=''})}
- a.ro=new ResizeObserver(()=>A===a&&lay(a));a.ro.observe(pic);a.ro.observe(h);
- a.tap=e=>{if(A!==a)return;const x=e.target.closest('button,a,input,select,textarea,label,summary');if(x){if(!a.w||!a.w.contains(x))done(a);return}const q=pic.getBoundingClientRect(),y=e.clientY;if(y<q.top||y>q.bottom||(bed&&(e.clientX<q.left||e.clientX>q.right)))return;if(!a.on)wake(a)};
- a.scr=()=>{if(A!==a||!pic.offsetHeight)return;const q=pic.getBoundingClientRect();if(q.bottom<innerHeight*.24||q.right<40||q.left>innerWidth-40)done(a)};
- a.mv=e=>{const q=pic.getBoundingClientRect();s.style.cursor=A===a&&!a.on&&e.clientY>q.top&&e.clientY<q.bottom&&e.clientX>q.left&&e.clientX<q.right?'pointer':''};if(matchMedia('(hover:hover)').matches)s.addEventListener('mousemove',a.mv);
- s.addEventListener('click',a.tap);addEventListener('scroll',a.scr,{passive:true,capture:true})}
-async function wake(a){if(a.on||A!==a)return;a.on=1;S[a.id]=1;S.at=Date.now();save();const r=R[a.id];a.w.classList.add('out');a.o.classList.add('on');
+ const im=[...a.o.querySelectorAll('img')];let ok=Promise.resolve();if(im.length){pic.style.opacity=0;ok=Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(k=>setTimeout(k,1200))]).then(()=>{pic.style.opacity=''})}
+ a.ro=new ResizeObserver(()=>A===a&&lay(a));a.ro.observe(pic);
+ /* any tap ends the tip. Who uses the button before Ember speaks does not need her */
+ a.tap=e=>{if(a.n)end(a);else if(e.target.closest&&e.target.closest(R[id].on)){S[id]=1;save();end(a)}};document.addEventListener('click',a.tap,true);
+ const go=()=>{if(A!==a)return;if(clear())wake(a);else setTimeout(go,250)};ok.then(()=>setTimeout(go,750))}
+async function wake(a){if(a.on)return;a.on=1;const r=R[a.id];a.o.classList.add('on');
  if(r.seq)await a.play();else await new Promise(k=>setTimeout(k,RM?300:r.dur));
- if(A!==a)return;const E=window.happyEmber;E&&E.express&&!E.busy&&E.express('happy',1.8);
- if(r.land){r.land();words0(a);setTimeout(()=>done(a),RM?600:2200);return}const g=r.gift();if(!g){done(a);return}say(a,'g',g,g.go&&(()=>{g.go();setTimeout(()=>done(a),500)}))}
-const words0=a=>{a.w.classList.add('out');a.h.classList.remove('wk-h');a.h.classList.add('wk-back');$('osRung').classList.remove('wk-wait')};
-const off=a=>{a.free&&setTimeout(a.free,1500);a.s.removeEventListener('click',a.tap);a.s.removeEventListener('mousemove',a.mv);a.s.style.cursor='';removeEventListener('scroll',a.scr,{capture:true})};
+ if(A!==a)return;if(r.land)r.land();$('osRung')&&$('osRung').classList.remove('wk-wait');setTimeout(()=>still(a),RM?600:2600);tip(a)}
 const down=a=>{a.pic.style.opacity='';a.pic.style.transition=a.rise?'transform 1s cubic-bezier(.4,0,.2,1)':'';a.pic.style.transform='';a.pic.parentNode.classList.remove('wk-host');setTimeout(()=>{if(!A||A.pic!==a.pic)a.pic.style.transition=''},1100)};
-let kept=null;/* Today: the picture stays up, so the ball stays in view until you leave */
-function done(a){if(A!==a)return;A=null;if(a.id==='onestep'&&a.on&&a.rise)kept=a;else down(a);S[a.id]=1;if(!a.on)S.at=Date.now();save();a.ro.disconnect();off(a);a.w.classList.add('out');a.o.classList.add('end');a.h.classList.remove('wk-h');a.h.classList.add('wk-back');a.ft&&a.ft.classList.remove('wk-h');$('osRung')&&$('osRung').classList.remove('wk-wait');
- setTimeout(()=>{a.w.remove();a.o.remove();a.h.classList.remove('wk-back')},900)}
+let kept=null;/* One step: the picture stays up, so the ball stays in view until you leave */
+/* the picture is the page's own again */
+function still(a,now){if(a.st)return;a.st=1;if(!now&&a.id==='onestep'&&a.rise)kept=a;else down(a);a.ro.disconnect();a.free&&setTimeout(a.free,1500);a.o.classList.add('end');$('osRung')&&$('osRung').classList.remove('wk-wait');setTimeout(()=>a.o.remove(),now?0:900)}
+/* ---------- Ember comes to the page's real button and says what it does ---------- */
+function tip(a){const r=R[a.id],b=[...a.s.querySelectorAll(r.on)].find(e=>e.offsetWidth);if(!b)return end(a);
+ const show=()=>{if(A!==a||a.n)return;if(!clear()){a.w=setTimeout(show,400);return}a.io.disconnect();S[a.id]=1;save();
+  const h=a.h=b.closest('.ch')||a.s;if(getComputedStyle(h).position==='static')h.style.position='relative';const g=a.g=document.createElement('div'),n=a.n=document.createElement('div');g.className='wkR';n.className='wkN';n.setAttribute('role','status');n.textContent=r.say;h.append(g,n);a.b=b;put2(a);a.ro2=new ResizeObserver(()=>put2(a));a.ro2.observe(b);a.ro2.observe(a.s);
+  const E=window.happyEmber;E&&E.express&&!E.busy&&setTimeout(()=>E.express('happy',2),RM?0:600);
+  a.io=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting)end(a)});a.io.observe(b)};
+ const small=innerWidth<900&&!r.up,see=small?.98:r.see||.4;
+ if(small){/* a few points short of room for her words: the page moves up by just that, but never under a finger that already scrolls */const doc=document.documentElement.classList.contains('phn-doc'),el=doc?window:a.s,at=doc?scrollY:a.s.scrollTop,d=Math.ceil(b.getBoundingClientRect().bottom+NEED-lowest());if(d>0&&d<=150&&at<4)el.scrollBy({top:d+2,behavior:RM?'auto':'smooth'})}
+ a.io=new IntersectionObserver(e=>{if(e[e.length-1].intersectionRatio>=see)show()},{threshold:[.4,.6,.85,.98],rootMargin:small?`0px 0px ${lowest()-NEED-innerHeight}px 0px`:'0px'});a.io.observe(b)}
+const NEED=100,lowest=()=>innerHeight-(innerWidth>=900?24:document.documentElement.classList.contains('phn-doc')?12:130);
+/* under the button; when there is no room there, next to it on a laptop, else above it. Ember stands at its right end */
+function put2(a){const b=a.b.getBoundingClientRect(),h=a.h.getBoundingClientRect(),lap=innerWidth>=900,ox=h.left+a.h.clientLeft-a.h.scrollLeft,oy=h.top+a.h.clientTop-(a.h===a.s&&document.documentElement.classList.contains('phn-doc')?0:a.h.scrollTop)/* on iPhone the page itself scrolls and scrollTop only repeats that */,p=5,rs=getComputedStyle(a.b).borderTopLeftRadius,rd=rs.endsWith('%')?1e3:parseFloat(rs)||14,W=innerWidth,H=innerHeight,n=a.n.style,g=a.g.style;
+ g.left=b.left-p-ox+'px';g.top=b.top-p-oy+'px';g.width=b.width+2*p+(R[a.id].pr||0)+'px';g.height=b.height+2*p+'px';g.borderRadius=Math.min(rd,b.height/2)+p+'px';
+ n.maxWidth=Math.min(lap?300:260,W-100)+'px';const w=a.n.offsetWidth,t=a.n.offsetHeight,low=lowest();
+ let x=Math.min(Math.max(b.left,16),W-w-64),y=b.bottom+14;if(y+t>low&&(lap?!R[a.id].see:R[a.id].up)){if(lap&&b.right+82+w<W){x=b.right+18;y=Math.min(b.top+b.height*.35,low-t)}else y=b.top-t-14}
+ n.left=x-ox+'px';n.top=y-oy+'px'}
+/* the seat she takes meanwhile, asked for by the EMB block on every frame */
+window.happyTip=()=>{if(!A||!A.n||A.n.classList.contains('out'))return null;const b=A.n.getBoundingClientRect(),r=innerWidth>=900?19:16;if(b.bottom<60||b.top>innerHeight-10)return null;return{x:b.right+r*1.75,y:b.bottom-r*.95,r,k:'tip'}};
+function end(a){if(A!==a)return;A=null;clearTimeout(a.w);a.io&&a.io.disconnect();a.ro2&&a.ro2.disconnect();a.tap&&document.removeEventListener('click',a.tap,true);for(const e of[a.n,a.g])if(e){e.classList.add('out');setTimeout(()=>e.remove(),240)}if(!a.st)setTimeout(()=>still(a),a.on?900:0)}
 /* ---------- what is on the screen now? ---------- */
 let was='';
 function look(){const d=$('fvs'),H=window.happyHome;if((d&&d.open)||(H&&H.isOpen))return;const id=[...document.querySelectorAll('section[role=tabpanel]')].filter(s=>!s.hidden).map(s=>s.id)[0]||'';
  if(id&&!PL[id]){PL[id]=1;if(!demo)put('happy.places',PL)}
- if(A&&A.id!==id&&A.on)done(A);
  if(kept&&id!=='onestep'){down(kept);kept=null}
- if(id!==was){if(was&&direct)direct='';was=id}
- if(A&&A.id!==id){/* left while asleep: it stays asleep for next time */const a=A;A=null;a.ro.disconnect();off(a);a.w.remove();a.o.remove();down(a);a.h.classList.remove('wk-h');$('osRung')&&$('osRung').classList.remove('wk-wait')}
+ if(id!==was){if(was===direct)direct='';was=id}
+ if(A&&A.id!==id){/* left before Ember spoke: it all waits for next time */const a=A;end(a);still(a,1)}
  if(!A&&IDS.includes(id)&&may(id))sleep(id)}
 const mo=new MutationObserver(look);document.querySelectorAll('section[role=tabpanel]').forEach(s=>mo.observe(s,{attributes:true,attributeFilter:['hidden']}));$('ld')&&mo.observe($('ld'),{attributes:true,attributeFilter:['hidden','class']});
 addEventListener('resize',()=>{A&&lay(A)});addEventListener('load',()=>setTimeout(look,60));document.fonts&&document.fonts.ready.then(()=>A&&lay(A));look();
-window.happyWake={ids:IDS,get now(){return A&&A.id},wake:()=>A&&wake(A),look,forget(id){delete S[id];if(A)done(A);was=''},reset(){try{['happy.wake','happy.places'].forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+window.happyWake={ids:IDS,get now(){return A&&A.id},get tip(){return A&&A.n?A.n.textContent:''},look,forget(id){delete S[id];if(A){const a=A;end(a);still(a,1)}was=''},reset(){try{['happy.wake','happy.places'].forEach(k=>localStorage.removeItem(k))}catch(e){}}};
 })();
 </script>
 <!-- WKE END -->
