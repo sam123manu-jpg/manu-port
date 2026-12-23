@@ -51,7 +51,7 @@ const SB='https://wjkqnuhoptscpxlwirwf.supabase.co',KEY='sb_publishable_8Esayfhj
 const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const msg=(h,p,a)=>{V.innerHTML=`<h1>${h}</h1><p class="lead">${p}</p>${a||''}`};
 /* do not count the phone Manu tests with */
-function mine(){const off=!!ls('happy.cnt.off');$('me').hidden=false;$('meT').textContent=off?'Not counted. Your own visits do not change the numbers.':'Counted like any other. Switch it off if you use it to test Happy.';$('meB').textContent=off?'Count this one again':'Do not count this one'}
+function mine(){const off=!!ls('happy.cnt.off');$('me').hidden=false;if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'){$('meT').textContent='Not counted. This browser asks websites not to track you, and Happy listens to that.';$('meB').hidden=true;return}$('meT').textContent=off?'Not counted. Your own visits do not change the numbers.':'Counted like any other. Switch it off if you use it to test Happy.';$('meB').textContent=off?'Count this one again':'Do not count this one'}
 $('meB').onclick=()=>{try{ls('happy.cnt.off')?localStorage.removeItem('happy.cnt.off'):localStorage.setItem('happy.cnt.off','1')}catch(e){}mine()};
 const day=(d=0)=>{const x=new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Madrid'})+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-d);return x.toISOString().slice(0,10)};
 const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
