@@ -29,6 +29,8 @@ for(const k of ['localStorage','sessionStorage'])try{window[k].length}catch(e){
  try{Object.defineProperty(window,k,{value:s,configurable:true})}catch(x){}}
 </script>
 <script>/* SMO: Ember's menu doors (Kept, postcard) use two of those photos; fetch them once the page is calm, so her menu still opens with its pictures ready */addEventListener('load',()=>setTimeout(()=>{const go=()=>['pup','path'].forEach(k=>{const i=new Image();i.src='img/home/'+k+'.jpg'});window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):go()},4000));</script>
+<!-- STD: many blocks watch the classes of <html>. The browser wakes all of them on every add() and remove(), even when nothing changes, so two blocks that wake each other never stop. A class that is already right is left alone here (23 Dec 2026). -->
+<script>/*STD*/{const L=document.documentElement.classList,P=DOMTokenList.prototype;L.add=(...c)=>{c=c.filter(x=>!L.contains(x));if(c.length)P.add.apply(L,c)};L.remove=(...c)=>{c=c.filter(x=>L.contains(x));if(c.length)P.remove.apply(L,c)};L.add('std-wait');setTimeout(()=>L.remove('std-wait'),3000)}</script><style>html.std-wait body{opacity:0}</style>
 <!-- LVE START: the phone takes people out of Happy all the time: camera, mail, a call, a locked screen. Often it closes the page meanwhile (23 Dec 2026).
      Shared helpers for every block, nothing to see here. Must stand before the script that decides about Home. Source: happy-web/extras/bugs4/ -->
 <script>
@@ -846,7 +848,7 @@ html.hd-slow .top{color:#111312;--fg:#111312;--fg2:rgba(17,19,18,.72);--tsh:none
 </style>
 <style>/* H2: Home shows once, complete (no jump while later parts load) */
 html.mem-wait body{opacity:0}@media(prefers-reduced-motion:no-preference){html.mem-in body{animation:memIn .24s ease-out}}@keyframes memIn{from{opacity:0}}/*MEM*/
-html.ld-wait #ld .ld-in>*:not(.ld-bar):not(.ld-q){visibility:hidden;opacity:0}
+html.ld-wait #ld .ld-in>*:not(.ld-bar):not(.ld-q),html.ld-wait header.top>*:not(.logo),html.ld-wait body>:is(#sndMp,.snd-mp,.fl-btn,#fndB,#embCv,#embHit){visibility:hidden!important;opacity:0}/*STD*/
 html.ld-rev #ld .ld-in>*{transition:opacity .4s ease}
 html.ld-open #news{visibility:hidden}
 </style>
@@ -861,7 +863,7 @@ html.ld-open #news{visibility:hidden}
  </div>
 </div>
 <script>/* decide before first paint: show landing on a fresh visit (30+ min away) or #home; direct links skip it */
-(function(){try{var h=location.hash.slice(1),last=+localStorage.getItem('ld-last')||0,fresh=Date.now()-last>18e5;if(h==='home'||(!h&&fresh)){document.getElementById('ld').hidden=false;document.documentElement.classList.add('ld-open','mob-hide-bar','ld-wait');setTimeout(function(){document.documentElement.classList.remove('ld-wait')},3000)}else{/*MEM*/document.documentElement.classList.add('mem-wait');setTimeout(function(){document.documentElement.classList.remove('mem-wait')},3000)}}catch(e){}})();
+document.documentElement.classList.remove('std-wait');(function(){try{var h=location.hash.slice(1),last=+localStorage.getItem('ld-last')||0,fresh=Date.now()-last>18e5;if(h==='home'||(!h&&fresh)){document.getElementById('ld').hidden=false;document.documentElement.classList.add('ld-open','mob-hide-bar','ld-wait');setTimeout(function w(){if(document.readyState==='loading'&&performance.now()<12000){setTimeout(w,500);return}/*STD*/document.documentElement.classList.remove('ld-wait')},3000)}else{/*MEM*/document.documentElement.classList.add('mem-wait');setTimeout(function(){document.documentElement.classList.remove('mem-wait')},3000)}}catch(e){}})();
 </script>
 
 <section id="slow" role="tabpanel" aria-labelledby="t-slow" hidden>
@@ -5489,7 +5491,7 @@ function picTop(){
  if(pics[u]===undefined){pics[u]='';const m=new Image;m.onload=()=>{try{bx.clearRect(0,0,1,1);bx.drawImage(m,m.naturalWidth*.3,0,m.naturalWidth*.4,m.naturalHeight*.02,0,0,1,1);const d=bx.getImageData(0,0,1,1).data;pics[u]=`rgb(${d[0]},${d[1]},${d[2]})`;fq()}catch(e){}};m.src=u}
  return pics[u]}
 let pageBg='',over=null;
-function topBar(t,c){const on=!!t&&mix(t)!==mix(c);if(on&&tp.__t!==t){tp.__t=t;tp.style.backgroundColor=t}tp.classList.toggle('over',!!over);tp.classList.toggle('on',on);tp.hidden=!on||!R.classList.contains('phn-doc')}
+function topBar(t,c){const on=!!t&&mix(t)!==mix(c);if(on&&tp.__t!==t){tp.__t=t;tp.style.backgroundColor=t}tp.classList.toggle('over',!!over);tp.classList.toggle('on',on);{const h=!on||!R.classList.contains('phn-doc');if(tp.hidden!==h)tp.hidden=h}/*STD*/}
 function floor(){
  bq=0;let c;
  const hit=document.elementFromPoint(3,innerHeight-3);over=R.classList.contains('fl-open')?null:cover(hit);
@@ -6902,7 +6904,7 @@ function look(){
 let q=0;const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;look()})};
 /* once more when the scroll has stopped: Fix your feed changes its colour a moment later */
 let t=0;addEventListener('scroll',()=>{ask();clearTimeout(t);t=setTimeout(ask,450)},{passive:true,capture:true});addEventListener('resize',ask);
-new MutationObserver(ask).observe(R,{attributes:true,attributeFilter:['class']});
+new MutationObserver(ask).observe(R,{attributes:true,attributeFilter:['class','style']/*STD*/});
 document.querySelectorAll('[role=tabpanel]').forEach(p=>new MutationObserver(ask).observe(p,{attributes:true,attributeFilter:['hidden','class','style']}));
 look();setTimeout(ask,900)})();
 </script>
@@ -6956,7 +6958,7 @@ html.fl-open #fndB,html.fru-open #fndB,html.rd-on #fndB{display:none}
 .fh-nt{background:#050B20;opacity:0;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;transition:opacity .7s ease}
 .fhr{position:absolute;border:0;padding:0;margin:0;background:none;cursor:pointer;color:#2B1A10;-webkit-tap-highlight-color:transparent;font:700 calc(var(--fs)*1px)/1.06 var(--ft),system-ui,sans-serif;letter-spacing:-.018em;text-align:center}
 .fhr .fhi{position:absolute;z-index:1;left:0;top:0;width:100%;overflow:hidden;background:#0a1230}
-.fhi .fhs{position:absolute;inset:-7%;transform:translate3d(calc(var(--mx,0)*-1px),calc(var(--my,0)*-1px + var(--sy,0px)),0)}
+.fhi .fhs{position:absolute;inset:-7%;transform:translate(calc(var(--mx,0)*-1px),calc(var(--my,0)*-1px + var(--sy,0px)))/*STD*/}
 .fhi .fhp{position:absolute;inset:0;transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .fhp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fhi::before{content:"";position:absolute;z-index:1;inset:0;box-shadow:inset 0 12px 16px -8px rgba(20,6,0,.6),inset 0 0 14px rgba(40,14,0,.28);pointer-events:none}
