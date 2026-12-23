@@ -28,6 +28,55 @@ for(const k of ['localStorage','sessionStorage'])try{window[k].length}catch(e){
   setItem(a,v){if(k==='localStorage'&&keep.test(a))throw new DOMException('Storage is blocked','QuotaExceededError');m.set(String(a),String(v))}};
  try{Object.defineProperty(window,k,{value:s,configurable:true})}catch(x){}}
 </script>
+<!-- OPN START: how Happy opens (23 Dec 2026, Manu: "i see some text coming up and then the page loads"). Until the page is built you see only its colour, the sky of Home at this hour, and after half a second a small sun that rises. No words, nothing half built. Then the whole page clears up out of that colour, once.
+     When: the document is complete, its opening picture and the letters are there, and nothing has moved for a few frames. After 20 seconds in any case. Source: happy-web/extras/opening/, re-apply with splice.py -->
+<style id="opnCss">
+/* never 0: Safari paints nothing at all, not even the colour, while <body> has opacity 0 (WebKit waits for a page that is "visually non-empty") */
+html.opn:root body{opacity:.001!important}html.opn-in body{animation:opnIn .34s ease-out}@keyframes opnIn{from{opacity:0}}
+/* the sun of the logo and its horizon. They stand on the colour, behind the page. Not full width: Safari's bars take the colour of the page */
+html:is(.opn,.opn-in)::before,html:is(.opn,.opn-in)::after{content:"";position:fixed;z-index:-1;left:50%;top:46%;pointer-events:none;opacity:0}
+html:is(.opn,.opn-in)::before{width:60px;height:30px;margin:-30px 0 0 -30px;border-radius:60px 60px 0 0;background:linear-gradient(#FFD27A,#FF8A3D);transform-origin:50% 100%}
+html:is(.opn,.opn-in)::after{width:84px;height:3px;margin:4px 0 0 -42px;border-radius:2px;background:#fff}
+html.opn::before{animation:opnUp 1.5s .6s cubic-bezier(.22,1,.36,1) both,opnBr 2s 2.1s ease-in-out infinite alternate}html.opn::after{animation:opnLn .5s .6s ease both}
+@keyframes opnUp{from{opacity:0;transform:scale(.1)}30%{opacity:1}to{opacity:1;transform:none}}@keyframes opnBr{from{transform:none}to{transform:scale(.88)}}@keyframes opnLn{to{opacity:.9}}
+@media(prefers-reduced-motion:reduce){html.opn-in body{animation:none}html.opn::before,html.opn::after{animation:opnLn .3s .6s ease both}}
+/* these wait until the page stands, they are closed at first: six pictures of the sounds in a book (until a book is open), the letters of Ember's breathing */
+html:not(.rd-on) #rdR :is(.rds-p,.rds-b i){background-image:none!important}html.opn #embBr{display:none!important}
+/* first visit: Ember sleeps under the sky. The meadow, the lanterns and the words come together, once all of them are here */
+#fvs .fv-pic{transition:opacity .7s ease}#fvs.fv-load .fv-pic{opacity:0}#fvs.fv-load :is(#fv-skip,#fv-met){opacity:0;visibility:hidden}#fvs.fv-load :is(#fv-dawn .fv-pic,.fv-lt i,.fv-door){background-image:none!important}
+/* the same three lines as in ACC, which comes late in the file: "Skip" jumped to the side when they arrived */
+#fvs #fv-met{display:none}
+#fvs.acc-met #fv-met{display:block;inset:auto;position:absolute;left:50%;bottom:calc(clamp(14px,3.4vh,34px) + env(safe-area-inset-bottom,0px)*.5);z-index:9;width:214px;height:48px;margin-left:-60px;padding:0;border-radius:24px;background:rgba(6,20,40,.5);font-weight:650;font-size:16px;white-space:nowrap}
+#fvs.acc-met #fv-skip{width:86px;padding:0;margin-left:-111px;font-size:16px}
+</style>
+<script id="opnJs">
+window.happyOpening=(()=>{
+const R=document.documentElement,css=document.createElement('style'),nap=ms=>new Promise(r=>setTimeout(r,ms)),raw=(s,k)=>{try{return s.getItem(k)}catch(e){return null}};let done=false;
+/* the colour each page opens with: the same ones as when you go there (MOT) */
+const PAGE={news:'#1C2036',simple:'#0B3F92',feedfix:'#231F66',movies:'#0A1550',read:'#0E4A3C',onestep:'#D97F22',habits:'#5B3BA6',learn:'#A83461',slow:'#C9553A',sunrise:'#0B0E22',shake:'#C9CDD2'},NIGHT='#0A3D83';
+const sky=()=>{const h=new Date().getHours();return h>=5&&h<9?'#A9B0C8':h>=9&&h<17?'#86B2DA':h>=17&&h<21?'#A583B2':NIGHT};
+const first=()=>{const v=raw(localStorage,'happy.fvs');return R.classList.contains('lan-go')||/"first"/.test(raw(sessionStorage,'happy.lang.go')||'')||location.hash==='#welcome'||!location.hash&&!location.search&&!/done/.test(v||'')&&(!!v||!raw(localStorage,'ld-last'))};
+function tint(to){if(done)return;const h=to||location.hash.slice(1),c=!to&&first()?NIGHT:h==='home'||!h&&Date.now()-(+raw(localStorage,'ld-last')||0)>18e5?sky():PAGE[h]||PAGE.news;
+ css.textContent=`html:is(.opn,.opn-in):root:root,html.opn:root:root body{background:${c}!important}`}
+/* a picture, fetched and unpacked. A missing one never holds anything up */
+const pic=(u,now)=>{const i=new Image();if(now)i.fetchPriority='high';i.src=u;return i.decode?i.decode().catch(()=>{}):Promise.resolve()};
+const all=(p,ms)=>Promise.race([Promise.all(p),nap(ms)]);
+const letters=()=>document.fonts&&document.fonts.load?document.fonts.load('700 20px "Schibsted Grotesk"').catch(()=>{}):0;
+const seen=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0},url=e=>(/url\("?([^")]+)/.exec(getComputedStyle(e).backgroundImage)||[])[1],from=q=>[...document.querySelectorAll(q)].filter(seen).map(url).filter(Boolean).map(pic);
+/* where things lie, read at 15 spots. Movements (transform) and Ember do not count, only the layout */
+const at=e=>{let x=0,y=0,p=e;while(p){x+=p.offsetLeft||0;y+=p.offsetTop||0;p=p.offsetParent}return `${e.id||e.tagName}${x},${y},${e.offsetWidth},${e.offsetHeight}`};
+const lie=()=>{let s='';for(const y of[.04,.2,.4,.62,.9])for(const x of[.2,.5,.8]){const e=document.elementsFromPoint(innerWidth*x,innerHeight*y).find(e=>!e.closest('canvas,svg,#embHit'));if(e)s+=at(e)+'|'}return s};
+const end=()=>{if(done)return;done=true;R.classList.add('opn-in');R.classList.remove('opn');setTimeout(()=>{R.classList.remove('opn-in');css.remove()},400)};
+/* the address is known now: its colour, and its opening picture comes first (Home's is asked for further down) */
+const ready=()=>{tint();const h=location.hash.slice(1);if(/^(simple|movies|read|onestep|habits|learn)$/.test(h)||h==='feedfix'&&innerWidth<900)pic(`img/worlds/${h}-${innerWidth<600?'p':'w'}.webp`,1)};
+R.classList.add('opn');document.head.append(css);tint();setTimeout(end,2e4);
+document.addEventListener('DOMContentLoaded',async()=>{try{await nap(0);
+ await Promise.all([all([letters(),...from('.wld-sky i,.wld-hh i')],2500),all(from('.wld-p'),500)]);
+ const t=performance.now();let last='',same=0;while(performance.now()-t<900&&same<5){await Promise.race([new Promise(requestAnimationFrame),nap(120)]);const s=lie();s===last?same++:(same=0,last=s)}
+ }catch(e){}end()});
+return{ready,tint,pic,all,letters,get on(){return !done}}})();
+</script>
+<!-- OPN END -->
 <!-- LAN START: Happy in more languages (23 Dec 2026, Manu). English stands at /happy/, every other language is its own page (/happy/hi, /happy/es, /happy/pt = Portugal, /happy/br = Brazil, /happy/de), made from this file by happy-web/extras/languages/make.py. This block picks the right page, draws the lanterns, and keeps the choice. A new language is one more line in L. Source: happy-web/extras/languages/lantern/ -->
 <link rel="alternate" hreflang="en" href="https://manupratap.com/happy/"><link rel="alternate" hreflang="hi" href="https://manupratap.com/happy/hi"><link rel="alternate" hreflang="es" href="https://manupratap.com/happy/es"><link rel="alternate" hreflang="pt-PT" href="https://manupratap.com/happy/pt"><link rel="alternate" hreflang="pt-BR" href="https://manupratap.com/happy/br"><link rel="alternate" hreflang="de" href="https://manupratap.com/happy/de"><link rel="alternate" hreflang="x-default" href="https://manupratap.com/happy/">
 <script id="lanJs">
@@ -199,6 +248,7 @@ addEventListener('click',e=>{if(!e.isTrusted)return;d=null;lost=0;const m=mine;m
 return{get,set,del,nap,limit,wake,face,stay,fetch:ask,/* mark: note where you are now (an open camera does not hide the page), unmark: you are back. room: top = goes before the others */mark:leaving,unmark:()=>del(SLOT),room:(n,is,open,top)=>rooms[top?'unshift':'push']({n,is,open}),will:n=>due===n}})();
 </script>
 <!-- LVE END -->
+<script>/*OPN*/happyOpening.ready()</script>
 <!-- SFW START: words that need care, in English, Hindi (also in Latin letters), Spanish, Portuguese (both kinds), German, French and Arabic (23 Dec 2026). People write in their own language on any page, so all lists are always read. Nothing is saved or sent. They never stop anybody: one small question, "Do you want to talk to someone?", that you can ignore (Manu, 23 Dec). Source: happy-web/extras/safe-words/, re-apply with splice.py. New words: add a sentence to tests.js first -->
 <style id="sfwCss">
 .sfw-q{display:block;width:fit-content;min-height:44px;margin:4px auto 0;padding:0 14px;border:0;background:none;color:inherit;font:600 15.5px/1.2 var(--ft),system-ui,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer;animation:sfwIn .7s ease both}
@@ -283,7 +333,7 @@ ask(f,at){let b=null,t=0,h=0;const look=v=>{if(W.hard(v)){if(!b){b=document.crea
 <style>@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <script>/* SMO: start loading the Home picture for this hour right away */
-(function(){try{var h=location.hash.slice(1),f=Date.now()-(+localStorage.getItem('ld-last')||0)>18e5;if(!(h==='home'||(!h&&f)))return;var H=new Date().getHours(),t=H>=5&&H<9?'dawn':H>=9&&H<17?'day':H>=17&&H<21?'dusk':'night',l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/worlds/lake-'+t+(innerWidth>760?'-w':'')+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}catch(e){}})();
+(function(){try{var h=location.hash.slice(1),f=Date.now()-(+localStorage.getItem('ld-last')||0)>18e5;if(!(h==='home'||(!h&&f)))return;var H=/*OPN*/!h&&!localStorage.getItem('ld-last')?0:new Date().getHours(),t=H>=5&&H<9?'dawn':H>=9&&H<17?'day':H>=17&&H<21?'dusk':'night',l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/worlds/lake-'+t+(innerWidth>760?'-w':'')+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}catch(e){}})();
 </script>
 <style>
 :root{color-scheme:dark;--fd:"Schibsted Grotesk";--ft:"Schibsted Grotesk";--dw:700;--ew:400;--tr:-.035em;--ds:100%;--fg:#f6f3ee;--fg2:rgba(246,243,238,.78);--pan:rgba(12,14,22,.42);--inv:#14161d;--tsh:0 2px 24px rgba(0,0,0,.35)}
@@ -777,11 +827,11 @@ function home(){mode='home';LSET('happy.fvs','done');$('lights').classList.add('
 function skip(){if(mode==='home'||mode==='away')return;/*LAN*/if(mode==='lan')LX.set(LX.here);$('lan').innerHTML='';D.classList.remove('lan-on');/*LNK*/if(o.k==='read'){leave('read');return}/*ACC*/D.classList.remove('acc-met');if(sun){sun.t=1}gen++;hearts=[];D.querySelectorAll('.fv-sky').forEach(s=>s.style.transitionDuration='.9s');D.querySelectorAll('.fv-got').forEach(b=>b.style.opacity=0);$('lights').classList.add('fv-off');home()}
 /* leave: to one place, or to the whole Home */
 let gone=false;
-function leave(to){if(gone)return;gone=true;LSET('happy.fvs','done');const H0=window.happyHome;
+function leave(to){if(gone)return;gone=true;LSET('happy.fvs','done');/*OPN*/const go=()=>{const H0=window.happyHome;
  if(to){if(H0&&H0.isOpen)H0.close();if(to==='calm'&&window.firstLight)firstLight.open();else{if(to==='news'&&window.happyFeed)happyFeed.feed.scrollTop=0;if(location.hash!=='#'+to)location.hash=to}}
- else if(H0&&!H0.isOpen)H0.open();
+ else if(H0&&!H0.isOpen)H0.open()};/* Happy is still coming in: its colour and the sun stand there, and it goes on once it is built */if(document.readyState==='loading'){window.happyOpening&&happyOpening.tint(to&&to!=='calm'?to:'home');document.addEventListener('DOMContentLoaded',go)}else go();
  R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{run=false;D.close();D.remove()},RM?0:740)}
-$('skip').onclick=skip;/*LNK*/const skT=t=>{if(o.k==='read'&&!D.classList.contains('acc-met'))$('skip').textContent=t};/*ACC*/if(window.happyKeep&&happyKeep.auth&&!happyKeep.auth.on()||!window.happyKeep&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token')){D.classList.add('acc-met');$('skip').textContent='Skip'}$('met').onclick=()=>{leave('');setTimeout(()=>window.happyAcc&&happyAcc.open('in'),RM?200:900)};
+$('skip').onclick=skip;/*LNK*/const skT=t=>{if(o.k==='read'&&!D.classList.contains('acc-met'))$('skip').textContent=t};/*ACC*/if(window.happyKeep&&happyKeep.auth&&!happyKeep.auth.on()||!window.happyKeep&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token')){D.classList.add('acc-met');$('skip').textContent='Skip'}$('met').onclick=()=>{leave('');/*OPN*/let n=0;const w=()=>window.happyAcc&&!(window.happyOpening&&happyOpening.on)?happyAcc.open('in'):n++<200&&setTimeout(w,150);setTimeout(w,RM?200:900)};
 D.querySelector('.fv-doors').onclick=e=>{const b=e.target.closest('.fv-door');if(b)leave(b.dataset.p)};
 $('all').onclick=()=>{leave('');/*LNK*/if(o.note)setTimeout(()=>{const b=document.querySelector('#fruBox.fru-bn [data-a=open]');b&&b.click()},RM?200:850)};skT('Skip, back to the books');
 $('lights').onclick=e=>{const b=e.target.closest('.fv-lt');if(b)grab(+b.dataset.i)};
@@ -798,7 +848,7 @@ const up=()=>{if(drag&&mode==='hunt')E.tx=null;drag=null};D.addEventListener('po
 D.addEventListener('keydown',e=>{if(mode==='wake'&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){holding=true;e.preventDefault()}if(e.key==='Escape')e.stopPropagation()});
 D.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('resize',()=>{if(!run)return;const s=E.tx===null;size();/*LAN*/if(mode==='lan')lanBox();if(s){E.x=seat.x;E.y=seat.y}if(mode==='home'){const y=H-$('home').offsetHeight-R0*.92-8;E.tx=H<520?W*.9:W*.5;E.ty=Math.min(y,seat.y)}else orbs()});
-size();E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');/*LAN*/R.classList.remove('lan-go');if(LX&&o.lan)lanCame();else if(LX&&!LX.chosen)lamps();else /*LNK*/o.k==='in'?say('You are in.','Wake Ember. She will show you around.'):say('This is Ember.','Tap to wake her.');requestAnimationFrame(loop);
+size();E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');const begin=()=>{/*LAN*/R.classList.remove('lan-go');if(LX&&o.lan)lanCame();else if(LX&&!LX.chosen)lamps();else /*LNK*/o.k==='in'?say('You are in.','Wake Ember. She will show you around.'):say('This is Ember.','Tap to wake her.')};/*OPN*/const O=window.happyOpening,ln=LX&&!LX.chosen;if(!O||LX&&o.lan)begin();else{const m=gen;mode='load';D.classList.add('fv-load');O.all([O.letters(),O.pic(`img/worlds/lake-night${W>800?'-w':''}.webp`),ln&&O.pic('img/welcome/lantern.webp'),ln&&document.fonts&&document.fonts.load('500 18px "Lan Deva"','\u0928').catch(()=>{})],7000).then(()=>{D.classList.remove('fv-load');if(m===gen&&mode==='load'&&!gone){mode='wake';begin()}})}requestAnimationFrame(loop);
 window.happyFirst={go:leave,E,get mode(){return mode}};
 }
 /*LNK START: people who come by a link (invite, book, a shared section) see what they came for first. Then Ember offers the game, once, with Skip.
@@ -3175,7 +3225,7 @@ function loop(now){
  const y=feed.scrollTop,dv=Math.min(1,Math.abs(y-lastY)/40);lastY=y;vel+=(dv-vel)*.08;
  day+=(dayT-day)*.03;gold+=(goldT-gold)*.05;
  mouse[0]+=(mT[0]-mouse[0])*.1;mouse[1]+=(mT[1]-mouse[1])*.1;clr+=(clrT-clr)*.06;
- draw(t);skyRaf=requestAnimationFrame(loop);
+ /*OPN*/if(!(window.happyOpening&&happyOpening.on)||(loop.n=(loop.n||0)+1)<3)draw(t);skyRaf=requestAnimationFrame(loop);
 }
 /*BUG4*//* no 3D picture (an old phone), or the phone took it back while you were away: the same sky as a plain gradient (colours measured from the picture: night, dawn, day), until the picture is back */
 let flatAt=-1;const SKY=[[[26,29,49],[103,101,141],[148,174,236]],[[34,35,55],[247,195,177],[254,251,255]],[[38,39,60],[255,201,171],[255,248,242]],[[33,36,57],[192,129,113],[178,163,163]],[[27,31,53],[60,62,87],[62,81,123]]];
