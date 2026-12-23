@@ -311,15 +311,19 @@ function setMute(m){S.muted=m;$('snd').setAttribute('aria-pressed',String(!m));$
 
 /* ---------------- mic breath (opt-in) ---------------- */
 const MIC={an:null,buf:null,floor:0,cal:0,calN:0,above:0,below:0,ex:false,exT:0,stream:null};
+let micAsk=0;/*BUG3: one question at a time. A tap while the phone still asks means "never mind"*/
 async function micToggle(){
+ if(micAsk){micAsk=0;hint('');return}
  if(S.mic){S.mic=false;MIC.ex=false;if(MIC.stream)MIC.stream.getTracks().forEach(t=>t.stop());MIC.stream=null;$('mic').setAttribute('aria-pressed','false');hint('');return}
  audioInit();
+ const my=micAsk=performance.now();
  try{
   const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  if(micAsk!==my){st.getTracks().forEach(t=>t.stop());return}micAsk=0;
   MIC.stream=st;const src=AU.ac.createMediaStreamSource(st);MIC.an=AU.ac.createAnalyser();MIC.an.fftSize=1024;MIC.an.smoothingTimeConstant=.3;src.connect(MIC.an);
   MIC.buf=new Uint8Array(MIC.an.frequencyBinCount);MIC.cal=1.2;MIC.calN=0;MIC.floor=0;S.mic=true;$('mic').setAttribute('aria-pressed','true');
   hint('Stay quiet for a second…');
- }catch(e){hint('No mic. Hold and let go works too.');setTimeout(()=>hint(''),3500)}
+ }catch(e){if(S.mic||micAsk&&micAsk!==my)return;micAsk=0;hint('No mic. Hold and let go works too.');setTimeout(()=>hint(''),3500)}
 }
 function micUpdate(dt){
  if(!S.mic||!MIC.an)return;
@@ -427,7 +431,7 @@ function choose(list,cb,layout){
   box.appendChild(b)});
  requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('on')));
 }
-function ownGo(){const v=$('ownIn').value.trim();if(!v)return;$('own').classList.remove('on');$('ownIn').blur();$('ownIn').value='';$('ownGo').disabled=true;$('words').innerHTML='';pickWord(v.slice(0,18))}
+function ownGo(){const v=$('ownIn').value.trim();if(!v)return;$('own').classList.remove('on');$('ownIn').blur();$('ownIn').value='';$('ownGo').disabled=true;$('words').innerHTML='';pickWord(v.slice(0,24))/*BUG3*/}
 function ownBack(){$('own').classList.remove('on');$('ownIn').blur();$('ownIn').value='';$('ownGo').disabled=true;$('words').classList.remove('pick')}
 $('ownIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')ownGo();if(e.key==='Escape')ownBack()});
 $('ownIn').addEventListener('input',()=>{$('ownGo').disabled=!$('ownIn').value.trim()});
@@ -589,7 +593,7 @@ function skip(){
 
 /* ---------------- FIVE: just breathe with Ember for 5 minutes, on the sunrise lake ----------------
    32 breaths of 9.5 s (4 in, 4 out, a short rest). A bell for each turn, so the eyes can stay closed. One light per minute, no numbers. */
-const FIVE={on:false,done:false,lamps:false,t:0,m:0,p:-1,len:300},WORRY=(QS0=>(QS0.get('worry')||'').trim().slice(0,18))(new URLSearchParams(location.search));
+const FIVE={on:false,done:false,lamps:false,t:0,m:0,p:-1,len:300},WORRY=(QS0=>(QS0.get('worry')||'').trim().slice(0,24)/*BUG3*/)(new URLSearchParams(location.search));
 const FLINE=['','One minute, just for you.','If your mind wanders, come back to the bell.','Let your shoulders drop.','Soft and slow. Nothing else to do.'];
 let wakeL=null;function keepAwake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{FIVE.on?wakeL=l:l.release()}).catch(()=>{});else if(wakeL){wakeL.release().catch(()=>{});wakeL=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FIVE.on)keepAwake(true)});
@@ -1818,7 +1822,9 @@ function init(){try{const x=/[?&]classic/.test(location.search);gl=x?null:bg.get
  {const a=[];let s=500;const rn=()=>hash(s++*1.913);CL.forEach(c=>{for(let i=0;i<c[2];i++){const r=Math.sqrt(rn())*c[3],q=rn()*6.283,cat=rn()<.16;a.push(c[0]+Math.cos(q)*r,0,c[1]+Math.sin(q)*r*.8,lerp(c[4],c[5],rn())*(cat?1.05:1),rn()*6.283,cat?rn()*.10:.08+rn()*.42,rn()*6.3,cat?-1:.011+rn()*.011)}});setInst(M.reed,a)}
  M.et=tex(EC.width,EC.height,gl.RGBA8);M.mk=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,M.mk);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p[0],p[1]));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));M.blk=tex(1,1,gl.RGBA8);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
  RT.rip=target(384,384,{f:gl.RGBA8});gl.depthFunc(gl.LEQUAL);
- bg.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
+ /*BUG3*//* short of memory, a phone can take the 3D picture away and give it back later. Go on in the simple drawing and build the lake again when it comes back (it used to load the page again) */
+ if(!bg.kept){bg.kept=true;bg.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;document.body.classList.remove('r3');document.body.classList.add('nogl')});
+  bg.addEventListener('webglcontextrestored',()=>{for(const k in M)delete M[k];for(const k in RT)delete RT[k];LBL.clear();todo.splice(0,todo.length,...Object.keys(MAKE));mk1=null;mkOf=null;W3=H3=0;if(init()){document.body.classList.remove('nogl');document.body.classList.add('r3');resize();ovl=1/* wipe the simple drawing off the top layer */}})}
  gl.vertexAttrib4f(3,0,0,0,0);gl.vertexAttrib4f(4,1,0,0,1); // things that stand still: no move, full size
  ok=true;return true}catch(e){console.warn('3D off:',e.message||e);ok=false;gl=null;const n=bg.cloneNode();bg.replaceWith(n);window.__r3err=String(e.message||e);return false}}
 return{init,resize,frame,pace,project,get ok(){return ok},get ember(){return emW},get r(){return emR},get M(){return M},get Q(){return Q},get foc(){return FOC},get todo(){return todo.length},get LC(){return LC}}
@@ -1874,8 +1880,9 @@ function frame(nw){
 }
 if(R3.init())document.body.classList.add('r3');else{bg=$('bg');initGL()}size();addEventListener('resize',size);
 sol.si=0;sol.wx=0;sol.y=WL+.012+R0;S.cam=.06;S.camT=.06;
-hint('Tap to begin. Sound on.');$('today').textContent='Today at the lake: '+DAYS[DAY].n;
-setTimeout(()=>hint('Tap to begin. Sound on.'),50);
+const HI=()=>hint(S.muted?'Tap to begin.':'Tap to begin. Sound on.');/*BUG3*/
+HI();$('today').textContent='Today at the lake: '+DAYS[DAY].n;
+setTimeout(HI,50);
 (document.fonts&&document.fonts.load?document.fonts.load('600 20px "Schibsted Grotesk"'):Promise.resolve()).finally(()=>{});
 requestAnimationFrame(frame);
 // test hook
