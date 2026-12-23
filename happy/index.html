@@ -6895,14 +6895,13 @@ function drawLink(s,on){const A=s.querySelector('#fruLk');A.innerHTML=`<div clas
 function pick(k,s){const er=s.querySelector('#fruEr');er.textContent='';
  if(k==='link'){drawLink(s,true);return}
  if(k==='voice'){record(s);return}
- stopRec();const inp=document.createElement('input');inp.type='file';inp.accept=k==='photo'?'image/*':'video/*';
+ stopRec();
  const put=async(a,w)=>{await stopRec();att=a;kind=w;drawAtt(s)};
- inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;
+ /*PHO*/happyPick(k==='photo'?'image/*':'video/*',async f=>{if(!f)return;
   if(k==='photo'){try{await put({blob:await shrink(f),ext:'jpg',type:'image/jpeg'},'photo')}catch(e){er.textContent='Could not read this photo.'}}
   else{if(f.size>25*1048576){er.textContent='Video is too big. Keep it under 30 seconds.';return}
    const d=await dur(f);if(d>31){er.textContent='Keep the video under 30 seconds.';return}
-   await put({blob:f,ext:f.type.includes('quicktime')?'mov':f.type.includes('webm')?'webm':'mp4',type:f.type||'video/mp4',d},'video')}};
- inp.click()}
+   await put({blob:f,ext:f.type.includes('quicktime')?'mov':f.type.includes('webm')?'webm':'mp4',type:f.type||'video/mp4',d},'video')}})}
 function dur(f){return new Promise(ok=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>ok(v.duration||0);v.onerror=()=>ok(0);v.src=URL.createObjectURL(f);setTimeout(()=>ok(0),4000)})}
 async function shrink(f){const bmp=await createImageBitmap(f).catch(async()=>{const i=new Image();i.src=URL.createObjectURL(f);await i.decode();return i});
  const W=bmp.width,H=bmp.height,k=Math.min(1,1200/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
@@ -7685,6 +7684,7 @@ window.happyReader={open,close,get book(){return META}};
 /* what you are about to keep */
 .jar-at{position:relative;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 12px}
 .jar-at .jar-pr{width:112px;margin:0;transform:rotate(-3deg)}
+.jar-wait i{animation:jarWait 1.1s ease-in-out infinite alternate}@keyframes jarWait{to{opacity:.45}}@media(prefers-reduced-motion:reduce){.jar-wait i{animation:none}}
 .jar-at .jar-x2{position:absolute;right:-14px;top:-14px;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
 .jar-at .jar-x2::before{content:"\00d7";width:28px;height:28px;border-radius:50%;background:#2A2170;color:#fff;display:grid;place-items:center;font:600 19px/1 var(--ft),system-ui,sans-serif}
 .jar-rec{display:flex;align-items:center;gap:14px;min-height:60px;padding:0 20px 0 8px;border-radius:999px;background:#2A2170;color:#fff;font:650 15px/1.2 var(--ft),system-ui,sans-serif}
@@ -7818,16 +7818,37 @@ $('jarG').onclick=()=>{const x=pick();const g=$('jarG'),lw=window.jarLift?jarLif
 
 /* ---------- keep one: words, a photo or your voice, and the day it happened ---------- */
 let att=null,rec=null,recT=0,askI=0,busy=false;
+/*PHO*//* one photo/film picker for all of Happy. It stays IN the page: iOS throws a loose one away while the camera is open, and then the photo never arrives. cb(file) or cb(null) */
+let pickN=0;window.happyPick=(accept,cb)=>{const o=$('happyFile');if(o)o.remove();const id=++pickN,i=document.createElement('input');i.type='file';i.id='happyFile';i.accept=accept;i.tabIndex=-1;i.setAttribute('aria-hidden','true');i.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+ let done=false;const look=()=>setTimeout(()=>{if(i.files&&i.files[0])end(i.files[0])},700);
+ function end(f){if(done)return;done=true;removeEventListener('focus',look);removeEventListener('pageshow',look);document.removeEventListener('visibilitychange',look);i.remove();if(id===pickN)cb(f||null)}
+ i.addEventListener('click',e=>e.stopPropagation());i.addEventListener('change',()=>end(i.files&&i.files[0]));i.addEventListener('cancel',()=>end(null));
+ addEventListener('focus',look);addEventListener('pageshow',look);document.addEventListener('visibilitychange',look);document.body.appendChild(i);i.click()};
+/* a photo or voice you did not tap Keep on yet waits here, also when the phone closes Happy */
+const DR='happy.jar.draft',CAM='happy.jar.cam';let dq=Promise.resolve();
+const dNote=()=>{if(att)LS.set(DR,{kind:att.kind,t:$('jarIn').value,d:$('jarWd').value})};
+function dKeep(a){dq=dq.then(()=>a?store.put('draft',a.blob).then(()=>{if(att===a)dNote()}):(localStorage.removeItem(DR),store.del('draft'))).catch(()=>{})}
+async function dBack(){await dq;const d=LS.get(DR,null);if(!d||att||rec)return;const b=await store.get('draft').catch(()=>null);if(!b){LS.set(DR,null);return}if(att||rec||sh.hidden)return;
+ setAtt({kind:d.kind==='voice'?'voice':'photo',blob:b,url:URL.createObjectURL(b)});if(!$('jarIn').value&&d.t){$('jarIn').value=d.t;grow()}if(d.d&&!$('jarWd').value){$('jarWd').value=d.d;paintWhen()}}
 const say=t=>{$('jarMsg').textContent=t||''};
 const grow=()=>{const i=$('jarIn');i.style.height='auto';i.style.height=Math.min(140,i.scrollHeight)+'px'};
-$('jarIn').placeholder=ASK[0];$('jarIn').oninput=grow;
+$('jarIn').placeholder=ASK[0];$('jarIn').oninput=()=>{grow();dNote()};
 const dayS=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function paintWhen(){const v=$('jarWd').value;const d=new Date(v+'T12:00');$('jarWt').textContent=!v||v===dayS(new Date())?'Today':d.getFullYear()===new Date().getFullYear()?fmt(d.getTime()):d.toLocaleDateString('en-GB',{month:'short',year:'numeric'})}
-$('jarWd').onchange=paintWhen;$('jarWd').onclick=e=>{try{e.target.showPicker&&e.target.showPicker()}catch(x){}};
-function setAtt(a){if(att&&att.url&&(!a||a.url!==att.url))URL.revokeObjectURL(att.url);att=a;const A=$('jarAt');A.hidden=!a;if(!a){A.innerHTML='';return}
+$('jarWd').onchange=()=>{paintWhen();dNote()};$('jarWd').onclick=e=>{try{e.target.showPicker&&e.target.showPicker()}catch(x){}};
+function setAtt(a){if(att&&att.url&&(!a||a.url!==att.url))URL.revokeObjectURL(att.url);if(a||att)dKeep(a);att=a;const A=$('jarAt');A.hidden=!a;if(!a){A.innerHTML='';return}
  A.innerHTML=(a.kind==='photo'?`<span class="jar-pr"><i style="background-image:url('${a.url}')"></i></span>`:`<audio controls src="${a.url}"></audio>`)+`<button type="button" class="jar-x2" aria-label="Remove ${a.kind==='photo'?'the photo':'the voice note'}"></button>`;A.querySelector('.jar-x2').onclick=()=>setAtt(null)}
-async function shrink(f){const u=URL.createObjectURL(f),im=new Image();try{im.src=u;await im.decode();const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('img')),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
-$('jarPh').onclick=()=>{stopRec(true);const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;say('');try{const b=await shrink(f);stopRec(true);/*BUG3*/setAtt({kind:'photo',blob:b,url:URL.createObjectURL(b)})}catch(e){say('That photo did not open. Try another one.')}};i.click()};
+async function shrink(f){try{return await shrink1(f)}catch(e){try{const m=await createImageBitmap(f),k=Math.min(1,1200/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(e),'image/jpeg',.82))}catch(x){throw e}}}
+async function shrink1(f){const u=URL.createObjectURL(f),im=new Image();try{im.src=u;await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(Error('img'))});await(im.decode?im.decode().catch(()=>{}):0);const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('img')),'image/jpeg',.82))}finally{URL.revokeObjectURL(u)}}
+$('jarPh').onclick=()=>{stopRec(true);say('');
+ /* if the phone closes Happy while the camera is open, this brings you back to the jar with your words */
+ const clr=()=>{try{localStorage.removeItem(CAM)}catch(e){}removeEventListener('pointerdown',clr,true)};
+ try{localStorage.setItem(CAM,JSON.stringify({at:Date.now(),t:$('jarIn').value,d:$('jarWd').value}))}catch(e){}
+ happyPick('image/*',async f=>{clr();if(!f)return;const A=$('jarAt');if(!att){A.hidden=false;A.innerHTML='<span class="jar-pr jar-wait" role="img" aria-label="Getting your photo"><i></i></span>'}
+  try{const b=await shrink(f);stopRec(true);setAtt({kind:'photo',blob:b,url:URL.createObjectURL(b)});if(!D.classList.contains('jar-open'))keepIn()}
+  catch(e){if(!att)setAtt(null);say('That photo did not open. Try another one.')}});
+ setTimeout(()=>addEventListener('pointerdown',clr,true),0)};
+try{const c=JSON.parse(localStorage.getItem(CAM)||'null');localStorage.removeItem(CAM);if(c&&Date.now()-c.at<9e5)setTimeout(()=>{if(!sh.hidden||D.classList.contains('rd-on'))return;open();if(c.t&&!$('jarIn').value){$('jarIn').value=c.t;grow()}if(c.d){$('jarWd').value=c.d;paintWhen()}if(!att)say('Your phone closed Happy while the camera was open. Please take the photo once more.')},900)}catch(e){}
 let recId=0;
 function stopRec(drop){recId++;if(!rec)return;rec.drop=!!drop;const r=rec;rec=null;clearInterval(recT);try{r.m.state!=='inactive'&&r.m.stop()}catch(e){}}
 $('jarVo').onclick=async()=>{if(rec){stopRec();return}say('');if(!navigator.mediaDevices||!window.MediaRecorder){say('Voice does not work in this browser. Words and photos do.');return}
@@ -7836,7 +7857,7 @@ $('jarVo').onclick=async()=>{if(rec){stopRec();return}say('');if(!navigator.medi
  const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));const m=new MediaRecorder(st,Object.assign({audioBitsPerSecond:48000},mt?{mimeType:mt}:{})),R={m},parts=[];
  let ac=null,an=null;try{ac=new(window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=64;ac.createMediaStreamSource(st).connect(an)}catch(e){}
  m.ondataavailable=e=>e.data.size&&parts.push(e.data);
- m.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(ac)ac.close();clearInterval(recT);if(rec===R)rec=null;if(R.drop||!parts.length){setAtt(null);return}const type=(m.mimeType||'audio/mp4').split(';')[0],b=new Blob(parts,{type});setAtt({kind:'voice',blob:b,url:URL.createObjectURL(b)})};
+ m.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(ac)ac.close();clearInterval(recT);if(rec===R)rec=null;if(R.drop||!parts.length){if(!att)setAtt(null);return}const type=(m.mimeType||'audio/mp4').split(';')[0],b=new Blob(parts,{type});setAtt({kind:'voice',blob:b,url:URL.createObjectURL(b)})};
  setAtt(null);rec=R;const A=$('jarAt');A.hidden=false;A.innerHTML=`<div class="jar-rec"><button type="button" aria-label="Stop recording"></button><i aria-hidden="true">${'<u></u>'.repeat(9)}</i><span>0:00</span></div>`;A.querySelector('button').onclick=()=>stopRec();
  const t0=Date.now(),bars=[...A.querySelectorAll('u')],d=new Uint8Array(32);m.start();
  recT=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);A.querySelector('span').textContent='0:'+String(s).padStart(2,'0');if(an){an.getByteFrequencyData(d);bars.forEach((b,i)=>b.style.transform=`scaleY(${Math.max(.15,d[1+i*2]/255)})`)}if(s>=59)stopRec()},100)};
@@ -7863,13 +7884,14 @@ function allOff(fromPop){const A=$('jarAll');if(A.hidden)return;A.hidden=true;hi
 $('jarAllB').onclick=allOn;$('jarAlX').onclick=()=>allOff();
 
 let pushed=false;
-function open(){J=load();draw(false);say('');$('jarWd').min='1900-01-01';$('jarWd').max=dayS(new Date());/*BUG3*/sh.hidden=false;void sh.offsetWidth;sh.classList.add('jar-on');D.classList.add('jar-open');
+function open(){stay=false;J=load();draw(false);say('');dBack();$('jarWd').min='1900-01-01';$('jarWd').max=dayS(new Date());/*BUG3*/sh.hidden=false;void sh.offsetWidth;sh.classList.add('jar-on');D.classList.add('jar-open');
  if(!pushed){history.pushState({hx:'jar'},'',location.href);pushed=true}setTimeout(()=>$('jarX').focus({preventScroll:true}),300)}
-function close(fromPop){if(sh.hidden)return;hideCard();stopRec(true);sh.classList.remove('jar-on');D.classList.remove('jar-open');setTimeout(()=>{if(!sh.classList.contains('jar-on')){sh.hidden=true;$('jarAll').hidden=true}},450);
+let stay=false;
+function close(fromPop){if(sh.hidden)return;hideCard();stopRec(true);if(att&&!busy&&!stay)keepIn();sh.classList.remove('jar-on');D.classList.remove('jar-open');setTimeout(()=>{if(!sh.classList.contains('jar-on')){sh.hidden=true;$('jarAll').hidden=true}},450);
  dispatchEvent(new Event('happy:jar-close'));
  if(pushed){pushed=false;if(!fromPop&&history.state&&history.state.hx==='jar')history.state.all?history.go(-2):history.back()}}
 addEventListener('popstate',()=>{const s=history.state;if(!pushed)return;if(!(s&&s.hx==='jar')){pushed=false;close(true)}else if(!s.all)allOff(true)});
-$('jarX').onclick=()=>close();
+$('jarX').onclick=async()=>{if(att&&!busy&&!stay){await keepIn();if(att){stay=true;return}await new Promise(ok=>setTimeout(ok,RM?0:650))}close()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden){e.preventDefault();$('jarCard').classList.contains('jar-on')?hideCard():!$('jarAll').hidden?allOff():close()}});
 /* show(id) opens that very note; without an id, any one */
 function show(id){open();const x=typeof id==='string'&&J.find(y=>y.id===id)||pick();setTimeout(()=>card(x,false),RM?0:500)}
@@ -7897,7 +7919,7 @@ setTimeout(homeRow,900);setTimeout(homeRow,2500);addEventListener('happy:jar',pa
 /* the account changed the list (sign-in, another device, sign-out) */
 function reload(){J=load();paintRow();if(!sh.hidden){draw();if(!$('jarAll').hidden)J.length?all():allOff()}}
 
-window.happyJar={add,show,open,close,list:()=>load(),reload,store,has:o=>load().some(x=>x.origin&&x.origin===o),forget(){for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}return store.clear().catch(()=>{})}};
+window.happyJar={add,show,open,close,list:()=>load(),reload,store,has:o=>load().some(x=>x.origin&&x.origin===o),forget(){if(att)setAtt(null);LS.set(DR,null);for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}return store.clear().catch(()=>{})}};
 })();
 </script>
 <!-- JAR END -->
