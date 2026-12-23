@@ -851,9 +851,9 @@ html.ld-open #news{visibility:hidden}
    <p class="lb-real" id="lbReal" aria-live="polite"></p>
   </section>
   <section class="lb-s lb-slips" aria-labelledby="lbSlipH">
-   <h2 id="lbSlipH">Permission slips.</h2>
+   <h2 id="lbSlipH">It's OK to slow down.</h2>
    <div class="lb-stack" id="lbStack" aria-live="polite"></div>
-   <div class="lb-sbar"><button type="button" class="lb-next" id="lbNext">Next slip <span aria-hidden="true">&rarr;</span></button><button type="button" class="lb-send" id="lbSend">Send to a friend</button></div>
+   <div class="lb-sbar"><button type="button" class="lb-next" id="lbNext">Next one <span aria-hidden="true">&rarr;</span></button><button type="button" class="lb-send" id="lbSend">Send to a friend</button></div>
   </section>
   <section class="lb-s lb-routes" aria-labelledby="lbRouteH">
    <div class="lb-rhead"><h2 id="lbRouteH">Scenic routes.</h2><p class="lb-sub">Real people took the long way. Someone started at every age.</p></div>
@@ -1742,7 +1742,7 @@ details.more{background:var(--sf);padding:0 14px}details.more summary{cursor:poi
    </div>
    <div class="deal" id="wDeal" aria-live="polite"></div>
    <div class="dact">
-    <button type="button" class="sq wgo" id="wDealB">Deal 3 new</button>
+    <button type="button" class="sq wgo" id="wDealB">Show 3 new</button>
     <button type="button" class="sq mute" id="wPick">Pick one for me</button>
     <span class="wmsg" id="wMsg"></span>
    </div>
@@ -2387,7 +2387,7 @@ const lab=s=>`<span class="lab up">${esc(s)}</span>`;
 const odo=n=>{let d=0;return `<div class="big" role="img" aria-label="${n.toLocaleString('en-US')}">${[...n.toLocaleString('en-US')].map(c=>/\d/.test(c)?`<span class="od" aria-hidden="true"><span class="st" style="--v:${c};--d:${d++}">${[...'0123456789'].map(x=>`<span>${x}</span>`).join('')}</span></span>`:`<span aria-hidden="true">${c}</span>`).join('')}</div>`};
 const moodRow=(w,q)=>`<div class="mood up" style="--d:2"><span>${q}</span><div class="scale" role="group" aria-label="${q}">${MOODS.map((l,k)=>`<button type="button" data-mood="${w}" data-v="${k+1}" aria-pressed="false">${l}</button>`).join('')}</div></div>`;
 const sendIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>';
-const send=d=>`<span class="kep-pair"><button class="send up" style="--d:${d}" type="button" data-send>${sendIco}Send to a friend</button><button class="keep up" style="--d:${d}" type="button" data-keep aria-pressed="false" aria-label="Keep this"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></button></span>`;
+const send=d=>`<span class="kep-pair"><button class="send up" style="--d:${d}" type="button" data-send>${sendIco}Send to a friend</button><button class="keep up" style="--d:${d}" type="button" data-keep aria-pressed="false" aria-label="Save this"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg></button></span>`;
 const photo=k=>{const x=PHOTO[k];if(!x)return '';const f=encodeURIComponent(x[0].replace(/ /g,'_'));return `<figure class="ph"><img alt="" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=900"><figcaption><a href="https://commons.wikimedia.org/wiki/File:${f}" target="_blank" rel="noopener">Photo for illustration: ${esc(x[1])} · ${esc(x[2])}</a></figcaption></figure>`};
 const read=u=>`<a class="btn up" style="--d:3" href="${esc(u)}" target="_blank" rel="noopener">Read the story ${arrow}</a>`;
 
@@ -6106,9 +6106,9 @@ function keep(it,btn){if(!it||!it.slug)return;fresh();/*BUG3*/
  if(!save()&&!user){items.shift();mem=false;paint();note('Couldn\u2019t save that on this phone.',{bad:1},3500);return}/*BUG3*/
  push(it);
  ping();if(btn){btn.classList.remove('kep-bump');void btn.offsetWidth;btn.classList.add('kep-bump')}
- if(!rd(SEEN,0)){wr(SEEN,1);note('Kept',{open:1},3000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+ if(!rd(SEEN,0)){wr(SEEN,1);note('Saved',{open:1},3000);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 }
-var undoT=0,undoIt=null,undoEl=document.createElement('div');undoEl.className='kep-undo';undoEl.setAttribute('role','status');undoEl.innerHTML='<span></span><button type="button" class="kep-op">Open Kept</button><button type="button" class="kep-ud">Undo</button>';document.body.appendChild(undoEl);
+var undoT=0,undoIt=null,undoEl=document.createElement('div');undoEl.className='kep-undo';undoEl.setAttribute('role','status');undoEl.innerHTML='<span></span><button type="button" class="kep-op">Open Saved</button><button type="button" class="kep-ud">Undo</button>';document.body.appendChild(undoEl);
 var noteTx=undoEl.querySelector('span'),opB=undoEl.querySelector('.kep-op'),udB=undoEl.querySelector('.kep-ud');
 function note(txt,o,ms){noteTx.textContent=txt;opB.hidden=!o.open;udB.hidden=!o.undo;undoEl.classList.toggle('kep-bad',!!o.bad);/*BUG3*/undoEl.classList.add('on');noteAt=Date.now();clearTimeout(undoT);undoT=setTimeout(function(){undoEl.classList.remove('on');undoIt=null},ms)}
 opB.addEventListener('click',function(){undoEl.classList.remove('on');open()});
@@ -6124,13 +6124,13 @@ function cardInfo(btn){var r=btn.closest('.r');if(!r||!window.happySlugOf)return
  var im=r.querySelector('.vis img,.stage img,.ph img,img');var src=im&&im.currentSrc||im&&im.src||'';
  if(!/^https:\/\/(upload\.wikimedia\.org|i\.ytimg\.com)\//.test(src))src='s/img/'+f.slug+'.jpg';
  return{slug:f.slug,kind:f.kind,title:f.title,img:src}}
-function paintHearts(){if(!feed||!window.happySlugOf)return;var bs=feed.querySelectorAll('[data-keep]');for(var i=0;i<bs.length;i++){var r=bs[i].closest('.r'),f=r&&window.happySlugOf(+r.dataset.i);var on=!!(f&&has(f.slug));bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on);bs[i].setAttribute('aria-label',on?'Kept. Tap to remove':'Keep this')}}
+function paintHearts(){if(!feed||!window.happySlugOf)return;var bs=feed.querySelectorAll('[data-keep]');for(var i=0;i<bs.length;i++){var r=bs[i].closest('.r'),f=r&&window.happySlugOf(+r.dataset.i);var on=!!(f&&has(f.slug));bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on);bs[i].setAttribute('aria-label',on?'Saved. Tap to remove':'Save this')}}
 window.happyKeep={tap:function(btn){keep(cardInfo(btn),btn)},has:has,open:open,client:loadSb,show:function(slug){renderList();var a=document.querySelector('#kepList .kep-it[data-slug="'+String(slug).replace(/["\\]/g,'')+'"] a');if(a)a.click();else open()}};
 if(feed){var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(paintHearts,30)});mo.observe(feed,{childList:true});paintHearts()}
 
 /* ---------- Kept in tab bar / header ---------- */
 var nav=document.querySelector('nav.tabs'),tabEl=null;
-if(nav&&!document.getElementById('t-kept')){tabEl=document.createElement('button');tabEl.type='button';tabEl.id='t-kept';tabEl.setAttribute('aria-haspopup','dialog');tabEl.setAttribute('aria-label','Kept');tabEl.innerHTML='<span class="lg">Kept</span><span class="sm">Kept</span>';nav.appendChild(tabEl);
+if(nav&&!document.getElementById('t-kept')){tabEl=document.createElement('button');tabEl.type='button';tabEl.id='t-kept';tabEl.setAttribute('aria-haspopup','dialog');tabEl.setAttribute('aria-label','Saved');tabEl.innerHTML='<span class="lg">Saved</span><span class="sm">Saved</span>';nav.appendChild(tabEl);
  tabEl.addEventListener('click',function(e){e.stopPropagation();open()})}
 function ping(){if(!tabEl)return;tabEl.classList.remove('kep-ping');void tabEl.offsetWidth;tabEl.classList.add('kep-ping')}
 
@@ -6140,14 +6140,14 @@ var grid=document.getElementById('ldGrid');if(grid&&grid.parentNode)grid.parentN
 rowEl.addEventListener('click',open);
 function paintRow(){var n=items.length,st='';
  if(!n)st='<i class="h">'+HEART+'</i>';else for(var i=0;i<Math.min(3,n);i++)st+='<i style="background-image:'+esc(cssUrl(safeImg(items[i].img)))+wordCss(safeImg(items[i].img),items[i].kind)+'"></i>';
- rowEl.innerHTML='<span class="st">'+st+'</span><span class="tx"><b>Kept</b><span class="sub">'+(n?(n===1?'1 thing that made you smile':n+' things that made you smile'):'Tap the heart on any card to keep it here.')+'</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
- rowEl.setAttribute('aria-label','Kept: '+(n||'nothing yet'))}
+ rowEl.innerHTML='<span class="st">'+st+'</span><span class="tx"><b>Saved</b><span class="sub">'+(n?(n===1?'1 thing that made you smile':n+' things that made you smile'):'Tap the heart on any card to save it here.')+'</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+ rowEl.setAttribute('aria-label','Saved: '+(n||'nothing yet'))}
 paintRow();
 try{var qk=new URLSearchParams(location.search);if(qk.get('kept')){qk.delete('kept');history.replaceState(history.state,'',location.pathname+(qk.toString()?'?'+qk:'')+location.hash);setTimeout(function(){open()},400)}}catch(e){}
 
 /* ---------- Sheet ---------- */
 var sh=document.createElement('div');sh.className='kep-sh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-labelledby','kepH');
-sh.innerHTML='<div class="dim"></div><div class="kep-pan"><div class="grab" aria-hidden="true"></div><div class="kep-hd"><div><h2 id="kepH">Kept</h2><p id="kepSub"></p></div><button type="button" class="kep-x" aria-label="Close">\u00d7</button></div><div class="kep-acc" id="kepAcc"></div><div id="kepList"></div></div>';
+sh.innerHTML='<div class="dim"></div><div class="kep-pan"><div class="grab" aria-hidden="true"></div><div class="kep-hd"><div><h2 id="kepH">Saved</h2><p id="kepSub"></p></div><button type="button" class="kep-x" aria-label="Close">\u00d7</button></div><div class="kep-acc" id="kepAcc"></div><div id="kepList"></div></div>';
 document.body.appendChild(sh);
 var lastFocus=null;
 var kepH=false;
@@ -6161,7 +6161,7 @@ sh.querySelector('.kep-pan').addEventListener('touchend',function(e){if(y0!=null
 function wk(t){return Date.now()-t<7*864e5}
 function wordCss(u,k){return /^s\/img\//.test(u)?';background-size:100% auto;background-color:'+({joke:'#FE9EBA',smart:'#BFE2FE'}[k]||'#FFE169'):''}
 function itemHtml(it){var img=safeImg(it.img)||('s/img/'+it.slug+'.jpg');
- return '<div class="kep-it" data-slug="'+esc(it.slug)+'"><a href="s/'+encodeURIComponent(it.slug)+'/?kept=1"><span class="th" style="background-image:'+esc(cssUrl(img))+wordCss(img,it.kind)+'"></span><span class="tx"><small>'+esc(KIND[it.kind]||'Kept')+'</small><b>'+esc(it.title)+'</b></span></a><button type="button" class="keep on" aria-pressed="true" aria-label="Remove from Kept">'+HEART+'</button></div>'}
+ return '<div class="kep-it" data-slug="'+esc(it.slug)+'"><a href="s/'+encodeURIComponent(it.slug)+'/?kept=1"><span class="th" style="background-image:'+esc(cssUrl(img))+wordCss(img,it.kind)+'"></span><span class="tx"><small>'+esc(KIND[it.kind]||'Saved')+'</small><b>'+esc(it.title)+'</b></span></a><button type="button" class="keep on" aria-pressed="true" aria-label="Remove from Saved">'+HEART+'</button></div>'}
 function renderList(){var L=document.getElementById('kepList'),n=items.length;
  document.getElementById('kepSub').textContent=n?(n===1?'1 thing that made you smile.':n+' things that made you smile.'):'';
  if(!n){L.innerHTML='<p class="kep-empty">Tap the heart on anything worth coming back to. It\u2019ll wait here.</p>';return}
@@ -6180,11 +6180,11 @@ function maskEmail(m){m=String(m||'');var p=m.split('@');return p.length<2?m:(p[
 var noNet=false;
 function paintAcc(){var A=document.getElementById('kepAcc');if(!A)return;
  /*BUG3*//* signed in, but the account did not answer (yet) */
- if(!user&&localStorage.getItem(TOK)){A.innerHTML='<div class="ln"><span>'+(noNet?'No connection right now. What you keep goes to your account later.':'Synced on every device as <b>'+esc(happyKeep.auth.mail())+'</b>')+'</span></div><p class="kep-msg" id="kepMsg"></p>';return}
+ if(!user&&localStorage.getItem(TOK)){A.innerHTML='<div class="ln"><span>'+(noNet?'No connection right now. What you save goes to your account later.':'Synced on every device as <b>'+esc(happyKeep.auth.mail())+'</b>')+'</span></div><p class="kep-msg" id="kepMsg"></p>';return}
  if(user){var pk=window.PublicKeyCredential&&!rd(PKF,0);
   A.innerHTML='<div class="ln"><span>Synced on every device as <b>'+esc(maskEmail(user.email))+'</b></span><button type="button" class="kep-lk" data-a="out">Sign out</button></div>'+(pk?'<div class="kep-pk"><span>'+(isApple?'Sign in next time with Face ID.':'Sign in next time with a passkey.')+'</span><button type="button" class="kep-sec" data-a="pk">Turn on</button></div>':'')+(pwOpen?'<form id="kepPw" novalidate><input type="email" name="email" autocomplete="username" value="'+esc(user.email||'')+'" hidden><label>New password<input type="password" name="password" autocomplete="new-password" minlength="6" required></label><div class="row2"><button class="kep-pri" type="submit">Save password</button><button type="button" class="kep-lk" data-a="pwx">Cancel</button></div></form>':'<div class="ln kep-pwl"><span></span><button type="button" class="kep-lk" data-a="pw">Change password</button></div>')+'<p class="kep-msg" id="kepMsg"></p>';return}
  if(!formOpen){var sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  A.innerHTML='<div class="ln"><span>'+(items.length&&isApple&&!/Chrome\/|Firefox\//.test(navigator.userAgent)&&!sa?'Only on this phone. Safari may clear it after a week away.':'Kept on this phone only.')+'</span><button type="button" class="kep-lk" data-a="form">Keep on all your devices</button></div>';return}
+  A.innerHTML='<div class="ln"><span>'+(items.length&&isApple&&!/Chrome\/|Firefox\//.test(navigator.userAgent)&&!sa?'Only on this phone. Safari may clear it after a week away.':'Saved on this phone only.')+'</span><button type="button" class="kep-lk" data-a="form">Save on all your devices</button></div>';return}
  if(mode==='fp'){A.innerHTML='<form id="kepF" novalidate data-fp="1"><p class="kep-fp">'+(EMAIL_RESET?'Type your email. We\u2019ll send a link to set a new password.':'No problem.')+'</p>'+(EMAIL_RESET?'<label>Email<input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>':'')+'<p class="kep-msg" id="kepMsg"></p><div class="row2">'+(EMAIL_RESET?'<button class="kep-pri" type="submit">Send reset link</button>':'')+'<button type="button" class="kep-lk" data-a="back">Back to sign in</button></div>'+(window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before? Sign in with it, then change your password.</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'<p class="kep-fp kep-fp2">'+(EMAIL_RESET?'No email after a minute? Check your spam folder.':'Ask Manu to reset it for you.')+'</p></form>';return}
  var neu=mode==='up';
  A.innerHTML='<form id="kepF" novalidate><label>Email<input type="email" name="email" autocomplete="username webauthn" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>Password<input type="password" name="password" autocomplete="'+(neu?'new-password':'current-password')+'" minlength="6" required></label><p class="kep-msg" id="kepMsg"></p><div class="row2"><button class="kep-pri" type="submit">'+(neu?'Create account':'Sign in')+'</button><button type="button" class="kep-lk" data-a="mode">'+(neu?'Have an account? Sign in':'New here? Create account')+'</button></div>'+(!neu?'<button type="button" class="kep-lk kep-fgt" data-a="forgot">Forgot password?</button>':'')+(!neu&&window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(isApple?'Face ID':'a passkey')+' before?</span><button type="button" class="kep-sec" data-a="pkin">'+(isApple?'Use Face ID':'Use a passkey')+'</button></div>':'')+'</form>'}
@@ -6572,7 +6572,7 @@ const P=[
  ['read','Read','read','','rest','Books and short stories','book books story stories novel bedtime chapter sleep',page('read')],
  ['ton','Tonight','fnd-r-ton','','rest','One pick for this evening','tonight evening pick film choose',()=>$('tntCard')?home(()=>{const t=$('tntCard');t.scrollIntoView({block:'center'});t.click()})():page('movies')()],
  ['card','Sunday postcard','fnd-r-card','','rest','This week\u2019s postcard','postcard sunday card week manu',()=>happyPostcard.open()],
- ['kept','Kept','fnd-r-kept','','mine','Everything you liked','saved hearts liked likes favourites favorites kept',()=>happyKeep.open()],
+ ['kept','Saved','fnd-r-kept','','mine','Everything you liked','saved hearts liked likes favourites favorites kept',()=>happyKeep.open()],
  ['jar','Smile jar','fnd-r-jar','','mine','Your happy memories','memory memories jar smile photo diary journal gratitude moment',()=>happyJar.open()],
  ['cir','Your circle','fnd-r-cir','','mine','Notes from your people','circle people friends family notes from us messages share private',circle],
  ['fut','Note to future you','fnd-r-fut','','mine','Write now, open it later','future letter later myself time capsule note sealed',()=>happyFuture.compose()],
@@ -7121,7 +7121,7 @@ let unseen=0,sealedN=0,smiles=[];
 /* ---------- Letterbox on Home (v3) ---------- */
 const ENVS=(w,lab)=>`<span class="fru-env fru-es" style="--fru-w:${w}px" aria-hidden="true"><i class="fru-fl"></i><i class="fru-wx">${ICO.seal}</i>${lab?`<span>${esc(lab)}</span>`:''}</span>`;
 function after(fn){let done=false;const go=()=>{if(done)return;done=true;removeEventListener('popstate',h);fn()};const h=()=>setTimeout(go,40);addEventListener('popstate',h);setTimeout(go,650)}
-const INTRO=`<p class="fru-lab">Notes that open later</p><h3>For future you, or for someone you like</h3><p class="fru-bs">Seal one for a date, or for a day that feels heavy.</p>`;
+const INTRO=`<p class="fru-lab">Notes that open later</p><h3>For future you, or for someone you like</h3><p class="fru-bs">Pick a date, or a day that feels heavy. It opens then.</p>`;
 function paintRow(){$('fruRow')?.remove();const doors=$('ldDoors');if(!doors)return;let b=$('fruBox');
  if(!b){b=document.createElement('div');b.id='fruBox';b.addEventListener('click',boxClick)}{const gr=$('ldGrid')||doors;if(b.parentNode!==gr.parentNode||!(gr.compareDocumentPosition(b)&4))gr.after(b)}
  /*BUG3*/if(!me&&known()){b.hidden=false;b.className='fru-box fru-bq';b.innerHTML=`<button type="button" class="fru-bmain" data-a="home">${ENVS(40)}<span class="fru-btx"><b>From your people</b>${lost?'<span class="fru-bs">No connection right now</span>':''}</span></button>`;return}
@@ -7129,24 +7129,24 @@ function paintRow(){$('fruRow')?.remove();const doors=$('ldDoors');if(!doors)ret
   b.innerHTML=ENVS(132,'For later')+INTRO+`<div class="fru-ba"><button type="button" class="fru-pill" data-a="future">Write one</button><button type="button" class="fru-lnk" data-a="hide">Hide</button></div>`;return}
  b.hidden=false;const seen=LS.get('seen',[]),fresh=notes.filter(n=>!seen.includes(n.id)&&Date.now()-new Date(n.u)<7*864e5/*BUG3*/);
  if(fresh.length){const names=[...new Set(fresh.map(n=>nameOf(n.author_id)))],ph=fresh.find(n=>n.kind==='photo'&&n.media_path);b.className='fru-box fru-bn';
-  b.innerHTML=`<button type="button" class="fru-bmain" data-a="open"><span class="fru-bth${ph?'':' fru-bth-e'}" aria-hidden="true">${ph?'<i></i>':ICO.env}</span><span class="fru-btx"><span class="fru-lab">From your people</span><b>${fresh.length>1?fresh.length+' notes from '+esc(names.slice(0,2).join(' and ')):'A note from '+esc(names[0])}</b><span class="fru-bs">${esc(when(fresh[0].t))}${sealedN?' · and '+sealedN+' sealed':''}</span></span><span class="fru-bgo" aria-hidden="true">\u2192</span></button>`;
+  b.innerHTML=`<button type="button" class="fru-bmain" data-a="open"><span class="fru-bth${ph?'':' fru-bth-e'}" aria-hidden="true">${ph?'<i></i>':ICO.env}</span><span class="fru-btx"><span class="fru-lab">From your people</span><b>${fresh.length>1?fresh.length+' notes from '+esc(names.slice(0,2).join(' and ')):'A note from '+esc(names[0])}</b><span class="fru-bs">${esc(when(fresh[0].t))}${sealedN?' · and '+sealedN+' not open yet':''}</span></span><span class="fru-bgo" aria-hidden="true">\u2192</span></button>`;
   if(ph)msrc(ph).then(u=>{const i=b.querySelector('.fru-bth i');if(i&&u)i.style.backgroundImage='url("'+u.replace(/["\\\n\r]/g,encodeURIComponent)+'")'}).catch(()=>{});return}
- b.className='fru-box fru-bq cir-box';b.innerHTML=`<div class="cir-h"><b>Your circle</b><button type="button" data-a="write">Write a note</button></div>${happyFaces()}`;return;const extra=smiles.length?smiles.slice(0,2).join(' and ')+' smiled':sealedN?sealedN+' sealed':'';
+ b.className='fru-box fru-bq cir-box';b.innerHTML=`<div class="cir-h"><b>Your circle</b><button type="button" data-a="write">Write a note</button></div>${happyFaces()}`;return;const extra=smiles.length?smiles.slice(0,2).join(' and ')+' smiled':sealedN?sealedN+' not open yet':'';
  b.innerHTML=`<button type="button" class="fru-bmain" data-a="home">${ENVS(40)}<span class="fru-btx"><b>From your people</b>${extra?`<span class="fru-bs">${esc(extra)}</span>`:''}</span></button><button type="button" class="fru-lnk" data-a="write">Write one</button>`}
 function boxClick(e){const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
  if(k==='open')openLayer(true);else if(k==='write')openCompose();else if(k==='home')openArchive();else if(k==='start')openJoin('up',true);else if(k==='future'){if(window.happyFuture)happyFuture.compose()}
- else if(k==='hide'){LS.set('hide',1);paintRow();toast('Find it any time in Kept.')}}
+ else if(k==='hide'){LS.set('hide',1);paintRow();toast('Find it any time in Saved.')}}
 /* ---------- From us tab (next to Kept): every note ---------- */
 let arcAll=[],arcSent=[],arcRs=[],arcView='in',arcWho='';
 async function fetchAll(){const r=await sb.from('moments').select('id,author_id,recipient_id,body,kind,media_path,link_url,lock_kind,open_at,created_at,occasion').neq('author_id',user.id).order('created_at',{ascending:false}).limit(120);if(r.error)throw r.error;/*BUG3*/
  arcAll=(r.data||[]).map(n=>({...n,t:n.lock_kind==='date'?n.open_at:n.created_at})).sort((a,b)=>new Date(b.t)-new Date(a.t));
  const m=await sb.from('moments').select('id,recipient_id,body,kind,media_path,link_url,lock_kind,open_at,created_at,occasion').eq('author_id',user.id).order('created_at',{ascending:false}).limit(120);if(m.error)throw m.error;arcSent=m.data||[];
  const ids=arcSent.map(x=>x.id);arcRs=[];if(ids.length){const rs=await sb.from('moment_reactions').select('moment_id,user_id').in('moment_id',ids);arcRs=rs.data||[]}}
-function segKept(){const h=$('kepH');if(!h)return;const pan=h.closest('.kep-pan');if(!pan||pan.querySelector('.fru-seg'))return;const g=document.createElement('div');g.className='fru-seg fru-seg-k';g.setAttribute('role','tablist');g.setAttribute('aria-label','Kept or From us');
+function segKept(){const h=$('kepH');if(!h)return;const pan=h.closest('.kep-pan');if(!pan||pan.querySelector('.fru-seg'))return;const g=document.createElement('div');g.className='fru-seg fru-seg-k';g.setAttribute('role','tablist');g.setAttribute('aria-label','Saved or Your circle');
  g.innerHTML='<button type="button" role="tab" aria-selected="true">Saved</button><button type="button" role="tab" aria-selected="false" data-tab="us">Your circle</button>';(pan.querySelector('.kep-hd')||pan.firstChild).before(g);
  g.querySelector('[data-tab=us]').addEventListener('click',()=>{const x=pan.querySelector('.kep-x');x&&x.click();after(()=>openArchive())})}
 async function openArchive(view){arcView=view||'in';arcWho='';
- const s=sheet('fruArc',`<div class="fru-seg" role="tablist" aria-label="Kept or From us"><button type="button" role="tab" aria-selected="false" data-tab="kept">Saved</button><button type="button" role="tab" aria-selected="true">Your circle</button></div><button class="kep-x fru-arcx" type="button" aria-label="Close">\u00d7</button><div id="fruArcB"><p class="fru-bs" style="padding:24px 0">Opening your notes\u2026</p></div>`);
+ const s=sheet('fruArc',`<div class="fru-seg" role="tablist" aria-label="Saved or Your circle"><button type="button" role="tab" aria-selected="false" data-tab="kept">Saved</button><button type="button" role="tab" aria-selected="true">Your circle</button></div><button class="kep-x fru-arcx" type="button" aria-label="Close">\u00d7</button><div id="fruArcB"><p class="fru-bs" style="padding:24px 0">Opening your notes\u2026</p></div>`);
  s.querySelector('[data-tab=kept]').addEventListener('click',()=>{closeSheet(s);after(()=>window.happyKeep&&window.happyKeep.open&&window.happyKeep.open())});
  /*BUG3*/let bad=false;if(!me&&isIn())try{await who();paintRow()}catch(e){}
  if(me)try{await fetchAll()}catch(e){if(!arcAll.length)arcAll=notes.slice();bad=!arcAll.length&&!arcSent.length}paintArc(s,bad||!me&&lost)}
@@ -7163,7 +7163,7 @@ function paintArc(s,bad){const B=s.querySelector('#fruArcB');if(!B)return;B.clas
  if(!me){B.innerHTML=`<div class="fru-bi" style="position:relative">${ENVS(132,'Opens on your birthday')}${INTRO}<div class="fru-ba"><button type="button" class="fru-pill" data-a="start">Start a circle</button></div></div><p class="fru-bs" style="margin:16px 2px">Got an invite link from a friend? Open it from their message to join.</p>${LS.get('hide',0)?'<button type="button" class="fru-lnk" data-a="unhide">Show it on Home again</button>':''}`;
   B.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='start'){closeSheet(s);after(()=>openJoin('up',true))}else{LS.set('hide',0);paintRow();paintArc(s)}};return}
  const out=arcView==='out',list=out?arcSent:arcAll.filter(n=>!arcWho||n.author_id===arcWho),who=[...new Set(arcAll.map(n=>n.author_id))];
- const aside=!out&&sealed.length?`<aside><p class="fru-lab">Sealed</p><div class="fru-arc-sl">${sealed.map(x=>{const low=x.lock_kind!=='date';/*BUG3*/
+ const aside=!out&&sealed.length?`<aside><p class="fru-lab">Not open yet</p><div class="fru-arc-sl">${sealed.map(x=>{const low=x.lock_kind!=='date';/*BUG3*/
   return `<div class="fru-arc-e"><div class="fru-env fru-es"><i class="fru-fl"></i><i class="fru-wx">${ICO.seal}</i><span>${esc(x.occasion||'From '+x.author_name)}</span></div><b>${esc(x.author_name)} · ${low?'on a low day':inTxt(x.open_at)}</b></div>`}).join('')}</div></aside>`:'';
  B.className=aside?'fru-has-a':'';
  B.innerHTML=aside+`<div><div class="fru-arc-bar">${out?`<button type="button" class="fru-lnk" data-view="in">\u2039 Received</button><p class="fru-lab" style="color:#8a847a">Sent by you</p>`:`<div class="fru-arc-cir">${happyFaces(members.filter(m=>m.user_id!==user.id).map(m=>m.user_id),arcWho)}</div><button type="button" class="fru-lnk" data-view="out">Sent \u203a</button>`}</div>
@@ -7193,7 +7193,7 @@ function showOcc(g){LS.set('occ',[...LS.get('occ',[]),...g.map(n=>n.id)].slice(-
  setTimeout(()=>hb.focus({preventScroll:true}),400)}
 /* ---------- low day: a quiet offer in the Feed ---------- */
 function offer(list,host){/*BUG3*/if(window.happyEmber&&happyEmber.bringEnd)happyEmber.bringEnd();document.querySelector('.fru-offer')?.remove();const names=[...new Set(list.map(n=>nameOf(n.author_id)))];const c=document.createElement('div');c.className='fru-offer';c.setAttribute('role','group');c.setAttribute('aria-label','A note for a low day');
- c.innerHTML=`<div class="fru-of1">${ENVS(74)}<p>${esc(names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0])} tucked something away for a day like this</p></div><div class="fru-of2"><button type="button" class="fru-go" data-o="open">Open it</button><button type="button" class="fru-sw2" data-o="no">Not now</button></div>`;
+ c.innerHTML=`<div class="fru-of1">${ENVS(74)}<p>${esc(names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0])} left you a note for a day like this</p></div><div class="fru-of2"><button type="button" class="fru-go" data-o="open">Open it</button><button type="button" class="fru-sw2" data-o="no">Not now</button></div>`;
  c.classList.add("fru-fix");document.body.appendChild(c);
  c.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(!o)return;c.classList.remove('on');setTimeout(()=>c.remove(),450);if(o.dataset.o==='open')openLayer(true,'',{list,opened:1});else paintRow()});
  requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')))}
@@ -7315,7 +7315,7 @@ async function send(s,force){const er=s.querySelector('#fruEr'),go=s.querySelect
    const up=await sb.storage.from(BUCKET).upload(path,att.blob,{contentType:att.type,upsert:false});if(up.error&&!/exists|duplicate/i.test(up.error.message||''))throw up.error}
   const row={id:sid.id,circle_id:circle.id,body,kind:att?kind:'text',media_path:path,link_url:link||null,recipient_id:to,lock_kind:lk,open_at:lk==='date'?new Date(dv+'T08:00:00').toISOString():null};const oc=(s.querySelector('#fruOcIn')?.value||'').trim().slice(0,40);if(lk==='date'&&oc)row.occasion=oc;
   const r=await sb.from('moments').insert(row);if(r.error&&r.error.code!=='23505'){/*BUG3*/if(path&&r.status>=400&&r.status<500)sb.storage.from(BUCKET).remove([path]).catch(()=>{});throw r.error}
-  /*BUG3*/sending=false;noteOff();s.dataset.sent=1;closeSheet(s);toast(lk==='none'?'Left for '+(to?nameOf(to):'your people')+'. It will be waiting on their Home.':lk==='date'?'Sealed until '+new Date(dv+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'.':'Sealed for a day they feel low.');
+  /*BUG3*/sending=false;noteOff();s.dataset.sent=1;closeSheet(s);toast(lk==='none'?'Left for '+(to?nameOf(to):'your people')+'. It will be waiting on their Home.':lk==='date'?'Sent. It opens on '+new Date(dv+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'.':'Sent. It opens on a day they feel low.');
  }catch(e){/*BUG3*/sending=false;if(!s.classList.contains('on'))toast('Could not send. Your note waits here for you.');er.textContent='Could not send. Check the connection and try again.';go.disabled=false;go.textContent='Leave note'}}
 /* ---------- Notes layer: first thing on the Feed ---------- */
 let ly=null,notes=[],sealed=[];
@@ -7352,7 +7352,7 @@ async function layer(onlyNew,intro,opt){opt=opt||{};if(!opt.list&&!notes.length&
   return `<div class="fru-sl${was?' fru-was':''}"><div class="fru-wrap"><article class="fru-note" style="--r:${rot[i%4]}">${mhtml(n,src)}${n.body?`<p>${esc(n.body)}</p>`:''}${n.link_url&&/^https:\/\//.test(n.link_url)?`<a class="l" href="${esc(n.link_url)}" target="_blank" rel="noopener noreferrer">Open the link \u2197</a>`:''}<div class="fru-by"><span class="fru-av g${gIx(n.author_id)}">${esc(nm.slice(0,1).toUpperCase())}</span>${esc(nm)} · ${esc(when(n.t))}${n.lock_kind==='low'?' · for a day like today':''}</div></article>${was?ENV(nm,1):''}</div>
   <button type="button" class="fru-sun" data-smile="${esc(n.id)}" aria-pressed="${sm}"><i>${ICO.sun}</i><span>${sm?'Smiled':'Made me smile'}</span></button></div>`});
  const sc=(opt.list?[]:sealed).map(x=>{const low=x.lock_kind!=='date',d=low?0:inDays(x.open_at);/*BUG3*/
-  return `<div class="fru-sl fru-ssl"><div class="fru-seal"><div class="fru-stx"><span>${x.occasion?esc(x.occasion)+' · ':''}${esc(x.author_name)} sealed this for you</span><b class="${low?'fru-lw':''}">${low?'For a low day':d<1?'Today':d===1?'Tomorrow':d+' days'}</b><span>${low?'Opens on a day you feel low':'Opens '+esc(new Date(x.open_at).toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</span></div><div class="fru-envs"><div class="fru-env fru-bk"></div>${ENV(x.author_name)}</div></div></div>`});
+  return `<div class="fru-sl fru-ssl"><div class="fru-seal"><div class="fru-stx"><span>${x.occasion?esc(x.occasion)+' · ':''}${esc(x.author_name)} wrote this for you</span><b class="${low?'fru-lw':''}">${low?'For a low day':d<1?'Today':d===1?'Tomorrow':d+' days'}</b><span>${low?'Opens on a day you feel low':'Opens '+esc(new Date(x.open_at).toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</span></div><div class="fru-envs"><div class="fru-env fru-bk"></div>${ENV(x.author_name)}</div></div></div>`});
  const all=[...cards,...sc],bgs=[...ns.map(x=>x.n.kind==='photo'&&x.src?x.src:''),...(opt.list?[]:sealed).map(()=>'night')];
  ly.innerHTML=`<div class="fru-bgs">${bgs.map(b=>`<i class="${b==='night'?'fru-nt':b?'':'fru-w'}"></i>`).join('')}</div>${all.length>1?`<div class="fru-bars">${all.map(()=>'<i></i>').join('')}</div>`:''}<div class="hd"><p>From your people</p><button type="button" class="fru-close" aria-label="Close">✕</button></div>${intro?`<p class="fru-new">${esc(intro)}</p>`:''}<div class="fru-trk">${all.join('')}</div>${all.length>1?'<button type="button" class="fru-nav fru-prev" aria-label="Previous note">\u2190</button><button type="button" class="fru-nav fru-next" aria-label="Next note">\u2192</button>':''}<div class="ft">${all.length>1?'<span class="fru-swp">Swipe for the next note&nbsp;·&nbsp;</span>':''}<button type="button" class="fru-close">${$('news')&&!$('news').hidden?'On to the good news \u2193':'Close'}</button></div>`;
  ly.querySelectorAll('.fru-bgs i').forEach((el,k)=>{const b=bgs[k];if(b&&b!=='night')el.style.backgroundImage='url("'+b.replace(/["\\\n\r]/g,encodeURIComponent)+'")'});
@@ -7734,7 +7734,7 @@ html.rd-on .bk-open{visibility:hidden}
  <div class="rd-bar rd-top">
   <button type="button" id="rdBack">&larr; Shelf</button>
   <span class="rd-t" id="rdBt"></span>
-  <span><button type="button" id="rdChB">Chapters</button><button type="button" id="rdRibB">Ribbon</button></span>
+  <span><button type="button" id="rdChB">Chapters</button><button type="button" id="rdRibB">Bookmark</button></span>
  </div>
  <div class="rd-chs" id="rdChs"></div>
  <div class="rd-bar rd-bot">
@@ -7746,7 +7746,7 @@ html.rd-on .bk-open{visibility:hidden}
   </span>
   <button type="button" id="rdBedB">Bedtime</button>
  </div>
- <div class="rd-write" id="rdWrite"><textarea id="rdWt" maxlength="280" placeholder="A line you liked, or how it made you feel"></textarea><div><button type="button" id="rdWx">Not now</button><button type="button" class="rd-keep" id="rdWk">Keep it</button></div></div>
+ <div class="rd-write" id="rdWrite"><textarea id="rdWt" maxlength="280" placeholder="A line you liked, or how it made you feel"></textarea><div><button type="button" id="rdWx">Not now</button><button type="button" class="rd-keep" id="rdWk">Save it</button></div></div>
  <div class="rd-toast" id="rdToast"></div>
 </div>
 <script id="rdJs">
@@ -7772,7 +7772,7 @@ function chHtml(i){const c=BOOK.ch[i],one=BOOK.ch.length===1;
  const gend=GIFT&&GIFT.k===META.k&&GIFT.c===i&&i<BOOK.ch.length-1?`<div class="rd-gend"><span>\u2042</span><p>That was this week\u2019s gift.</p><p>Turn the page to keep reading. Your place is saved.</p></div>`:'';
  return `<div class="rd-ch" data-c="${i}">${head}${c.h.replace(/class="pl"/g,'class="rd-pl"').replace(/class="sp"/g,'class="rd-sp"')}${gend}</div>`}
 function endHtml(){const L1=firstLine(0),L2=lastLine();
- return `<div class="rd-end"><div class="rd-the">The end</div><p class="rd-q">Keep a line from it? It goes in your Smile jar.</p>`+
+ return `<div class="rd-end"><div class="rd-the">The end</div><p class="rd-q">Save a line from it? It goes in your Smile jar.</p>`+
  (L1?`<button type="button" class="rd-ln" data-l="${esc(L1)}"><small>The first line</small>${esc(L1)}</button>`:'')+
  (L2&&L2!==L1?`<button type="button" class="rd-ln" data-l="${esc(L2)}"><small>The last line</small>${esc(L2)}</button>`:'')+
  `<button type="button" class="rd-own">Write my own line</button></div>`}
@@ -7923,7 +7923,7 @@ $('rdChB').onclick=()=>{const c=$('rdChs'),on=!c.classList.contains('rd-v');c.cl
  if(on){const cc=curCh();c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.c===cc));const a=c.querySelector('[aria-current="true"]');a&&a.scrollIntoView({block:'center'})}};
 $('rdChs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;if(!rewin(c,{c,i:0}))goAnchor({c,i:0});save();ctl(false)};
 $('rdRibB').onclick=()=>{if(!META)return;const M=LS.get('happy.rd.marks',{}),k=mkey(),a=M[META.k]||[];const i=a.indexOf(k);i>=0?a.splice(i,1):a.push(k);M[META.k]=a;LS.set('happy.rd.marks',M);
- $('rdRib').classList.toggle('rd-v',i<0);toast(i<0?'Ribbon placed':'Ribbon lifted')};
+ $('rdRib').classList.toggle('rd-v',i<0);toast(i<0?'Bookmark added':'Bookmark removed')};
 function refont(d){const a=anchor();fs=Math.max(15,Math.min(26,fs+d));LS.set('happy.rd.fs',fs);layout();goAnchor(a)}
 $('rdAm').onclick=()=>refont(-1);$('rdAp').onclick=()=>refont(1);
 $('rdTints').onclick=e=>{const b=e.target.closest('button');if(b){setTint(b.dataset.t);R._prev=b.dataset.t}};
@@ -7938,7 +7938,7 @@ let rzT;addEventListener('resize',()=>{if(!R.classList.contains('rd-on'))return;
 
 /* Smile jar: keep a line */
 /*BUG3*/function keep(t){t=(t||'').trim();if(!t||!window.happyJar)return false;const ok=!!happyJar.add({t,src:META?META.t:'',by:META?META.a:'',k:META?META.k:'',kind:'line',at:Date.now()});
- toast(ok?'Kept in your Smile jar':'This phone has no room left for it');return ok}
+ toast(ok?'Saved in your Smile jar':'This phone has no room left for it');return ok}
 function openWrite(){$('rdWrite').classList.add('rd-v');setTimeout(()=>$('rdWt').focus(),200)}
 $('rdWx').onclick=()=>{$('rdWrite').classList.remove('rd-v');$('rdWt').blur()};
 $('rdWk').onclick=e=>{const v=$('rdWt').value;if(!v.trim()){$('rdWt').focus();return}if(!keep(v))return;/*BUG3*/$('rdWt').value='';$('rdWrite').classList.remove('rd-v');flare(e)};
@@ -8121,10 +8121,10 @@ window.happyReader={open,close,get book(){return META}};
   <div class="jar-stage"><button type="button" class="jar-glass" id="jarG" aria-label="Take one out"><span class="jar-glow"></span><span class="jar-lid"></span><span class="jar-neck"></span><span class="jar-body" id="jarB"></span></button><span class="jar-tap" id="jarTap">Tap the jar to take one out</span></div>
   <div class="jar-c">
    <div class="jar-at" id="jarAt" hidden></div>
-   <div class="jar-add"><textarea id="jarIn" rows="1" maxlength="280" aria-label="A happy memory" autocomplete="off" enterkeyhint="done"></textarea><button type="button" id="jarAdd">Keep</button></div>
+   <div class="jar-add"><textarea id="jarIn" rows="1" maxlength="280" aria-label="A happy memory" autocomplete="off" enterkeyhint="done"></textarea><button type="button" id="jarAdd">Add</button></div>
    <div class="jar-tools"><button type="button" id="jarPh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.500 0 0 1 5.500 7H8l1.500-2.500h5L16 7h2.500A1.500 1.500 0 0 1 20 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17.500z"/><circle cx="12" cy="12.800" r="3.400"/></svg>Photo</button><button type="button" id="jarVo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/></svg>Voice</button><label id="jarWh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14" rx="2.500"/><path d="M4 10h16M8.500 3.500v3.500M15.500 3.500v3.500"/></svg><span id="jarWt">Today</span><input type="date" id="jarWd" aria-label="When it happened"></label></div>
    <p class="jar-msg" id="jarMsg" role="status"></p>
-   <button type="button" class="jar-safe" id="jarSafe" hidden>Only on this <span>phone</span>. <b>Keep it safe</b></button>
+   <button type="button" class="jar-safe" id="jarSafe" hidden>Only on this <span>phone</span>. <b>Sign in to save it</b></button>
   </div>
  </div>
  <div class="jar-all" id="jarAll" hidden><div class="jar-alh"><h3 id="jarAlT"></h3><button type="button" id="jarAlX" aria-label="Back to the jar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div><div class="jar-gr" id="jarGr"></div></div>
@@ -8170,7 +8170,7 @@ function pos(i){const cols=3,row=Math.floor(i/cols),c=i%cols,jit=((i*37)%11-5);r
 function draw(drop){const B=$('jarB'),L=mine(),show=(L.length?L:HAPPY).slice(-27),n=show.length;
  B.innerHTML=show.map((x,i)=>{const p=pos(i);return `<span class="jar-slip${x.happy?'':' jar-mine'}${x.kind==='photo'?' jar-phs':''}${drop&&i===n-1?' jar-drop':''}" data-i="${i}" style="--x:${p.x};--y:${p.y};--r:${p.r}"></span>`}).join('');
  show.forEach((x,i)=>{if(x.kind==='photo')src(x).then(u=>{const e=B.querySelector(`[data-i="${i}"]`);if(u&&e)e.style.setProperty('background-image',`url("${u}")`,'important')})});
- $('jarS').textContent=L.length?'Your happy moments. One comes back to you, some day.':'Keep a happy memory. It comes back to you, some day.';
+ $('jarS').textContent=L.length?'Your happy moments. One comes back to you now and then.':'Add a happy memory. It comes back to you one day.';
  const a=$('jarAllB');a.hidden=!L.length;a.textContent=L.length===1?'See it':`See all ${L.length}`;safe()}
 function safe(){$('jarSafe').querySelector('span').textContent=/iPhone|Android.*Mobile/.test(navigator.userAgent)?'phone':'device';$('jarSafe').hidden=!mine().length||!window.happyAcc||happyAcc.on}
 /* o.blob = a photo, a voice or a film. Lines still work without one (reader, Ember). */
@@ -8184,16 +8184,16 @@ function pick(){const now=Date.now(),L=mine().filter(x=>!(x.tuck&&now-x.tuck<30*
  let s=w.reduce((a,b)=>a+b,0)*Math.random();for(let i=0;i<L.length;i++){s-=w[i];if(s<=0)return L[i]}return L[L.length-1]}
 let cur=null;
 async function card(x,veil){if(!x.happy)x=J.find(y=>y.id===x.id)||x;const c=$('jarCard');cur=x;
- const label=x.happy?'From Happy, until yours fill it':(!x.when&&Date.now()-x.at<2*DAY?'Kept just now':'A moment from '+fmt(when(x)));
+ const label=x.happy?'A line from a book, until you add your own':(!x.when&&Date.now()-x.at<2*DAY?'Just added':'A moment from '+fmt(when(x)));
  const book=x.src?`<em>${esc(x.src)}${x.by?', '+esc(x.by):''}</em>`:'';
  if(veil&&!x.happy){c.innerHTML=`<div class="jar-veil" id="jarVeil" role="button" tabindex="0"><small>${label}</small><div class="jar-vt">Open it?</div><span class="jar-vo">Open</span></div>`;
   $('jarVeil').onclick=()=>card(x,false);$('jarVeil').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card(x,false)}}}
  else{const u=has(x)?await src(x):'';if(cur!==x)return;
   const m=!has(x)?'':!u?`<p class="jar-nom" style="font-size:16px;margin-bottom:12px">The ${x.kind==='voice'?'voice note':x.kind==='video'?'film':'photo'} can\u2019t open right now. Try again when you\u2019re online.</p>`:x.kind==='photo'?`<img class="jar-im" alt="Your photo" src="${u}">`:x.kind==='video'?`<video class="jar-im" controls playsinline src="${u}"></video>`:`<audio controls src="${u}"></audio>`;
-  c.innerHTML=`<small>${label}</small>${m}${x.t?`<p>${esc(x.t)}</p>`:''}${book}${x.from?`<div class="jar-fr"><span>${esc(x.from.slice(0,1).toUpperCase())}</span>From ${esc(x.from)}</div>`:''}<div class="jar-acts">${x.happy?(x.k?'<button type="button" class="jar-k" data-a="read">Read it</button>':''):`<button type="button" class="jar-k" data-a="close">${x.close?'Kept close':'Keep close'}</button><button type="button" data-a="tuck">Tuck away for now</button>`}${x.k&&!x.happy?'<button type="button" data-a="read">Open the book</button>':''}${x.happy?'':'<button type="button" class="jar-rm" data-a="rm">Remove</button>'}</div>`;
+  c.innerHTML=`<small>${label}</small>${m}${x.t?`<p>${esc(x.t)}</p>`:''}${book}${x.from?`<div class="jar-fr"><span>${esc(x.from.slice(0,1).toUpperCase())}</span>From ${esc(x.from)}</div>`:''}<div class="jar-acts">${x.happy?(x.k?'<button type="button" class="jar-k" data-a="read">Read it</button>':''):`<button type="button" class="jar-k" data-a="close">${x.close?'More often ✓':'Show more often'}</button><button type="button" data-a="tuck">Hide for 30 days</button>`}${x.k&&!x.happy?'<button type="button" data-a="read">Open the book</button>':''}${x.happy?'':'<button type="button" class="jar-rm" data-a="rm">Remove</button>'}</div>`;
   if(!x.happy){upd(x,{seen:Date.now()});LS.set('happy.jar.last',x.id)}
   c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
-   if(a==='close'){upd(x,{close:!x.close});told(x);b.textContent=x.close?'Kept close':'Keep close';window.happyEmber&&happyEmber.express('happy',1.2)}
+   if(a==='close'){upd(x,{close:!x.close});told(x);b.textContent=x.close?'More often ✓':'Show more often';window.happyEmber&&happyEmber.express('happy',1.2)}
    else if(a==='tuck'){upd(x,{tuck:Date.now()});told(x);hideCard()}
    else if(a==='rm'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Remove for good?';return}remove(x);hideCard()}
    else if(a==='read'){const k=x.k;close();setTimeout(()=>window.happyReader&&happyReader.open(k),350)}})}
@@ -8303,7 +8303,7 @@ const JARI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3H8z" fi
 function homeRow(){const ld=$('ld');if(!ld||$('jarRow'))return;const kr=ld.querySelector('.kep-row'),grid=$('ldGrid');const after=kr||grid;if(!after)return;
  const b=document.createElement('button');b.type='button';b.id='jarRow';b.className='kep-row';b.setAttribute('aria-haspopup','dialog');b.style.marginTop=kr?'10px':'';
  b.onclick=()=>open();after.parentNode.insertBefore(b,after.nextSibling);paintRow()}
-function paintRow(){const b=$('jarRow');if(!b)return;const n=mine().length;const s=b.querySelector('.sub'),t=n?(n===1?'1 happy memory':n+' happy memories'):'Keep a happy memory. It comes back one day.';if(s){s.textContent=t;return}
+function paintRow(){const b=$('jarRow');if(!b)return;const n=mine().length;const s=b.querySelector('.sub'),t=n?(n===1?'1 happy memory':n+' happy memories'):'Add a happy memory. It comes back one day.';if(s){s.textContent=t;return}
  b.innerHTML=`<span class="st"><i class="h">${JARI}</i></span><span class="tx"><b>Smile jar</b><span class="sub">${t}</span></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`}
 setTimeout(homeRow,900);setTimeout(homeRow,2500);addEventListener('happy:jar',paintRow);
 /* the account changed the list (sign-in, another device, sign-out) */
@@ -8583,7 +8583,7 @@ html.pet-on #embCv{z-index:76}html.pet-on #embHit{pointer-events:none}
 <canvas id="embCv" aria-hidden="true"></canvas>
 <button type="button" id="embHit" aria-label="Ember. Tap and Ember asks how your head is. Hold to breathe together."></button>
 <div class="emb-br" id="embBr"><div class="emb-tp" id="embTp"></div><div class="emb-w" id="embBw">Breathe in</div>
- <div class="emb-sub"><button type="button" id="embPace">Tap your pace</button><button type="button" id="embDone">I'm done</button></div></div>
+ <div class="emb-sub"><button type="button" id="embPace">Set my own pace</button><button type="button" id="embDone">I'm done</button></div></div>
 <div class="emb-scr" id="embScr"></div>
 <section class="emb-sh" id="embSh" role="dialog" aria-modal="true" aria-label="Ember"></section>
 <div class="emb-toast" id="embToast" role="status"></div>
@@ -8826,7 +8826,7 @@ let BG=null;const lower=()=>{if(!breathing&&!sheetOn&&!BG&&!peek&&!meal&&!dance&
 /*ACC*/function bringBack(o){if(BG||hidden||party||breathing)return;o=o&&o.html?o:null;const J=o?[]:emhJar().filter(l=>Date.now()-(l.at||0)>36e5),jr=J.length&&(!emhKept().length||Math.random()<.5),x=o||jr?null:pickLoved(),l=!x&&J.length?J[Math.floor(Math.random()*J.length)]:null;
  const d=BG=document.createElement('section');d.className='emb-bg';d.setAttribute('role','status');
  d.innerHTML=x?`<button type="button" class="emb-bp" aria-label="${emhEsc(x.title)}">${printI(x)}</button><div><p>This made you smile ${whenWas(x.at||Date.now())}.</p><button type="button" class="emb-bs">See it again</button></div>`
-  :l?`<div class="emb-bl acc-fold"></div><div><p>${l.from?emhEsc(l.from)+' wrote you something kind':'You kept a happy memory '+whenWas(l.at||Date.now())}. Want to see it?</p><button type="button" class="emb-bs">Yes, show me</button></div>`:`<div><p>I\u2019m here. Shall we breathe for a minute?</p><button type="button" class="emb-bs">Breathe with me</button></div>`;
+  :l?`<div class="emb-bl acc-fold"></div><div><p>${l.from?emhEsc(l.from)+' wrote you something kind':'You added a happy memory '+whenWas(l.at||Date.now())}. Want to see it?</p><button type="button" class="emb-bs">Yes, show me</button></div>`:`<div><p>I\u2019m here. Shall we breathe for a minute?</p><button type="button" class="emb-bs">Breathe with me</button></div>`;
  if(o)d.innerHTML=o.html;/*ACC*/
  d.insertAdjacentHTML('beforeend','<button type="button" class="emb-bx" aria-label="Close">\u00d7</button>');document.body.appendChild(d);
  const go=()=>{bringEnd();if(o){setTimeout(o.go,300);return}if(x)setTimeout(()=>window.happyKeep&&(happyKeep.show?happyKeep.show(x.slug):happyKeep.open()),260);else if(l)setTimeout(()=>window.happyJar&&happyJar.show(l.id),260);else setTimeout(startBreath,420)};
@@ -8850,7 +8850,7 @@ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#
 /* what she says she knows, and the birthday question (only asked if you open it) */
 const LIKE={animals:'animals',sea:'the sea',nature:'nature',people:'kind people',ideas:'clever ideas',laughs:'a good laugh',music:'music'};
 function knows(){const f=favs().slice(0,2).map(k=>LIKE[k]);return f.length?`You like ${f.join(' and ')}. ${YP.length?'It shows on me':'I remember'}.`:''}
-/*TDY*/function setView(){S.innerHTML=`<h2>About me</h2><div class="gr-sm tdy-set">${/*ACC*/window.happyAcc?happyAcc.rows():''}<button type="button" data-d="bday" data-s="So I can wear my hat">Your birthday</button><button type="button" id="embRest" data-s="I stay in my corner, very still">Keep Ember small</button><button type="button" data-d="fresh" data-s="I learn what you like again">Start fresh</button></div><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Back</button>`;bindCommon();S.scrollTop=0;{const m=S.querySelector('[data-d="me"]');if(m)m.onclick=()=>{E.hop=5;happyAcc.on?happyAcc.me(S):happyAcc.open(0,S)};const w=S.querySelector('[data-d="who"]');if(w)w.onclick=()=>{E.hop=5;happyAcc.who(S)}}S.querySelector('[data-d="bday"]').onclick=()=>{E.hop=5;bdayView()};S.querySelector('[data-d="fresh"]').onclick=()=>{E.hop=5;freshView()}}
+/*TDY*/function setView(){S.innerHTML=`<h2>About me</h2><div class="gr-sm tdy-set">${/*ACC*/window.happyAcc?happyAcc.rows():''}<button type="button" data-d="bday" data-s="So I can wear my hat">Your birthday</button><button type="button" id="embRest" data-s="I stay in my corner, very still">Make Ember small</button><button type="button" data-d="fresh" data-s="I learn what you like again">Start fresh</button></div><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Back</button>`;bindCommon();S.scrollTop=0;{const m=S.querySelector('[data-d="me"]');if(m)m.onclick=()=>{E.hop=5;happyAcc.on?happyAcc.me(S):happyAcc.open(0,S)};const w=S.querySelector('[data-d="who"]');if(w)w.onclick=()=>{E.hop=5;happyAcc.who(S)}}S.querySelector('[data-d="bday"]').onclick=()=>{E.hop=5;bdayView()};S.querySelector('[data-d="fresh"]').onclick=()=>{E.hop=5;freshView()}}
 function bdayView(){const b=LS.get(BK,null)||[0,0],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
  S.innerHTML=`<h2>When is your<br>birthday?</h2><p class="gr-sub">Only so I can wear my hat.${/*ACC*/window.happyAcc&&happyAcc.on?'':' It stays on this device.'}</p><div class="emb-bd"><select aria-label="Day" id="embBd"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option${b[1]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Month" id="embBm"><option value="">Month</option>${M.map((m,i)=>`<option value="${i+1}"${b[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><button type="button" class="emb-bs" id="embBo">Remember it</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">${b[0]?'Back':'Not now'}</button>`;bindCommon();
  $('embBo').onclick=()=>{const d=+$('embBd').value,m=+$('embBm').value;if(!d||!m){$(d?'embBm':'embBd').focus();return}const mx=new Date(2024,m,0).getDate();LS.set(BK,[m,Math.min(d,mx)]);bday=isBday();E.hop=9;express('happy',2);burst(10);closeSheet();toast(bday?'Happy birthday!':'I\u2019ll have my hat ready.')}}
@@ -9200,10 +9200,10 @@ function gentleView(){const J=LS.get('happy.jar',[]);const D2=[];
  const past=window.happyFuture&&happyFuture.lowNote&&happyFuture.lowNote();if(past)D2.push(door('past','img/home/leaves.jpg','A note from you','written for a day like this'));
  const pc=window.happyPostcard&&happyPostcard.current&&happyPostcard.current();if(pc)D2.push(door('card',pc.img||'img/home/path.jpg','This week\u2019s postcard',pc.by==='manu'?'from Manu':'picked for you'));
  D2.push(door('story','img/home/sunrise.jpg','A story','five quiet minutes'));
- D2.push(door('kept','img/home/pup.jpg',J.length?'Your jar':'Kept',J.length?'something you saved':'things you loved'));
+ D2.push(door('kept','img/home/pup.jpg',J.length?'Your jar':'Saved',J.length?'something you saved':'things you loved'));
  S.innerHTML=`<h2>Something gentle, then.</h2><p class="emb-s emb-line emb-in">Pick one, or just stay a bit.</p>
  <div class="emb-doors">${D2.slice(0,3).join('')}</div>
- <div class="emb-jar"><input id="embJl" placeholder="One line for your Smile jar" autocomplete="off" enterkeyhint="done" maxlength="280"><button type="button" id="embJk">Keep</button></div>
+ <div class="emb-jar"><input id="embJl" placeholder="One line for your Smile jar" autocomplete="off" enterkeyhint="done" maxlength="280"><button type="button" id="embJk">Add</button></div>
  <div class="emb-row"><button type="button" class="emb-lnk" data-back="1">Back</button></div>`;
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
  on('past',()=>{closeSheet();setTimeout(()=>happyFuture.openLow(),350)});
@@ -9228,7 +9228,7 @@ function keepLine(){const i=$('embJl'),v=i.value.trim();if(!v){i.focus();return}
  const it={t:v,kind:'line',src:'',at:Date.now()};if(window.happyJar&&happyJar.add)happyJar.add(it,{quiet:true});else{const J=LS.get('happy.jar',[]);J.push(it);LS.set('happy.jar',J)}
  const r=i.getBoundingClientRect(),f=document.createElement('div');f.className='emb-fly';f.textContent=v;f.style.left=r.left+16+'px';f.style.top=r.top+14+'px';document.body.appendChild(f);i.value='';i.blur();
  const tx=E.x-r.left-16,ty=E.y-r.top-14-E.r*.3;lookAt(r.left+40,r.top,.5);
- const end=()=>{f.remove();E.flare=1.1;E.hop=8;express('happy',1.6);burst(10);setTimeout(()=>{closeSheet();toast('Kept. It will come back to you one day.')},900)};
+ const end=()=>{f.remove();E.flare=1.1;E.hop=8;express('happy',1.6);burst(10);setTimeout(()=>{closeSheet();toast('Added to your Smile jar. It comes back one day.')},900)};
  if(RM||!f.animate){end();return}
  f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${tx*.5}px,${ty*.6-30}px) scale(.6)`,opacity:.9,offset:.55},{transform:`translate(${tx}px,${ty}px) scale(.05)`,opacity:0}],{duration:1100,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=end}
 let tt;function toast(m){const t=$('embToast');t.style.cssText='';t.textContent=m;t.style.opacity=1;clearTimeout(tt);tt=setTimeout(()=>t.style.opacity=0,2400)}
@@ -9471,8 +9471,8 @@ const today=()=>{const d=new Date();if(d.getHours()<4)d.setDate(d.getDate()-1);r
 function gift(){return (window.happySunday&&happySunday.current&&happySunday.current())||null}
 /* the pool: your always-works first, a book you started, then the shelf and the films */
 function pool(){const P=LS.get('happy.rd.pos',{}),B=books(),g=gift(),out=[];
- AW().forEach(a=>{if(a.type==='book'){const b=B.find(x=>x.k===a.k);b&&out.push({type:'book',k:b.k,t:b.t,b,w:3,why:'From your always-works list.'})}
-  else{const f=films().find(x=>x.t===a.t);out.push({type:'film',t:a.t,f,w:3,why:f?f.s:'From your always-works list.'})}});
+ AW().forEach(a=>{if(a.type==='book'){const b=B.find(x=>x.k===a.k);b&&out.push({type:'book',k:b.k,t:b.t,b,w:3,why:'From your favourites.'})}
+  else{const f=films().find(x=>x.t===a.t);out.push({type:'film',t:a.t,f,w:3,why:f?f.s:'From your favourites.'})}});
  B.filter(b=>P[b.k]&&P[b.k].i!==-1/*BUG3*/&&Date.now()-P[b.k].at<21*864e5).forEach(b=>out.push({type:'book',k:b.k,t:b.t,b,w:2.5,why:'You started this one. Your place is saved.',cont:1}));
  B.filter(b=>b.m<=180&&(!g||g.k!==b.k)).forEach(b=>out.push({type:'book',k:b.k,t:b.t,b,w:1,why:b.hook}));
  films().forEach(f=>out.push({type:'film',t:f.t,f,w:1,why:f.s}));
@@ -9488,8 +9488,8 @@ function paint(x,swap){const el=$('tntCard');if(!el||!x)return;
  const go=x.type==='book'?`<button type="button" class="tnt-go" data-a="read">${x.cont?'Keep reading':'Read it here'}</button>`:(x.f?`<a class="tnt-go" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.f.yt)}" target="_blank" rel="noopener">Watch the trailer \u2197</a>`:'');
  const A=AW();
  el.innerHTML=`<div class="tnt-in">${pv(x)}<div><p class="tnt-k">Tonight</p><h3 class="tnt-t">${esc(x.t)}</h3><p class="tnt-w">${esc(x.why||'')}</p><p class="tnt-m">${meta(x)}</p></div>
- <div class="tnt-acts">${go}<button type="button" class="tnt-again" data-a="again">Try another</button><button type="button" class="tnt-aw" data-a="aw" aria-pressed="${isAW(x)}">${STAR}Always works</button>${x.type==='book'||x.f?'<button type="button" class="tnt-aw" data-a="send"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-linecap:round;stroke-linejoin:round"><path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/></svg>Share</button>':''}</div></div>
- <div class="tnt-list">${A.length?'<span>Always works</span>'+A.map((a,i)=>`<button type="button" class="tnt-it" data-i="${i}">${esc(a.t)}</button>`).join(''):''}${A.length<5?`<button type="button" class="tnt-plus" data-a="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${A.length?'Add one more':'Add one that always works'}</button><div class="tnt-add" hidden><input id="tntIn" aria-label="A film or book that always works" maxlength="80" placeholder="Film or book name" enterkeyhint="done" autocomplete="off"><button type="button" data-a="add">Add</button></div>`:''}</div>
+ <div class="tnt-acts">${go}<button type="button" class="tnt-again" data-a="again">Try another</button><button type="button" class="tnt-aw" data-a="aw" aria-pressed="${isAW(x)}">${STAR}Favourite</button>${x.type==='book'||x.f?'<button type="button" class="tnt-aw" data-a="send"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-linecap:round;stroke-linejoin:round"><path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/></svg>Share</button>':''}</div></div>
+ <div class="tnt-list">${A.length?'<span>Your favourites</span>'+A.map((a,i)=>`<button type="button" class="tnt-it" data-i="${i}">${esc(a.t)}</button>`).join(''):''}${A.length<5?`<button type="button" class="tnt-plus" data-a="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${A.length?'Add one more':'Add a favourite'}</button><div class="tnt-add" hidden><input id="tntIn" aria-label="A favourite film or book" maxlength="80" placeholder="Film or book name" enterkeyhint="done" autocomplete="off"><button type="button" data-a="add">Add</button></div>`:''}</div>
  <button type="button" class="tnt-x" data-a="hide" aria-label="Hide for tonight">\u00d7</button>`;
  el._x=x;
  if(swap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const p=$('tntPv');p.classList.add('tnt-swap');requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('tnt-swap')))}}
@@ -9513,7 +9513,7 @@ mount();setTimeout(mount,900);
 const turn=()=>{const c=$('tntCard');if(!c)mount();else if(!evening()&&!/[?&]tonight/.test(location.search))c.remove()};
 setInterval(turn,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)turn()});
 /* "Always works" on the open book cover */
-function bkBtn(){const act=document.querySelector('#bkOpen .bk-act');if(!act||$('tntBk'))return;const b=document.createElement('button');b.type='button';b.id='tntBk';b.className='tnt-bk';b.innerHTML=STAR+'Always works';act.appendChild(b);
+function bkBtn(){const act=document.querySelector('#bkOpen .bk-act');if(!act||$('tntBk'))return;const b=document.createElement('button');b.type='button';b.id='tntBk';b.className='tnt-bk';b.innerHTML=STAR+'Favourite';act.appendChild(b);
  b.onclick=()=>{const c=window.happyBooks&&happyBooks.current;if(!c)return;toggleAW({type:'book',k:c.k,t:c.t});sync()}}
 function sync(){const b=$('tntBk'),c=window.happyBooks&&happyBooks.current;if(!b||!c)return;const h=!c.r,p=String(isAW({type:'book',k:c.k,t:c.t}));if(b.hidden!==h)b.hidden=h;if(b.getAttribute('aria-pressed')!==p)b.setAttribute('aria-pressed',p)}
 bkBtn();const ov=$('bkOpen');if(ov)new MutationObserver(sync).observe(ov,{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true,characterData:true});
@@ -9573,20 +9573,20 @@ function layer(inner,label,bye){/*BUG3*/const v=document.createElement('div');v.
 const DK='happy.future.draft',LV=window.happyLeave;let draft=LV.get(DK,null);const hold=d=>{draft=d;d?LV.set(DK,d):LV.del(DK)};addEventListener('happy:gone',()=>hold(null));
 LV.room('letter',()=>{const t=document.querySelector('.futv.on #futT');return t&&t.value.trim()?1:0},()=>{if(draft)compose()});
 function compose(){const D0=draft;let when=D0?D0.when:'low',sealed=false,hush=false;const min=today(),max=(+min.slice(0,4)+30)+min.slice(4);
- const L=layer(`<h2>A note for future you</h2><p class="fut-s">A letter from you to you. It stays sealed until the day you pick.</p>
+ const L=layer(`<h2>A note for future you</h2><p class="fut-s">A letter from you to you. It stays closed until the day you pick.</p>
  <div class="fut-pap"><textarea class="fut-ta" id="futT" maxlength="400" placeholder="Dear me, on a day like this\u2026" aria-label="Your note"></textarea></div>
  <div class="fut-when" role="group" aria-label="When it opens"><button type="button" data-w="low" aria-pressed="${when==='low'}">On a low day</button><button type="button" data-w="date" aria-pressed="${when==='date'}">On a date</button></div>
  <input type="date" class="fut-dt" id="futD" min="${min}" max="${max}"${when==='date'?'':' hidden'} aria-label="Open on this date">
- <div class="fut-row"><button type="button" class="fut-lnk" id="futC">Write to someone else instead</button><button type="button" class="fut-go" id="futGo" disabled>Seal it</button></div><p class="fut-er" role="alert"></p>`,'A note for future you',()=>{if(sealed)return;keep();if(draft&&!hush&&window.happyEmber)happyEmber.toast('Not sealed yet. Your letter waits here for you.')});/*BUG3*/
+ <div class="fut-row"><button type="button" class="fut-lnk" id="futC">Write to someone else instead</button><button type="button" class="fut-go" id="futGo" disabled>Save letter</button></div><p class="fut-er" role="alert"></p>`,'A note for future you',()=>{if(sealed)return;keep();if(draft&&!hush&&window.happyEmber)happyEmber.toast('Not sealed yet. Your letter waits here for you.')});/*BUG3*/
  const t=L.v.querySelector('#futT'),go=L.v.querySelector('#futGo'),dt=L.v.querySelector('#futD');
  const keep=()=>hold(t.value.trim()?{t:t.value,when,date:dt.value}:null),ok=()=>{go.disabled=!t.value.trim()||(when==='date'&&!dt.value);if(!sealed)keep()};/*BUG3*/const say=m=>{L.v.querySelector('.fut-er').textContent=m||''};t.oninput=ok;dt.oninput=()=>{say();ok()};if(D0){t.value=D0.t;dt.value=D0.date||'';ok()}setTimeout(()=>t.focus(),400);
  L.v.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{say();/*BUG3*/when=b.dataset.w;L.v.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));dt.hidden=when!=='date';if(when==='date'&&!dt.value){const d=new Date(Date.now()+30*864e5);dt.value=today(d)}ok()});
  L.v.querySelector('#futC').onclick=()=>{hush=true;/*BUG3*/L.close();setTimeout(()=>{const F=window.happyFromUs;if(F&&F.member&&F.compose)F.compose();else if(F&&F.start)F.start()},420)};
 /*BUG3*/go.onclick=()=>{const v=t.value.trim();if(!v||sealed)return;if(when==='date'&&!(dt.value.length===10&&dt.value>=today()&&dt.value<=max)){say('Pick today, or a later day.');return}
   const n=get();n.push({id:Date.now().toString(36),t:v,at:Date.now(),open:when,date:when==='date'?dt.value:'',done:false});
-  if(!put(n)){say('This phone has no room left, so your letter is not sealed. Your words are still here, so you can copy them.');return}sealed=true;go.disabled=true;hold(null);
+  if(!put(n)){say('This phone has no room left, so your letter is not saved. Your words are still here, so you can copy them.');return}sealed=true;go.disabled=true;hold(null);
   L.v.querySelector('.fut-pap').classList.add('fut-seal');if(window.happyEmber){happyEmber.express('happy',1.6)}
-  setTimeout(()=>{L.close();if(window.happyEmber)happyEmber.toast(when==='low'?'Sealed. It will find you on a low day.':'Sealed until '+new Date(dt.value+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.')},850)}}
+  setTimeout(()=>{L.close();if(window.happyEmber)happyEmber.toast(when==='low'?'Saved. It opens on a low day.':'Saved. It opens on '+new Date(dt.value+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.')},850)}}
 function show(id){const n=get(),x=n.find(y=>y.id===id);if(!x)return;x.done=true;x.openedAt=Date.now();put(n);
  layer(`<h2>A note from you</h2><p class="fut-s">You wrote this ${esc(ago(x.at))}${x.open==='low'?', for a day like this':''}.</p><div class="fut-pap"><p class="fut-note">${esc(x.t)}</p></div>
  <div class="fut-row"><span class="fut-meta"></span><button type="button" class="fut-go" id="futNew">Write another</button></div>`,'A note from you').v.querySelector('#futNew').onclick=e=>{e.target.closest('.futv').querySelector('.futv-x').click();setTimeout(compose,420)};
@@ -11511,7 +11511,7 @@ function who(S){S.classList.add('acc-big');drop();drop=lift(S);S.innerHTML=`<h2>
  S.querySelector('[data-x=no]').onclick=()=>happyEmber.closeSheet();
  S.querySelector('form').onsubmit=e=>{e.preventDefault();LS.set(NAME,e.target.nick.value.trim().slice(0,24));hello();soon();happyEmber.closeSheet();happyEmber.cheer();tell(nm()?'Hi, '+nm()+'!':'Okay.')}}
 /* delete the account and everything in it, one clear question first */
-function wipe(S){S.innerHTML=`<h2>Delete everything?</h2><p class="acc-s">Your jar, your Kept, your notes to your people and what I know about you go from your account and from this ${DEV}. This can\u2019t be undone.</p><button type="button" class="acc-go" data-x="keep">No, keep it</button><button type="button" class="acc-go2" data-x="yes">Yes, delete my account</button><p class="acc-m" role="alert" style="margin-top:12px"></p>`;S.scrollTop=0;
+function wipe(S){S.innerHTML=`<h2>Delete everything?</h2><p class="acc-s">Your jar, your saved cards, your notes to your people and what I know about you go from your account and from this ${DEV}. This can\u2019t be undone.</p><button type="button" class="acc-go" data-x="keep">No, keep it</button><button type="button" class="acc-go2" data-x="yes">Yes, delete my account</button><p class="acc-m" role="alert" style="margin-top:12px"></p>`;S.scrollTop=0;
  S.querySelector('[data-x=keep]').onclick=()=>me(S);const y=S.querySelector('[data-x=yes]');y.onclick=()=>{y.disabled=true;y.textContent='One moment\u2026';clearTimeout(timer);A.wipe().then(()=>{happyEmber.closeSheet();tell('Deleted. You can start fresh any time.')}).catch(()=>{y.disabled=false;y.textContent='Yes, delete my account';S.querySelector('.acc-m').textContent='That didn\u2019t work. Your account is still here. Try again when you\u2019re online.'})}}
 
 /* ---------- she says it once: after your first memory, never on a heavy day, never after a like (that is when she dances) ---------- */
