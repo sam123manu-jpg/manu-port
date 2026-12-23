@@ -67,22 +67,26 @@ var $=function(id){return document.getElementById(id)};
 function show(id){['wait','set','ok','bad'].forEach(function(k){$(k).hidden=k!==id})}
 var hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);
 var linkErr=hash.get('error')||query.get('error');
-var sb;try{sb=window.supabase.createClient('https://wjkqnuhoptscpxlwirwf.supabase.co','sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}})}catch(e){show('bad');return}
+/*BUG4*//* a request that the phone dropped while you were away must end */
+function ask(u,o){var c=new AbortController(),t=setTimeout(function(){c.abort(new TypeError('Load failed'))},20000);return fetch(u,Object.assign({},o,{signal:c.signal})).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+/* you are in the middle of it: for 15 minutes, as long as a link works, this page also opens again when the phone closed it (to fetch a password, say) */
+var MID='happy.reset';function mid(){try{return Date.now()-(+localStorage.getItem(MID)||0)<9e5}catch(e){return false}}function setMid(v){try{v?localStorage.setItem(MID,Date.now()):localStorage.removeItem(MID)}catch(e){}}
+var sb;try{sb=window.supabase.createClient('https://wjkqnuhoptscpxlwirwf.supabase.co','sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'},global:{fetch:ask}})}catch(e){show('bad');return}
 var shown=false;
-function ready(user){if(shown)return;shown=true;history.replaceState(null,'',location.pathname);
+function ready(user){if(shown)return;shown=true;setMid(1);history.replaceState(null,'',location.pathname);
  $('f').email.value=user&&user.email||'';$('who').textContent=user&&user.email?'For '+user.email+'.':'';show('set');$('f').password.focus()}
 sb.auth.onAuthStateChange(function(ev,ses){if(ev==='PASSWORD_RECOVERY'&&ses)ready(ses.user)});
 if(linkErr){history.replaceState(null,'',location.pathname);show('bad')}
 else setTimeout(function(){if(shown)return;
  sb.auth.getSession().then(function(r){var ses=r.data&&r.data.session;
   /* opened from the reset email: the link carried type=recovery */
-  if(ses&&hash.get('type')==='recovery')ready(ses.user);else if(!shown){history.replaceState(null,'',location.pathname);show('bad')}})},900);
+  if(ses&&(hash.get('type')==='recovery'||mid()))ready(ses.user);else if(!shown){history.replaceState(null,'',location.pathname);show('bad')}})},900);
 $('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,pw=f.password.value,b=f.querySelector('.pri'),m=$('msg');
  if(pw.length<6){m.textContent='Use at least 6 characters.';f.password.focus();return}
  b.disabled=true;m.textContent='';
- sb.auth.updateUser({password:pw}).then(function(r){b.disabled=false;if(r.error)throw r.error;show('ok')})
+ sb.auth.updateUser({password:pw}).then(function(r){b.disabled=false;if(r.error)throw r.error;setMid(0);show('ok')})
  .catch(function(err){b.disabled=false;var c=err&&err.code||'';
-  m.textContent=c==='same_password'?'That\u2019s your old password. Pick a new one.':c==='weak_password'?'Use at least 6 characters.':/fetch|network/i.test(String(err&&err.message))?'No connection. Try again when you\u2019re online.':'That didn\u2019t work. Ask for a new link in Kept.'})});
+  m.textContent=c==='same_password'?'That\u2019s your old password. Pick a new one.':c==='weak_password'?'Use at least 6 characters.':/fetch|network|load failed/i.test(String(err&&err.message))?'No connection. Try again when you\u2019re online.':'That didn\u2019t work. Ask for a new link in Kept.'})});
 })();
 </script>
 </body>

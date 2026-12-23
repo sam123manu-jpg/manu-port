@@ -27,6 +27,82 @@ for(const k of ['localStorage','sessionStorage'])try{window[k].length}catch(e){
  try{Object.defineProperty(window,k,{value:s,configurable:true})}catch(x){}}
 </script>
 <script>/* SMO: Ember's menu doors (Kept, postcard) use two of those photos; fetch them once the page is calm, so her menu still opens with its pictures ready */addEventListener('load',()=>setTimeout(()=>{const go=()=>['pup','path'].forEach(k=>{const i=new Image();i.src='img/home/'+k+'.jpg'});window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):go()},4000));</script>
+<!-- LVE START: the phone takes people out of Happy all the time: camera, mail, a call, a locked screen. Often it closes the page meanwhile (23 Dec 2026).
+     Shared helpers for every block, nothing to see here. Must stand before the script that decides about Home. Source: happy-web/extras/bugs4/ -->
+<script>
+window.happyLeave=(()=>{
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const del=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const nap=ms=>new Promise(ok=>setTimeout(ok,ms));
+/* a promise that always ends: the phone sometimes never answers */
+const limit=(p,ms,name)=>Promise.race([p,nap(ms).then(()=>{const e=new Error('Load failed: no answer');if(name)e.name=name;throw e})]);
+
+/* ---------- 1. come back to the same place ----------
+   When you leave, Happy notes the page, the Feed card and what you were in the middle of (a "room": a note, a letter, the six numbers, a book).
+   If the phone loads the page again within half an hour, all of that is there again. */
+const SLOT='happy.at',me=Math.random().toString(36).slice(2),rooms=[];
+let old=get(SLOT,null);del(SLOT);if(old&&!(Date.now()-old.t>=0&&Date.now()-old.t<18e5))old=null;
+function leaving(){const H=window.happyHome,F=window.happyFeed,s=document.querySelector('section[role=tabpanel]:not([hidden]):not(#news)'),a={t:Date.now(),id:me,h:!!(H&&H.isOpen),s:s?s.id:'news'};
+ try{if(!a.h&&!s&&F&&F.active>0){const i=F.secs[F.active].dataset.i,x=i!=null&&happySlugOf(+i);a.c=x?x.slug:'#'+F.active}}catch(e){}
+ for(const r of rooms)try{const d=r.is();if(d){a.r=r.n;a.d=d;break}}catch(e){}
+ set(SLOT,a)}
+document.addEventListener('visibilitychange',()=>document.hidden?leaving():del(SLOT));addEventListener('pagehide',leaving);addEventListener('pageshow',e=>{if(e.persisted)del(SLOT)});
+/* the address: Home, or the section you were in. Not in the middle of the very first visit, that starts again by itself */
+const first=()=>{try{return localStorage.getItem('happy.fvs')==='on'&&(+localStorage.getItem('happy.fvs.n')||0)<2}catch(e){return false}};
+/* a link from a friend opens its own page, so nothing that waited opens over it. Only the six numbers go on: an invite needs them */
+const link=/[?&](read|kept|join|jar|tonight)\b/.test(location.search);if(old&&link&&old.r!=='code')old.r='';
+if(old&&!location.hash&&!link&&!first()){const s=old.h?'home':old.s;if(s!=='news'&&/^[a-z]+$/.test(s))history.replaceState(history.state,'','#'+s)}
+/* the card in the Feed. With #news in the address the browser itself scrolls to the top once more while it loads, so look again just after that (not once you have touched) */
+if(old&&old.c){let still=true;for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>{still=false},{capture:true,passive:true,once:true});
+ const card=()=>{const F=window.happyFeed;if(!still||!F||F.hidden)return;
+  try{const c=String(old.c),s=c[0]==='#'?F.secs[+c.slice(1)]:[...F.secs].find(s=>{const x=s.dataset.i!=null&&happySlugOf(+s.dataset.i);return x&&x.slug===c});if(s&&Math.abs(F.feed.scrollTop-s.offsetTop)>9)F.feed.scrollTo({top:s.offsetTop,behavior:'instant'})}catch(e){}};
+ document.addEventListener('DOMContentLoaded',card);addEventListener('load',()=>{for(const t of[0,120,500])setTimeout(card,t)})}
+/* the room. When it is still open in another window of this browser, it stays there */
+let due=old&&old.r||'',heard=null;const say=(k,id)=>{try{localStorage.setItem('happy.tab.'+k,id+' '+Date.now())}catch(e){}};
+addEventListener('storage',e=>{const v=String(e.newValue||'');if(e.key==='happy.tab.q'&&v.startsWith(me+' '))say('a',me);else if(e.key==='happy.tab.a'&&heard)heard(v)});
+const elsewhere=id=>new Promise(ok=>{heard=v=>{if(v.startsWith(id+' '))ok(true)};say('q',id);setTimeout(()=>{heard=null;del('happy.tab.q');del('happy.tab.a');ok(false)},260)});
+addEventListener('load',()=>setTimeout(async()=>{const r=due&&rooms.find(x=>x.n===due);if(r&&!await elsewhere(old.id)&&!(window.happyOver&&happyOver()))r.open(old.d);due=''},800));
+
+/* ---------- 2. is this sound really back? ----------
+   After a call an iPhone can say "running" while nothing moves, or never answer resume() (WebKit 263627, 291892). true, false, or null when you left again */
+const runs=async c=>{const t=c.currentTime;await nap(280);return c.state==='running'&&c.currentTime>t};
+const soon=f=>{try{return Promise.race([Promise.resolve(f()).catch(()=>{}),nap(900)])}catch(e){return nap(0)}};
+async function wake(c){if(!c||c.state==='closed')return false;
+ await soon(()=>c.resume());let ok=await runs(c);
+ if(!ok&&!document.hidden){await soon(()=>c.suspend());await soon(()=>c.resume());ok=await runs(c)}
+ return document.hidden?null:ok}
+
+/* the phone's own face check can end without an answer when you leave Happy: 6 seconds after you are back, or after 3 minutes, the buttons work again */
+const face=p=>new Promise((ok,no)=>{const end=()=>{off();const e=new Error('timed out');e.name='NotAllowedError';e.late=p;no(e)};let t=setTimeout(end,18e4);
+ const f=()=>{clearTimeout(t);t=setTimeout(end,document.hidden?18e4:6000)},off=()=>{clearTimeout(t);document.removeEventListener('visibilitychange',f)};document.addEventListener('visibilitychange',f);p.then(v=>{off();ok(v)},e=>{off();no(e)})});
+
+/* ---------- 3. the screen stays on ----------
+   while you breathe, read or let the Feed scroll. Five minutes without a touch and the phone may sleep again */
+const need=new Set();let lock=null,asking=false,touched=Date.now(),idle=0;
+function screen(){const on=need.size>0&&!document.hidden&&Date.now()-touched<3e5;
+ if(on&&!lock&&!asking&&navigator.wakeLock){asking=true;navigator.wakeLock.request('screen').then(l=>{asking=false;lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null});screen()},()=>{asking=false})}
+ else if(!on&&lock){const l=lock;lock=null;l.release().catch(()=>{})}
+ clearInterval(idle);if(need.size)idle=setInterval(screen,20000)}
+function stay(who,on){if(!!on===need.has(who))return;on?need.add(who):need.delete(who);touched=Date.now();screen()}
+addEventListener('pointerdown',()=>{touched=Date.now();if(need.size&&!lock)screen()},{capture:true,passive:true});document.addEventListener('visibilitychange',screen);
+
+/* ---------- 4. a request that always ends ----------
+   One that the phone dropped while the page stood still never answers, and everything behind it waits for ever.
+   So: 20 seconds, a file 4 minutes. After the page stood still: 8 seconds, a file 45 */
+const open=new Set();let beat=0,ticking=0,stood=0;
+const tick=()=>{const n=Date.now();if(n-beat>4000)stood=n;beat=n;if(!open.size){clearInterval(ticking);ticking=0}};
+async function ask(u,o){o=o||{};const file=/\/storage\/v1\/object\/(?!sign\/|list\/)/.test(String(u&&u.url||u))&&o.method!=='DELETE',c=new AbortController(),r={file,stop:()=>c.abort(new TypeError('Load failed: no answer'))};
+ if(o.signal){const f=()=>c.abort(o.signal.reason);o.signal.aborted?f():o.signal.addEventListener('abort',f,{once:true})}
+ open.add(r);r.t=setTimeout(r.stop,file?24e4:2e4);if(!ticking){beat=Date.now();ticking=setInterval(tick,1000)}
+ try{const x=await fetch(u,Object.assign({},o,{signal:c.signal})),b=[204,205,304].includes(x.status)||o.method==='HEAD'?null:await x.arrayBuffer();
+  return new Response(b,{status:x.status,statusText:x.statusText,headers:x.headers})}
+ finally{clearTimeout(r.t);open.delete(r)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!open.size)return;const n=Date.now();if(n-beat<=4000&&n-stood>2000)return;for(const r of open)setTimeout(()=>{if(open.has(r))r.stop()},r.file?45000:8000)});
+
+return{get,set,del,nap,limit,wake,face,stay,fetch:ask,/* mark: note where you are now (an open camera does not hide the page), unmark: you are back. room: top = goes before the others */mark:leaving,unmark:()=>del(SLOT),room:(n,is,open,top)=>rooms[top?'unshift':'push']({n,is,open}),will:n=>due===n}})();
+</script>
+<!-- LVE END -->
 <style>@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <script>/* SMO: start loading the Home picture for this hour right away */
@@ -2542,7 +2618,7 @@ function polarity(d){
 }
 function draw(t){
  polarity(day);
- if(!U.R)return;
+ if(!U.R){flat();return}/*BUG4*/
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,mouse[0],mouse[1]);
  gl.uniform3fv(U.A,curPal[0]);gl.uniform1f(U.D,day);gl.uniform1f(U.V,vel);gl.uniform1f(U.CL,clr);gl.uniform1f(U.G,gold);
  gl.drawArrays(gl.TRIANGLES,0,3);
@@ -2569,6 +2645,11 @@ function loop(now){
  mouse[0]+=(mT[0]-mouse[0])*.1;mouse[1]+=(mT[1]-mouse[1])*.1;clr+=(clrT-clr)*.06;
  draw(t);skyRaf=requestAnimationFrame(loop);
 }
+/*BUG4*//* no 3D picture (an old phone), or the phone took it back while you were away: the same sky as a plain gradient (colours measured from the picture: night, dawn, day), until the picture is back */
+let flatAt=-1;const SKY=[[[26,29,49],[103,101,141],[148,174,236]],[[34,35,55],[247,195,177],[254,251,255]],[[38,39,60],[255,201,171],[255,248,242]],[[33,36,57],[192,129,113],[178,163,163]],[[27,31,53],[60,62,87],[62,81,123]]];
+function flat(){const k=Math.round(day*40)/40;if(k===flatAt)return;flatAt=k;const[a,b,c,d,e]=SKY.map(s=>`rgb(${(k<.6?mx(s[0],s[1],k/.6):mx(s[1],s[2],Math.min(1,(k-.6)/.26))).map(Math.round)})`);cv.style.background=`linear-gradient(${a},${b} 40%,${c} 62%,${d} 62%,${e})`}
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();U={};flatAt=-1;cv.style.objectPosition='-300vw 0';draw(0)});
+cv.addEventListener('webglcontextrestored',()=>{initGL();if(!U.R)return;cv.style.background=cv.style.objectPosition='';size();skyKick()});
 initGL();size();addEventListener('resize',()=>{size();onScroll()});
 document.addEventListener('visibilitychange',skyKick);
 {const mo=new MutationObserver(()=>skyKick());mo.observe(feed,{attributes:true,attributeFilter:['hidden']});
@@ -3608,6 +3689,11 @@ function ensureCtx(){
  chorusGain=ctx.createGain();chorusGain.gain.value=0;
  lp.connect(master);master.connect(an);an.connect(ctx.destination);chorusGain.connect(lp);
 }
+/*BUG4*//* sOld: not heard since you left. When the phone can't wake this sound any more, the player says "Paused" (sCut) and your next tap starts it on a fresh one, where it was */
+const LV=window.happyLeave;let sOld=false,sCut=false,sT0=0;
+const sAt=()=>src?Math.max(0,ctx.currentTime-sT0):0;
+function sFresh(){const o=ctx;ctx=src=srcGain=chorusSrc=null;sOld=false;try{o.close().catch(()=>{})}catch(e){}ensureCtx()}
+async function sBack(then){const c=ctx,ok=await LV.wake(c);if(c!==ctx||ok===null)return;if(ok){sOld=false;then&&then()}else if(mode!=='off'&&!pz&&!duck){pz=sCut=true;ui()}}
 async function load(k){
  if(bufs[k])return bufs[k];
  const r=await fetch(A+TR[k].f);if(!r.ok)throw new Error('load');
@@ -3619,8 +3705,8 @@ function stopSrc(fade){
  try{g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,fade/4);s.stop(ctx.currentTime+fade+.05)}catch(e){}
 }
 let playTok=0;
-async function play(k){
- const tok=++playTok;ensureCtx();if(ctx.state==='suspended')await ctx.resume();
+async function play(k,from){/*BUG4*/
+ const tok=++playTok;if(sOld&&ctx)sFresh();ensureCtx();if(ctx.state!=='running')await Promise.race([ctx.resume().catch(()=>{}),LV.nap(1500)]);
  const tile=sheet.querySelector(`[data-k="${k}"]`);tile&&tile.classList.add('ld');
  let b;try{b=await load(k)}catch(e){tile&&tile.classList.remove('ld');tipMsg('Could not load this sound here.');return}
  tile&&tile.classList.remove('ld');if(tok!==playTok)return;
@@ -3629,14 +3715,14 @@ async function play(k){
  const g=ctx.createGain();g.gain.value=0;s.connect(g);g.connect(lp);
  g.gain.setTargetAtTime(1,ctx.currentTime,.25);
  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(duck?0:.9,ctx.currentTime,.2);
- s.start();src=s;srcGain=g;mode=k;pz=false;store.set('sndLast',k);
- if(k==='rap'){rapT0=ctx.currentTime;lineIx=-1;follow=true;lyr.hidden=false;$('sndFollow').hidden=true;if(H.active>1)H.go(0);
+ /*BUG4*/const p0=(from||0)%b.duration;s.start(0,p0);sT0=ctx.currentTime-p0;src=s;srcGain=g;mode=k;pz=sCut=false;store.set('sndLast',k);
+ if(k==='rap'){rapT0=sT0;lineIx=-1;lyr.hidden=false;if(!from){follow=true;$('sndFollow').hidden=true;if(H.active>1)H.go(0)}
   s.onended=()=>{if(src===s){src=null;setMode('off',true)}}}
  else{lyr.hidden=true;follow=false}
  chorusOn();ui();
 }
 function setMode(k,fromEnd){
- if(k==='off'){playTok++;pz=false;if(ctx&&ctx.state==='suspended'&&!duck)ctx.resume();stopSrc(fromEnd?.1:.6);mode='off';lyr.hidden=true;follow=false;if(chorusSrc){try{chorusSrc.stop()}catch(e){}chorusSrc=null}ui();return}
+ if(k==='off'){playTok++;pz=sCut=false;/*BUG4*/if(ctx&&ctx.state==='suspended'&&!duck)ctx.resume();stopSrc(fromEnd?.1:.6);mode='off';lyr.hidden=true;follow=false;if(chorusSrc){try{chorusSrc.stop()}catch(e){}chorusSrc=null}ui();return}
  play(k);
 }
 // dawn chorus: every 5 sparks layers soft birdsong (the Nature track) under the music
@@ -3659,7 +3745,7 @@ addEventListener('happy:video',e=>setDuck(!!(e.detail&&e.detail.playing)));
 function setDuck(v){
  if(duck===v||!ctx)return;duck=v;
  if(v){master.gain.setTargetAtTime(0,ctx.currentTime,.15);setTimeout(()=>{if(duck)ctx.suspend()},500)}
- else{if(pz)return;ctx.resume().then(()=>{if(mode!=='off')master.gain.setTargetAtTime(.9,ctx.currentTime,.3)})}
+ else{if(pz)return;/*BUG4*/const up=()=>{if(mode!=='off')master.gain.setTargetAtTime(.9,ctx.currentTime,.3)};if(sOld)sBack(up);else ctx.resume().then(up)}
 }
 
 // ---------- UI ----------
@@ -3690,11 +3776,12 @@ $('sndTxt').addEventListener('click',()=>sheet.hidden?openSheet():closeSheet());
 // one tap plays (last chosen sound, or this week's song); tap again pauses; tap again resumes where it was
 $('sndPP').addEventListener('click',()=>{
  if(mode==='off'){const k=store.get('sndLast','rap');setMode(TR[k]?k:'rap');return}
+ /*BUG4*/if(pz&&sOld){play(mode,sAt());return}
  if(pz){pz=false;ctx.resume().then(()=>{if(!duck)master.gain.setTargetAtTime(.9,ctx.currentTime,.2)});ui();return}
  pz=true;if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,.06);setTimeout(()=>{if(pz)ctx.suspend()},180)}ui();
 });
 sheet.addEventListener('click',e=>{
- const t=e.target.closest('[data-k]');if(t){const k=t.dataset.k;if(k===mode&&k!=='rap')setMode('off');else{setMode(k);if(k==='rap')closeSheet()}return}
+ const t=e.target.closest('[data-k]');if(t){const k=t.dataset.k;if(k===mode&&k!=='rap'&&!sCut/*BUG4*/)setMode('off');else{setMode(k);if(k==='rap')closeSheet()}return}
  if(e.target.closest('[data-off]')){setMode('off');closeSheet();return}
  if(e.target.closest('[data-game]')){game=!game;store.set('sndGame',game);ui()}
 });
@@ -3723,7 +3810,7 @@ function clickAt(el){const r=el.getBoundingClientRect();el.dispatchEvent(new Mou
 function startCard(){cardIx=H.active;cardT0=performance.now();cardDur=dwell(cardIx)*1000;flipped=false;clearGc()}
 function clearGc(){if(gcWait){gcWait.classList.remove('gc-wait');gcWait=null}}
 function autoUI(){
- const following=mode==='rap'&&follow;
+ const following=mode==='rap'&&follow;/*BUG4*/LV.stay('auto',auto&&!paused||following&&!pz);
  mp.classList.toggle('auto',auto&&!paused&&!following);
  $('sndAuto').setAttribute('aria-pressed',auto);
  $('sndAutoTxt').textContent=following?'Following song':auto?(paused?'Paused':'Auto-scroll'):'Auto-scroll';$('sndAuto').setAttribute('aria-label',auto&&paused&&!following?'Auto-scroll, paused':$('sndAutoTxt').textContent);/*BUG3*/
@@ -3794,11 +3881,12 @@ const sv=(el,k,v)=>{const c=el.__sv||(el.__sv={});if(c[k]!==v){c[k]=v;el.style.s
 const homeOn=()=>{const l=document.getElementById('ld');return !!l&&!l.hidden&&!l.classList.contains('ld-out')};
 /*BUG3*//* Home or a panel lies on top of the Feed: auto-scroll waits and the sparks can't be tapped (looked at 3 times a second) */
 let covAt=0,cov=false,covT=0;const covered=t=>{if(t-covAt>300){covAt=t;cov=homeOn()||document.documentElement.classList.contains('fl-open')||!!(window.happyOver&&happyOver())}return cov};
-let rested=false;
+let rested=false,ranAt=0;
 const wakeLoop=()=>{if(rested){rested=false;requestAnimationFrame(loop)}};
 ['pointerenter','pointerleave','focusin','focusout'].forEach(ev=>mp.addEventListener(ev,wakeLoop));
 addEventListener('hashchange',wakeLoop);
 function loop(now){
+ /*BUG4*/{const g=now-ranAt;ranAt=now;if(g>1500){cardT0+=g;if(covT)covT+=g}}
  const d=Math.max(0,Math.min(1,H.day)),dk=Math.max(0,Math.min(1,(d-.55)/.35)).toFixed(3);
  const lyrH=mode!=='rap'||H.feed.hidden;
  if((H.feed.hidden||homeOn())&&!(ctx&&mode!=='off'&&ctx.state==='running')&&!FX.length&&!auto&&sheet.hidden){
@@ -3865,7 +3953,7 @@ function loop(now){
 requestAnimationFrame(loop);
 // clips: music pauses while a YouTube clip plays
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.tagName==='IFRAME'&&n.closest('.vframe')){setDuck(true);if(auto&&!paused){paused=true;autoUI()}}}).observe(H.feed,{childList:true,subtree:true});
-document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(!duck&&!pz)ctx.resume()});
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;/*BUG4*/if(document.hidden){sOld=true;try{ctx.suspend().catch(()=>{})}catch(e){}}else if(!duck&&!pz&&mode!=='off')sBack()});
 ui();
 }
 }
@@ -5986,7 +6074,7 @@ addEventListener('storage',function(e){if(e.key===LS||e.key===null){fresh();pain
 /* ---------- cloud (optional, only after sign-in) ---------- */
 var sb=null,user=null,loading=null;
 function loadSb(){if(sb)return Promise.resolve(sb);if(loading)return loading;loading=new Promise(function(ok,no){
- var s=document.createElement('script');s.src=SB_JS;s.async=true;s.onload=function(){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}});
+ var s=document.createElement('script');s.src=SB_JS;s.async=true;s.onload=function(){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}},/*BUG4*/global:{fetch:window.happyLeave.fetch}});
   sb.auth.onAuthStateChange(function(ev,ses){user=ses&&ses.user||null;paintAcc()});ok(sb)}catch(e){no(e)}};s.onerror=function(){loading=null;no(new Error('load'))};document.head.appendChild(s)});return loading}
 function row(it){return{slug:it.slug,kind:it.kind,title:String(it.title||'').slice(0,200),img:it.img||null}}
 function pend(slug,on){var q=rd(PEND,[]);if(!Array.isArray(q))q=[];q=q.filter(function(x){return x!==slug});if(on)q.push(slug);wr(PEND,q)}
@@ -6126,8 +6214,8 @@ document.getElementById('kepAcc').addEventListener('click',function(e){var b=e.t
  if(a==='forgot'||a==='back'){var em2=(document.querySelector('#kepF [name=email]')||{}).value||'';mode=a==='forgot'?'fp':'in';paintAcc();var f2=document.querySelector('#kepF [name=email]');if(f2){f2.value=em2;f2.focus()}return}
  if(a==='pw'||a==='pwx'){pwOpen=a==='pw';paintAcc();var p2=document.querySelector('#kepPw [name=password]');if(p2)p2.focus();return}
  if(a==='out'){busy=true;/*ACC*/leave().then(function(){busy=false;note('Signed out. Your things are safe in your account.',{},3500)}).catch(function(err){busy=false;note(errText(err),{},3500)});return}
- if(a==='pk'){busy=true;loadSb().then(function(){return sb.auth.registerPasskey()}).then(function(r){busy=false;if(r.error)throw r.error;wr(PKF,1);paintAcc()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('Couldn\u2019t turn it on here. You can still use your password.')});return}
- if(a==='pkin'){busy=true;loadSb().then(function(){return sb.auth.signInWithPasskey()}).then(function(r){busy=false;if(r.error)throw r.error;user=r.data.user;wr(PKF,1);return afterIn()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('No passkey found here. Use your email and password.')})}
+ if(a==='pk'){busy=true;loadSb().then(function(){return /*BUG4*/window.happyLeave.face(sb.auth.registerPasskey())}).then(function(r){busy=false;if(r.error)throw r.error;wr(PKF,1);paintAcc()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('Couldn\u2019t turn it on here. You can still use your password.')});return}
+ if(a==='pkin'){busy=true;loadSb().then(function(){return /*BUG4*/window.happyLeave.face(sb.auth.signInWithPasskey())}).then(function(r){busy=false;if(r.error)throw r.error;user=r.data.user;wr(PKF,1);return afterIn()}).catch(function(err){busy=false;if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('No passkey found here. Use your email and password.')})}
 });
 document.getElementById('kepAcc').addEventListener('submit',function(e){e.preventDefault();if(busy)return;var f=e.target,btn=f.querySelector('.kep-pri');
  if(f.id==='kepPw'){var np=f.password.value;if(np.length<6){msg('Use at least 6 characters for the password.');f.password.focus();return}busy=true;btn.disabled=true;msg('');
@@ -6673,7 +6761,7 @@ const SB_URL='https://wjkqnuhoptscpxlwirwf.supabase.co',SB_KEY='sb_publishable_8
 const SITE='https://manupratap.com/happy/';
 const $=i=>document.getElementById(i),R=document.documentElement;
 const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const LS={get(k,d){try{return JSON.parse(localStorage.getItem('fru-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('fru-'+k,JSON.stringify(v))}catch(e){}}};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('fru-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('fru-'+k,JSON.stringify(v))}catch(e){}}},LV=window.happyLeave;/*BUG4*/
 const ICO={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',
  photo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>',
  voice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -6685,7 +6773,7 @@ const ICO={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  env:'<svg viewBox="0 0 64 64" fill="none" stroke="#18181B" stroke-width="2.6" stroke-linejoin="round"><rect x="8" y="16" width="48" height="34" rx="3" fill="#FFFCF6"/><path d="M8 18l24 18 24-18"/><circle cx="32" cy="36" r="6" fill="#FF9A3D" stroke="none"/></svg>'};
 /* ---------- Supabase (shares KEP's saved session) ---------- */
 let sb=null,loading=null,user=null,me=null,circle=null,members=[];
-function loadSb(){if(sb)return Promise.resolve(sb);if(loading)return loading;loading=new Promise((ok,no)=>{const make=()=>{try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:TOK}});ok(sb)}catch(e){no(e)}};
+function loadSb(){if(sb)return Promise.resolve(sb);if(loading)return loading;loading=new Promise((ok,no)=>{const make=()=>{try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:TOK},/*BUG4*/global:{fetch:LV.fetch}});ok(sb)}catch(e){no(e)}};
  if(window.supabase&&window.supabase.createClient)return make();const s=document.createElement('script');s.src=SB_JS;s.async=true;s.onload=make;s.onerror=()=>{loading=null;no(new Error('load'))};document.head.appendChild(s)});return loading}
 /*BUG3*//* lost: signed in, but the notes can't be reached (no signal). Nobody in a circle may then read "No notes yet" or "Start a circle".
    mem: the last time we could ask, this person was in a circle */
@@ -6734,7 +6822,7 @@ async function openJoin(mode,startNew){mode=mode||'up';let signed=false;try{awai
   const f=stp.querySelector('form'),err=f.querySelector('.fru-err'),next=m=>{name=(f.name.value||'').trim();if(!name){err.textContent='Add your first name.';f.name.focus();return}if(signed)joinNow(f);else{mode=m;step2()}};
   f.addEventListener('submit',e=>{e.preventDefault();next(mode)});f.querySelector('[data-in]')?.addEventListener('click',()=>next('in'));
   setTimeout(()=>{if(innerWidth>=900)f.name.focus()},500)};
- const toEmb=()=>{/*ACC*/try{localStorage.setItem('happy.name',JSON.stringify(name))}catch(e){}window.__fruStart=startNew?Date.now():0;const m=mode;closeSheet(s);setTimeout(()=>happyAcc.open(m),650)};
+ const toEmb=()=>{/*ACC*/try{localStorage.setItem('happy.name',JSON.stringify(name))}catch(e){}/*BUG4*/LS.set('start',startNew?Date.now():0);const m=mode;closeSheet(s);setTimeout(()=>happyAcc.open(m),650)};
  const step2=()=>{if(mode==='up'&&window.happyAcc){toEmb();return}stp.innerHTML=`<form class="fru-auth" autocomplete="on" novalidate><p class="fru-hi">Hi ${esc(name)}. ${mode==='up'?'Make your account. It keeps your notes safe.':'Sign in to join.'}</p>
    <label class="fru-f"><span class="fru-sr">Email</span><input class="fru-in" name="email" type="email" autocomplete="username" inputmode="email" placeholder="Email" required></label>
    <label class="fru-f"><span class="fru-sr">Password</span><input class="fru-in" name="password" type="password" autocomplete="${mode==='up'?'new-password':'current-password'}" minlength="6" placeholder="${mode==='up'?'Make a password (6 or more)':'Password'}" required></label>
@@ -6750,8 +6838,8 @@ async function openJoin(mode,startNew){mode=mode||'up';let signed=false;try{awai
     let r=mode==='up'?await sb.auth.signUp({email,password:pw}):await sb.auth.signInWithPassword({email,password:pw});
     if(r.error&&mode==='up'&&/already|registered|exists/i.test(r.error.message)){r=await sb.auth.signInWithPassword({email,password:pw});if(r.error){err.textContent='You already have an account with this email. Check the password.';go.disabled=false;return}}
     if(r.error){err.textContent=/invalid/i.test(r.error.message)?'Email or password is not right.':'Could not sign in. Try again.';go.disabled=false;return}/*ACC*/if(window.happyAcc)await happyAcc.landed()}
-   if(startNew){const c=await sb.rpc('create_circle',{name});if(c.error){err.textContent=/already/.test(c.error.message)?'You are already in a circle.':'Could not start it. Try again.';go.disabled=false;return}
-    await who();paintRow();stp.innerHTML=`<p class="fru-hi">Your circle is ready, ${esc(name)}.</p><p class="fru-lead" style="margin-top:4px">Send the link to the people you love. Anyone with it can join, up to 6.</p><div class="fru-r1"><button class="fru-go" type="button" data-inv>Send the invite</button><button class="fru-sw" type="button" data-done>Done</button></div>`;
+   if(startNew){const c=await sb.rpc('create_circle',{name});if(c.error&&!/already/.test(c.error.message)){err.textContent='Could not start it. Try again.';go.disabled=false;return}
+    await who();paintRow();/*BUG4*/if(!me){err.textContent='Could not start it. Try again.';go.disabled=false;return}stp.innerHTML=`<p class="fru-hi">Your circle is ready, ${esc(name)}.</p><p class="fru-lead" style="margin-top:4px">Send the link to the people you love. Anyone with it can join, up to 6.</p><div class="fru-r1"><button class="fru-go" type="button" data-inv>Send the invite</button><button class="fru-sw" type="button" data-done>Done</button></div>`;
     stp.querySelector('[data-inv]').addEventListener('click',invite);stp.querySelector('[data-done]').addEventListener('click',()=>closeSheet(s));return}
    const j=await sb.rpc('join_circle',{code:JOIN,name});
    if(j.error){err.textContent=/full/.test(j.error.message)?'This circle is full (6 people).':/bad code/.test(j.error.message)?'This invite link does not work.':'Could not join. Try again.';go.disabled=false;return}
@@ -6847,13 +6935,32 @@ let att=null,kind='text',link='',rec=null,recT=null;
 /*BUG3*//* One microphone at a time: rec is set from the tap on, also while the phone still asks for permission. stopRec() is done when the sound is in the note */
 function stopRec(){clearInterval(recT);const r=rec;rec=null;if(!r||!r.m)return Promise.resolve();try{if(r.m.state!=='inactive')r.m.stop()}catch(e){}return r.end}
 let cTo=null,cLk='none',sending=false;
-/* draft: a note you started and closed. It waits (in this visit) until you send it, empty it or sign out */
-let draft=null;const noteOff=()=>{att=null;kind='text';link='';cTo=null;cLk='none';draft=null};
-function keepDraft(s){if(s.dataset.sent)return;const v=i=>s.querySelector(i).value;if(!v('#fruTx').trim()&&!att&&!link&&!(rec&&rec.m)){draft=null;return}
- draft={b:v('#fruTx'),dt:v('#fruDt'),oc:v('#fruOcIn')};if(!sending)toast('Not sent yet. Your note waits here for you.')}
+/* draft: a note you started and closed. It waits until you send it, empty it or sign out.
+   BUG4: it waits on this phone, because a call, the camera or the phone itself can close Happy while you write. The words are in fru-draft, the photo, voice or video in the jar's store (us-draft).
+   late: what belongs to the note but is not read back yet. sid: the number this note goes out with. kept: what is in the store. cam: the camera or your photos are open */
+let draft=null,late=null,sid=null,kept=null,cam='',coming=null,bq=Promise.resolve();
+const bin=a=>{if(a===kept)return;kept=a;bq=bq.then(()=>a?happyJar.store.put('us-draft',a.blob):happyJar.store.del('us-draft')).catch(()=>{})};
+const unhold=()=>{late=null;sid=null;LS.set('draft',null);bin(null)},noteOff=()=>{att=null;kind='text';link='';cTo=null;cLk='none';draft=null;unhold()};
+function hold(s){if(!user||s.dataset.sent)return;const v=i=>s.querySelector(i).value,b=v('#fruTx');if(att){late=null;att.n=att.n||Math.random().toString(36).slice(2)}if(!b.trim()&&!att&&!link&&!late){unhold();return}
+ LS.set('draft',{u:user.id,b,dt:v('#fruDt'),oc:v('#fruOcIn'),to:cTo,lk:cLk,link,sid,a:att?{kind,ext:att.ext,type:att.type,d:att.d,n:att.n}:late});if(!late)bin(att)}
+function restore(){const d=LS.get('draft',null);if(!d||!user)return false;kept=late=d.a||null;if(d.u!==user.id){unhold();return false}
+ draft={b:d.b||'',dt:d.dt||'',oc:d.oc||''};cTo=d.to||null;cLk=d.lk||'none';link=d.link||'';sid=d.sid||null;att=null;kind='text';return true}
+/* false: the phone can't open it right now */
+async function readLate(s){const a=late;if(!a)return true;let b;try{await bq;b=await happyJar.store.get('us-draft')}catch(e){if(late!==a)return true;s.querySelector('#fruEr').textContent='Your '+({voice:'voice note',video:'video'}[a.kind]||'photo')+' is safe, but your phone can\u2019t open it right now. Close this note and open it again.';return false}
+ if(late!==a)return true;late=null;const er=s.querySelector('#fruEr');if(b){kind=a.kind;att=kept={blob:b,ext:a.ext,type:a.type,d:a.d,n:a.n};er.textContent=''}else er.textContent='Your '+({voice:'voice note',video:'video'}[a.kind]||'photo')+' did not stay on this phone. Please add it once more.';drawAtt(s);return true}
+/* one note, one number: sent again because only the answer got lost, it still arrives once */
+const sig=(b,dt,oc,n)=>JSON.stringify([b.trim(),link,cLk,cTo,cLk==='date'?dt+oc.trim():'',n||'']);
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+/* the phone closed Happy while a note was on its way: if it did arrive, it does not wait here any more */
+let back=LV.will('us');async function arrived(){if(draft||!restore())return;const d=draft,n=late&&late.n;if(sid&&sid.k===sig(d.b,d.dt,d.oc,n)){const r=await sb.from('moments').select('id').eq('id',sid.id).limit(1);if(draft===d&&r.data&&r.data.length){noteOff();if(back)toast('Your note was sent.');return}}if(draft===d)draft=null}
+function keepDraft(s){if(s.dataset.sent)return;const v=i=>s.querySelector(i).value;if(!v('#fruTx').trim()&&!att&&!link&&!late&&!(rec&&rec.m)){noteOff();return}
+ draft={b:v('#fruTx'),dt:v('#fruDt'),oc:v('#fruOcIn')};hold(s);if(!sending)toast('Not sent yet. Your note waits here for you.')}
+/* the phone closed Happy while you wrote: the note is open again */
+LV.room('us',()=>{const s=$('fruNote');return s&&s.classList.contains('on')&&!s.dataset.sent&&(cam||rec||att||late||link||s.querySelector('#fruTx').value.trim())?{cam}:0},
+ async d=>{const t=Date.now();await ready;if(!me||Date.now()-t>6000||happyOver())return;if(!d.cam&&!LS.get('draft',null))return;openCompose();if(d.cam)$('fruEr').textContent=d.cam==='video'?'Your phone closed Happy. Please add the video once more.':'Your phone closed Happy while the camera was open. Please take the photo once more.'});
 /* the first and last day you can pick */
 const dayAt=(d,y)=>{const t=new Date();t.setDate(t.getDate()+d);return (t.getFullYear()+(y||0))+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
-function openCompose(){if(sending){toast('One moment. Your last note is still on its way.');return}if(!draft)noteOff();else{const w=$('fruToast');if(w)w.style.opacity=0}
+function openCompose(){if(sending){toast('One moment. Your last note is still on its way.');return}if(!draft&&!restore())noteOff();else{const w=$('fruToast');if(w)w.style.opacity=0}
  const others=members.filter(m=>m.user_id!==user.id),lab={photo:'Add a photo',voice:'Record a voice note',video:'Add a short video',link:'Add a link'};
  const s=sheet('fruNote',`<div class="kep-hd"><div><h2>Leave a note</h2></div><button class="kep-x" type="button" aria-label="Close">×</button></div>
  <div class="fru-cg"><div class="fru-pap"><textarea class="fru-ta" id="fruTx" maxlength="140" placeholder="Saw this on my walk and thought of you…" aria-label="Your note"></textarea><div id="fruAt"></div><div id="fruLk"></div>
@@ -6876,13 +6983,13 @@ function openCompose(){if(sending){toast('One moment. Your last note is still on
  opt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
   if(open==='who'){cTo=v||null;wB.textContent=cTo?nameOf(cTo):'everyone'}
   else{cLk=v;dt.hidden=v!=='date';s.querySelector('#fruOcIn').hidden=v!=='date';nB.textContent=v==='none'?'now':v==='low'?'when they feel low':dt.value?'on '+fmt(dt.value):'on a date';if(v==='date'){dt.focus();try{dt.showPicker()}catch(x){}}}
-  shut()});
+  shut();hold(s)});/*BUG4*/s.oninput=s.onchange=()=>hold(s);s.onpointerdown=()=>{if(cam){cam='';LV.unmark()}};
  dt.addEventListener('change',()=>{if(dt.value)nB.textContent='on '+fmt(dt.value)});
  s.querySelector('.fru-tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k,s)});
  s.querySelector('#fruInv').addEventListener('click',invite);
  s.querySelector('#fruGo').addEventListener('click',()=>send(s,false));
  /*BUG3*/delete s.dataset.sent;if(draft){tx.value=draft.b;s.querySelector('#fruCn').textContent=tx.value.length+'/140';dt.value=draft.dt;s.querySelector('#fruOcIn').value=draft.oc;
-  if(cTo)wB.textContent=nameOf(cTo);dt.hidden=s.querySelector('#fruOcIn').hidden=cLk!=='date';if(cLk!=='none')nB.textContent=cLk==='low'?'when they feel low':dt.value?'on '+fmt(dt.value):'on a date';drawAtt(s);if(link)drawLink(s)}
+  if(cTo)wB.textContent=nameOf(cTo);dt.hidden=s.querySelector('#fruOcIn').hidden=cLk!=='date';if(cLk!=='none')nB.textContent=cLk==='low'?'when they feel low':dt.value?'on '+fmt(dt.value):'on a date';drawAtt(s);if(link)drawLink(s);/*BUG4*/readLate(s)}
 }
 /*BUG3*//* what is in the note is always drawn from the note itself, so nothing can be in it that you don't see */
 function attHtml(){if(!att)return '';const u=att.url||(att.url=URL.createObjectURL(att.blob)),x=w=>`<button type="button" class="x" aria-label="Remove ${w}">×</button>`;
@@ -6890,18 +6997,21 @@ function attHtml(){if(!att)return '';const u=att.url||(att.url=URL.createObjectU
   :kind==='video'?`<div class="fru-att"><video muted playsinline src="${u}"></video><span>Video added${att.d?' · '+Math.round(att.d)+' s':''}</span>${x('video')}</div>`
   :`<div class="fru-att" style="flex-wrap:wrap"><audio controls src="${u}" style="flex:1;min-width:180px"></audio>${x('voice note')}</div>`}
 function marks(s){s.querySelectorAll('.fru-tools button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(rec?'voice':kind)||(b.dataset.k==='link'&&!!link)))}
-function drawAtt(s,html){const A=s.querySelector('#fruAt');if(!A)return;A.innerHTML=html||attHtml();const x=A.querySelector('.x');if(x)x.onclick=()=>{att=null;kind='text';drawAtt(s)};marks(s)}
+function drawAtt(s,html){const A=s.querySelector('#fruAt');if(!A)return;A.innerHTML=html||attHtml();const x=A.querySelector('.x');if(x)x.onclick=()=>{att=null;kind='text';drawAtt(s)};marks(s);/*BUG4*/hold(s)}
 function drawLink(s,on){const A=s.querySelector('#fruLk');A.innerHTML=`<div class="fru-att" style="display:block"><input class="fru-in" id="fruLn" type="url" inputmode="url" placeholder="https://…" value="${esc(link)}" aria-label="Link"></div>`;const i=A.querySelector('#fruLn');i.addEventListener('input',()=>{link=i.value.trim();marks(s)});marks(s);if(on)i.focus()}
 function pick(k,s){const er=s.querySelector('#fruEr');er.textContent='';
  if(k==='link'){drawLink(s,true);return}
  if(k==='voice'){record(s);return}
  stopRec();
- const put=async(a,w)=>{await stopRec();att=a;kind=w;drawAtt(s)};
- /*PHO*/happyPick(k==='photo'?'image/*':'video/*',async f=>{if(!f)return;
-  if(k==='photo'){try{await put({blob:await shrink(f),ext:'jpg',type:'image/jpeg'},'photo')}catch(e){er.textContent='Could not read this photo.'}}
+ /*BUG4*//* coming: the file is picked, but the phone is still making it ready (a big photo or a film takes a few seconds). You see that, and Leave note waits for it */
+ const put=async(a,w)=>{await stopRec();if(s.dataset.sent)return;att=a;kind=w;drawAtt(s);return true};
+ cam=k;LV.mark();/*PHO*/happyPick(k==='photo'?'image/*':'video/*',f=>{const done=()=>{cam='';LV.unmark()};if(!f){done();return}
+  drawAtt(s,`<div class="fru-att" role="status">Getting your ${k}…</div>`);const job=coming=(async()=>{
+  if(k==='photo'){try{return await put({blob:await shrink(f),ext:'jpg',type:'image/jpeg'},'photo')}catch(e){er.textContent='Could not read this photo.'}}
   else{if(f.size>25*1048576){er.textContent='Video is too big. Keep it under 30 seconds.';return}
    const d=await dur(f);if(d>31){er.textContent='Keep the video under 30 seconds.';return}
-   await put({blob:f,ext:f.type.includes('quicktime')?'mov':f.type.includes('webm')?'webm':'mp4',type:f.type||'video/mp4',d},'video')}})}
+   return await put({blob:f,ext:f.type.includes('quicktime')?'mov':f.type.includes('webm')?'webm':'mp4',type:f.type||'video/mp4',d},'video')}})();
+  job.then(async ok=>{if(coming===job)coming=null;if(ok)await Promise.race([bq,LV.nap(1500)]);done();if(!ok&&!s.dataset.sent)drawAtt(s)})})}
 function dur(f){return new Promise(ok=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>ok(v.duration||0);v.onerror=()=>ok(0);v.src=URL.createObjectURL(f);setTimeout(()=>ok(0),4000)})}
 async function shrink(f){const bmp=await createImageBitmap(f).catch(async()=>{const i=new Image();i.src=URL.createObjectURL(f);await i.decode();return i});
  const W=bmp.width,H=bmp.height,k=Math.min(1,1200/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
@@ -6912,15 +7022,16 @@ async function shrink(f){const bmp=await createImageBitmap(f).catch(async()=>{co
  const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'',parts=[];let sec=0,m;
  try{m=new MediaRecorder(st,mt?{mimeType:mt}:undefined);m.ondataavailable=e=>e.data.size&&parts.push(e.data);
   Q.end=new Promise(ok=>{m.onstop=()=>{off();clearInterval(recT);if(rec===Q)rec=null;
-   if(parts.length){const type=(m.mimeType||'audio/mp4').split(';')[0];att={blob:new Blob(parts,{type}),ext:type.includes('webm')?'webm':'m4a',type};kind='voice'}drawAtt(s);ok()}});m.start();Q.m=m}
+   if(parts.length){const type=(m.mimeType||'audio/mp4').split(';')[0];att={blob:new Blob(parts,{type}),ext:type.includes('webm')?'webm':'m4a',type};kind='voice';/*BUG4*/if(Q.gone)er.textContent='The recording stopped. What you said is here.'}drawAtt(s);ok()}});m.start();Q.m=m;
+  /*BUG4*//* you leave, or a call takes the microphone: stop, and keep what you said */Q.cut=()=>{if(rec===Q){Q.gone=true;stopRec()}};st.getTracks().forEach(t=>{t.onended=Q.cut;t.onmute=()=>setTimeout(()=>t.muted&&Q.cut(),900)})}
  catch(e){off();rec=null;er.textContent='Voice notes do not work in this browser.';return}
  drawAtt(s,`<div class="fru-rec"><button type="button" id="fruStop">Stop</button><span class="t" id="fruT">0:00</span><span>Recording, up to 60 s</span></div>`);
  s.querySelector('#fruStop').addEventListener('click',()=>stopRec());
- recT=setInterval(()=>{sec++;const t=s.querySelector('#fruT');if(t)t.textContent='0:'+String(sec).padStart(2,'0');if(sec>=60)stopRec()},1000)}
+ const t0=Date.now();recT=setInterval(()=>{sec=Math.round((Date.now()-t0)/1000);const t=s.querySelector('#fruT');if(t)t.textContent='0:'+String(sec).padStart(2,'0');if(sec>=60)stopRec()},1000)}
 async function invite(){/*BUG3*/if(!circle){try{await who()}catch(e){}if(!circle){toast('No connection right now. Try again in a moment.');return}}const url=SITE+'?join='+encodeURIComponent(circle.invite_code)+(me&&me.display_name?'&from='+encodeURIComponent(me.display_name):'');const text=(me&&me.display_name||'A friend')+' invited you to leave each other happy notes on happy.';
  if(navigator.share){try{await navigator.share({text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+'\n'+url);toast('Invite link copied. Send it to someone you love.')}catch(e){prompt('Copy this invite link',url)}}
-async function send(s,force){const er=s.querySelector('#fruEr'),go=s.querySelector('#fruGo');if(go.disabled)return;er.textContent='';/*BUG3*/if(rec){go.disabled=true;await stopRec();go.disabled=false}const body=s.querySelector('#fruTx').value.trim();
+async function send(s,force){const er=s.querySelector('#fruEr'),go=s.querySelector('#fruGo');if(go.disabled)return;er.textContent='';/*BUG4*/if(coming){go.disabled=sending=true;go.textContent='One moment…';const ok=await coming;go.disabled=sending=false;go.textContent='Leave note';if(!ok)return}/*BUG3*/if(rec){go.disabled=true;await stopRec();go.disabled=false}const body=s.querySelector('#fruTx').value.trim();
  if(!body&&!att&&!link){er.textContent='Write a line or add something.';return}
  if(link&&!/^https:\/\/\S+$/i.test(link)){er.textContent='Links must start with https://';return}
  const lk=cLk,to=cTo,dv=s.querySelector('#fruDt').value;
@@ -6928,12 +7039,14 @@ async function send(s,force){const er=s.querySelector('#fruEr'),go=s.querySelect
  /*BUG3*/if(lk==='date'&&!(dv.length===10&&dv>=dayAt(1)&&dv<=dayAt(0,10))){er.textContent='Pick a day from tomorrow on.';return}
  if(!force&&SAD.test(body)){const so=s.querySelector('#fruSoft');so.innerHTML='<div class="fru-soft">Want to tell them you need a hug?<div class="b"><button type="button" data-a="go">Yes, send it</button><button type="button" class="k" data-a="ed">Change it</button></div><button type="button" class="hlp-l" data-a="hlp">Or talk to someone now</button></div>';so.querySelector('[data-a=hlp]').onclick=()=>window.happyHelp&&happyHelp.open({solo:1});
   so.querySelector('[data-a=go]').onclick=()=>send(s,true);so.querySelector('[data-a=ed]').onclick=()=>{so.innerHTML='';s.querySelector('#fruTx').focus()};return}
- go.disabled=true;go.textContent=att?'Sending…':'Leaving it…';sending=true;/*BUG3*/
+ go.disabled=true;/*BUG4*/if(late){const ok=await readLate(s);if(!ok){go.disabled=false;return}}
+ go.textContent=att?'Sending…':'Leaving it…';sending=true;/*BUG3*/
+ /*BUG4*/hold(s);const k0=sig(body,dv,s.querySelector('#fruOcIn').value,att&&att.n);if(!sid||sid.k!==k0)sid={id:uuid(),k:k0};hold(s);
  try{let path=null;if(!circle)await who();/*BUG3*/
-  if(att){path=circle.id+'/'+user.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36))+'.'+att.ext;
-   const up=await sb.storage.from(BUCKET).upload(path,att.blob,{contentType:att.type,upsert:false});if(up.error)throw up.error}
-  const row={circle_id:circle.id,body,kind:att?kind:'text',media_path:path,link_url:link||null,recipient_id:to,lock_kind:lk,open_at:lk==='date'?new Date(dv+'T08:00:00').toISOString():null};const oc=(s.querySelector('#fruOcIn')?.value||'').trim().slice(0,40);if(lk==='date'&&oc)row.occasion=oc;
-  const r=await sb.from('moments').insert(row);if(r.error){/*BUG3*/if(path)sb.storage.from(BUCKET).remove([path]).catch(()=>{});throw r.error}
+  if(att){path=circle.id+'/'+user.id+'/'+sid.id+'.'+att.ext;
+   const up=await sb.storage.from(BUCKET).upload(path,att.blob,{contentType:att.type,upsert:false});if(up.error&&!/exists|duplicate/i.test(up.error.message||''))throw up.error}
+  const row={id:sid.id,circle_id:circle.id,body,kind:att?kind:'text',media_path:path,link_url:link||null,recipient_id:to,lock_kind:lk,open_at:lk==='date'?new Date(dv+'T08:00:00').toISOString():null};const oc=(s.querySelector('#fruOcIn')?.value||'').trim().slice(0,40);if(lk==='date'&&oc)row.occasion=oc;
+  const r=await sb.from('moments').insert(row);if(r.error&&r.error.code!=='23505'){/*BUG3*/if(path&&r.status>=400&&r.status<500)sb.storage.from(BUCKET).remove([path]).catch(()=>{});throw r.error}
   /*BUG3*/sending=false;noteOff();s.dataset.sent=1;closeSheet(s);toast(lk==='none'?'Left for '+(to?nameOf(to):'your people')+'. It will be waiting on their Home.':lk==='date'?'Sealed until '+new Date(dv+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'.':'Sealed for a day they feel low.');
  }catch(e){/*BUG3*/sending=false;if(!s.classList.contains('on'))toast('Could not send. Your note waits here for you.');er.textContent='Could not send. Check the connection and try again.';go.disabled=false;go.textContent='Leave note'}}
 /* ---------- Notes layer: first thing on the Feed ---------- */
@@ -6976,7 +7089,7 @@ async function layer(onlyNew,intro,opt){opt=opt||{};if(!opt.list&&!notes.length&
  ly.innerHTML=`<div class="fru-bgs">${bgs.map(b=>`<i class="${b==='night'?'fru-nt':b?'':'fru-w'}"></i>`).join('')}</div>${all.length>1?`<div class="fru-bars">${all.map(()=>'<i></i>').join('')}</div>`:''}<div class="hd"><p>From your people</p><button type="button" class="fru-close" aria-label="Close">✕</button></div>${intro?`<p class="fru-new">${esc(intro)}</p>`:''}<div class="fru-trk">${all.join('')}</div>${all.length>1?'<button type="button" class="fru-nav fru-prev" aria-label="Previous note">\u2190</button><button type="button" class="fru-nav fru-next" aria-label="Next note">\u2192</button>':''}<div class="ft">${all.length>1?'<span class="fru-swp">Swipe for the next note&nbsp;·&nbsp;</span>':''}<button type="button" class="fru-close">${$('news')&&!$('news').hidden?'On to the good news \u2193':'Close'}</button></div>`;
  ly.querySelectorAll('.fru-bgs i').forEach((el,k)=>{const b=bgs[k];if(b&&b!=='night')el.style.backgroundImage='url("'+b.replace(/["\\\n\r]/g,encodeURIComponent)+'")'});
  const trk=ly.querySelector('.fru-trk'),sls=[...trk.querySelectorAll(':scope>.fru-sl')],bgEl=[...ly.querySelectorAll('.fru-bgs i')],bars=[...ly.querySelectorAll('.fru-bars i')],nav=[...ly.querySelectorAll('.fru-nav')];
- ly._sls=sls;ly._cur=-1;/*ACC*/ly._ns=ns;if(window.happyAcc)ly.querySelectorAll('.fru-sun[aria-pressed=true]').forEach(b=>happyAcc.toJar(b,happyJar.has(b.dataset.smile)?'in':'ask'));
+ ly._sls=sls;ly._cur=-1;/*ACC*/ly._ns=ns;ly._at=Date.now();/*BUG4*/if(window.happyAcc)ly.querySelectorAll('.fru-sun[aria-pressed=true]').forEach(b=>happyAcc.toJar(b,happyJar.has(b.dataset.smile)?'in':'ask'));
  const act=()=>{const c=trk.scrollLeft+trk.clientWidth/2;let b=0,bd=1e9;sls.forEach((x,k)=>{const d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;b=k}});if(b===ly._cur)return;ly._cur=b;
   sls.forEach((x,k)=>x.classList.toggle('on',k===b));bgEl.forEach((x,k)=>x.classList.toggle('on',k===b));bars.forEach((x,k)=>x.classList.toggle('on',k<=b));
   if(nav.length){nav[0].disabled=b===0;nav[1].disabled=b===sls.length-1}
@@ -6992,7 +7105,7 @@ async function layer(onlyNew,intro,opt){opt=opt||{};if(!opt.list&&!notes.length&
 function closeLayer(fromPop){if(!ly)return;ly.classList.remove('on');R.classList.remove('fru-open');ly.querySelectorAll('video,audio').forEach(m=>{try{m.pause()}catch(e){}});if(!fromPop&&history.state&&history.state.fruly)history.back()}
 /* special days take the screen once; everyday notes wait in the Letterbox */
 let tried=false;
-function maybeShow(){if(!me||tried)return;const g=occGroup();if(!g)return;if(document.querySelector('.fru-sh.on')||(ly&&ly.classList.contains('on')))return;if(Date.now()<quiet){setTimeout(maybeShow,quiet-Date.now()+50);return}tried=true;setTimeout(()=>showOcc(g),500)}
+function maybeShow(){if(!me||tried||back/*BUG4*/)return;const g=occGroup();if(!g)return;if(document.querySelector('.fru-sh.on')||(ly&&ly.classList.contains('on')))return;if(Date.now()<quiet){setTimeout(maybeShow,quiet-Date.now()+50);return}tried=true;setTimeout(()=>showOcc(g),500)}
 /* "when you feel low" notes: a quiet offer when the reader taps Heavy or Low */
 /*BUG3*//* low(): opens the notes for a low day and offers the ones you have not read. True when there is one. At most one offer a day, unless a new one opened */
 async function low(){if(!me)return false;const r=await sb.rpc('unlock_low');if(r.error)return false;await fetchNotes();const ids=LS.get('seen',[]),day=dayAt(0),fresh=notes.filter(n=>n.lock_kind==='low'&&!ids.includes(n.id));
@@ -7000,14 +7113,16 @@ async function low(){if(!me)return false;const r=await sb.rpc('unlock_low');if(r
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mood="in"]');if(!b||+b.dataset.v>2||!me)return;
  try{const f=await low();if(f)setTimeout(()=>offer(f),700)}catch(x){}});
 /* ---------- start ---------- */
-async function start(){segKept();try{if(!localStorage.getItem(TOK)&&!JOIN){paintRow();return}await who();paintRow();if(JOIN){openJoin(user?'in':'up');return}if(!me)return;await fetchNotes();maybeShow()}catch(e){paintRow()}}
+async function start(){segKept();try{if(!localStorage.getItem(TOK)&&!JOIN){paintRow();return}await who();paintRow();/*BUG4*/if(JOIN){if(user||!LV.will('code'))openJoin(user?'in':'up');return}if(!me)return;await arrived();await fetchNotes();maybeShow()}catch(e){paintRow()}}
 new MutationObserver(()=>segKept()).observe(document.body,{childList:true});
 const ld=$('ld');if(ld)new MutationObserver(()=>{const b=$('fruBox'),d=$('ldDoors'),gr=$('ldGrid')||d;if(d&&(!b||b.parentNode!==gr.parentNode||!(gr.compareDocumentPosition(b)&4)))paintRow()}).observe(ld,{childList:true,subtree:true});
 /*BUG3*/const tokId=v=>{try{return JSON.parse(v).user.id||''}catch(e){return ''}},forget=()=>{me=null;user=null;circle=null;members=[];notes=[];sealed=[];smiles=[];arcAll=[];arcSent=[];noteOff()};
 const again=()=>{if(lost&&isIn())who().then(()=>{paintRow();if(JOIN&&!me){openJoin('in');return}if(me)return fetchNotes().then(maybeShow)}).catch(()=>{})};addEventListener('online',()=>setTimeout(again,800));
-addEventListener('storage',e=>{if(e.key===TOK&&tokId(e.newValue)!==tokId(e.oldValue)){forget();start()}});/*ACC*/addEventListener('happy:in',()=>{me=null;const go=()=>document.querySelector('.emb-sh.emb-on')?setTimeout(go,400):start().then(()=>{if(Date.now()-(window.__fruStart||0)<3e5&&!me){window.__fruStart=0;openJoin('in',true)}});go()});addEventListener('happy:gone',()=>{forget();LS.set('mem',0);paintRow()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(me)fetchNotes().catch(()=>{});else again()/*BUG3*/});
-if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
+addEventListener('storage',e=>{if(e.key===TOK&&tokId(e.newValue)!==tokId(e.oldValue)){forget();start()}});/*ACC*/addEventListener('happy:in',()=>{me=null;const go=()=>document.querySelector('.emb-sh.emb-on')?setTimeout(go,400):start().then(()=>{/*BUG4*/const t=LS.get('start',0);LS.set('start',0);if(Date.now()-t<9e5&&!me)openJoin('in',true)});go()});addEventListener('happy:gone',()=>{forget();LS.set('mem',0);paintRow()});
+/*BUG4*/function renew(){if(!ly||!ly.classList.contains('on')||!ly._ns||Date.now()-ly._at<3e6)return;ly._at=Date.now();
+ ly._ns.forEach(async(z,k)=>{const el=ly._sls[k]&&ly._sls[k].querySelector('.m>*');if(!el||(el.tagName==='IMG'?el.naturalWidth:!el.paused))return;const u=await msrc(z.n).catch(()=>'');if(!u)return;z.src=u;const t=el.currentTime||0;el.src=u;if(t)el.currentTime=t})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rec&&rec.cut)rec.cut();return}renew();if(me)fetchNotes().catch(()=>{});else again()/*BUG3*/});
+let ready=Promise.resolve();const go0=()=>{ready=start()};if(document.readyState==='loading')addEventListener('DOMContentLoaded',go0);else go0();
 window.happyFromUs={/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:()=>me?openCompose():toast('No connection right now. Try again in a moment.'),get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>openJoin('up',true)};
 })();
 </script>
@@ -7572,7 +7687,7 @@ async function open(k,o){o=o||{};
  const ti=$('rdTitle');ti.classList.remove('rd-gone');ti.querySelector('.rd-tb').textContent=META.t||'';ti.querySelector('.rd-ta').textContent=META.a||'';
  $('rdBt').textContent=META.t||'';
  const h=new Date().getHours();if(h>=21||h<5)bed(true,true);else if(R.classList.contains('rd-bed'))bed(false,true);
- R.classList.add('rd-on');D.classList.add('rd-on');
+ R.classList.add('rd-on');D.classList.add('rd-on');/*BUG4*/window.happyLeave.stay('book',true);
  if(!pushed){history.pushState({hx:'rd'},'',location.href);pushed=true}
  const fr=o.from&&o.from.getBoundingClientRect&&o.from.getBoundingClientRect();
  if(fr&&fr.width&&!RM.matches&&R.animate){const ins=`inset(${fr.top}px ${innerWidth-fr.right}px ${innerHeight-fr.bottom}px ${fr.left}px round 6px)`;
@@ -7593,12 +7708,14 @@ async function open(k,o){o=o||{};
  const wait=Math.max(0,700-(performance.now()-t0));
  setTimeout(()=>{ti.classList.add('rd-gone');if(pos&&pos.i>0&&!pos.fresh){const el=findEl({c,i:pos.i});el&&el.tagName==='P'&&(el.classList.remove('rd-glow'),void el.offsetWidth,el.classList.add('rd-glow'));toast('Back where you left off')}},wait);
  if(!pos)save()}
-function close(fromPop){if(!R.classList.contains('rd-on'))return;if(T)endTurn(false);ctl(false);save(true);closing=true;
+function close(fromPop){if(!R.classList.contains('rd-on'))return;/*BUG4*/window.happyLeave.stay('book',false);if(T)endTurn(false);ctl(false);save(true);closing=true;
  if(pushed){pushed=false;if(!fromPop&&history.state&&history.state.hx==='rd')history.back()}
  const done=()=>{closing=false;if(T){cancelAnimationFrame(T.raf);T=null;busy=false}R.classList.remove('rd-on');D.classList.remove('rd-on');FL.innerHTML='';VP.querySelectorAll('.rd-cl').forEach(n=>n.remove());BOOK=null;dispatchEvent(new CustomEvent('happy:reader',{detail:{closed:1}}))};
  if(RM.matches||!R.animate){done();return}
  R.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.97)'}],{duration:300,easing:'ease-in'}).onfinish=done}
 addEventListener('popstate',()=>{if(pushed&&!(history.state&&history.state.hx==='rd')){pushed=false;close(true)}});
+/*BUG4*/window.happyLeave.room('book',()=>R.classList.contains('rd-on')&&!closing&&BOOK&&META?{k:META.k,t:META.t,a:META.a,w:$('rdWrite').classList.contains('rd-v')?$('rdWt').value:null}:0,
+ async d=>{const known=((window.happyBooks&&happyBooks.list)||[]).some(b=>b.k===d.k);await open(d.k,known?{}:{book:{k:d.k,t:d.t||'',a:d.a||''}});if(d.w!=null&&BOOK&&META.k===d.k){$('rdWt').value=d.w;openWrite()}});
 window.happyReader={open,close,get book(){return META}};
 })();
 </script>
@@ -7767,8 +7884,10 @@ const mine=()=>J.filter(x=>!x.gone);
 const fmt=at=>{const d=new Date(at),o={day:'numeric',month:'short'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';return d.toLocaleDateString('en-GB',o)};
 const when=x=>x.when||x.at;
 /* pictures and voices live in this browser's own store (IndexedDB), and in the account once you sign in */
-let dbP=null;const db=()=>dbP||(dbP=new Promise((ok,no)=>{const r=indexedDB.open('happy-jar',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>ok(r.result);r.onerror=()=>{dbP=null;no(r.error)}}));
-const tx=(m,f)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction('m',m),q=f(t.objectStore('m'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)}));
+/*BUG4*//* after some time in the background an iPhone cuts this connection, or never answers (WebKit 277615): then a new connection, and once more */
+const LV=window.happyLeave;let dbP=null;const db=()=>{if(dbP)return dbP;const p=dbP=LV.limit(new Promise((ok,no)=>{const r=indexedDB.open('happy-jar',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>{const d=r.result,off=()=>{if(dbP===p)dbP=null};d.onclose=off;d.onversionchange=()=>{d.close();off()};ok(d)};r.onerror=()=>no(r.error)}),4000);p.catch(()=>{if(dbP===p)dbP=null});return p};
+const once=(m,f)=>db().then(d=>LV.limit(new Promise((ok,no)=>{const t=d.transaction('m',m),q=f(t.objectStore('m'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)}),m==='readonly'?6000:15000));
+const tx=(m,f)=>once(m,f).catch(e=>{if(e&&e.name==='QuotaExceededError')throw e;dbP=null;return once(m,f)});
 /* stored as bytes + type: Safari has lost Blobs kept in IndexedDB before */
 const store={put:async(id,b)=>{const buf=await b.arrayBuffer();return tx('readwrite',s=>s.put({buf,type:b.type},id))},get:id=>tx('readonly',s=>s.get(id)).then(v=>v?new Blob([v.buf],{type:v.type}):null),del:id=>tx('readwrite',s=>s.delete(id)),clear:()=>tx('readwrite',s=>s.clear())};
 const urls={};
@@ -7826,10 +7945,12 @@ let pickN=0;window.happyPick=(accept,cb)=>{const o=$('happyFile');if(o)o.remove(
  addEventListener('focus',look);addEventListener('pageshow',look);document.addEventListener('visibilitychange',look);document.body.appendChild(i);i.click()};
 /* a photo or voice you did not tap Keep on yet waits here, also when the phone closes Happy */
 const DR='happy.jar.draft',CAM='happy.jar.cam';let dq=Promise.resolve();
-const dNote=()=>{if(att)LS.set(DR,{kind:att.kind,t:$('jarIn').value,d:$('jarWd').value})};
-function dKeep(a){dq=dq.then(()=>a?store.put('draft',a.blob).then(()=>{if(att===a)dNote()}):(localStorage.removeItem(DR),store.del('draft'))).catch(()=>{})}
-async function dBack(){await dq;const d=LS.get(DR,null);if(!d||att||rec)return;const b=await store.get('draft').catch(()=>null);if(!b){LS.set(DR,null);return}if(att||rec||sh.hidden)return;
- setAtt({kind:d.kind==='voice'?'voice':'photo',blob:b,url:URL.createObjectURL(b)});if(!$('jarIn').value&&d.t){$('jarIn').value=d.t;grow()}if(d.d&&!$('jarWd').value){$('jarWd').value=d.d;paintWhen()}}
+/*BUG4*//* the words wait here too, also without a photo. pend: a photo or voice that is on the phone but could not be read just now */
+let pend='';const dNote=()=>{const t=$('jarIn').value,k=att?kept===att?att.kind:'':pend;if(k||t.trim())LS.set(DR,{kind:k,t,d:$('jarWd').value});else try{localStorage.removeItem(DR)}catch(e){}};
+let kept=null;function dKeep(a){pend='';dq=dq.then(()=>a?store.put('draft',a.blob).then(()=>{if(att===a){kept=a;dNote()}}):(kept=null,dNote(),store.del('draft'))).catch(()=>dNote())}
+async function dBack(){await dq;const d=LS.get(DR,null);if(!d||att||rec)return;if(!$('jarIn').value&&d.t){$('jarIn').value=d.t;grow()}if(d.d&&!$('jarWd').value){$('jarWd').value=d.d;paintWhen()}if(!d.kind)return;
+ let b;try{b=await store.get('draft')}catch(e){pend=d.kind;say('Your '+(d.kind==='voice'?'voice note':'photo')+' is safe, but your phone can\u2019t open it right now. Close the jar and open it again.');return}
+ if(att||rec||sh.hidden)return;if(!b){dNote();say('Your '+(d.kind==='voice'?'voice note':'photo')+' did not stay on this phone. Please add it once more.');return}setAtt({kind:d.kind==='voice'?'voice':'photo',blob:b,url:URL.createObjectURL(b)})}
 const say=t=>{$('jarMsg').textContent=t||''};
 const grow=()=>{const i=$('jarIn');i.style.height='auto';i.style.height=Math.min(140,i.scrollHeight)+'px'};
 $('jarIn').placeholder=ASK[0];$('jarIn').oninput=()=>{grow();dNote()};
@@ -7844,12 +7965,12 @@ $('jarPh').onclick=()=>{stopRec(true);say('');
  /* if the phone closes Happy while the camera is open, this brings you back to the jar with your words */
  const clr=()=>{try{localStorage.removeItem(CAM)}catch(e){}removeEventListener('pointerdown',clr,true)};
  try{localStorage.setItem(CAM,JSON.stringify({at:Date.now(),t:$('jarIn').value,d:$('jarWd').value}))}catch(e){}
- happyPick('image/*',async f=>{clr();if(!f)return;const A=$('jarAt');if(!att){A.hidden=false;A.innerHTML='<span class="jar-pr jar-wait" role="img" aria-label="Getting your photo"><i></i></span>'}
-  try{const b=await shrink(f);stopRec(true);setAtt({kind:'photo',blob:b,url:URL.createObjectURL(b)});if(!D.classList.contains('jar-open'))keepIn()}
-  catch(e){if(!att)setAtt(null);say('That photo did not open. Try another one.')}});
+ /*BUG4*//* coming: the photo is picked, but the phone is still making it ready. Keep waits for it */happyPick('image/*',f=>{if(!f){clr();return}const A=$('jarAt');if(!att){A.hidden=false;A.innerHTML='<span class="jar-pr jar-wait" role="img" aria-label="Getting your photo"><i></i></span>'}
+  const job=coming=(async()=>{try{const b=await shrink(f);stopRec(true);setAtt({kind:'photo',blob:b,url:URL.createObjectURL(b)});await Promise.race([dq,LV.nap(1500)]);return true}
+  catch(e){if(!att)setAtt(null);say('That photo did not open. Try another one.')}finally{clr()}})();job.then(ok=>{if(coming===job)coming=null;if(ok&&!D.classList.contains('jar-open'))keepIn()})});
  setTimeout(()=>addEventListener('pointerdown',clr,true),0)};
 try{const c=JSON.parse(localStorage.getItem(CAM)||'null');localStorage.removeItem(CAM);if(c&&Date.now()-c.at<9e5)setTimeout(()=>{if(!sh.hidden||D.classList.contains('rd-on'))return;open();if(c.t&&!$('jarIn').value){$('jarIn').value=c.t;grow()}if(c.d){$('jarWd').value=c.d;paintWhen()}if(!att)say('Your phone closed Happy while the camera was open. Please take the photo once more.')},900)}catch(e){}
-let recId=0;
+let recId=0;/*BUG4*/document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec&&rec.off)rec.off()});LV.room('jar',()=>D.classList.contains('jar-open')&&(att||rec||$('jarIn').value.trim())?1:0,()=>open());
 function stopRec(drop){recId++;if(!rec)return;rec.drop=!!drop;const r=rec;rec=null;clearInterval(recT);try{r.m.state!=='inactive'&&r.m.stop()}catch(e){}}
 $('jarVo').onclick=async()=>{if(rec){stopRec();return}say('');if(!navigator.mediaDevices||!window.MediaRecorder){say('Voice does not work in this browser. Words and photos do.');return}
  const id=++recId;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){say('Allow the microphone to record your voice.');return}
@@ -7857,17 +7978,18 @@ $('jarVo').onclick=async()=>{if(rec){stopRec();return}say('');if(!navigator.medi
  const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));const m=new MediaRecorder(st,Object.assign({audioBitsPerSecond:48000},mt?{mimeType:mt}:{})),R={m},parts=[];
  let ac=null,an=null;try{ac=new(window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=64;ac.createMediaStreamSource(st).connect(an)}catch(e){}
  m.ondataavailable=e=>e.data.size&&parts.push(e.data);
- m.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(ac)ac.close();clearInterval(recT);if(rec===R)rec=null;if(R.drop||!parts.length){if(!att)setAtt(null);return}const type=(m.mimeType||'audio/mp4').split(';')[0],b=new Blob(parts,{type});setAtt({kind:'voice',blob:b,url:URL.createObjectURL(b)})};
- setAtt(null);rec=R;const A=$('jarAt');A.hidden=false;A.innerHTML=`<div class="jar-rec"><button type="button" aria-label="Stop recording"></button><i aria-hidden="true">${'<u></u>'.repeat(9)}</i><span>0:00</span></div>`;A.querySelector('button').onclick=()=>stopRec();
+ m.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(ac)ac.close();clearInterval(recT);if(rec===R)rec=null;if(R.drop||!parts.length){if(!att)setAtt(null);return}const type=(m.mimeType||'audio/mp4').split(';')[0],b=new Blob(parts,{type});setAtt({kind:'voice',blob:b,url:URL.createObjectURL(b)});/*BUG4*/if(R.cut)say('The recording stopped. What you said is here.')};
+ setAtt(null);rec=R;/*BUG4*//* you leave, or a call takes the microphone: stop, and keep what you said */R.off=()=>{if(rec===R){R.cut=true;stopRec()}};st.getTracks().forEach(t=>{t.onended=R.off;t.onmute=()=>setTimeout(()=>t.muted&&R.off(),900)});const A=$('jarAt');A.hidden=false;A.innerHTML=`<div class="jar-rec"><button type="button" aria-label="Stop recording"></button><i aria-hidden="true">${'<u></u>'.repeat(9)}</i><span>0:00</span></div>`;A.querySelector('button').onclick=()=>stopRec();
  const t0=Date.now(),bars=[...A.querySelectorAll('u')],d=new Uint8Array(32);m.start();
  recT=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);A.querySelector('span').textContent='0:'+String(s).padStart(2,'0');if(an){an.getByteFrequencyData(d);bars.forEach((b,i)=>b.style.transform=`scaleY(${Math.max(.15,d[1+i*2]/255)})`)}if(s>=59)stopRec()},100)};
-/*BUG3*/async function keepIn(){if(busy)return;busy=true;try{await keepNow()}finally{busy=false}}
+/*BUG3*/let coming=null;async function keepIn(){if(busy)return;busy=true;try{if(coming&&!await coming)return;/*BUG4*/await keepNow()}finally{busy=false}}
 async function keepNow(){const i=$('jarIn'),v=i.value.trim();if(rec){const r=rec;await new Promise(ok=>{r.m.addEventListener('stop',()=>setTimeout(ok,0));stopRec()})}
  if(!v&&!att){i.focus();return}
  say('');const d=$('jarWd').value,it={t:v,kind:att?att.kind:'line',src:''};if(d&&!(d.length===10&&d>='1900-01-01'&&d<=dayS(new Date()))){say('Pick today, or a day before.');return}if(d&&d!==dayS(new Date()))it.when=new Date(d+'T12:00').getTime();
- let ok=null;try{ok=await add(it,att?{blob:att.blob}:{})}catch(e){}
+ let ok=null,er=null;try{ok=await add(it,att?{blob:att.blob}:{})}catch(e){er=e}
+ /*BUG4*/if(!ok&&er&&er.name!=='QuotaExceededError'){say('Your phone did not take it just now. Please try once more.');return}
  if(!ok){say('This phone has no room left for it.'+(att?' Try without the '+(att.kind==='photo'?'photo':'voice note')+'.':' Your words are still here, so you can copy them.'));return}
- setAtt(null);i.value='';grow();i.blur();$('jarWd').value='';paintWhen();i.placeholder=ASK[++askI%ASK.length]}
+ setAtt(null);i.value='';grow();i.blur();$('jarWd').value='';paintWhen();dNote();/*BUG4*/i.placeholder=ASK[++askI%ASK.length]}
 $('jarAdd').onclick=keepIn;$('jarIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();keepIn()}};
 $('jarSafe').onclick=()=>{close();setTimeout(()=>window.happyAcc&&happyAcc.open('up'),420)};
 
@@ -7919,7 +8041,7 @@ setTimeout(homeRow,900);setTimeout(homeRow,2500);addEventListener('happy:jar',pa
 /* the account changed the list (sign-in, another device, sign-out) */
 function reload(){J=load();paintRow();if(!sh.hidden){draw();if(!$('jarAll').hidden)J.length?all():allOff()}}
 
-window.happyJar={add,show,open,close,list:()=>load(),reload,store,has:o=>load().some(x=>x.origin&&x.origin===o),forget(){if(att)setAtt(null);LS.set(DR,null);for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}return store.clear().catch(()=>{})}};
+window.happyJar={add,show,open,close,list:()=>load(),reload,store,has:o=>load().some(x=>x.origin&&x.origin===o),forget(){if(att)setAtt(null);/*BUG4*/pend='';$('jarIn').value='';$('jarWd').value='';paintWhen();LS.set(DR,null);for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}return store.clear().catch(()=>{})}};
 })();
 </script>
 <!-- JAR END -->
@@ -8678,15 +8800,18 @@ function rise(){const tg=seatTarget();E.mode='rise';E.x=tg.x;E.y=tg.y+60;E.r=tg.
   if(k<1)requestAnimationFrame(up);else{E.mode='seat';setTimeout(()=>{E.expr=night()?'sleepy':'open';blinkT=0;setTimeout(()=>{blinkT=0;E.hop=7;E.flare=.35;E.tlx=-.2;E.tly=.35;glanceEnd=E.t+1.4},380)},250)}})()}
 
 /* ---------- sound: soft fire crackle while you hold Ember ---------- */
-let ac,master;
-function audio(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+let ac,master;/*BUG4*//* acOld: not heard since you left. When the phone can't wake this sound any more, your next touch makes a new one */const LV=window.happyLeave;let acOld=false,acN=0;
+function audio(){if(ac&&!acOld)return;if(ac){try{ac.close().catch(()=>{})}catch(_){}pout=null}acOld=false;const me=++acN;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
  const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
  const bed=ac.createBufferSource();bed.buffer=b;bed.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=480;bed.connect(lp);lp.connect(master);bed.start();
  const pb=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),pd=pb.getChannelData(0);for(let i=0;i<pd.length;i++)pd[i]=(Math.random()*2-1)*Math.exp(-i/(pd.length*.12));
- const crk=()=>{if(master.gain.value>.01){const s=ac.createBufferSource();s.buffer=pb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*2600;bp.Q.value=1.2;
+ const crk=()=>{if(me!==acN)return;/*BUG4*/if(master.gain.value>.01){const s=ac.createBufferSource();s.buffer=pb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*2600;bp.Q.value=1.2;
   const gg=ac.createGain();gg.gain.value=(.15+Math.random()*.5)*(pet?1-.7*pet.shown:1);s.connect(bp);bp.connect(gg);gg.connect(master);s.start()}setTimeout(crk,(40+Math.random()*Math.random()*700)*(pet?1+9*pet.shown:1))};crk()}
 function sound(v,t=1.2){try{audio();ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(v,ac.currentTime,t/3);if(!v)setTimeout(()=>{if(master.gain.value<.01&&!breathing&&!pet)ac.suspend()},t*1500)}catch(_){}}
 
+/*BUG4*/document.addEventListener('visibilitychange',async()=>{if(!ac)return;if(document.hidden){acOld=true;try{ac.suspend().catch(()=>{})}catch(_){}return}
+ if(!breathing&&!(pet&&petOn))return;const c=ac;if(await LV.wake(c)&&c===ac)acOld=false});
+addEventListener('pointerup',()=>{if(acOld&&breathing&&!document.hidden)sound(.32,1)},true);
 /* ---------- 2. tap = heavy-day sheet, hold = breathe together ---------- */
 let holdT,downAt=0;
 HIT.addEventListener('pointerdown',e=>{if(breathing)return;e.preventDefault();lastInput=performance.now();
@@ -8699,9 +8824,9 @@ HIT.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDef
 HIT.addEventListener('contextmenu',e=>e.preventDefault());
 
 let braf,period=10.9,targetP=10.9,phase=0,lastB=0,breathEnd=0,taps=[];
-function startBreath(){$('embLong')?.remove();breathing=true;D.classList.add('emb-up');E.ts=1;E.breath=E.s;E.expr='sleep';exprEnd=0;$('embBr').classList.add('emb-on');period=targetP=10.9;phase=0;lastB=performance.now();breathEnd=lastB+60000;$('embBw').dataset.k='';sound(.32,2);bloop()}
-function stopBreath(){breathing=false;cancelAnimationFrame(braf);$('embBr').classList.remove('emb-on');E.breath=0;sound(0,2);express('happy',1.4);setTimeout(lower,900)}
-function bloop(){braf=requestAnimationFrame(bloop);const t=performance.now(),dt=(t-lastB)/1000;lastB=t;
+function startBreath(){$('embLong')?.remove();breathing=true;LV.stay('breath',true);/*BUG4*/D.classList.add('emb-up');E.ts=1;E.breath=E.s;E.expr='sleep';exprEnd=0;$('embBr').classList.add('emb-on');period=targetP=10.9;phase=0;lastB=performance.now();breathEnd=lastB+60000;$('embBw').dataset.k='';sound(.32,2);bloop()}
+function stopBreath(){breathing=false;LV.stay('breath',false);/*BUG4*/cancelAnimationFrame(braf);$('embBr').classList.remove('emb-on');E.breath=0;sound(0,2);express('happy',1.4);setTimeout(lower,900)}
+function bloop(){braf=requestAnimationFrame(bloop);const t=performance.now();/*BUG4*/if(t-lastB>1500){breathEnd+=t-lastB;lastB=t}const dt=(t-lastB)/1000;lastB=t;
  period+=(targetP-period)*(1-Math.exp(-dt/15));phase=(phase+dt/period)%1;const inh=.4;
  const k=phase<inh?.5-.5*Math.cos(Math.PI*phase/inh):.5+.5*Math.cos(Math.PI*(phase-inh)/(1-inh));
  E.breath+=(2.2+2*k-E.breath)*Math.min(1,dt*6);
@@ -8875,11 +9000,11 @@ function openPet(how){if(pet||party||breathing||hidden)return false;
  const now=performance.now(),f=homeRect();
  pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,hello:petHello,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};
  petScene();petCam(0);PEND.classList.remove('on');PSAY.classList.remove('on');PHI.classList.remove('on');PE.hidden=false;void PE.offsetWidth;PE.classList.add('on');D.classList.add('pet-on');
- lastK='pet';TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:pet.d};E.ts=1;E.a=Math.max(E.a,.6);
+ LV.stay('pet',true);/*BUG4*/lastK='pet';TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:pet.d};E.ts=1;E.a=Math.max(E.a,.6);
  history.pushState({hx:'pet'},'',location.href);openPet.f=document.activeElement;PE.focus({preventScroll:true});petBed();
  setTimeout(()=>{if(pet&&!pet.end&&!pet.said)petHello()},RM?100:pet.d*.7);return true}
 function petHello(){if(pet.how==='help')return;petSay(pet.how==='low'?'I\u2019m here.':night()?'I can\u2019t sleep yet.':'I can\u2019t sit still!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Pet me slowly')},1400)}
-function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p=pet;p.end=now;if(p.shown>.5)petAfter=now+60000;PP.on=petKey=false;clearTimeout(petSayT);PSAY.classList.remove('on');PHI.classList.remove('on');PEND.classList.remove('on');
+function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p=pet;p.end=now;LV.stay('pet',false);/*BUG4*/if(p.shown>.5)petAfter=now+60000;PP.on=petKey=false;clearTimeout(petSayT);PSAY.classList.remove('on');PHI.classList.remove('on');PEND.classList.remove('on');
  p.from=RM?null:homeRect();const d=RM?1:p.from?1150:640,tg=seatTarget();p.t0=now;p.d=d;lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d};PE.style.transitionDelay=p.from&&!RM?'.35s':'';PE.classList.remove('on');
  if(pout&&ac)pout.gain.setTargetAtTime(0,ac.currentTime,.15);sound(0,1);E.ts=1;
  setTimeout(()=>{if(pet!==p)return;pet=null;PE.hidden=true;dispatchEvent(new Event('happy:petend'));PE.style.transitionDelay='';D.classList.remove('pet-on');lower();express('happy',2);const f=openPet.f;if(f&&f.isConnected&&f!==document.body)try{f.focus({preventScroll:true})}catch(_){}},Math.max(d,p.from?1080:720));
@@ -8896,7 +9021,6 @@ function petBell(f,v=.05,w=0){if(!pout||!petOn||ac.state!=='running')return;cons
 PQ('.pet-s').onclick=()=>{petOn=!petOn;PQ('.pet-s').setAttribute('aria-pressed',petOn);if(petOn)petBed();else{if(pout)pout.gain.setTargetAtTime(0,ac.currentTime,.06);sound(0,.4)}};
 PQ('.pet-x').onclick=()=>closePet();
 PQ('.pet-e button').onclick=()=>{Object.assign(pet,{calm:0,done:0,stay:0,said:0,touched:false,exprEnd:0,t:0,b0:null,bw:'',sa:0,hintOff:0,sung:0,act:0});PP.hov=-9;PEND.classList.remove('on');petHint('');PE.focus({preventScroll:true});petHello()};
-document.addEventListener('visibilitychange',()=>{if(pet&&ac)document.hidden?ac.suspend():petOn&&ac.resume()});
 /* touch: the same hand works on the night meadow and, before that, on her stone at Home */
 const petNear=(x,y)=>Math.abs(x-E.x)<E.r*1.65&&y>E.y-E.r*3&&y<E.y+E.r*1.5;
 function petDown(e){PP.on=true;PP.type=e.pointerType;PP.x=PP.px=e.clientX;PP.y=PP.py=e.clientY;PP.t0=pet.t;PP.moved=0;PP.v=0;PP.over=petNear(PP.x,PP.y)}
@@ -9176,21 +9300,23 @@ function layer(inner,label,bye){/*BUG3*/const v=document.createElement('div');v.
  let down=false;v.addEventListener('pointerdown',e=>{down=e.target===v});
  let live=true;history.pushState({hx:'fut'},'',location.href);const pop=()=>{if(!(history.state&&history.state.hx==='fut'))close(true)};addEventListener('popstate',pop);const close=fromPop=>{if(!live)return;live=false;if(bye)bye();/*BUG3*/v.classList.remove('on');setTimeout(()=>v.remove(),400);removeEventListener('keydown',k);removeEventListener('popstate',pop);if(fromPop!==true&&history.state&&history.state.hx==='fut')history.back()};const k=e=>{if(e.key==='Escape')close()};addEventListener('keydown',k);
  v.addEventListener('click',e=>{if((e.target===v&&down)||e.target.closest('.futv-x'))close()});requestAnimationFrame(()=>v.classList.add('on'));return{v,close}}
-/*BUG3*//* draft: a letter you started and closed. It waits (in this visit) until you seal it, empty it or sign out. A letter can wait 30 years at most */
-let draft=null;addEventListener('happy:gone',()=>{draft=null});
+/*BUG3*//* draft: a letter you started and closed. It waits until you seal it, empty it or sign out. A letter can wait 30 years at most.
+   BUG4: it waits on this phone, because the phone itself can close Happy while you write */
+const DK='happy.future.draft',LV=window.happyLeave;let draft=LV.get(DK,null);const hold=d=>{draft=d;d?LV.set(DK,d):LV.del(DK)};addEventListener('happy:gone',()=>hold(null));
+LV.room('letter',()=>{const t=document.querySelector('.futv.on #futT');return t&&t.value.trim()?1:0},()=>{if(draft)compose()});
 function compose(){const D0=draft;let when=D0?D0.when:'low',sealed=false,hush=false;const min=today(),max=(+min.slice(0,4)+30)+min.slice(4);
  const L=layer(`<h2>A note for future you</h2><p class="fut-s">A letter from you to you. It stays sealed until the day you pick.</p>
  <div class="fut-pap"><textarea class="fut-ta" id="futT" maxlength="400" placeholder="Dear me, on a day like this\u2026" aria-label="Your note"></textarea></div>
  <div class="fut-when" role="group" aria-label="When it opens"><button type="button" data-w="low" aria-pressed="${when==='low'}">On a low day</button><button type="button" data-w="date" aria-pressed="${when==='date'}">On a date</button></div>
  <input type="date" class="fut-dt" id="futD" min="${min}" max="${max}"${when==='date'?'':' hidden'} aria-label="Open on this date">
- <div class="fut-row"><button type="button" class="fut-lnk" id="futC">Write to someone else instead</button><button type="button" class="fut-go" id="futGo" disabled>Seal it</button></div><p class="fut-er" role="alert"></p>`,'A note for future you',()=>{if(sealed)return;const v=t.value;draft=v.trim()?{t:v,when,date:dt.value}:null;if(draft&&!hush&&window.happyEmber)happyEmber.toast('Not sealed yet. Your letter waits here for you.')});/*BUG3*/
+ <div class="fut-row"><button type="button" class="fut-lnk" id="futC">Write to someone else instead</button><button type="button" class="fut-go" id="futGo" disabled>Seal it</button></div><p class="fut-er" role="alert"></p>`,'A note for future you',()=>{if(sealed)return;keep();if(draft&&!hush&&window.happyEmber)happyEmber.toast('Not sealed yet. Your letter waits here for you.')});/*BUG3*/
  const t=L.v.querySelector('#futT'),go=L.v.querySelector('#futGo'),dt=L.v.querySelector('#futD');
- const ok=()=>{go.disabled=!t.value.trim()||(when==='date'&&!dt.value)};/*BUG3*/const say=m=>{L.v.querySelector('.fut-er').textContent=m||''};t.oninput=ok;dt.oninput=()=>{say();ok()};if(D0){t.value=D0.t;dt.value=D0.date||'';ok()}setTimeout(()=>t.focus(),400);
+ const keep=()=>hold(t.value.trim()?{t:t.value,when,date:dt.value}:null),ok=()=>{go.disabled=!t.value.trim()||(when==='date'&&!dt.value);if(!sealed)keep()};/*BUG3*/const say=m=>{L.v.querySelector('.fut-er').textContent=m||''};t.oninput=ok;dt.oninput=()=>{say();ok()};if(D0){t.value=D0.t;dt.value=D0.date||'';ok()}setTimeout(()=>t.focus(),400);
  L.v.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{say();/*BUG3*/when=b.dataset.w;L.v.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));dt.hidden=when!=='date';if(when==='date'&&!dt.value){const d=new Date(Date.now()+30*864e5);dt.value=today(d)}ok()});
  L.v.querySelector('#futC').onclick=()=>{hush=true;/*BUG3*/L.close();setTimeout(()=>{const F=window.happyFromUs;if(F&&F.member&&F.compose)F.compose();else if(F&&F.start)F.start()},420)};
 /*BUG3*/go.onclick=()=>{const v=t.value.trim();if(!v||sealed)return;if(when==='date'&&!(dt.value.length===10&&dt.value>=today()&&dt.value<=max)){say('Pick today, or a later day.');return}
   const n=get();n.push({id:Date.now().toString(36),t:v,at:Date.now(),open:when,date:when==='date'?dt.value:'',done:false});
-  if(!put(n)){say('This phone has no room left, so your letter is not sealed. Your words are still here, so you can copy them.');return}sealed=true;go.disabled=true;draft=null;
+  if(!put(n)){say('This phone has no room left, so your letter is not sealed. Your words are still here, so you can copy them.');return}sealed=true;go.disabled=true;hold(null);
   L.v.querySelector('.fut-pap').classList.add('fut-seal');if(window.happyEmber){happyEmber.express('happy',1.6)}
   setTimeout(()=>{L.close();if(window.happyEmber)happyEmber.toast(when==='low'?'Sealed. It will find you on a low day.':'Sealed until '+new Date(dt.value+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'long'})+'.')},850)}}
 function show(id){const n=get(),x=n.find(y=>y.id===id);if(!x)return;x.done=true;x.openedAt=Date.now();put(n);
@@ -9333,18 +9459,24 @@ async function refresh(){try{const r=await fetch(SB+'/rest/v1/postcards?select=i
 /* owner: Manu's accounts see "Write this week's postcard" */
 async function checkOwner(){try{if(!localStorage.getItem(TOK)||!window.happyKeep||!happyKeep.client)return;const c=await happyKeep.client();if(!c)return;const r=await c.rpc('is_postcard_owner');if(r.data===true){owner=true;paint()}}catch(e){}}
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/jpeg',.85)};im.onerror=rej;im.src=u})}
-function writer(){let blob=null;
+/*BUG4*//* words and photo wait on this phone until the postcard is sent */
+const PC='happy.pc.draft',LV=window.happyLeave;addEventListener('happy:gone',()=>LV.del(PC));LV.room('postcard',()=>document.querySelector('.pcv.on #pcwT')?1:0,()=>{if(localStorage.getItem(TOK))writer()});
+function writer(){let blob=null,coming=null;
  const L=layer(`<h2>This week\u2019s postcard</h2><label class="pcw-ph" id="pcwPh">Add a photo of a moment<input type="file" accept="image/*" hidden id="pcwF"></label>
  <textarea class="pcw-ta" id="pcwT" maxlength="240" placeholder="One to three lines. Everyone on Happy sees this."></textarea>
  <div class="pcw-row"><span id="pcwN">0/240</span><button type="button" class="pcw-go" id="pcwGo" disabled>Send to everyone</button></div>
  <div class="pcw-row"><span>Signed \u201c\u2014 Manu\u201d. No replies, no names. Shows for 8 days.</span></div>`,'Write this week\u2019s postcard');
  const t=L.v.querySelector('#pcwT'),go=L.v.querySelector('#pcwGo'),ph=L.v.querySelector('#pcwPh');
- t.oninput=()=>{L.v.querySelector('#pcwN').textContent=t.value.length+'/240';go.disabled=!t.value.trim()};
- L.v.querySelector('#pcwF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{blob=await shrink(f);ph.style.backgroundImage='url('+URL.createObjectURL(blob)+')';ph.firstChild.textContent=''}catch(x){ph.firstChild.textContent='That photo did not load. Try another.'}};
- go.onclick=async()=>{go.disabled=true;go.textContent='Sending\u2026';try{const c=await happyKeep.client();let path=null;
+ t.oninput=()=>{L.v.querySelector('#pcwN').textContent=t.value.length+'/240';go.disabled=!t.value.trim();t.value.trim()||blob?LV.set(PC,{t:t.value,p:!!blob}):LV.del(PC)};
+ const pic=()=>{ph.style.backgroundImage='url('+URL.createObjectURL(blob)+')';ph.firstChild.textContent=''},w=LV.get(PC,null);
+ if(w){t.value=w.t||'';t.oninput();if(w.p){LV.set(PC,w);happyJar.store.get('pc-draft').then(b=>{if(b&&!blob){blob=b;pic()}}).catch(()=>{})}}
+ L.v.querySelector('#pcwF').onclick=()=>LV.mark();L.v.querySelector('#pcwF').addEventListener('cancel',()=>LV.unmark());
+ L.v.querySelector('#pcwF').onchange=e=>{const f=e.target.files[0];if(!f){LV.unmark();return}ph.firstChild.textContent='Getting your photo…';
+  const job=coming=(async()=>{try{blob=await shrink(f);pic();LV.set(PC,{t:t.value,p:true});happyJar.store.put('pc-draft',blob).catch(()=>{});return true}catch(x){ph.firstChild.textContent='That photo did not load. Try another.'}finally{LV.unmark()}})();job.then(()=>{if(coming===job)coming=null})};
+ go.onclick=async()=>{go.disabled=true;/*BUG4*/if(coming){go.textContent='One moment…';if(!await coming){go.disabled=false;go.textContent='Send to everyone';return}}go.textContent='Sending\u2026';try{const c=await happyKeep.client();let path=null;
   if(blob){path=Date.now().toString(36)+'.jpg';const u=await c.storage.from('postcards').upload(path,blob,{contentType:'image/jpeg'});if(u.error)throw u.error}
   const ins=await c.from('postcards').insert({body:t.value.trim(),photo_path:path});if(ins.error)throw ins.error;
-  L.close();await refresh();paint();if(window.happyEmber)happyEmber.toast('Sent. Everyone sees it on Home now.')}catch(x){go.disabled=false;go.textContent='Try again'}}}
+  LV.del(PC);happyJar.store.del('pc-draft').catch(()=>{});L.close();await refresh();paint();if(window.happyEmber)happyEmber.toast('Sent. Everyone sees it on Home now.')}catch(x){go.disabled=false;go.textContent='Try again'}}}
 paint();
 const ld=$('ld');if(ld)new MutationObserver(()=>{const d=$('ldDoors'),el=$('gftCard');if(d&&(!el||!el.isConnected))paint()}).observe(ld,{childList:true,subtree:true});
 setTimeout(refresh,1200);setTimeout(checkOwner,2500);
@@ -10738,7 +10870,7 @@ function guess(){try{const k=localStorage.getItem('happy.help.cc');if(k)return k
  const m=/-([A-Z]{2})\b/.exec(navigator.language||'');return m&&CODES.includes(m[1])?m[1]:''}
 const inOf=c=>(/^(US|GB|NL|PH|AE|BS|GM|MV|DO|KY|CZ|CD|CG|CF|MH|SB|KM|FK|TC|VG|VI|CK|FO|MP|SC)$/.test(c)&&!/^(The|Czechia)/.test(nameOf(c))?'the ':'')+nameOf(c);
 const phone=()=>matchMedia('(pointer:coarse)').matches,esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let cc='',root=null,solo=null,step='',line=0,down=false,pinged=0,went='',net=true;
+let cc='',root=null,solo=null,step='',next='',line=0,down=false,pinged=0,went='',net=true;
 const listUrl=()=>'https://findahelpline.com/countries/'+cc.toLowerCase(),googleUrl=()=>'https://www.google.com/search?q='+encodeURIComponent('emotional support helpline'+(cc?' in '+inOf(cc):' near me'));
 const hasList=()=>!!cc&&HAVE.includes(' '+cc.toLowerCase()+' ');
 /* is the list reachable? asked once when the help screen opens. No answer in 6 seconds = use Google. Sends nothing about the person. */
@@ -10774,13 +10906,15 @@ addEventListener('popstate',()=>{if(solo&&!(history.state&&history.state.hx==='h
 async function send(b){const t=LINES[line];if(navigator.share){try{await navigator.share({text:t});if(root)show('sent');return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(t);show('copied')}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';root.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();if(ok)show('copied');else b.textContent='Write this one yourself: it is short'}}
 function wire(el){el.addEventListener('click',e=>{const l=e.target.closest('[data-ln]');if(l){line=+l.dataset.ln;show('msg',1);root.querySelectorAll('[data-ln]')[line].focus({preventScroll:true});return}
-  const o=e.target.closest('[data-out]');if(o){went=o.dataset.out;const k=went==='sms'?'sent':'back';setTimeout(()=>root&&show(k),900);return}
+  const o=e.target.closest('[data-out]');if(o){went=o.dataset.out;const k=next=went==='sms'?'sent':'back';setTimeout(()=>{next='';root&&show(k)},900);return}
   const g=e.target.closest('[data-go]');if(!g)return;const k=g.dataset.go;if(k==='sit')sit();else if(k==='send')send(g);else show(k)});
  el.addEventListener('change',e=>{if(e.target.tagName!=='SELECT')return;cc=e.target.value;try{cc?localStorage.setItem('happy.help.cc',cc):localStorage.removeItem('happy.help.cc')}catch(_){}show('list',1)})}
+/*BUG4*//* the phone closed Happy while you talked to someone, or looked for a number: she still sits here, at the same step. This one goes before everything else */
+window.happyLeave.room('help',()=>root&&step?{s:next||step,w:went,l:line}:0,d=>open({at:d}),true);
 /* open over anything. With Ember when she is free, on its own when she is not (a note stays as it was underneath) */
-function open(o={}){if(root)return;cc=guess();line=0;down=false;pinged=0;went='';ping();const E=window.happyEmber,mk=()=>{root=document.createElement('section');root.className='hlp';root.setAttribute('aria-label','Get some help');wire(root)};
- const wait=n=>{const p=E.pet;if(!p){if(n>0)return setTimeout(()=>wait(n-1),60);return alone()}Object.assign(p,{awake:1,calm:1,done:1,doneT:0,stay:1,next:Infinity,said:1,touched:true});mk();const P=PEl();P.classList.add('hlp-on');P.appendChild(root);show('home')};
- const alone=()=>{mk();solo=document.createElement('div');solo.className='hlp-solo';solo.setAttribute('role','dialog');solo.setAttribute('aria-modal','true');solo.innerHTML='<button type="button" class="hlp-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>';solo.appendChild(root);document.body.appendChild(solo);solo.querySelector('.hlp-x').onclick=()=>step==='home'?close():show('home');history.pushState({hx:'hlp'},'',location.href);show('home')};
+function open(o={}){if(root)return;const a=o.at&&V[o.at.s]?o.at:null,k0=a?a.s:'home';cc=guess();line=a&&LINES[a.l]?a.l:0;down=false;pinged=0;went=a&&a.w||'';next='';ping();const E=window.happyEmber,mk=()=>{root=document.createElement('section');root.className='hlp';root.setAttribute('aria-label','Get some help');wire(root)};
+ const wait=n=>{const p=E.pet;if(!p){if(n>0)return setTimeout(()=>wait(n-1),60);return alone()}Object.assign(p,{awake:1,calm:1,done:1,doneT:0,stay:1,next:Infinity,said:1,touched:true});mk();const P=PEl();P.classList.add('hlp-on');P.appendChild(root);show(k0)};
+ const alone=()=>{mk();solo=document.createElement('div');solo.className='hlp-solo';solo.setAttribute('role','dialog');solo.setAttribute('aria-modal','true');solo.innerHTML='<button type="button" class="hlp-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>';solo.appendChild(root);document.body.appendChild(solo);solo.querySelector('.hlp-x').onclick=()=>step==='home'?close():show('home');history.pushState({hx:'hlp'},'',location.href);show(k0)};
  if(!o.solo&&E&&E.openPet&&E.openPet('help'))wait(12);else alone()}
 /* Back goes one step first; leaving her meadow removes the panel */
 document.addEventListener('click',e=>{if(root&&!solo&&step!=='home'&&e.target.closest&&e.target.closest('.emb-pet .pet-x')){e.stopImmediatePropagation();e.preventDefault();show('home')}},true);
@@ -11039,7 +11173,7 @@ const GL='<svg class="acc-gl" viewBox="0 0 48 48" aria-hidden="true"><path class
 const REM='Rem<b class="acc-em">ember</b> me';
 let mode='up',email='',fresh1=false;/* fresh1: the code on its way is for someone new here */
 const Eye=(f,s)=>window.happyEmber&&happyEmber.express(f,s);
-function lift(S){/* phone keyboard: keep the sheet above it */const v=window.visualViewport;if(!v)return()=>{};const f=()=>{const k=Math.max(0,innerHeight-v.height-v.offsetTop);S.style.bottom=k>80?k+8+'px':'';S.style.maxHeight=k>80?Math.max(260,v.height-86)+'px':'';const a=document.activeElement;if(k>80&&S.contains(a))a.scrollIntoView({block:'nearest'})};v.addEventListener('resize',f);v.addEventListener('scroll',f);return()=>{v.removeEventListener('resize',f);v.removeEventListener('scroll',f);S.style.bottom='';S.style.maxHeight=''}}
+function lift(S){/* phone keyboard: keep the sheet above it */const v=window.visualViewport;if(!v)return()=>{};const f=()=>{const k=Math.max(0,innerHeight-v.height-v.offsetTop);S.style.bottom=k>80?k+8+'px':'';S.style.maxHeight=k>80?Math.max(260,v.height-86)+'px':'';const a=document.activeElement;if(k>80&&S.contains(a))a.scrollIntoView({block:'nearest'})};/*BUG4*/const g=()=>{if(!document.hidden)setTimeout(f,350)};document.addEventListener('visibilitychange',g);v.addEventListener('resize',f);v.addEventListener('scroll',f);return()=>{document.removeEventListener('visibilitychange',g);v.removeEventListener('resize',f);v.removeEventListener('scroll',f);S.style.bottom='';S.style.maxHeight=''}}
 let drop=()=>{};
 /* the frame around her: it breathes while she waits, a light passes while the phone looks, it closes when she knows you */
 const eye=document.createElement('div');eye.id='accEye';eye.hidden=true;eye.innerHTML='<i></i><i></i><i></i><i></i><u></u>';document.body.appendChild(eye);let eyeOn=false;
@@ -11066,13 +11200,14 @@ function form(S){S.classList.add('acc-big');drop();drop=lift(S);const up=mode===
  const gone=()=>!S.isConnected||!S.classList.contains('emb-on')||!S.contains(S.querySelector('.acc-m'));
  if(pw){/* she never looks at your password */pw.onfocus=()=>Eye('happy',600);pw.onblur=()=>Eye('happy',.4)}
  const bye=x=>/abort|cancel|NotAllowed|timed? ?out/i.test(String(x&&(x.name||''))+String(x&&(x.message||'')));
- const reg=()=>{wait(true);msg('');Eye('open',30);return A.addPasskey().then(()=>welcome(S,true)).catch(x=>{if(gone())return;if(x&&(x.code==='webauthn_credential_exists'||/InvalidState/i.test(x.name||''))){welcome(S,true);return}if(mode!=='look'){mode='look';form(S);return}wait(false);msg(bye(x)?'I didn\u2019t see you. Try once more?':'That didn\u2019t work here. A code by email always does.')})};
+ /*BUG4*//* she still says hello when your phone answers late */const seen=(p,hi)=>window.happyLeave.face(p).then(hi).catch(e=>{if(e&&e.late)e.late.then(()=>{if(!gone())hi()},()=>{});throw e});
+ const reg=()=>{wait(true);msg('');Eye('open',30);return seen(A.addPasskey(),()=>welcome(S,true)).catch(x=>{if(gone())return;if(x&&(x.code==='webauthn_credential_exists'||/InvalidState/i.test(x.name||''))){welcome(S,true);return}if(mode!=='look'){mode='look';form(S);return}wait(false);msg(bye(x)?'I didn\u2019t see you. Try once more?':'That didn\u2019t work here. A code by email always does.')})};
  S.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;if(busy)return;
   if(x==='show'){const s=pw.type==='password';pw.type=s?'text':'password';b.textContent=s?'Hide':'Show';b.setAttribute('aria-pressed',s);pw.focus();return}
   if(x==='no'){happyEmber.closeSheet();return}
   if(x==='later'){welcome(S,true);return}
   if(x==='reg'){reg();return}
-  if(x==='pk'){wait(true);msg('');Eye('open',30);A.passkey().then(()=>welcome(S,false)).catch(e=>{if(gone())return;wait(false);Eye('open',.2);msg(/fetch|network/i.test(String(e&&e.message))?MSG.off:'I couldn\u2019t find you here. Try again, or I\u2019ll email you a code.')});return}
+  if(x==='pk'){wait(true);msg('');Eye('open',30);seen(A.passkey(),()=>welcome(S,false)).catch(e=>{if(gone())return;wait(false);Eye('open',.2);msg(/fetch|network|load failed/i.test(String(e&&e.message))?MSG.off:'I couldn\u2019t find you here. Try again, or I\u2019ll email you a code.')});return}
   if(x==='again'){wait(true);msg('');A.code(email,fresh1).then(()=>{sentTo(fresh1);if(gone())return;wait(false);msg('Sent. Look in your spam folder too.')}).catch(x=>{if(gone())return;wait(false);msg(A.err(x))});return}/*BUG3*/
   go(x)});
  if(!f)return;const c=f.code;if(c)c.oninput=()=>{c.value=c.value.replace(/\D/g,'').slice(0,6);msg('');if(c.value.length===6&&!busy)f.requestSubmit()};else f.oninput=()=>msg('');
@@ -11095,7 +11230,7 @@ async function welcome(S,neu){drop();drop=()=>{};const open=S.classList.contains
  ${!off&&(j||k)?`<div class="acc-got">${j?`<span><img src="img/worlds/jar2-s.webp" alt="">${j===1?'1 happy memory':j+' happy memories'}</span>`:''}${k?`<span><img src="img/worlds/o-heart.webp" alt="">${k===1?'1 thing you liked':k+' things you liked'}</span>`:''}</div>`:''}
  <p class="acc-m" role="alert"></p>${n?'':`<form class="acc-f acc-nf" novalidate><label><span>What should I call you?</span><input type="text" name="nick" autocomplete="given-name" maxlength="24"></label></form>`}<button type="button" class="acc-go" data-x="ok">${neu?'Lovely':'Hi, Ember'}</button>${own&&!A.hasPasskey()?`<button type="button" class="acc-go2" data-x="face">${MAC?'Next time, use Touch ID':APL?'Next time, just look at me':'Next time, use my screen lock'}</button>`:''}`;
  S.scrollTop=0;happyEmber.cheer();const nf=S.querySelector('.acc-nf'),ok=()=>{const v=nf&&nf.nick.value.trim().slice(0,24);if(v){LS.set(NAME,v);hello();soon()}happyEmber.closeSheet();if(v)tell('Hi, '+v+'!')};if(nf){drop=lift(S);nf.onsubmit=e=>{e.preventDefault();ok()}}S.querySelector('[data-x=ok]').onclick=ok;S.querySelector('[data-x=ok]').focus({preventScroll:true});
- const b=S.querySelector('[data-x=face]');if(b)b.onclick=()=>{b.disabled=true;A.addPasskey().then(()=>{b.remove();S.querySelector('.acc-m').textContent='Got it. I\u2019ll know you.';happyEmber.cheer()}).catch(()=>{b.disabled=false;S.querySelector('.acc-m').textContent='That didn\u2019t work here. A code by email always does.'})}}
+ const b=S.querySelector('[data-x=face]');if(b)b.onclick=()=>{b.disabled=true;/*BUG4*/window.happyLeave.face(A.addPasskey()).then(()=>{b.remove();S.querySelector('.acc-m').textContent='Got it. I\u2019ll know you.';happyEmber.cheer()}).catch(()=>{b.disabled=false;S.querySelector('.acc-m').textContent='That didn\u2019t work here. A code by email always does.'})}}
 /* signed in: your name, sign out */
 function me(S){S.classList.add('acc-big');S.innerHTML=`<h2>You and me</h2><p class="acc-s">Signed in as ${esc(A.mail()||'you')}</p><form class="acc-f" novalidate><label>What I call you<input type="text" name="nick" autocomplete="given-name" maxlength="24" value="${esc(nm())}"></label><button class="acc-go" type="submit">Save</button></form><p class="acc-m" role="alert" style="margin-top:10px"></p><div class="acc-lk"><button type="button" data-x="pw">Password</button><button type="button" data-x="out">Sign out</button></div><div class="acc-lk acc-del"><button type="button" data-x="del">Delete my account</button></div>`;S.scrollTop=0;
  S.querySelector('form').onsubmit=e=>{e.preventDefault();LS.set(NAME,e.target.nick.value.trim().slice(0,24));hello();sync();happyEmber.closeSheet();tell(nm()?'Hi, '+nm()+'!':'Saved.')};
@@ -11142,6 +11277,7 @@ const api=window.happyAcc={get on(){return isOn()},
  async left(){clearTimeout(timer);for(const k of['happy.jar',UP,GONE,BASE,NAME,'happy.future','happy.jar.last','happy.jar.back','happy.rd.pos','happy.rd.marks','happy.always'])LS.del(k);putMore({pos:{},marks:{},fav:[],habit:null});await happyJar.forget();if(window.happyEmber)happyEmber.setState({fed:0,en:0,taste:{},bday:null,ate:[]});if(window.happyFuture)happyFuture.paint();paint()}};
 addEventListener('happy:in',()=>{LS.del(CODE);LS.set('happy.acc.met',1);paint();sync(true)});api.landed=()=>{LS.set('happy.acc.met',1);paint();return A.land().then(()=>sync(true)).catch(()=>{})};
 addEventListener('happy:gone',paint);
+/*BUG4*/window.happyLeave.room('code',()=>{const S=$('embSh');return S&&S.classList.contains('emb-on')&&S.querySelector('.acc-code')&&sent()?1:0},()=>{if(sent()&&!isOn())api.open()});
 paint();if(isOn()){LS.set('happy.acc.met',1);setTimeout(()=>sync(!LS.get(BASE,null)),3200)}
 })();
 </script>

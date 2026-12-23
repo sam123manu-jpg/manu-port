@@ -266,6 +266,15 @@ function audioInit(){
  // white-ish noise buffer for whoosh/splash
  const wb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),wd=wb.getChannelData(0);for(let i=0;i<wd.length;i++)wd[i]=Math.random()*2-1;AU.white=wb;
 }
+/*BUG4*//* 0: heard. 1: not heard since you left. 2: the phone can't wake this sound any more, so your next touch makes a new one (an iPhone can say "running" and stay silent, or never answer: WebKit 263627, 291892) */
+let sndOld=0,sndAt=0;const nap=ms=>new Promise(ok=>setTimeout(ok,ms)),soon=f=>{try{return Promise.race([Promise.resolve(f()).catch(()=>{}),nap(900)])}catch(e){return nap(0)}};
+async function soundBack(){sndAt=Date.now();const ac=AU.ac,runs=async()=>{const t=ac.currentTime;await nap(280);return ac.state==='running'&&ac.currentTime>t};
+ if(AU.music)AU.music.play().catch(()=>{});await soon(()=>ac.resume());let ok=await runs();
+ if(!ok&&!document.hidden){await soon(()=>ac.suspend());await soon(()=>ac.resume());ok=await runs()}
+ if(ac===AU.ac&&!document.hidden)sndOld=ok?0:2}
+addEventListener('pointerup',()=>{if(!AU.ac||AU.ac.state==='closed'||S.shut)return;
+ if(sndOld===2||sndOld===1&&AU.ac.state!=='running'&&Date.now()-sndAt>1200){const d=DS.on;sndOld=0;try{AU.music.pause();AU.ac.close().catch(()=>{})}catch(e){}AU.ac=null;DS.on=false;DS.bed=null;audioInit();if(d)dayAudio()}
+ else if(AU.music&&AU.music.paused)AU.music.play().catch(()=>{})},true);
 const now=()=>AU.ac?AU.ac.currentTime:0;
 function breatheIn(){if(!AU.lp)return;AU.lp.frequency.cancelScheduledValues(now());AU.lp.frequency.setTargetAtTime(750,now(),1.3);AU.mg.gain.setTargetAtTime(.42,now(),1.2)}
 function breatheOut(){if(!AU.lp)return;AU.lp.frequency.cancelScheduledValues(now());AU.lp.frequency.setTargetAtTime(14000,now(),1.6);AU.mg.gain.setTargetAtTime(.55,now(),1.5)}
@@ -320,11 +329,12 @@ async function micToggle(){
  try{
   const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   if(micAsk!==my){st.getTracks().forEach(t=>t.stop());return}micAsk=0;
-  MIC.stream=st;const src=AU.ac.createMediaStreamSource(st);MIC.an=AU.ac.createAnalyser();MIC.an.fftSize=1024;MIC.an.smoothingTimeConstant=.3;src.connect(MIC.an);
+  MIC.stream=st;/*BUG4*/st.getTracks().forEach(t=>t.onended=()=>{if(MIC.stream===st)micToggle()});const src=AU.ac.createMediaStreamSource(st);MIC.an=AU.ac.createAnalyser();MIC.an.fftSize=1024;MIC.an.smoothingTimeConstant=.3;src.connect(MIC.an);
   MIC.buf=new Uint8Array(MIC.an.frequencyBinCount);MIC.cal=1.2;MIC.calN=0;MIC.floor=0;S.mic=true;$('mic').setAttribute('aria-pressed','true');
   hint('Stay quiet for a second…');
  }catch(e){if(S.mic||micAsk&&micAsk!==my)return;micAsk=0;hint('No mic. Hold and let go works too.');setTimeout(()=>hint(''),3500)}
 }
+/*BUG4*/document.addEventListener('visibilitychange',()=>{if(document.hidden){micAsk=0;if(S.mic){micToggle();MIC.was=1}}else if(MIC.was){MIC.was=0;hint('I turned the mic off while you were away. Tap it to use it again.');setTimeout(()=>{if(!S.mic&&!micAsk)hint('')},5000)}});
 function micUpdate(dt){
  if(!S.mic||!MIC.an)return;
  MIC.an.getByteFrequencyData(MIC.buf);
@@ -673,8 +683,8 @@ $('skip').addEventListener('click',skip);
 $('snd').addEventListener('click',()=>{audioInit();setMute(!S.muted)});
 $('mic').addEventListener('click',micToggle);
 if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))$('mic').hidden=true;
-document.addEventListener('visibilitychange',()=>{if(!AU.ac||AU.ac.state==='closed')return;if(document.hidden){AU.ac.suspend();AU.music&&AU.music.pause()}else{AU.ac.resume();AU.music&&AU.music.play().catch(()=>{})}});
-addEventListener('message',e=>{if(e.data&&e.data.happy==='calm-pause'&&AU.ac&&AU.ac.state!=='closed'){AU.ac.suspend();AU.music&&AU.music.pause()}});
+document.addEventListener('visibilitychange',()=>{if(!AU.ac||AU.ac.state==='closed')return;/*BUG4*/if(document.hidden){sndOld=1;AU.ac.suspend().catch(()=>{});AU.music&&AU.music.pause()}else if(!S.shut)soundBack()});
+addEventListener('message',e=>{if(e.data&&e.data.happy==='calm-pause'&&AU.ac&&AU.ac.state!=='closed'){S.shut=1;/*BUG4*/AU.ac.suspend();AU.music&&AU.music.pause()}});
 try{if(localStorage.getItem('fl-muted')==='1')setMute(true)}catch(e){}
 
 /* ---------------- update ---------------- */
