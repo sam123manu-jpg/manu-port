@@ -62,7 +62,7 @@ body.day .track i{background:rgba(42,27,23,.18)}
 .own.on{display:flex}
 .own input{width:min(78vw,420px);background:none;border:0;border-bottom:1.5px solid rgba(251,243,230,.45);color:var(--fg);font:560 clamp(22px,3.4vw,32px)/1.2 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;text-align:center;padding:8px 4px;outline:none;user-select:text;-webkit-user-select:text}
 .own input::placeholder{color:/*HNT*/rgba(251,243,230,.72)}
-.own small{font-size:14px;color:var(--fg2)}
+.own small{font-size:14px;color:var(--fg2)}/*SFW*/#ownAsk{white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .7s;min-height:44px;padding:0 14px;border:0;background:none;color:var(--fg);font:560 15.5px "Schibsted Grotesk",sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}#ownAsk.on{visibility:visible;opacity:1}
 .own-b{display:flex;gap:6px}.own-b button{background:none;border:0;color:var(--fg2);font:560 18px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 18px;cursor:pointer;transition:opacity .3s,color .3s}.own-b button:hover{color:var(--fg)}#ownGo{color:var(--fg)}#ownGo:disabled{opacity:.3;cursor:default}
 .end{position:fixed;left:50%;bottom:calc(13% + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:clamp(20px,5vw,34px);white-space:nowrap;z-index:5;opacity:0;transition:opacity 1.6s;pointer-events:none}
 .end.on{opacity:1;pointer-events:auto}
@@ -104,7 +104,7 @@ body.day .track i{background:rgba(42,27,23,.18)}
 <div class="line" id="line" aria-live="polite"></div>
 <div class="hint" id="hint"></div>
 <div class="words" id="words"></div>
-<div class="own" id="own"><input id="ownIn" maxlength="24" placeholder="Name it in a word or two" autocomplete="off" enterkeyhint="done"><div class="own-b"><button type="button" id="ownBack">Pick a word</button><button type="button" id="ownGo" disabled>Done</button></div><small>It stays on this device.</small></div>
+<div class="own" id="own"><input id="ownIn" maxlength="24" placeholder="Name it in a word or two" autocomplete="off" enterkeyhint="done"><div class="own-b"><button type="button" id="ownBack">Pick a word</button><button type="button" id="ownGo" disabled>Done</button></div><small>It stays on this device.</small><button type="button" id="ownAsk">Do you want to talk to someone?</button><!--SFW--></div>
 <button id="skip">Skip</button><button id="again2">Play again</button>
 <div class="end" id="end"><button id="stay">Stay a while</button><button id="five2">Breathe 5 minutes</button><button id="home">Back to the feed</button><button id="again">Play again</button></div>
 
@@ -450,7 +450,8 @@ function choose(list,cb,layout){
 function ownGo(){const v=$('ownIn').value.trim();if(!v)return;$('own').classList.remove('on');$('ownIn').blur();$('ownIn').value='';$('ownGo').disabled=true;$('words').innerHTML='';pickWord(v.slice(0,24))/*BUG3*/}
 function ownBack(){$('own').classList.remove('on');$('ownIn').blur();$('ownIn').value='';$('ownGo').disabled=true;$('words').classList.remove('pick')}
 $('ownIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')ownGo();if(e.key==='Escape')ownBack()});
-$('ownIn').addEventListener('input',()=>{$('ownGo').disabled=!$('ownIn').value.trim()});
+$('ownIn').addEventListener('input',()=>{$('ownGo').disabled=!$('ownIn').value.trim();/*SFW*/try{const w=parent.happyWords;$('ownAsk').classList.toggle('on',!!(w&&w.hard($('ownIn').value)))}catch(e){}});
+$('ownAsk').addEventListener('click',()=>{try{parent.happyHelp.open({solo:1})}catch(e){}});
 $('ownGo').addEventListener('click',e=>{e.stopPropagation();ownGo()});$('ownBack').addEventListener('click',e=>{e.stopPropagation();ownBack()});
 function sleepLilies(xs){xs.forEach((dx,i)=>blooms.push({wx:ISL+dx,y:WL-.035-hash(i*3.3+xs.length)*.11,sc:.75+hash(i*7.7)*.5,o:0,on:false}))}
 function pickWord(w){
