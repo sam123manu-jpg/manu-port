@@ -1743,6 +1743,10 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
 .rd-flow[lang=hi] :is(.rd-lb,.rd-tt,.rd-the),#rdTitle[lang=hi] :is(.rd-tb,.rd-ta),#rdBt[lang=hi]{letter-spacing:0;font-style:normal;text-transform:none;line-height:1.3}
 #rdTitle[lang=hi] .rd-ta{font-family:var(--ft),BkDeva,sans-serif;font-size:16px}
 .tnt-pv{font-family:var(--fd),BkDeva,sans-serif}
+.bk-free{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 6px;color:rgba(244,239,230,.85);font:600 14px/1.3 var(--ft),BkDeva,sans-serif;text-decoration:underline;text-decoration-color:rgba(244,239,230,.35);text-underline-offset:4px}
+.bk-free[hidden]{display:none}
+.bk-free svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.bk-free:hover{color:#FFC46B}}
 @media(max-width:600px){
  .bk-lab{margin:20px 0 -16px}
  .bk-lab>div{margin:0 -20px;padding:9px 20px 8px;scroll-padding-inline:20px}
@@ -1784,6 +1788,7 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
    <p class="bk-hook" id="bkHook"></p>
    <p class="bk-pr" id="bkPr"></p>
    <div class="bk-act"><a class="bk-go" id="bkGo" target="_blank" rel="noopener"></a><button type="button" class="bk-nx" id="bkNx">Siguiente libro</button></div>
+   <a class="bk-free" id="bkFree" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span></span></a>
   </div>
  </div>
 </section>
@@ -8365,8 +8370,9 @@ try{const v=localStorage.getItem('happy.bk.l');if(v&&LL[v])bl=v}catch(e){}draw()
 lab.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===bl)return;bl=b.dataset.l;try{localStorage.setItem('happy.bk.l',bl)}catch(e){}
  draw();marks();filt(g&&bl&&!B.some(x=>x.l===bl&&G[g](x))?'':g,1);b.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});
  if(!reduce){shelf.classList.remove('in');void shelf.offsetWidth;shelf.classList.add('in');setTimeout(()=>shelf.classList.remove('in'),1400)}});
-/* Worth finding slips */
-$('bkSlips').innerHTML=W.map(b=>`<button type="button" role="listitem" class="bk-slip" data-w="${b.k}" style="--bkc:${b.c};--bkt:${b.x}"><span class="bk-sc">${esc(b.s)}<img alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false" onerror="this.remove()" loading="lazy" decoding="async"></span><span><b>${esc(b.t)}</b><em>${esc(b.a)}</em><p>${esc(b.hook)}</p></span><small>Biblioteca o librería ↗</small></button>`).join('');
+/* Worth finding slips *//*BKL: every modern book is in English too, without this the click stopped with an error*/
+const LEND={"harris":"https://openlibrary.org/books/OL6250668M","durrell":"https://openlibrary.org/books/OL27320411M"},FREE={"gift":["https://www.gutenberg.org/ebooks/7256"],"red":["https://www.gutenberg.org/ebooks/1595","Whirligigs"],"jeeves":["https://www.gutenberg.org/ebooks/65974","Carry On, Jeeves"],"pooh":["https://www.gutenberg.org/ebooks/67098"],"boat":["https://www.gutenberg.org/ebooks/308"],"open":["https://www.gutenberg.org/ebooks/269","Beasts and Super-Beasts"],"frog":["https://www.gutenberg.org/ebooks/10947","The Best American Humorous Short Stories"],"whale":["https://www.gutenberg.org/ebooks/2781","Just So Stories"],"pigs":["https://www.gutenberg.org/ebooks/2004"],"dragon":["https://www.gutenberg.org/ebooks/270","Dream Days"],"carol":["https://www.gutenberg.org/ebooks/46"],"alice":["https://www.gutenberg.org/ebooks/11"],"oz":["https://www.gutenberg.org/ebooks/55"],"willows":["https://www.gutenberg.org/ebooks/289"],"april":["https://www.gutenberg.org/ebooks/16389"],"pride":["https://www.gutenberg.org/ebooks/1342"],"banknote":["https://www.gutenberg.org/ebooks/61522"],"bummel":["https://www.gutenberg.org/ebooks/2183"],"carbuncle":["https://www.gutenberg.org/ebooks/1661","The Adventures of Sherlock Holmes"],"career":["https://www.gutenberg.org/ebooks/6340","Literary Lapses"],"earnest":["https://www.gutenberg.org/ebooks/844"],"emma":["https://www.gutenberg.org/ebooks/158"],"five":["https://www.gutenberg.org/ebooks/778"],"garden":["https://www.gutenberg.org/ebooks/1327"],"lecks":["https://www.gutenberg.org/ebooks/35570"],"lucia":["https://www.gutenberg.org/ebooks/6840"],"peterkin":["https://www.gutenberg.org/ebooks/25648"],"psmith":["https://www.gutenberg.org/ebooks/60067"],"rabbit":["https://www.gutenberg.org/ebooks/14838"],"ruggles":["https://www.gutenberg.org/ebooks/9151"],"bebe":["https://www.gutenberg.org/ebooks/19898","La Edad de Oro"],"muneca":["https://www.gutenberg.org/ebooks/19898","La Edad de Oro"],"sombrero":["https://www.gutenberg.org/ebooks/29506"],"idilio":["https://www.gutenberg.org/ebooks/17503","Os meus amores"],"civil":["https://www.gutenberg.org/ebooks/31347","Contos"],"milagre":["https://www.gutenberg.org/ebooks/31347","Contos"],"storch":["https://www.gutenberg.org/ebooks/6638","Märchen-Almanach 1826"],"kleider":["https://www.gutenberg.org/ebooks/28042","Die Leute von Seldwyla"],"tauge":["https://www.gutenberg.org/ebooks/35312"],"fingerhut":["https://www.gutenberg.org/ebooks/38402","Geschichten vom lieben Gott"],"heidi":["https://www.gutenberg.org/ebooks/7500","Heidis Lehr- und Wanderjahre"],"prefet":["https://www.gutenberg.org/ebooks/11770","Lettres de mon moulin"],"etoiles":["https://www.gutenberg.org/ebooks/11770","Lettres de mon moulin"],"vieux":["https://www.gutenberg.org/ebooks/11770","Lettres de mon moulin"],"riquet":["https://www.gutenberg.org/ebooks/17098"],"idgah":["https://hi.wikisource.org/wiki/मानसरोवर_१/ईदगाह","मानसरोवर १"],"bhai":["https://hi.wikisource.org/wiki/मानसरोवर_१/बड़े_भाई_साहब","मानसरोवर १"],"namak":["https://hi.wikisource.org/wiki/सप्तसरोज/नमक_का_दारोगा","सप्तसरोज"]};W.forEach(b=>{b.l='en'});
+$('bkSlips').innerHTML=W.map(b=>`<button type="button" role="listitem" class="bk-slip" data-w="${b.k}" style="--bkc:${b.c};--bkt:${b.x}"><span class="bk-sc">${esc(b.s)}<img alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false" onerror="this.remove()" loading="lazy" decoding="async"></span><span><b>${esc(b.t)}</b><em>${esc(b.a)}</em><p>${esc(b.hook)}</p></span><small>${LEND[b.k]?'Préstamo gratis':'Biblioteca o librería'} \u2197</small></button>`).join('');
 $('bkSlips').addEventListener('click',e=>{const el=e.target.closest('.bk-slip');if(el)open(W.find(x=>x.k===el.dataset.w))});
 /* started books wear a ribbon */
 function marks(){let P={};try{P=JSON.parse(localStorage.getItem('happy.rd.pos')||'{}')}catch(e){}shelf.querySelectorAll('.bk-sp').forEach(el=>el.classList.toggle('bk-rd',!!P[el.dataset.k]))}
@@ -8409,7 +8415,8 @@ function fill(b){
 function goLab(b){const go=$('bkGo');
  if(b.r){go.removeAttribute('href');go.removeAttribute('target');go.setAttribute('role','button');go.tabIndex=0;let P={};try{P=JSON.parse(localStorage.getItem('happy.rd.pos')||'{}')}catch(e){}
   go.innerHTML=(P[b.k]&&P[b.k].i!==-1/*BUG3*/?'Seguir leyendo':'Léelo aquí')+arrow}
- else{go.href=OL+b.isbn;go.target='_blank';go.removeAttribute('role');go.innerHTML='Encuéntralo: biblioteca o tienda'+(arrow)}
+ else{go.href=LEND[b.k]||OL+b.isbn;go.target='_blank';go.removeAttribute('role');go.innerHTML=(LEND[b.k]?'Pídelo prestado gratis':'Encuéntralo: biblioteca o tienda')+arrow}
+ const fr=$('bkFree'),f=FREE[b.k];fr.hidden=!f;if(f){fr.href=f[0];fr.querySelector('span').textContent=f[1]?`Consíguelo gratis en ${f[1]}`:'Consigue el libro gratis'}/*BKL*/
 }
 const END='rotateY(14deg) rotateX(2deg)';
 function fromSpine(el){
