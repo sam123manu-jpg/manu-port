@@ -6486,6 +6486,57 @@ photos();{const g=$('ldGrid');if(g)new MutationObserver(()=>setTimeout(photos,0)
 })();
 </script>
 <!-- WOW END -->
+<!-- MNU START: laptop + tablet menu without a bar (23 Dec 2026). Manu: "I just dont want black bars to take up so much space". The page runs on under the menu and fades softly there, in the page's own colour; the second row (Watch / Read ...) shows at the top of a page only. iPhone and Home are not touched. Source: happy-web/extras/menu/ (mnu.html, splice.py). -->
+<style id="mnuCss">
+@property --mnu{syntax:'<color>';inherits:true;initial-value:rgba(0,0,0,0)}
+@media(min-width:601px){
+ html.mnu .top{background:transparent!important;box-shadow:none!important}
+ html.mnu .top::before{content:""!important;display:block!important;position:absolute!important;inset:0 0 -26px!important;z-index:-1!important;pointer-events:none;opacity:0!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--mnu) 90%,transparent) 0,color-mix(in srgb,var(--mnu) 78%,transparent) 52%,transparent)!important;
+  -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;-webkit-mask:linear-gradient(180deg,#000 58%,transparent)!important;mask:linear-gradient(180deg,#000 58%,transparent)!important;
+  transition:opacity .3s,--mnu .35s!important}
+ html.mnu.mnu-s .top::before{opacity:1!important}
+ /* Not behind, while the meadow is under the menu: light words on its green, no pale band */
+ html.mnu.mnu-mdw .top{color:#FCFBF8;--fg:#FCFBF8;--fg2:rgba(252,251,248,.88);--tsh:0 1px 12px rgba(20,30,10,.35)}
+ html.mnu :is(#simple,#slow,#habits,#read,#movies,#onestep,#feedfix)::before{opacity:0!important}
+}
+@media(min-width:821px){
+ html.mnu .sp-row{background:transparent!important;box-shadow:none!important;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .2s,color .4s!important}
+ /* the cards that open under the menu: same colour, one piece with it */
+ html.mnu .hnv-panel{--hnv-band:var(--mnu);background:var(--mnu)!important;color:var(--mnu-i)!important}html.mnu .hnv-panel span{opacity:.82}
+ html.mnu:has(.hnv-panel.on) .top{background:var(--mnu)!important}
+ html.mnu:has(.hnv-panel.on) .sp-row{opacity:0!important}
+ html.mnu.mnu-s .sp-row{opacity:0!important;pointer-events:none!important;transform:translateY(-10px)!important}
+}
+</style>
+<script id="mnuJs">
+(()=>{
+const R=document.documentElement,big=matchMedia('(min-width:601px)');
+/* any css colour as [r,g,b,a] */
+const pen=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),seen={};
+const rgb=c=>{if(!c)return[0,0,0,0];if(seen[c])return seen[c];pen.canvas.width=pen.canvas.height=1;pen.fillStyle='rgba(0,0,0,0)';pen.fillStyle=c;pen.fillRect(0,0,1,1);const d=pen.getImageData(0,0,1,1).data;return seen[c]=[d[0],d[1],d[2],d[3]/255]};
+const light=c=>{const[r,g,b]=rgb(c);return r*.3+g*.59+b*.11};
+/* Not behind paints its own sky, so its colour can't be read from the page */
+const OWN={slow:'#B5532F'};
+/* the open page, how far it is scrolled, and the colour that is under the menu there */
+const page=()=>[...document.querySelectorAll('[role=tabpanel]')].find(p=>!p.hidden&&p.offsetHeight);
+function look(){
+ const p=big.matches&&!R.classList.contains('ld-open')&&!R.classList.contains('phn-doc')?page():null;
+ R.classList.toggle('mnu',!!p);if(!p){R.classList.remove('mnu-s','mnu-mdw');return}
+ const h=p.id==='slow'&&document.getElementById('lbHero'),mdw=!!h&&p.scrollTop>(h.offsetHeight-p.clientHeight)*.5&&h.getBoundingClientRect().bottom>70;R.classList.toggle('mnu-mdw',mdw);
+ const pic=R.classList.contains('wld-clear')&&p.querySelector('.wld-hh');let c=mdw?'#3E5424':pic?pic.style.getPropertyValue('--hc').trim():'';
+ if(!c){const ink=light(getComputedStyle(document.querySelector('.top')).color),ok=x=>rgb(x)[3]>.9&&Math.abs(light(x)-ink)>90;
+  c=[getComputedStyle(p,'::before').backgroundColor,getComputedStyle(p).backgroundColor,OWN[p.id]].find(ok)||(ink>150?'#1B1D2E':'#FFFCF6')}
+ if(look.c!==c){look.c=c;R.style.setProperty('--mnu',c);R.style.setProperty('--mnu-i',light(c)<140?'#FFF9EE':'#18181B')}
+ R.classList.toggle('mnu-s',p.scrollTop>=20)}
+let q=0;const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;look()})};
+/* once more when the scroll has stopped: Fix your feed changes its colour a moment later */
+let t=0;addEventListener('scroll',()=>{ask();clearTimeout(t);t=setTimeout(ask,450)},{passive:true,capture:true});addEventListener('resize',ask);
+new MutationObserver(ask).observe(R,{attributes:true,attributeFilter:['class']});
+document.querySelectorAll('[role=tabpanel]').forEach(p=>new MutationObserver(ask).observe(p,{attributes:true,attributeFilter:['hidden','class','style']}));
+look();setTimeout(ask,900)})();
+</script>
+<!-- MNU END -->
 <!-- FND START: find anything (23 Dec 2026, PREVIEW). Source: happy-web/extras/find/ -->
 <style id="fndCss">
 /* ---- the button: a real brass magnifier with Ember in the glass, same corner on every page ---- */
