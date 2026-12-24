@@ -3200,6 +3200,7 @@ function tap(b,e){
 }
 const toastEl=$('toast');let toastT;
 function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2600)}
+/*ONE*//* a Mac hands text and link over as two things, and WhatsApp then writes the link twice and drops the words: there they go out as one text */if(navigator.share&&/Macintosh/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1)){const sh=navigator.share.bind(navigator);navigator.share=d=>{const {url,...r}=d||{};return sh(url&&r.text?{...r,text:r.text+'\n'+url}:d)}}/*ONE END*/
 /*SHR START*/const shareSlug=f=>CRD.s[f.k+"|"+(f.k==="story"?f.w:f.k==="clip"?f.h:f.k==="num"?f.lab:f.k==="simple"?f.topic:f.q)]||"";const shareSlugEn=f=>{const w=s=>String(s).toLowerCase().replace(/[*'’]/g,'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(x=>x&&!['a','an','the','and','of','to','is','his','her','its','i','my','me','on','in','for','with','that','this','what','which','how','when','who','it','be','are','was','does'].includes(x)).slice(0,4).join('-');if(f.k==='story')return w(f.w);if(f.k==='clip')return 'clip-'+w(f.h);if(f.k==='joke'||f.k==='smart'||f.k==='gold')return (f.k==='smart'?'quiz-':f.k==='gold'?'gold-':'laugh-')+w(f.q);if(f.k==='num')return 'number-'+w(f.lab);if(f.k==='simple')return 'simple-'+w(f.topic);return ''};
 async function share(f){
  const sl=shareSlug(f),url=sl?`https://manupratap.com/happy/s/fr/${sl}/`:'https://manupratap.com/happy/fr';
