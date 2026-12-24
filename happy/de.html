@@ -5375,8 +5375,8 @@ sec.addEventListener('click',e=>{
 /* hero: running track turns into a real path as you scroll */
 const hero=$('lbHero'),pimg=$('lbPathImg');let pLoaded=false;
 function loadPath(){if(pLoaded)return;pLoaded=true;pimg.src=loc('path');pimg.onerror=()=>pimg.remove()}
-let raf=0,hh=0,pw='';const stick=hero.querySelector('.lb-stick');addEventListener('resize',()=>{hh=0});
-function tick(){raf=0;const y=sec.scrollTop;if(!hh)hh=hero.offsetHeight-sec.clientHeight;const h=hh,p=Math.max(0,Math.min(1,y/(h||1)));if(pw!==(pw=p.toFixed(3)))stick.style.setProperty('--p',pw);
+let raf=0,hh=0,hx=0,pw='';/*BFX: scroll share, then the colour at the top of the scene*/const LBT=[[0,214,96,64],[.22,205,96,66],[.39,192,100,76],[.78,166,126,113],[1,156,144,137]],lbt=p=>{let i=1;while(i<4&&p>LBT[i][0])i++;const a=LBT[i-1],b=LBT[i],k=(p-a[0])/(b[0]-a[0]);return`rgb(${[1,2,3].map(n=>Math.round(a[n]+(b[n]-a[n])*k))})`};const stick=hero.querySelector('.lb-stick');addEventListener('resize',()=>{hh=0});
+function tick(){raf=0;const y=sec.scrollTop;if(!hh){/*BFX*/hx=parseFloat(getComputedStyle(hero).getPropertyValue('--lbx'))||0;hh=hero.offsetHeight-sec.clientHeight-hx}const h=hh,p=Math.max(0,Math.min(1,y/(h||1)));if(pw!==(pw=p.toFixed(3))){stick.style.setProperty('--p',pw);if(hx)stick.parentNode.style.setProperty('--lbt',lbt(p))}
  R.classList.toggle('hd-slow',!sec.hidden&&y>h+40);
  R.classList.toggle('hd-slowhero',!sec.hidden&&y<=h+40);
  const end=y>h&&sec.querySelector('.lb-end');if(end&&!end.classList.contains('in')&&end.getBoundingClientRect().top<innerHeight*.85)end.classList.add('in')}
@@ -6221,6 +6221,7 @@ html.phn-doc .emb-scr.emb-on{background:linear-gradient(#140D09,transparent 72px
 .fru-sh.fru-occ{--bar:#FFD27A;--bar-t:#2A1F4A}
 #phnTop{display:none;position:fixed;left:0;right:0;top:0;height:12px;pointer-events:none;z-index:43;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
 html.phn-doc #phnTop.on{display:block}#phnTop.over{z-index:2147483001}
+/*BFX*/#phnBot{position:fixed;left:0;right:0;bottom:0;height:34px;pointer-events:none;z-index:2147483001;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.42) 55%,#000);mask:linear-gradient(transparent,rgba(0,0,0,.42) 55%,#000)}
 html.phn-doc :is(#ld,#news,#simple,#slow,#habits,#read,#movies,#feedfix,#onestep):not(.phn-act){visibility:hidden!important;pointer-events:none!important}
 /* No pinned full-screen layers (same fix as the root site): Sunrise and Shake it off sit in the page at 100lvh,
    so they run under Safari's bars; controls stay above the small-viewport line. */
@@ -6243,10 +6244,14 @@ html.sky-u #prog#prog{opacity:0}/* the Feed's progress line belongs to the Feed 
 .phn-pin.f{z-index:4}
 html.phn-doc .phn-sky{position:absolute;top:0;left:0;width:100vw;height:100lvh;overflow:hidden;pointer-events:none}
 /* the same for the opening of Not behind; it now also runs on under the address bar */
-html.phn-doc .lb-hero{height:calc(120svh + 100lvh)}
-.phn-pin.lb{height:1px;margin-bottom:calc(100lvh - 1px);pointer-events:auto;z-index:auto}
-html.phn-doc .phn-pin.lb>.lb-stick{position:absolute;top:0;left:0;width:100vw;height:100lvh}
-html.phn-doc .phn-pin.lb .lb-cue{margin-bottom:calc(100lvh - 100svh)}
+@supports(-webkit-touch-callout:none){html.phn-doc{--lbx:64px}}/*BFX: how far the track runs on under Safari's address bar, iPhone only*/
+html.phn-doc .lb-hero{height:calc(120svh + 100lvh + var(--lbx,0px))}
+html.phn-doc #slow{--vsp-h:calc((100% - var(--lbx,0px))*.58)}
+/*BFX: above the pinned track, behind the clock, the colour the scene has at its top*/
+@supports(-webkit-touch-callout:none){html.phn-doc .phn-pin.lb::before{content:"";position:absolute;top:-72px;left:0;width:100vw;height:73px;background:var(--lbt,transparent)}}
+.phn-pin.lb{height:1px;margin-bottom:calc(100lvh + var(--lbx,0px) - 1px);pointer-events:auto;z-index:auto}
+html.phn-doc .phn-pin.lb>.lb-stick{position:absolute;top:0;left:0;width:100vw;height:calc(100lvh + var(--lbx,0px))}
+html.phn-doc .phn-pin.lb .lb-cue{margin-bottom:calc(100lvh - 100svh + var(--lbx,0px))}
 html.fel-w [role=tabpanel]:not(#ldGrid),html.fel-w .phn-pin{opacity:0!important}
 html.phn-doc:not(.phn-feed) .phn-sky{visibility:hidden}
 html.phn-doc .phn-sky>#gl,html.phn-doc .phn-sky>#sndGame,html.phn-doc .phn-sky>.snd-sun{position:absolute!important}
@@ -6328,6 +6333,11 @@ function picTop(){
  if(pics[u]===undefined){pics[u]='';const rd=(m,w,h)=>{try{bx.clearRect(0,0,1,1);bx.drawImage(m,w*.3,0,w*.4,h*.02,0,0,1,1);const d=bx.getImageData(0,0,1,1).data;pics[u]=`rgb(${d[0]},${d[1]},${d[2]})`;fq()}catch(e){}},old=()=>{const m=new Image;m.onload=()=>rd(m,m.naturalWidth,m.naturalHeight);m.src=u};/*FST: unpacked beside the page, so opening a place does not wait for one colour*/if(window.createImageBitmap)fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{rd(b,b.width,b.height);b.close&&b.close()}).catch(old);else old()}
  return pics[u]||/*MOT: until the picture is read, its own colour*/i.closest('.wld-hh').style.getPropertyValue('--hc').trim()}
 let pageBg='',over=null;
+/*BFX: iPhone Safari only: the last pixels of a page that lies on top melt into the colour behind the address bar*/
+const bo=document.createElement('div');bo.id='phnBot';bo.hidden=true;bo.setAttribute('aria-hidden','true');document.body.appendChild(bo);
+const melt=CSS.supports('-webkit-touch-callout','none')&&navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=500&&!navigator.standalone?c=>{const h=!c||!R.classList.contains('phn-doc');if(!h&&bo.__c!==c){bo.__c=c;bo.style.backgroundColor=c}if(bo.hidden!==h)bo.hidden=h}:()=>{};
+/*BFX: Safari can keep the colour of the menu behind the clock after the menu has gone. On Not behind the menu then steps out for three frames, while nobody sees it*/
+if(melt.length){let was=false,t=0;new MutationObserver(()=>{const on=R.classList.contains('phn-sp-hide')&&R.classList.contains('hd-slowhero')&&R.classList.contains('phn-doc');if(on===was)return;was=on;clearTimeout(t);if(on)t=setTimeout(()=>{const h=document.querySelector('header.top');if(!h||!was)return;let n=0;h.style.setProperty('display','none','important');const b=()=>{if(++n<4)return requestAnimationFrame(b);h.style.removeProperty('display')};requestAnimationFrame(b)},420)}).observe(R,{attributes:true,attributeFilter:['class']})}
 function topBar(t,c){const on=!!t&&mix(t)!==mix(c);if(on&&tp.__t!==t){tp.__t=t;tp.style.backgroundColor=t}tp.classList.toggle('over',!!over);tp.classList.toggle('on',on);{const h=!on||!R.classList.contains('phn-doc');if(tp.hidden!==h)tp.hidden=h}/*STD*/}
 /*MOT*/let held='',ht=0;const put=c=>{if(c!==lastBg){lastBg=c;setBg(c)}};window.happyBars={hold(c){held=c;clearTimeout(ht);ht=setTimeout(happyBars.free,1500);topBar('',c);put(c)},free(){if(!held)return;held='';clearTimeout(ht);floor()}};
 function floor(){
@@ -6336,8 +6346,8 @@ function floor(){
  if(over){
   const b=pageBg||(R.classList.contains('mb-day')?'#FCFAF5':'#11131D'),g=n=>getComputedStyle(hit).getPropertyValue(n).trim(),k=g('--bar');
   c=k||mix(b,...veil(over,3,innerHeight-3));topBar(k?g('--bar-t')||k:mix(picTop()||b,...veil(over,3,2)),c);
-  if(c!==lastBg){lastBg=c;setBg(c)}return}
- if(R.classList.contains('fl-open'))c='#060814';
+  melt(over.tagName==='DIALOG'?'':c);if(c!==lastBg){lastBg=c;setBg(c)}return}
+ melt(R.classList.contains('fl-open')?'#060814':'');if(R.classList.contains('fl-open'))c='#060814';
  else if(R.classList.contains('phn-feed')&&glBg)c=glBg;
  else{
   let el=document.elementFromPoint(3,innerHeight-3);
@@ -6352,7 +6362,7 @@ const fq=()=>{if(!bq)bq=requestAnimationFrame(floor)};
 document.addEventListener('scroll',fq,{capture:true,passive:true});
 new MutationObserver(fq).observe(R,{attributes:true,attributeFilter:['class']});
 /*BAR*//* a pop-up opens or closes: set the colour in the same frame */
-{const lo=new MutationObserver(fq),see=n=>{if(n.nodeType===1&&n!==tp&&!/^(SCRIPT|STYLE)$/.test(n.tagName))lo.observe(n,{attributes:true,attributeFilter:['class','hidden','open']})};[...document.body.children].forEach(see);
+{const lo=new MutationObserver(fq),see=n=>{if(n.nodeType===1&&n!==tp&&n!==bo&&!/^(SCRIPT|STYLE)$/.test(n.tagName))lo.observe(n,{attributes:true,attributeFilter:['class','hidden','open']})};[...document.body.children].forEach(see);
  new MutationObserver(l=>{l.forEach(m=>m.addedNodes.forEach(see));fq()}).observe(document.body,{childList:true})}
 addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.happyOpening&&happyOpening.busy))floor()},600);/*FST*/window.happyOpening?happyOpening.built(floor):floor();
 /* iPhone Safari: the open screen scrolls the page itself (so Safari can shrink its bar). Old code still reads
