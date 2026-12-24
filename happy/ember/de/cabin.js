@@ -7,15 +7,15 @@
    CABSL  what happened -> [the fact, shown at the bottom, the note in the recipe book]. "thin.choc" goes before "thin".
    CABCL  Ember's lines. cook.oh.* = the moment it happens. cook.eh.* = when she tastes it. */
 const CABDN={
-choc:{'':'Heiße Schokolade',over:'Entlaufene heiße Schokolade',burnt:'Rauchige heiße Schokolade',salty:'Salzige Meeresschokolade',cinny:'Zimtsturm-Schokolade',cloud:'Marshmallow-Wolke',creamy:'Sahne mit etwas Schokolade',zesty:'Orangengarten-Schokolade',minty:'Zahnpasta-Schokolade',thin:'Sehr milchige heiße Schokolade',thick:'Schokoladenpudding',lump:'Heiße Milch mit Schokobrocken',cold:'Kalte Schokomilch',nochoc:'Warme Milch',nochocc:'Warme Milch mit Zimt',nomilk:'Geschmolzene Schokolade',storm:'Schokoladen-Küchensturm'},
-chai:{'':'Masala Chai',over:'Entlaufener Chai',burnt:'Rauchiger Chai',bitter:'Sehr bitterer Chai',weak:'Sehr schüchterner Chai',peppery:'Hatschi-Pfeffer-Chai',sweet:'Sehr süßer Honig-Chai',cinny:'Zimtsturm-Chai',rosy:'Rosengarten-Chai',minty:'Zahnpasta-Chai',milky:'Sehr milchiger Chai',thin:'Sehr wässriger Chai',thick:'Winziger starker Chai',cold:'Eis-Chai ohne Eis',notea:'Warme Gewürzmilch',noteam:'Ingwerwasser',nomilk:'Schwarzer Gewürztee',nospice:'Tee mit Milch',nowater:'In Milch gekochter Chai',storm:'Chai-Küchensturm'},
-tom:{'':'Tomatensuppe',onion:'Angebrannte Tomatensuppe',burnt:'Rauchige Tomatensuppe',oily:'Rutschige Tomatensuppe',spicy:'Drachen-Tomatensuppe',creamy:'Sahne mit etwas Tomate',cheesy:'Käse mit etwas Suppe',bready:'Brotsuppe',raw:'Knackige Tomatensuppe',whole:'Tomatensuppe mit ganzer Zwiebel',cold:'Versehentlicher Gazpacho',notom:'Gebratene Zwiebel',noonion:'Einfache Tomatensuppe',storm:'Roter Küchensturm'},
-nood:{'':'Nudelsuppe mit Ei',burnt:'Rauchige Nudelsuppe',mush:'Sehr weiche Nudelsuppe',raw:'Knackige Nudelsuppe',thin:'Nudeln im See',thick:'Nudeln ohne die Suppe',nobroth:'Geröstete Nudeln',nonood:'Eierflockensuppe',nonoode:'Klare grüne Suppe',noegg:'Einfache Nudelsuppe',cloudy:'Neblige Nudelsuppe mit Ei',cake:'Nudelsuppe mit Eierkuchen',poached:'Nudelsuppe mit pochiertem Ei',boiled:'Nudelsuppe mit gekochtem Ei',shell:'Nudelsuppe mit Eierschale',spicy:'Drachennudeln',soyy:'Salzige Meeresnudeln',corny:'Maisfeldsuppe',seedy:'Sesamstrandsuppe',whole:'Nudelsuppe mit ganzer Frühlingszwiebel',cold:'Kalte Nudelsuppe',storm:'Nudel-Küchensturm'},
-lent:{'':'Linsensuppe mit Möhren',burnt:'Rauchige Linsensuppe',raw:'Knackige Linsensuppe',thin:'Sehr dünne Linsensuppe',thick:'Linsenbrei',dusty:'Staubige Linsensuppe',sour:'Sehr saure Linsensuppe',spicy:'Drachenlinsen',yogy:'Joghurt mit etwas Suppe',leafy:'Grüne Gartensuppe',minty:'Zahnpasta-Linsen',whole:'Linsensuppe mit ganzer Möhre',cold:'Kaltes Linsenwasser',nolent:'Möhrensuppe',nolentc:'Warmes oranges Wasser',nocarrot:'Einfache Linsensuppe',nowater:'Geröstete Linsen',storm:'Linsen-Küchensturm'}};
+choc:{'':'Heiße Schokolade',over:'Entlaufene heiße Schokolade',burnt:'Rauchige heiße Schokolade',salty:'Salzige Meeresschokolade',cinny:'Zimtsturm-Schokolade',cloud:'Marshmallow-Wolke',creamy:'Sahne mit etwas Schokolade',zesty:'Orangengarten-Schokolade',minty:'Zahnpasta-Schokolade',thin:'Sehr milchige heiße Schokolade',thick:'Schokoladenpudding',lump:'Heiße Milch mit Schokobrocken',cold:'Kalte Schokomilch',nochoc:'Warme Milch',nochocc:'Warme Milch mit Zimt',nomilk:'Geschmolzene Schokolade',storm:'Schokoladen-Küchenchaos'},
+chai:{'':'Masala Chai',over:'Entlaufener Chai',burnt:'Rauchiger Chai',bitter:'Sehr bitterer Chai',weak:'Sehr schüchterner Chai',peppery:'Hatschi-Pfeffer-Chai',sweet:'Sehr süßer Honig-Chai',cinny:'Zimtsturm-Chai',rosy:'Rosengarten-Chai',minty:'Zahnpasta-Chai',milky:'Sehr milchiger Chai',thin:'Sehr wässriger Chai',thick:'Winziger starker Chai',cold:'Eis-Chai ohne Eis',notea:'Warme Gewürzmilch',noteam:'Ingwerwasser',nomilk:'Schwarzer Gewürztee',nospice:'Tee mit Milch',nowater:'In Milch gekochter Chai',storm:'Chai-Küchenchaos'},
+tom:{'':'Tomatensuppe',onion:'Angebrannte Tomatensuppe',burnt:'Rauchige Tomatensuppe',oily:'Rutschige Tomatensuppe',spicy:'Drachen-Tomatensuppe',creamy:'Sahne mit etwas Tomate',cheesy:'Käse mit etwas Suppe',bready:'Brotsuppe',raw:'Knackige Tomatensuppe',whole:'Tomatensuppe mit ganzer Zwiebel',cold:'Versehentlicher Gazpacho',notom:'Gebratene Zwiebel',noonion:'Einfache Tomatensuppe',storm:'Rotes Küchenchaos'},
+nood:{'':'Nudelsuppe mit Ei',burnt:'Rauchige Nudelsuppe',mush:'Sehr weiche Nudelsuppe',raw:'Knackige Nudelsuppe',thin:'Nudeln im See',thick:'Nudeln ohne die Suppe',nobroth:'Geröstete Nudeln',nonood:'Eierflockensuppe',nonoode:'Klare grüne Suppe',noegg:'Einfache Nudelsuppe',cloudy:'Neblige Nudelsuppe mit Ei',cake:'Nudelsuppe mit Eierkuchen',poached:'Nudelsuppe mit pochiertem Ei',boiled:'Nudelsuppe mit gekochtem Ei',shell:'Nudelsuppe mit Eierschale',spicy:'Drachennudeln',soyy:'Salzige Meeresnudeln',corny:'Maisfeldsuppe',seedy:'Sesamstrandsuppe',whole:'Nudelsuppe mit ganzer Frühlingszwiebel',cold:'Kalte Nudelsuppe',storm:'Nudel-Küchenchaos'},
+lent:{'':'Linsensuppe mit Möhren',burnt:'Rauchige Linsensuppe',raw:'Knackige Linsensuppe',thin:'Sehr dünne Linsensuppe',thick:'Linsenbrei',dusty:'Staubige Linsensuppe',sour:'Sehr saure Linsensuppe',spicy:'Drachenlinsen',yogy:'Joghurt mit etwas Suppe',leafy:'Grüne Gartensuppe',minty:'Zahnpasta-Linsen',whole:'Linsensuppe mit ganzer Möhre',cold:'Kaltes Linsenwasser',nolent:'Möhrensuppe',nolentc:'Warmes oranges Wasser',nocarrot:'Einfache Linsensuppe',nowater:'Geröstete Linsen',storm:'Linsen-Küchenchaos'}};
 
 const CABSL={
 over:['Es ist übergekocht.','Nächstes Mal: kleinere Flamme, wenn es hochsteigt.'],
-burnt:['Es ist unten angebrannt.','Nächstes Mal: mehr rühren oder die Weniger Feuer drehen.'],
+burnt:['Es ist unten angebrannt.','Nächstes Mal: mehr rühren oder die Flamme kleiner drehen.'],
 onion:['Die Zwiebel ist verbrannt.','Nächstes Mal: die Zwiebel immer weiter rühren.'],
 salty:['Das ist viel Salz.','Nächstes Mal: eine Prise Salz.'],
 soyy:['Das ist viel Sojasoße.','Nächstes Mal: etwas weniger Sojasoße.'],
@@ -99,7 +99,7 @@ const CABCL={
 'cook.oh.sour':['Iiiih! Mein ganzes Gesicht hat sich gefaltet!','So sauer! Ich hab mich umgestülpt!','Die Zitrone war wütend.','Meine Augen gehen nicht mehr auf. Moment.'],
 'cook.oh.oily':['Huiii! Da drin ist eine Eisbahn.','Jetzt schwimmt die Zwiebel.','Das ist rutschig. Sehr rutschig.'],
 'cook.oh.milky':['Es ist ganz blass geworden.','Milch, mit einer Erinnerung an Tee.','Die Kuh wäre stolz.'],
-'cook.oh.thin':['Das ist kein Topf. Das ist ein See.','Ruder, ruder, ruder das Boot.','Schwimmt da jemand?','Sehr nass. Selbst für Suppe.'],
+'cook.oh.thin':['Das ist kein Topf. Das ist ein See.','Alle meine Entchen schwimmen hier.','Schwimmt da jemand?','Sehr nass. Selbst für Suppe.'],
 'cook.oh.spill':['Über den Rand! Zsss!','Tropf, tropf. Auf meinen Kopf!','Der Topf ist voll. Sehr voll.','He! Das ist auf mir gelandet!'],
 'cook.oh.boiled':['Plonk! Mit Mantel an!','Es badet, mitsamt der Schale.','Das Ei wollte nicht rauskommen.','Plonk. Das Geräusch mag ich.'],
 'cook.oh.poached':['Wie eine kleine Sonne, plumps!','Oh! Es ist ganz geblieben. Schau!','Ein gelbes Auge schaut mich an.'],
@@ -152,9 +152,9 @@ const CABCL={
 'cook.eh.storm':['Ich schmecke... alles. Auf einmal.','Was für eine Reise. Mir ist ganz schwindlig.','Das hat noch nie jemand gekocht. Niemand.'],
 'cook.eh.missing':['Hm. Hier fehlt jemand.','Schön. Aber wen haben wir vergessen?','Es ist gut. Es ist auch eine andere Suppe.'],
 /* you go back one step */
-'cook.redo':['Das haben wir nie gesehen.','Zurück geht’s. Wusch!','Als wäre nie was gewesen.','Noch mal! Mit Gefühl.','Ein neuer Versuch. Ich mag neue Versuche.','Zipp! Die Zeit lief rückwärts.','Meine Lippen sind versiegelt.','Übungsrunde. Das war das.'],
+'cook.redo':['Das haben wir nie gesehen.','Zurück geht’s. Wusch!','Als wäre nie was gewesen.','Noch mal! Mit Gefühl.','Ein neuer Versuch. Ich mag neue Versuche.','Zipp! Die Zeit lief rückwärts.','Meine Lippen sind versiegelt.','Das war nur die Übungsrunde.'],
 /* you keep it */
-'cook.keepit':['Dann machen wir was Neues!','Jetzt wird erfunden.','Ja! Ein ganz neues Rezept.','Das hat noch keiner gekocht.','So entstand die Pizza. Wahrscheinlich.','Mir gefällt, wohin das führt.','Mutig. Mal sehen, was daraus wird.','Die besten Suppen sind Unfälle.'],
+'cook.keepit':['Dann machen wir was Neues!','Jetzt wird erfunden.','Ja! Ein ganz neues Rezept.','Das hat noch keiner gekocht.','So entstand die Pizza. Wahrscheinlich.','Das wird was Gutes, ich spür’s.','Mutig. Mal sehen, was daraus wird.','Die besten Suppen sind Unfälle.'],
 /* it was rescued */
 'cook.saved':['Gerettet! Schlau gemacht.','Oh, das hat viel geholfen.','Du hast es hingekriegt! Wie?','Puh. Wieder im Gleichgewicht.'],
 /* everything as it should be */
@@ -166,7 +166,7 @@ const CABCL={
 'cook.late.tea':['Der Tee wird stark.','Er ist jetzt sehr braun. Mal probieren?'],
 'cook.late.nood':['Die Nudeln werden sehr weich.','Sie sind fertig. Wirklich fertig.'],
 /* cut and cut again */
-'cook.fine':['Kleiner? Wird gemacht!','Klein, kleiner, winzig.','Hack, hack, hack, hack!','Du bist schnell bei so was.','Das ist fast schon Staub. Ich liebe es.','Suppenkonfetti!','Nicht aufhören. Das klingt so schön.'],
+'cook.fine':['Kleiner? Wird gemacht!','Klein, kleiner, winzig.','Hack, hack, hack, hack!','Du bist schnell bei so was.','Das ist fast schon Staub. Find ich super.','Suppenkonfetti!','Nicht aufhören. Das klingt so schön.'],
 'cook.crumb':['Schokokies!','Krümel! Einer für mich?','Jetzt schmilzt sie doppelt so schnell.','Klein, kleiner, weg. Fast.'],
 /* only after "Cook it more" */
 'cook.on':['Mehr Hitze? Ich bin deine Flamme.','Zurück an die Arbeit, Topf!','Noch ein bisschen. Keine Eile.']};
@@ -209,13 +209,13 @@ nood:{n:'Nudelsuppe mit Ei',t:'20 Min.',pot:'pot',tex:'nood',
  pr:['spring','egg'],pl:[['fill','broth'],['lid'],['heat',{s:75,f:20,hard:1}],['add',['nood']],['stir',{n:2}],['add',['egg']],['add',['spring']]],
  ex:['corn','sesame','chilli','soy'],
  q:[['slurp','Wie isst du Nudeln?',['Mit Schlürfen','Sehr ordentlich','Mit einer Gabel'],a=>a==='With a slurp'?'Schlürfen ist erlaubt. Das weißt du ja.':a==='Very neatly'?'Sehr ordentlich. Ich versuch’s auch.':'Für dich eine Gabel. Ich weiß es noch.'],['egg','Wie magst du deine Eier?',['Als Spiegelei','Gekocht','Als Rührei','Keine Eier']],['late','Ist das Mittagessen oder ein Mitternachtssnack?',['Mittagessen','Abendessen','Ein Mitternachtssnack']]],
- real:{f:'2 Personen',t:'Etwa 20 Minuten',need:['250 g dünne Eiernudeln','2 Eier',['2 Frühlingszwiebeln','Lange, dünne Zwiebeln, oben grün.'],'2 oder 3 Tomaten',['1,25 Liter Gemüsebrühe','Heißes Wasser mit Brühwürfeln drin.'],['2 Knoblauchzehen und etwas Ingwer','Eine Zehe ist ein Stück der Knolle.'],'2 EL helle Sojasauce','Ein halber Teelöffel Sesamöl','1 TL Zucker','3 Esslöffel Öl, Salz und weißer Pfeffer'],al:['Ei','Weizen','Soja','Sesam'],no:'Brühwürfel enthalten oft Sellerie. Schau auf die Packung.',
+ real:{f:'2 Personen',t:'Etwa 20 Minuten',need:['250 g dünne Eiernudeln','2 Eier',['2 Frühlingszwiebeln','Lange, dünne Zwiebeln, oben grün.'],'2 oder 3 Tomaten',['1,25 Liter Gemüsebrühe','Heißes Wasser mit Brühwürfeln drin.'],['2 Knoblauchzehen und etwas Ingwer','Eine Zehe ist ein Stück der Knolle.'],'2 EL helle Sojasoße','Ein halber Teelöffel Sesamöl','1 TL Zucker','3 Esslöffel Öl, Salz und weißer Pfeffer'],al:['Ei','Weizen','Soja','Sesam'],no:'Brühwürfel enthalten oft Sellerie. Schau auf die Packung.',
   st:['Koch die Nudeln, wie es auf der Packung steht. Gieß sie ab und verteil sie auf zwei Schalen.','Schneid die Frühlingszwiebeln in Ringe. Halt Weißes und Grünes getrennt. Hack Tomaten, Knoblauch und Ingwer.','Brat Knoblauch, Ingwer und die weißen Teile 1 Minute im Öl an. Gib die Tomaten dazu und koch sie 5 bis 10 Minuten, bis sie weich sind.','Gib Brühe, Sojasoße, Sesamöl und Zucker dazu. Mit Salz und Pfeffer würzen. 5 Minuten sanft blubbern lassen.','Verquirl die Eier. Rühr die Suppe im Kreis und gieß das Ei langsam ein, dann werden Fäden daraus.','Gieß die Suppe über die Nudeln. Gib das Grüne obendrauf.']}},
 lent:{n:'Linsensuppe mit Möhren',t:'45 Min.',pot:'pot',tex:'lent2',
  pr:['carrot','lent'],pl:[['fill','water'],['add',['lent','carrot','cumin']],['lid'],['heat',{s:75,f:20,thick:1}],['stir',{n:4,thick:1}]],
  ex:['lemon','yog','cori','chilli'],
  q:[['veg','Welches Gemüse wird unterschätzt?',['Die Möhre','Der Blumenkohl','Die Erbsen','Alle zusammen']],['who','Wer hat die beste Suppe deines Lebens gekocht?',['Jemand aus meiner Familie','Jemand aus meinem Freundeskreis','Ein Restaurant','Ich']],['lemon','Zitrone in die Suppe?',['Ja, viel','Ein bisschen','Nein danke'],a=>a[0]==='N'?'Für dich ohne Zitrone. Ich weiß es noch.':a[0]==='Y'?'Du magst viel Zitrone. Ich weiß es noch.':'Ein bisschen Zitrone, so wie du es magst.']],
- real:{f:'6 Personen',t:'Etwa 45 Minuten',need:[['150 g rote Linsen','Klein, flach und orange. Es gibt sie getrocknet.'],'4 Karotten','2 Zwiebeln','1 Liter Wasser',['1 Gemüsebrühwürfel','Getrocknetes Gemüse, Salz und Kräuter.'],'1 EL Öl',['1 TL gemahlener Kreuzkümmel','Ein warmes braunes Gewürz, als Pulver.'],'Eine Prise Chiliflocken','100 ml Milch, wenn du magst'],al:['Milch, falls du welche nimmst'],no:'Brühwürfel enthalten oft Sellerie. Linsen können Spuren von Weizen enthalten. Schau auf die Packungen.',
+ real:{f:'6 Personen',t:'Etwa 45 Minuten',need:[['150 g rote Linsen','Klein, flach und orange. Es gibt sie getrocknet.'],'4 Möhren','2 Zwiebeln','1 Liter Wasser',['1 Gemüsebrühwürfel','Getrocknetes Gemüse, Salz und Kräuter.'],'1 EL Öl',['1 TL gemahlener Kreuzkümmel','Ein warmes braunes Gewürz, als Pulver.'],'Eine Prise Chiliflocken','100 ml Milch, wenn du magst'],al:['Milch, falls du welche nimmst'],no:'Brühwürfel enthalten oft Sellerie. Linsen können Spuren von Weizen enthalten. Schau auf die Packungen.',
   st:['Spül die Linsen mit kaltem Wasser ab. Schäl Möhren und Zwiebeln und schneid sie klein.','Lös den Brühwürfel in 1 Liter kochendem Wasser auf.','Brat Möhren und Zwiebeln 3 bis 4 Minuten im Öl, bis die Zwiebeln weich sind.','Gib Linsen, Kreuzkümmel und Chili dazu. 1 Minute rühren.','Gieß die Brühe dazu, und die Milch, falls du welche nimmst. Aufkochen, Deckel drauf und 30 Minuten köcheln lassen.','Pürier sie, wenn du sie glatt magst. Lass sie vorher etwas abkühlen und füll den Mixer nur halb.','Servier sie mit Joghurt und frischem Koriander, falls du welchen hast.']}}
 };
 for(const id in RC)RC[id].st=[['prep',RC[id].pr],['cook'],['serve'],['sit'],['keep']];
@@ -759,7 +759,7 @@ cook(){const R=RC[S.id],d=S.d,P=S.P,o=opt('heat'),c={view:'stove'};for(const k o
   if(P.foam>.12&&!pT){hint('Der Schaum steigt! Tätschle Ember, dann wird sie kleiner.',1);btns(['Ember tätscheln',pat]);return}
   if(d.stk>.6){hint('Es setzt unten an. Rühr um.',1);btns(big?small:null,['Umrühren',()=>stirSelf()]);return}
   if(d.lid&&(d.hot||!G_||G_.t!=='heat')){hint(d.hot?'Es ist fertig. Nimm den Deckel ab.':'Der Deckel ist noch drauf.');btns(['Deckel abnehmen',lidOff]);return}
-  if(c.vd){if(c.vd==='ok'){hint('Es ist fertig.',1);btns(['Servieren',serve])}else{hint(fact(c.vd),1);btns(['Servieren',serve,MORE.test(c.vd)?'quiet':'main'],MORE.test(c.vd)?['Weiter kochen',more]:null)}return}
+  if(c.vd){if(c.vd==='ok'){hint('Es ist fertig.',1);btns(['Servieren',serve])}else{hint(fact(c.vd),1);btns(['Servieren',serve,MORE.test(c.vd)?'quiet':'main'],MORE.test(c.vd)?['Weiterkochen',more]:null)}return}
   if(wm){hint('Warte ein bisschen.');btns(['Servieren',serve,'quiet'],['Probieren',taste]);return}
   /* hints off: she says nothing about what comes next, you only get what you can do */
   if(!tips()){const wait=!d.hot&&P.lv>.25,go_=['Solange spielen',play,'quiet'];hint('');btns(d.lid?['Deckel abnehmen',lidOff,'quiet']:big?small:['Mehr Feuer',()=>flame(1,1),'quiet'],d.lid||wait&&!d.had&&S.h<.5?wait?go_:null:some()?['Probieren',taste]:null);return}
@@ -1082,7 +1082,7 @@ const CABFL={
 'flow.done':['Schau, was wir gemacht haben!','Das ist ein wunderschöner Strauß.','Kein anderer Strauß sieht so aus.','Ich liebe, wie er geworden ist.','Das haben wir zusammen gemacht.','Ich würde ihn umarmen, aber dann brennt er.'],
 'flow.done1':['Eine Blume, genau richtig.','Diese Blume bekommt ihr eigenes kleines Glas.','Eine Blume kann ein ganzes Zimmer füllen.'],
 'flow.same':['Alle von einer Sorte. Das sieht toll aus.','Nur eine Sorte Blumen. Sehr elegant.'],
-'flow.mix':['So viele verschiedene Blumen!','So viele Sorten in einem Strauß. Ich liebe es.'],
+'flow.mix':['So viele verschiedene Blumen!','So viele Sorten in einem Strauß. Find ich super.'],
 'flow.loose':['Kein Band. Das sieht schön wild aus.','Ohne Band können sich die Blumen ausbreiten.'],
 'flow.ans':['Oh, das gefällt mir.','Das ist eine gute Antwort.','Danke, dass du mir das erzählst.'],
 'flow.send':['Das wird jemanden zum Lächeln bringen.','Wie schön, so was zu verschicken.'],
@@ -1523,7 +1523,7 @@ return{open,close,fade:()=>up&&up.classList.remove('on'),tick,back,resize:size_,
    Read every new line aloud: it must make sense to somebody who hears it once, without knowing the joke. The headings say when they are heard. Test: tests/jig-heard.js */
 const CABJL={
 /* the boxes are on the table */
-'jig.pick':['Welches Bild wollen wir legen?','Puzzlezeit! Welche Schachtel?','Such dir eine Schachtel aus. Irgendeine.','Ich hab die Deckel abgestaubt. Welche?','Das sind alles fröhliche.','Welches sieht heute schön aus?','Ich kann mich nicht entscheiden.|Mach du.','Auf der hab ich gesessen. Die ist warm.','Schachteln! Ich liebe es, wie sie klappern.','Was mit Tieren? Oder eine Landschaft?','Eins davon will ausgesucht werden.','Ich mag sie alle. Such du aus.'],
+'jig.pick':['Welches Bild wollen wir legen?','Puzzlezeit! Welche Schachtel?','Such dir eine Schachtel aus. Irgendeine.','Die Deckel sind sauber. Welche?','Das sind alles fröhliche.','Welches sieht heute schön aus?','Ich kann mich nicht entscheiden.|Mach du.','Auf der hab ich gesessen. Die ist warm.','Schachteln! Ich liebe es, wie sie klappern.','Was mit Tieren? Oder eine Landschaft?','Eins davon will ausgesucht werden.','Ich mag sie alle. Such du aus.'],
 'jig.jar':['Deine eigenen. Such du aus.','Dein Glas! Nimm irgendeins.','Die gehören dir. Keine Eile.','Deine schönen Tage, in Teilen.','Irgendeins davon. Oder keins.'],
 'jig.boxes':['Alles so, wie wir es gelassen haben.','Nichts hat sich bewegt. Ich hab nachgesehen.','Halb fertig ist auch gut.','Die können warten, so lange du magst.'],
 'jig.size':['Große Teile oder kleine?','Ein kurzes oder ein langes?','In wie viele Teile schneiden wir es?','Wenige oder viele? Beides ist gut.','Große Teile sind auch gemütlich.','Ich schneide. Du sagst, wie klein.','Kleine Teile, mehr Zeit am Tisch.','Sollen wir groß oder klein schneiden?'],
@@ -1604,7 +1604,7 @@ const PICS=/*@pics*/[["koalas","P","Fünf Koalas zogen in einen Park. Jetzt sind
 ["chapel","P","Die Sixtinische Kapelle der Anden ist wieder offen","CALEIDOSCOPIC","CC BY-SA 3.0","https://www.goodnewsnetwork.org/sistine-chapel-of-the-andes-and-its-sumptuous-murals-reopen-following-years-of-restoration/","ideas"],
 ["acorns","P","Menschen haben 193.664 Eicheln gesammelt. Daraus wird ein Wald.","Dcrjsr","CC BY 3.0","https://www.goodnewsnetwork.org/nearly-200000-acorns-collected-to-rebuild-appalachian-forests-devastated-by-hurricane-helene/","nature"],
 ["otters","P","Drei Seeotter spielen Basketball mit Kürbissen","Marshal Hedin from San Diego","CC BY-SA 2.0","https://www.goodgoodgood.co/articles/otters-playing-basketball-halloween-pumpkins","animals"],
-["calf","L","Ein Elefantenbaby steckte zwischen Felsen fest. Es dauerte 30 Minuten, sie zu befreien.","SuperJew","CC BY-SA 3.0","https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/","animals"],
+["calf","L","Ein Elefantenbaby steckte zwischen Felsen fest. Es dauerte 30 Minuten, es zu befreien.","SuperJew","CC BY-SA 3.0","https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/","animals"],
 ["roam","L","Er entkam dem Tierhandel. Jetzt hat dieses Känguru 570 Hektar.","PotMart186","CC BY-SA 4.0","https://www.goodgoodgood.co/articles/runaway-kangaroo-canada-texas-pierre","animals"],
 ["beak","L","Sein Schnabel brach ab. Also hat man ihm in der Tierklinik einen neuen gedruckt.","Bernard DUPONT from FRANCE","CC BY-SA 2.0","https://www.goodgoodgood.co/articles/endangered-species-world-first-prosthetic-beak","ideas"],
 ["paper","L","Sie machen Papier aus Nashorn-Kacke. Das hilft den Nashörnern.","Yathin S Krishnappa","CC BY-SA 3.0","https://thebetterindia.com/startup/elephant-rhino-dung-paper-assam-wildlife-conservation-elrhino-startup-india-12789296","ideas"],
@@ -2046,7 +2046,7 @@ function showPick(more){N=null;GS=[];tray=[];IM=null;RV=null;bx=null;help=null;h
  const G=document.createElement('div');G.className='jg-gr';const add=(p,t)=>G.appendChild(lidBtn({s:'f',k:p[0]},p[1],t,()=>showSize({s:'f',k:p[0],o:p[1]})));
  /* the one that still lies on the table comes first */if(now)G.appendChild(halfBtn(now,goOn,'Weitermachen'));if(s1)add(s1,'You saved this');for(const p of ps)add(p,'');
  /* your own photos stay under a plain lid until you open it: she never brings one up by herself */
- if(jar.length)G.appendChild(lidBtn(null,'L','Dein Glas voll Lächeln',showJar,(q,x,y,w,h)=>{q.fillStyle='#F2C14E';q.fillRect(x,y,w,h);q.save();q.translate(x+w/2,y+h/2);const k=h*.0105;q.scale(k,k);q.strokeStyle='#3A1A0D';q.lineWidth=3.4;q.lineJoin='round';q.fillStyle='rgba(255,250,236,.72)';q.beginPath();q.roundRect(-22,-20,44,52,11);q.fill();q.stroke();q.fillStyle='#C8432C';q.beginPath();q.roundRect(-18,-33,36,12,4);q.fill();q.stroke();q.beginPath();q.arc(0,4,10,.35,Math.PI-.35);q.stroke();q.fillStyle='#3A1A0D';for(const s of[-1,1]){q.beginPath();q.arc(s*7,-1,2.4,0,TAU);q.fill()}q.restore()}));
+ if(jar.length)G.appendChild(lidBtn(null,'L','Dein Glücksglas',showJar,(q,x,y,w,h)=>{q.fillStyle='#F2C14E';q.fillRect(x,y,w,h);q.save();q.translate(x+w/2,y+h/2);const k=h*.0105;q.scale(k,k);q.strokeStyle='#3A1A0D';q.lineWidth=3.4;q.lineJoin='round';q.fillStyle='rgba(255,250,236,.72)';q.beginPath();q.roundRect(-22,-20,44,52,11);q.fill();q.stroke();q.fillStyle='#C8432C';q.beginPath();q.roundRect(-18,-33,36,12,4);q.fill();q.stroke();q.beginPath();q.arc(0,4,10,.35,Math.PI-.35);q.stroke();q.fillStyle='#3A1A0D';for(const s of[-1,1]){q.beginPath();q.arc(s*7,-1,2.4,0,TAU);q.fill()}q.restore()}));
  if(half)G.appendChild(halfBtn(J.box[0],J.box.length>1?showBoxes:null));
  pg.appendChild(G);btns([['Andere Bilder',()=>showPick(true),'']].concat(J.done.length?[['Fertige',()=>showWall('pick'),'quiet']]:[]));if(more)SND.rat(1);else tell('pick',3400);focusFirst()}
 /* Back while you lay: one step back, to the pictures. The puzzle stays on the table until you choose another one. Before the pieces are out it goes back to "how many pieces" */
@@ -2137,7 +2137,7 @@ const CABGL={
 /* you come into a patch */
 'gard.first':['Ziehen wir zusammen das Unkraut raus.','Pack ein Unkraut und zieh es raus.','Das ist unser Garten. Er ist voller Unkraut!'],
 'gard.at.straw':['Unsere Erdbeeren sind unter dem ganzen Unkraut.','Das Unkraut versteckt die Erdbeeren.','Ich seh Erdbeeren da drunter!','Das Erdbeerbeet braucht ein bisschen Hilfe.','Befreien wir die Erdbeeren.','Erdbeeren mögen Sonne. Machen wir ein bisschen Platz.'],
-'gard.at.veg':['Das Gemüse braucht Licht.','Hier drin sind irgendwo Karotten.','Die Winde klettert an den Tomaten hoch.','Geben wir dem Gemüse ein bisschen Platz.','Unter dem Unkraut ist ein Kürbis.','Hier wächst unser Gemüse.'],
+'gard.at.veg':['Das Gemüse braucht Licht.','Hier drin sind irgendwo Möhren.','Die Winde klettert an den Tomaten hoch.','Geben wir dem Gemüse ein bisschen Platz.','Unter dem Unkraut ist ein Kürbis.','Hier wächst unser Gemüse.'],
 'gard.at.flow':['Das Blumenbeet ist voller Unkraut.','Unter all dem sind Tulpen.','Suchen wir unsere Blumen.','Die Sonnenblumen sind ganz verheddert.','Geben wir den Blumen ein bisschen Platz.','Diese Blumen brauchen Licht.'],
 'gard.at.pond':['Der Teich ist voller Wasserlinsen.','Unter dem ganzen Grün ist Wasser.','Machen wir den Teich frei.','Du kannst die Wasserlinsen vom Wasser wischen.','Wir haben hier einen kleinen Teich.','Am Teich ist es schön ruhig.'],
 'gard.again':['Da ist unser Garten. Machen wir weiter.','Das Beet ist genau so, wie wir es gelassen haben.','Hier haben wir schon viel Unkraut gezogen.','Hier haben wir aufgehört.','Wollen wir noch mehr Unkraut ziehen?','Schön, wieder im Garten zu sein.'],
@@ -2154,9 +2154,9 @@ const CABGL={
 /* pulling */
 'gard.tough':['Dieses Unkraut hält sich gut fest.','Diese Wurzel geht tief. Zieh weiter.','Es bewegt sich! Zieh noch ein bisschen.','Dieses Unkraut will nicht raus.','Die Wurzel kommt, ganz langsam.','Das ist ein stures Unkraut.','Weiter so, die Wurzel bewegt sich!'],
 'gard.let':['Das Unkraut kann warten.','Zu dem Unkraut können wir später zurück.','Das Unkraut darf erst mal bleiben.','Mit dem Unkraut hat es keine Eile.'],
-'gard.pop':['Es ist raus!','Du hast es, samt Wurzel.','Das Unkraut ist raus.','Schön gezogen!','Die ganze Wurzel ist raus.','Die Stelle ist jetzt sauber.','Wieder ein Unkraut weniger.','Das Unkraut ging schön raus.','Gut, die Wurzel ist auch raus.','Unkraut ziehen kannst du richtig gut.','Das war ein schöner, sauberer Zug.'],
-'gard.pop.strong':['Puh, die Wurzel ging tief!','Du hast es geschafft! Das saß richtig fest.','Das war ein starkes Unkraut.','Das Unkraut hat sich echt festgeklammert.','Was für ein Zug! Es ist raus.','Das Unkraut hat gekämpft, aber es ist raus.'],
-'gard.pop.dan':['Schau, wie lang die Wurzel ist!','Löwenzahnwurzeln gehen so tief.','Der ganze Löwenzahn ist raus, mitsamt Wurzel.','Hatte der Löwenzahn eine lange Wurzel.','Der Löwenzahn ist raus, mit der ganzen Wurzel.','Die Löwenzahnwurzel sieht aus wie eine Karotte.'],
+'gard.pop':['Es ist raus!','Du hast es, samt Wurzel.','Das Unkraut ist raus.','Schön gezogen!','Die ganze Wurzel ist raus.','Die Stelle ist jetzt sauber.','Wieder ein Unkraut weniger.','Das Unkraut ging schön raus.','Gut, die Wurzel ist auch raus.','Unkraut ziehen kannst du richtig gut.','Das hast du schön sauber rausgezogen.'],
+'gard.pop.strong':['Puh, die Wurzel ging tief!','Du hast es geschafft! Das saß richtig fest.','Das war ein starkes Unkraut.','Das Unkraut hat sich echt festgeklammert.','Das war stark! Es ist raus.','Das Unkraut hat gekämpft, aber es ist raus.'],
+'gard.pop.dan':['Schau, wie lang die Wurzel ist!','Löwenzahnwurzeln gehen so tief.','Der ganze Löwenzahn ist raus, mitsamt Wurzel.','Hatte der Löwenzahn eine lange Wurzel.','Der Löwenzahn ist raus, mit der ganzen Wurzel.','Die Löwenzahnwurzel sieht aus wie eine Möhre.'],
 'gard.pop.thi':['Die Distel ist raus, mit allen Stacheln.','Du hast die Distel erwischt!','Das war ein stacheliges Unkraut.','Gut gemacht! Disteln sind nicht leicht.','Die Distel ist raus, und keiner hat sich wehgetan.'],
 'gard.tear':['Die Blätter sind abgerissen. Die Wurzel steckt noch drin.','Das ging ein bisschen schnell. Die Wurzel ist dringeblieben.','Die Wurzel ist noch drin. Zieh langsam.','Oh, die Blätter sind ohne Wurzel abgegangen.','Löwenzahn reißt ab, wenn man zu schnell zieht.'],
 'gard.stub':['Da ist der Rest der Wurzel.','Jetzt ist die Wurzel auch raus.','Du hast die Wurzel doch noch gekriegt.','Der Rest vom Löwenzahn ist raus.'],
@@ -2200,8 +2200,8 @@ const CABGL={
 'gard.help':['Das hier zieh ich raus.','Lass mich das hier machen.','Unkraut ziehen kann ich auch.','Ich bin dran! Das hier zieh ich.','Bei dem hier helf ich dir.'],
 'gard.help.done':['Ich hab eins!','Siehst du, ich kann das auch.','Ich hab’s, samt Wurzel.','Das hab ich ganz allein rausgezogen.'],
 /* tools */
-'gard.rake':['Der Rechen macht schöne Linien in die Erde.','Du kannst rechen, wo du magst.','Ich liebe ein frisch gerechtes Beet.'],
-'gard.raked':['Das ganze Beet ist gerecht. Es sieht schön aus.','Schau dir die schönen, geraden Linien an.'],
+'gard.rake':['Der Rechen macht schöne Linien in die Erde.','Du kannst rechen, wo du magst.','Frisch geharkt sieht das Beet am schönsten aus.'],
+'gard.raked':['Das ganze Beet ist geharkt. Es sieht schön aus.','Schau dir die schönen, geraden Linien an.'],
 'gard.can':['Die Pflanzen könnten Wasser gebrauchen.','Du kannst alles gießen, nur mich nicht.','Halt die Kanne über eine Pflanze.'],
 'gard.watered':['Die Pflanze hat Wasser gebraucht.','Schau dir die Tropfen auf den Blättern an.','Jetzt glänzen die Blätter.','Wasser tut den Wurzeln gut.'],
 'gard.tools':['Du kannst das Beet rechen oder gießen.','Wir könnten jetzt die Erde rechen.','Der Rechen und die Gießkanne sind hier unten.'],
@@ -2214,8 +2214,8 @@ const CABGL={
 'gard.before':['So wild war es vorher.','Kaum zu glauben, dass es so wild war.','Das alles haben wir zusammen sauber gemacht.','Was für ein Unterschied! Jetzt sieht es so gut aus.'],
 /* a real plant by mistake */
 'gard.oops.near':['Vorsicht, das ist kein Unkraut.','Warte, die Pflanze soll bleiben.','Das ist kein Unkraut. Du kannst loslassen.'],
-'gard.oops':['Oh, das war kein Unkraut!','Ups, die Pflanze sollte eigentlich bleiben.','Das ist eine richtige Pflanze. Wir können sie zurücksetzen.'],
-'gard.oops.car':['Das ist kein Unkraut, das ist eine Karotte!','Du hast eine Karotte rausgezogen!','Eine Karotte! Iss sie, oder steck sie zurück.'],
+'gard.oops':['Oh, das war kein Unkraut!','Ups, die Pflanze sollte eigentlich bleiben.','Das ist eine richtige Pflanze. Wir können sie wieder einpflanzen.'],
+'gard.oops.car':['Das ist kein Unkraut, das ist eine Möhre!','Du hast eine Möhre rausgezogen!','Eine Möhre! Iss sie, oder steck sie zurück.'],
 'gard.oops.back':['So, sie ist wieder in der Erde.','Die Pflanze ist wieder da, wo sie hingehört.','Die Pflanze wächst bestimmt gut weiter.'],
 /* what somebody lost */
 'gard.lost.gnome':['Ein Gartenzwerg! Der war unter dem Unkraut.','Wir haben einen Zwerg gefunden! Er kann hier stehen.'],
@@ -2226,7 +2226,7 @@ const CABGL={
 'gard.plant.low':['Das ist kein Unkraut. Es braucht mehr Licht.','Die Pflanze steckt unter dem Unkraut fest.','Zieh erst das Unkraut um die Pflanze herum raus.','Die Pflanze richtet sich wieder auf.'],
 'gard.plant.straw':['Die Erdbeeren dürfen bleiben.','Die Erdbeeren duften so süß.','Die Erdbeeren sind fast reif.'],
 'gard.plant.let':['Das ist ein Salat. Der darf bleiben.','Der Salat sieht schön knackig aus.','Schnecken lieben Salat auch.'],
-'gard.plant.car':['Unter den Blättern ist eine Karotte.','Die Karotten wachsen noch.','Karotten wachsen am besten, wenn sie Platz haben.'],
+'gard.plant.car':['Unter den Blättern ist eine Möhre.','Die Möhren wachsen noch.','Möhren wachsen am besten, wenn sie Platz haben.'],
 'gard.plant.tom':['Die Tomaten werden rot.','Die Tomaten riechen nach Sommer.','Die kleinen Tomaten mag ich am liebsten.'],
 'gard.plant.pump':['Der Kürbis wird groß.','Ein Kürbis! Wir könnten Suppe kochen.','Dem Kürbis gefällt’s hier.'],
 'gard.plant.sun':['Die Sonnenblumen sind größer als ich!','Die Sonnenblumen gucken über den Zaun.','Hallo, Sonnenblume!'],

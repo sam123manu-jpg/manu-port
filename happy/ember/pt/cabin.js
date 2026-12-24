@@ -7,39 +7,39 @@
    CABSL  what happened -> [the fact, shown at the bottom, the note in the recipe book]. "thin.choc" goes before "thin".
    CABCL  Ember's lines. cook.oh.* = the moment it happens. cook.eh.* = when she tastes it. */
 const CABDN={
-choc:{'':'Chocolate quente',over:'Chocolate quente em fuga',burnt:'Chocolate quente fumado',salty:'Chocolate do mar salgado',cinny:'Chocolate tempestade de canela',cloud:'Nuvem de marshmallows',creamy:'Natas com um pouco de chocolate',zesty:'Chocolate do laranjal',minty:'Chocolate quente de pasta de dentes',thin:'Chocolate quente com muito leite',thick:'Pudim de chocolate',lump:'Leite quente com pedaços de chocolate',cold:'Leite frio com chocolate',nochoc:'Leite morno',nochocc:'Leite morno com canela',nomilk:'Chocolate derretido',storm:'Tempestade de chocolate na cozinha'},
-chai:{'':'Masala chai',over:'Chai em fuga',burnt:'Chai fumado',bitter:'Chai muito amargo',weak:'Chai muito tímido',peppery:'Chai de pimenta e espirros',sweet:'Chai de mel, muito doce',cinny:'Chai tempestade de canela',rosy:'Chai do roseiral',minty:'Chai de pasta de dentes',milky:'Chai com muito leite',thin:'Chai muito aguado',thick:'Chai pequenino e forte',cold:'Chai gelado sem gelo',notea:'Leite morno com especiarias',noteam:'Água de gengibre',nomilk:'Chá preto com especiarias',nospice:'Chá com leite',nowater:'Chai cozido em leite',storm:'Tempestade de chai na cozinha'},
-tom:{'':'Sopa de tomate',onion:'Sopa de tomate com cebola queimada',burnt:'Sopa de tomate fumada',oily:'Sopa de tomate escorregadia',spicy:'Sopa de tomate do dragão',creamy:'Natas com um pouco de tomate',cheesy:'Queijo com um pouco de sopa',bready:'Sopa de pão',raw:'Sopa de tomate crocante',whole:'Sopa de tomate com uma cebola inteira',cold:'Gaspacho por acaso',notom:'Cebola frita',noonion:'Sopa de tomate simples',storm:'Tempestade vermelha na cozinha'},
-nood:{'':'Sopa de noodles com ovo',burnt:'Sopa de noodles fumada',mush:'Sopa de noodles muito moles',raw:'Sopa de noodles crocantes',thin:'Noodles num lago',thick:'Noodles sem a sopa',nobroth:'Noodles tostados',nonood:'Sopa com fios de ovo',nonoode:'Caldo claro com verdes',noegg:'Sopa de noodles simples',cloudy:'Sopa de noodles com ovo, enevoada',cake:'Sopa de noodles com bolo de ovo',poached:'Sopa de noodles com ovo escalfado',boiled:'Sopa de noodles com ovo cozido',shell:'Sopa de noodles com casca de ovo',spicy:'Noodles do dragão',soyy:'Noodles do mar salgado',corny:'Sopa campo de milho',seedy:'Sopa praia de sésamo',whole:'Sopa de noodles e cebola inteira',cold:'Sopa de noodles fria',storm:'Tempestade de noodles na cozinha'},
+choc:{'':'Chocolate quente',over:'Chocolate quente em fuga',burnt:'Chocolate quente fumado',salty:'Chocolate do mar salgado',cinny:'Tempestade de canela e chocolate',cloud:'Nuvem de marshmallows',creamy:'Natas com um pouco de chocolate',zesty:'Chocolate do laranjal',minty:'Chocolate quente de pasta de dentes',thin:'Chocolate quente com muito leite',thick:'Pudim de chocolate',lump:'Leite quente com pedaços de chocolate',cold:'Leite frio com chocolate',nochoc:'Leite morno',nochocc:'Leite morno com canela',nomilk:'Chocolate derretido',storm:'Tempestade de chocolate na cozinha'},
+chai:{'':'Masala chai',over:'Chai em fuga',burnt:'Chai fumado',bitter:'Chai muito amargo',weak:'Chai muito tímido',peppery:'Chai de pimenta e espirros',sweet:'Chai de mel, muito doce',cinny:'Tempestade de canela e chai',rosy:'Chai do roseiral',minty:'Chai de pasta de dentes',milky:'Chai com muito leite',thin:'Chai muito aguado',thick:'Chai pequenino e forte',cold:'Chai gelado sem gelo',notea:'Leite morno com especiarias',noteam:'Água de gengibre',nomilk:'Chá preto com especiarias',nospice:'Chá com leite',nowater:'Chai cozido em leite',storm:'Tempestade de chai na cozinha'},
+tom:{'':'Sopa de tomate',onion:'Sopa de tomate com cebola queimada',burnt:'Sopa de tomate fumada',oily:'Sopa de tomate escorregadia',spicy:'Sopa de tomate do dragão',creamy:'Natas com um pouco de tomate',cheesy:'Queijo com um pouco de sopa',bready:'Açorda de tomate',raw:'Sopa de tomate crocante',whole:'Sopa de tomate com uma cebola inteira',cold:'Gaspacho por acaso',notom:'Cebola frita',noonion:'Sopa de tomate simples',storm:'Tempestade vermelha na cozinha'},
+nood:{'':'Sopa de noodles com ovo',burnt:'Sopa de noodles fumada',mush:'Sopa de noodles muito moles',raw:'Sopa de noodles crocantes',thin:'Noodles num lago',thick:'Noodles sem a sopa',nobroth:'Noodles tostados',nonood:'Sopa com fios de ovo',nonoode:'Caldo claro com cebolinha',noegg:'Sopa de noodles simples',cloudy:'Sopa de noodles com ovo, enevoada',cake:'Sopa de noodles com bolo de ovo',poached:'Sopa de noodles com ovo escalfado',boiled:'Sopa de noodles com ovo cozido',shell:'Sopa de noodles com casca de ovo',spicy:'Noodles do dragão',soyy:'Noodles do mar salgado',corny:'Sopa do milheiral',seedy:'Sopa da praia de sésamo',whole:'Sopa de noodles e cebola inteira',cold:'Sopa de noodles fria',storm:'Tempestade de noodles na cozinha'},
 lent:{'':'Sopa de lentilhas e cenoura',burnt:'Sopa de lentilhas fumada',raw:'Sopa de lentilhas crocante',thin:'Sopa de lentilhas muito aguada',thick:'Puré de lentilhas',dusty:'Sopa de lentilhas poeirenta',sour:'Sopa de lentilhas muito azeda',spicy:'Lentilhas do dragão',yogy:'Iogurte com um pouco de sopa',leafy:'Sopa do jardim verde',minty:'Lentilhas de pasta de dentes',whole:'Sopa de lentilhas e cenoura inteira',cold:'Água fria com lentilhas',nolent:'Sopa de cenoura',nolentc:'Água cor de laranja morna',nocarrot:'Sopa de lentilhas simples',nowater:'Lentilhas tostadas',storm:'Tempestade de lentilhas na cozinha'}};
 
 const CABSL={
 over:['Ferveu e transbordou.','Da próxima: chama mais baixa quando começar a subir.'],
 burnt:['Queimou no fundo.','Da próxima: mexer mais, ou baixar a chama.'],
 onion:['A cebola está queimada.','Da próxima: não parar de mexer a cebola.'],
-salty:['É muito sal.','Da próxima: uma pitada de sal.'],
-soyy:['É muito molho de soja.','Da próxima: um pouco menos de molho de soja.'],
-cinny:['É muita canela.','Da próxima: um pouco menos de canela.'],
-peppery:['É muita pimenta.','Da próxima: um pouco menos de pimenta.'],
-sweet:['É muito mel.','Da próxima: um pouco menos de mel.'],
-rosy:['São muitas pétalas.','Da próxima: bastam algumas pétalas.'],
-minty:['É muita hortelã.','Da próxima: bastam algumas folhas.'],
-zesty:['É muita casca de laranja.','Da próxima: um pouco menos de casca de laranja.'],
-cloud:['São muitos marshmallows.','Da próxima: menos marshmallows. Ou os mesmos outra vez.'],
-creamy:['São muitas natas.','Da próxima: um pouco menos de natas.'],
-cheesy:['É muito queijo.','Da próxima: um pouco menos de queijo. Ou o mesmo outra vez.'],
-bready:['É muito pão.','Da próxima: menos croutons.'],
-corny:['É muito milho.','Da próxima: um pouco menos de milho.'],
-seedy:['É muito sésamo.','Da próxima: um pouco menos de sésamo.'],
-leafy:['São muitos coentros.','Da próxima: bastam algumas folhas.'],
-yogy:['É muito iogurte.','Da próxima: uma colher de iogurte.'],
-spicy:['É muita malagueta.','Da próxima: só um pouco de malagueta.'],
-sour:['É muito limão.','Da próxima: só um pouco de limão.'],
-oily:['É muito azeite.','Da próxima: só um pouco de azeite.'],
-milky:['É muito leite.','Da próxima: menos leite.'],
-thin:['É muita água.','Da próxima: menos água.'],
-'thin.choc':['É muito leite.','Da próxima: menos leite.'],
-'thin.nood':['É muito caldo.','Da próxima: menos caldo.'],
+salty:['Tem sal a mais.','Da próxima: uma pitada de sal.'],
+soyy:['Tem molho de soja a mais.','Da próxima: um pouco menos de molho de soja.'],
+cinny:['Tem canela a mais.','Da próxima: um pouco menos de canela.'],
+peppery:['Tem pimenta a mais.','Da próxima: um pouco menos de pimenta.'],
+sweet:['Tem mel a mais.','Da próxima: um pouco menos de mel.'],
+rosy:['Tem pétalas a mais.','Da próxima: bastam algumas pétalas.'],
+minty:['Tem hortelã a mais.','Da próxima: bastam algumas folhas.'],
+zesty:['Tem casca de laranja a mais.','Da próxima: um pouco menos de casca de laranja.'],
+cloud:['Tem marshmallows a mais.','Da próxima: menos marshmallows. Ou os mesmos outra vez.'],
+creamy:['Tem natas a mais.','Da próxima: um pouco menos de natas.'],
+cheesy:['Tem queijo a mais.','Da próxima: um pouco menos de queijo. Ou o mesmo outra vez.'],
+bready:['Tem pão a mais.','Da próxima: menos croutons.'],
+corny:['Tem milho a mais.','Da próxima: um pouco menos de milho.'],
+seedy:['Tem sésamo a mais.','Da próxima: um pouco menos de sésamo.'],
+leafy:['Tem coentros a mais.','Da próxima: bastam algumas folhas.'],
+yogy:['Tem iogurte a mais.','Da próxima: uma colher de iogurte.'],
+spicy:['Tem malagueta a mais.','Da próxima: só um pouco de malagueta.'],
+sour:['Tem limão a mais.','Da próxima: só um pouco de limão.'],
+oily:['Tem azeite a mais.','Da próxima: só um pouco de azeite.'],
+milky:['Tem leite a mais.','Da próxima: menos leite.'],
+thin:['Tem água a mais.','Da próxima: menos água.'],
+'thin.choc':['Tem leite a mais.','Da próxima: menos leite.'],
+'thin.nood':['Tem caldo a mais.','Da próxima: menos caldo.'],
 thick:['Tem muito pouca água.','Da próxima: mais água.'],
 'thick.choc':['Tem muito pouco leite.','Da próxima: mais leite.'],
 'thick.nood':['Tem muito pouco caldo.','Da próxima: mais caldo.'],
@@ -756,7 +756,7 @@ cook(){const R=RC[S.id],d=S.d,P=S.P,o=opt('heat'),c={view:'stove'};for(const k o
  const skip=k=>['Não pôr',()=>{if(hd&&hd.m!=='home')return;mark();d.no=[...d.no,k];SND.wood();H.tell('cook.skip',2400);save();ui_();sync()},'quiet'];
  /* one sentence and at most two buttons: danger first, then what the recipe wants */
  c.ui=()=>{const G_=goal(),big=S.fk>.55;c.ex=!!d.had||!G_&&!d.lid;
-  if(P.foam>.12&&!pT){hint('A espuma está a subir! Dá palmadinhas à Ember.',1);btns(['Acalmar a Ember',pat]);return}
+  if(P.foam>.12&&!pT){hint('A espuma está a subir! Faz festinhas à Ember.',1);btns(['Acalmar a Ember',pat]);return}
   if(d.stk>.6){hint('Está a pegar no fundo. Mexe.',1);btns(big?small:null,['Mexer',()=>stirSelf()]);return}
   if(d.lid&&(d.hot||!G_||G_.t!=='heat')){hint(d.hot?'Está pronto. Tira a tampa.':'Ainda tem a tampa.');btns(['Tirar a tampa',lidOff]);return}
   if(c.vd){if(c.vd==='ok'){hint('Está pronto.',1);btns(['Servir',serve])}else{hint(fact(c.vd),1);btns(['Servir',serve,MORE.test(c.vd)?'quiet':'main'],MORE.test(c.vd)?['Cozinhar mais',more]:null)}return}
@@ -982,11 +982,11 @@ return{open,close,tick,back(){if(!open_)return false;if(inRoom)return false;if(p
    Never: guilt, "I missed you", advice, how many flowers you should pick, anything about a body. Test: tests/flow-heard.js */
 const CABFL={
 /* you step out of the window */
-'flow.out.dawn':['Bom dia! A erva ainda está molhada.','As flores estão mesmo agora a acordar.','Olha, há orvalho nas flores.','Hoje chegámos antes de toda a gente.','O sol está mesmo agora a nascer.','Aqui cheira a manhã.'],
+'flow.out.dawn':['Bom dia! A relva ainda está molhada.','As flores estão mesmo agora a acordar.','Olha, há orvalho nas flores.','Hoje chegámos antes de toda a gente.','O sol está mesmo agora a nascer.','Aqui cheira a manhã.'],
 'flow.out.day':['Olha para estas flores todas!','Qual queres primeiro?','Cheira tão bem aqui fora.','Tu apanhas e eu seguro no ramo.','As abelhas também cá estão.','Apanha a flor que quiseres.','Que belo dia para flores.','Vamos fazer um ramo para a sala.'],
 'flow.out.dusk':['Agora o céu tem a minha cor.','O sol está a pôr-se. Que bonito.','Adoro o prado ao fim da tarde.','Agora parece tudo dourado.','Está-se tão bem aqui, neste sossego.','Vamos apanhar umas flores do entardecer.'],
 'flow.out.night':['Eu sou a tua lanterna.','Está escuro, mas eu brilho.','Há flores que só abrem à noite.','Fica perto, eu ilumino o caminho.','Ouves os grilos?','Olha, pirilampos!'],
-'flow.out.rain':['A chuva parou agora mesmo.','Cuidado, as flores ainda estão a pingar.','Tudo cheira a fresco depois da chuva.','Eu fico por cima da erva molhada.'],
+'flow.out.rain':['A chuva parou agora mesmo.','Cuidado, as flores ainda estão a pingar.','Tudo cheira a fresco depois da chuva.','Eu fico por cima da relva molhada.'],
 'flow.out.bow':['Olha para cima! Um arco-íris!','A chuva deixou-nos um arco-íris.','Um arco-íris só para nós!'],
 'flow.back':['Aqui está o teu ramo. Ainda fresco!','Guardei-te o ramo.','O teu ramo ainda cá está.','Apanhamos mais algumas?','Segurei nas tuas flores este tempo todo.'],
 'flow.days':['Cada flor que brilha é um dia que passámos juntos.|Toca numa.'],
@@ -1020,14 +1020,14 @@ const CABFL={
 'flow.fly':['Chiu, uma borboleta no nosso ramo.','Uma borboleta! Vamos ficar bem quietos.','A borboleta gosta das nossas flores.','Olha quem pousou nas nossas flores.'],
 'flow.hop':['Um gafanhoto! Viste-o?','Saltou qualquer coisa! Era um gafanhoto.','Aquele gafanhoto salta tão longe!'],
 'flow.snail':['O caracol está a esconder-se na concha.','Desculpa, caracol. Vimos em paz.','O caracol já volta a sair.','Olá, caracol. Não tenhas pressa.'],
-'flow.gust':['Ena, que vento!','Olha como a erva se mexe com o vento.','O vento faz-me abanar.'],
+'flow.gust':['Ena, que vento!','Olha como a relva se mexe com o vento.','O vento faz-me abanar.'],
 'flow.walk':['Este prado nunca mais acaba.','Gosto de passear aqui contigo.','Vamos ver o que cresce ali.','Podemos andar até onde quiseres.'],
 'flow.clover':['Um trevo de quatro folhas! Dá sorte!','Encontraste um trevo de quatro folhas!','Quatro folhas! São mesmo raros.'],
 'flow.clock':['Um dente-de-leão! Sopra-o.','Pede um desejo e depois sopra.','Sopra tu. Se eu soprar, ainda me apago.','Sopra, que as sementes voam.'],
 'flow.wish':['Lá vão elas! Pediste um desejo?','Olha como as sementes voam longe.','Destas sementes vão nascer novos dentes-de-leão.','Eu também pedi um desejo. É segredo.'],
 /* she and the flowers */
 'flow.wear':['Uma flor para mim? Obrigada!','Olha, estou a usar uma flor!','Como é que me fica?','Acho que me fica bem.','Vou ficar com esta flor posta.','Gostas da minha flor?'],
-'flow.chin':['O meu queixo está amarelo?','Olha, o meu queixo brilha em amarelo!','Queixo amarelo! Quer dizer que gosto de manteiga.'],
+'flow.chin':['O meu queixo está amarelo?','Olha, o meu queixo está todo amarelo!','Queixo amarelo! Quer dizer que gosto de manteiga.'],
 'flow.bring':['Encontrei esta para ti.','Toma, esta era a mais bonita.','Eu também apanhei uma flor!','Olha o que eu encontrei!','Esta é da minha parte.','Aqui vai mais uma para o nosso ramo.','Juntamos esta?'],
 'flow.fav':['A tua preferida! Lembrei-me.','Encontrei daquelas de que mais gostas.'],
 'flow.bring.stone':['Encontrei uma pedra bonita.|É para ti.','Fui procurar uma flor e encontrei uma pedra.','Olha, uma pedra tão redondinha!'],
@@ -1523,15 +1523,15 @@ return{open,close,fade:()=>up&&up.classList.remove('on'),tick,back,resize:size_,
    Read every new line aloud: it must make sense to somebody who hears it once, without knowing the joke. The headings say when they are heard. Test: tests/jig-heard.js */
 const CABJL={
 /* the boxes are on the table */
-'jig.pick':['Que imagem fazemos?','Hora do puzzle! Qual das caixas?','Escolhe uma caixa. Qualquer uma.','Limpei o pó às tampas. Qual delas?','Estas são todas felizes.','Qual parece bem hoje?','Não me consigo decidir.|Decide tu.','Sentei-me em cima desta. Está quentinha.','Caixas! Adoro como chocalham.','Alguma com animais? Ou uma paisagem?','Uma destas quer ser escolhida.','Gosto de todas. Escolhe tu.'],
+'jig.pick':['Que imagem fazemos?','Hora do puzzle! Qual das caixas?','Escolhe uma caixa. Qualquer uma.','Limpei o pó às tampas. Qual delas?','Estas são todas felizes.','Qual te apetece hoje?','Não me consigo decidir.|Decide tu.','Sentei-me em cima desta. Está quentinha.','Caixas! Adoro como chocalham.','Alguma com animais? Ou uma paisagem?','Uma destas quer ser escolhida.','Gosto de todas. Escolhe tu.'],
 'jig.jar':['As tuas. Escolhe tu.','O teu frasco! Escolhe qualquer uma.','Estas são tuas. Sem pressa.','Os teus dias felizes, em peças.','Qualquer uma destas. Ou nenhuma.'],
 'jig.boxes':['Está tudo como deixámos.','Nada se mexeu. Eu verifiquei.','Meio feito também está bem.','Podem esperar o tempo que quiseres.'],
-'jig.size':['Peças grandes ou pequenas?','Um curto ou um demorado?','Em quantas peças cortamos?','Poucas ou muitas? Ambas são boas.','Peças grandes também são acolhedoras.','Eu corto. Tu dizes o tamanho.','Peças pequenas, mais tempo à mesa.','Cortamos em grande ou em pequeno?'],
+'jig.size':['Peças grandes ou pequenas?','Um curto ou um demorado?','Em quantas peças cortamos?','Poucas ou muitas? As duas servem.','Peças grandes também são acolhedoras.','Eu corto. Tu dizes o tamanho.','Peças pequenas, mais tempo à mesa.','Cortamos em grande ou em pequeno?'],
 'jig.change':['Outra coisa? Claro.','Outra imagem? Ou outras peças?','Escolhe tu. Por mim, tudo bem.','Podemos trocar quando quisermos.','Mudar pode-se. Sempre.','O que preferes, então?'],
 'jig.kept':['O outro espera na caixa.','Guardei o outro para depois.','O primeiro está a salvo na caixa.','Boa troca. O outro pode esperar.'],
 /* the closed box, open, shaking */
 'jig.start':['Levanta a tampa!','Vá, abre.','A melhor parte: abri-la.','Fora a tampa! Fora a tampa!','Só está colada com esperança.','Tu levantas, eu espreito.','Uh. Esta é pesada.','Cheira a cartão novo.','Truz-truz. Quem está aí?','Ouvi qualquer coisa a mexer lá dentro.','Rufem os tambores. A tampa!'],
-'jig.open':['Olha que bela confusão!','Tantos amigos cheios de saliências!','Olá, peças!','Isto já foi uma imagem.','Dá-lhe uma boa sacudidela.','Adoro este cheiro.','Estão todas aí. Provavelmente.','Que belo monte!','Qual de vocês é um canto?'],
+'jig.open':['Olha que bela confusão!','Tantos amigos cheios de altinhos!','Olá, peças!','Isto já foi uma imagem.','Dá-lhe uma boa sacudidela.','Adoro este cheiro.','Estão todas aí. Provavelmente.','Que belo monte!','Qual de vocês é um canto?'],
 'jig.shake':['Abana, abana!','Que belo chocalhar.','Parece chuva!','Elas gostam disso.','Outra vez! Não, já chega. Outra vez!','As peças estão a dançar.'],
 'jig.first':['Começa por um canto. Encaixa no tabuleiro.','Primeiro os cantos. Encaixam bem.'],
 'jig.pour':['Cá vêm elas!','Por onde começamos?','Qualquer peça é um bom começo.','Vejo um canto. Acho eu.','Olha para elas, todas espalhadas.','Não temos plano. Gosto disso.','Aquela caiu virada para baixo. É tímida.','Com calma. Eu moro aqui.','Agora é uma mesa de puzzle a sério.'],
@@ -1569,13 +1569,13 @@ const CABJL={
 'jig.found.her':['Oh. Estava sentada em cima dela.','Estava debaixo de mim! Tão quentinha.','Então era isto que me fazia cócegas.','Encontrei-a! Não perguntes onde.','Estava a chocá-la.'],
 'jig.found.lid':['Debaixo da tampa! Que marota.','Aí estás tu, escondidinha!','Era a tampa que a tinha.','Cucu, última peça!','Queria ser a última a ser encontrada.'],
 /* the end */
-'jig.done':['Conseguimos! Olha!','Está toda! Até ao último bocadinho!','Eis a imagem completa!','Está inteira outra vez!','Não sobrou uma única peça!','Olha o que as tuas mãos fizeram.','Transformámos aquela confusão nisto!','E já estão todas em casa.','Já não há buracos!','De um monte a isto!'],
+'jig.done':['Conseguimos! Olha!','Está toda! Até ao último bocadinho!','Olha a imagem toda!','Está inteira outra vez!','Não sobrou uma única peça!','Olha o que as tuas mãos fizeram.','Transformámos aquela confusão nisto!','E já estão todas em casa.','Já não há buracos!','De um monte a isto!'],
 'jig.hand':['Passa-lhe a mão por cima.','Com jeitinho. Soltam-se sozinhas.','Uma festinha. Ouves os estalinhos?','Lá saem elas, uma a uma.','Solta-as. Começamos outra vez.','Esta é a parte que estala!','Prontas para voltarem a ser peças?'],
 'jig.crumbs':['Tudo de volta à caixa!','E agora, do princípio.','Peças outra vez! Tinham saudades.','Adoro este estalar.','A mesma imagem, uma nova noite.','Nada partido. Só solto.','Segunda volta!'],
 'jig.rest':['Ainda cá está. Ainda bonita.','Não parei de olhar para ela.','A nossa imagem! Está intacta.','Na parede, ou fica mais aqui?','Dormiu aqui. Eu também.','Vai para a parede?','Andei à volta dela o dia todo.'],
 'jig.leave':['Pode ficar aqui. Eu guardo-a.','Ainda bem. Quero olhar mais tempo.','Fica mesmo onde está.','Sem pressa. A parede pode esperar.','Eu mantenho-a quentinha. Não demasiado.','Arte de mesa. Muito moderno.'],
 'jig.awake':['Mexeu-se! Viste?','E aconteceu mesmo.','É uma história verdadeira, sabes?','Bom dia, imagem!','Olha para esta luz toda.','Algures, esse foi um bom dia.','Era mesmo assim.','E foi assim naquele dia.','Melhor do que a tampa!'],
-'jig.awake.mine':['Aqui está. É tua.','Olha para aquela luz.','Esta é do teu frasco.','Fica bem ao pé do fogo.','Tua, e bem inteira.'],
+'jig.awake.mine':['Aqui está. É tua.','Olha para aquela luz.','Esta é do teu frasco.','Fica bem ao pé do fogo.','É tua, e está inteirinha.'],
 'jig.ans':['É bom saber!','Uh. Eu também, acho eu.','Gosto dessa resposta.','Vou pensar nisso esta noite.','Sim! Quer dizer, claro.','Isso diz muito. Coisas boas.','Ah! Eu sabia. Mais ou menos.'],
 'jig.hang':['Está direito? Um bocadinho à esquerda. Aí.','Aquela parede precisava de qualquer coisa.','E lá vai ela!','Agora a cabana está mais acolhedora.','Vou olhar para ela todas as noites.','A melhor parede da floresta.','Espera. Espera. Perfeito.','Um prego, uma imagem, e já está.'],
 'jig.one':['Lembro-me deste!','Foi uma boa noite.','Fomos nós que fizemos. Tu e eu.','Ainda está bonito, olha.','Cada peça, à mão.']
@@ -2142,7 +2142,7 @@ const CABGL={
 'gard.at.pond':['O lago está coberto de lentilhas-d’água.','Há água debaixo deste verde todo.','Vamos limpar o lago.','Podes afastar as lentilhas-d’água com a mão.','Temos aqui um pequeno lago.','Está-se tão sossegado ao pé do lago.'],
 'gard.again':['Cá está o nosso jardim. Vamos continuar.','O canteiro está tal como o deixámos.','Já arrancámos aqui muitas ervas.','Foi aqui que parámos.','Arrancamos mais umas ervas?','É bom voltar ao jardim.'],
 'gard.nice':['Este canteiro continua lindo.','Aqui não há ervas daninhas. Está tão bonito.','Aqui cresce tudo bem.','Podes regar as plantas, se quiseres.','Gosto de me sentar neste jardim.','Está tudo tão arrumadinho agora.'],
-'gard.wild':['As ervas voltaram. Vamos recomeçar.','Cá estão as ervas outra vez!','Está tudo selvagem outra vez. Por onde começamos?','Tantas ervas! Gosto de as arrancar.'],
+'gard.wild':['As ervas voltaram. Vamos recomeçar.','Cá estão as ervas outra vez!','Isto está uma selva outra vez. Por onde começamos?','Tantas ervas! Gosto de as arrancar.'],
 'gard.dawn':['Bom dia! O jardim está mesmo a acordar.','As folhas ainda estão molhadas da noite.','O jardim está tão sossegado a esta hora.','Os pássaros já estão acordados.'],
 'gard.dusk':['O jardim é lindo ao fim da tarde.','O céu está tão laranja como eu.','É um bom fim de tarde para arrancar ervas.','O sol está a pôr-se atrás do jardim.'],
 'gard.night':['Está escuro, mas eu posso ser a tua lanterna.','Eu ilumino as ervas para ti.','O jardim é tão sossegado à noite.','Fica perto, eu ilumino o jardim.'],
@@ -2191,7 +2191,7 @@ const CABGL={
 'gard.frog':['Há uma rã no nosso lago!','Uma rã! Estava escondida no lago.','Olha, vive aqui uma rã.'],
 'gard.frog.tap':['Olá, rã!','A rã manda cumprimentos.','Que rã tão barulhenta.'],
 /* the wheelbarrow, and what Ember burns */
-'gard.barrow':['O carrinho de mão está a ficar cheio.','Toca no carrinho, que eu queimo as ervas.','Olha tanta erva no carrinho de mão.'],
+'gard.barrow':['O carrinho de mão está a ficar cheio.','Toca no carrinho, que eu queimo as ervas.','Olha tantas ervas no carrinho de mão.'],
 'gard.barrow.empty':['Ainda há pouco no carrinho de mão.','Vamos pôr mais umas ervas primeiro.'],
 'gard.burn':['Mmm, estas folhas eram estaladiças!','Estas folhas ardem bem.','Essa queimo eu por ti.','Obrigada! Gosto de folhas estaladiças.','As folhas verdes fazem muito fumo.','Que belo crepitar!'],
 'gard.burn.thi':['Os cardos crepitam quando ardem!','Esse cardo picava, mas era saboroso.','Esse cardo fez-me cócegas.'],
@@ -2211,7 +2211,7 @@ const CABGL={
 'gard.clean.flow':['Olha tantas flores!','O canteiro das flores está limpo. Que bonito!','Agora já se veem as flores todas.','As flores têm espaço outra vez.'],
 'gard.clean.pond':['O lago parece tão sereno agora.','O lago está limpo. A rã gosta.','Que lago tão bonito que nós temos.','Podia ficar horas ao pé deste lago.'],
 'gard.clean.all':['Os canteiros estão todos limpos. Olha para o nosso jardim!','Fizemos o jardim todo juntos.','Era o último canteiro. O nosso jardim está lindo.'],
-'gard.before':['Era assim tão selvagem antes.','Custa a crer que era tão selvagem.','Limpámos isto tudo juntos.','Que diferença! Está tão bonito agora.'],
+'gard.before':['Antes era esta selva.','Custa a crer que era uma selva.','Limpámos isto tudo juntos.','Que diferença! Está tão bonito agora.'],
 /* a real plant by mistake */
 'gard.oops.near':['Cuidado, essa não é erva daninha.','Espera, essa planta é para ficar.','Essa não é erva daninha. Podes largar.'],
 'gard.oops':['Oh, essa não era erva daninha!','Ups, essa planta era para ficar.','É uma planta a sério. Podemos voltar a pô-la.'],

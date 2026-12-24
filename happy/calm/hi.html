@@ -100,7 +100,7 @@ body.day .track i{background:rgba(42,27,23,.18)}
 </div>
 
 <nav class="track" id="track" aria-label="कहाँ तक पहुँचे"><span>साँस</span><i><b></b></i><span>जाने दो</span><i><b></b></i><span>धुंध हटाओ</span><i><b></b></i><span>सूर्योदय</span></nav>
-<div class="title" id="title"><h1>पहली किरण</h1><p>एम्बर के साथ कुछ शांत मिनट।</p><p class="today" id="today"></p></div>
+<div class="title" id="title"><h1>पहली किरण</h1><p>एम्बर के साथ सुकून के कुछ मिनट।</p><p class="today" id="today"></p></div>
 <div id="veil"></div><button type="button" id="five">बस 5 मिनट साँस लो</button><div id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="line" id="line" aria-live="polite"></div>
 <div class="hint" id="hint"></div>
@@ -341,7 +341,7 @@ async function micToggle(){
   hint('एक पल चुप रहो…');
  }catch(e){if(S.mic||micAsk&&micAsk!==my)return;micAsk=0;hint('माइक नहीं है। दबाना और छोड़ना भी काम करता है।');setTimeout(()=>hint(''),3500)}
 }
-/*BUG4*/document.addEventListener('visibilitychange',()=>{if(document.hidden){micAsk=0;if(S.mic){micToggle();MIC.was=1}}else if(MIC.was){MIC.was=0;hint('तुम्हारे पीछे मैंने माइक बंद कर दिया था। फिर से चलाने के लिए छुओ।');setTimeout(()=>{if(!S.mic&&!micAsk)hint('')},5000)}});
+/*BUG4*/document.addEventListener('visibilitychange',()=>{if(document.hidden){micAsk=0;if(S.mic){micToggle();MIC.was=1}}else if(MIC.was){MIC.was=0;hint('तुम्हारे पीछे मैंने माइक बंद कर दिया था। फिर से चलाने के लिए टैप करो।');setTimeout(()=>{if(!S.mic&&!micAsk)hint('')},5000)}});
 function micUpdate(dt){
  if(!S.mic||!MIC.an)return;
  MIC.an.getByteFrequencyData(MIC.buf);
@@ -428,7 +428,7 @@ function beat2(w0){
  S.letP=0;LG.round=0;LG.thrown=0;LG.total=0;
  if(!blooms.length)sleepLilies([-.4,-.29,-.17,.12,.25,.37,.46]);
  if(w0){say('चलो, इसे नीचे रख दें।',2400);after(4,()=>pickWord(w0));return}
- say('मन पर क्या भारी है?',1e6);
+ say('मन पर किस बात का बोझ है?',1e6);
  after(3,()=>feelings());
 }
 const WD={"worry":"चिंता","stress":"तनाव","anger":"ग़ुस्सा","sadness":"उदासी","loneliness":"अकेलापन","fear":"डर","pressure":"दबाव","tiredness":"थकान","guilt":"अपराधबोध","regret":"पछतावा","self-doubt":"ख़ुद पर शक","comparison":"तुलना","overthinking":"ज़्यादा सोचना","heartbreak":"टूटा दिल","bad news":"बुरी ख़बरें","scrolling":"स्क्रॉलिंग","more":"और","back":"वापस","something else":"कुछ और","a little":"थोड़ा","a lot":"बहुत","so much":"हद से ज़्यादा","clear skies":"साफ़ आसमान","soft rain":"हल्की बारिश","light snow":"हल्की बर्फ़","fireflies":"जुगनू","autumn leaves":"पतझड़ के पत्ते","blossom petals":"झरते फूल"};
@@ -459,7 +459,7 @@ function sleepLilies(xs){xs.forEach((dx,i)=>blooms.push({wx:ISL+dx,y:WL-.035-has
 function pickWord(w){
  (LG.had=LG.had||[]).push(w);
  $('words').innerHTML='';LG.word=WD[w]||w;S.sub='heavy';
- say('कितना भारी है?',2800);
+ say('मन कितना भारी है?',2800);
  after(2.1,()=>choose(['a little','a lot','so much'],pickHeavy,'row'));
 }
 function pickHeavy(h){
@@ -468,7 +468,7 @@ function pickHeavy(h){
  if(LG.round>0)sleepLilies([-.34+LG.round*.05,.05+LG.round*.06,.31-LG.round*.04]);
  for(let i=0;i<n;i++)after(.3+i*.38,addStone);
  after(.5+n*.38,()=>{S.sub='throw';
-  say(n>=9?'यह तो बहुत सारा बोझ है।':'भारी है। ऐसा महसूस होना ठीक है।',3400);
+  say(n>=9?'यह तो बहुत सारा बोझ है।':'मन भारी है। ऐसा महसूस होना ठीक है।',3400);
   after(2.2,()=>{if(S.sub==='throw'&&LG.thrown===LG.total-LG.stones.length)hint(S.mic?'एक-एक पत्थर फेंको, या माइक पर फूँको':'एक पत्थर उठाओ। झील में फेंक दो।')});
  });
 }
@@ -613,7 +613,7 @@ function skip(){
 /* ---------------- FIVE: just breathe with Ember for 5 minutes, on the sunrise lake ----------------
    32 breaths of 9.5 s (4 in, 4 out, a short rest). A bell for each turn, so the eyes can stay closed. One light per minute, no numbers. */
 const FIVE={on:false,done:false,lamps:false,t:0,m:0,p:-1,len:300},WORRY=(QS0=>(QS0.get('worry')||'').trim().slice(0,24)/*BUG3*/)(new URLSearchParams(location.search));
-const FLINE=['','एक मिनट, सिर्फ़ तुम्हारे लिए।','मन भटके, तो घंटी की आवाज़ पर लौट आओ।','कंधों को ढीला छोड़ दो।','नरम और धीमी। और कुछ नहीं करना।'];
+const FLINE=['','एक मिनट, सिर्फ़ तुम्हारे लिए।','मन भटके, तो घंटी की आवाज़ पर लौट आओ।','कंधों को ढीला छोड़ दो।','हल्की और धीमी। और कुछ नहीं करना।'];
 let wakeL=null;function keepAwake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{FIVE.on?wakeL=l:l.release()}).catch(()=>{});else if(wakeL){wakeL.release().catch(()=>{});wakeL=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FIVE.on)keepAwake(true)});
 function lakeAtSunrise(){ // the same place the game ends in, ready at once
@@ -627,7 +627,7 @@ function fiveOpen(){$('veil').classList.add('on');after(1.5,()=>{lakeAtSunrise()
 function fiveBegin(){
  Object.assign(FIVE,{on:true,done:false,lamps:true,t:0,m:0,p:-1});S.brS=1;S.br=-9.6;hint('');$('again2').classList.remove('on');$('end').classList.remove('on');$('skip').classList.remove('on');
  [...$('lamps').children].forEach(l=>l.classList.remove('on'));$('lamps').classList.add('on');keepAwake(true);
- TQ.length=0;after(1,()=>$('veil').classList.remove('on'));after(1.4,()=>say('पाँच शांत मिनट।',2200));after(5,()=>say('चाहो तो आँखें बंद कर लो। समय घंटी गिनेगी।',4200));
+ TQ.length=0;after(1,()=>$('veil').classList.remove('on'));after(1.4,()=>say('सुकून के पाँच मिनट।',2200));after(5,()=>say('चाहो तो आँखें बंद कर लो। समय घंटी गिनेगी।',4200));
 }
 function lampOn(i){const l=$('lamps').children[i];if(l)l.classList.add('on');bell(note(7+i,5),.045,4.5,(i-2)*.2)}
 function fiveTick(dt){
@@ -647,7 +647,7 @@ function worryOpen(){S.beat=1;sol.si=NST-1;sol.wx=ISL;S.cam=S.camT=ISL+.02;sol.t
 $('five').addEventListener('click',e=>{e.stopPropagation();if(S.started)return;S.started=true;audioInit();dayAudio();$('title').classList.add('gone');$('five').classList.add('gone');hint('');fiveOpen()});
 $('five2').addEventListener('click',()=>{stay();fiveBegin()});
 $('stay').addEventListener('click',()=>{if(FIVE.done)FIVE.lamps=false});
-if(QSB('breathe')){$('five').hidden=true;$('title').querySelector('p').textContent='एम्बर के साथ पाँच शांत मिनट।'}
+if(QSB('breathe')){$('five').hidden=true;$('title').querySelector('p').textContent='एम्बर के साथ सुकून के पाँच मिनट।'}
 else if(WORRY){$('five').hidden=true;$('title').querySelector('p').textContent='चलो, “'+(WORRY)+'” को झील में फेंक दें।';$('home').textContent='वापस'}
 function QSB(k){return new URLSearchParams(location.search).get(k)}
 /* ---------------- world helpers ---------------- */
@@ -1092,14 +1092,14 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 // kind lines (self-compassion + reassurance), a different mix every visit
 const LINES={
  b1:['बस ऐसे ही। आराम से, धीरे-धीरे।','बढ़िया। बिल्कुल ऐसे ही।','धीमा ही सबसे अच्छा है।'],
- b2:['अभी कुछ ठीक नहीं करना।','अभी कुछ भी सुलझाना नहीं है।','इस पल में, तुम ठीक हो।'],
+ b2:['अभी कुछ सुधारने की ज़रूरत नहीं।','अभी कुछ भी सुलझाना नहीं है।','इस पल में, तुम ठीक हो।'],
  b3:['बस यह एक साँस।','बस यह एक पल।','एक बार में एक साँस।'],
  r1:['थोड़ा हल्का।','लो। थोड़ा हल्का।','गया।'],
  r2:['सब कुछ उठाना ज़रूरी नहीं।','इसे नीचे रख देने की पूरी छूट है।','ज़रूरी नहीं कि सारा बोझ तुम्हारा ही हो।'],
- ot:['ऐसा औरों को भी लगता है। तुम अकेले नहीं हो।','इतने सारे लोगों को ऐसा लगता है। तुम अकेले नहीं हो।','ऐसा सिर्फ़ तुम्हारे साथ नहीं है। बिल्कुल नहीं।'],
+ ot:['ऐसा औरों को भी लगता है। और लोग भी तुम्हारे साथ हैं।','इतने सारे लोगों को ऐसा लगता है। और लोग भी तुम्हारे साथ हैं।','ऐसा सिर्फ़ तुम्हारे साथ नहीं है। बिल्कुल नहीं।'],
  c1:['सब ठीक है।','यह भी गुज़र जाएगा।','जितना हो पा रहा है, उतना काफ़ी है।'],
  c2:['रास्ता निकल आएगा।','धीरे-धीरे सब साफ़ होने लगता है।','एक छोटा क़दम काफ़ी है।'],
- s1:['अपने साथ नरमी रखो।','आज अपने साथ वैसे रहो जैसे किसी अच्छे दोस्त के साथ।','तुमने आज अपने लिए कुछ अच्छा किया।'],
+ s1:['ख़ुद से प्यार से पेश आओ।','आज अपने साथ वैसे रहो जैसे किसी अच्छे दोस्त के साथ।','तुमने आज अपने लिए कुछ अच्छा किया।'],
  s2:['सूरज हमेशा लौटता है।','मुश्किल पल गुज़र जाते हैं।','एक नया दिन। थोड़ा और हल्का।']};
 const L1={};for(const k in LINES)L1[k]=pick(LINES[k]);
 
@@ -1899,7 +1899,7 @@ function frame(nw){
 }
 if(R3.init())document.body.classList.add('r3');else{bg=$('bg');initGL()}size();addEventListener('resize',size);
 sol.si=0;sol.wx=0;sol.y=WL+.012+R0;S.cam=.06;S.camT=.06;
-const HI=()=>hint(S.muted?'शुरू करने के लिए छुओ।':'शुरू करने के लिए छुओ। आवाज़ चालू है।');/*BUG3*/
+const HI=()=>hint(S.muted?'शुरू करने के लिए टैप करो।':'शुरू करने के लिए टैप करो। आवाज़ चालू है।');/*BUG3*/
 HI();$('today').textContent='आज झील पर: '+((WD[DAYS[DAY].n]||DAYS[DAY].n));
 setTimeout(HI,50);
 (document.fonts&&document.fonts.load?document.fonts.load('600 20px "Schibsted Grotesk"','चिंता a'):Promise.resolve()).finally(()=>{});

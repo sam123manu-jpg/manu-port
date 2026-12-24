@@ -14042,8 +14042,10 @@ const NM={HK:'Hong Kong',MO:'Macao',MM:'Myanmar',PS:'Palestine',XK:'Kosovo',CD:'
 let DN=null;try{DN=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
 const nameOf=c=>{try{return NM[c]||DN&&DN.of(c)||c}catch(e){return c}},CODES=TZ.split(' ').map(x=>x.slice(0,2)).concat('XK').filter(c=>!'AQ TF HM BV GS UM'.split(' ').includes(c));
 const zone=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}};
+function zoneCc(){const z=zone(),i=z.indexOf('/'),a=z.slice(0,i),b=z.slice(i+1);if(i>0)for(const x of TZ.split(' '))for(const g of x.slice(3).split(';')){const j=g.indexOf('/');if(AR[g.slice(0,j)]===a&&g.slice(j+1).split(',').includes(b))return x.slice(0,2)}return''}
+/*NUM: where the phone is (its time zone), the number people there know. Sources: extras/help-numbers/splice.py */const LOCAL={BR:190,CL:133,CO:123,BO:110,PE:105,CU:106,GT:110,HT:114,JM:119,NI:118,SR:115,BB:211,TT:999};
 function guess(){try{const k=localStorage.getItem('happy.help.cc');if(k)return k}catch(e){}
- const z=zone(),i=z.indexOf('/'),a=z.slice(0,i),b=z.slice(i+1);if(i>0)for(const x of TZ.split(' '))for(const g of x.slice(3).split(';')){const j=g.indexOf('/');if(AR[g.slice(0,j)]===a&&g.slice(j+1).split(',').includes(b))return x.slice(0,2)}
+ const c=zoneCc();if(c)return c;
  const m=/-([A-Z]{2})\b/.exec(navigator.language||'');return m&&CODES.includes(m[1])?m[1]:''}
 const inOf=c=>(/^(US|GB|NL|PH|AE|BS|GM|MV|DO|KY|CZ|CD|CG|CF|MH|SB|KM|FK|TC|VG|VI|CK|FO|MP|SC)$/.test(c)&&!/^(The|Czechia)/.test(nameOf(c))?'the ':'')+nameOf(c);
 const phone=()=>matchMedia('(pointer:coarse)').matches,esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -14053,7 +14055,7 @@ const hasList=()=>!!cc&&HAVE.includes(' '+cc.toLowerCase()+' ');
 /* is the list reachable? asked once when the help screen opens. No answer in 6 seconds = use Google. Sends nothing about the person. */
 function ping(){if(window.happyHelpNoPing||Date.now()-pinged<60000||!navigator.onLine)return;pinged=Date.now();const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
  fetch('https://findahelpline.com/robots.txt',{mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal}).then(()=>{down=false},()=>{down=navigator.onLine}).finally(()=>{clearTimeout(t);if(root&&step==='list')show('list',1)})}
-const foot=(sit=true)=>{const z=zone(),n=cc==='PH'||/^(America|US|Canada)\/|^Pacific\/(Honolulu|Guam|Saipan|Pago_Pago|Midway|Samoa)$/.test(z)&&!/\/(Nuuk|Godthab|Danmarkshavn|Scoresbysund|Thule|Cayenne|Martinique|Guadeloupe|Miquelon|St_Barthelemy|Marigot)$/.test(z)?'911':'112';/*BUG3: American islands in the Pacific 911, Greenland and French places 112*/return`<div class="hlp-ft">${sit?'<button type="button" data-go="sit">Just sit with me</button>':''}${phone()?`<a href="tel:${n}">In danger now?<b>Call ${n}</b></a>`:`<span>In danger now?<b>Call ${n}</b></span>`}</div>`};
+const foot=(sit=true)=>{const z=zone(),n=LOCAL[zoneCc()]||(cc==='PH'||/^(America|US|Canada)\/|^Pacific\/(Honolulu|Guam|Saipan|Pago_Pago|Midway|Samoa)$/.test(z)&&!/\/(Nuuk|Godthab|Danmarkshavn|Scoresbysund|Thule|Cayenne|Martinique|Guadeloupe|Miquelon|St_Barthelemy|Marigot)$/.test(z)?'911':'112');/*BUG3: American islands in the Pacific 911, Greenland and French places 112*/return`<div class="hlp-ft">${sit?'<button type="button" data-go="sit">Just sit with me</button>':''}${phone()?`<a href="tel:${n}">In danger now?<b>Call ${n}</b></a>`:`<span>In danger now?<b>Call ${n}</b></span>`}</div>`};
 const link=(u,t,c='',w='list')=>`<a class="hlp-go ${c}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-out="${w}">${t}</a>`,btn=(k,t,c='')=>`<button type="button" class="hlp-go ${c}" data-go="${k}">${t}</button>`;
 const OFF='<p class="hlp-off">No internet right now</p>';
 const V={

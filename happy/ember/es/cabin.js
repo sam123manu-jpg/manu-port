@@ -7,11 +7,11 @@
    CABSL  what happened -> [the fact, shown at the bottom, the note in the recipe book]. "thin.choc" goes before "thin".
    CABCL  Ember's lines. cook.oh.* = the moment it happens. cook.eh.* = when she tastes it. */
 const CABDN={
-choc:{'':'Chocolate caliente',over:'Chocolate caliente fugitivo',burnt:'Chocolate caliente ahumado',salty:'Chocolate de mar salado',cinny:'Chocolate tormenta de canela',cloud:'Nube de malvaviscos',creamy:'Crema con un poco de chocolate',zesty:'Chocolate jardín de naranjas',minty:'Chocolate sabor pasta dental',thin:'Chocolate con muchísima leche',thick:'Pudín de chocolate',lump:'Leche caliente con trozos de chocolate',cold:'Leche fría con chocolate',nochoc:'Leche tibia',nochocc:'Leche tibia con canela',nomilk:'Chocolate derretido',storm:'Tormenta de chocolate en la cocina'},
-chai:{'':'Masala chai',over:'Chai fugitivo',burnt:'Chai ahumado',bitter:'Chai muy amargo',weak:'Chai muy tímido',peppery:'Chai de pimienta y estornudos',sweet:'Chai de miel dulcísimo',cinny:'Chai tormenta de canela',rosy:'Chai jardín de rosas',minty:'Chai con sabor a pasta dental',milky:'Chai con muchísima leche',thin:'Chai muy aguado',thick:'Chai cortito y fuerte',cold:'Chai helado sin hielo',notea:'Leche tibia con especias',noteam:'Agua de jengibre',nomilk:'Té negro con especias',nospice:'Té con leche',nowater:'Chai cocido en leche',storm:'Tormenta de chai en la cocina'},
-tom:{'':'Sopa de tomate',onion:'Sopa de tomate con cebolla quemada',burnt:'Sopa de tomate ahumada',oily:'Sopa de tomate resbalosa',spicy:'Sopa de tomate de dragón',creamy:'Crema con un poco de tomate',cheesy:'Queso con un poco de sopa',bready:'Sopa de pan',raw:'Sopa de tomate crujiente',whole:'Sopa de tomate con una cebolla entera',cold:'Gazpacho por accidente',notom:'Cebolla frita',noonion:'Sopa de tomate sencilla',storm:'Tormenta roja en la cocina'},
-nood:{'':'Sopa de fideos con huevo',burnt:'Sopa de fideos ahumada',mush:'Sopa de fideos muy blandos',raw:'Sopa de fideos crujientes',thin:'Fideos en un lago',thick:'Fideos sin la sopa',nobroth:'Fideos tostados',nonood:'Sopa con hilos de huevo',nonoode:'Caldo verde clarito',noegg:'Sopa de fideos sencilla',cloudy:'Sopa de fideos con huevo, nublada',cake:'Sopa de fideos con tortita de huevo',poached:'Sopa de fideos con huevo pochado',boiled:'Sopa de fideos con huevo cocido',shell:'Sopa de fideos con cáscara de huevo',spicy:'Fideos de dragón',soyy:'Fideos de mar salado',corny:'Sopa campo de maíz',seedy:'Sopa playa de ajonjolí',whole:'Sopa de fideos con una cebolla verde entera',cold:'Sopa de fideos fría',storm:'Tormenta de fideos en la cocina'},
-lent:{'':'Sopa de lentejas y zanahoria',burnt:'Sopa de lentejas ahumada',raw:'Sopa de lentejas crujiente',thin:'Sopa de lentejas muy aguada',thick:'Puré de lentejas',dusty:'Sopa de lentejas polvorienta',sour:'Sopa de lentejas muy ácida',spicy:'Lentejas de dragón',yogy:'Yogur con un poco de sopa',leafy:'Sopa jardín verde',minty:'Lentejas con sabor a pasta dental',whole:'Sopa de lentejas y zanahoria entera',cold:'Agua fría con lentejas',nolent:'Sopa de zanahoria',nolentc:'Agua naranja tibia',nocarrot:'Sopa de lentejas sencilla',nowater:'Lentejas tostadas',storm:'Tormenta de lentejas en la cocina'}};
+choc:{'':'Chocolate caliente',over:'Chocolate caliente a la fuga',burnt:'Chocolate caliente ahumado',salty:'Chocolate de mar salado',cinny:'Chocolate con tormenta de canela',cloud:'Nube de malvaviscos',creamy:'Crema con un poco de chocolate',zesty:'Chocolate con un naranjo entero',minty:'Chocolate con pasta de dientes',thin:'Chocolate con muchísima leche',thick:'Pudín de chocolate',lump:'Leche caliente con trozos de chocolate',cold:'Leche fría con chocolate',nochoc:'Leche tibia',nochocc:'Leche tibia con canela',nomilk:'Chocolate derretido',storm:'Tormenta de chocolate en la cocina'},
+chai:{'':'Masala chai',over:'Chai a la fuga',burnt:'Chai ahumado',bitter:'Chai muy amargo',weak:'Chai muy tímido',peppery:'Chai de pimienta y estornudos',sweet:'Chai de miel dulcísimo',cinny:'Chai con tormenta de canela',rosy:'Chai con un rosal entero',minty:'Chai con pasta de dientes',milky:'Chai con muchísima leche',thin:'Chai muy aguado',thick:'Chai cortito y fuerte',cold:'Chai helado sin hielo',notea:'Leche tibia con especias',noteam:'Agua de jengibre',nomilk:'Té negro con especias',nospice:'Té con leche',nowater:'Chai cocido en leche',storm:'Tormenta de chai en la cocina'},
+tom:{'':'Sopa de tomate',onion:'Sopa de tomate con cebolla quemada',burnt:'Sopa de tomate ahumada',oily:'Sopa de tomate resbaladiza',spicy:'Sopa de tomate de dragón',creamy:'Crema con un poco de tomate',cheesy:'Queso con un poco de sopa',bready:'Sopa de pan',raw:'Sopa de tomate crujiente',whole:'Sopa de tomate con una cebolla entera',cold:'Gazpacho por accidente',notom:'Cebolla frita',noonion:'Sopa de tomate sencilla',storm:'Tormenta roja en la cocina'},
+nood:{'':'Sopa de fideos con huevo',burnt:'Sopa de fideos ahumada',mush:'Sopa de fideos muy blandos',raw:'Sopa de fideos crujientes',thin:'Fideos en un lago',thick:'Fideos sin la sopa',nobroth:'Fideos tostados',nonood:'Sopa con hilos de huevo',nonoode:'Caldo verde clarito',noegg:'Sopa de fideos sencilla',cloudy:'Sopa de fideos con huevo, nublada',cake:'Sopa de fideos con tortita de huevo',poached:'Sopa de fideos con huevo pochado',boiled:'Sopa de fideos con huevo cocido',shell:'Sopa de fideos con cáscara de huevo',spicy:'Fideos de dragón',soyy:'Fideos de mar salado',corny:'Sopa con un campo de maíz',seedy:'Sopa playera de sésamo',whole:'Sopa de fideos con una cebolla verde entera',cold:'Sopa de fideos fría',storm:'Tormenta de fideos en la cocina'},
+lent:{'':'Sopa de lentejas y zanahoria',burnt:'Sopa de lentejas ahumada',raw:'Sopa de lentejas crujiente',thin:'Sopa de lentejas muy aguada',thick:'Puré de lentejas',dusty:'Sopa de lentejas polvorienta',sour:'Sopa de lentejas muy ácida',spicy:'Lentejas de dragón',yogy:'Yogur con un poco de sopa',leafy:'Sopa con un jardín entero',minty:'Lentejas con pasta de dientes',whole:'Lentejas con zanahoria entera',cold:'Agua fría con lentejas',nolent:'Sopa de zanahoria',nolentc:'Agua naranja tibia',nocarrot:'Sopa de lentejas sencilla',nowater:'Lentejas tostadas',storm:'Tormenta de lentejas en la cocina'}};
 
 const CABSL={
 over:['Se derramó al hervir.','La próxima: menos fuego cuando empiece a subir.'],
@@ -22,16 +22,16 @@ soyy:['Es mucha salsa de soya.','La próxima: un poco menos de salsa de soya.'],
 cinny:['Es mucha canela.','La próxima: un poco menos de canela.'],
 peppery:['Es mucha pimienta.','La próxima: un poco menos de pimienta.'],
 sweet:['Es mucha miel.','La próxima: un poco menos de miel.'],
-rosy:['Son muchos pétalos.','La próxima: con unos pocos pétalos alcanza.'],
-minty:['Es mucha menta.','La próxima: con unas pocas hojas alcanza.'],
+rosy:['Son muchos pétalos.','La próxima: basta con unos pocos pétalos.'],
+minty:['Es mucha menta.','La próxima: basta con unas pocas hojas.'],
 zesty:['Es mucha cáscara de naranja.','La próxima: un poco menos de cáscara de naranja.'],
 cloud:['Son muchos malvaviscos.','La próxima: menos malvaviscos. O los mismos otra vez.'],
 creamy:['Es mucha crema.','La próxima: un poco menos de crema.'],
 cheesy:['Es mucho queso.','La próxima: un poco menos de queso. O lo mismo otra vez.'],
 bready:['Es mucho pan.','La próxima: menos crutones.'],
 corny:['Es mucho maíz.','La próxima: un poco menos de maíz.'],
-seedy:['Es mucho ajonjolí.','La próxima: un poco menos de ajonjolí.'],
-leafy:['Es mucho cilantro.','La próxima: con unas pocas hojas alcanza.'],
+seedy:['Es mucho sésamo.','La próxima: un poco menos de sésamo.'],
+leafy:['Es mucho cilantro.','La próxima: basta con unas pocas hojas.'],
 yogy:['Es mucho yogur.','La próxima: una cucharada de yogur.'],
 spicy:['Es mucho chile.','La próxima: solo un poquito de chile.'],
 sour:['Es mucho limón.','La próxima: solo un poquito de limón.'],
@@ -81,7 +81,7 @@ const CABCL={
 'cook.oh.onion':['Ay, ay. Cebolla negra.','La cebolla se parece a mí de noche.','Snif. Eso ya pasó de dorado.','Ups. Quedó crujiente. Y luego más.','Puede que haya rugido un poco.'],
 'cook.oh.salty':['¡Eso fue medio mar!','Uy. Ahí podría vivir un pez.','¿Se le cayó la tapa?','¡Qué salado! Se me rizó la punta.','Eso es muy valiente.'],
 'cook.oh.soyy':['Se puso oscuro como la noche.','¡Glu! Eso fue mucho glu.','Todo un mar de soya.','Ahora hasta los fideos tienen sed.'],
-'cook.oh.cinny':['¡Cof! ¡Clima de canela!','¡Tormenta marrón! ¡Cierra la ventana!','No veo la olla.','Eso es el árbol entero.','Ah... ¡se me metió en los ojos!'],
+'cook.oh.cinny':['¡Cof! ¡Tormenta de canela!','¡Tormenta marrón! ¡Cierra la ventana!','No veo la olla.','Eso es el árbol entero.','Ah... ¡se me metió en los ojos!'],
 'cook.oh.peppery':['Ah... ah... ¡ACHÍS! ¡ACHÍS!','Estornudé y casi apagué mi llama.','Cuánta pimienta. Salud para mí.','Mi punta sigue estornudando.'],
 'cook.oh.sweet':['Las abejas lo van a querer de vuelta.','Despaaacio. Y luego un montón.','La cuchara se quedó pegada. Me encanta.','Dulce, dulce, más dulce, uf.'],
 'cook.oh.rosy':['¿Hay un jardín en la olla?','Veo pétalos. Solo pétalos.','Ahí adentro parece una boda.'],
@@ -105,7 +105,7 @@ const CABCL={
 'cook.oh.poached':['¡Entró como un solecito!','¡Oh! Quedó entero. ¡Mira!','Un ojo amarillo me está mirando.'],
 'cook.oh.cloudy':['Se llenó de niebla ahí adentro.','Hm. El huevo se perdió en la niebla.','Yo ni estaba caliente. El huevo fue rápido.'],
 'cook.oh.cake':['¡Ahora es un panqueque!','¡Una gran isla de huevo!','Se sentó ahí y ya.'],
-'cook.oh.shell':['¡Crac! Cayó un poco de cáscara.','¡Guau, qué manos tan fuertes!','Ups. Ese huevo no tuvo oportunidad.','Un poco de cáscara. Extra crujiente.'],
+'cook.oh.shell':['¡Crac! Cayó un poco de cáscara.','¡Guau, qué manos tan fuertes!','Ups. Ese huevo no tenía nada que hacer.','Un poco de cáscara. Extra crujiente.'],
 'cook.oh.mush':['Los fideos se rindieron por completo.','Ya son más sopa que fideo.','Qué suaves. Como bufanditas.'],
 'cook.oh.bitter':['Snif. Este té va en serio.','Se puso muy oscuro. Y de mal humor.','A ese té se le olvidó parar.'],
 'cook.oh.whole':['¡Es entera! ¡Una grande y redonda!','¡Splash! No cabía en el plan.','Eso necesita una cuchara enorme.'],
@@ -119,7 +119,7 @@ const CABCL={
 'cook.eh.cinny':['¡Cof! Hay mucho polvo aquí.','Sabe a un diciembre entero.','Creo que me comí un árbol.'],
 'cook.eh.peppery':['Mmm, qué ric... ¡ACHÍS!','¡Muerde! ¡Y devuelve el mordisco!','Hace cosquillas. Muchas cosquillas.'],
 'cook.eh.sweet':['¡Mis dientes! ¿Tengo dientes?','Tan dulce que tarareo.','Mmm. Eso es un postre.'],
-'cook.eh.rosy':['Me bebí un cantero de flores.','Sabe a poema.'],
+'cook.eh.rosy':['Me bebí un jardín entero.','Sabe a poema.'],
 'cook.eh.minty':['¿Cocinamos pasta de dientes?','¡Qué fresco! Veo mi aliento.'],
 'cook.eh.zesty':['¡Naranja! ¡Y naranja! Y naranja.','Sabe a estar bien despierta.'],
 'cook.eh.cloud':['Mmf. Mmmf. Qué suave.','Ahora tengo bigote blanco.'],
@@ -135,8 +135,8 @@ const CABCL={
 'cook.eh.oily':['Bajó de un resbalón. ¡Yuju!','Resbaloso. Se me escapó.'],
 'cook.eh.milky':['Suave y pálido. Como una siesta.','Casi pura leche. No me molesta.'],
 'cook.eh.thin':['Hm. Una bebida muy larga.','Le siento el sabor. Lejos, muy lejos.','Ligera. Como un rumor de sopa.'],
-'cook.eh.thick':['¡La cuchara se para sola!','Puedo masticarlo. ¿Eso es bueno?','Eso no es sopa. Es un piso.'],
-'cook.eh.lump':['Hay una piedra en mi leche. Una piedra rica.','Clonc. Ese no se derritió.','Le falta calor. Y una revuelta.'],
+'cook.eh.thick':['¡La cuchara se queda de pie sola!','Puedo masticarlo. ¿Eso es bueno?','Eso no es sopa. Es un suelo.'],
+'cook.eh.lump':['Hay una piedra en mi leche. Una piedra rica.','Clonc. Ese no se derritió.','Le falta calor. Y unas vueltas de cuchara.'],
 'cook.eh.cold':['¡Brrr! Ahí debería ayudar yo.','¡Frío! ¿Me quedé dormida?','¡Fresco! Muy fresco.'],
 'cook.eh.raw':['¡Crunch! Qué ruido.','Crunch. Todavía no está.','Ay. Ese se defendió.'],
 'cook.eh.mush':['Slurp. Nada que masticar.','¿Dónde termina el fideo?'],
@@ -161,13 +161,13 @@ const CABCL={
 'cook.right':['¡Oh! En su punto. Justo en su punto.','¡Perfecto! No toques nada.','¡Eso es! ¡Ese es!','¡Chef! ¡Está en su punto!','No tengo chistes. Está perfecto.','Guau. De verdad sabes cocinar.','Justo en el blanco. Mi punta está bailando.'],
 /* it needs a stir */
 'cook.stick':['Pst. Se está pegando abajo.','Algo se está agarrando. ¿Lo revolvemos?','Siento que se pega.','¡Rápido, a revolver! Se está agarrando.'],
-'cook.stick.off':['Suelto otra vez. Buena revuelta.','Uf. Se soltó.','Eso lo salvó.'],
+'cook.stick.off':['Suelto otra vez. Qué bien revuelves.','Uf. Se soltó.','Eso lo salvó.'],
 /* the tea and the noodles have had enough */
 'cook.late.tea':['El té se está poniendo fuerte.','Ya está muy marrón. ¿Lo probamos?'],
 'cook.late.nood':['Los fideos se están poniendo muy blandos.','Ya están. De verdad que ya están.'],
 /* cut and cut again */
-'cook.fine':['¿Más chico? ¡Sí, chef!','Chiquito, más chiquito, chiquitito.','¡Tac, tac, tac, tac!','Qué rapidez la tuya.','Eso ya casi es polvo. Me encanta.','¡Confeti para la sopa!','No pares. Suena muy rico.'],
-'cook.crumb':['¡Gravilla de chocolate!','¡Miguitas! ¿Una para mí?','Ahora se derrite el doble de rápido.','Chico, más chico, desapareció. Casi.'],
+'cook.fine':['¿Más pequeño? ¡Sí, chef!','Chiquito, más chiquito, chiquitito.','¡Tac, tac, tac, tac!','Qué rapidez la tuya.','Eso ya casi es polvo. Me encanta.','¡Confeti para la sopa!','No pares. Suena muy rico.'],
+'cook.crumb':['¡Gravilla de chocolate!','¡Miguitas! ¿Una para mí?','Ahora se derrite el doble de rápido.','Pequeño, pequeñísimo... casi nada.'],
 /* only after "Cook it more" */
 'cook.on':['¿Más calor? Soy tu llama.','¡A trabajar, olla!','Un poquito más. Sin apuro.']};
 /* COOK START (23 Dec 2026): cook something with Ember. Five real recipes; she is the fire under the pot.
@@ -190,8 +190,8 @@ const RC={
 choc:{n:'Chocolate caliente',t:'15 min',pot:'pan',cup:1,tex:'choc',
  pr:['choc'],pl:[['fill','milk'],['heat',{s:60,f:25,soft:1}],['add',['choc']],['stir',{n:3}],['add',['cinn']]],
  ex:['marsh','orange','salt','cream'],
- q:[['melt','¿Cómo te gusta el malvavisco?',['Suave y derretido','Todavía firme','Los dos, uno tras otro'],a=>a[0]==='S'&&a[1]==='o'?'Suave y derretido, ¿verdad?':a[0]==='S'?'Todavía firme, ¿verdad?':'Entonces, dos malvaviscos.'],['snow','¿Qué es mejor al otro lado de la ventana?',['Lluvia','Nieve','Sol']],['film','¿Qué va bien con el chocolate caliente?',['Una película','Un libro','Una cobija','Nada más']]],
- real:{f:'4 tazas chicas',t:'Unos 15 minutos',need:['700 ml de leche','85 g de chocolate amargo, picado',['25 g de cacao en polvo','El natural, sin azúcar.'],'50 g de azúcar','1 cucharadita de vainilla',['Una pizca de canela','Una especia dulce y marrón, en polvo.']],al:['Leche'],no:'El chocolate amargo suele tener leche y soya, y a veces frutos secos. Revisa el paquete. Con bebida de avena también sale.',
+ q:[['melt','¿Cómo te gusta el malvavisco?',['Suave y derretido','Todavía firme','Los dos, uno tras otro'],a=>a[0]==='S'&&a[1]==='o'?'Suave y derretido, ¿verdad?':a[0]==='S'?'Todavía firme, ¿verdad?':'Entonces, dos malvaviscos.'],['snow','¿Qué es mejor al otro lado de la ventana?',['Lluvia','Nieve','Sol']],['film','¿Qué va bien con el chocolate caliente?',['Una película','Un libro','Una mantita','Nada más']]],
+ real:{f:'4 tazas pequeñas',t:'Unos 15 minutos',need:['700 ml de leche','85 g de chocolate amargo, picado',['25 g de cacao en polvo','El natural, sin azúcar.'],'50 g de azúcar','1 cucharadita de vainilla',['Una pizca de canela','Una especia dulce y marrón, en polvo.']],al:['Leche'],no:'El chocolate amargo suele tener leche y soya, y a veces frutos secos. Revisa el paquete. Con bebida de avena también sale.',
   st:['Pon la leche, el cacao y el azúcar en una olla. Bate hasta que no queden grumos.','Calienta a fuego medio de 3 a 4 minutos. Debe humear, sin hervir.','Baja el fuego. Agrega el chocolate y bate hasta que quede liso.','Agrega la vainilla y la canela, y revuelve.','Sirve en tazas. Está muy caliente, así que espera un minuto.']}},
 chai:{n:'Masala chai',t:'10 min',pot:'pan',cup:1,tex:'chai',
  pr:['spice'],pl:[['fill','water'],['heat',{s:75,f:20}],['add',['spice']],['add',['tea','milk2']],['foam'],['stir',{n:2}]],
@@ -202,27 +202,27 @@ chai:{n:'Masala chai',t:'10 min',pot:'pan',cup:1,tex:'chai',
 tom:{n:'Sopa de tomate',t:'10 min',pot:'pot',tex:'tomd',
  pr:['onion','basil'],pl:[['fill','oil'],['add',['onion']],['stir',{n:1.5,sizz:1}],['add',['tom']],['heat',{s:60,f:20,blop:1}],['stir',{n:3}],['add',['basil']]],
  ex:['cream','chilli','crou','cheese'],
- q:[['bread','¿Qué va bien con la sopa de tomate?',['Pan','Un pan tostado con queso','Solo una cuchara'],a=>a==='Just a spoon'?'Para ti, solo una cuchara. Me acuerdo.':a==='Bread'?'Un pan quedaría bien con esto. Tú lo dijiste.':'Un tostado de queso quedaría bien con esto. Tú lo dijiste.'],['home','¿Qué comida te sabe a hogar?',['Sopa','Arroz','Pasta','Algo dulce']],['rain','¿Qué haces cuando llueve?',['Quedarme en casa','Salir igual','Escucharla']]],
- real:{f:'2 personas',t:'Unos 10 minutos',need:['1 cebolla chica','1 lata de tomate picado (400 g)','1 cucharadita de aceite','Una pizca de hierbas secas','Un puñado de albahaca fresca','Pimienta negra y sal'],al:[],no:'El pan tiene trigo. La crema y el queso tienen leche.',
+ q:[['bread','¿Qué va bien con la sopa de tomate?',['Pan','Un pan tostado con queso','Solo una cuchara'],a=>a==='Just a spoon'?'Para ti, solo una cuchara. Me acuerdo.':a==='Bread'?'Un pan quedaría bien con esto. Tú lo dijiste.':'Un pan tostado con queso quedaría bien con esto. Tú lo dijiste.'],['home','¿Qué comida te sabe a hogar?',['Sopa','Arroz','Pasta','Algo dulce']],['rain','¿Qué haces cuando llueve?',['Quedarme en casa','Salir igual','Escucharla']]],
+ real:{f:'2 personas',t:'Unos 10 minutos',need:['1 cebolla pequeña','1 lata de tomate picado (400 g)','1 cucharadita de aceite','Una pizca de hierbas secas','Un puñado de albahaca fresca','Pimienta negra y sal'],al:[],no:'El pan tiene trigo. La crema y el queso tienen leche.',
   st:['Pica la cebolla en trozos pequeños.','Calienta el aceite en una olla. Cocina la cebolla a fuego suave hasta que esté blanda.','Agrega los tomates. Revuelve a fuego suave 5 minutos.','Agrega la pimienta, la sal, las hierbas secas y la mitad de la albahaca.','Sirve en platos hondos y pon el resto de la albahaca encima.']}},
 nood:{n:'Sopa de fideos con huevo',t:'20 min',pot:'pot',tex:'nood',
  pr:['spring','egg'],pl:[['fill','broth'],['lid'],['heat',{s:75,f:20,hard:1}],['add',['nood']],['stir',{n:2}],['add',['egg']],['add',['spring']]],
  ex:['corn','sesame','chilli','soy'],
- q:[['slurp','¿Cómo comes los fideos?',['Sorbiendo con ruido','Con mucha elegancia','Con tenedor'],a=>a==='With a slurp'?'Aquí se vale sorber. Ya lo sabes.':a==='Very neatly'?'Con mucha elegancia. Yo también lo intentaré.':'Para ti, un tenedor. Me acuerdo.'],['egg','¿Cómo te gustan los huevos?',['Fritos','Cocidos','Revueltos','Sin huevos']],['late','¿Esto es el almuerzo o un antojo de medianoche?',['Almuerzo','Cena','Un antojo de medianoche']]],
- real:{f:'2 personas',t:'Unos 20 minutos',need:['250 g de fideos finos al huevo','2 huevos',['2 cebollas verdes','Cebollas largas y finas, verdes arriba.'],'2 o 3 tomates',['1.25 litros de caldo de verduras','Agua caliente con cubos de caldo.'],['2 dientes de ajo y un poco de jengibre','Un diente es una parte de la cabeza de ajo.'],'2 cucharadas de salsa de soja clara','Media cucharadita de aceite de ajonjolí','1 cucharadita de azúcar','3 cucharadas de aceite, sal y pimienta blanca'],al:['Huevo','Trigo','Soya','Ajonjolí'],no:'Los cubos de caldo suelen tener apio. Revisa el paquete.',
-  st:['Cocina los fideos como dice el paquete. Escúrrelos y repártelos en dos platos hondos.','Corta las cebollas verdes en rodajas. Separa lo blanco de lo verde. Pica los tomates, el ajo y el jengibre.','Sofríe el ajo, el jengibre y lo blanco de la cebolla en el aceite 1 minuto. Agrega los tomates y cocina de 5 a 10 minutos, hasta que estén blandos.','Agrega el caldo, la salsa de soya, el aceite de ajonjolí y el azúcar. Pon sal y pimienta. Deja que burbujee suave 5 minutos.','Bate los huevos. Revuelve la sopa en círculos y echa el huevo despacio, para que se formen hilos.','Sirve la sopa sobre los fideos. Pon lo verde de la cebolla encima.']}},
+ q:[['slurp','¿Cómo comes los fideos?',['Sorbiendo con ruido','Con mucha elegancia','Con tenedor'],a=>a==='With a slurp'?'Aquí se puede sorber. Ya lo sabes.':a==='Very neatly'?'Con mucha elegancia. Yo también lo intentaré.':'Para ti, un tenedor. Me acuerdo.'],['egg','¿Cómo te gustan los huevos?',['Fritos','Cocidos','Revueltos','Sin huevos']],['late','¿Esto es el almuerzo o un antojo de medianoche?',['Almuerzo','Cena','Un antojo de medianoche']]],
+ real:{f:'2 personas',t:'Unos 20 minutos',need:['250 g de fideos finos al huevo','2 huevos',['2 cebollas verdes','Cebollas largas y finas, verdes arriba.'],'2 o 3 tomates',['1,25 litros de caldo de verduras','Agua caliente con cubos de caldo.'],['2 dientes de ajo y un poco de jengibre','Un diente es una parte de la cabeza de ajo.'],'2 cucharadas de salsa de soya clara','Media cucharadita de aceite de sésamo','1 cucharadita de azúcar','3 cucharadas de aceite, sal y pimienta blanca'],al:['Huevo','Trigo','Soya','Sésamo'],no:'Los cubos de caldo suelen tener apio. Revisa el paquete.',
+  st:['Cocina los fideos como dice el paquete. Escúrrelos y repártelos en dos platos hondos.','Corta las cebollas verdes en rodajas. Separa lo blanco de lo verde. Pica los tomates, el ajo y el jengibre.','Sofríe el ajo, el jengibre y lo blanco de la cebolla en el aceite 1 minuto. Agrega los tomates y cocina de 5 a 10 minutos, hasta que estén blandos.','Agrega el caldo, la salsa de soya, el aceite de sésamo y el azúcar. Pon sal y pimienta. Deja que burbujee suave 5 minutos.','Bate los huevos. Revuelve la sopa en círculos y echa el huevo despacio, para que se formen hilos.','Sirve la sopa sobre los fideos. Pon lo verde de la cebolla encima.']}},
 lent:{n:'Sopa de lentejas y zanahoria',t:'45 min',pot:'pot',tex:'lent2',
  pr:['carrot','lent'],pl:[['fill','water'],['add',['lent','carrot','cumin']],['lid'],['heat',{s:75,f:20,thick:1}],['stir',{n:4,thick:1}]],
  ex:['lemon','yog','cori','chilli'],
- q:[['veg','¿Qué verdura merece más fama?',['La zanahoria','La coliflor','Los guisantes','Todas']],['who','¿Quién hizo la mejor sopa que has probado?',['Alguien de mi familia','Alguien de mis amistades','Un restaurante','Yo']],['lemon','¿Limón en la sopa?',['Sí, mucho','Un poco','No, gracias'],a=>a[0]==='N'?'Para ti, sin limón. Me acuerdo.':a[0]==='Y'?'Te gusta con mucho limón. Me acuerdo.':'Un poco de limón, como te gusta.']],
+ q:[['veg','¿Qué verdura merece más fama?',['La zanahoria','La coliflor','Los guisantes','Todas']],['who','¿Quién hizo la mejor sopa que has probado?',['Alguien de mi familia','Un amigo o una amiga','Un restaurante','Yo']],['lemon','¿Limón en la sopa?',['Sí, mucho','Un poco','No, gracias'],a=>a[0]==='N'?'Para ti, sin limón. Me acuerdo.':a[0]==='Y'?'Te gusta con mucho limón. Me acuerdo.':'Un poco de limón, como te gusta.']],
  real:{f:'6 personas',t:'Unos 45 minutos',need:[['150 g de lentejas rojas','Pequeñas, planas y naranjas. Se venden secas.'],'4 zanahorias','2 cebollas','1 litro de agua',['1 cubo de caldo de verduras','Verduras secas, sal y hierbas.'],'1 cucharada de aceite',['1 cucharadita de comino molido','Una especia marrón y cálida, en polvo.'],'Una pizca de chile en hojuelas','100 ml de leche, si quieres'],al:['Leche, si la usas'],no:'Los cubos de caldo suelen tener apio. Las lentejas pueden tener trazas de trigo. Revisa los paquetes.',
-  st:['Enjuaga las lentejas con agua fría. Pela las zanahorias y las cebollas, y pícalas.','Disuelve el cubo de caldo en 1 litro de agua hirviendo.','Sofríe las zanahorias y las cebollas en el aceite de 3 a 4 minutos, hasta que la cebolla esté blanda.','Agrega las lentejas, el comino y el chile. Revuelve 1 minuto.','Echa el caldo, y la leche si la usas. Lleva a hervor, tapa y deja a fuego lento 30 minutos.','Licúala si te gusta lisa. Primero deja que se enfríe un poco y llena la licuadora solo hasta la mitad.','Sírvela con yogur y cilantro fresco, si tienes.']}}
+  st:['Enjuaga las lentejas con agua fría. Pela las zanahorias y las cebollas, y pícalas.','Disuelve el cubo de caldo en 1 litro de agua hirviendo.','Sofríe las zanahorias y las cebollas en el aceite de 3 a 4 minutos, hasta que la cebolla esté blanda.','Agrega las lentejas, el comino y el chile. Revuelve 1 minuto.','Echa el caldo, y la leche si la usas. Cuando hierva, tapa y deja a fuego lento 30 minutos.','Licúala si te gusta lisa. Primero deja que se enfríe un poco y llena la licuadora solo hasta la mitad.','Sírvela con yogur y cilantro fresco, si tienes.']}}
 };
 for(const id in RC)RC[id].st=[['prep',RC[id].pr],['cook'],['serve'],['sit'],['keep']];
 const ORD=['choc','chai','tom','nood','lent'];
 /* what you can put in: name on the button, sound, and what it does to the pot */
 const IN={choc:['Chocolate','choc'],spice:['Jengibre y cardamomo','spice'],tea:['Té','tea'],milk2:['Leche','chai'],onion:['Cebolla','onion'],tom:['Tomates','tom'],basil:['Albahaca',0],nood:['Fideos','nood'],spring:['Cebolla verde',0],lent:['Lentejas','lent0'],carrot:['Zanahorias',0],cumin:['Comino','lent1'],egg:['Huevo','egg'],cinn:['Canela',0]};
-const EX={marsh:'Malvavisco',orange:'Cáscara de naranja',salt:'Pizca de sal',cream:'Crema',cinn:'Canela',honey:'Miel',pepper:'Pimienta negra',rose:'Pétalos de rosa',chilli:'Chile',crou:'Crutones',cheese:'Queso',corn:'Maíz',sesame:'Ajonjolí',soy:'Salsa de soya',lemon:'Limón',yog:'Yogur',cori:'Cilantro',mint:'Menta'};
+const EX={marsh:'Malvavisco',orange:'Cáscara de naranja',salt:'Pizca de sal',cream:'Crema',cinn:'Canela',honey:'Miel',pepper:'Pimienta negra',rose:'Pétalos de rosa',chilli:'Chile',crou:'Crutones',cheese:'Queso',corn:'Maíz',sesame:'Sésamo',soy:'Salsa de soya',lemon:'Limón',yog:'Yogur',cori:'Cilantro',mint:'Menta'};
 /* mint you picked in the meadow today lies on the table, in the place of one other extra */
 for(const[id,k]of[['choc','orange'],['chai','pepper'],['lent','cori']]){const a=RC[id].ex,b=['mint',...a.filter(x=>x!==k)];Object.defineProperty(RC[id],'ex',{get(){const f=H&&(H.get()||{}).flow;return f&&f.mint===ymd()?b:a}})}
 const TX={water:['#B9D3D4','#8FB6BA'],milk:['#FBF5E8','#EFE4CC'],choc:['#6E3C20','#47220F'],spice:['#D8C493','#BD9F60'],tea:['#9C5A24','#6E3911'],chai:['#C98F58','#A86B38'],oil:['#E9C95F','#CDA437'],onion:['#EFDDA0','#D9B968'],tom:['#DA4A2C','#B12F1A'],tomd:['#C93F1F','#972411'],broth:['#E2B65C','#C58F35'],nood:['#E3B962','#C99840'],egg:['#EBC86C','#CFA045'],lent0:['#CFA873','#AD7C42'],lent1:['#D59A4A','#B47227'],lent2:['#E0913A','#BD661B']};
@@ -644,7 +644,7 @@ snap(){const c={view:'board',hint:'Parte el chocolate.'};let b=null,au=0;S.d.sna
   S.d.snap.splice(b.i,1,{c:a,x:p.x-fx+rn(-.01,.01),y:p.y-fy+rn(-.01,.02),r:p.r+r},{c:z,x:p.x+fx+rn(-.01,.01),y:p.y+fy+rn(-.01,.02),r:p.r-r*.8});const q=A[b.i];A.splice(b.i,1,{...q,c:a},{...q,c:z});
   SND.snap();for(let i=0;i<4;i++)setTimeout(SND.crumb,60+i*45);bits(X,Y+L.h*.2,o==='v'?16:20,['#5A2D15','#3A1A0B','#7A4526'],{w:o==='v'?L.w*.1:L.w*1.2,h:o==='v'?L.h*.7:6,v:150,r:2.8,floor:G.cy+cw()*1.35,stay:1,up:1});b=null;au=0;H.face('joy',.5);
   if(S.d.snap.length===2)H.tell('cook.snap',2400);save();ui_()};
- c.ui=()=>{const n=S.d.snap.length;hint(n<6?'Parte el chocolate.':'Pártelo tan chico como quieras.');btns(n<2?['Dejarlo entero',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet']:['Listo',next])};
+ c.ui=()=>{const n=S.d.snap.length;hint(n<6?'Parte el chocolate.':'Pártelo tan pequeño como quieras.');btns(n<2?['Dejarlo entero',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet']:['Listo',next])};
  Object.assign(c,{down(x,y){const h=at(x,y);if(h){b=pick(h);b.x=x;b.y=y;nz(1500,{d:.02,v:.03})}},move(x,y,on){if(b&&on&&!au){b.k=cl(Math.hypot(x-b.x,y-b.y)/(cw()*.55));dirty=true;if(b.k>=1)brk()}},up(){if(b&&!au){au=.001}},key(){if(b)return;const Q=S.d.snap,i=Q.reduce((m,p,i)=>p.c.length>Q[m].c.length||p.c.length===Q[m].c.length&&(p.f||0)<(Q[m].f||0)?i:m,0),l=lines(Q[i]);b={i,l:l[l.length>2?1:0]||null,k:0};au=.001},
  draw(dt){boardFb();const L=lay();if(au&&b){au+=dt;b.k=Math.min(1,b.k+dt*7);if(b.k>=1)brk()}let mv=!!b;S.d.snap.forEach((p,i)=>{const a=A[i],k=H.rm?1:1-Math.exp(-dt*16);for(const z of['x','y','r']){const d=p[z]-a[z];if(Math.abs(d)>.0008)mv=1;a[z]+=d*k}const dr=(set,ox,oy,r)=>{const m=midOf(set,L.w,L.h);g.save();g.translate(L.x+m[0]+(a.x+ox)*L.w,L.y+m[1]+(a.y+oy)*L.w);g.rotate(a.r+r);if(p.f){const s=barPic(i),w=L.w/60*s.width;shadow(0,L.h*.14,L.w*.56,L.h*.42,.34);g.drawImage(s,-w/2,-w*s.height/s.width/2,w,w*s.height/s.width);g.restore();return}g.translate(-m[0],-m[1]);g.save();g.shadowColor='rgba(24,8,0,.55)';g.shadowBlur=L.w*.16*D;g.shadowOffsetX=L.w*.03*D;g.shadowOffsetY=L.w*.09*D;for(const c of set){cellPath(g,c,set,L.w,L.h);g.fillStyle='#2C1409';g.fill()}g.restore();drawCells(g,set,L.w,L.h);g.restore()};
   if(b&&b.i===i&&b.l){const[o,n]=b.l,f=q=>o==='v'?q%3<n:q<3,k=b.k*b.k,e=.03*k,r=.05*k;dr(p.c.filter(f),o==='v'?-e:0,o==='h'?-e:0,o==='v'?-r:0);dr(p.c.filter(q=>!f(q)),o==='v'?e:0,o==='h'?e:0,o==='v'?r:0)}else dr(p.c,0,0,b&&b.i===i?Math.sin(T*60)*.03*b.k:0)});return mv}});return c},
@@ -675,7 +675,7 @@ chop(k){const L=shape(k),HN={carrot:'Corta las zanahorias.',spring:'Corta la ceb
 tear(){const c={view:'board',hint:'Corta la albahaca con las manos.'},A=S.d.tear=S.d.tear||[[0,1],[0,2],[0,3]];let b=null;const pull=A.map(a=>a[0]?1:0),lay=i=>{const w=Math.min(U_()*.36,G.V*.62);return{x:G.cx+(i-1)*U_()*.29,y:G.cy+(i%2?-.10:.10)*G.V,w,r:[-.35,.12,.42][i]}};
  const rip=(i,u)=>{mark();const l=lay(i),a=A[i];if(a[0])A[i]=[a[0],a[1],Math.min(3,(a[2]||0)+1)];else A[i]=[+cl(u,.28,.72).toFixed(2),Math.round(rn(1,90)),0];SND.tear();bits(l.x,l.y,9,['#5DA63C','#3C7E2A'],{v:90,r:2,floor:l.y+l.w*.3,stay:1,up:1});puff(l.x,l.y-10,l.w*.34,.10);if(A.filter(a=>a[0]).length===1&&!c.s1){c.s1=1;H.tell('cook.tear',2600)}H.face('happy',.8);save();ui_()};
  const hit=(x,y)=>{for(let i=0;i<3;i++){const l=lay(i);if(Math.hypot(x-l.x,(y-l.y)*1.3)<l.w*.62)return i}return-1};
- c.ui=()=>{const n=A.filter(a=>a[0]).length;hint(n>2?'Trocitos tan chicos como quieras.':'Corta la albahaca con las manos.');btns(n?['Listo',next]:['Dejarlo entero',()=>{SND.wood();next()},'quiet'])};
+ c.ui=()=>{const n=A.filter(a=>a[0]).length;hint(n>2?'Trocitos tan pequeños como quieras.':'Corta la albahaca con las manos.');btns(n?['Listo',next]:['Dejarlo entero',()=>{SND.wood();next()},'quiet'])};
  Object.assign(c,{down(x,y){const i=hit(x,y);if(i>=0){const l=lay(i);b={i,x,y,u:.5+((x-l.x)*Math.cos(l.r)+(y-l.y)*Math.sin(l.r))/l.w}}},move(x,y,on){if(b&&on){const k=cl(Math.hypot(x-b.x,y-b.y)/(lay(b.i).w*.45))*.6;if(!A[b.i][0])pull[b.i]=k;dirty=true;if(k>=.6){rip(b.i,b.u);b=null}}},up(){if(b){rip(b.i,b.u)}b=null},key(){const i=A.reduce((m,a,i)=>{const q=a=>a[0]?1+(a[2]||0):0;return q(a)<q(A[m])?i:m},0);rip(i,rn(.35,.65))},
  draw(dt){boardFb();let mv=0;A.forEach((a,i)=>{const l=lay(i);if(a[0]){if(pull[i]<1){pull[i]=Math.min(1,pull[i]+dt*5);mv=1}const u=ez(pull[i])*l.w*.17;for(const s of[0,1]){const d=s?1:-1,x=l.x+Math.cos(l.r)*u*d,y=l.y+Math.sin(l.r)*u*d+u*.25,p=tornPic(i*2+s);shadow(x,y+l.w*.10,l.w*.30,l.w*.14,.22);put(p,x,y,l.w*(p.z||1),{rot:l.r+d*u/l.w*.7})}}else{const s=1+pull[i]*.10;shadow(l.x,l.y+l.w*.12,l.w*.46,l.w*.18,.24);put(leafPic(),l.x,l.y,l.w*s,{rot:l.r,sy:1-pull[i]*.15})}});return mv}});return c},
 /* mortar: each push makes it finer, and you smell it */
@@ -729,7 +729,7 @@ rinse(){const c={view:'board',side:1,hint:'Enjuaga las lentejas. Sacúdelas.'};c
 /* everything lies on the table. Pick a thing up and put it on the board, in any order. What is cut can go under the knife again */
 prep(L){const MS=()=>L.includes('spice'),left=()=>L.filter(k=>!(S.d.pr||{})[k]&&!(S.d.no||[]).includes(k)),PUT={choc:'Pon el chocolate en la tabla.',spice:'Pon las especias en el mortero.',onion:'Pon la cebolla en la tabla.',basil:'Pon la albahaca en la tabla.',spring:'Pon la cebolla verde en la tabla.',egg:'Ahora el huevo. Tómalo.',carrot:'Pon la zanahoria en la tabla.',lent:'Enjuaga las lentejas. Tómalas.'};
  const c={view:'board',side:MS()?1:0,need:()=>left().slice(0,1)};
- c.ui=()=>{const l=left(),go_=()=>{mark();SND.wood();next()};hint(l.length?PUT[l[0]]:'Todo listo.');btns(['A la estufa',go_,l.length?'quiet':'main'])};
+ c.ui=()=>{const l=left(),go_=()=>{mark();SND.wood();next()};hint(l.length?PUT[l[0]]:'Todo listo.');btns(['Al fuego',go_,l.length?'quiet':'main'])};
  c.down=()=>{};c.up=(x,y)=>{if(onBoard([x,y])&&left().length)doIt(left()[0])};c.key=()=>{if(left().length)doIt(left()[0])};
  /* the mortar waits for the spices */
  c.draw=()=>{boardFb();if(!MS()||S.d.on)return 0;const w=Math.min(U_()*.54,G.V*.92),m=pic('mortar'),b=MP('board','mortarIn')||[.5,.26,.40,.17];if(m){const x=G.cx,y=G.cy+w*.02;shadow(x,y+w*.36,w*.46,w*.12,.3);g.drawImage(m,x-w/2,y-w*m.height/m.width*b[1],w,w*m.height/m.width)}return 0};return c},
@@ -912,7 +912,7 @@ function paper(name,fill){page=name;SEAT(...seatPage(),H.rm?0:500);pg.className=
 const seatPage=()=>W>=900&&Hh>=480?page==='pick'?[W*.5,Hh*.22,Math.min(58,Hh*.065)]:[W*.135,Hh*.40,Math.min(74,Hh*.082)]:Hh<480?[W*.13,Hh*.70,34]:[W>520?W/2-170:Math.max(48,W*.155),Hh<620?112:128,Hh<620?26:32];
 const par=(c,on,l,t)=>{const p=el.parentNode&&el.parentNode.parentNode;if(!p)return;if(c)p.classList.toggle(c,!!on);else{p.style.setProperty('--ck-l',l+'px');p.style.setProperty('--ck-t',t+'px')}};
 function unpaper(){page='';hint.s=null;bt.dataset.k='';pg.classList.remove('ck-on');pg.hidden=true;ft.hidden=false;el.classList.remove('ck-paged');par('ck-paper',false);delete el.dataset.page;cv.style.opacity=1;if(G)geo()}
-function showPick(){setView('sit');wake(false);paper('pick',p=>{p.append(E_('h2','','¿Qué cocinamos?'));const L=E_('div','ck-ls');if(S&&!S.kept&&cur){const b=E_('button','ck-rc ck-now'),t=E_('span','ck-tx');t.append(E_('b','',dishName(S.id,top_(S.d.sl||[]))),E_('small','','Sigue en la estufa. Continúa.'));b.append(cardImg(S.id),t);b.onclick=resume;p.append(b)}for(const id of ORD){const r=RC[id],b=E_('button','ck-rc');b.dataset.id=id;const t=E_('span','ck-tx');t.append(E_('b','',r.n),E_('small','',(r.t)+' en la vida real'));b.append(cardImg(id),t);b.onclick=()=>start(id);L.append(b)}p.append(L);const f=E_('div','ck-bs'),h=B_('',()=>{const M={...((H.get()||{}).mem||{})};if(tips())M.tips='off';else delete M.tips;H.set({mem:M});SND.wood();hintB(h)},'quiet');hintB(h);if(book().length)f.append(B_('Libro de recetas',()=>showBook('pick'),'quiet'));f.append(h);p.append(f)})}
+function showPick(){setView('sit');wake(false);paper('pick',p=>{p.append(E_('h2','','¿Qué cocinamos?'));const L=E_('div','ck-ls');if(S&&!S.kept&&cur){const b=E_('button','ck-rc ck-now'),t=E_('span','ck-tx');t.append(E_('b','',dishName(S.id,top_(S.d.sl||[]))),E_('small','','Sigue en el fuego. Continúa.'));b.append(cardImg(S.id),t);b.onclick=resume;p.append(b)}for(const id of ORD){const r=RC[id],b=E_('button','ck-rc');b.dataset.id=id;const t=E_('span','ck-tx');t.append(E_('b','',r.n),E_('small','',(r.t)+' en la vida real'));b.append(cardImg(id),t);b.onclick=()=>start(id);L.append(b)}p.append(L);const f=E_('div','ck-bs'),h=B_('',()=>{const M={...((H.get()||{}).mem||{})};if(tips())M.tips='off';else delete M.tips;H.set({mem:M});SND.wood();hintB(h)},'quiet');hintB(h);if(book().length)f.append(B_('Libro de recetas',()=>showBook('pick'),'quiet'));f.append(h);p.append(f)})}
 const hintB=h=>{h.textContent=tips()?'Pistas: sí':'Pistas: no';h.setAttribute('aria-pressed',tips())};
 function resume(){SND.paper();unpaper();view='';layTable();go(S.i,true);sync(true)}
 let stT=0;async function start(id){if(stT)return;stT=1;SND.paper();const b=pg.querySelector(`.ck-rc[data-id=${id}]`);if(b)b.classList.add('ck-go');await LD(needs(id),1800);stT=0;if(!open_||!page)return;unpaper();S={id,i:0,d:{},h:0,fk:0,in:[],ex:[],P:pot0(),day:ymd()};cur=null;HIS.length=0;potInit();view='';layTable();go(0);H.tell('cook.start.'+id,3000)}
@@ -924,7 +924,7 @@ let WLK=null,wkOn=false;async function wake(on){wkOn=on;try{if(on&&!WLK&&navigat
 document.addEventListener('visibilitychange',()=>{if(open_&&wkOn&&document.visibilityState==='visible')wake(true)});
 function showReal(id,bk){const r=RC[id],R=r.real;let n=-1;const need=()=>{n=-1;wake(true);paper('real',p=>{const c=E_('div','ck-page');c.append(E_('h2','',r.n),E_('p','ck-wi',(R.t)+', para '+(R.f)));const u=E_('ul');R.need.forEach(x=>{const l=E_('li');const w=Array.isArray(x);l.append(w?x[0]:x);if(w)l.append(E_('small','',x[1]));u.append(l)});c.append(u);if(R.al.length){const a=E_('p','ck-al');a.append(E_('b','','Contiene: '),R.al.map(x=>x.toLowerCase()).join(', '));c.append(a)}c.append(E_('p','ck-no',R.no));p.append(c);const f=E_('div','ck-bs');f.append(B_('Empezar a cocinar',()=>step(0)));p.append(f)});page_back=()=>{wake(false);bk()}},
  step=i=>{if(i<0)return need();if(i>=R.st.length)return end();n=i;paper('real big',p=>{const b=E_('button','ck-st');b.append(E_('span','ck-n',((i+1))+' de '+(R.st.length)),E_('span','ck-bt_',R.st[i]),E_('span','ck-nx',i===R.st.length-1?'Toca cuando esté listo':'Toca para el siguiente paso'));b.onclick=()=>{SND.wood();step(i+1)};p.append(b);setTimeout(()=>b.isConnected&&b.focus({preventScroll:true}),30)});page_back=()=>step(i-1)},
- end=()=>{wake(false);paper('end',p=>{const c=E_('div','ck-page');c.append(cardImg(id),E_('h2','','Que lo disfrutes.'),E_('p','ck-wi',r.cup?'Está caliente, así que espera un minuto.':'Apaga la estufa. Está caliente, así que espera un minuto.'));p.append(c);const f=E_('div','ck-bs');f.append(B_('Listo',bk));p.append(f)});H.face('joy',1.5);H.tell('cook.real.done',3000);page_back=()=>step(R.st.length-1)};need()}
+ end=()=>{wake(false);paper('end',p=>{const c=E_('div','ck-page');c.append(cardImg(id),E_('h2','','Que lo disfrutes.'),E_('p','ck-wi',r.cup?'Está caliente, así que espera un minuto.':'Apaga el fuego. Está caliente, así que espera un minuto.'));p.append(c);const f=E_('div','ck-bs');f.append(B_('Listo',bk));p.append(f)});H.face('joy',1.5);H.tell('cook.real.done',3000);page_back=()=>step(R.st.length-1)};need()}
 /* the room may send it itself (H.direct: send() gives 'sent'), or open the writing sheet of the circle (then nothing is sent yet, so nothing is said) */
 function sendTx(b){return(RC[b[1]].cup?'Una taza para ti: ':'Un plato para ti: ')+nameB(b)}
 const sendIt=async(b,to)=>{try{return await H.send({to,id:b[1],name:nameB(b),ex:b[2]||[],text:sendTx(b),card:'card-'+b[1],pic:picB()})}catch(e){return false}};
@@ -989,7 +989,7 @@ const CABFL={
 'flow.out.rain':['Acaba de parar de llover.','Cuidado, las flores todavía gotean.','Todo huele a fresco después de la lluvia.','Yo me quedo por encima del pasto mojado.'],
 'flow.out.bow':['¡Mira arriba! ¡Un arcoíris!','La lluvia nos dejó un arcoíris.','¡Un arcoíris solo para nosotros!'],
 'flow.back':['Aquí está tu ramo. ¡Todavía fresco!','Te guardé el ramo.','Tu ramo sigue aquí.','¿Cortamos algunas más?','Sostuve tus flores todo este tiempo.'],
-'flow.days':['Cada flor que brilla es un día juntos.|Toca una.'],
+'flow.days':['Cada flor que brilla es un día contigo.|Toca una.'],
 'flow.tulip':['¡Los tulipanes del florero crecieron!','¿Viste? Los tulipanes crecieron de un día para otro.'],
 'flow.gate':['¡Vamos al jardín!','Ven, te enseño el jardín.','El jardín está justo detrás de este portón.'],
 /* you come to another part of the meadow */
@@ -1002,8 +1002,8 @@ const CABFL={
 'flow.at.herb':['Aquí huele a lavanda y menta.','Esta es la parte que mejor huele.'],
 'flow.at.soft':['Aquí crecen las flores más suaves.','¡Peonías! Tienen muchísimos pétalos.'],
 /* the pull: each flower has its own strength, 1 to 4 */
-'flow.tough':['Esta se agarra muy fuerte.','¡Jala un poco más!','¡Ya viene! Sigue jalando.','Esta tiene raíces fuertes.','¡Casi! Se movió un poquito.','Esta flor no se quiere soltar.'],
-'flow.pull4':['¡Ya está! Esa era fuerte.','¡Y salió!','¡Buen jalón!','Uf, esa sí que estaba atorada.','¡Lo lograste! Esa flor sí que se agarraba.'],
+'flow.tough':['Esta se agarra muy fuerte.','¡Tira un poco más!','¡Ya viene! Sigue tirando.','Esta tiene raíces fuertes.','¡Casi! Se movió un poquito.','Esta flor no se quiere soltar.'],
+'flow.pull4':['¡Ya está! Esa era fuerte.','¡Y salió!','¡Buen tirón!','Uf, esa sí que estaba atascada.','¡Lo lograste! Esa flor sí que se agarraba.'],
 'flow.pull1':['¡Oh! Qué fácil.','Esa salió enseguida.','Esa ya estaba lista para venir.'],
 'flow.let':['Entonces esa se queda.','Bueno, a esa la dejamos ahí.','Esa flor puede seguir creciendo.'],
 'flow.root':['¡Oh, salió con raíces y todo!','¡Mira cuánta tierra!','Sacude la planta y se cae la tierra.','¡Sacaste la planta entera!'],
@@ -1019,7 +1019,7 @@ const CABFL={
 'flow.lady':['¡Vino con una mariquita!','Mira, una mariquita en nuestro ramo.','La mariquita está subiendo hasta arriba.'],
 'flow.fly':['Shh, hay una mariposa en nuestro ramo.','¡Una mariposa! No nos movamos.','A la mariposa le gustan nuestras flores.','Mira quién se posó en nuestras flores.'],
 'flow.hop':['¡Un saltamontes! ¿Lo viste?','¡Algo saltó! Era un saltamontes.','¡Qué lejos salta ese saltamontes!'],
-'flow.snail':['El caracol se está escondiendo en su concha.','Perdón, caracol. Venimos en son de paz.','El caracol volverá a salir pronto.','Hola, caracol. Tómate tu tiempo.'],
+'flow.snail':['El caracol se mete en su caparazón.','Perdón, caracol. Venimos en son de paz.','El caracol volverá a salir pronto.','Hola, caracol. Tómate tu tiempo.'],
 'flow.gust':['¡Uy, qué viento!','Mira cómo se mueve el pasto con el viento.','El viento me hace tambalear.'],
 'flow.walk':['Este prado no se acaba nunca.','Me gusta caminar por aquí contigo.','Vamos a ver qué crece por allá.','Podemos caminar hasta donde quieras.'],
 'flow.clover':['¡Un trébol de cuatro hojas! ¡Eso es suerte!','¡Encontraste un trébol de cuatro hojas!','¡Cuatro hojas! Esos son muy raros.'],
@@ -1070,16 +1070,16 @@ const CABFL={
 /* on her stone */
 'flow.tie':['Vamos a atarlas sobre mi piedra.','Pon las flores aquí.','Ahora dejamos lindo el ramo.','Te ayudo a atar el ramo.','Mi piedra es una buena mesa.'],
 'flow.one':['Solo una flor. Pero de las buenas.','Con una flor basta.','Una sola flor también se ve linda.'],
-'flow.leaves':['Sin hojas en el agua. Bien.','Ahora los tallos beben mejor.','Se ve mucho más prolijo.'],
+'flow.leaves':['Sin hojas en el agua. Bien.','Ahora los tallos beben mejor.','Se ve mucho más ordenado.'],
 'flow.rib.red':['¡Rojo! Se ve genial.','Una cinta roja. Buena elección.'],
 'flow.rib.sun':['¡Amarillo! Se ve muy alegre.','La cinta amarilla les queda bien.'],
 'flow.rib.sky':['¡Azul! Se ve tranquilo.','Una cinta azul. Me gusta.'],
 'flow.rib.cream':['¡Color crema! Suave y lindo.','La cinta color crema va con todas las flores.'],
 'flow.rib.rose':['¡Rosa! Qué tierno.','Una cinta rosa. Preciosa.'],
-'flow.bow':['¡Hicimos un moño!','Yo jalé la otra punta. ¿Viste?','Qué moño tan lindo.'],
-'flow.snip':['¡Tris! Qué prolijo.','Ahora las flores caben en el florero.','Ahora todos los tallos miden lo mismo.'],
+'flow.bow':['¡Hicimos un lazo!','Yo tiré de la otra punta. ¿Viste?','Qué lazo tan lindo.'],
+'flow.snip':['¡Tris! Qué corte tan limpio.','Ahora las flores caben en el florero.','Ahora todos los tallos miden lo mismo.'],
 'flow.short':['¡Oh, los tallos quedaron bien cortitos!','Tallos cortos. Quedarán bajitas en el florero.'],
-'flow.done':['¡Mira lo que hicimos!','Es un ramo precioso.','No hay otro ramo como este.','Me encanta cómo quedó.','Esto lo hicimos juntos.','Lo abrazaría, pero se quemaría.'],
+'flow.done':['¡Mira lo que hicimos!','Es un ramo precioso.','No hay otro ramo como este.','Me encanta cómo quedó.','Esto lo hicimos tú y yo.','Lo abrazaría, pero se quemaría.'],
 'flow.done1':['Una flor, justo lo que hace falta.','Esta flor tiene su propio vasito.','Una flor puede llenar una sala.'],
 'flow.same':['Todas iguales. Se ve genial.','Una sola clase de flor. Muy elegante.'],
 'flow.mix':['¡Cuántas flores distintas!','Tantas clases en un solo ramo. Me encanta.'],
@@ -1396,7 +1396,7 @@ function goTie(from){for(const f of FLY.splice(0))add({...f,from:1});if(!BQ.leng
  fadeIn();step(TI.lv.length?'strip':'wrap');home(700);tl(n===1?'one':'tie',{now:1})}
 let fadeT=1;const fadeIn=()=>{fadeT=H.rm?1:0};
 /* every step waits for you: more turns of the ribbon, another colour, a second cut, and one step back at any time (Manu, 24 Dec: do not jump on by itself) */
-const TH={strip:'Desliza hacia abajo para quitar las hojas',wrap:'Enrolla una cinta en los tallos',bow:'Jala la cinta',snip:'Corta los tallos'},TB={strip:8,wrap:16,bow:32,snip:64},tipDone=b=>{const t=st().tip||0;if(!(t&b))setS({tip:t|b});hint('')};
+const TH={strip:'Desliza hacia abajo para quitar las hojas',wrap:'Enrolla una cinta en los tallos',bow:'Tira de la cinta',snip:'Corta los tallos'},TB={strip:8,wrap:16,bow:32,snip:64},tipDone=b=>{const t=st().tip||0;if(!(t&b))setS({tip:t|b});hint('')};
 function undo(){if(!TI)return;const s=TI.st;later=[];P=null;TI.au='';TI.k=0;SN.silk();if(s==='wrap'){TI.wr=0;TI.rib='';TI.keep=0;for(const f of TI.lv){f.a=1;f.go=0}step('strip')}else if(s==='bow'){TI.bow=0;step('wrap')}else if(s==='snip'){TI.cut=null;TI.bow=0;step(TI.wr?'bow':'wrap')}else if(s==='done'){TI.cut=null;step('snip')}}
 function step(s){TI.st=s;TI.t=0;TI.idle=0;TI.c=null;TI.k=0;ui();hint((st().tip||0)&(TB[s]||0)?'':TH[s]||'');if(s==='bow'||s==='snip')home(800);if(s==='done'){home(800);SN.chime();H.face('joy',2.4);for(let i=0;i<(H.rm?0:12);i++)petalFx(TI.x+rn(-2,2)*TI.u,TI.y-rn(1.5,4)*TI.u,PC[any(BQ).k]);const ks=new Set(BQ.map(f=>f.k));aft(.5,()=>{const s=tl(BQ.length===1?'done1':ks.size===1&&BQ.length>4?'same':!TI.wr&&Math.random()<.5?'loose':ks.size>5&&Math.random()<.5?'mix':'done',{now:1,ms:3200});aft(3.6,askOne)})}lab()}
 function stripAt(x,y){let k=0;for(const f of TI.lv){if(f.a<=0||f.go)continue;const X=TI.x+f.x*TI.u,Y=TI.y+f.y*TI.u;if(Math.abs(x-X)<TI.u*.9&&Math.abs(y-Y)<TI.u*.42){f.go=1;f.a=0;k++;SN.rip();buzz(6);fx({k:'l',n:f.n,x:X,y:Y,vx:Math.cos(f.r)*rn(60,130),vy:rn(20,70),g:120,s:TI.u*.8,r:f.r,vr:rn(-3,3)*f.s,l:rn(.9,1.4),fy:f.s})}}if(k){TI.c=null;if(TI.lv.every(f=>f.a<=0)){tipDone(8);tl('leaves',{p:.8,gap:1});aft(1.0,()=>TI&&TI.st==='strip'&&step('wrap'))}}}
@@ -1445,7 +1445,7 @@ function tieDraw(dt){const i=img('flow-stone');TI.t+=dt;TI.idle+=dt;g.setTransfo
 const shadow=(x,y,r)=>{g.globalAlpha=.28;g.fillStyle='#1C1408';g.beginPath();g.ellipse(x+r*.2,y+r*.35,r*1.05,r*.8,0,0,TAU);g.fill();g.globalAlpha=1};
 
 /* ---------- her one small question ---------- */
-const QS=[['flo','¿Qué flor te gusta más?',()=>{const s=[...new Set(BQ.map(f=>f.k))].filter(k=>k!=='x').sort(()=>Math.random()-.5).slice(0,3);return s.length>1?s.map(k=>cap(KD[k][2])):null},a=>{const k=Object.keys(KD).find(k=>cap(KD[k][2])===a);return k?KD[k][0]:null}],['fsm','¿Qué notas primero?',()=>['El olor','Los colores','Los animalitos']],['fwh','¿Quién sonreiría con este ramo?',()=>['Alguien de mi familia','Alguien de mis amistades','Yo']],['fga','¿Tenías jardín en tu infancia?',()=>['Sí','Un balcón','No, pero encontraba flores']]];
+const QS=[['flo','¿Qué flor te gusta más?',()=>{const s=[...new Set(BQ.map(f=>f.k))].filter(k=>k!=='x').sort(()=>Math.random()-.5).slice(0,3);return s.length>1?s.map(k=>cap(KD[k][2])):null},a=>{const k=Object.keys(KD).find(k=>cap(KD[k][2])===a);return k?KD[k][0]:null}],['fsm','¿Qué notas primero?',()=>['El olor','Los colores','Los animalitos']],['fwh','¿Quién sonreiría con este ramo?',()=>['Alguien de mi familia','Un amigo o una amiga','Yo']],['fga','¿Tenías jardín en tu infancia?',()=>['Sí','Un balcón','No, pero encontraba flores']]];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 async function askOne(){if(!open_||!TI||TI.st!=='done'||vis.ask||H.low||!H.ask)return;vis.ask=1;const M=(H.get()||{}).mem||{},L=QS.filter(z=>!M[z[0]]&&!(M.no||[]).includes(z[0])).map(z=>[z,z[2]()]).filter(z=>z[1]);if(!L.length)return;const[z,a]=any(L);el.classList.add('fw-ask');let r=null;try{const w=H.ask({q:z[1],a});/* her buttons are higher than she sits on small screens: she moves up a bit */const b=[...document.querySelectorAll('.emb-pet .cab-ask button')].map(b=>b.getBoundingClientRect()).filter(b=>b.width),t=Math.min(...b.map(b=>b.top))-el.getBoundingClientRect().top,s=tieSeat();if(isFinite(t)&&s[1]+s[2]*1.1>t-10)SEAT(s[0],t-14-s[2]*1.1,s[2],H.rm?1:420);r=await w}catch(_){}if(open_&&TI)home(420);
  const m={...((H.get()||{}).mem||{})};if(open_&&r){H.face('joy',1.3);H.tell('flow.ans',2800);const v=z[3]&&z[3](r);if(v){if(m.ok==null){await new Promise(f=>setTimeout(f,2700));let k=null;if(open_&&TI)try{k=await H.ask({q:'¿Puedo acordarme de eso?',a:['Sí','No']})}catch(_){}if(k)m.ok=k===['Sí'][0]}if(m.ok)m[z[0]]=v}}if(!m[z[0]])m.no=[...(m.no||[]),z[0]].slice(-20);H.set({mem:m});if(el)el.classList.remove('fw-ask')}
@@ -1462,13 +1462,13 @@ function pic(b){const L=lay(dec(b.k)),n=L.length,c=mk(640),x=c.getContext('2d'),
 function sendIt(){const b={k:enc(BQ),r:TI.wr?TI.rib:''};const ok=H.send({text:`Corté estas para ti: ${words(BQ)}.`,pic:pic(b),flow:1});if(ok!==false)tl('send',{now:1})}
 
 /* ---------- buttons and the line at the bottom ---------- */
-function ui(){if(!bt)return;const L=[];if(view==='mead'){if(BQ.length)L.push([BQ.length===1?'Llevarla a casa':'Atar el ramo','main',()=>goTie()])}else if(TI){const s=TI.st;const bk=['Deshacer','quiet',undo];if(s==='strip')L.push(['Dejar las hojas','quiet',()=>{TI.keep=1;step('wrap')}]);if(s==='wrap'){if(TI.wr)L.push(['Hacer el moño','main',()=>step('bow')]);else L.push(['Sin cinta','quiet',()=>{TI.rib='';TI.wr=0;TI.c=null;TI.au='';step('snip')}]);if(TI.lv.length)L.push(bk)}if(s==='bow')L.push(bk);if(s==='snip')L.push(TI.cut==null?['Dejarlos largos','quiet',()=>step('done')]:['Listo','main',()=>step('done')],bk);if(s==='done'){L.push(['Ponerlo en el florero','main',toVase]);if(H.circle&&H.circle().length)L.push(['Mandarlo','',sendIt]);L.push(bk)}}
+function ui(){if(!bt)return;const L=[];if(view==='mead'){if(BQ.length)L.push([BQ.length===1?'Llevarla a casa':'Atar el ramo','main',()=>goTie()])}else if(TI){const s=TI.st;const bk=['Deshacer','quiet',undo];if(s==='strip')L.push(['Dejar las hojas','quiet',()=>{TI.keep=1;step('wrap')}]);if(s==='wrap'){if(TI.wr)L.push(['Hacer el lazo','main',()=>step('bow')]);else L.push(['Sin cinta','quiet',()=>{TI.rib='';TI.wr=0;TI.c=null;TI.au='';step('snip')}]);if(TI.lv.length)L.push(bk)}if(s==='bow')L.push(bk);if(s==='snip')L.push(TI.cut==null?['Dejarlos largos','quiet',()=>step('done')]:['Listo','main',()=>step('done')],bk);if(s==='done'){L.push(['Ponerlo en el florero','main',toVase]);if(H.circle&&H.circle().length)L.push(['Mandarlo','',sendIt]);L.push(bk)}}
  const k=view+(TI?TI.st:'')+L.map(b=>b[0]).join();if(ui.k===k)return;ui.k=k;bt.textContent='';for(const[t,c,f]of L){const b=document.createElement('button');b.type='button';b.className='cab-b'+(c?' '+c:'');b.textContent=t;b.onclick=()=>{b.blur();f();if(kbd&&cv)cv.focus({preventScroll:true})};bt.appendChild(b)}bt.hidden=!L.length;arr.hidden=view!=='mead';gb.hidden=view!=='mead'||!hb||!H.garden}
 let arr,gb;function hint(t){if(hn.textContent===t)return;hn.classList.add('fw-ch');const k=hint.k=(hint.k||0)+1;setTimeout(()=>{if(hint.k!==k)return;hn.textContent=t;hn.classList.toggle('fw-ch',!t)},hn.textContent?150:0)}
 const hintPulse=()=>{hn.classList.remove('fw-pu');void hn.offsetWidth;hn.classList.add('fw-pu')};
 /* two hints, each until you have done it once */
-function gone_hint(k){const t=st().tip||0,b=k==='pull'?1:2;if(!(t&b))setS({tip:t|b});if(view!=='mead'||BLW)return;const n=st().tip||0;hint(!(n&1)?'Jala una flor hacia arriba':!(n&2)?'Desliza para caminar':'')}
-const lab=()=>{if(!cv)return;const s=view==='mead'?`Prado. Izquierda y derecha para caminar, arriba y abajo para elegir una flor, Enter para cortarla. ${BQ.length} en tu ramo.`:TI?{strip:'Quita las hojas de abajo. Presiona Enter.',wrap:'Elige una cinta con izquierda y derecha, Enter para enrollarla, Enter otra vez para el moño.',bow:'Jala el moño. Presiona Enter.',snip:'Corta los tallos con Enter. Enter otra vez al terminar.',done:'El ramo está listo.'}[TI.st]||'':'';cv.setAttribute('aria-label',s)};
+function gone_hint(k){const t=st().tip||0,b=k==='pull'?1:2;if(!(t&b))setS({tip:t|b});if(view!=='mead'||BLW)return;const n=st().tip||0;hint(!(n&1)?'Tira de una flor hacia arriba':!(n&2)?'Desliza para caminar':'')}
+const lab=()=>{if(!cv)return;const s=view==='mead'?`Prado. Izquierda y derecha para caminar, arriba y abajo para elegir una flor, Enter para cortarla. ${BQ.length} en tu ramo.`:TI?{strip:'Quita las hojas de abajo. Presiona Enter.',wrap:'Elige una cinta con izquierda y derecha, Enter para enrollarla, Enter otra vez para el lazo.',bow:'Tira del lazo. Presiona Enter.',snip:'Corta los tallos con Enter. Enter otra vez al terminar.',done:'El ramo está listo.'}[TI.st]||'':'';cv.setAttribute('aria-label',s)};
 
 /* ---------- hand and keys ---------- */
 let pid=null;const pos=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -1490,7 +1490,7 @@ function lightUp(){const c=LIT[tod];for(const n of['a','b']){const i=img('flow-g
 const mulH=(a,b)=>{const m=mul(a,b).match(/\d+/g);return'#'+m.map(v=>(+v).toString(16).padStart(2,'0')).join('')};
 function open(h,o={}){H=h;if(!el)build();h.el.appendChild(el);el.hidden=false;document.body.appendChild(up);up.classList.remove('on');if(h.el.parentNode)h.el.parentNode.classList.add('fw-on');open_=true;view='mead';TI=null;el.classList.remove('fw-tie','fw-ask');tod=o.tod||todNow();const d=new Date();seed=d.getFullYear()*372+d.getMonth()*31+d.getDate()+d.getHours()*7;wet=!!(o.wet||tod==='dawn');bow_=!!o.wet&&(tod==='day'||tod==='dusk');T=0;cam=0;vel=0;mead.c=null;CE=new Map();gone=new Set();P=A=HD_=BLW=CARRY=ES=null;FLY=[];PT=[];ACT=[];later=[];said={};vis={};worn='';spk=-9;gust={t:rn(6,14),x:-9,on:0};nxB=2;nxF=rn(8,15);kbd=false;sel=null;pid=null;ui.k='';GR={};stepA=0;
  let s=st();if(s.now&&s.now.k&&s.now.d!==ymd()){H.set({flow:settle(s,{...s.now,r:''})});s=st()}BQ=dec(s.now&&s.now.k);LP=lay(BQ);bqA=1;days();fadeIn();size_();SEAT(G.ex,G.pk=peek(),G.er,H.rm?1:620);ui();hint('');lab();
- hb=!!img('flow-b');wait(['flow-a','flow-b','flow-ga','flow-gb','lake-'+tod+'-w'],6000).then(()=>{if(!open_)return;if(!hb&&img('flow-b')){hb=true;if(!P&&!A&&!HD_)CE=new Map()}gb.hidden=!hb||!H.garden;lightUp();el.classList.add('fw-ok');up.classList.add('on');const t=s.tip||0;if(!(t&1))hint('Jala una flor hacia arriba');else if(!(t&2))hint('Desliza para caminar')});
+ hb=!!img('flow-b');wait(['flow-a','flow-b','flow-ga','flow-gb','lake-'+tod+'-w'],6000).then(()=>{if(!open_)return;if(!hb&&img('flow-b')){hb=true;if(!P&&!A&&!HD_)CE=new Map()}gb.hidden=!hb||!H.garden;lightUp();el.classList.add('fw-ok');up.classList.add('on');const t=s.tip||0;if(!(t&1))hint('Tira de una flor hacia arriba');else if(!(t&2))hint('Desliza para caminar')});
  aft(1.0,()=>tl(BQ.length?'back':o.wet?'out.rain':'out.'+tod,{now:1,ms:3000}));/* tulips go on growing in the vase */if(s.vase&&/^(..)*[tT]/.test(s.vase.k||'')&&s.vase.d<ymd()&&!s.vase.g){setS({vase:{...s.vase,g:1}});aft(7,()=>tl('tulip',{gap:1}))}
  aft(14,()=>{if(DY.length&&!vis.n)return;if(DY.length&&!st().dt){setS({dt:1});tl('days',{gap:2,ms:3400})}});setTimeout(()=>{if(open_&&cv&&kbd)cv.focus({preventScroll:true})},60)}
 function close(){if(!open_)return;/* closed with a flower in your fingers or on its way: it is yours, it goes into the bunch */const L=[HD_,...FLY].filter(f=>f&&KD[f.k]);if(L.length){for(const f of L)BQ.push({k:f.k,h:f.h==null||f===HD_?0:f.h});save()}open_=false;P=A=HD_=BLW=CARRY=ES=TI=null;FLY=[];PT=[];ACT=[];later=[];view='';if(el){el.hidden=true;el.classList.remove('fw-tie','fw-ask','fw-ok');if(el.parentNode&&el.parentNode.parentNode)el.parentNode.parentNode.classList.remove('fw-on')}/* give the memory back */cv.width=cv.height=up.width=up.height=1;up.remove();bqC=null;GR={};CE=new Map();freeT();for(const k in BW)delete BW[k];/*FST: all but the sheets the vase needs*/for(const k in IM)if(IM[k].b&&!/^flow-[vw]$/.test(k))imgFree(k)}
@@ -1524,9 +1524,9 @@ return{open,close,fade:()=>up&&up.classList.remove('on'),tick,back,resize:size_,
 const CABJL={
 /* the boxes are on the table */
 'jig.pick':['¿Qué imagen armamos?','¡Hora del rompecabezas! ¿Qué caja?','Elige una caja. La que sea.','Les quité el polvo a las tapas. ¿Cuál?','Todas estas son felices.','¿Cuál se ve linda hoy?','Yo no me decido.|Elige tú.','Me senté en esta. Está calentita.','¡Cajas! Me encanta cómo suenan.','¿Algo con animales? ¿O un paisaje?','Una de estas quiere que la elijan.','Me gustan todas. Elige tú.'],
-'jig.jar':['Las tuyas. Elige tú.','¡Tu frasco! Elige la que quieras.','Estas son tuyas. No hay prisa.','Tus días felices, en piezas.','Cualquiera de estas. O ninguna.'],
+'jig.jar':['Las tuyas. Elige tú.','¡Tu tarro! Elige la que quieras.','Estas son tuyas. No hay prisa.','Tus días felices, en piezas.','Cualquiera de estas. O ninguna.'],
 'jig.boxes':['Todo está como lo dejamos.','Nada se movió. Ya revisé.','A medias también está bien.','Pueden esperar todo lo que quieras.'],
-'jig.size':['¿Piezas grandes o chicas?','¿Uno corto o uno largo?','¿En cuántas piezas lo cortamos?','¿Pocas o muchas? Las dos cosas están bien.','Con piezas grandes también se está a gusto.','Yo corto. Tú dime qué tan chicas.','Piezas chicas, más rato en la mesa.','¿Cortamos grande o chico?'],
+'jig.size':['¿Piezas grandes o pequeñas?','¿Uno corto o uno largo?','¿En cuántas piezas lo cortamos?','¿Pocas o muchas? Da igual.','Las piezas grandes también relajan.','Yo corto. Tú dime qué tan pequeñas.','Piezas pequeñas, más rato en la mesa.','¿Cortamos grande o pequeño?'],
 'jig.change':['¿Otra cosa? Claro.','¿Otra imagen? ¿U otras piezas?','Elige tú. A mí todo me va bien.','Podemos cambiar cuando queramos.','Se puede cambiar. Siempre.','¿Qué te gustaría en su lugar?'],
 'jig.kept':['El otro espera en su caja.','Guardé el otro para después.','El primero está a salvo en su caja.','Buen cambio. El otro puede esperar.'],
 /* the closed box, open, shaking */
@@ -1542,7 +1542,7 @@ const CABJL={
 'jig.sort':['Yo busco las de lado recto.','Los bordes, conmigo, por favor.','Primero los lados rectos. Yo los traigo.','Soy buena para los bordes.','Yo ordeno. Tú empieza.','¡Lados rectos, vengan aquí!','¡Patrulla de bordes! Como si no estuviera.','Las voy a alinear un poco.','¡Las rectas al frente!','Yo me encargo de ordenar.'],
 'jig.flip':['Voy a darles la vuelta.','¡Todas boca arriba!','Tímidas, dense vuelta.','Déjenme ver sus caritas.','Una vueltecita.'],
 /* it fits */
-'jig.fit':['¡Clic!','Oh, esa es buena.','Bien ajustadita.','Estaba esperando eso.','Encontraste a su amiga.','Mmm. Ese sonido.','Van juntas.','Mira, van de la mano.','¡Qué buen ojo!','Ahí va.','Como si nunca se hubiera ido.','En casa.','Esa la sentí hasta en los pies.|No tengo pies.','¡Prolijo!','Esa se me estaba escondiendo.','¡Claro! ¡Ahí!','Un pedacito más de imagen.','Yo la habría probado al revés.','Qué lindo.','Aterrizaje suave.','La imagen va apareciendo.','¡Ja! Te tengo, piecita.','Tus manos son buenas para esto.','Qué satisfacción.','A la mesa le gusta ese sonido.','Esa pieza ya se ve feliz.','Encaja perfecto.','Justo iba a decir que ahí.','¿Ves cómo se sostiene?','Esa se tomó su tiempo.','Quedó impecable.','Se extrañaban. Se nota.','¡Y ahí se queda!','¡Esa era!','La oí dar las gracias.','Tienes buen ojo.','Como dos cucharitas.','Un hueco menos.'],
+'jig.fit':['¡Clic!','Oh, esa es buena.','Bien ajustadita.','Estaba esperando eso.','Encontraste a su amiga.','Mmm. Ese sonido.','Van juntas.','Mira, van de la mano.','¡Qué buen ojo!','Ahí va.','Como si nunca se hubiera ido.','En casa.','Esa la sentí hasta en los pies.|No tengo pies.','¡Ordenadito!','Esa se me estaba escondiendo.','¡Claro! ¡Ahí!','Un pedacito más de imagen.','Yo la habría probado al revés.','Qué lindo.','Aterrizaje suave.','La imagen va apareciendo.','¡Ja! Te tengo, piecita.','Tus manos son buenas para esto.','Qué satisfacción.','A la mesa le gusta ese sonido.','Esa pieza ya se ve feliz.','Encaja perfecto.','Justo iba a decir que ahí.','¿Ves cómo se sostiene?','Esa se tomó su tiempo.','Quedó impecable.','Se extrañaban. Se nota.','¡Y ahí se queda!','¡Esa era!','La oí dar las gracias.','Tienes buen ojo.','Como dos cucharitas.','Un hueco menos.'],
 'jig.two':['¡Dos de una vez!','¡Doble clic!','Uy, esa lo unió todo.','¡Una pieza, dos amigas!','Esa era un puente.','¡Ahora todas se agarran!','Qué piecita tan lista.','Eso sí que es un abrazo.','¡Clic, clic!','La esperaban de los dos lados.'],
 'jig.part':['¡Una islita!','Pueden esperar aquí juntas.','Una islita. Le pondré nombre.','Ahora las puedes llevar juntas.','Dos ya son un equipo.'],
 /* it does not */
@@ -1575,7 +1575,7 @@ const CABJL={
 'jig.rest':['Sigue aquí. Sigue linda.','No dejé de mirarla.','¡Nuestra imagen! Nadie la tocó.','¿A la pared, o un ratito más aquí?','Durmió aquí. Yo también.','¿La colgamos en la pared?','Le di vueltas todo el día.'],
 'jig.leave':['Puede quedarse aquí. Yo la cuido.','Bien. Quiero mirarla más.','Se queda justo donde está.','Sin prisa. La pared puede esperar.','La mantendré calentita. No demasiado.','Arte de mesa. Muy moderno.'],
 'jig.awake':['¡Se movió! ¿Viste?','Y pasó de verdad.','Esa es una historia real.','¡Buenos días, imagen!','Mira toda esa luz.','En algún lugar, ese fue un buen día.','Así se veía de verdad.','Y así se veía ese día.','¡Mejor que la tapa!'],
-'jig.awake.mine':['Ahí está. Es tuya.','Mira esa luz.','Esa es de tu frasco.','Se ve bien junto al fuego.','Tuya, y toda entera.'],
+'jig.awake.mine':['Ahí está. Es tuya.','Mira esa luz.','Esa es de tu tarro.','Se ve bien junto al fuego.','Tuya, y toda entera.'],
 'jig.ans':['¡Bueno saberlo!','Uy. Yo también, creo.','Me gusta esa respuesta.','Lo pensaré esta noche.','¡Sí! Digo, por supuesto.','Eso dice mucho. Cosas buenas.','¡Ja! Lo sabía. Más o menos.'],
 'jig.hang':['¿Derecho? Un poco a la izquierda. Ahí.','A esa pared le faltaba algo.','¡Arriba!','Ahora la cabaña es más acogedora.','La miraré todas las noches.','La mejor pared del bosque.','Espera. Espera. Perfecto.','Un clavo, una imagen, listo.'],
 'jig.one':['¡Me acuerdo de este!','Esa fue una buena noche.','Lo hicimos nosotros. Tú y yo.','Sigue lindo, mira.','Cada pieza, a mano.']
@@ -1594,7 +1594,7 @@ const PICS=/*@pics*/[["koalas","P","Cinco koalas llegaron a un parque. Ahora hay
 ["squirrel","P","Una ardilla empujó a un búho de su rama. Es la foto más divertida de 2026.","Jollymon001","CC BY-SA 4.0","https://www.popsci.com/environment/2026-comedy-wildlife-photo-awards-winners/","animals"],
 ["gifts","P","Llenó una sala de regalos para la ciudad del equipo rival","James Petts from London, England","CC BY-SA 2.0","https://www.sunnyskyz.com/good-news/6380/Tennessee-Fan-Raises-21-000-to-Fill-Rival-Team-039-s-Children-039-s-Hospital-With-Christmas-Gifts","people"],
 ["sloths","P","Por qué Costa Rica ata 410 cuerdas entre los árboles","Charles J. Sharp","CC BY-SA 3.0","https://www.wcax.com/2026/11/24/costa-rica-simple-rope-bridges-offer-sloths-lifeline-forests-disappear/","animals"],
-["orchids","P","Apartaron 27.000 orquídeas del paso de una carretera. La mayoría vivió.","Ramesh NG","CC BY-SA 2.0","https://www.devdiscourse.com/article/science-environment/3992891-keralas-orchid-rescue-what-it-takes-to-save-native-plants-from-road-expansion","nature"],
+["orchids","P","Apartaron 27.000 orquídeas del paso de una carretera. La mayoría sobrevivió.","Ramesh NG","CC BY-SA 2.0","https://www.devdiscourse.com/article/science-environment/3992891-keralas-orchid-rescue-what-it-takes-to-save-native-plants-from-road-expansion","nature"],
 ["berries","P","Una manta para las fresas dio hasta 3 veces más fruta","Artur Rutkowski alienowicz","CC0","https://news.ncsu.edu/2026/09/how-a-new-textile-fabric-could-triple-production-in-strawberry-plants/","ideas"],
 ["stars","P","Hay un árbol de Navidad hecho de estrellas","ESO","CC BY 4.0","https://www.nasa.gov/image-article/telescopes-illuminate-christmas-tree-cluster/","ideas"],
 ["steps","P","Sus hijos hicieron 430 escalones en un acantilado para que ella volviera a casa","Glasreifen","CC BY-SA 4.0","https://www.goodnewsnetwork.org/siblings-build-430-step-sky-ladder-for-their-mother-who-refuses-to-live-in-the-city/","people"],
@@ -1605,7 +1605,7 @@ const PICS=/*@pics*/[["koalas","P","Cinco koalas llegaron a un parque. Ahora hay
 ["acorns","P","La gente recogió 193.664 bellotas. Serán un bosque.","Dcrjsr","CC BY 3.0","https://www.goodnewsnetwork.org/nearly-200000-acorns-collected-to-rebuild-appalachian-forests-devastated-by-hurricane-helene/","nature"],
 ["otters","P","Tres nutrias marinas juegan al baloncesto con calabazas","Marshal Hedin from San Diego","CC BY-SA 2.0","https://www.goodgoodgood.co/articles/otters-playing-basketball-halloween-pumpkins","animals"],
 ["calf","L","Una elefantita quedó atrapada entre las rocas. Tardaron 30 minutos en sacarla.","SuperJew","CC BY-SA 3.0","https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/","animals"],
-["roam","L","Escapó del tráfico de mascotas. Ahora este canguro tiene 1.400 acres.","PotMart186","CC BY-SA 4.0","https://www.goodgoodgood.co/articles/runaway-kangaroo-canada-texas-pierre","animals"],
+["roam","L","Escapó del tráfico de mascotas. Ahora este canguro tiene 570 hectáreas.","PotMart186","CC BY-SA 4.0","https://www.goodgoodgood.co/articles/runaway-kangaroo-canada-texas-pierre","animals"],
 ["beak","L","Se le rompió el pico. Así que los veterinarios le imprimieron uno nuevo.","Bernard DUPONT from FRANCE","CC BY-SA 2.0","https://www.goodgoodgood.co/articles/endangered-species-world-first-prosthetic-beak","ideas"],
 ["paper","L","Hacen papel con caca de rinoceronte. Y eso ayuda a los rinocerontes.","Yathin S Krishnappa","CC BY-SA 3.0","https://thebetterindia.com/startup/elephant-rhino-dung-paper-assam-wildlife-conservation-elrhino-startup-india-12789296","ideas"],
 ["garden","L","Solo quería más flores. Y ganó una calle entera de amigos.","Susie/sue/chasetheclouds, London and Hampshire, UK","CC BY 2.0","https://bestsideblooms.substack.com/p/things-grow-better-together","people"],
@@ -2046,7 +2046,7 @@ function showPick(more){N=null;GS=[];tray=[];IM=null;RV=null;bx=null;help=null;h
  const G=document.createElement('div');G.className='jg-gr';const add=(p,t)=>G.appendChild(lidBtn({s:'f',k:p[0]},p[1],t,()=>showSize({s:'f',k:p[0],o:p[1]})));
  /* the one that still lies on the table comes first */if(now)G.appendChild(halfBtn(now,goOn,'Seguir'));if(s1)add(s1,'You saved this');for(const p of ps)add(p,'');
  /* your own photos stay under a plain lid until you open it: she never brings one up by herself */
- if(jar.length)G.appendChild(lidBtn(null,'L','Tu frasco de sonrisas',showJar,(q,x,y,w,h)=>{q.fillStyle='#F2C14E';q.fillRect(x,y,w,h);q.save();q.translate(x+w/2,y+h/2);const k=h*.0105;q.scale(k,k);q.strokeStyle='#3A1A0D';q.lineWidth=3.4;q.lineJoin='round';q.fillStyle='rgba(255,250,236,.72)';q.beginPath();q.roundRect(-22,-20,44,52,11);q.fill();q.stroke();q.fillStyle='#C8432C';q.beginPath();q.roundRect(-18,-33,36,12,4);q.fill();q.stroke();q.beginPath();q.arc(0,4,10,.35,Math.PI-.35);q.stroke();q.fillStyle='#3A1A0D';for(const s of[-1,1]){q.beginPath();q.arc(s*7,-1,2.4,0,TAU);q.fill()}q.restore()}));
+ if(jar.length)G.appendChild(lidBtn(null,'L','Tu tarro de sonrisas',showJar,(q,x,y,w,h)=>{q.fillStyle='#F2C14E';q.fillRect(x,y,w,h);q.save();q.translate(x+w/2,y+h/2);const k=h*.0105;q.scale(k,k);q.strokeStyle='#3A1A0D';q.lineWidth=3.4;q.lineJoin='round';q.fillStyle='rgba(255,250,236,.72)';q.beginPath();q.roundRect(-22,-20,44,52,11);q.fill();q.stroke();q.fillStyle='#C8432C';q.beginPath();q.roundRect(-18,-33,36,12,4);q.fill();q.stroke();q.beginPath();q.arc(0,4,10,.35,Math.PI-.35);q.stroke();q.fillStyle='#3A1A0D';for(const s of[-1,1]){q.beginPath();q.arc(s*7,-1,2.4,0,TAU);q.fill()}q.restore()}));
  if(half)G.appendChild(halfBtn(J.box[0],J.box.length>1?showBoxes:null));
  pg.appendChild(G);btns([['Otras imágenes',()=>showPick(true),'']].concat(J.done.length?[['Terminados',()=>showWall('pick'),'quiet']]:[]));if(more)SND.rat(1);else tell('pick',3400);focusFirst()}
 /* Back while you lay: one step back, to the pictures. The puzzle stays on the table until you choose another one. Before the pieces are out it goes back to "how many pieces" */
@@ -2135,45 +2135,45 @@ return{open,close,tick,frame,frameBox,/* "Take down" in the room: the one on the
    Never: guilt, how many weeds are left as a number, hurry, advice, "I missed you". A weed is never bad, it only stands in the wrong place. Test: tests/gard-heard.js */
 const CABGL={
 /* you come into a patch */
-'gard.first':['Saquemos las malezas juntos.','Agarra una hierba y sácala.','Este es nuestro jardín. ¡Está lleno de malezas!'],
-'gard.at.straw':['Nuestras fresas están debajo de todas esas malezas.','Las malezas esconden las fresas.','¡Veo fresas ahí abajo!','El cantero de fresas necesita ayuda.','Liberemos las fresas.','A las fresas les gusta el sol. Hagamos lugar.'],
+'gard.first':['Saquemos las malezas, tú y yo.','Agarra una hierba y sácala.','Este es nuestro jardín. ¡Está lleno de malezas!'],
+'gard.at.straw':['Nuestras fresas están debajo de todas esas malezas.','Las malezas esconden las fresas.','¡Veo fresas ahí abajo!','El rincón de las fresas necesita ayuda.','Liberemos las fresas.','A las fresas les gusta el sol. Hagamos lugar.'],
 'gard.at.veg':['Las verduras necesitan un poco de luz.','Hay zanahorias por aquí en algún lado.','La correhuela está trepando por los tomates.','Demos un poco de lugar a las verduras.','Hay una calabaza debajo de esas malezas.','Aquí crecen nuestras verduras.'],
-'gard.at.flow':['El cantero de flores está lleno de malezas.','Hay tulipanes debajo de todo esto.','Busquemos nuestras flores.','Los girasoles están todos enredados.','Demos un poco de lugar a las flores.','Estas flores necesitan un poco de luz.'],
+'gard.at.flow':['El rincón de las flores está lleno de malezas.','Hay tulipanes debajo de todo esto.','Busquemos nuestras flores.','Los girasoles están todos enredados.','Demos un poco de lugar a las flores.','Estas flores necesitan un poco de luz.'],
 'gard.at.pond':['El estanque está cubierto de lentejas de agua.','Hay agua debajo de todo ese verde.','Limpiemos el estanque.','Puedes barrer las lentejas de agua con la mano.','Aquí tenemos un estanque chiquito.','Junto al estanque se está muy tranquilo.'],
-'gard.again':['Aquí está nuestro jardín. Sigamos.','El cantero está tal como lo dejamos.','Aquí ya sacamos muchas malezas.','Aquí nos quedamos.','¿Sacamos más malezas?','Qué bueno volver al jardín.'],
-'gard.nice':['Este cantero sigue precioso.','Aquí no hay malezas. Qué lindo está.','Todo crece muy bien aquí.','Puedes regar las plantas, si quieres.','Me gusta sentarme en este jardín.','Qué ordenado está todo ahora.'],
+'gard.again':['Aquí está nuestro jardín. Sigamos.','El rincón está tal como lo dejamos.','Aquí ya sacamos muchas malezas.','Aquí nos quedamos.','¿Sacamos más malezas?','Qué bueno volver al jardín.'],
+'gard.nice':['Este rincón sigue precioso.','Aquí no hay malezas. Qué lindo está.','Todo crece muy bien aquí.','Puedes regar las plantas, si quieres.','Me gusta sentarme en este jardín.','Qué ordenado está todo ahora.'],
 'gard.wild':['Volvieron las malezas. Empecemos de nuevo.','¡Aquí están otra vez las malezas!','Todo está salvaje otra vez. ¿Por dónde empezamos?','¡Cuántas malezas! Me gusta sacarlas.'],
 'gard.dawn':['¡Buenos días! El jardín apenas despierta.','Las hojas siguen mojadas de la noche.','Qué silencio hay en el jardín tan temprano.','Los pájaros ya están despiertos.'],
 'gard.dusk':['El jardín es precioso al atardecer.','El cielo está tan naranja como yo.','Linda tarde para sacar malezas.','El sol se pone detrás del jardín.'],
 'gard.night':['Está oscuro, pero puedo ser tu lámpara.','Yo te alumbro las malezas.','Qué callado es el jardín de noche.','Quédate cerca, yo ilumino el jardín.'],
 'gard.rain':['La lluvia ablandó la tierra.','Después de la lluvia, las malezas salen fácil.','Qué bien huele después de la lluvia.','Ahora la tierra está bien blandita.'],
 /* the whole garden */
-'gard.plan':['Este es todo el jardín.','¿Qué cantero hacemos?','Elige un cantero y vamos.','Nuestro jardín tiene cuatro canteros.','¿Dónde trabajamos ahora?','Puedes elegir cualquier cantero.'],
-'gard.plan.nice':['¡Mira nuestro jardín! Todos los canteros están limpios.','Ahora todo el jardín se ve precioso.','Podría mirar este jardín todo el día.','No hay ni una maleza en nuestro jardín.'],
+'gard.plan':['Este es todo el jardín.','¿Qué rincón hacemos?','Elige un rincón y vamos.','Nuestro jardín tiene cuatro rincones.','¿Dónde trabajamos ahora?','Puedes elegir cualquier rincón.'],
+'gard.plan.nice':['¡Mira nuestro jardín! Todos los rincones están limpios.','Ahora todo el jardín se ve precioso.','Podría mirar este jardín todo el día.','No hay ni una maleza en nuestro jardín.'],
 'gard.gate':['¡Vamos al prado!','Ven, vamos a cortar flores.','El prado está justo detrás de este portón.'],
 /* pulling */
-'gard.tough':['Esta hierba se agarra fuerte.','Esta raíz es profunda. Sigue jalando.','¡Se mueve! Jala un poco más.','Esta hierba no quiere salir.','La raíz ya viene, despacito.','Qué hierba tan terca.','¡Sigue, la raíz se mueve!'],
+'gard.tough':['Esta hierba se agarra fuerte.','Esta raíz es profunda. Sigue tirando.','¡Se mueve! Tira un poco más.','Esta hierba no quiere salir.','La raíz ya viene, despacito.','Qué hierba tan terca.','¡Sigue, la raíz se mueve!'],
 'gard.let':['Esa hierba puede esperar.','Podemos volver por esa hierba.','Esa hierba se puede quedar por ahora.','No hay prisa con esa hierba.'],
-'gard.pop':['¡Salió!','La sacaste, con raíz y todo.','Esa hierba ya salió.','¡Muy bien jalado!','Salió la raíz entera.','Ese lugar ya está limpio.','Ahí va otra hierba.','Esa hierba salió muy bien.','Bien, la raíz también salió.','Tienes talento para sacar malezas.','Eso sí que fue un jalón limpio.'],
-'gard.pop.strong':['¡Uf, qué raíz tan profunda!','¡Lo lograste! Esa hierba sí que estaba atorada.','Esa hierba era fuerte.','Esa hierba se agarraba con todo.','¡Qué jalón! Ya salió.','Esa hierba dio pelea, pero salió.'],
+'gard.pop':['¡Salió!','La sacaste, con raíz y todo.','Esa hierba ya salió.','¡Qué bien tiraste!','Salió la raíz entera.','Ese lugar ya está limpio.','Ahí va otra hierba.','Esa hierba salió muy bien.','Bien, la raíz también salió.','Tienes talento para sacar malezas.','Eso sí que fue un tirón limpio.'],
+'gard.pop.strong':['¡Uf, qué raíz tan profunda!','¡Lo lograste! Esa hierba sí que estaba atascada.','Esa hierba era fuerte.','Esa hierba se agarraba con todo.','¡Qué tirón! Ya salió.','Esa hierba dio pelea, pero salió.'],
 'gard.pop.dan':['¡Mira qué larga es esa raíz!','Las raíces del diente de león llegan muy hondo.','Salió el diente de león entero, con raíz y todo.','Qué raíz tan larga tenía ese diente de león.','El diente de león salió con toda su raíz.','Esa raíz de diente de león parece una zanahoria.'],
 'gard.pop.thi':['Salió el cardo, con espinas y todo.','¡Sacaste el cardo!','Qué hierba tan espinosa.','¡Bien hecho! Los cardos no son fáciles.','Salió el cardo y nadie se lastimó.'],
-'gard.tear':['Se rompieron las hojas. La raíz sigue ahí.','Fue un poco rápido. La raíz se quedó adentro.','La raíz sigue ahí. Jala despacio.','Oh, las hojas salieron sin la raíz.','El diente de león se rompe si jalas muy rápido.'],
+'gard.tear':['Se rompieron las hojas. La raíz sigue ahí.','Fue un poco rápido. La raíz se quedó adentro.','La raíz sigue ahí. Tira despacio.','Oh, las hojas salieron sin la raíz.','El diente de león se rompe si tiras muy rápido.'],
 'gard.stub':['Ahí está el resto de la raíz.','Ahora también salió la raíz.','Al final sacaste la raíz.','Salió el resto de ese diente de león.'],
-'gard.gra':['El pasto tiene muchísimas raicitas.','Este pasto se agarra a la tierra.','Es una mata grande de pasto.','El pasto se lleva medio cantero.'],
+'gard.gra':['El pasto tiene muchísimas raicitas.','Este pasto se agarra a la tierra.','Es una mata grande de pasto.','El pasto se lleva media tierra.'],
 'gard.gra.out':['Ese pasto se llevó mucha tierra.','Sacude el pasto y se cae la tierra.','¡Qué mata de pasto tan grande!','Mira cuánta tierra en esas raíces.','Puedes sacudirle la tierra.'],
-'gard.gra.bare':['La tierra volvió al cantero.','Se cayó toda la tierra. ¡Bien sacudido!','Las raíces del pasto ya están limpias.'],
-'gard.thi.ouch':['¡Ay! Los cardos pinchan.','Cuidado, el cardo tiene espinas.','Primero sostén quieto el cardo y luego jala.','Ese cardo pincha. Primero sostenlo firme.'],
+'gard.gra.bare':['La tierra volvió a su sitio.','Se cayó toda la tierra. ¡Bien sacudido!','Las raíces del pasto ya están limpias.'],
+'gard.thi.ouch':['¡Ay! Los cardos pinchan.','Cuidado, el cardo tiene espinas.','Primero sostén quieto el cardo y luego tira.','Ese cardo pincha. Primero sostenlo firme.'],
 'gard.thi.singe':['Toca el cardo y yo le quemo las espinas.','Yo puedo quemar las espinas. Toca el cardo.'],
 'gard.thi.wait':['Déjame quemar las espinas.','Espera, yo me encargo de las espinas.','Yo te quito esas espinas.'],
-'gard.thi.soft':['El cardo ya está suave. Puedes jalarlo.','Ya no hay espinas. Adelante.','Listo, sin espinas.','Ahora el cardo no te puede pinchar.'],
-'gard.thi.hold':['Sí, sostén el cardo así de firme.','Ahora las espinas están aplastadas. ¡Jala!','Si lo sostienes firme, no pincha.'],
+'gard.thi.soft':['El cardo ya está suave. Puedes tirar de él.','Ya no hay espinas. Adelante.','Listo, sin espinas.','Ahora el cardo no te puede pinchar.'],
+'gard.thi.hold':['Sí, sostén el cardo así de firme.','Ahora las espinas están aplastadas. ¡Tira!','Si lo sostienes firme, no pincha.'],
 /* rolled up, lifted, unwound, wiped */
 'gard.chick':['La pamplina sale como una alfombra.','¡Enrollaste toda la pamplina!','La pamplina crece rapidísimo.','Era una gran alfombra de pamplina.','La pamplina tiene florecitas blancas diminutas.','Hay buena tierra debajo de esa pamplina.','Puedes enrollar la pamplina como un tapete.'],
 'gard.run':['¡Salió todo el botón de oro!','Qué botón de oro tan largo.','Los botones de oro se arrastran así por el suelo.','Salió el botón de oro, hasta el último pedacito.'],
 'gard.run.all':['¡Mira, los botones de oro están todos unidos!','¡Es una sola planta larga!','¡Salió toda la fila de una vez!','Todos esos botones de oro eran una sola planta.'],
 'gard.run.part':['Todavía queda un pedazo de esa hierba.','Una parte de esa hierba sigue agarrada.','Todavía queda un pedazo en la tierra.'],
-'gard.goo':['La hierba pegajosa se pega a todo.','Esa hierba pegajosa cubría todo el cantero.','Cuidado, la hierba pegajosa se pega a la ropa.','Ya no hay hierba pegajosa en el cantero.','La hierba pegajosa se agarra con ganchitos.'],
+'gard.goo':['La hierba pegajosa se pega a todo.','Esa hierba pegajosa cubría todo el rincón.','Cuidado, la hierba pegajosa se pega a la ropa.','Ya no hay hierba pegajosa en este rincón.','La hierba pegajosa se agarra con ganchitos.'],
 'gard.goo.me':['¡Ey, la hierba pegajosa se me pega!','¡Ay no, ahora tengo hierba pegajosa encima!','¡Me atrapó la hierba pegajosa!'],
 'gard.goo.off':['Listo, quemé la hierba pegajosa.','Mucho mejor. Ya no tengo nada pegado.','¡Me hizo cosquillas!'],
 'gard.bin':['Desenrolla la correhuela, vuelta tras vuelta.','La correhuela trepa por todo lo que encuentra.','Da vueltas al tallo para soltar la correhuela.'],
@@ -2184,8 +2184,8 @@ const CABGL={
 'gard.cre':['¡La cardamina dispara semillas por todos lados!','La cardamina lanza semillas cuando la tocas.','¿Viste volar las semillas?','¡Esa cardamina nos disparó sus semillas!','¡Pop, pop, pop! Eran las semillas.','Las semillas de cardamina saltan muy lejos.'],
 'gard.cre.up':['Mira, algunas semillas ya están creciendo.','Está saliendo cardamina nueva.','¡Qué rápido crecieron esas semillas!'],
 /* what the garden does */
-'gard.open':['¡Mira, esa planta se vuelve a parar!','Esa planta tiene luz otra vez.','Esa planta se ve mucho mejor ahora.','¿Ves cómo se estira esa planta?','Esa planta estuvo ahí abajo todo el tiempo.','Ahora esa planta siente el sol.'],
-'gard.few':['Ya quedan muy pocas malezas.','Ya casi terminamos este cantero.','Solo unas malezas más.','Este cantero está casi limpio.'],
+'gard.open':['¡Mira, esa planta se vuelve a levantar!','Esa planta tiene luz otra vez.','Esa planta se ve mucho mejor ahora.','¿Ves cómo se estira esa planta?','Esa planta estuvo ahí abajo todo el tiempo.','Ahora esa planta siente el sol.'],
+'gard.few':['Ya quedan muy pocas malezas.','Ya casi terminamos este rincón.','Solo unas malezas más.','Este rincón está casi limpio.'],
 'gard.worm':['¡Una lombriz! Eso es que la tierra es buena.','¡Hola, lombriz! Solo estamos limpiando.','Mira, salió una lombriz.','Las lombrices mantienen la tierra suelta.','Esa lombriz vive aquí.'],
 'gard.robin':['¡Un petirrojo! Vienen cuando alguien cava.','Mira, un petirrojo nos observa.','El petirrojo busca lombrices.','¡Hay un petirrojo en nuestro jardín!'],
 'gard.frog':['¡Hay una rana en nuestro estanque!','¡Una rana! Estaba escondida en el estanque.','Mira, aquí vive una rana.'],
@@ -2197,21 +2197,21 @@ const CABGL={
 'gard.burn.thi':['¡Los cardos crepitan al arder!','Ese cardo pinchaba, pero estaba rico.','Ese cardo me hizo cosquillas.'],
 'gard.fire':['La carretilla está vacía otra vez.','Fue un lindo fueguito.','Ya se quemaron todas las malezas.','La ceniza es buena para la tierra.','Qué fuego tan lindo y calentito.'],
 /* she does one herself */
-'gard.help':['Esta la saco yo.','Déjame hacer esta.','Yo también sé sacar malezas.','¡Me toca! Esta la jalo yo.','Te ayudo con esta.'],
+'gard.help':['Esta la saco yo.','Déjame hacer esta.','Yo también sé sacar malezas.','¡Me toca! Esta la saco yo.','Te ayudo con esta.'],
 'gard.help.done':['¡Saqué una!','¿Ves? Yo también saco malezas.','La saqué, con raíz y todo.','Esa la saqué yo solita.'],
 /* tools */
-'gard.rake':['El rastrillo deja líneas lindas en la tierra.','Puedes rastrillar donde quieras.','Me encanta un cantero recién rastrillado.'],
-'gard.raked':['Todo el cantero está rastrillado. Se ve precioso.','Mira qué líneas tan lindas y prolijas.'],
+'gard.rake':['El rastrillo deja líneas lindas en la tierra.','Puedes rastrillar donde quieras.','Me encanta la tierra recién rastrillada.'],
+'gard.raked':['Toda la tierra está rastrillada. Se ve preciosa.','Mira qué líneas tan lindas y rectas.'],
 'gard.can':['A las plantas les vendría bien un poco de agua.','Puedes regar todo, menos a mí.','Pon la regadera sobre una planta.'],
 'gard.watered':['Esa planta necesitaba agua.','Mira las gotas en las hojas.','Ahora las hojas brillan.','El agua les hace bien a las raíces.'],
-'gard.tools':['Puedes rastrillar el cantero o regarlo.','Ahora podríamos rastrillar la tierra.','El rastrillo y la regadera están aquí abajo.'],
+'gard.tools':['Puedes rastrillar la tierra o regarla.','Ahora podríamos rastrillar la tierra.','El rastrillo y la regadera están aquí abajo.'],
 /* clean */
-'gard.clean.straw':['El cantero de fresas está limpio. ¡Bien hecho!','¡Mira cuántas fresas!','Ahora las fresas tienen todo el sol.','¡Liberamos todas las fresas!'],
-'gard.clean.veg':['¡El cantero de verduras está limpio!','Mira qué ordenadas están las verduras.','Ahora las verduras tienen lugar para crecer.','¡Mira esa calabaza grande y naranja!'],
-'gard.clean.flow':['¡Mira cuántas flores!','El cantero de flores está limpio. ¡Qué lindo!','Ahora se ven todas las flores.','Las flores tienen lugar otra vez.'],
+'gard.clean.straw':['El rincón de las fresas está limpio. ¡Bien hecho!','¡Mira cuántas fresas!','Ahora las fresas tienen todo el sol.','¡Liberamos todas las fresas!'],
+'gard.clean.veg':['¡El rincón de las verduras está limpio!','Mira qué ordenadas están las verduras.','Ahora las verduras tienen lugar para crecer.','¡Mira esa calabaza grande y naranja!'],
+'gard.clean.flow':['¡Mira cuántas flores!','El rincón de las flores está limpio. ¡Qué lindo!','Ahora se ven todas las flores.','Las flores tienen lugar otra vez.'],
 'gard.clean.pond':['El estanque se ve muy tranquilo ahora.','El estanque está limpio. A la rana le gusta.','Qué lindo estanque tenemos.','Podría pasar horas junto a este estanque.'],
-'gard.clean.all':['Todos los canteros están limpios. ¡Mira nuestro jardín!','Hicimos todo el jardín juntos.','Ese era el último cantero. Nuestro jardín está hermoso.'],
-'gard.before':['Así de salvaje estaba antes.','Cuesta creer que estaba tan salvaje.','Todo eso lo limpiamos juntos.','¡Qué diferencia! Ahora se ve muy bien.'],
+'gard.clean.all':['Todos los rincones están limpios. ¡Mira nuestro jardín!','Hicimos todo el jardín tú y yo.','Ese era el último rincón. Nuestro jardín está hermoso.'],
+'gard.before':['Así de salvaje estaba antes.','Cuesta creer que estaba tan salvaje.','Todo eso lo limpiamos tú y yo.','¡Qué diferencia! Ahora se ve muy bien.'],
 /* a real plant by mistake */
 'gard.oops.near':['Cuidado, esa no es maleza.','Espera, esa planta se queda.','Esa no es maleza. Puedes soltarla.'],
 'gard.oops':['¡Oh, esa no era maleza!','Ups, esa planta tenía que quedarse.','Es una planta de verdad. Podemos volver a ponerla.'],
@@ -2223,7 +2223,7 @@ const CABGL={
 'gard.lost.marble':['¡Una canica! Alguien la perdió aquí.','¡Mira, había una canica en la tierra!'],
 'gard.lost.boat':['¡Un barquito de juguete! Su lugar es el estanque.','¡Un barquito! Pongámoslo en el estanque.'],
 /* a tap on a plant that may stay */
-'gard.plant.low':['Esa no es maleza. Necesita más luz.','Esa planta está atrapada bajo las malezas.','Primero saca las malezas de alrededor.','Esa planta se volverá a parar.'],
+'gard.plant.low':['Esa no es maleza. Necesita más luz.','Esa planta está atrapada bajo las malezas.','Primero saca las malezas de alrededor.','Esa planta se volverá a levantar.'],
 'gard.plant.straw':['Las fresas se quedan.','Qué dulce huelen las fresas.','Esas fresas están casi maduras.'],
 'gard.plant.let':['Esa es una lechuga. Se queda.','La lechuga se ve bien crujiente.','A los caracoles también les encanta la lechuga.'],
 'gard.plant.car':['Hay una zanahoria debajo de esas hojas.','Las zanahorias siguen creciendo.','Las zanahorias crecen mejor con espacio.'],
@@ -2595,7 +2595,7 @@ function planDraw(dt){g.setTransform(D,0,0,D,0,0);if(PG.c)g.drawImage(PG.c,0,0,W
  if(tod==='night'||tod==='dusk'){const e=EM();halo(g,e.x,e.y,W*.32,'255,150,60',tod==='night'?.34:.16)}}
 
 /* ================= buttons, names, the line for screen readers ================= */
-function ui(){if(!bt)return;const L=[];if(view==='bed'&&ps&&!BF){if(OOPS)L.push(['Volver a ponerlo','main',putBack]);else if(!left(ps)){const n=next();if(n)L.push(['Siguiente cantero','main',()=>go(n)]);if(NEWC)L.push(['Ver cómo estaba','quiet',before]);else L.push(['Dejar crecer malezas de nuevo','quiet',wildAgain])}}
+function ui(){if(!bt)return;const L=[];if(view==='bed'&&ps&&!BF){if(OOPS)L.push(['Volver a ponerlo','main',putBack]);else if(!left(ps)){const n=next();if(n)L.push(['Siguiente rincón','main',()=>go(n)]);if(NEWC)L.push(['Ver cómo estaba','quiet',before]);else L.push(['Dejar crecer malezas de nuevo','quiet',wildAgain])}}
  const k=view+L.map(b=>b[0]).join();if(ui.k===k)return;ui.k=k;bt.textContent='';for(const[t,c,f]of L){const b=document.createElement('button');b.type='button';b.className='cab-b'+(c?' '+c:'');b.textContent=t;b.onclick=()=>{b.blur();f();if(kbd&&cv)cv.focus({preventScroll:true})};bt.appendChild(b)}bt.hidden=!L.length;all.hidden=view!=='bed'}
 let tagK='';function name(t,x,y){const k=t||'';if(k!==tagK){tagK=k;if(k)tag.textContent=t;tag.classList.toggle('on',!!k)}if(k){const w=tag.offsetWidth||90;tag.style.transform=`translate(${Math.round(cl(x-w/2,8,W-w-8))}px,${Math.round(cl(y,56,Hh-40))}px)`}}
 const nameOf=o=>!o?'':o.t==='w'||o.t==='l'?NM[o.k]:o.t==='p'?NM[o.b]:NM[o]||'';
@@ -2604,7 +2604,7 @@ function nameT(){const h=ME;if(BF||view==='plan'&&!(hov||sel)){name('');return}i
  if(h.on&&h.w&&h.t>.12&&h.mode!=='duck'){const p=at(h.w),k=p[2];name(nameOf(h.w),h.mode==='pull'||h.mode==='plant'?p[0]:h.x,(h.mode==='run'?Math.min(p[1],h.y):h.mode==='wind'?p[1]-k*2.1:h.mode==='mat'?Math.min(p[1],h.y)-k*.3:p[1]-k*1.1)-(h.mode==='run'?64:46));return}
  if(h.on&&h.it&&h.mode==='held'&&h.ht<1.6){const n={leaf:'dan',rt:'dan',plant:h.it.b}[h.it.k]||h.it.k;name(NM[n]||'',h.hx,h.hy-h.k*1.1-44);return}
  const s=sel||hov;if(s&&!h.on){if(typeof s==='string'){const b=G[s];name(NM[s],b[0],b[1]-b[2]*(s==='rake'?2.7:1.7)-34);return}const p=at(s);if(!s.gone){name(nameOf(s),p[0],p[1]-p[2]*(s.b==='sun'||s.b==='tom'||s.k==='bin'?2.4:1.15)-34);return}}name('')}
-const lab=()=>{if(!cv)return;const n=ps?left(ps):0;cv.setAttribute('aria-label',view==='plan'?'Todo el jardín, cuatro canteros. Izquierda y derecha para elegir uno, Enter para abrirlo.':`${NM['p'+(ps?ps.id:'straw')]}. ${n?'Malezas que quedan: '+(n)+'. Flechas para elegir una, Enter para sacarla.':'No quedan malezas.'}`)};
+const lab=()=>{if(!cv)return;const n=ps?left(ps):0;cv.setAttribute('aria-label',view==='plan'?'Todo el jardín, cuatro rincones. Izquierda y derecha para elegir uno, Enter para abrirlo.':`${NM['p'+(ps?ps.id:'straw')]}. ${n?'Malezas que quedan: '+(n)+'. Flechas para elegir una, Enter para sacarla.':'No quedan malezas.'}`)};
 
 /* ================= hand and keys ================= */
 let pid=null;const pos=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -2685,7 +2685,7 @@ function bed(dt){g.setTransform(D,0,0,D,0,0);if(!SO){return}g.drawImage(SO,0,0,W
  if(PULLS&&!st().tip)setS({tip:1})}
 
 /* ---------- what the room uses ---------- */
-function build(){el=document.createElement('div');el.className='gd';el.innerHTML='<canvas class="gd-cv" tabindex="0" role="application" aria-label="Jardín"></canvas><p class="cab-tag gd-nm" aria-hidden="true"></p><button type="button" class="cab-b quiet gd-all">Todos los canteros</button><div class="gd-ft"><div class="gd-bt" hidden></div></div><p class="gd-lv" aria-live="polite"></p>';
+function build(){el=document.createElement('div');el.className='gd';el.innerHTML='<canvas class="gd-cv" tabindex="0" role="application" aria-label="Jardín"></canvas><p class="cab-tag gd-nm" aria-hidden="true"></p><button type="button" class="cab-b quiet gd-all">Todos los rincones</button><div class="gd-ft"><div class="gd-bt" hidden></div></div><p class="gd-lv" aria-live="polite"></p>';
  cv=el.querySelector('.gd-cv');/* what you hold and what flies lies over Ember. She is drawn above the whole room (z 76), so this picture stands beside her in the page */up=document.createElement('canvas');up.className='gd-up';up.setAttribute('aria-hidden','true');g=cv.getContext('2d');q=up.getContext('2d');ft=el.querySelector('.gd-ft');bt=el.querySelector('.gd-bt');all=el.querySelector('.gd-all');tag=el.querySelector('.gd-nm');lv=el.querySelector('.gd-lv');all.onclick=()=>{all.blur();plan();if(kbd)cv.focus({preventScroll:true})};
  cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onMove);cv.addEventListener('pointerup',onUp);cv.addEventListener('pointercancel',onUp);cv.addEventListener('pointerleave',()=>{if(pid==null)hov=null});cv.addEventListener('keydown',onKey);cv.addEventListener('blur',()=>{sel=null});cv.addEventListener('contextmenu',e=>e.preventDefault());addEventListener('resize',()=>{if(open_)size_()})}
 function size_(){if(!el||!el.isConnected)return;const r=el.getBoundingClientRect(),k0=G&&G.k;W=r.width||innerWidth;Hh=r.height||innerHeight;D=Math.min(W*Hh>700000?1.5:2,devicePixelRatio||1);for(const c of[cv,up]){c.width=Math.round(W*D);c.height=Math.round(Hh*D)}el.classList.toggle('gd-low',Hh<480);el.classList.toggle('gd-wide',W/Hh>=.9&&Hh>=480);geo();WT=null;if(k0&&k0!==G.k)drop();if(ME.on)letGo(ME);if(EH.on)letGo(EH);HELP=null;for(const n in TP){TP[n].x=G[n][0];TP[n].y=G[n][1];TP[n].on=0}TOOL='';

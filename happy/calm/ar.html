@@ -519,7 +519,7 @@ function release(){
  blooms.filter(b=>!b.on).sort((a,b)=>Math.abs(a.wx-ISL)-Math.abs(b.wx-ISL)).forEach((b,i)=>after(.7+i*.28,()=>{b.on=true;addRipple(b.wx,b.y,.6);bell(note(5+i,5),.05,3,clamp((b.wx-ISL)*3,-.8,.8))}));
  after(1.2,()=>say(L1.r1,2600));after(2.2,()=>visit(0));rareStart('meteors');
  after(4.4,()=>say(L1.r2,3600));
- after(9,()=>{if(LG.round>=2){others();return}say('هل من شيء آخر في بالك؟',3600);after(2.2,()=>choose(['نعم، شيء آخر','لا، أشعر بخفة'],a=>{if(!/^(no|não|nein|नहीं|لا)/.test(a)){LG.round++;S.sub='ask';say('ماذا أيضًا؟',1e6);after(1.4,()=>feelings())}else others()},'row'))});
+ after(9,()=>{if(LG.round>=2){others();return}say('شيء آخر في بالك؟',3600);after(2.2,()=>choose(['نعم، شيء آخر','لا، أشعر بخفة'],a=>{if(!/^(no|não|nein|नहीं|لا)/.test(a)){LG.round++;S.sub='ask';say('ماذا أيضًا؟',1e6);after(1.4,()=>feelings())}else others()},'row'))});
 }
 function others(){
  S.sub='done';
@@ -1099,7 +1099,7 @@ const LINES={
  ot:['آخرون يشعرون بهذا أيضًا. لست وحدك.','كثيرون جدًا يشعرون بهذا. لست وحدك.','هذا لا يحدث لك وحدك. إطلاقًا.'],
  c1:['لا بأس.','سيمرّ هذا.','أنت بخير.'],
  c2:['ستتحسن الأمور.','يتضح شيئًا فشيئًا.','خطوة صغيرة واحدة تكفي.'],
- s1:['قليل من اللطف لنفسك.','لنفسك اليوم معاملة صديق عزيز.','فعلت شيئًا لطيفًا لنفسك.'],
+ s1:['قليل من اللطف لنفسك.','تستحق نفسك اليوم معاملة صديق عزيز.','فعلت شيئًا لطيفًا لنفسك.'],
  s2:['الشمس تعود دائمًا.','اللحظات الصعبة تمرّ.','يوم جديد. أخف قليلًا.']};
 const L1={};for(const k in LINES)L1[k]=pick(LINES[k]);
 

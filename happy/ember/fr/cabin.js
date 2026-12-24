@@ -7,10 +7,10 @@
    CABSL  what happened -> [the fact, shown at the bottom, the note in the recipe book]. "thin.choc" goes before "thin".
    CABCL  Ember's lines. cook.oh.* = the moment it happens. cook.eh.* = when she tastes it. */
 const CABDN={
-choc:{'':'Chocolat chaud',over:'Chocolat chaud en fuite',burnt:'Chocolat chaud fumé',salty:'Chocolat de mer salée',cinny:'Chocolat tempête de cannelle',cloud:'Nuage de guimauve',creamy:'Crème avec un peu de chocolat',zesty:'Chocolat verger d’oranges',minty:'Chocolat chaud au dentifrice',thin:'Chocolat chaud très lacté',thick:'Crème au chocolat bien épaisse',lump:'Lait chaud aux morceaux de chocolat',cold:'Lait froid au chocolat',nochoc:'Lait chaud',nochocc:'Lait chaud à la cannelle',nomilk:'Chocolat fondu',storm:'Tempête de chocolat en cuisine'},
-chai:{'':'Masala chai',over:'Chai en fuite',burnt:'Chai fumé',bitter:'Chai très amer',weak:'Chai très timide',peppery:'Chai poivré qui fait éternuer',sweet:'Chai au miel très sucré',cinny:'Chai tempête de cannelle',rosy:'Chai roseraie',minty:'Chai au dentifrice',milky:'Chai très lacté',thin:'Chai très aqueux',thick:'Tout petit chai costaud',cold:'Chai glacé sans glaçons',notea:'Lait chaud épicé',noteam:'Eau au gingembre',nomilk:'Thé noir épicé',nospice:'Thé au lait',nowater:'Chai cuit dans le lait',storm:'Tempête de chai en cuisine'},
+choc:{'':'Chocolat chaud',over:'Chocolat chaud en fuite',burnt:'Chocolat chaud fumé',salty:'Chocolat à l’eau de mer',cinny:'Chocolat tempête de cannelle',cloud:'Nuage de chamallows',creamy:'Crème avec un peu de chocolat',zesty:'Chocolat tout à l’orange',minty:'Chocolat chaud au dentifrice',thin:'Chocolat chaud très lacté',thick:'Crème au chocolat bien épaisse',lump:'Lait chaud aux morceaux de chocolat',cold:'Lait froid au chocolat',nochoc:'Lait chaud',nochocc:'Lait chaud à la cannelle',nomilk:'Chocolat fondu',storm:'Tempête de chocolat en cuisine'},
+chai:{'':'Masala chai',over:'Chai en fuite',burnt:'Chai fumé',bitter:'Chai très amer',weak:'Chai très timide',peppery:'Chai poivré qui fait éternuer',sweet:'Chai au miel très sucré',cinny:'Chai tempête de cannelle',rosy:'Chai bouquet de roses',minty:'Chai au dentifrice',milky:'Chai très lacté',thin:'Chai à la flotte',thick:'Tout petit chai costaud',cold:'Chai glacé sans glaçons',notea:'Lait chaud épicé',noteam:'Eau au gingembre',nomilk:'Thé noir épicé',nospice:'Thé au lait',nowater:'Chai cuit dans le lait',storm:'Tempête de chai en cuisine'},
 tom:{'':'Soupe à la tomate',onion:'Soupe à la tomate à l’oignon brûlé',burnt:'Soupe à la tomate fumée',oily:'Soupe à la tomate glissante',spicy:'Soupe à la tomate du dragon',creamy:'Crème avec un peu de tomate',cheesy:'Fromage avec un peu de soupe',bready:'Soupe au pain',raw:'Soupe à la tomate croquante',whole:'Soupe à la tomate et oignon entier',cold:'Gaspacho accidentel',notom:'Oignon frit',noonion:'Soupe à la tomate toute simple',storm:'Tempête rouge en cuisine'},
-nood:{'':'Soupe de nouilles à l’œuf',burnt:'Soupe de nouilles fumée',mush:'Soupe de nouilles très molles',raw:'Soupe de nouilles croquantes',thin:'Nouilles dans un lac',thick:'Nouilles sans la soupe',nobroth:'Nouilles grillées',nonood:'Soupe aux filaments d’œuf',nonoode:'Bouillon clair et vert',noegg:'Soupe de nouilles toute simple',cloudy:'Soupe de nouilles à l’œuf, brumeuse',cake:'Soupe de nouilles et galette d’œuf',poached:'Soupe de nouilles à l’œuf poché',boiled:'Soupe de nouilles à l’œuf dur',shell:'Soupe de nouilles aux éclats de coquille',spicy:'Nouilles du dragon',soyy:'Nouilles de mer salée',corny:'Soupe champ de maïs',seedy:'Soupe plage de sésame',whole:'Soupe de nouilles et oignon vert entier',cold:'Soupe de nouilles froide',storm:'Tempête de nouilles en cuisine'},
+nood:{'':'Soupe de nouilles à l’œuf',burnt:'Soupe de nouilles fumée',mush:'Soupe de nouilles très molles',raw:'Soupe de nouilles croquantes',thin:'Nouilles dans un lac',thick:'Nouilles sans la soupe',nobroth:'Nouilles grillées',nonood:'Soupe aux filaments d’œuf',nonoode:'Bouillon clair et vert',noegg:'Soupe de nouilles toute simple',cloudy:'Soupe de nouilles à l’œuf, brumeuse',cake:'Soupe de nouilles et galette d’œuf',poached:'Soupe de nouilles à l’œuf poché',boiled:'Soupe de nouilles à l’œuf dur',shell:'Soupe de nouilles aux éclats de coquille',spicy:'Nouilles du dragon',soyy:'Nouilles à l’eau de mer',corny:'Champ de maïs en soupe',seedy:'Plage de sésame en soupe',whole:'Soupe de nouilles et oignon vert entier',cold:'Soupe de nouilles froide',storm:'Tempête de nouilles en cuisine'},
 lent:{'':'Soupe de lentilles et carottes',burnt:'Soupe de lentilles fumée',raw:'Soupe de lentilles croquante',thin:'Soupe de lentilles très claire',thick:'Purée de lentilles',dusty:'Soupe de lentilles poussiéreuse',sour:'Soupe de lentilles très acide',spicy:'Lentilles du dragon',yogy:'Yaourt avec un peu de soupe',leafy:'Soupe du jardin vert',minty:'Lentilles au dentifrice',whole:'Soupe de lentilles et carotte entière',cold:'Eau froide aux lentilles',nolent:'Soupe de carottes',nolentc:'Eau orange tiède',nocarrot:'Soupe de lentilles toute simple',nowater:'Lentilles grillées',storm:'Tempête de lentilles en cuisine'}};
 
 const CABSL={
@@ -25,7 +25,7 @@ sweet:['Ça fait beaucoup de miel.','La prochaine fois : un peu moins de miel.'
 rosy:['Ça fait beaucoup de pétales.','La prochaine fois : quelques pétales suffisent.'],
 minty:['Ça fait beaucoup de menthe.','La prochaine fois : quelques feuilles suffisent.'],
 zesty:['Ça fait beaucoup de zeste d’orange.','La prochaine fois : un peu moins de zeste d’orange.'],
-cloud:['Ça fait beaucoup de guimauves.','La prochaine fois : moins de guimauves. Ou autant.'],
+cloud:['Ça fait beaucoup de chamallows.','La prochaine fois : moins de chamallows. Ou autant.'],
 creamy:['Ça fait beaucoup de crème.','La prochaine fois : un peu moins de crème.'],
 cheesy:['Ça fait beaucoup de fromage.','La prochaine fois : un peu moins de fromage. Ou autant.'],
 bready:['Ça fait beaucoup de pain.','La prochaine fois : moins de croûtons.'],
@@ -99,7 +99,7 @@ const CABCL={
 'cook.oh.sour':['Hiiii ! Tout mon visage s’est plié !','Que c’est acide ! Je me suis retournée !','Ce citron était fâché.','Mes yeux restent fermés. Un instant.'],
 'cook.oh.oily':['Ouiii ! C’est une patinoire, là-dedans.','L’oignon nage, maintenant.','Ça glisse. Ça glisse beaucoup.'],
 'cook.oh.milky':['C’est devenu très pâle.','Du lait, avec un souvenir de thé.','La vache serait fière.'],
-'cook.oh.thin':['Ce n’est pas une casserole. C’est un lac.','Rame, rame, rame sur l’eau.','Il y a quelqu’un qui nage, là-dedans ?','Très mouillé. Même pour une soupe.'],
+'cook.oh.thin':['Ce n’est pas une casserole. C’est un lac.','Il était un petit navire...','Il y a quelqu’un qui nage, là-dedans ?','Très mouillé. Même pour une soupe.'],
 'cook.oh.spill':['Par-dessus bord ! Tsss !','Plic, ploc. Sur ma tête !','La casserole est pleine. Très pleine.','Hé ! Celui-⁠là m’est tombé dessus !'],
 'cook.oh.boiled':['Plonk ! Avec son manteau !','Il prend son bain, coquille comprise.','Cet œuf ne voulait pas sortir.','Plonk. J’aime bien ce bruit.'],
 'cook.oh.poached':['Il est entré comme un petit soleil !','Oh ! Il est resté entier. Regarde !','Un œil jaune me regarde.'],
@@ -113,9 +113,9 @@ const CABCL={
 /* when she tastes it */
 'cook.eh.over':['Mmm. Ce qui reste est bon.','Délicieux ! Il y en a juste moins.','Il s’est sauvé, mais il est délicieux.'],
 'cook.eh.burnt':['Fumé. Comme moi. J’aime.','Mmm. Feu de camp.','Ça a un goût d’aventure.','Un peu brûlé. Beaucoup de caractère.'],
-'cook.eh.onion':['Croustillant, noir, courageux.','Oignon fumé. Audacieux, chef.','Ça croustille d’une façon ténébreuse.'],
+'cook.eh.onion':['Croustillant, noir, courageux.','Oignon fumé. Audacieux, chef.','Ça croustille côté obscur.'],
 'cook.eh.salty':['Pouah ! Bonjour, la mer !','Ma bouche est une plage, maintenant.','Salé ! Même mes larmes le sont moins.'],
-'cook.eh.soyy':['Ouh là. Nouilles salées, larguez tout.','Il me faut de l’eau. Non ! Pas d’eau.','Pouah ! C’est profond et sombre.'],
+'cook.eh.soyy':['Ouh là. Nouilles salées à l’horizon !','Il me faut de l’eau. Non ! Pas d’eau.','Pouah ! C’est profond et sombre.'],
 'cook.eh.cinny':['Kof ! C’est poussiéreux ici.','Ça a le goût de tout un mois de décembre.','Je crois que j’ai mangé un arbre.'],
 'cook.eh.peppery':['Mmm, c’est bon... ATCHOUM !','Ça mord ! Et ça répond !','Ça chatouille. Beaucoup.'],
 'cook.eh.sweet':['Mes dents ! J’ai des dents ?','Si sucré que j’en fredonne.','Mmm. C’est un dessert.'],
@@ -158,7 +158,7 @@ const CABCL={
 /* it was rescued */
 'cook.saved':['Sauvé ! Bien joué, chef.','Oh, ça a bien aidé.','Tu as tout arrangé ! Comment ?','Ouf. C’est de nouveau équilibré.'],
 /* everything as it should be */
-'cook.right':['Oh ! Pile bien. Exactement bien.','Parfait ! Ne touche plus à rien.','C’est ça ! C’est exactement ça !','Chef ! C’est pile comme il faut !','Je n’ai pas de blague. C’est parfait.','Waouh. Tu sais vraiment cuisiner.','En plein dans le mille. Ma pointe danse.'],
+'cook.right':['Oh ! Pile comme il faut. Exactement.','Parfait ! Ne touche plus à rien.','C’est ça ! C’est exactement ça !','Chef ! C’est pile comme il faut !','Je n’ai pas de blague. C’est parfait.','Waouh. Tu sais vraiment cuisiner.','En plein dans le mille. Ma pointe danse.'],
 /* it needs a stir */
 'cook.stick':['Psst. Ça attache au fond.','Quelque chose s’accroche. On remue ?','Je sens que ça accroche.','Vite, un coup de cuillère ! Ça attrape.'],
 'cook.stick.off':['Ça s’est décollé. Bien remué.','Ouf. Ça a lâché.','Ça l’a sauvé.'],
@@ -190,7 +190,7 @@ const RC={
 choc:{n:'Chocolat chaud',t:'15 min',pot:'pan',cup:1,tex:'choc',
  pr:['choc'],pl:[['fill','milk'],['heat',{s:60,f:25,soft:1}],['add',['choc']],['stir',{n:3}],['add',['cinn']]],
  ex:['marsh','orange','salt','cream'],
- q:[['melt','Tu l’aimes comment, la guimauve ?',['Molle et fondue','Encore ferme','Les deux, l’une après l’autre'],a=>a[0]==='S'&&a[1]==='o'?'Molle et fondue, c’est ça ?':a[0]==='S'?'Encore ferme, c’est ça ?':'Alors deux guimauves.'],['snow','Qu’est-⁠ce qui est mieux, derrière la fenêtre ?',['La pluie','La neige','Le soleil']],['film','Qu’est-⁠ce qui va avec un chocolat chaud ?',['Un film','Un livre','Une couverture','Rien du tout']]],
+ q:[['melt','Tu l’aimes comment, ton chamallow ?',['Molle et fondue','Encore ferme','Les deux, l’une après l’autre'],a=>a[0]==='S'&&a[1]==='o'?'Molle et fondue, c’est ça ?':a[0]==='S'?'Encore ferme, c’est ça ?':'Alors deux chamallows.'],['snow','Qu’est-⁠ce qui est mieux, derrière la fenêtre ?',['La pluie','La neige','Le soleil']],['film','Qu’est-⁠ce qui va avec un chocolat chaud ?',['Un film','Un livre','Une couverture','Rien du tout']]],
  real:{f:'4 petites tasses',t:'Environ 15 minutes',need:['700 ml de lait','85 g de chocolat noir, haché',['25 g de cacao en poudre','Le cacao pur, sans sucre.'],'50 g de sucre','1 c. à café de vanille',['Une pincée de cannelle','Une épice douce et brune, en poudre.']],al:['Lait'],no:'Le chocolat noir contient souvent du lait et du soja, parfois des fruits à coque. Regarde l’emballage. Ça marche aussi avec une boisson à l’avoine.',
   st:['Mets le lait, le cacao et le sucre dans une casserole. Fouette jusqu’à ce qu’il n’y ait plus de grumeaux.','Fais chauffer à feu moyen 3 à 4 minutes. Ça doit fumer, pas bouillir.','Baisse le feu. Ajoute le chocolat et fouette jusqu’à ce que ce soit lisse.','Ajoute la vanille et la cannelle en remuant.','Verse dans des tasses. C’est très chaud, alors attends une minute.']}},
 chai:{n:'Masala chai',t:'10 min',pot:'pan',cup:1,tex:'chai',
@@ -202,7 +202,7 @@ chai:{n:'Masala chai',t:'10 min',pot:'pan',cup:1,tex:'chai',
 tom:{n:'Soupe à la tomate',t:'10 min',pot:'pot',tex:'tomd',
  pr:['onion','basil'],pl:[['fill','oil'],['add',['onion']],['stir',{n:1.5,sizz:1}],['add',['tom']],['heat',{s:60,f:20,blop:1}],['stir',{n:3}],['add',['basil']]],
  ex:['cream','chilli','crou','cheese'],
- q:[['bread','Qu’est-⁠ce qui va avec la soupe à la tomate ?',['Du pain','Un croque au fromage','Juste une cuillère'],a=>a==='Just a spoon'?'Juste une cuillère pour toi. Je m’en souviens.':a==='Bread'?'Du pain irait bien avec ça. C’est toi qui l’as dit.':'Un croque au fromage irait bien avec ça. C’est toi qui l’as dit.'],['home','Quel plat a le goût de la maison ?',['Soupe','Riz','Pâtes','Quelque chose de sucré']],['rain','Tu fais quoi quand il pleut ?',['Je reste au chaud','Je sors quand même','Je l’écoute']]],
+ q:[['bread','Qu’est-⁠ce qui va avec la soupe à la tomate ?',['Du pain','Un croque-monsieur','Juste une cuillère'],a=>a==='Just a spoon'?'Juste une cuillère pour toi. Je m’en souviens.':a==='Bread'?'Du pain irait bien avec ça. C’est toi qui l’as dit.':'Un croque-monsieur irait bien avec ça. C’est toi qui l’as dit.'],['home','Quel plat te rappelle la maison ?',['Soupe','Riz','Pâtes','Quelque chose de sucré']],['rain','Tu fais quoi quand il pleut ?',['Je reste au chaud','Je sors quand même','Je l’écoute']]],
  real:{f:'2 personnes',t:'Environ 10 minutes',need:['1 petit oignon','1 boîte de tomates concassées (400 g)','1 c. à café d’huile','Une pincée d’herbes séchées','Une poignée de basilic frais','Poivre noir et sel'],al:[],no:'Le pain contient du blé. La crème et le fromage contiennent du lait.',
   st:['Hache l’oignon finement.','Fais chauffer l’huile dans une casserole. Fais fondre l’oignon à feu doux.','Ajoute les tomates. Remue à feu doux pendant 5 minutes.','Ajoute le poivre, le sel, les herbes séchées et la moitié du basilic.','Verse dans des bols et parsème du reste de basilic.']}},
 nood:{n:'Soupe de nouilles à l’œuf',t:'20 min',pot:'pot',tex:'nood',
@@ -222,7 +222,7 @@ for(const id in RC)RC[id].st=[['prep',RC[id].pr],['cook'],['serve'],['sit'],['ke
 const ORD=['choc','chai','tom','nood','lent'];
 /* what you can put in: name on the button, sound, and what it does to the pot */
 const IN={choc:['Chocolat','choc'],spice:['Gingembre et cardamome','spice'],tea:['Thé','tea'],milk2:['Lait','chai'],onion:['Oignon','onion'],tom:['Tomates','tom'],basil:['Basilic',0],nood:['Nouilles','nood'],spring:['Oignon vert',0],lent:['Lentilles','lent0'],carrot:['Carottes',0],cumin:['Cumin','lent1'],egg:['Œuf','egg'],cinn:['Cannelle',0]};
-const EX={marsh:'Guimauve',orange:'Zeste d’orange',salt:'Pincée de sel',cream:'Crème',cinn:'Cannelle',honey:'Miel',pepper:'Poivre noir',rose:'Pétales de rose',chilli:'Piment',crou:'Croûtons',cheese:'Fromage',corn:'Maïs',sesame:'Sésame',soy:'Sauce soja',lemon:'Citron',yog:'Yaourt',cori:'Coriandre',mint:'Menthe'};
+const EX={marsh:'Chamallow',orange:'Zeste d’orange',salt:'Pincée de sel',cream:'Crème',cinn:'Cannelle',honey:'Miel',pepper:'Poivre noir',rose:'Pétales de rose',chilli:'Piment',crou:'Croûtons',cheese:'Fromage',corn:'Maïs',sesame:'Sésame',soy:'Sauce soja',lemon:'Citron',yog:'Yaourt',cori:'Coriandre',mint:'Menthe'};
 /* mint you picked in the meadow today lies on the table, in the place of one other extra */
 for(const[id,k]of[['choc','orange'],['chai','pepper'],['lent','cori']]){const a=RC[id].ex,b=['mint',...a.filter(x=>x!==k)];Object.defineProperty(RC[id],'ex',{get(){const f=H&&(H.get()||{}).flow;return f&&f.mint===ymd()?b:a}})}
 const TX={water:['#B9D3D4','#8FB6BA'],milk:['#FBF5E8','#EFE4CC'],choc:['#6E3C20','#47220F'],spice:['#D8C493','#BD9F60'],tea:['#9C5A24','#6E3911'],chai:['#C98F58','#A86B38'],oil:['#E9C95F','#CDA437'],onion:['#EFDDA0','#D9B968'],tom:['#DA4A2C','#B12F1A'],tomd:['#C93F1F','#972411'],broth:['#E2B65C','#C58F35'],nood:['#E3B962','#C99840'],egg:['#EBC86C','#CFA045'],lent0:['#CFA873','#AD7C42'],lent1:['#D59A4A','#B47227'],lent2:['#E0913A','#BD661B']};
@@ -729,7 +729,7 @@ rinse(){const c={view:'board',side:1,hint:'Rince les lentilles. Secoue-⁠les.'}
 /* everything lies on the table. Pick a thing up and put it on the board, in any order. What is cut can go under the knife again */
 prep(L){const MS=()=>L.includes('spice'),left=()=>L.filter(k=>!(S.d.pr||{})[k]&&!(S.d.no||[]).includes(k)),PUT={choc:'Pose le chocolat sur la planche.',spice:'Mets les épices dans le mortier.',onion:'Pose l’oignon sur la planche.',basil:'Pose le basilic sur la planche.',spring:'Pose l’oignon vert sur la planche.',egg:'Maintenant l’œuf. Prends-⁠le.',carrot:'Pose la carotte sur la planche.',lent:'Rince les lentilles. Prends-⁠les.'};
  const c={view:'board',side:MS()?1:0,need:()=>left().slice(0,1)};
- c.ui=()=>{const l=left(),go_=()=>{mark();SND.wood();next()};hint(l.length?PUT[l[0]]:'Tout est prêt.');btns(['Au fourneau',go_,l.length?'quiet':'main'])};
+ c.ui=()=>{const l=left(),go_=()=>{mark();SND.wood();next()};hint(l.length?PUT[l[0]]:'Tout est prêt.');btns(['Aux fourneaux',go_,l.length?'quiet':'main'])};
  c.down=()=>{};c.up=(x,y)=>{if(onBoard([x,y])&&left().length)doIt(left()[0])};c.key=()=>{if(left().length)doIt(left()[0])};
  /* the mortar waits for the spices */
  c.draw=()=>{boardFb();if(!MS()||S.d.on)return 0;const w=Math.min(U_()*.54,G.V*.92),m=pic('mortar'),b=MP('board','mortarIn')||[.5,.26,.40,.17];if(m){const x=G.cx,y=G.cy+w*.02;shadow(x,y+w*.36,w*.46,w*.12,.3);g.drawImage(m,x-w/2,y-w*m.height/m.width*b[1],w,w*m.height/m.width)}return 0};return c},
@@ -989,7 +989,7 @@ const CABFL={
 'flow.out.rain':['La pluie vient de s’arrêter.','Attention, les fleurs gouttent encore.','Tout sent le frais après la pluie.','Je reste au-dessus de l’herbe mouillée.'],
 'flow.out.bow':['Regarde en l’air ! Un arc-⁠en-ciel !','La pluie nous a laissé un arc-⁠en-ciel.','Un arc-⁠en-ciel rien que pour nous !'],
 'flow.back':['Voilà ton bouquet. Encore tout frais !','Je t’ai gardé ton bouquet.','Ton bouquet est toujours là.','On en cueille encore ?','J’ai tenu tes fleurs tout ce temps.'],
-'flow.days':['Chaque fleur qui brille est un jour ensemble.|Touches-⁠en une.'],
+'flow.days':['Une fleur qui brille = un jour ensemble.|Touches-⁠en une.'],
 'flow.tulip':['Les tulipes de notre vase ont grandi !','Tu as vu ? Les tulipes ont grandi pendant la nuit.'],
 'flow.gate':['Allons au jardin !','Viens, je te montre le jardin.','Le jardin est juste derrière ce portillon.'],
 /* you come to another part of the meadow */
@@ -1002,7 +1002,7 @@ const CABFL={
 'flow.at.herb':['Ça sent la lavande et la menthe ici.','C’est le coin qui sent le meilleur.'],
 'flow.at.soft':['C’est ici que poussent les fleurs les plus douces.','Des pivoines ! Elles ont tant de pétales.'],
 /* the pull: each flower has its own strength, 1 to 4 */
-'flow.tough':['Celle-⁠ci s’accroche bien.','Tire encore un peu !','Ça vient ! Continue de tirer.','Celle-⁠ci a de fortes racines.','Presque ! Elle a bougé un peu.','Cette fleur ne veut pas lâcher.'],
+'flow.tough':['Celle-⁠ci s’accroche bien.','Tire encore un peu !','Ça vient ! Continue de tirer.','Celle-⁠ci a de bonnes racines.','Presque ! Elle a bougé un peu.','Cette fleur ne veut pas lâcher.'],
 'flow.pull4':['Ça y est ! Elle était costaude.','Et la voilà !','Bien tiré !','Ouf, elle était vraiment coincée.','Tu as réussi ! Cette fleur s’accrochait bien.'],
 'flow.pull1':['Oh ! C’était facile.','Celle-⁠là est venue tout de suite.','Celle-⁠là n’attendait que ça.'],
 'flow.let':['Alors celle-⁠là peut rester.','D’accord, on la laisse là.','Cette fleur peut continuer à pousser.'],
@@ -1019,7 +1019,7 @@ const CABFL={
 'flow.lady':['Une coccinelle est venue avec !','Regarde, une coccinelle sur notre bouquet.','La coccinelle grimpe tout en haut.'],
 'flow.fly':['Chut, un papillon sur notre bouquet.','Un papillon ! On ne bouge plus.','Le papillon aime nos fleurs.','Regarde qui s’est posé sur nos fleurs.'],
 'flow.hop':['Une sauterelle ! Tu l’as vue ?','Quelque chose a sauté ! C’était une sauterelle.','Elle saute loin, cette sauterelle !'],
-'flow.snail':['L’escargot se cache dans sa coquille.','Pardon, l’escargot. On est gentils.','L’escargot ressortira bientôt.','Bonjour, l’escargot. Prends ton temps.'],
+'flow.snail':['L’escargot se cache dans sa coquille.','Pardon, l’escargot. On passe, c’est tout.','L’escargot ressortira bientôt.','Bonjour, l’escargot. Prends ton temps.'],
 'flow.gust':['Ouh là, quel vent !','Regarde comme l’herbe ondule dans le vent.','Le vent me fait vaciller.'],
 'flow.walk':['Cette prairie n’en finit pas.','J’aime me promener ici avec toi.','Allons voir ce qui pousse là-bas.','On peut marcher aussi loin que tu veux.'],
 'flow.clover':['Un trèfle à quatre feuilles ! Ça porte bonheur !','Tu as trouvé un trèfle à quatre feuilles !','Quatre feuilles ! C’est vraiment rare.'],
@@ -1523,14 +1523,14 @@ return{open,close,fade:()=>up&&up.classList.remove('on'),tick,back,resize:size_,
    Read every new line aloud: it must make sense to somebody who hears it once, without knowing the joke. The headings say when they are heard. Test: tests/jig-heard.js */
 const CABJL={
 /* the boxes are on the table */
-'jig.pick':['Quelle image on fait ?','C’est l’heure du puzzle ! Quelle boîte ?','Choisis une boîte. N’importe laquelle.','J’ai dépoussiéré les couvercles. Laquelle ?','Celles-⁠ci sont toutes joyeuses.','Laquelle te fait envie aujourd’hui ?','Je n’arrive pas à choisir.|À toi.','Je me suis assise sur celle-⁠ci. Elle est chaude.','Des boîtes ! J’adore leur bruit quand on les secoue.','Quelque chose avec des animaux ? Ou un paysage ?','L’une d’elles veut être choisie.','Je les aime toutes. À toi de choisir.'],
+'jig.pick':['Quelle image on fait ?','C’est l’heure du puzzle ! Quelle boîte ?','Choisis une boîte. N’importe laquelle.','J’ai dépoussiéré les couvercles. Laquelle ?','Celles-⁠ci sont toutes joyeuses.','Laquelle te fait envie aujourd’hui ?','Je n’arrive pas à choisir.|À toi.','Celle-⁠ci est chaude. J’étais dessus.','Des boîtes ! J’adore les secouer.','Des animaux ? Ou un paysage ?','L’une d’elles veut être choisie.','Je les aime toutes. À toi de choisir.'],
 'jig.jar':['Les tiennes. À toi de choisir.','Ton bocal ! Choisis-⁠en une.','Celles-⁠ci sont à toi. Rien ne presse.','Tes jours heureux, en pièces.','L’une d’elles. Ou aucune.'],
-'jig.boxes':['Tout est comme on l’a laissé.','Rien n’a bougé. J’ai vérifié.','À moitié fait, c’est bien aussi.','Elles peuvent attendre aussi longtemps que tu veux.'],
+'jig.boxes':['Tout est comme on l’a laissé.','Rien n’a bougé. J’ai vérifié.','À moitié fait, c’est bien aussi.','Elles t’attendent. Rien ne presse.'],
 'jig.size':['De grandes pièces ou des petites ?','Un court ou un long ?','On découpe combien de pièces ?','Peu ou beaucoup ? Les deux sont bien.','Les grandes pièces, c’est douillet aussi.','Je découpe. Dis-⁠moi la taille.','Petites pièces, plus de temps à table.','On découpe gros ou petit ?'],
-'jig.change':['Autre chose ? Bien sûr.','Une autre image ? Ou d’autres pièces ?','Choisis. Moi, tout me va.','On peut changer quand on veut.','On a le droit de changer. Toujours.','Tu préfères quoi à la place ?'],
+'jig.change':['Autre chose ? Bien sûr.','Changer l’image ? Ou les pièces ?','Choisis. Moi, tout me va.','On peut changer quand on veut.','On a le droit de changer. Toujours.','Tu préfères quoi à la place ?'],
 'jig.kept':['L’autre attend dans sa boîte.','J’ai rangé l’autre pour plus tard.','Le premier est à l’abri dans sa boîte.','Bon échange. L’autre peut attendre.'],
 /* the closed box, open, shaking */
-'jig.start':['Soulève le couvercle !','Vas-⁠y, ouvre.','Le meilleur moment : l’ouvrir.','Ôte le couvercle ! Ôte le couvercle !','Elle n’est scotchée qu’avec de l’espoir.','Tu soulèves, je jette un œil.','Ouh. Elle est lourde.','Ça sent le carton neuf.','Toc toc. Qui est là-dedans ?','J’ai entendu quelque chose bouger dedans.','Roulement de tambour. Le couvercle !'],
+'jig.start':['Soulève le couvercle !','Vas-⁠y, ouvre.','Le meilleur moment : l’ouvrir.','Enlève le couvercle ! Allez, enlève !','Elle ne tient que par l’espoir.','Tu soulèves, je jette un œil.','Ouh. Elle est lourde.','Ça sent le carton neuf.','Toc toc. Qui est là-dedans ?','J’ai entendu quelque chose bouger dedans.','Roulement de tambour. Le couvercle !'],
 'jig.open':['Regarde ce joli bazar !','Que d’amis tout biscornus !','Bonjour, les pièces !','Avant, c’était une image.','Secoue-⁠la un bon coup.','J’adore cette odeur.','Elles sont toutes là. Sans doute.','Quel joli tas !','Laquelle d’entre vous est un coin ?'],
 'jig.shake':['Secoue, secoue !','Quel beau cliquetis.','On dirait la pluie !','Elles aiment ça.','Encore ! Non, ça va. Encore !','Les pièces dansent.'],
 'jig.first':['Commence par un coin. Il se cale bien.','D’abord les coins. Ils se calent bien.'],
@@ -1542,7 +1542,7 @@ const CABJL={
 'jig.sort':['Je cherche celles qui ont un bord droit.','Les bords, par ici, s’il vous plaît.','D’abord les bords. Je m’en occupe.','Je suis douée pour les bords.','Je trie. Toi, commence.','Les bords droits, par ici !','Patrouille des bords ! Je ne fais que passer.','Je vais les aligner un peu.','Les droites devant !','Je m’occupe du tri.'],
 'jig.flip':['Je vais retourner celles-⁠ci.','Tout le monde à l’endroit !','Les timides, retournez-⁠vous.','Montrez-⁠moi vos frimousses.','Hop, on se retourne.'],
 /* it fits */
-'jig.fit':['Clic !','Oh, elle est bien, celle-⁠là.','Bien au chaud.','Elle n’attendait que ça.','Tu as trouvé son amie.','Mmm. Ce petit bruit.','Elles vont ensemble.','Regarde, elles se tiennent la main.','Bien vu !','Et voilà.','Comme si elle n’était jamais partie.','À la maison.','Celle-⁠là, je l’ai sentie jusqu’aux orteils.|Je n’ai pas d’orteils.','Impeccable !','Celle-⁠là se cachait de moi.','Mais oui ! Là !','Encore un petit bout d’image.','Moi, je l’aurais essayée à l’envers.','Joli.','Atterrissage en douceur.','L’image arrive.','Ha ! Je te tiens, petite pièce.','Tes mains sont douées pour ça.','C’est si satisfaisant.','La table aime ce bruit.','Cette pièce a l’air contente, maintenant.','Un ajustement parfait.','J’allais justement dire là.','Tu vois comme ça tient ?','Celle-⁠là a pris son temps.','Propre et net.','Elles se sont manqué. Ça se voit.','Et elle reste !','C’était elle !','Je l’ai entendue dire merci.','Tu as l’œil.','Comme deux petites cuillères.','Un trou de moins.'],
+'jig.fit':['Clic !','Oh, elle est bien, celle-⁠là.','Bien au chaud.','Elle n’attendait que ça.','Tu as trouvé son amie.','Mmm. Ce petit bruit.','Elles vont ensemble.','Regarde, elles se tiennent la main.','Bien vu !','Et voilà.','Comme si elle n’était jamais partie.','Elle est chez elle.','Celle-⁠là, je l’ai sentie jusqu’aux orteils.|Je n’ai pas d’orteils.','Impeccable !','Celle-⁠là se cachait de moi.','Mais oui ! Là !','Encore un petit bout d’image.','Moi, je l’aurais essayée à l’envers.','Joli.','Atterrissage en douceur.','L’image arrive.','Ha ! Je te tiens, petite pièce.','Tes mains sont douées pour ça.','C’est si satisfaisant.','La table aime ce bruit.','Cette pièce a l’air contente, maintenant.','Elle rentre pile.','J’allais justement dire là.','Tu vois comme ça tient ?','Celle-⁠là a pris son temps.','Propre et net.','Elles se sont manqué. Ça se voit.','Et elle reste !','C’était elle !','Je l’ai entendue dire merci.','Tu as l’œil.','Comme deux petites cuillères.','Un trou de moins.'],
 'jig.two':['Deux d’un coup !','Double clic !','Ouh, celle-⁠là a tout relié.','Une pièce, deux amies !','Celle-⁠là, c’était un pont.','Tout le monde se tient, maintenant !','Petite pièce maligne.','Ça, c’est ce que j’appelle un câlin.','Clic, clic !','On l’attendait des deux côtés.'],
 'jig.part':['Une toute petite île !','Elles peuvent attendre ici ensemble.','Une petite île. Je vais lui donner un nom.','Maintenant, tu peux les porter ensemble.','À deux, c’est déjà une équipe.'],
 /* it does not */
@@ -1604,7 +1604,7 @@ const PICS=/*@pics*/[["koalas","P","Cinq koalas ont emménagé dans un parc. Ils
 ["chapel","P","La chapelle Sixtine des Andes vient de rouvrir","CALEIDOSCOPIC","CC BY-SA 3.0","https://www.goodnewsnetwork.org/sistine-chapel-of-the-andes-and-its-sumptuous-murals-reopen-following-years-of-restoration/","ideas"],
 ["acorns","P","Des gens ont ramassé 193 664 glands. Ils deviendront une forêt.","Dcrjsr","CC BY 3.0","https://www.goodnewsnetwork.org/nearly-200000-acorns-collected-to-rebuild-appalachian-forests-devastated-by-hurricane-helene/","nature"],
 ["otters","P","Trois loutres de mer jouent au basket avec des citrouilles","Marshal Hedin from San Diego","CC BY-SA 2.0","https://www.goodgoodgood.co/articles/otters-playing-basketball-halloween-pumpkins","animals"],
-["calf","L","Un bébé éléphant était coincé dans les rochers. Il a fallu 30 minutes pour la sortir de là.","SuperJew","CC BY-SA 3.0","https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/","animals"],
+["calf","L","Une petite éléphante était coincée dans les rochers. Il a fallu 30 minutes pour la sortir de là.","SuperJew","CC BY-SA 3.0","https://www.goodnewsnetwork.org/rangers-rescue-elephant-calf-from-elephant-calf-sized-crevice-reuniting-it-with-mom/","animals"],
 ["roam","L","Il a échappé au trafic d’animaux. Ce kangourou a maintenant 570 hectares.","PotMart186","CC BY-SA 4.0","https://www.goodgoodgood.co/articles/runaway-kangaroo-canada-texas-pierre","animals"],
 ["beak","L","Son bec s’est cassé. Alors les vétérinaires lui en ont imprimé un nouveau.","Bernard DUPONT from FRANCE","CC BY-SA 2.0","https://www.goodgoodgood.co/articles/endangered-species-world-first-prosthetic-beak","ideas"],
 ["paper","L","On fait du papier avec du crottin de rhinocéros. Et ça aide les rhinocéros.","Yathin S Krishnappa","CC BY-SA 3.0","https://thebetterindia.com/startup/elephant-rhino-dung-paper-assam-wildlife-conservation-elrhino-startup-india-12789296","ideas"],
@@ -2241,7 +2241,7 @@ const CABGL={
 'gard.plant.forget':['Les myosotis sont d’un si joli bleu.','Les myosotis aiment la terre humide.'],
 'gard.plant.bell':['Les clochettes sont si bleues.','Les clochettes se plaisent au bord de la mare.'],
 /* a tap on Ember */
-'gard.tap':['Coucou ! À quelle herbe le tour ?','J’aime jardiner avec toi.','Bonjour ! Je suis juste là.','Ça chatouille !','J’aime l’odeur de la terre fraîche.','On fait une bonne équipe.','Prends ton temps, on n’est pas pressés.']};
+'gard.tap':['Coucou ! C’est au tour de quelle herbe ?','J’aime jardiner avec toi.','Bonjour ! Je suis juste là.','Ça chatouille !','J’aime l’odeur de la terre fraîche.','On fait une bonne équipe.','Prends ton temps, rien ne presse.']};
 /* GARDEN START (24 Dec 2026): pull the weeds with Ember until a patch is nice and clean.
    Manu, 24 Dec 01:16: "look at a garden and remove the different types of weed from the garden and after sometime the garden becomes nice and clean".
    The room gives `host` (CONTRACT.md). Pictures: render/gard.py + gardcut.py + gardpub.py. Her words: gard-lines.js. How to join and test: GARD.md.
