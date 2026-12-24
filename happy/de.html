@@ -6203,6 +6203,16 @@ html.phn-doc :is(#ld,#news,#simple,#slow,#habits,#read,#movies,#feedfix,#onestep
 html.phn-doc :is(#sunrise,#shake):not([hidden]){position:relative!important;inset:auto!important;height:100lvh!important;z-index:3}
 html.phn-doc #sunrise{--sr-b:calc(100lvh - 100svh + 24px)!important}
 html.phn-doc #shake{--sk-b:calc(100lvh - 100svh + 24px)!important}
+/*EDG: iPhone Safari draws the page behind its clock and its address bar only where the page itself goes on. So these two screens are taller there: 72 px above, 96 px below, and the page rests 72 px down */
+html.phn-doc.sky-u :is(#sunrise,#shake):not([hidden]){height:calc(100lvh + 168px)!important}
+html.phn-doc.sky-u #sunrise{--sr-b:calc(100lvh - 100svh + 120px)!important}
+html.phn-doc.sky-u #shake{--sk-b:calc(100lvh - 100svh + 120px)!important}
+html.sky-u #sunrise:has(.sky-sun:focus-visible)::after{inset:78px 6px 102px}
+html.sky-u #sunrise.sky-flat::before{height:262px}
+html.sky-u,html.sky-u body{overscroll-behavior:none}
+html.phn-doc.sky-u header.top.top{position:absolute!important;top:72px!important;touch-action:pan-x}/* not pinned: Safari colours its top bar from a layer pinned there, and keeps the colour that was behind it while Happy opened. The page does not scroll here, so it stays in its place anyway */
+html.phn-doc.sky-u #shake :is(.sk-sky,.vsp-cl){translate:0 22px}/* the clouds stay where they were in front of the sun */
+html.sky-u #prog#prog{opacity:0}/* the Feed's progress line belongs to the Feed */
 /* Feed sky: sticky 100lvh layers inside the page in place of fixed ones (JS moves the canvases in). */
 /*BAR2*//* The sticky part is a 1 px pin and the sky hangs from it: a full-width sticky layer makes Safari's address bar solid. */
 .phn-pin{position:sticky;top:0;left:0;width:1px;height:1px;margin-bottom:-1px;pointer-events:none;z-index:0}
@@ -6298,7 +6308,7 @@ function topBar(t,c){const on=!!t&&mix(t)!==mix(c);if(on&&tp.__t!==t){tp.__t=t;t
 /*MOT*/let held='',ht=0;const put=c=>{if(c!==lastBg){lastBg=c;setBg(c)}};window.happyBars={hold(c){held=c;clearTimeout(ht);ht=setTimeout(happyBars.free,1500);topBar('',c);put(c)},free(){if(!held)return;held='';clearTimeout(ht);floor()}};
 function floor(){
  bq=0;/*MOT*/if(held)return;let c;
- const hit=document.elementFromPoint(3,innerHeight-3);over=R.classList.contains('fl-open')?null:cover(hit);
+ const hit=document.elementFromPoint(3,innerHeight-3);over=R.classList.contains('fl-open')?null:cover(hit);/*EDG: something that lay on top is gone*/if(R.classList.contains('sky-u')){const v=R.classList.contains('fl-open')||!!over||!!document.querySelector('#sstrip.open');if(floor.c&&!v)dispatchEvent(new Event('happy:clear'));floor.c=v}
  if(over){
   const b=pageBg||(R.classList.contains('mb-day')?'#FCFAF5':'#11131D'),g=n=>getComputedStyle(hit).getPropertyValue(n).trim(),k=g('--bar');
   c=k||mix(b,...veil(over,3,innerHeight-3));topBar(k?g('--bar-t')||k:mix(picTop()||b,...veil(over,3,2)),c);
@@ -6344,7 +6354,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.hap
   const pick=f=>{/*AND*/if(!f&&!R.classList.contains('phn-doc'))return act;const ld=document.getElementById('ld');if(R.classList.contains('ld-open')&&ld&&shown(ld))return ld;return panels.find(e=>e.id!=='ld'&&shown(e))||null};
   const sync=()=>{/*FST*/if(window.happyOpening&&happyOpening.busy)return;const n=pick();if(n===act)return;R.classList.remove('phn-sp-hide','phn-bar-min');const old=act;if(old){saved.set(old,lastY);old.classList.remove('phn-act')}
    act=n;R.classList.toggle('phn-feed',!!act&&act.id==='news');
-   if(!act&&[...document.querySelectorAll('#sunrise,#shake')].some(shown))window.scrollTo(0,0);
+   if(!act&&[...document.querySelectorAll('#sunrise,#shake')].some(shown))window.scrollTo(0,/*EDG*/R.classList.contains('sky-u')?72:0);
    if(act){act.classList.add('phn-act');let y=saved.has(act)?saved.get(act):0;if(y<340)y=0;saved.delete(act);window.scrollTo(0,y);lastY=scrollY;setTimeout(()=>{try{nexts()}catch(e){}},50)}};
   /* Feed sky: move the fixed canvases into two sticky 100lvh layers at the top of the page (back: sky + sun, front: spark game). */
   {const gl=document.getElementById('gl');if(gl&&gl.parentElement===document.body){const bk=document.createElement('div');bk.className='phn-sky';bk.setAttribute('aria-hidden','true');
@@ -6711,7 +6721,7 @@ const SAND={p:[.628,.705],l:[.672,.775]};                /* wet sand starts, dry
 const SKYH={p:.5,l:.56};                                 /* the sky layer covers this much of the picture */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform sampler2D A,B,SA,SB,M,N,D;uniform vec2 R,cov,anc,par,sun,wob;uniform float k,t,asp,sh,hy,sea,e,dr,night,wobA,front,wetF,sand0,sand1,flash,hasS,moon;uniform vec4 shoot;uniform float shootA;uniform vec2 top;uniform sampler2D C;uniform float deg,veil;
+uniform sampler2D A,B,SA,SB,M,N,D;uniform vec2 R,cov,anc,par,sun,wob;uniform float k,t,asp,sh,hy,sea,e,dr,night,wobA,front,wetF,sand0,sand1,flash,hasS,moon;uniform vec4 shoot;uniform float shootA;uniform vec3 top;uniform sampler2D C;uniform float deg,veil;
 float n(vec2 p){return texture2D(N,p).r;}
 vec3 cmp(vec2 q){return mix(texture2D(A,q).rgb,texture2D(B,q).rgb,k);}
 vec3 skyc(vec2 q){vec2 s=vec2(q.x,clamp(q.y/sh,.002,.998));return mix(texture2D(SA,s).rgb,texture2D(SB,s).rgb,k);}
@@ -6720,7 +6730,7 @@ float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 vec2 cl(vec2 p){vec2 a=vec2((p.x-.5)*asp,hy-p.y)/deg;float w=smoothstep(26.,13.,abs(p.x-sun.x)*asp/deg);return texture2D(C,vec2(fract(a.x/40.+t*.00042+.31),1.-(a.y+1.)/13.)).rg*w*step(a.y,12.)*veil;}
 void main(){
  vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R;
- vec2 q=anc+(f-.5)*cov;
+ vec2 q=anc+(f-.5)*cov;q.y=abs(q.y);/*EDG: above the picture its sky goes on as in a mirror*/
  vec3 m=texture2D(M,q).rgb;
  vec2 p=q+par*(1.-m.b)*vec2(1.,.5);
  /* a tapped tree shivers */
@@ -6828,13 +6838,13 @@ void main(){
   }
  }
  /*TOP: the menu words lie here; only what is brighter than they can bear is taken down, and the sun stays bright below the words*/
- if(top.x>0.){float ty=(1.-gl_FragCoord.y/R.y)*top.x,m=max(dot(o,vec3(.30,.59,.11)),.001);float g=min(1.,top.y*(1.-exp(-m/top.y))/m),z=1.-smoothstep(.30,1.,ty);vec2 sq=(q-sun)*vec2(asp,1.);z*=1.-exp(-dot(sq,sq)*900.)*smoothstep(.36,.52,ty);o*=mix(vec3(1.),g*mix(vec3(1.),vec3(.97,.94,1.16),(1.-g)*1.6),z);}
+ if(top.x>0.){float ty=(1.-gl_FragCoord.y/R.y)*top.x-top.z,m=max(dot(o,vec3(.30,.59,.11)),.001);float g=min(1.,top.y*(1.-exp(-m/top.y))/m),z=1.-smoothstep(.30,1.,ty);vec2 sq=(q-sun)*vec2(asp,1.);z*=1.-exp(-dot(sq,sq)*900.)*smoothstep(.36,.52,ty);o*=mix(vec3(1.),g*mix(vec3(1.),vec3(.97,.94,1.16),(1.-g)*1.6),z);}
  o+=(h2(gl_FragCoord.xy+fract(t))-.5)/255.;
  gl_FragColor=vec4(o,1.);
 }`;
 const PV='attribute vec4 a;uniform vec2 R;varying float o;void main(){o=a.w;gl_Position=vec4(a.x/R.x*2.-1.,1.-a.y/R.y*2.,0.,1.);gl_PointSize=a.z;}';
 const PF='precision mediump float;varying float o;uniform vec3 col;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(col,1.)*o*smoothstep(.5,.12,d);}';
-let gl=null,G={},W=0,H=0,DPR=1,q=1,scene='m',mode='r',asp='p',tok=0,set=null,mask=null,maskPx=null,ready=false,T0=0,shown=false;
+let gl=null,G={},W=0,H=0,/*EDG: how much of it lies behind the clock*/UP=0,DPR=1,q=1,scene='m',mode='r',asp='p',tok=0,set=null,mask=null,maskPx=null,ready=false,T0=0,shown=false;
 const PX={v:0,x:0,y:0,tx:0,ty:0};
 const dc=document.createElement('canvas'),dx=dc.getContext('2d');let dDirty=true;
 let wave=null,wet=0,parts=[],wobP=null,star=null,starNext=0,flashV=0,flashOk=null,avg=0,frames=0;
@@ -6893,12 +6903,13 @@ const clampI=i=>Math.max(0,Math.min(4,i));
 function flat(){const i=near(api.e());sec.style.setProperty('--sky-img',`url("${url(scene+asp+mode+i)}")`)}
 function snap(){ /* the old view stays on top and fades away */
  api.draw(performance.now());old.width=cv.width;old.height=cv.height;const o=old.getContext('2d');try{o.drawImage(cv,0,0)}catch(e){}old.classList.remove('fade');old.style.opacity=1;void old.offsetWidth;old.classList.add('fade')}
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;W=w;H=h;const small=Math.min(w,h)<700;DPR=Math.min(small?2:1.5,devicePixelRatio||1)*q;const cw=Math.round(w*DPR),ch=Math.round(h*DPR);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;W=w;H=h;UP=document.documentElement.classList.contains('sky-u')?72:0;const small=Math.min(w,h)<700;DPR=Math.min(small?2:1.5,devicePixelRatio||1)*q;const cw=Math.round(w*DPR),ch=Math.round(h*DPR);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
  const dw=Math.round(w),dh=Math.round(h);if(dc.width!==dw||dc.height!==dh){dc.width=dw;dc.height=dh;dDirty=true}
  if(set&&geo&&geo[1]!==(w/h<.8?'p':'l'))pick(scene,mode,false)}
-function view(){const c=CAM[scene+asp],va=W/H;let cx=1,cy=1;if(va<c.asp)cx=va/c.asp;else cy=c.asp/va;
+function view(){if(!UP)return view0(H);const v=view0(H-UP);v.ay-=v.cy*.5*UP/(H-UP);v.cy*=H/(H-UP);return v}
+function view0(H){const c=CAM[scene+asp],va=W/H;let cx=1,cy=1;if(va<c.asp)cx=va/c.asp;else cy=c.asp/va;
  /* keep the sun and the horizon in the picture */
- const s=sunAt(0),hor=s.y;const ax=Math.max(cx/2,Math.min(1-cx/2,.5*.5+s.x*.5)),ay=Math.max(cy/2,Math.min(1-cy/2,asp==='p'?.5:hor+cy*.02));/*EGT*/if(asp==='p'&&innerWidth<=600){const y=sunAt(lift(scene==='b'?4:7)).y-cy*(186/H-.5);return{c,cx,cy,ax,ay:Math.max(cy/2,Math.min(ay,y))}}return{c,cx,cy,ax,ay}}
+ const s=sunAt(0),hor=s.y;const ax=Math.max(cx/2,Math.min(1-cx/2,.5*.5+s.x*.5)),ay=Math.max(cy/2,Math.min(1-cy/2,asp==='p'?.5:hor+cy*.02));/*EGT*/if(asp==='p'&&innerWidth<=600){const y=sunAt(lift(scene==='b'?4:7)).y-cy*(186/H-.5);return{c,cx,cy,ax,ay:Math.max(cy/2-(UP?.03:0),Math.min(ay,y))}}return{c,cx,cy,ax,ay}}
 function sunAt(e){const c=CAM[scene+asp],r=Math.PI/180,az=AZ[scene+asp+mode]*r,el=e*r,X=Math.sin(az)*Math.cos(el),Y=Math.cos(az)*Math.cos(el),Z=Math.sin(el),yr=c.yaw*r,x=X*Math.cos(yr)-Y*Math.sin(yr),y=Y*Math.cos(yr)+X*Math.sin(yr),p=c.pitch*r,f=y*Math.cos(p)+Z*Math.sin(p),u=-y*Math.sin(p)+Z*Math.cos(p),t=Math.tan(c.vf/2*r);return{x:.5+x/f/(2*t*c.asp),y:.5-u/f/(2*t)}}
 /*BIG: how large the sun is, half its width in degrees. The camera zooms on it like a photo does; at the real minute of sunset its last edge still goes*/const SUNR={p:1.9,l:2.2},rad=()=>SUNR[asp];
 const lift=e=>e+.57*Math.exp(-Math.max(e,0)/2.2)-(rad()-.27)*Math.exp(-Math.max(e,0)/3.2);          /* air bends light: the sun looks a little higher near the horizon */
@@ -6923,7 +6934,7 @@ function draw(now){
  /* green flash: only as the last edge of the sun goes into the sea, and not every time */
  const lim=lift(e)+rad();if(scene==='b'&&mode==='s'){if(lim>1.2)flashOk=null;const inw=lim>0&&lim<.30;if(inw&&flashOk===null)flashOk=api.force||Math.random()<.4;flashV+=((inw&&flashOk?1:0)-flashV)*Math.min(1,dt*7)}else flashV=0;
  const night=Math.max(0,Math.min(1,(-e-4)/3.5));
- if(night>.45&&!star&&now>starNext){if(!starNext)starNext=now+3500;else{const an=(.28+Math.random()*.35)*(Math.random()<.5?1:-1),l=Math.random();star={t:now,x:v.ax+(l-.5)*v.cx*.7,y:v.ay-v.cy/2+(.10+Math.random()*.12)*v.cy,dx:Math.sign(an)*Math.cos(an),dy:Math.abs(Math.sin(an)),d:950+Math.random()*400};if(Math.sign(an)*(star.x-v.ax)>0)star.dx*=-1}}
+ if(night>.45&&!star&&now>starNext){if(!starNext)starNext=now+3500;else{const an=(.28+Math.random()*.35)*(Math.random()<.5?1:-1),l=Math.random();star={t:now,x:v.ax+(l-.5)*v.cx*.7,y:v.ay-v.cy/2+(UP/H+.10+Math.random()*.12)*v.cy,dx:Math.sign(an)*Math.cos(an),dy:Math.abs(Math.sin(an)),d:950+Math.random()*400};if(Math.sign(an)*(star.x-v.ax)>0)star.dx*=-1}}
  let sa=0,sx=0,sy=0;if(star){const u=(now-star.t)/star.d;if(u>=1.25){star=null;starNext=now+9000+Math.random()*13000}else{sa=Math.sin(Math.min(1,u/1.25)*Math.PI)*1.2*night;sx=star.x+star.dx*u*.30/c.asp*.6;sy=star.y+star.dy*u*.30*.6}}
  let wa=0;if(wobP){const u=(now-wobP.t)/900;if(u>=1)wobP=null;else wa=(1-u)*(1-u)}
  const U=G.m.u;gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.BLEND);gl.useProgram(G.m.p);gl.bindBuffer(gl.ARRAY_BUFFER,G.q);gl.enableVertexAttribArray(0);gl.bindAttribLocation&&0;const loc=G.loc??(G.loc=gl.getAttribLocation(G.m.p,'p'));gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
@@ -6932,7 +6943,7 @@ function draw(now){
  const f1=(n,x)=>gl.uniform1f(U[n],x),f2=(n,x,y)=>gl.uniform2f(U[n],x,y);
  f2('R',cv.width,cv.height);f2('cov',v.cx,v.cy);f2('anc',v.ax,v.ay);f2('par',-PX.x*.010,-PX.y*.008);f2('sun',S.x,S.y);f2('wob',wobP?wobP.x:0,wobP?wobP.y:0);
  f1('k',k);f1('t',t%5400);f1('asp',c.asp);f1('sh',SKYH[asp]);f1('hy',scene==='b'?sunAt(0).y:sunAt(-.6).y);f1('sea',scene==='b'?1:0);f1('e',e);{const dg=Math.tan(Math.PI/180)/(2*Math.tan(c.vf/2*Math.PI/180));f1('deg',dg);f1('dr',dg*rad());const vw=G.C?Math.min(1,(now-G.Ct)/1400):0;f1('veil',vw*vw*(3-2*vw)*Math.max(0,Math.min(1,(e+6)/4)))}f1('night',night);f1('wobA',wa);f1('front',front);f1('wetF',wet);f1('sand0',sd[0]);f1('sand1',sd[1]);f1('flash',flashV);f1('hasS',set.s[a]?1:0);
- if(U.shoot)gl.uniform4f(U.shoot,sx,sy,star?star.dx:1,star?star.dy:0);f1('shootA',sa);/*TOP*/{const w=innerWidth>/*TPM*/600,m=document.documentElement.classList.contains('phn-doc');f2('top',w||m?H/(w?330:250):0,.60)}
+ if(U.shoot)gl.uniform4f(U.shoot,sx,sy,star?star.dx:1,star?star.dy:0);f1('shootA',sa);/*TOP*/{const w=innerWidth>/*TPM*/600,m=document.documentElement.classList.contains('phn-doc');gl.uniform3f(U.top,w||m?H/(w?330:250):0,.60,UP/(w?330:250))}
  gl.drawArrays(gl.TRIANGLES,0,3);
  snow(now,dt,e)}
 function snow(now,dt,e){if(!parts.length)return;const L=[];const g=H*.09;
@@ -7039,12 +7050,12 @@ if(!touch){$('skHow').textContent="60 Sekunden vom Lied der Woche. Drück im Tak
 let cyF=.37,audio=null,run=false,t0=0,acc=0,bD=0,flare=0,bendX=0,bendT=0,lastW='',raf2=0,sW=0,sH=0,sD=1,motionOK=false,lastBeat=-1,pulse=0,endAt=0;
 let ringR=300;
 function skSize(){sD=Math.min(2,devicePixelRatio||1);sW=skc.clientWidth;sH=skc.clientHeight;skc.width=Math.round(sW*sD);skc.height=Math.round(sH*sD);
- const top=sW>820?120:112,ui=sk.querySelector('.sk-st.s1'),was=ui.style.cssText;ui.style.cssText='display:flex;visibility:hidden';const uiTop=ui.getBoundingClientRect().top-sk.getBoundingClientRect().top;ui.style.cssText=was;
- const wordH=Math.min(sH*(sH<640?.1:.12),110),room=uiTop-top-wordH-20;ringR=Math.max(100,Math.min(sW*.74,room,420));
+ const top=(sW>820?120:112)+/*EDG*/(R.classList.contains('sky-u')?72:0),ui=sk.querySelector('.sk-st.s1'),was=ui.style.cssText;ui.style.cssText='display:flex;visibility:hidden';const uiTop=ui.getBoundingClientRect().top-sk.getBoundingClientRect().top;ui.style.cssText=was;
+ const vH=sH-/*EDG*/(R.classList.contains('sky-u')?168:0),wordH=Math.min(vH*(vH<640?.1:.12),110),room=uiTop-top-wordH-20;ringR=Math.max(100,Math.min(sW*.74,room,420));
  const cy=top+ringR/2+Math.max(0,(room-ringR)/2);cyF=cy/sH;sk.style.setProperty('--sk-r',ringR+'px');sk.style.setProperty('--sk-cy',cy+'px');sk.style.setProperty('--sk-wmax',wordH+'px')}
 function songT(){if(audio&&!audio.paused&&audio.currentTime>=SONG.start-1)return audio.currentTime;return SONG.start+(performance.now()-t0)/1000}
 function vid(p){dispatchEvent(new CustomEvent('happy:video',{detail:{playing:p}}))}
-function fit(w){const n=Math.max(3,w.length);return Math.min(sW*.92/(n*.56),Math.min(sH*(sH<640?.1:.12),110)/.9,200)}
+function fit(w){const n=Math.max(3,w.length);return Math.min(sW*.92/(n*.56),Math.min((v=>v*(v<640?.1:.12))(sH-/*EDG*/(R.classList.contains('sky-u')?168:0)),110)/.9,200)}
 function setWord(w){const el=$('skWord'),s=el.firstElementChild;if(w===lastW)return;lastW=w;s.textContent=w;s.dataset.w=w;el.style.setProperty('--sk-fs',fit(w)+'px');el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')}
 function boost(n){acc=clamp(acc+n,0,1);flare=clamp(flare+n*8,0,1)}
 function onMotion(e){if(!run)return;const a=e.acceleration&&e.acceleration.x!=null?e.acceleration:null;let m,x;
@@ -7105,6 +7116,18 @@ document.addEventListener('keydown',e=>{if(sk.hidden||!run)return;if(e.code==='S
 addEventListener('resize',()=>{if(!sk.hidden){skSize();if(lastW){const w=lastW;lastW='';setWord(w)}kick()}});
 new MutationObserver(()=>{if(sk.hidden){reset()}else{skSize();kick();/*AND*/setTimeout(()=>sk.hidden||prep(),700)}}).observe(sk,{attributes:true,attributeFilter:['hidden']});
 if(!sk.hidden)requestAnimationFrame(()=>{skSize();kick()});
+/*EDG*/{const up=matchMedia('(orientation:portrait)'),can=CSS.supports('-webkit-touch-callout','none')&&navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=500&&!navigator.standalone&&/Version\/[\d.]+ .*Safari/.test(navigator.userAgent);
+ if(can){let held=false,hT=0,rT=0;const rest=()=>{if(R.classList.contains('sky-u')&&!held&&Math.abs(scrollY-72)>.5)scrollTo(0,72)};
+  const set=()=>{const v=up.matches&&R.classList.contains('phn-doc')&&!R.classList.contains('ld-open')&&!(secS.hidden&&sk.hidden);if(v===R.classList.contains('sky-u'))return;R.classList.toggle('sky-u',v);
+   if(!secS.hidden&&on){SKY.size();SKY.draw(performance.now())}if(!sk.hidden){skSize();kick()}rest();if(v)requestAnimationFrame(fresh)};
+  addEventListener('scroll',()=>{clearTimeout(rT);if(performance.now()-hT>600)rest();else rT=setTimeout(rest,160)},{passive:true});
+  addEventListener('touchstart',()=>{held=true},{passive:true,capture:true});for(const k of['touchend','touchcancel'])addEventListener(k,e=>{held=e.touches.length>0;hT=performance.now();clearTimeout(rT);rT=setTimeout(rest,160)},{passive:true,capture:true});
+  /* Safari keeps the colour of its top bar for as long as the layer that gave it is there, also when that layer is no longer pinned. So the menu goes for two frames, and a copy of it stands in its place: nobody sees it */
+  let fT=0;const fresh=()=>{clearTimeout(fT);const h=document.querySelector('header.top');if(!h||h.dataset.sw||!R.classList.contains('sky-u'))return;h.dataset.sw=1;
+   const c=h.cloneNode(true);c.inert=true;c.setAttribute('aria-hidden','true');h.after(c);const e=document.getElementById('t-kept'),ec=c.querySelector('#t-kept');if(e&&ec)e.getBoundingClientRect=()=>ec.getBoundingClientRect();/* Ember keeps her place too */h.style.setProperty('display','none','important');
+   let n=0;const back=()=>{if(++n<3)return requestAnimationFrame(back);h.style.removeProperty('display');if(e)delete e.getBoundingClientRect;c.remove();delete h.dataset.sw};requestAnimationFrame(back)};
+  const o=new MutationObserver(set);o.observe(R,{attributes:true,attributeFilter:['class']});for(const e of[secS,sk])o.observe(e,{attributes:true,attributeFilter:['hidden']});
+  up.addEventListener('change',set);for(const k of['pageshow','resize'])addEventListener(k,rest);addEventListener('happy:clear',()=>{clearTimeout(fT);fT=setTimeout(fresh,700)});set()}}
 if(!$('shake').hidden||!$('sunrise').hidden){wasOn=true;requestAnimationFrame(hd)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)reset()});
 window.happySun={sunEl,riseNear,eventNear,get set(){return SET},list:()=>list.map(x=>[x.p[0],new Date(x.r).toISOString()]),get cur(){return cur&&cur.p[0]}};
@@ -8025,7 +8048,7 @@ function under(p,y){const w=[...p.querySelectorAll('.wld-hh,.wld-sky')].find(e=>
 function lookPhone(){
  const home=R.classList.contains('ld-open'),p=home?document.getElementById('ld'):page();
  R.classList.toggle('mnu-p',!!p);if(!p){R.classList.remove('mnu-s','mnu-t');return}
- const y=scrollY,sky=p.id==='slow'&&y<20;R.classList.toggle('mnu-t',sky);R.classList.toggle('mnu-s',y>=20);if(y>=20&&R.classList.contains('phn-sp-hide'))return;
+ const y=/*EDG*/R.classList.contains('sky-u')?0:scrollY,sky=p.id==='slow'&&y<20;R.classList.toggle('mnu-t',sky);R.classList.toggle('mnu-s',y>=20);if(y>=20&&R.classList.contains('phn-sp-hide'))return;
  const h=p.id==='slow'&&document.getElementById('lbHero'),in_=h&&h.getBoundingClientRect().bottom>110,mdw=in_&&y>(h.offsetHeight-innerHeight)*.5;
  paint(sky?'#D8603F':mdw?'#3E5424':in_?OWN.slow:p.id==='news'?R.style.getPropertyValue('--phn-bg').trim()||'#1B1D2E':under(p,112)||'#1B1D2E')}
 function look(){
