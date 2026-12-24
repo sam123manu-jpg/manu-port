@@ -7458,7 +7458,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const W='img/worlds/',MAG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const F=()=>window.happyFromUs||{},E=()=>window.happyEmber||{};
 const page=id=>()=>{const H=window.happyHome,o=H&&H.isOpen,/*MOT*/m=window.happyMove,c=m&&m.cover,go=()=>{if(o)H.close();setTimeout(()=>{if(location.hash==='#'+id)dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=id},o&&!c?260:0)};c?m.page(id,go):go()};
-const home=f=>()=>{const H=window.happyHome;if(H&&!H.isOpen)H.open();setTimeout(f,400)};
+const home=f=>()=>{const H=window.happyHome;if(H&&!H.isOpen)H.open();setTimeout(f,/*FLY*/window.happyFly&&happyFly.to?60:400)};
 /* Ember hides behind sheets; on a slow phone she needs a moment to come back before she can do something */
 const ember=f=>()=>{let n=0;const t=()=>{const hid=document.documentElement.classList.contains('emb-hide');if((hid||f()===false)&&n++<25)setTimeout(t,120)};t()};
 const circle=()=>F().member?F().notes():F().start();
@@ -7532,7 +7532,7 @@ function house(){
  o.rows.forEach((gs,r)=>{let c=0;const y=o.eb+r*o.fp+o.g;/*LRN: a wall has four rooms, or five narrower ones*/const wall=[];gs.forEach(g=>{const k=P.filter(p=>p[4]===g).length,w=wall[wall.length-1];if(w&&w.n<4)w.n+=k;else wall.push({n:k})});{let f=0;wall.forEach((w,i)=>{w.f=f;f+=w.n;w.x=o.x0[i];w.p=4*o.p/Math.max(4,w.n)})}const at=i=>wall.find(w=>i<w.f+w.n)||wall[0],X=i=>{const w=at(i);return +(w.x+(i-w.f)*w.p).toFixed(2)};
   gs.forEach(g=>{h+=`<h3 style="${box(X(c)+2,o.hd[r][0],o.p*2,(o.hd[r][1]-o.hd[r][0]).toFixed(1))}">${NAME[g]}</h3>`;
   P.filter(p=>p[4]===g).forEach(p=>{const x=X(c);c++;   h+=`<button type="button" class="fhr" data-go="${p[0]}" style="${box(x,y,+(at(c-1).p-o.p+o.w).toFixed(2),o.h+o.lb)};--d:${Math.round((o.rows.length-1-r)*75+(c%4)*35)}ms"><span class="fhi" style="height:calc(var(--u)*${o.h})"><span class="fhs">${pic(p[2])}</span></span><b data-w="${(at(c-1).p-5).toFixed(1)}" data-h="${(o.sh[r][1]-o.sh[r][0]).toFixed(1)}" style="${box((o.w-o.p+5)/2,(o.sh[r][0]-y).toFixed(1),(at(c-1).p-5).toFixed(1),(o.sh[r][1]-o.sh[r][0]).toFixed(1))}">${esc(p[1])}</b></button>`})})});
- const[dx,dy,dw,dh]=o.door,[tx,ty,tw]=o.dt;h+=`<button type="button" class="fhr fhd" data-go="help" style="${box(dx-4,dy-6,tx+tw-dx,dh+10)}"><b style="left:calc(var(--u)*${tx-dx+4});top:calc(var(--u)*${ty-dy+6})">Falar com alguém<small>Pessoas de verdade, de graça</small></b></button>`;
+ const[dx,dy,dw,dh]=o.door,[tx,ty,tw]=o.dt;h+=`<button type="button" class="fhr fhd" data-go="help" style="${box(dx-4,dy-6,tx+tw-dx,dh+10)}"><i class="fhq" style="${box(4,6,dw,dh)}"></i>/*FLY*/<b style="left:calc(var(--u)*${tx-dx+4});top:calc(var(--u)*${ty-dy+6})">Falar com alguém<small>Pessoas de verdade, de graça</small></b></button>`;
  return `<div class="fh fh-off" data-k="${K}" style="--W:${o.W};--H:${o.H};--BL:${o.BL};--lb:${o.lb};--m:url(${im})">${RM?'':`<i class="fh-sm" style="left:calc(var(--u)*${o.sm[0]});top:calc(var(--u)*${o.sm[1]-18})"></i>`.repeat(4)}${h}<img src="${im}" alt="" decoding="async"><span class="fh-nt"></span></div>`}
 function size(){const h=S&&S.querySelector('.fh');if(!h)return;const o=HOUSE[h.dataset.k],w=innerWidth,u=h.dataset.k==='phone'?Math.min(w,470)/o.W:Math.max(.78,Math.min((w-60)/o.W,(innerHeight-83)/o.H,1.5)),free=innerHeight-83-o.H*u;h.style.marginTop=h.dataset.k==='lap'&&free>80?Math.min(free*.42,260).toFixed(0)+'px':'';S.style.setProperty('--u',u.toFixed(4)+'px');h.style.setProperty('--fs',Math.max(h.dataset.k==='phone'?11.6:12,o.fs*u).toFixed(2));fitN(h)}
 /*SHF: one letter size for the whole house: the largest at which every name fits its shelf (two lines) or its board on the roof (one line). A name that is much longer than the others gets its own size. The letters themselves stand in the middle of the wood, also tall Hindi and Arabic ones*/
@@ -7560,9 +7560,9 @@ function open(q,key){
  S.innerHTML=`<div class="dim"></div><div class="kep-pan"><div class="fh-sky"><i class="fh-st"></i><i class="fh-mo"></i></div><div class="fh-sc"><div class="fh-bar"><div class="fnd-f">${LENS}<input id="fndIn" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="O que você está procurando?" aria-label="O que você está procurando?"></div><button class="kep-x" type="button" aria-label="Fechar">\u00d7</button></div><div class="fha" id="fndB2" aria-live="polite"></div><div class="fh"></div><div class="fh-ft"></div></div></div>`;
  draw();top=null;const i=$('fndIn');i.oninput=paint;i.onkeydown=e=>{if(e.key==='Enter'){const r=S.querySelector('.fnd-r');if(r)r.click()}};
  sc().addEventListener('scroll',()=>{S.classList.toggle('sd',sc().scrollTop>6);if(!raf)raf=requestAnimationFrame(deep)},{passive:true});if(typeof q==='string'){i.value=q;paint()}
- S.getBoundingClientRect();requestAnimationFrame(()=>{S.classList.add('on');lights(RM||key?0:260);setTimeout(()=>{if(S.classList.contains('on'))S.classList.add('full')},RM||key?0:760)});
+ /*FLY: the magnifier slides into the search bar and the house comes up with it*/S.classList.add('on','full');happyFly.enter(S,!!key);
  /* the magnifier grows until you are inside the glass */
- if(!RM&&vis){const g=document.createElement('img'),w=L.width;g.src=W+'fnd-lens-s.webp';g.alt='';g.className='fnd-ring';g.style.cssText=`width:${w}px;height:${w}px;transform-origin:36% 36%`;document.body.appendChild(g);const at=`translate(${L.left}px,${L.top}px)`,k=R/(w*.27);g.animate([{transform:at+' scale(1)',opacity:1},{opacity:1,offset:.7},{transform:at+` scale(${k})`,opacity:0}],{duration:720,easing:'cubic-bezier(.6,.02,.24,1)',fill:'forwards'}).onfinish=()=>g.remove();setTimeout(()=>g.remove(),1500)}
+ if(/*FLY*/0&&!RM&&vis){const g=document.createElement('img'),w=L.width;g.src=W+'fnd-lens-s.webp';g.alt='';g.className='fnd-ring';g.style.cssText=`width:${w}px;height:${w}px;transform-origin:36% 36%`;document.body.appendChild(g);const at=`translate(${L.left}px,${L.top}px)`,k=R/(w*.27);g.animate([{transform:at+' scale(1)',opacity:1},{opacity:1,offset:.7},{transform:at+` scale(${k})`,opacity:0}],{duration:720,easing:'cubic-bezier(.6,.02,.24,1)',fill:'forwards'}).onfinish=()=>g.remove();setTimeout(()=>g.remove(),1500)}
  if(!S.dataset.h){S.dataset.h=1;history.pushState({fnd:1},'')}
  if(matchMedia('(hover:hover)').matches)setTimeout(()=>i.focus({preventScroll:true}),80)}
 const card=(o,big)=>`<button type="button" class="fnd-r" data-go="${o.id}"><span class="fhi"><span class="fhs">${pic(o.im)}</span></span><span class="fhb"><span>${esc(o.t)}${big?`<small>${esc(o.s)}</small>`:''}</span>${big?GO:''}</span></button>`;
@@ -7579,16 +7579,16 @@ function paint(){const q=$('fndIn').value.trim(),B=$('fndB2'),h=S.querySelector(
  c.animate(a&&a.width?[{transform:`translate(${a.left+a.width/2-z.left-z.width/2}px,${Math.min(a.top+a.height/2,innerHeight+80)-z.top-z.height/2}px) scale(${(a.width/z.width).toFixed(3)})`,opacity:.4},{opacity:1,offset:.35},{transform:'none',opacity:1}]:[{transform:'translateY(26px) scale(.94)',opacity:0},{transform:'none',opacity:1}],{duration:460,easing:'cubic-bezier(.22,1,.36,1)'});
  [...B.querySelectorAll('.fha-o .fnd-r')].forEach((e,i)=>e.animate([{transform:'translateY(18px)',opacity:0},{transform:'none',opacity:1}],{duration:320,delay:90+i*45,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}
 let pend=null;
-function close(f){if(!S||!S.classList.contains('on'))return;if(S.classList.contains('full')&&!f){S.classList.remove('full');S.getBoundingClientRect()}S.classList.remove('on');$('fndIn').blur();pend=f||null;if(S.dataset.h){delete S.dataset.h;if(history.state&&history.state.fnd){history.back();return}}run()}
+function close(f){if(!S||!S.classList.contains('on'))return;/*FLY*/if(!f)happyFly.leave(S);S.classList.remove('full','on');$('fndIn').blur();pend=f||null;if(S.dataset.h){delete S.dataset.h;if(history.state&&history.state.fnd){history.back();return}}run()}
 const run=()=>{const f=pend;pend=null;if(f)setTimeout(f,/*MOT*/window.happyMove&&happyMove.cover?0:120)};
 /* walk into the room, then the page is there */
-function walk(el,f){if(S.dataset.go)return;S.dataset.go=1;/*MOT*/const mv=window.happyMove;if(mv&&mv.layer&&/^ln-/.test(el.dataset.go||'')){const f0=f;f=()=>mv.layer(f0)}/* a lesson: straight to its card, Learn is not shown before it */if(RM)return mv?mv.over([S],close,f):close(f);const t=el.querySelector('.fhi')||el,r=t.getBoundingClientRect(),m=el.closest('.fh')||el,q=m.getBoundingClientRect();
+function walk(el,f){if(S.dataset.go)return;S.dataset.go=1;/*MOT*/const mv=window.happyMove;if(mv&&mv.layer&&/^ln-/.test(el.dataset.go||'')){const f0=f;f=()=>mv.layer(f0)}/*FLY: only the picture leaves the house. The phone had to draw the whole house five times bigger, it broke into pieces and stood still*/if(mv&&!RM&&window.happyFly){const L=happyFly.lift(el,el.dataset.go||'cir');S.classList.add('mot-cv');(L?L.up:Promise.resolve()).then(()=>{if(!S.classList.contains('on')){L&&L.end();S.classList.remove('mot-cv');return}mv.over([S],close,f,el.dataset.go,L)});return}/* a lesson: straight to its card, Learn is not shown before it */if(RM)return mv?mv.over([S],close,f):close(f);const t=el.querySelector('.fhi')||el,r=t.getBoundingClientRect(),m=el.closest('.fh')||el,q=m.getBoundingClientRect();
  m.style.transition='none';m.style.transformOrigin=`${r.left+r.width/2-q.left}px ${r.top+r.height/2-q.top}px`;
  const k=el.closest('.fh')?Math.min(5,innerWidth/r.width*1.05):1.35;m.style.zIndex=20;m.animate([{transform:'none'},{transform:`translate(${(innerWidth/2-r.left-r.width/2)*.9}px,${(innerHeight/2-r.top-r.height/2)*.9}px) scale(${k})`}],{duration:460,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
  S.classList.add('go');/*MOT*/if(mv)S.classList.add('mot-cv');setTimeout(()=>{if(!S.classList.contains('on')){S.classList.remove('mot-cv');return}mv?mv.over([S],close,f,el.dataset.go):close(f)},130)}
 /* the phone loaded Happy again while Find was open: that step in the history is not Find any more */
 if(history.state&&history.state.fnd){const h={...history.state};delete h.fnd;history.replaceState(h,'')}
-addEventListener('popstate',()=>{if(S&&S.dataset.h&&!(history.state&&history.state.fnd)){delete S.dataset.h;S.classList.remove('full');S.getBoundingClientRect();S.classList.remove('on')}run()});
+addEventListener('popstate',()=>{if(S&&S.dataset.h&&!(history.state&&history.state.fnd)){delete S.dataset.h;/*FLY*/happyFly.leave(S);S.classList.remove('full','on')}run()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S&&S.classList.contains('on')){e.stopImmediatePropagation();close();return}
  if((e.key==='k'&&(e.metaKey||e.ctrlKey))&&!(window.happyOver&&[].concat(happyOver()||[]).length)){e.preventDefault();open(null,1)}},true);
 const cirGo=k=>k==='add'?()=>F().invite():k==='write'?()=>F().compose():()=>F().notes();
@@ -7605,6 +7605,191 @@ document.addEventListener('click',e=>{const c=e.target.closest('#fruBox [data-ci
 })();
 </script>
 <!-- FND END -->
+<!-- FLY START: one motion for Find (24 Dec 2026, Manu: the zoomed picture did not look like the page, it cut). The magnifier slides into the search bar and the house comes up with it; the picture you tap lifts out of the house, grows, and lands on the same thing on the next screen. Only small layers move, never the whole house. Source: happy-web/extras/find/fly/ -->
+<style id="flyCss">
+.fly{position:fixed;inset:0;z-index:2147483200;overflow:hidden;pointer-events:none;contain:strict}
+.fly>i,.fly>i>i,.fly img{position:absolute;display:block;margin:0;max-width:none}
+.fly>.fly-dim{inset:0;background:#050B20;opacity:0}
+.fly .fly-pg,.fly .fly-pg>i{position:absolute;display:block}.fly .fly-pg{inset:0}
+.fly>.fly-bx{overflow:hidden;transform-origin:0 0;will-change:transform}
+.fly>.fly-bx>.fly-in{left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
+.fly>.fly-li{box-shadow:0 18px 34px -12px rgba(0,0,0,.75);transform-origin:50% 50%}
+.fly .wld-hh{z-index:0!important}
+/* Find itself: no circle that is cut out of the page any more */
+.fnd .kep-pan.kep-pan,.fnd.on .kep-pan.kep-pan,.fnd.on.full .kep-pan.kep-pan{clip-path:none;transition:none}
+.fnd .fh-nt{will-change:opacity}.fnd:not(.on){pointer-events:none}
+.fnd.fnd.mot-cv{z-index:2147483001}/* the house stands before the next screen until its picture has grown over it */
+.fnd.fly-now .fh-nt,.fnd.fly-now .fhi::after{transition:none!important}
+.fly-out>*{opacity:0!important}
+.fhq{position:absolute;pointer-events:none}
+/* Arabic: the big pictures of the pages are turned around, so the small ones in the house too */
+[dir=rtl] :is([data-go=simple],[data-go=feedfix],[data-go=onestep],[data-go=habits],[data-go=learn],[data-go=movies],[data-go=read]) .fhp>img{scale:-1 1}
+</style>
+<script id="flyJs">
+(()=>{
+const $=i=>document.getElementById(i),R=document.documentElement,RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,OUT='cubic-bezier(.32,.72,0,1)',W='img/worlds/',/* Chrome on Android draws a box again while it is scaled; with perspective() in front it only stretches it */PV='perspective(999px)';
+/* the same curve as a function, for the two boxes that must move together (a frame that opens and the picture in it) */
+const ease=t=>{let a=0,b=1,u=t;for(let i=0;i<18;i++){u=(a+b)/2;const x=3*(1-u)*(1-u)*u*.38+3*(1-u)*u*u*.08+u*u*u;x<t?a=u:b=u}return 3*(1-u)*(1-u)*u*.42+3*(1-u)*u*u+u*u*u};
+const mix=(a,b,p)=>a+(b-a)*p,big=()=>innerWidth>=900,time=()=>big()?620:560;
+/* where the small picture of the room sits inside the wide picture of its page: left, top, width as shares. Measured (both come from the same 3D scene): extras/find/fly/map.py */
+const AT={simple:{p:[.0503,.3242,.8997],w:[.5301,0,.38]},feedfix:{p:[0,.2378,1],w:[.5301,0,.38]},onestep:{p:[.14,.3944,.72],w:[.5489,.2077,.3421]},habits:{p:[0,.1595,1],w:[.53,0,.38]},learn:{p:[.1231,0,.7582],w:[.5578,-.1394,.3272]},movies:{p:[.0251,.2605,.95],w:[.53,0,.38]},read:{p:[0,.1676,1],w:[.5301,0,.38]}},OS={p:[.1695,.3726,.6835],w:[.5628,.266,.325]},
+ TALL={simple:1457/1080,feedfix:1419/1080,onestep:1430/1080,habits:1300/1080,learn:1300/1080,movies:1397/1080,read:1300/1080},ROOM={p:[.1027,.4345,.8975],l:[.3536,.427,.3056]};
+/* the thing itself, cut out: picture, and where it sits in the room's picture */
+const CUT={jar:['jar2-s',.2258,.1691,.5476],kept:['o-heart',.156,.0965,.682],heavy:['o-heal',.1847,.1475,.6316],help:['o-people',.133,.1459,.7342],ton:['../ember/popcorn',.136,.107,.712]};
+/* the three photos on the line in the picture of the Feed: their outline with the pegs (thousandths of the picture), and how far each one turns when it falls */
+const PHO=[[[51,307,88,310,90,267,108,266,107,312,266,322,270,281,289,283,286,326,323.5,329,299,661.5,21,642],-7],[[364.5,339,399,336,402,291,419,292,420,335,576,326,577,283,595,284,596,325,636.5,324.5,654,659,379.5,672.5],5],[[675.5,312.5,713,314,714,269,731,270,732,316,890,322,892,278,913,279,912,323,948,325.5,937,661.5,658.5,646],-4]];
+const rc=r=>({x:r.left,y:r.top,w:r.width,h:r.height}),full=()=>({x:0,y:0,w:innerWidth,h:innerHeight});
+/* the whole picture as it is drawn in a box ("cover"), also the part you don't see */
+const cover=(b,q,px=.5,py=.5,z=1)=>{const w=Math.max(b.w,b.h/q)*z,h=w*q;return{x:b.x+(b.w-w)*px,y:b.y+(b.h-h)*py,w,h}};
+/* is it drawn turned around (Arabic)? and the same box seen in that mirror */
+const turned=e=>parseFloat(getComputedStyle(e).scale)<0,mirror=(r,b)=>({...r,x:2*b.x+b.w-r.x-r.w});
+const seen=e=>e&&e.isConnected&&e.checkVisibility()&&(r=>r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight)(e.getBoundingClientRect());
+
+/* unpacked and drawn once, or the time is over */
+const drawn=(l,ms)=>Promise.race([Promise.all(l.map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>new Promise(f=>requestAnimationFrame(()=>requestAnimationFrame(()=>f())))),new Promise(f=>setTimeout(f,ms))]);
+
+/* ---------- 1 the picture leaves the house at once; it goes on growing slowly while the next screen is built ---------- */
+let now=null;
+function lift(el,id){
+ if(RM()||document.hidden)return null;
+ const t=el.querySelector('.fhi,.fhq'),im=t&&t.querySelector('img');let s=im&&im.naturalWidth?im.currentSrc||im.src:'',q=im&&im.naturalWidth?im.naturalHeight/im.naturalWidth:1;if(el.matches('.fhd')){s=W+'fnd-r-help.webp';q=1}
+ if(!s||!t)return null;const r=t.getBoundingClientRect();if(!r.width)return null;
+ const m=!!im&&turned(im);let d;if(im){const b=rc(im.getBoundingClientRect()),o=getComputedStyle(im).objectPosition.split(' ').map(x=>parseFloat(x)/100);d=cover(b,q,o[0],o[1]);if(m)d=mirror(d,b)}else d=cover(rc(r),q);
+ const root=document.createElement('div');root.className='fly';root.setAttribute('aria-hidden','true');root.innerHTML=`<i class="fly-dim"></i><i class="fly-bx fly-li" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${big()&&!im?2:4}px"><img alt="" src="${s}" style="left:${d.x-r.left}px;top:${d.y-r.top}px;width:${d.w}px;height:${d.h}px${m?';scale:-1 1':''}"></i>`;
+ document.body.appendChild(root);const dim=root.firstChild,bx=root.lastChild,k=el.matches('.fnd-r')?1.06:1.42,
+  /* it never leaves the screen while it waits */
+  hx=r.width*k/2+8,hy=r.height*k/2+8,cx=r.left+r.width/2,cy=r.top+r.height/2,mx=(hx*2>innerWidth?cx:Math.max(hx,Math.min(innerWidth-hx,cx)))-cx,my=(hy*2>innerHeight?cy:Math.max(hy,Math.min(innerHeight-hy,cy)))-cy;
+ const A=[dim.animate([{opacity:0},{opacity:.5}],{duration:300,easing:'ease-out',fill:'forwards'}),bx.animate([{transform:'none'},{transform:`translate(${mx}px,${my}px) scale(${k})`}],{duration:1100,easing:'cubic-bezier(.16,.84,.3,1)',fill:'forwards'})];
+ const L={id,s,q,m,r,d,root,dim,bx,A,X:[],live:1,quick:id==='heavy'};now=L;
+ const box=t.closest('.fhr:not(.fhd)')&&t;if(box){L.X.push(()=>box.classList.remove('fly-out'));drawn([bx.firstChild],200).then(()=>{if(L.live)box.classList.add('fly-out')})}
+ L.up=Promise.race([A[1].ready.then(()=>new Promise(f=>requestAnimationFrame(()=>f()))),new Promise(f=>setTimeout(f,90))]);
+ L.end=()=>{if(!L.live)return;L.live=0;if(now===L)now=null;L.X.forEach(f=>f());A.forEach(a=>a.cancel());root.remove()};
+ L.page=(c,at,fin)=>page(L,c,at,fin);L.screen=(c,n,p,fin)=>screen(L,c,n,p,fin);return L}
+
+/* ---------- 2 from there to its place ----------
+ to: box = the frame it ends in, pic = where the whole room picture lies then, under = what lies below the picture (the page's own picture), round = end corner */
+async function fly(L,to){
+ const T=to.t||time(),B=to.box,P=to.pic,see=e=>e.style.opacity='.001',wait=[];
+ const bx=document.createElement('i'),inn=document.createElement('i'),im=document.createElement('img');bx.className='fly-bx';inn.className='fly-in';bx.style.cssText=`left:${B.x}px;top:${B.y}px;width:${B.w}px;height:${B.h}px;${to.bg?`background:${to.bg}`:''}`;
+ im.alt='';im.src=L.s;im.style.cssText=`left:${P.x-B.x}px;top:${P.y-B.y}px;width:${P.w}px;height:${P.w*L.q}px${L.m?';scale:-1 1':''}`;if(to.under)inn.append(to.under);inn.append(im);bx.append(inn);see(bx);L.root.append(bx);wait.push(im);
+ /* the cut out thing goes on alone, over the frame */
+ if(to.cut){const [f,l,t,w]=CUT[L.id],e=document.createElement('img'),C=L.C=to.at||{x:P.x+l*P.w,y:P.y+t*P.w,w:w*P.w};e.alt='';e.src=W+f+'.webp';e.style.cssText=`left:${C.x}px;top:${C.y}px;width:${C.w}px;height:auto;transform-origin:0 0;will-change:transform`;see(e);L.root.append(e);L.cut=e;wait.push(e)}
+ /* the photos of the Feed come off the line */
+ if(to.pho)L.pho=PHO.map(([g,turn])=>{const X=g.filter((_,i)=>!(i%2)).map(v=>v/1000*P.w),Y=g.filter((_,i)=>i%2).map(v=>v/1000*P.w),x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y,e=document.createElement('i'),c=document.createElement('i'),i=document.createElement('img');
+  e.style.cssText=`left:${P.x+x}px;top:${P.y+y}px;width:${w}px;height:${h}px;transform-origin:50% 40%;will-change:transform;filter:drop-shadow(0 10px 12px rgba(5,8,25,.4))`;c.style.cssText=`inset:0;overflow:hidden;clip-path:polygon(${X.map((v,k)=>`${v-x}px ${Y[k]-y}px`).join()})`;i.alt='';i.src=L.s;i.style.cssText=`left:${-x}px;top:${-y}px;width:${P.w}px;height:${P.w*L.q}px`;c.append(i);e.append(c);see(e);L.root.append(e);wait.push(i);return{e,x:x/P.w,y:y/P.w,w:w/P.w,h:h/P.w,turn}});
+ if(to.src){const i=new Image();i.src=to.src;wait.push(i)}
+ /* the lifted picture goes on growing until everything is unpacked and drawn once (Safari shows nothing for a moment otherwise), then it leaves */
+ await drawn(wait,320);if(!L.live)return 0;to.go&&to.go();
+ const r=L.bx.getBoundingClientRect(),k0=r.width/L.r.width,q0={x:r.left+(L.d.x-L.r.left)*k0,y:r.top+(L.d.y-L.r.top)*k0,w:L.d.w*k0};bx.style.opacity='';
+ const O=[],I=[],N=26;for(let i=0;i<=N;i++){const p=ease(i/N),x=mix(r.left,B.x,p),y=mix(r.top,B.y,p),sx=mix(r.width,B.w,p)/B.w,sy=mix(r.height,B.h,p)/B.h,k=mix(q0.w,P.w,p)/P.w,px=mix(q0.x,P.x,p),py=mix(q0.y,P.y,p);
+  O.push({transform:`translate(${x-B.x}px,${y-B.y}px) scale(${sx},${sy})`});I.push({transform:`translate(${(px+(B.x-P.x)*k-x)/sx}px,${(py+(B.y-P.y)*k-y)/sy}px) scale(${k/sx},${k/sy})`})}
+ const o={duration:T,fill:'forwards'};L.A.push(bx.animate(O,o),inn.animate(I,o));
+ if(to.round==='50%')L.A.push(bx.animate([{borderRadius:'4px'},{borderRadius:'50%'}],{duration:T*.5,easing:'ease-out',fill:'forwards'}));else if(to.round)bx.style.borderRadius=to.round;
+ if(to.under||to.bg)L.A.push(im.animate([{opacity:1},{opacity:0}],{delay:T*(to.wall??.02),duration:T*(to.tone||.3),easing:'linear',fill:'forwards'}));
+ if(L.cut){const e=L.cut,C=L.C,[,l,t,w]=CUT[L.id],c0={x:q0.x+l*q0.w,y:q0.y+t*q0.w,w:w*q0.w};e.style.opacity='';const K=[];for(let i=0;i<=N;i++){const p=ease(i/N);K.push({transform:`translate(${mix(c0.x,C.x,p)-C.x}px,${mix(c0.y,C.y,p)-C.y+(to.arc||0)*Math.sin(Math.PI*p)}px) scale(${mix(c0.w,C.w,p)/C.w})`})}L.A.push(e.animate(K,o),e.animate([{opacity:0},{opacity:1}],{duration:90,fill:'both'}))}
+ /* they grow with the picture; then the wall goes and they fall down to where the stories are */
+ if(L.pho){const F=440,t0=T*.7,all=T*.86+F+90;L.pho.forEach((q,j)=>{const K=[],M=44,s0=t0+[45,0,90][j],down=innerHeight-(P.y+q.y*P.w)+60;for(let i=0;i<=M;i++){const t=i/M*all,p=ease(Math.min(1,t/T)),u=Math.max(0,Math.min(1,(t-s0)/(all-90-s0))),x=mix(q0.x,P.x,p)+q.x*mix(q0.w,P.w,p),y=mix(q0.y,P.y,p)+q.y*mix(q0.w,P.w,p),k=mix(q0.w,P.w,p)/P.w,w=q.w*P.w,h=q.h*P.w;
+   K.push({transform:`translate(${x-P.x-q.x*P.w-w*.5*(1-k)}px,${y-P.y-q.y*P.w-h*.4*(1-k)+down*Math.pow(u,2.3)}px) rotate(${q.turn*Math.pow(u,1.4)}deg) scale(${k})`})}
+   q.e.style.opacity='';L.A.push(q.e.animate(K,{duration:all,fill:'forwards'}),q.e.animate([{opacity:0},{opacity:1}],{/* on a phone the outer two hang beyond the frame while it grows */delay:j!==1&&!big()?T*.44:0,duration:90,fill:'both'}))});
+  L.A.push(bx.animate([{opacity:1},{opacity:0}],{delay:T*.5,duration:T*.42,easing:'ease-in-out',fill:'both'}));to.end=all}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{L.bx.style.visibility='hidden'}));
+ L.A.push(L.dim.animate([{opacity:getComputedStyle(L.dim).opacity},{opacity:0}],{delay:T*.12,duration:T*.45,fill:'both'}));
+ /* it is there: now the words of the page come up over the picture */
+ if(to.end)return to.end;const a=to.out??.62,ms=T*(1-a)+(to.tail??110);L.A.push(L.root.animate([{opacity:1},{opacity:0}],{delay:T*a,duration:ms,easing:'ease-in-out',fill:'both'}));
+ return T*a+ms}
+/* the house goes. Under a picture that fills the screen it just stays until it is covered. Else it sinks, the same way as when Find closes, and then the sky clears: two pages are never read through each other */
+const gone=(L,c,T,all)=>c.els.forEach(e=>{const go=(x,k,a,b)=>x&&c.A.push(x.animate(k,{delay:T*a,duration:T*b,easing:'ease-in-out',fill:'both'})),fade=[{opacity:1},{opacity:0}];
+ if(all)return go(e,fade,.42,.26);const h=e.querySelector('.fh');if(h){go(h,[{opacity:1,transform:PV+' translateY(0px) scale(1)'},{opacity:0,transform:`${PV} translateY(${Math.round(innerHeight*.07)}px) scale(.96)`}],0,.34);go(e.querySelector('.fh-bar'),fade,0,.26);go(e.querySelector('.fha'),fade,0,.26)}go(e,fade,h?.24:.12,.36)});
+/* a thing of the next screen waits, unseen, until its twin has landed on it */
+const twin=(L,e,ms)=>{e.style.setProperty('opacity','0','important');const f=()=>e.style.removeProperty('opacity');L.X.push(f);setTimeout(f,ms)};
+const till=(is,ms)=>new Promise(ok=>{const t=performance.now(),f=()=>is()||performance.now()-t>ms?ok():setTimeout(f,40);f()});
+
+/* the big picture of a page, as a copy that can fly */
+function head(id){
+ const s=$(id),h=s&&s.querySelector('.wld-hh');if(!AT[id])return null;
+ if(seen(h)){const i=h.querySelector('i'),cs=getComputedStyle(i),u=(/url\("?([^")]+)/.exec(cs.backgroundImage)||[])[1];if(!u)return null;const wide=/-w\.webp/.test(u),os=/\/os\d/.test(u),A=(os?OS:AT[id])[wide?'w':'p'],q=wide?684/1800:os?1300/1080:TALL[id],H=rc(h.getBoundingClientRect()),m=turned(h),b=m?mirror(rc(i.getBoundingClientRect()),H):rc(i.getBoundingClientRect()),z=/^([\d.]+)%/.exec(cs.backgroundSize),o=cs.backgroundPosition.split(' ').map(x=>parseFloat(x)/100);
+  let g;if(z){const w=b.w*z[1]/100;g={x:b.x+(b.w-w)*o[0],y:b.y+(b.h-w*q)*o[1],w,h:w*q}}else g=cover(b,q,o[0],o[1]);
+  const c=h.cloneNode(true),ci=c.querySelector('i');c.style.cssText+=';position:absolute;left:0;right:auto;top:0;width:'+H.w+'px;height:'+H.h+'px;margin:0';ci.style.cssText+=`;background-image:${cs.backgroundImage};background-size:${cs.backgroundSize};background-position:${cs.backgroundPosition};top:${cs.top};height:${cs.height}`;ci.innerHTML='';
+  c.style.left=H.x+'px';c.style.top=H.y+'px';const u2=document.createElement('i');u2.className='fly-pg';u2.style.background=getComputedStyle(h).getPropertyValue('--pg').trim()||'#101010';u2.append(c);/* and the first cards as plain boxes in their colour */[...s.querySelectorAll('.m4-p,.ln-g')].filter(seen).forEach(x=>{const b=x.getBoundingClientRect(),y=document.createElement('i'),z=getComputedStyle(x),m=new DOMMatrix(z.transform);/* where it will stand, it is still coming in */y.style.cssText=`left:${b.left-m.e}px;top:${b.top-m.f}px;width:${b.width}px;height:${b.height+20}px;border-radius:${z.borderRadius};background:${z.backgroundColor}`;u2.append(y)});
+  const pic={x:g.x+A[0]*g.w,y:g.y+A[1]*g.h,w:A[2]*g.w};return{box:full(),under:u2,src:u,pic:m?mirror(pic,H):pic}}
+ const e=id==='feedfix'&&s.querySelector('.ch.c1 .kn>.wld-bed');if(seen(e)){const b=rc(e.getBoundingClientRect());return{box:b,pic:cover(b,1,.5,.46),round:'26px',tail:60,out:.8}}
+ return null}
+
+/* ---------- a page ---------- */
+async function page(L,c,at,fin){
+ const id=L.id,T=time();let to=null;
+ if(id==='heavy')return heavy(L,c,fin);
+ to=at===id||id==='ton'&&at==='movies'?head(at):null;
+ if(to&&id==='ton'){/* she eats it while you watch: the bucket flies into her hand */const e=window.happyEmber&&happyEmber.seat;to.cut=1;to.at=e&&e.k==='movies'&&e.r>12?{x:e.x+e.r*(.74-.89),y:e.y+e.r*(.5-.89),w:e.r*1.78}:{x:to.pic.x+.05*to.pic.w,y:to.pic.y+.45*to.pic.w,w:to.pic.w*.28}}
+ if(!to&&at==='shake'){const e=document.querySelector('#shake .emb-db>i');if(seen(e)){const b=rc(e.getBoundingClientRect()),d=b.w*.86,x=b.x+b.w*.5,y=b.y+b.h*.495,w=b.w*.88/.445;to={box:{x:x-d/2,y:y-d/2,w:d,h:d},pic:{x:x-.505*w,y:y-.452*w,w},round:'50%',out:.92,tail:90,t:T*1.12,tw:()=>twin(L,e.parentNode,T)}}}
+ if(!to&&at==='ld'){/* the card on Home opens first, then the picture lands on it */await till(()=>{const e=$('tntCard');return!e||!e.classList.contains('ftu-mini')},700);if(!L.live)return;const e=$('tntCard');if(seen(e)){const b=rc(e.getBoundingClientRect());to={box:b,pic:cover(b,1),round:getComputedStyle(e).borderRadius}}}
+ if(!to){const b=full();to={box:b,pic:cover(b,L.q,.5,.5,1.02),out:.6,tail:180,pho:id==='news'&&at==='news'}}
+ to.go=()=>{gone(L,c,to.t||T,to.box.w>=innerWidth&&to.box.h>=innerHeight);to.tw&&to.tw();setTimeout(()=>c.sh&&c.sh(),T*.7)};const ms=await fly(L,to);if(ms)setTimeout(fin,ms+16)}
+
+/* ---------- a screen or a box ---------- */
+async function screen(L,c,n,p,fin){
+ const id=L.id,T=time();n.classList.add('mot-n','mot-now');c.X.push(()=>n.classList.remove('mot-n','mot-now'));
+ /* the cabin and the lake are built first; the picture waits in the air */
+ const cab=n.classList.contains('cab')||n.classList.contains('emb-pet'),lake=n.classList.contains('fl-wrap');
+ if(cab)await till(()=>{const i=n.querySelector('.cab-rm');return n.querySelector('.cab-bx.rdy')&&i&&i.complete&&i.naturalWidth},2600);else if(lake)await till(()=>{const f=n.querySelector('iframe');try{return f.contentDocument.readyState==='complete'&&f.contentDocument.querySelector('canvas')}catch(e){return true}},1500);
+ if(!L.live)return;let to=null;
+ const o=(a,b)=>({delay:T*a,duration:T*b,easing:'ease-in-out',fill:'both'}),show=(e,a,b)=>c.A.push(e.animate([{opacity:0},{opacity:1}],o(a,b)));
+ const rm=cab&&n.querySelector('.cab-rm');
+ if(rm&&rm.naturalWidth){const b=rc(rm.getBoundingClientRect()),g=cover(b,rm.naturalHeight/rm.naturalWidth),A=ROOM[/room-l/.test(rm.currentSrc)?'l':'p'],t={x:g.x+A[0]*g.w,y:g.y+A[1]*g.h,w:A[2]*g.w};
+  if(id==='sit'){const f=full(),x=Math.max(0,t.x),y=Math.max(0,t.y);to={box:{x,y,w:Math.min(f.w,t.x+t.w)-x,h:Math.min(f.h,t.y+t.w)-y},pic:t}}
+  else if(id==='min'){/* the watch becomes her flame */const d=t.w*.27,x=t.x+.578*t.w,y=t.y+.68*t.w,w=d/.31;to={box:{x:x-d/2,y:y-d/2,w:d,h:d},pic:{x:x-.505*w,y:y-.55*w,w},round:'50%',out:.6,tail:200}}}
+ else if(id==='jar'){const g=n.querySelector('#jarG');if(seen(g)){const b=rc(g.getBoundingClientRect());to={box:full(),pic:{x:b.x-.1038*b.w,y:b.y-.0611*b.w,w:1.2049*b.w},bg:getComputedStyle(n).background,cut:1,wall:0,out:.72}}}
+ else if(id==='card'){const e=n.querySelector('.pc-ph img');if(seen(e)){const b=rc(e.getBoundingClientRect()),w=Math.max(b.w/.385,b.h/.275);to={box:b,pic:{x:b.x+b.w/2-.485*w,y:b.y+b.h/2-.525*w,w},round:'4px',out:.6}}}
+ else if(id==='kept'&&p){const e=n.querySelector('.kep-empty');const b=rc(p.getBoundingClientRect());if(seen(e)){const h=rc(e.getBoundingClientRect()),w=150/.682,x=h.x+h.w/2-75;to={box:b,pic:{x:x-.156*w,y:h.y+parseFloat(getComputedStyle(e).paddingTop||0)-.0965*w,w},bg:getComputedStyle(p).backgroundColor,cut:1,wall:.05,round:getComputedStyle(p).borderRadius}}}
+ else if(id==='help'){const e=[...n.querySelectorAll('img')].find(x=>/o-people/.test(x.src)&&seen(x));if(e){const k=e.closest('button,a')||e;for(let x=e;x&&x!==n.parentNode;x=x.parentElement)x.getAnimations().forEach(a=>{try{a.finish()}catch(_){}});const b=rc(e.getBoundingClientRect()),cs=getComputedStyle(k),s=Math.min(b.w,b.h),w=s/.7342;to={box:rc(k.getBoundingClientRect()),pic:{x:b.x+(b.w-s)/2-.133*w,y:b.y+(b.h-s)/2-.1459*w,w},bg:cs.backgroundImage==='none'?cs.backgroundColor:cs.background,cut:1,wall:.1,round:cs.borderRadius,out:.72,tw:()=>twin(L,k,T*.72)}}}
+ if(!to){const b=p?rc(p.getBoundingClientRect()):full();to={box:b,pic:cover(b,L.q,.5,.5,1.02),round:p?getComputedStyle(p).borderRadius:'',out:p?.5:.6,tail:180}}
+ to.go=()=>{const all=!p&&to.box.w>=innerWidth&&to.box.h>=innerHeight;gone(L,c,T,all);if(p){const d=n.querySelector(':scope>.dim');if(d)show(d,.14,.46);show(p,.3,.4)}
+ setTimeout(()=>c.sh&&c.sh(),T*.7);to.tw&&to.tw()};const ms=await fly(L,to);if(ms)setTimeout(fin,ms+16)}
+
+/* ---------- a heavy day: the heart goes to Ember, she catches it and then she speaks ---------- */
+async function heavy(L,c,fin){
+ const T=time(),e=document.createElement('img');e.alt='';e.src=W+CUT.heavy[0]+'.webp';e.style.cssText='opacity:.001;width:120px';L.root.append(e);await drawn([e],260);if(!L.live)return;gone(L,c,T);L.A.push(L.dim.animate([{opacity:getComputedStyle(L.dim).opacity},{opacity:0}],{duration:T*.6,fill:'both'}));
+ /* out of its picture at once, it waits in the air */
+ const r=L.bx.getBoundingClientRect(),k=r.width/L.r.width,q={x:r.left+(L.d.x-L.r.left)*k,y:r.top+(L.d.y-L.r.top)*k,w:L.d.w*k},[,l,t,w]=CUT.heavy,x0=q.x+l*q.w,y0=q.y+t*q.w,w0=w*q.w,S=Math.min(230,innerWidth*.5),mx=innerWidth/2-S/2,my=innerHeight*.42-S/2;
+ e.style.cssText=`left:0;top:0;width:${S}px;height:${S}px;transform-origin:0 0;will-change:transform;filter:drop-shadow(0 14px 18px rgba(20,0,20,.35))`;
+ const at=(x,y,s)=>`translate(${x}px,${y}px) scale(${s})`,a1=e.animate([{transform:at(x0,y0,w0/S),opacity:0},{opacity:1,offset:.2},{transform:at(mx,my,1),opacity:1}],{duration:T*1.15,easing:OUT,fill:'both'});L.A.push(a1,L.bx.animate([{opacity:1},{opacity:0}],{duration:110,easing:'ease-out',fill:'forwards'}));
+ c.sh&&c.sh();await Promise.all([till(()=>document.querySelector('.emb-bg,.fru-offer,.kep-sh.on'),2400),new Promise(f=>setTimeout(f,T*.95))]);if(!L.live)return;
+ const E=window.happyEmber&&happyEmber.E,b=document.querySelector('.emb-bg'),m=getComputedStyle(e).transform;
+ if(!b||!E){L.A.push(e.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'}));setTimeout(fin,250);return}
+ await till(()=>E.y<innerHeight,700);if(!L.live)return;const s=.3,x=E.x-S*s/2,y=E.y-S*s*.8,now=new DOMMatrix(m);
+ const K=[],N=20;for(let i=0;i<=N;i++){const u=i/N,p=u*u*(3-2*u);K.push({transform:at(mix(now.e,x,p),mix(now.f,y,p*p*.75+p*.25),mix(now.a,s,p)),opacity:u<.86?1:(1-u)/.14})}
+ L.A.push(e.animate(K,{duration:620,easing:'linear',fill:'forwards'}));setTimeout(()=>{try{E.hop=6;happyEmber.express('happy',2.5)}catch(x){}},540);setTimeout(fin,660)}
+
+/* ---------- 3 the button opens into the search bar, the house comes up with it; closing is the same way back ---------- */
+let P=[];const stop=()=>{P.forEach(a=>a.cancel());P=[]};
+const lens=()=>{const b=$('fndB'),l=b&&b.querySelector('.fnd-lens'),r=l&&l.getBoundingClientRect();return r&&r.width&&r.top>-20&&r.bottom<innerHeight+20&&r.left<innerWidth?r:null};
+const cut=(w,d)=>{const x=Math.min(Math.max(0,w.width-56),Math.abs(d));return`inset(0px ${d<0?x:0}px 0px ${d>0?x:0}px round 28px)`};
+function parts(S){return{pan:S.querySelector('.kep-pan'),f:S.querySelector('.fnd-f'),ln:S.querySelector('.fnd-f .fnd-lens'),i:S.querySelector('.fnd-f input'),x:S.querySelector('.fh-bar .kep-x'),h:S.querySelector('.fh'),nt:S.querySelector('.fh-nt'),a:S.querySelector('.fha')}}
+/* one magnifier, always solid: the one in the button leaves, flies, and is the one in the search bar */
+let G=null;const drop=()=>{if(G){const g=G;G=null;g.end()}};
+function glide(S,from,to,ms,cur){drop();const b=$('fndB').querySelector('.fnd-lens'),f=S.querySelector('.fnd-f .fnd-lens'),g=f.cloneNode(true),z=Math.max(from.width,to.width);
+ g.style.cssText=`--l:${z}px;position:fixed;left:0;top:0;margin:0;transform-origin:0 0;transition:none;z-index:2147483100;pointer-events:none;will-change:transform`;document.body.appendChild(g);[b,f].forEach(e=>e.style.visibility='hidden');
+ const at=r=>`translate(${r.left}px,${r.top}px) scale(${r.width/z})`,a=g.animate([{transform:at(from)},{transform:at(to)}],{duration:ms,easing:cur,fill:'both'}),me=G={g,end(){if(G===me)G=null;[b,f].forEach(e=>e.style.visibility='');g.remove()}};
+ a.onfinish=()=>me.end();setTimeout(()=>{if(G===me)me.end()},ms+300)}
+function enter(S,key){stop();drop();const e=parts(S),h=e.h;S.classList.add('fly-now');h.classList.remove('fh-off');h.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>S.classList.remove('fly-now')));if(key)return;
+ if(RM()){P.push(S.animate([{opacity:0},{opacity:1}],{duration:140}));return}
+ const T=big()?540:500,o={duration:T,easing:OUT,fill:'backwards'},b=lens(),g=h.querySelector(':scope>img');P.push(e.pan.animate([{opacity:0},{opacity:1}],{duration:170,easing:'ease-out'}));
+ if(b){const l=e.ln.getBoundingClientRect(),w=e.i.getBoundingClientRect();glide(S,b,l,T,OUT);
+  P.push(e.i.animate([{clipPath:cut(w,b.left-l.left)},{clipPath:cut(w,0)}],o),e.x.animate([{opacity:0,scale:.5},{opacity:1,scale:1}],{duration:T*.6,delay:T*.3,easing:OUT,fill:'backwards'}))}
+ /* the house waits for its picture: never rooms without walls */
+ const wait=h.animate([{opacity:0},{opacity:0}],{duration:1e5,fill:'both'});P.push(wait);let ok=0;const up=()=>{if(ok||!S.classList.contains('on')||!h.isConnected)return;ok=1;wait.cancel();
+  P.push(h.animate([{opacity:0,transform:`${PV} translateY(${Math.round(innerHeight*.12)}px) scale(.94)`},{opacity:0,offset:.06},{opacity:1,offset:.36},{opacity:1,transform:PV+' translateY(0px) scale(1)'}],{...o,duration:T+60}));if(e.nt)P.push(e.nt.animate([{opacity:.72},{opacity:.6,offset:.2},{opacity:0}],{duration:T+160,easing:'ease-out'}))};
+ const im=[g,...h.querySelectorAll('.fhp>img')].filter(Boolean);Promise.all(im.map(i=>i.decode?i.decode().catch(()=>{}):0)).then(up);setTimeout(()=>{g&&g.complete&&up()},260);setTimeout(up,1600)}
+function leave(S){const e=parts(S);if(!e.pan||!e.h)return;if(RM()||S.classList.contains('kb')){stop();drop();return}
+ const T=320,b=lens(),cs=x=>getComputedStyle(x),h0=cs(e.h).transform.replace('none',PV+' translateY(0px) scale(1)'),ho=cs(e.h).opacity,l=(G?G.g:e.ln).getBoundingClientRect(),c0=cs(e.i).clipPath,p0=cs(e.pan).opacity;stop();e.h.style.transition='none';const o={duration:T,easing:OUT,fill:'forwards'};
+ P.push(e.pan.animate([{opacity:p0},{opacity:p0,offset:.2},{opacity:0,offset:.85},{opacity:0}],{...o,easing:'linear'}),e.h.animate([{opacity:ho,transform:h0},{opacity:0,transform:`${PV} translateY(${Math.round(innerHeight*.09)}px) scale(.95)`}],o),e.x.animate([{opacity:1,scale:1},{opacity:0,scale:.5}],{duration:120,fill:'forwards'}));
+ if(e.a.firstChild)P.push(e.a.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'}));
+ if(b){const w=e.i.getBoundingClientRect(),n=e.ln.getBoundingClientRect();glide(S,l,b,T,OUT);P.push(e.i.animate([{clipPath:c0==='none'?cut(w,0):c0},{clipPath:cut(w,b.left-n.left)}],o))}else drop();
+ const mine=P;setTimeout(()=>{if(P===mine&&!S.classList.contains('on'))stop()},420)}
+window.happyFly={lift,enter,leave,AT,get to(){return now&&now.id}}
+})();
+</script>
+<!-- FLY END -->
 <!-- FRU START: From us (v2 look 20 Dec: welcome page, photo notes, envelopes, write-on-paper; v3: Letterbox on Home, From us tab next to Kept, Start a circle, special days, low-day offer) - private happy notes between a small circle (20 Dec 2026, thread "Audit the whole platform with Neon"). Join by secret link (?join=CODE), Leave a note (line + photo / voice / short video / link, For, lock on a date or "when you feel low", soft happy check), notes open first on the Feed as "From your people", one reply "Made me smile". Uses KEP sheet styles + Supabase (vendor/). Source: happy-web/extras/fromus/ (fru.html, patch.py, schema.sql). Prefix fru-. -->
 <style id="fruCss">
 .fru-row{display:flex;align-items:center;gap:14px;width:100%;margin:10px 0 4px;padding:14px 16px;border:0;border-radius:18px;color:#18181B;font:inherit;text-align:left;cursor:pointer;transition:transform .3s}
@@ -10747,7 +10932,7 @@ function openPet(how){/*CAB*/if(how==='help'&&pet&&!pet.end)return cabHelp();if(
  const now=performance.now(),f=null;/*CAB: no zoom from Home, she flies into the stove*/
  pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,hello:petHello,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};if(how==='stay')Object.assign(pet,{calm:1,shown:.55,touched:true,said:1,done:1,doneT:0,sung:1,sungT:0,stay:1,next:19});/*WME*/cabStart(pet,how);
  petScene();petCam(0);PEND.classList.remove('on');PSAY.classList.remove('on');PHI.classList.remove('on');PE.hidden=false;void PE.offsetWidth;PE.classList.add('on');D.classList.add('pet-on');
- LV.stay('pet',true);/*BUG4*/lastK='pet';TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:pet.d};E.ts=1;E.a=Math.max(E.a,.6);
+ LV.stay('pet',true);/*BUG4*/lastK='pet';TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:/*FLY*/window.happyFly&&/^(sit|min)$/.test(happyFly.to)?1:pet.d};E.ts=1;E.a=Math.max(E.a,.6);
  history.pushState({hx:'pet'},'',location.href);openPet.f=document.activeElement;PE.focus({preventScroll:true});petBed();
  setTimeout(()=>{if(pet&&!pet.end&&(!pet.said||pet.how==='stay'/*WME*/))petHello()},RM?100:pet.d*.7);return true}
 function petHello(){/*CAB*/if(!pet.play){cabHello();return}if(pet.play){plyHello(pet);return}if(pet.how==='help')return;if(pet.how==='stay'){petSay('Estou aqui. Fique o tempo que quiser.',6500);return}/*WME*/petSay(pet.how==='low'?'Estou aqui.':night()?'Ainda não consigo dormir.':'Não consigo ficar quieta!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Me faz carinho devagar')},1400)}
@@ -11842,7 +12027,7 @@ if(!said){try{sessionStorage.setItem('happy.ember.hi','1')}catch(e){}setTimeout(
 /*ACC*/const accState=()=>({fed,en,taste:{...taste},bday:LS.get(BK,null),ate:LS.get(ATE,[]),play:PD,days:plyDays(),/*LOK*/look,/*CAB*/cab:(cabLoad(),{book:cabS.book||[],mem:cabS.mem||{},flow:cabS.flow||{},jig:cabS.jig||{},gard:cabS.gard||{}})});
 function accSet(o){fed=o.fed;LS.set(FED,fed);en=Math.max(0,Math.min(FULL-1,o.en));LS.set(EN,en);LS.set(ATE,o.ate||[]);if(o.play||!o.fed)LS.set(PK,o.play||{});if(o.days||!o.fed)LS.set(DK,o.days||[]);/*CAB*/if(o.cab){cabLoad();cabS.book=o.cab.book||[];cabS.mem=o.cab.mem||{};if(o.cab.flow)cabS.flow={...cabS.flow,...o.cab.flow};if(o.cab.jig)cabS.jig=o.cab.jig;if(o.cab.gard)cabS.gard=o.cab.gard;cabSave();if(pet&&!pet.end&&typeof cabHere==='function')cabHere(pet)}else if(!o.fed){cabS={};cabSave()}plyLoad();taste={...o.taste};LS.set(TK,taste);/*LOK*/look=o.look===''||PART[o.look]?o.look:null;LS.set(LK,look);if(o.bday)LS.set(BK,o.bday);else try{localStorage.removeItem(BK)}catch(e){}bday=isBday();shape(true)}
 function cheer(){E.hop=11;E.flare=.8;express('joy',2.2);if(!RM){sqv=-4;burst(16);setTimeout(()=>{E.hop=9},620);setTimeout(()=>{E.hop=7},1180)}}
-window.happyEmber={/* a still or live picture of her in any look */art:lookArt,lookView,/*LAN*/langView,/*FND*/heavyDay,state:accState,setState:accSet,cheer,strip:bringBack,openPet,closePet,get pet(){return pet},get parts(){return YP.map(p=>[p.k,+p.a.toFixed(2)])},learn,bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,/*CAB*/express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
+window.happyEmber={/* a still or live picture of her in any look */art:lookArt,lookView,/*LAN*/langView,/*FND*/heavyDay,/*FLY*/get seat(){return seatTarget()},state:accState,setState:accSet,cheer,strip:bringBack,openPet,closePet,get pet(){return pet},get parts(){return YP.map(p=>[p.k,+p.a.toFixed(2)])},learn,bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,/*CAB*/express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
 })();
 </script>
 <!-- EMB END -->
@@ -12757,7 +12942,7 @@ try{document.createElement('i').animate([{opacity:0},{opacity:1}],{easing:SPR,du
 
 /* ================= 1 Press ================= */
 const TAP='button,a[href],[role=button],[role=tab],summary,label[for],.ld-t,.wmini,.m4-p,.tk,.mc,.rc,.post';
-const OWN='.cab-o,#embHit,.hold,.hb-hold,.h4-hold,.bk-sp,.pc-main,.fru-hb,.fru-sun,.jar-glass';           /* these have a press of their own */
+const OWN='/*FLY*/.fhr,.cab-o,#embHit,.hold,.hb-hold,.h4-hold,.bk-sp,.pc-main,.fru-hb,.fru-sun,.jar-glass';           /* these have a press of their own */
 /* drop the 20-odd different ":active" shrinks, so every button presses the same way */
 function unify(){const walk=rs=>{for(const r of rs){if(r.cssRules&&!r.selectorText){walk(r.cssRules);continue}const s=r.selectorText;if(!s||!s.includes(':active')||!r.style)continue;const t=r.style.getPropertyValue('transform').trim();if(/^scale\([^)]*\)$/.test(t)&&!/fru-sun/.test(s))r.style.removeProperty('transform')}};
  for(const sh of document.styleSheets){try{walk(sh.cssRules)}catch(e){}}}
@@ -15375,32 +15560,33 @@ function swap(box,fn,d=1){if(!box||RM()||!box.isConnected){fn();return}
 let cov=null;const R=document.documentElement;
 const big=e=>{let n=null;for(let x=e;x&&x!==document.body&&x!==R;x=x.parentElement){if(getComputedStyle(x).position==='fixed'){const r=x.getBoundingClientRect();if(r.width>=innerWidth*.9&&r.height>=innerHeight*.8)n=x}}return n};
 /* a second quick tap must not fall through to the page behind */
-const guard=(X)=>{const g=document.createElement('i');g.className='mot-sh';g.style.cssText='position:fixed;inset:0;z-index:2147483647';document.body.appendChild(g);const t0=performance.now();X.push(()=>{const w=320-performance.now()+t0;w>0?setTimeout(()=>g.remove(),w):g.remove()})};
+const guard=(X)=>{const g=document.createElement('i');g.className='mot-sh';g.style.cssText='position:fixed;inset:0;z-index:2147483647';document.body.appendChild(g);const t0=performance.now();const off=()=>{const w=320-performance.now()+t0;w>0?setTimeout(()=>g.remove(),w):g.remove()};X.push(off);return off/*FLY*/};
 const layers=()=>{const s=new Set();for(const y of [.5,.12,.88])for(const e of document.elementsFromPoint(innerWidth/2,innerHeight*y)){if(e.className==='mot-sh')continue;const f=big(e);if(f)s.add(f)}return s};
 const where=()=>R.classList.contains('ld-open')?'ld':([...document.querySelectorAll('[role=tabpanel]')].find(p=>!p.hidden&&!p.closest('#ld'))||{}).id||'';
 function bare(){if(!cov)return;const c=cov;cov=null;clearTimeout(c.t);cancelAnimationFrame(c.f);c.A.forEach(a=>a.cancel());c.X.forEach(f=>f());/* gone at once: it must not fade out over the new one */c.els.forEach(e=>{e.classList.add('mot-off');e.classList.remove('mot-cv')});if(c.els.length){void c.els[0].offsetWidth;c.els.forEach(e=>e.classList.remove('mot-off'))}}
 /* els: what stays on screen. shut(cb): closes it and calls cb when the browser's Back step is done. fn: opens the next one */
-function over(els,shut,fn,to){
+function over(els,shut,fn,to,fl/*FLY*/){
  bare();const young=els.find(e=>e&&e.id==='embSh'&&e.getAnimations().some(a=>a.playState!=='finished'&&(a.currentTime||0)<200));if(young){young.getAnimations({subtree:true}).forEach(a=>a.cancel());const y=els.filter(Boolean);y.forEach(e=>e.classList.add('mot-off'));setTimeout(()=>y.forEach(e=>e.classList.remove('mot-off')),700);els=[]}
  els=els.filter(Boolean);const t=tap&&performance.now()-tap.at<700?tap:null,c=cov={els,A:[],X:[],q:t&&t.r,el:t&&t.el,was:layers(),at:where(),t0:performance.now()};
- if(els.length)guard(c.X);
+ if(els.length)c.sh=guard(c.X);/*FLY*/if(fl){c.fly=fl;c.X.push(()=>fl.end());const p=window.happyFeel&&happyFeel.pic&&happyFeel.pic(to==='ton'?'movies':to);if(p){c.tn=performance.now()+350;p.then(()=>{c.tn=0})}}
  /* Find to a page: the room you walk into turns into the page's own colour, and the page clears up out of it. Without it Safari can lose the house for a moment while it draws it big */
- const F=window.happyFeel,pg=to&&!RM()&&F&&F.tint&&els[0]&&document.getElementById(to);if(pg&&pg.getAttribute('role')==='tabpanel'){const i=document.createElement('i');i.className='mot-tn';i.style.cssText=`position:absolute;inset:0;z-index:2147483000;pointer-events:none;background:${F.tint(to)}`;els[0].appendChild(i);i.animate([{opacity:0},{opacity:1}],{duration:190,easing:'cubic-bezier(.3,0,.7,1)',fill:'forwards'}).onfinish=()=>{if(cov===c)els[0].classList.add('mot-fl')};c.X.push(()=>{i.remove();els[0].classList.remove('mot-fl')});c.tn=performance.now()+190;F.pic&&(c.pic=F.pic(to))&&c.pic.then(()=>{c.pic=0})}
+ const F=window.happyFeel,pg=/*FLY*/!fl&&to&&!RM()&&F&&F.tint&&els[0]&&document.getElementById(to);if(pg&&pg.getAttribute('role')==='tabpanel'){const i=document.createElement('i');i.className='mot-tn';i.style.cssText=`position:absolute;inset:0;z-index:2147483000;pointer-events:none;background:${F.tint(to)}`;els[0].appendChild(i);i.animate([{opacity:0},{opacity:1}],{duration:190,easing:'cubic-bezier(.3,0,.7,1)',fill:'forwards'}).onfinish=()=>{if(cov===c)els[0].classList.add('mot-fl')};c.X.push(()=>{i.remove();els[0].classList.remove('mot-fl')});c.tn=performance.now()+190;F.pic&&(c.pic=F.pic(to))&&c.pic.then(()=>{c.pic=0})}
  const css=els.map(e=>[e,e.style.cssText,e.classList.contains('acc-big')]);
  els.forEach(e=>e.classList.add('mot-cv'));const fresh=()=>c.up?null:[...layers()].filter(x=>!c.was.has(x)&&!els.includes(x)&&x.id!=='ld'&&x.getAttribute('role')!=='tabpanel').pop();
  c.t=setTimeout(()=>{if(cov===c&&!c.on)bare()},900);shut(()=>{c.on=1;if(cov!==c)return fn();const r=fn();/* it stands already: at once, so it is never seen in full for one picture */if(els.length&&!c.page&&cov===c){const n=fresh();if(n){cancelAnimationFrame(c.f);stand(c,n)}}c.slow=!!(r&&r.then);Promise.resolve(r).catch(()=>{}).then(()=>{c.done=performance.now()})});
  css.forEach(([e,s,b])=>{if(b){e.classList.add('acc-big');e.style.cssText=s;c.X.push(()=>{e.classList.remove('acc-big');e.style.bottom='';e.style.maxHeight=''})}});
- const look=()=>{if(cov!==c||c.up)return;const now=performance.now();
+ const look=()=>{if(cov!==c||c.up)return;const now=performance.now();/*FLY*/if(c.fly&&c.fly.quick&&c.on)return uncover(c);
   if(!c.page){const n=fresh();if(n)return stand(c,n)}
   const w=where();if(!c.lay&&(c.page?w===c.page:c.done&&w!==c.at)){if(++c.ok>2&&!(c.tn&&now<c.tn+(c.pic?130:0)))return uncover(c)}else c.ok=0;
   if(c.done&&now-c.done>(c.page?900:c.slow?60:500)||now-c.t0>2600)return uncover(c);
   c.f=requestAnimationFrame(look)};c.ok=0;c.f=requestAnimationFrame(look)}
 const later=(c,ms)=>{clearTimeout(c.t);c.t=setTimeout(()=>cov===c&&bare(),ms)};
 /* the next one is a page (or nothing came): the old screen dissolves over it */
-function uncover(c){const s=window.happySpacesSync;if(s)try{s()}catch(e){}const ms=RM()?140:240;c.els.forEach(e=>c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'})));later(c,ms)}
+function uncover(c){const s=window.happySpacesSync;if(s)try{s()}catch(e){}/*FLY*/if(c.fly){c.up=1;later(c,4200);c.fly.page(c,where(),()=>cov===c&&bare());return}const ms=RM()?140:240;c.els.forEach(e=>c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'})));later(c,ms)}
 /* the next one is a screen: it grows out of what was tapped, over the old one */
 function stand(c,n){c.up=1;const p=pan(n),z=+getComputedStyle(n).zIndex||0;if(c.el)home.set(n,c.el);
- c.els.forEach(e=>{const y=+getComputedStyle(e).zIndex||0;if(y>=z){const o=e.style.zIndex;e.style.zIndex=z-1;c.X.push(()=>{e.style.zIndex=o})}});
+ /*FLY: the house stays in front until the picture is there*/if(!c.fly)c.els.forEach(e=>{const y=+getComputedStyle(e).zIndex||0;if(y>=z){const o=e.style.zIndex;e.style.zIndex=z-1;c.X.push(()=>{e.style.zIndex=o})}});
+ /*FLY*/if(c.fly){later(c,4800);c.fly.screen(c,n,p,()=>cov===c&&bare());return}
  const e0=c.els.find(e=>e.matches('.emh'));
  if(p&&e0&&!RM()){/* Ember's page turns into the next panel: one box */const A=e0.getBoundingClientRect();n.classList.add('mot-now');c.X.push(()=>n.classList.remove('mot-now'));morph(c,n,p,A,'rgb(26,17,11)','34px');
   e0.style.zIndex=z+1;c.X.push(()=>{e0.style.zIndex=''});c.A.push(e0.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-out',fill:'forwards'}));c.els.forEach(e=>e!==e0&&c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:M,easing:'ease-out',fill:'forwards'})));
