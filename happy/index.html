@@ -1729,13 +1729,14 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
 .bk-sp[lang=hi] .st{letter-spacing:0}
 /* Spanish, Portuguese, German and French spines are read from the bottom up, as printed there */
 .bk-sp:is([lang=es],[lang=pt],[lang=de],[lang=fr]) .st{transform:rotate(180deg)}
-/* one language: one shelf, headed by its "once upon a time" */
+/* one language: headed by its "once upon a time" */
 .bk-tier.one{gap:8px}
 .bk-tier.one .bk-sp{width:calc(var(--bkw)*1.12)}
 .bk-tier.one .bk-shelf{gap:9px}
 .bk-tier.one .bk-tl{display:grid;gap:10px}
-.bk-tier.one .bk-tl b{font:600 clamp(32px,4vw,52px)/1.12 Literata,BkDeva,Georgia,serif;letter-spacing:-.01em}
-.bk-tier.one .bk-tl b[lang=hi]{letter-spacing:0}
+.bk-once{margin:0;display:grid;gap:10px;color:var(--ink,#F4EFE6)}.bk-once span{font-size:15px;font-weight:600;color:var(--ink2)}
+.bk-once b,.bk-tier.one .bk-tl b{font:600 clamp(32px,4vw,52px)/1.12 Literata,BkDeva,Georgia,serif;letter-spacing:-.01em}
+.bk-once b[lang=hi],.bk-tier.one .bk-tl b[lang=hi]{letter-spacing:0}
 /* here the reading time stands on top of every book */
 .bk-tier.one .bk-shelf{padding-top:34px}
 .bk-tier.one .bk-sp .sf{opacity:1;transform:translate(-50%,0);background:none;color:rgba(244,239,230,.82);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;padding:3px 0}
@@ -8394,8 +8395,9 @@ const spine=(b,i)=>`<div role="listitem" style="display:contents"><button type="
 const own=L=>ME==='en'?L:[...L.filter(b=>b.l===ME),...L.filter(b=>b.l!==ME)];
 function draw(){lab.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===bl));
  const L=B.filter(b=>b.l===bl);
- shelf.innerHTML=bl?`<div class="bk-tier one"><p class="bk-tl"><b lang="${bl}">${LL[bl][2]}\u2026</b><span>${L.length} books, short to long</span></p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${LL[bl][1]}">${L.map(spine).join('')}</div></div></div>`
- :TIER.map(([k,n,d])=>`<div class="bk-tier" data-g="${k}"><p class="bk-tl"><b>${n}</b><span>${d}</span></p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${n}, ${d}">${own(B.filter(G[k])).map(spine).join('')}</div></div></div>`).join('')}
+ const once=n=>`<b lang="${bl}">${LL[bl][2]}\u2026</b><span>${n} books, short to long</span>`,rows=L=>TIER.map(([k,n,d])=>`<div class="bk-tier" data-g="${k}"><p class="bk-tl"><b>${n}</b><span>${d}</span></p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${n}, ${d}">${L.filter(G[k]).map(spine).join('')}</div></div></div>`).join('');
+ /* many books in one language: the three rows, as in All. A few: one row, short to long */
+ shelf.innerHTML=!bl?rows(own(B)):L.length>9?`<p class="bk-once">${once(L.length)}</p>`+rows(L):`<div class="bk-tier one"><p class="bk-tl">${once(L.length)}</p><div class="bk-shelfw"><div class="bk-shelf" role="list" aria-label="${LL[bl][1]}">${L.map(spine).join('')}</div></div></div>`}
 try{const v=localStorage.getItem('happy.bk.l');if(v&&LL[v])bl=v}catch(e){}draw();
 lab.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===bl)return;bl=b.dataset.l;try{localStorage.setItem('happy.bk.l',bl)}catch(e){}
  draw();marks();filt(g&&bl&&!B.some(x=>x.l===bl&&G[g](x))?'':g,1);b.scrollIntoView({inline:'center',block:'nearest',behavior:reduce?'auto':'smooth'});
