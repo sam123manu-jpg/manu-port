@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/noto-deva.woff2) format('woff2');unicode-range:U+0900-097F, U+200C-200D, U+25CC}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/noto-deva.woff2) format('woff2');unicode-range:U+0900-097F, U+200C-200D, U+25CC}
 :root{--fg:#fbf3e6;--fg2:rgba(251,243,230,.6);--halo:0 0 3px rgba(14,12,34,.75),0 0 14px rgba(14,12,34,.7),0 0 30px rgba(14,12,34,.45);--sh:0 0 28px rgba(255,180,110,.22),0 2px 16px rgba(0,0,0,.4)}
 body.day{--fg:#2a1b17;--fg2:rgba(42,27,23,.62);--halo:0 0 3px rgba(255,244,230,.9),0 0 14px rgba(255,240,222,.85),0 0 30px rgba(255,236,214,.6);--sh:0 0 22px rgba(255,240,220,.7),0 1px 10px rgba(255,236,214,.6)}
 *{box-sizing:border-box}
@@ -519,7 +519,7 @@ function release(){
  blooms.filter(b=>!b.on).sort((a,b)=>Math.abs(a.wx-ISL)-Math.abs(b.wx-ISL)).forEach((b,i)=>after(.7+i*.28,()=>{b.on=true;addRipple(b.wx,b.y,.6);bell(note(5+i,5),.05,3,clamp((b.wx-ISL)*3,-.8,.8))}));
  after(1.2,()=>say(L1.r1,2600));after(2.2,()=>visit(0));rareStart('meteors');
  after(4.4,()=>say(L1.r2,3600));
- after(9,()=>{if(LG.round>=2){others();return}say('मन में कुछ और भी है?',3600);after(2.2,()=>choose(['हाँ, कुछ और भी','नहीं, अब हल्का लग रहा है'],a=>{if(!/^(no|não|nein|नहीं)/.test(a)){LG.round++;S.sub='ask';say('और क्या?',1e6);after(1.4,()=>feelings())}else others()},'row'))});
+ after(9,()=>{if(LG.round>=2){others();return}say('मन में कुछ और भी है?',3600);after(2.2,()=>choose(['हाँ, कुछ और भी','नहीं, अब हल्का लग रहा है'],a=>{if(!/^(no|não|nein|नहीं|لا)/.test(a)){LG.round++;S.sub='ask';say('और क्या?',1e6);after(1.4,()=>feelings())}else others()},'row'))});
 }
 function others(){
  S.sub='done';

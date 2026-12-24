@@ -105,8 +105,8 @@ document.addEventListener('DOMContentLoaded',async()=>{for(const e of['pointerdo
 return{ready,tint,pic,all,letters,after,get on(){return !done}}})();
 </script>
 <!-- OPN END -->
-<!-- LAN START: Happy in more languages (23 Dec 2026, Manu). English stands at /happy/, every other language is its own page (/happy/hi, /happy/es, /happy/pt = Portugal, /happy/br = Brazil, /happy/de), made from this file by happy-web/extras/languages/make.py. This block picks the right page, draws the lanterns, and keeps the choice. A new language is one more line in L. Source: happy-web/extras/languages/lantern/ -->
-<link rel="alternate" hreflang="en" href="https://manupratap.com/happy/"><link rel="alternate" hreflang="hi" href="https://manupratap.com/happy/hi"><link rel="alternate" hreflang="es" href="https://manupratap.com/happy/es"><link rel="alternate" hreflang="pt-PT" href="https://manupratap.com/happy/pt"><link rel="alternate" hreflang="pt-BR" href="https://manupratap.com/happy/br"><link rel="alternate" hreflang="de" href="https://manupratap.com/happy/de"><link rel="alternate" hreflang="x-default" href="https://manupratap.com/happy/">
+<!-- LAN START: Happy in more languages (23 Dec 2026, Manu). English stands at /happy/, every other language is its own page (/happy/hi, /happy/es, /happy/pt = Portugal, /happy/br = Brazil, /happy/de, /happy/fr, /happy/ar), made from this file by happy-web/extras/languages/make.py. This block picks the right page, draws the lanterns, and keeps the choice. A new language is one more line in L. Source: happy-web/extras/languages/lantern/ -->
+<link rel="alternate" hreflang="en" href="https://manupratap.com/happy/"><link rel="alternate" hreflang="hi" href="https://manupratap.com/happy/hi"><link rel="alternate" hreflang="es" href="https://manupratap.com/happy/es"><link rel="alternate" hreflang="pt-PT" href="https://manupratap.com/happy/pt"><link rel="alternate" hreflang="pt-BR" href="https://manupratap.com/happy/br"><link rel="alternate" hreflang="de" href="https://manupratap.com/happy/de"><link rel="alternate" hreflang="fr" href="https://manupratap.com/happy/fr"><link rel="alternate" hreflang="ar" href="https://manupratap.com/happy/ar"><link rel="alternate" hreflang="x-default" href="https://manupratap.com/happy/">
 <script id="lanJs">
 window.happyLang=(()=>{
 /* only finished languages: hello, its own name, "Choose your language", what Ember answers, her second line, the country when a language stands here twice */
@@ -116,7 +116,9 @@ const L={
  es:['Hola','Español','Elige tu idioma','¡Hola! Soy Ember.','Qué alegría conocerte.'],
  pt:['Olá','Português','Escolhe a tua língua','Olá! Eu sou a Ember.','Que bom conhecer-te.','Portugal'],
  br:['Oi','Português','Escolha o seu idioma','Oi! Eu sou a Ember.','Que bom conhecer você.','Brasil'],
- de:['Hallo','Deutsch','Wähl deine Sprache','Hallo! Ich bin Ember.','Schön, dass du da bist.']};
+ de:['Hallo','Deutsch','Wähl deine Sprache','Hallo! Ich bin Ember.','Schön, dass du da bist.'],
+ fr:['Bonjour','Français','Choisis ta langue','Bonjour\u00a0! Je suis Ember.','Contente de te rencontrer.'],
+ ar:['مرحبًا','العربية','ما لغتك؟','مرحبًا! أنا إمبر.','سعيدة بلقائك.']};
 /* the two kinds of Portuguese: our short name and the real language code */
 const TAG={pt:'pt-PT',br:'pt-BR'},tag=l=>TAG[l]||l,code=t=>{const c=String(t).toLowerCase(),k=Object.keys(TAG).find(k=>TAG[k].toLowerCase()===c),b=c.split('-')[0];return k||(b!=='br'&&L[b]?b:'')};
 const KEY='happy.lang',AUTO='happy.lang.auto',GO='happy.lang.go',R=document.documentElement,here=code(R.lang)||'en',file=/\.html$/.test(location.pathname);
@@ -149,15 +151,15 @@ addEventListener('load',()=>{if(came&&came.set)setTimeout(()=>window.happyEmber&
 return{L,here,tag,came,phone,load,go,lamp,view,join,got,get chosen(){return own(raw(KEY))},set:l=>put(KEY,l),name:L[here][1]+(L[here][5]?' ('+L[here][5]+')':'')}})();
 </script>
 <style id="lanCss">
-@font-face{font-family:'Lan Deva';font-weight:400 800;font-display:swap;src:url(fonts/noto-deva.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+@font-face{font-family:'Lan Deva';font-weight:400 800;font-display:swap;src:url(fonts/noto-deva.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC}@font-face{font-family:'Lan Arab';font-weight:300 900;font-display:swap;src:url(fonts/rubik-arab.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 html.lan-go,html.lan-go body{background:#0A3D83}html.lan-go body>*:not(#fvs){visibility:hidden}
-.lan-l{position:relative;display:block;aspect-ratio:460/455;padding:0;border:0;background:none;color:#3B1703;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:'Schibsted Grotesk','Lan Deva',system-ui,sans-serif;touch-action:manipulation}
+.lan-l{position:relative;display:block;aspect-ratio:460/455;padding:0;border:0;background:none;color:#3B1703;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif;touch-action:manipulation}
 .lan-l span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:inline-size}
 .lan-l span::before{content:"";position:absolute;inset:-44%;background:radial-gradient(closest-side,rgba(255,178,84,.6),rgba(255,160,70,.23) 52%,rgba(255,150,60,0));pointer-events:none;transition:opacity .4s}
 .lan-l img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
 .lan-l b,.lan-l i{position:relative;font-style:normal;white-space:nowrap}
-.lan-l b{font-weight:780;font-size:25cqw;line-height:1.14;letter-spacing:-.02em;margin-top:7%}.lan-l i{font-weight:650;font-size:max(13px,10.5cqw);line-height:1.22;color:#5A2A0A;text-align:center}
-.lan-l:lang(hi) b,.lan-l:lang(hi) i{letter-spacing:0;line-height:1.35}
+.lan-l b{font-weight:780;font-size:25cqw;line-height:1.14;letter-spacing:-.02em;margin-top:7%}.lan-l[lang=fr] b{font-size:20.5cqw;line-height:1.32}.lan-l i{font-weight:650;font-size:max(13px,10.5cqw);line-height:1.22;color:#5A2A0A;text-align:center}
+.lan-l:lang(hi) b,.lan-l:lang(hi) i{letter-spacing:0;line-height:1.35}.lan-l:lang(ar) :is(b,i){letter-spacing:0}
 /* first visit */
 #fv-lan{z-index:4;pointer-events:none}#fvs #fv-lan .lan-l{color:#3B1703;position:absolute;width:var(--lanw);margin:calc(var(--lanw)*-.495) 0 0 calc(var(--lanw)*-.5);pointer-events:auto;transition:transform 1s cubic-bezier(.3,0,.2,1),opacity .7s;animation:lan-in .9s var(--land,0s) cubic-bezier(.22,1,.36,1) backwards}
 @keyframes lan-in{from{opacity:0;transform:translateY(46px) scale(.8)}}
@@ -165,9 +167,9 @@ html.lan-go,html.lan-go body{background:#0A3D83}html.lan-go body>*:not(#fvs){vis
 #fv-lan .lan-l:active span::before{opacity:.5}#fvs #fv-lan .lan-l:focus-visible{outline-offset:6px;border-radius:26px}
 #fv-lan.away .lan-l{pointer-events:none}#fvs #fv-lan.away .lan-l:not(.my){transform:translateY(-34vh) scale(.72);opacity:0;transition:transform 2s cubic-bezier(.4,0,.7,1),opacity 1.5s .2s}
 #fv-lan .lan-l.my{pointer-events:none}#fv-lan .lan-l.up{opacity:0!important;transition:transform 2.8s cubic-bezier(.5,0,.7,.6),opacity 1.2s 1.4s!important}
-#fv-say p.lan-f{opacity:0}#fvs.lan-on #fv-say p{transition:opacity .4s}#fvs.lan-on #fv-say h1{font-size:clamp(30px,8vw,50px)}#fvs #fv-say:lang(hi) :is(h1,p){letter-spacing:0;line-height:1.32;font-family:'Schibsted Grotesk','Lan Deva',system-ui,sans-serif}#fvs.lan-on #fv-say p{font-family:'Schibsted Grotesk','Lan Deva',system-ui,sans-serif}
+#fv-say p.lan-f{opacity:0}#fvs.lan-on #fv-say p{transition:opacity .4s}#fvs.lan-on #fv-say h1{font-size:clamp(30px,8vw,50px)}#fvs #fv-say:is(:lang(hi),:lang(ar)) :is(h1,p){letter-spacing:0;line-height:1.32;font-family:'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif}#fvs.lan-on #fv-say p{font-family:'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif}
 /* Ember's settings */
-.emb-sh.emh .gr-sm.tdy-set .lan-r{order:-2;position:relative;padding-right:76px}.emb-sh .lan-r .lan-m{position:absolute;right:14px;top:50%;width:46px;height:46px;margin-top:-23px;background:url(img/welcome/lantern.webp) center/contain no-repeat;display:grid;place-items:center;font:780 15px/1 'Schibsted Grotesk','Lan Deva',system-ui,sans-serif;letter-spacing:0;color:#3B1703}
+.emb-sh.emh .gr-sm.tdy-set .lan-r{order:-2;position:relative;padding-right:76px}.emb-sh .lan-r .lan-m{position:absolute;right:14px;top:50%;width:46px;height:46px;margin-top:-23px;background:url(img/welcome/lantern.webp) center/contain no-repeat;display:grid;place-items:center;font:780 15px/1 'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:0;color:#3B1703}
 .emb-sh .lan-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;max-width:420px;margin:26px auto 0}
 .emb-sh .lan-g .lan-l{width:100%;filter:brightness(.62) saturate(.8);transition:filter .5s,transform .16s}.emb-sh .lan-g .lan-l span::before{opacity:0}
 .emb-sh .lan-g .lan-l[aria-current]{filter:none}.emb-sh .lan-g .lan-l[aria-current] span::before{opacity:1}.emb-sh .lan-g .lan-l:active{transform:scale(.95)}.emb-sh .lan-g .lan-l:focus-visible{outline:3px solid #FFD27A;outline-offset:3px;border-radius:20px}
@@ -799,9 +801,9 @@ async function say(a,b='',lg){const s=$('say'),k=++say.k;s.classList.add('off');
 const jump=v=>{if(!RM){E.vh=v;E.hop=1}};
 /* ---- steps ---- */
 /*LAN*//* the lanterns: each says hello in one language. The biggest one is the language of the phone. Tap yours: it floats down, Ember wakes and answers in it */
-/* places: x, y, size. An arch around the big one; where there is little room: two rows, or one, of the same size */
-const lanBox=()=>{const B=[...$('lan').children],n=B.length,t=$('say').getBoundingClientRect().bottom+(H<520?6:22),b=seat.y-R0*(H<520?.4:1.5),h=b-t,wide=W>H||W>800,one=wide&&h<190,low=!one&&h<270,z=wide?.86:.76;
- const w=one?Math.min(W*.92/n,h*.96):low?Math.min(W*.31,h*.52,200):wide?Math.min(W*.17,h*.5,200):Math.min(W*.37,h*.42,190),P=one?B.map((x,i)=>[.5+(i-(n-1)/2)*.94/n,.5,1]):low?[[.5,.84,1],[.17,.16,1],[.5,.12,1],[.83,.16,1],[.17,.88,1],[.83,.88,1]]:wide?[[.5,.9,1],[.35,.2,z],[.5,.04,z],[.65,.2,z],[.27,.8,z],[.73,.8,z]]:[[.5,.84,1],[.19,.17,z],[.5,.08,z],[.81,.17,z],[.155,.64,z],[.845,.64,z]];
+/* places: x, y, size, for eight. The big one in the middle, just over Ember, the others in an arch around it; where there is little room: two rows, or one, of the same size */
+const lanBox=()=>{const B=[...$('lan').children],n=B.length,t=$('say').getBoundingClientRect().bottom+(H<520?6:22),b=seat.y-R0*(H<520?.4:1.5),h=b-t,tall=H>W,one=!tall&&h<190,low=!one&&h<270,z=tall?Math.min(.76,.31*h/Math.min(W*.37,h*.42,190)):.84;
+ const w=one?Math.min(W*.94/n,h*.96):low?Math.min(W*.235,h*.5,180):tall?Math.min(W*.37,h*.42,190):Math.min(W*.15,h*.5,190),P=one?B.map((x,i)=>[.5+(i-(n-1)/2)*.95/n,.5,1]):low?[[.378,.9,1],[.134,.1,1],[.378,.1,1],[.622,.1,1],[.866,.1,1],[.134,.9,1],[.622,.9,1],[.866,.9,1]]:tall?[[.5,.84,1],[.18,.1,z],[.5,.04,z],[.82,.1,z],[.16,.5,z],[.84,.5,z],[.17,.92,z],[.83,.92,z]]:[[.5,.9,1],[.365,.16,z],[.5,.02,z],[.635,.16,z],[.235,.46,z],[.765,.46,z],[.35,.9,z],[.65,.9,z]];
  B.forEach((x,i)=>{const p=P[i]||P[0],q=w*p[2];x.style.cssText=`left:${p[0]*W}px;top:${t+Math.max(q/2,Math.min(h-q/2,p[1]*h))}px;--lanw:${q}px;--land:${.12+i*.1}s;--lans:${5.2+i*.6}s`})};
 /* the line under the title: "choose your language" in the other languages, one after the other */
 let lanT=0;function lanTurn(K){clearInterval(lanT);const m=gen,p=$('say').children[1];let i=0;lanT=setInterval(()=>{if(mode!=='lan'||m!==gen){clearInterval(lanT);p.classList.remove('lan-f');p.removeAttribute('aria-hidden');p.removeAttribute('lang');return}if(document.hidden)return;p.setAttribute('aria-hidden','true');p.classList.add('lan-f');setTimeout(()=>{if(mode!=='lan'||m!==gen)return;i=(i+1)%K.length;p.lang=LX.tag(K[i]);p.textContent=LX.L[K[i]][2];p.classList.remove('lan-f')},420)},2600)}
@@ -7432,7 +7434,7 @@ const A=[
  ['add','Add someone to your circle',()=>F().member?'They get a link from you':'Start your circle first','add invite people person friend mum mom dad sister brother girlfriend boyfriend partner family member circle join link','+',()=>F().member?F().invite():F().start()],
  ['write','Write a note to your circle',()=>'A line, photo, voice or video','write send note message photo voice video circle people friend birthday','fnd-r-cir',()=>F().compose(),()=>F().member],
  /*LOK*/['look','Ember\u2019s look',()=>'Pick one, or just her','look looks change dress outfit style shape wave fox leaves curl headphones flame ember back','fnd-ember',()=>E().openSheet(E().lookView)],
- /*LAN*/['lang','Change the language',()=>'Happy in your own words','language languages translate translation english hindi spanish portuguese german bhasha espa\u00f1ol idioma lengua ingl\u00e9s lingua portugues brasil deutsch sprache \u092d\u093e\u0937\u093e \u0939\u093f\u0928\u094d\u0926\u0940 \u0939\u093f\u0902\u0926\u0940 \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940','fnd-r-lang',()=>E().openSheet(E().langView)],
+ /*LAN*/['lang','Change the language',()=>'Happy in your own words','language languages translate translation english hindi spanish portuguese german french arabic bhasha espa\u00f1ol idioma lengua ingl\u00e9s lingua portugues brasil deutsch sprache fran\u00e7ais langue \u0639\u0631\u0628\u064a \u092d\u093e\u0937\u093e \u0939\u093f\u0928\u094d\u0926\u0940 \u0939\u093f\u0902\u0926\u0940 \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940','fnd-r-lang',()=>E().openSheet(E().langView)],
  ['music','Change the music',()=>'Sound for the whole app','music sound song mute volume quiet vibe off','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Rain, fan or stream',()=>'A steady sound, also while you read','rain noise fan stream steady white background sound concentrate focus quiet window tent water','fnd-r-music',()=>happyRdSound.openSheet()],
  ['me','Your account',()=>'Sign in, sign out, another phone','account sign in login log out password email phone new delete profile name','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}]
