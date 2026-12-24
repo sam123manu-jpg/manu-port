@@ -3081,7 +3081,7 @@ const go=i=>{i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({beh
 $('upBtn').addEventListener('click',()=>go(active-1));
 $('downBtn').addEventListener('click',()=>go(active+1));
 /*BUG3*//* the panel that is open on top of the page, or null. Escape and the arrow keys belong to it */
-window.happyOver=()=>[...document.querySelectorAll('[role=dialog],dialog[open],#embBr.emb-on,#sstrip.open')].filter(e=>{if(e.id==='ld'||e.hidden)return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);
+window.happyOver=()=>[...document.querySelectorAll('[role=dialog],dialog[open],/*CAB*/#sstrip.open')].filter(e=>{if(e.id==='ld'||e.hidden)return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);
  return r.width>40&&r.height>40&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&c.visibility!=='hidden'&&+c.opacity>.05&&c.pointerEvents!=='none'}).pop()||null;
 const canScroll=x=>x.scrollHeight>x.clientHeight+4&&/auto|scroll/.test(getComputedStyle(x).overflowY);
 const keyScroll=(e,box)=>{const h=box.clientHeight*.85,d={ArrowDown:90,ArrowUp:-90,PageDown:h,PageUp:-h}[e.key];if(!d)return;e.preventDefault();box.scrollBy({top:d,behavior:reduce||e.repeat?'auto':'smooth'})};
@@ -6121,7 +6121,7 @@ const L=[
  {k:'ans',el:()=>$('m2Ans'),open:()=>{const a=$('m2Ans');return !!a&&!a.hidden},close:()=>{const b=$('m2Ans').querySelector('[data-back]');b&&b.click()}},
  {k:'ln',el:()=>$('lnS'),open:()=>!!$('lnS')&&$('lnS').classList.contains('on'),close:()=>happyLearn.close()},{k:'lnpl',el:()=>$('lnPl'),open:()=>!!$('lnPl')&&$('lnPl').open,close:()=>$('lnPl').close()},/*LRN*/
  {k:'clk',el:strip,open:()=>!!strip()&&strip().classList.contains('open'),close:()=>window.happyClock&&window.happyClock.close()},
- /*BUG3*/{k:'br',el:()=>$('embBr'),open:()=>!!$('embBr')&&$('embBr').classList.contains('emb-on'),close:()=>window.happyEmber&&happyEmber.stopBreath()},
+ 
  {k:'snd',el:()=>$('sndSheet'),open:()=>!!$('sndSheet')&&!$('sndSheet').hidden,close:()=>{$('sndSheet').hidden=true;$('sndDisc').setAttribute('aria-expanded','false')}},
   /*MOT*/{k:'hbs',el:()=>$('hbSheet'),open:()=>!!$('hbSheet')&&!$('hbSheet').hidden,close:()=>$('hbShX').click()}
 ];
@@ -7409,8 +7409,8 @@ const P=[
  ['sunrise','Céu','sunrise','','feel','Um nascer do sol algures, agora mesmo','sun sunrise sunset sky morning sol nascer por do sol ceu manha',page('sunrise')],
  ['shake','Sacode isso','shake','','feel','Dança 60 segundos','dance move energy party song exercise dancar danca mexer energia festa musica exercicio',page('shake')],
  ['calm','Primeira Luz','calm','','calm','Jogo de respiração, 3 min','breathe breathing breath calm game play panic anxious anxiety overwhelmed stress relax ember lake respirar respiracao calma jogo jogar panico ansioso ansiosa ansiedade stress relaxar lago nervos',()=>firstLight.open()],
- ['min','Um minuto de calma','fnd-r-min','','calm','Respira com a Ember','breathe breathing breath minute calm quick panic stress sleep respirar respiracao minuto calma rapido panico stress dormir',ember(()=>{E().startBreath()})],
- ['sit','Fica com a Ember','fnd-ember','','calm','Faz-lhe festas, atira-lhe a bola, tosta um marshmallow','pet ember company alone lonely quiet cuddle flame sleep play ball fetch marshmallow toast draw ride dance teach burn thought worry paper anxious calm flowers ember companhia sozinho sozinha solidao sossego festas mimos dormir brincar bola marshmallow tostar desenhar viagem dancar queimar pensamento preocupacao papel ansiedade calma flores',ember(()=>E().openPet('find'))],
+ ['min','Um minuto de calma','fnd-r-min','','calm','Respira com a Ember','breathe breathing breath minute calm quick panic stress sleep respirar respiracao minuto calma rapido panico stress dormir',ember(()=>{E().openPet('breathe')/*CAB*/})],
+ ['sit','Ember\u2019s cabin','fnd-r-cab','','calm','Cook together, play, or just sit by the fire','pet ember cabin cook cooking soup soups recipe recipes kitchen chocolate hot cocoa chai tea noodles lentil tomato cosy cozy warm home fire stove rain company alone lonely quiet cuddle flame sleep play ball fetch marshmallow toast draw ride dance drum teach burn thought worry paper anxious calm flowers pick bouquet vase meadow puzzle puzzles jigsaw pieces game sit',ember(()=>E().openPet('find'))],
  ['heavy','Um dia pesado','fnd-r-heavy','','calm','Algo suave','sad cry bad day heavy low down hurt depressed worry tired heartbreak triste chorar mau dia pesado em baixo dor deprimido deprimida preocupacao cansado cansada coracao partido desgosto',ember(()=>{E().heavyDay()})],
  ['simple','Em palavras simples','simple','','und','Factos calmos sobre uma preocupação','worry scared war ai money climate news explain fear facts bill bills rent debt preocupacao medo guerra ia dinheiro clima noticias explicar factos conta contas renda divida dividas',page('simple')],
  ['feedfix','Arruma o teu feed','feedfix','','und','Um telemóvel mais simpático','instagram tiktok youtube algorithm phone doomscroll scroll mute unfollow notifications algoritmo telemovel ecra silenciar deixar de seguir notificacoes redes sociais',page('feedfix')],
@@ -8355,7 +8355,7 @@ addEventListener('storage',e=>{if(e.key===TOK&&tokId(e.newValue)!==tokId(e.oldVa
  ly._ns.forEach(async(z,k)=>{const el=ly._sls[k]&&ly._sls[k].querySelector('.m>*');if(!el||(el.tagName==='IMG'?el.naturalWidth:!el.paused))return;const u=await msrc(z.n).catch(()=>'');if(!u)return;z.src=u;const t=el.currentTime||0;el.src=u;if(t)el.currentTime=t})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rec&&rec.cut)rec.cut();return}renew();if(me)/*JOI*/joinedLook().catch(()=>{}).then(()=>me&&fetchNotes()).catch(()=>{});else again()/*BUG3*/});
 let ready=Promise.resolve();const go0=()=>{ready=start()};if(document.readyState==='loading')addEventListener('DOMContentLoaded',go0);else go0();
-window.happyFromUs={/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:()=>me?openCompose():toast('Agora não há ligação. Tenta daqui a pouco.'),get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>openJoin('up',true),/*DET*/ui:{sheet,full,close:closeSheet,after}};/*FND*/window.happyFromUs.invite=invite;/*JOI*/window.happyFromUs.isNew=i=>{const m=user&&members.filter(p=>p.user_id!==user.id)[i];return !!m&&joinedNew().includes(m.user_id)};
+window.happyFromUs={/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:/*CAB: a bowl from Ember's cabin comes with its words and its picture. A note you had begun is never touched*/o=>{if(!me)return toast('Agora não há ligação. Tenta daqui a pouco.');openCompose();const s=$('fruNote'),tx=s&&s.querySelector('#fruTx');if(s)s.classList.toggle('cab-up',!!(o&&o.text));if(!o||!o.text)return;if(!tx)return;if(draft&&(tx.value||att)){toast('You had begun a note. Finish that one first.');return}tx.value=String(o.text).slice(0,140);tx.dispatchEvent(new Event('input',{bubbles:true}));if(!o.pic)return;const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=720;g.fillStyle='#F3E3C6';g.fillRect(0,0,720,720);g.drawImage(i,40,40,640,640);c.toBlob(b=>{if(!b||att||s.dataset.sent||!s.isConnected||!tx.value)return;att={blob:b,ext:'jpg',type:'image/jpeg'};kind='photo';drawAtt(s)},'image/jpeg',.86)};i.src=o.pic},get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>openJoin('up',true),/*DET*/ui:{sheet,full,close:closeSheet,after}};/*FND*/window.happyFromUs.invite=invite;/*JOI*/window.happyFromUs.isNew=i=>{const m=user&&members.filter(p=>p.user_id!==user.id)[i];return !!m&&joinedNew().includes(m.user_id)};
 })();
 </script>
 <!-- FRU END -->
@@ -9502,14 +9502,7 @@ html.emb-up #embCv{z-index:76}html.emb-up #embHit{z-index:77}
 .emb-jar button{border:0;cursor:pointer;padding:0 18px;border-radius:999px;background:#18181B;color:#FFFCF6;font:600 15px var(--ft),system-ui,sans-serif}
 .emb-rest{display:block;margin:16px auto 0;border:0;background:none;cursor:pointer;font:500 13px var(--ft),system-ui,sans-serif;color:#8A857E;text-decoration:underline;text-underline-offset:3px}
 .emb-fly{position:fixed;z-index:78;font:italic 17px 'Literata',Georgia,serif;pointer-events:none;white-space:nowrap;color:#18181B;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
-.emb-br{position:fixed;inset:0;z-index:74;background:radial-gradient(circle at 50% 46%,#2A170D,#0E0907 70%);opacity:0;pointer-events:none;transition:opacity 1.1s;font-family:var(--ft),system-ui,sans-serif}
-.emb-br.emb-on{opacity:1;pointer-events:auto}
-.emb-br .emb-w{position:absolute;left:0;right:0;top:calc(46% + 130px);text-align:center;color:#F4E4CE;font:italic 22px 'Literata',Georgia,serif;padding:0 24px}
-.emb-br .emb-sub{position:absolute;left:0;right:0;bottom:max(36px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
-.emb-br .emb-sub button{border:0;cursor:pointer;color:#F4E4CE;font:500 14px var(--ft),system-ui,sans-serif;padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.08)}
-.emb-br .emb-tp{position:absolute;inset:0}
-.emb-toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:79;background:#18181B;color:#FFFCF6;padding:11px 16px;border-radius:999px;font:500 14px var(--ft),system-ui,sans-serif;transition:opacity .3s;opacity:0;pointer-events:none;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.emb-sh,.emb-scr,.emb-br{transition:none}}
+@media (prefers-reduced-motion:reduce){.emb-sh,.emb-scr/*CAB*/{transition:none}}
 .emb-line{min-height:1.4em}.emb-line.emb-in{animation:embIn .7s ease both}@keyframes embIn{from{opacity:0;transform:translateY(4px)}}
 .emb-sh.emb-stay::before{content:"";position:absolute;left:50%;top:-150px;width:220px;height:220px;margin-left:-110px;border-radius:50%;pointer-events:none;z-index:-1;
  background:radial-gradient(circle,rgba(255,170,90,.55),rgba(255,140,60,.18) 45%,transparent 70%);animation:embGlow 10.9s ease-in-out infinite}
@@ -9628,7 +9621,7 @@ html.emb-up #embHit .emh-dot{opacity:0}
 .emb-lnk{border:0;background:none;cursor:pointer;padding:8px 0;font:500 15px var(--ft),system-ui,sans-serif;color:#6E6A64;text-decoration:underline;text-decoration-color:rgba(110,106,100,.35);text-underline-offset:4px}
 .emb-sh>.emb-lnk{display:block;margin:4px 0 0}
 #embJl::placeholder{color:#7a7166;opacity:1}
-.emb-br .emb-sub #embLong{background:#F4E4CE;color:#2A170D;font-weight:600}
+
 @media (prefers-reduced-motion:reduce){.emb-sh.emb-stay::before,.emb-line.emb-in{animation:none}}
 /* GROW (22 Dec): Ember lives in the menu where Kept was, hearts fly to her, full-screen dance */
 html.emb-tab:not(.emb-hide) #t-kept::before{opacity:0!important}
@@ -9665,12 +9658,7 @@ html.emb-tab:not(.emb-hide) #t-kept::before{opacity:0!important}
 .gr-two .emh-cap b{font-size:17px;white-space:nowrap}.gr-two .emh-cap small{white-space:nowrap}
 .gr-t q{display:block;margin-top:3px;font:italic 14px/1.25 'Literata',Georgia,serif;color:#EBD3B5;quotes:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gr-two .emh-book{height:150px}.gr-two .emh-book .emh-pg{bottom:64px}
-.gr-br{height:150px;background:radial-gradient(90% 80% at 50% 34%,#8A431A,#2B150B 78%)}
-.gr-br u{position:absolute;left:50%;top:43px;border-radius:50%;border:2px solid rgba(255,214,150,.6);width:62px;height:62px;margin:-31px 0 0 -31px;text-decoration:none}
-html .gr-br u:where(:nth-of-type(2)){width:40px;height:40px;margin:-20px 0 0 -20px;background:rgba(255,190,110,.35)}
-.emb-on .gr-br u{animation:grB 10.9s ease-in-out infinite}html .emb-on .gr-br u:where(:nth-of-type(2)){animation-delay:.2s}
-@keyframes grB{0%,100%{transform:scale(.62)}40%{transform:scale(1.12)}}
-@media(prefers-reduced-motion:reduce){.emb-pt.emb-on{transition:none}.emb-on .gr-br u{animation:none}}
+@media(prefers-reduced-motion:reduce){.emb-pt.emb-on{transition:none}/*CAB*/}
 /* LIVES (22 Dec): mirror ball in Shake it off, the photo she brings on a heavy day, birthday, small links */
 .emb-db{position:absolute;left:50%;top:calc(var(--sk-cy,38%) - var(--sk-r,300px)/2 + 6px);width:calc(var(--sk-r,300px)*.27);height:calc(var(--sk-r,300px)*.27);margin-left:calc(var(--sk-r,300px)*-.135);pointer-events:none;transform-origin:50% -400px;animation:embSwing 5s ease-in-out infinite alternate}
 .emb-db b{position:absolute;left:50%;bottom:97%;width:2px;height:60vh;margin-left:-1px;background:linear-gradient(transparent,rgba(60,56,50,.75))}
@@ -9742,16 +9730,15 @@ html.pet-on #embCv{z-index:76}html.pet-on #embHit{pointer-events:none}
 .pet-e{position:absolute;left:50%;bottom:calc(5% + env(safe-area-inset-bottom));transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
 .pet-e.on{opacity:1;visibility:visible;transition-delay:0s}
 .emb-pet .pet-e button{border-bottom:1.5px solid;padding:10px 2px 6px;white-space:nowrap;text-shadow:0 1px 14px rgba(6,8,34,.9)}
-/*WME*/.wm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 10px}
-.wm .emh-d{height:132px;background:#0A1320}
-.wm i{position:absolute;inset:0;background:url(img/ember/pet.webp) no-repeat 74% 72%/320%}
-.wm-s i{background:url(img/ember/night-s.webp) no-repeat 68% 78%/160%;-webkit-mask:linear-gradient(#000 70%,transparent 92%);mask:linear-gradient(#000 70%,transparent 92%)}
-.wm-g i{background:url(img/ember/lake.webp) 70% 50%/112%}
+
+/*CAB*/.wm{margin:0 0 10px}
+.wm .emh-d{display:block;width:100%;height:164px;background:#1E140D}
+.wm i{position:absolute;inset:0;background:url(img/cabin/door.webp) 50% 50%/cover}
 .wm canvas{position:absolute;inset:0;width:100%;height:100%}
-.wm .emh-d::after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(transparent,rgba(9,14,24,.62) 52%,rgba(9,14,24,.92))}
-.wm-g.emh-d::after{background:linear-gradient(transparent,rgba(74,34,22,.6) 52%,rgba(58,26,18,.92))}
-.wm .emh-cap{left:12px;right:4px;bottom:10px}
-.emb-sh.emh .wm .emh-cap b{font-size:18px;white-space:nowrap}.wm .emh-cap small{white-space:nowrap;opacity:.9}
+.wm .emh-d::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,13,8,.86),rgba(24,13,8,.5) 34%,transparent 58%)}
+.wm .emh-cap{left:16px;right:46%;bottom:14px}
+.emb-sh.emh .wm .emh-cap b{font-size:21px;line-height:1.08}.wm .emh-cap small{opacity:.95}
+.gr-one{margin:0 0 10px}.gr-one+.tdy-hard{margin-top:0}.gr-one .emh-book{display:block;width:100%;height:122px}.gr-one .emh-pg{bottom:62px}
 .pet-tip{position:fixed;left:0;top:0;z-index:47;border:0;min-height:44px;padding:0 15px;background:#FFF8EC;color:#2A1A10;font:700 16px/1 var(--ft),system-ui,sans-serif;border-radius:16px 16px 4px 16px;box-shadow:0 10px 24px -6px rgba(20,30,60,.45);opacity:0;transition:opacity .35s;cursor:pointer;touch-action:manipulation}
 .pet-tip.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.emb-pet,.emb-pet.on,.pet-say,.pet-hint{transition-duration:.01s}}
@@ -9811,11 +9798,113 @@ html.pet-on .ply-fr{display:block}
 @media(max-height:720px) and (min-width:640px){.emb-pet.ply .pet-say,.emb-pet.ply.brn .pet-say{left:max(5vw,24px,env(safe-area-inset-left));top:50%;bottom:auto;width:min(32vw,430px);transform:translateY(-70%);text-align:left;font-size:clamp(24px,3.4vw,42px)}.emb-pet.ply .pet-hint{bottom:calc(3% + env(safe-area-inset-bottom))}}
 @media(min-width:700px) and (min-height:721px){.emb-pet.ply.brn .pet-say{bottom:calc(6% + 46px)}}
 /* PLY CSS END */
+/* CABIN CSS START */
+/* BTN CSS START (23 Dec 2026, Manu: "think a bit more on how the buttons should look and feel"). Buttons are small enamel plates, made of the same enamel as the pot:
+   yellow = the one main thing, cream with a red rim = the other choices, dark green-blue (like the drawers) = quiet. They sit up from the room, sink when you press and spring back.
+   Names of things are little paper tags on a string: you read them, you do not press them. Pictures: render/btn.py */
+.emb-pet .cab-b{position:relative;isolation:isolate;min-height:54px;padding:0 20px 5px;border:0;border-radius:18px;background:none;color:#3A1A0D;font:700 18px/1.15 var(--ft),system-ui,sans-serif;letter-spacing:-.005em;text-shadow:0 1px 0 rgba(255,255,255,.35);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .3s var(--cv,cubic-bezier(.32,.72,0,1))}
+.emb-pet .cab-b::before,.emb-pet .cab-b::after{content:"";position:absolute;inset:-2px -3px -8px;z-index:-1;border:solid transparent;/* the same colour under the plate, so no thin lines show where its nine pieces meet */background:linear-gradient(var(--pl,#F8E5C6),var(--pl,#F8E5C6)) 50% 42%/calc(100% - 26px) calc(100% - 30px) no-repeat border-box;border-width:20px 24px 26px;border-image:url(img/cabin/b-cream.webp) 60 72 78 fill;filter:drop-shadow(0 7px 7px rgba(20,8,3,.5));transition:opacity .16s linear}
+.emb-pet .cab-b::after{border-image-source:url(img/cabin/b-cream-d.webp);opacity:0;filter:drop-shadow(0 2px 2px rgba(20,8,3,.55))}
+.emb-pet .cab-b.main{color:#3A1A06;--pl:#F8B15A}.emb-pet .cab-b.main::before{border-image-source:url(img/cabin/b-main.webp)}.emb-pet .cab-b.main::after{border-image-source:url(img/cabin/b-main-d.webp)}
+.emb-pet .cab-b.quiet{color:#FFF0D8;--pl:#406F6A;text-shadow:0 1px 1px rgba(0,20,20,.5)}.emb-pet .cab-b.quiet::before{border-image-source:url(img/cabin/b-quiet.webp)}.emb-pet .cab-b.quiet::after{border-image-source:url(img/cabin/b-quiet-d.webp)}
+/* down in 90 ms, back up in 300 */
+.emb-pet .cab-b:is(:active,.dn){transform:translateY(4px);transition-duration:.09s}.emb-pet .cab-b:is(:active,.dn)::after{opacity:1;transition-duration:.06s}.emb-pet .cab-b:is(:active,.dn)::before{opacity:0;transition-duration:.06s}
+.emb-pet .cab-b:disabled{opacity:.55;pointer-events:none}
+.emb-pet .cab-b:focus-visible{outline:3px solid #FFF3DC;outline-offset:5px}
+@media(hover:hover){.emb-pet .cab-b:hover::before{filter:drop-shadow(0 9px 10px rgba(20,8,3,.5)) brightness(1.06)}}
+/* lights low: the plates go dimmer with the room */
+.emb-pet.low .cab-b::before{filter:drop-shadow(0 7px 7px rgba(8,3,1,.6)) brightness(.88)}
+@media(prefers-reduced-motion:reduce){.emb-pet .cab-b,.emb-pet .cab-b:is(:active,.dn){transform:none}}
+/* names: a paper tag with a hole and a bit of string, each hangs a little differently */
+.emb-pet .cab-tag{padding:6px 11px 7px 23px;color:#3A1A0D;font:700 15px/1.1 var(--ft),system-ui,sans-serif;letter-spacing:-.005em;isolation:isolate;filter:drop-shadow(0 3px 3px rgba(20,8,3,.45));rotate:-1.6deg}
+.emb-pet .cab-tag:nth-child(3n){rotate:1.8deg}.emb-pet .cab-tag:nth-child(3n+1){rotate:-.8deg}
+.emb-pet .cab-tag::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 calc(100% - 9px),0 9px);background:radial-gradient(circle at 12px 50%,#4A2415 0 2.6px,#C8431F 3.1px 4.9px,transparent 5.4px),linear-gradient(#FFF8EA,#F6E6C8)}
+.emb-pet .cab-tag::after{content:"";position:absolute;left:2px;top:50%;width:11px;height:13px;margin-top:-14px;border:1.6px solid #E9D3A6;border-right-color:transparent;border-bottom-color:transparent;border-radius:9px 0 0 0;rotate:-14deg}
+@media(min-width:900px) and (min-height:600px){.emb-pet .cab-tag{font-size:16px}}
+/* BTN CSS END */
+/* ROOM CSS START (23 Dec 2026): Ember's cabin. The look of the buttons and names comes from btn.css; here is only where they stand. One curve, 140 / 300 / 420 ms */
+.emb-pet.cab{--cv:cubic-bezier(.32,.72,0,1);--bar:#4A2C1B;--bar-t:#1D2A20;-webkit-tap-highlight-color:transparent}
+.emb-pet.cab.low{--bar:#1E110B;--bar-t:#0E130F}.emb-pet.cab.out{--bar:#2B3527;--bar-t:#1F4280}
+/* before the room has loaded: a warm dark wall and the glow of the fire. She is there from the first moment */
+.emb-pet.cab::before{background:radial-gradient(60% 34% at 58% 74%,#7A3512,transparent),linear-gradient(#1B241C 0 58%,#2A170D 74%)}.emb-pet.cab.out::before{background:linear-gradient(#0A2A66 40%,#07100F 64%)}
+.emb-pet.cab .pet-c,.emb-pet.cab:not(.out) .pet-b,.emb-pet.cab .ply-sh{display:none}
+.emb-pet.cab canvas,.emb-pet.cab .emb-pth,.emb-pet.cab .emb-ptf,.emb-pet.cab .pet-b{pointer-events:none}
+.emb-pet.cab:not(.out) .emb-pth{width:440px;height:550px;margin:-338px 0 0 -220px;transform-origin:50% 338px}.emb-pet.cab:not(.out) .emb-ptf{width:360px;height:96px;margin:-48px 0 0 -180px}
+.cab-bx,.cab-tgs{position:absolute;left:0;top:0;transform-origin:0 0}
+.cab-bx{opacity:0;transition:opacity .42s var(--cv),visibility 0s 0s}.cab-bx.rdy{opacity:1}
+.emb-pet.out .cab-bx{opacity:0;visibility:hidden;transition:opacity .42s var(--cv),visibility 0s .42s}
+.emb-pet.out .ply-fl{animation:cabIn .42s var(--cv) both}@keyframes cabIn{from{opacity:0}}
+.cab-bx i,.cab-bx img{position:absolute;display:block;max-width:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.cab-bx img{pointer-events:none}.cab-bx [hidden]{display:none}
+.cab-rm{left:0;top:0;width:100%;height:100%}
+/* the lamps: slower than a button on purpose, it is light and not a control */
+.cab-lo{opacity:0;transition:opacity 1.2s ease}.emb-pet.low .cab-lo{opacity:1}
+.cab-win{overflow:hidden;background:#3B4F6B}.cab-win img{inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 50%;transition:filter 1.2s ease}.cab-l .cab-win img{object-position:50% 62%}
+.cab-win canvas{position:absolute;inset:0;width:100%;height:100%}
+.emb-pet.low .cab-win img{filter:brightness(.55) saturate(.9)}
+.cab-co{opacity:.25;background:radial-gradient(closest-side,rgba(255,120,40,.75),rgba(255,90,20,.3) 55%,transparent);mix-blend-mode:screen}
+.cab-lt{opacity:.6;background:radial-gradient(closest-side,rgba(255,168,84,.34),rgba(255,140,60,.15) 42%,rgba(255,120,50,.05) 70%,transparent);will-change:opacity;pointer-events:none}
+.emb-pet .cab-o{position:absolute;min-height:0;padding:0;touch-action:none;cursor:pointer}
+.emb-pet .cab-vase{pointer-events:none}.cab-vase img{inset:0;width:100%;height:100%}
+.emb-pet .cab-o i{transition:transform .14s var(--cv)}.emb-pet .cab-o:active i{transform:scale(.95)}.emb-pet .cab-window:active i{transform:none}
+.cab-o i img{inset:0;width:100%;height:100%}
+.cab-ball i img{inset:3%;width:94%;height:94%;object-fit:contain;filter:brightness(.86);transition:opacity .14s}/* it lies in the basket: the front rim hides its lowest part */.cab-ball i{clip-path:ellipse(86% 82% at 50% 0)}.cab-ball.out img{opacity:0}
+.cab-o img,.cab-rim,.cab-flv{transition:filter 1.2s ease}.emb-pet.low .cab-o img,.emb-pet.low .cab-rim,.emb-pet.low .cab-flv{filter:brightness(.42) saturate(.9)}
+@media(hover:hover){.cab-o:hover i{filter:brightness(1.12)}}
+.cab-nf{transform-origin:47% 91%;animation:plyGrow 1.5s cubic-bezier(.3,1.5,.5,1) both}
+/* a picture that did not come: a plain shape in its place */
+.cab-bx img.no{background:rgba(150,130,112,.55);border-radius:12%;color:transparent}.cab-bx .cab-rm.no{opacity:0}.emb-pet.low .cab-lo.no{opacity:1;clip-path:inset(2px);background:rgba(14,9,8,.5);border-radius:0}
+/* the finished puzzle on the wall. Its light is a frame of light, the picture is a plain box */
+.cab-jig-frame i{inset:0}/* room for the finger */:is(.cab-jig-frame,.cab-old)::after{content:"";position:absolute;inset:-8px}.cab-jig-frame canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 4px rgba(10,5,2,.45));transition:filter 1.2s ease}.emb-pet.low .cab-jig-frame canvas{filter:brightness(.42) saturate(.9)}
+.cab-bx .cab-auf{border-radius:4px;box-shadow:0 0 0 1.5px rgba(255,214,140,.75),0 0 16px 5px rgba(255,190,96,.6)}
+/* names on the wall */
+.cab-tgs{pointer-events:none}.emb-pet .cab-tag{position:absolute;translate:-50% -100%;white-space:nowrap;opacity:0;transition:opacity .3s var(--cv)}
+.cab-bx:not(.rdy)~.cab-tgs{visibility:hidden}.cab-tag[data-a=b]{translate:-50% 0}.cab-tag[data-a=m]{translate:-50% -50%}
+.cab-tag.on{opacity:1;transition-duration:.12s}/* above the ball or the marshmallow that you lift */.emb-pet .cab-tag.hi{margin-top:-78px}
+/* the soft light around what you can touch. Only its strength changes, so it costs nothing. It goes while you play, cook or sit outside, and in the quiet room, where the three buttons say it all */
+.cab-aus{position:absolute;inset:0;pointer-events:none;transition:opacity .5s var(--cv)}.cab-bx .cab-au{position:absolute;opacity:.62;animation:cabAu 4.4s ease-in-out infinite;animation-delay:calc(var(--n)*-.62s);transition:opacity .3s var(--cv)}
+@keyframes cabAu{0%,100%{opacity:.42}50%{opacity:.86}}
+.cab-bx .cab-au.on{animation:none;opacity:1}.cab-bx .cab-au.no{display:none}
+.emb-pet:is(.sub,.out,.pad,.cabck,.hlp-on) .cab-aus,.cab-bx:not(.rdy) .cab-aus{opacity:0}.emb-pet:is(.sub,.out,.pad,.cabck,.hlp-on) .cab-au{animation-play-state:paused}
+.emb-pet.low .cab-aus{opacity:0}.emb-pet.low .cab-au{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.cab-bx .cab-au{animation:none;opacity:.75}}
+/* Cook's layer: over the room, under her, her words and the Back button */
+.cab-lay{position:absolute;inset:0;opacity:0;transition:opacity .3s var(--cv);touch-action:none}.cab-lay.on{opacity:1}.cab-lay[hidden]{display:none}
+/* the page has an old .ck rule (a small tick, 18 px high). It must not touch Cook */.cab-lay>.ck{display:block;width:auto;height:auto;margin:0;transition:none}
+.emb-pet.cabck .pet-hint{display:none}
+/* while the water heats, Cook's own button stands there */.emb-pet.ck-on .cab-fn{display:none}.emb-pet.low .ck-rd{display:none!important}
+/* the buttons at the bottom */
+.cab-ft>div,.cab-ch,.cab-ask{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px;pointer-events:none;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s var(--cv),translate .3s var(--cv),visibility 0s .3s}
+.cab-ft>div>*,.cab-ch>*,.cab-ask>*{pointer-events:auto}
+.emb-pet.on:not(.low):not(.sub):not(.pad):not(.out):not(.cabck):not(.hlp-on) .cab-fn,.emb-pet.on.low:not(.brt):not(.hlp-on):not(.out) .cab-fq,.emb-pet.on.pad .cab-ch,.emb-pet.on .cab-ask.on{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+.cab-fq{max-width:430px;margin:0 auto}.cab-fq>*{flex:1 1 auto;white-space:nowrap}.emb-pet .cab-fq .cab-b{padding-left:12px;padding-right:12px}.cab-fq .quiet{flex:0 0 auto}.emb-pet .cab-fq .cab-b.quiet{padding-left:20px;padding-right:20px}
+.cab-ask{max-width:520px;margin:0 auto}.emb-pet.cab-as .cab-fn{opacity:0!important;visibility:hidden!important}
+/* her words, the hint, the note */
+.emb-pet.cab .pet-say{top:max(9%,70px);width:min(86vw,680px);text-shadow:0 2px 22px rgba(12,8,4,.85),0 0 3px rgba(12,8,4,.4)}
+/* the paper hangs low here, so her words can stay at the top */.emb-pet.cab.ply.brn .pet-say{top:max(9%,70px);bottom:auto}
+.emb-pet.cab .pet-hint{bottom:calc(84px + env(safe-area-inset-bottom));text-shadow:0 1px 10px #140A05,0 0 3px #140A05}
+.emb-pet.cab.sub .pet-hint,.emb-pet.cab.brt .pet-hint{bottom:calc(5% + env(safe-area-inset-bottom))}
+/* quiet: the buttons are at the bottom, so the hint stands under her words */.emb-pet.cab.low:not(.brt) .pet-hint{bottom:auto;top:calc(max(9%,70px) + 74px)}
+.emb-pet.cab .hlp{background:linear-gradient(rgba(30,17,11,0),#1E110B 64px)}
+html.pet-on.fl-open .emb-pet,html.pet-on.fl-open .emb-pet *,html.pet-on.fl-open .ply-fr{visibility:hidden!important}
+.emb-pet.cab .hlp-ln:not([aria-checked=true]){background:#4A2F22}
+@media(max-width:359px){.emb-pet .cab-fq .cab-b{font-size:15.5px;padding-left:8px;padding-right:8px}}
+@media(min-width:700px) and (min-height:600px){.cab-ft>div,.cab-ch,.cab-ask{bottom:22px;gap:14px}.cab-fq{max-width:none}.cab-fq>*,.cab-fq .quiet{flex:0 0 auto}.emb-pet .cab-fq .cab-b.quiet{padding-left:20px;padding-right:20px}}
+@media(max-height:480px){.cab-ft>div,.cab-ch{justify-content:flex-end;bottom:calc(10px + env(safe-area-inset-bottom));padding-right:max(14px,env(safe-area-inset-right))}.cab-fq{flex-direction:column;align-items:stretch;width:max-content;min-width:190px;margin:0 0 0 auto}.cab-fq>*,.cab-fq .quiet{flex:none}.emb-pet.cab .pet-say{top:56px}
+ .emb-pet.cab .hlp{background:linear-gradient(90deg,rgba(30,17,11,0),#1E110B 56px)}.emb-pet.cab .pet-hint,.emb-pet.cab.low:not(.brt) .pet-hint{top:auto;bottom:12px}}
+@media(max-height:720px) and (min-width:640px){.emb-pet.cab .pet-say,.emb-pet.cab.ply.brn .pet-say{left:auto;right:max(4vw,20px,env(safe-area-inset-right));top:30%;transform:none;width:min(31vw,400px);text-align:left}}
+@media(prefers-reduced-motion:reduce){.cab-ft>div,.cab-ch,.cab-ask{translate:0 0}.cab-o i{transition:none}.cab-nf{animation:cabIn .3s both}}
+/* ROOM CSS END */
+
+/* a bowl for somebody: the note opens over the room, and the room is still there behind it */
+#fruNote.cab-up{z-index:82}
+
+/* the Arabic page runs from right to left: every line finds its own direction, so an English line keeps its full stop at the end */
+html[dir=rtl] .emb-pet.cab :is(p,b,small,h2,h3,li,span,button),html[dir=rtl] .ck-nm{unicode-bidi:plaintext}
+/* CABIN CSS END */
 </style>
 <canvas id="embCv" aria-hidden="true"></canvas>
 <button type="button" id="embHit" aria-label="Ember. Toca e a Ember pergunta-te como vai a cabeça. Carrega sem largar para respirares com ela."></button>
-<div class="emb-br" id="embBr"><div class="emb-tp" id="embTp"></div><div class="emb-w" id="embBw">Inspira</div>
- <div class="emb-sub"><button type="button" id="embPace">Marcar o meu ritmo</button><button type="button" id="embDone">Já chega</button></div></div>
 <div class="emb-scr" id="embScr"></div>
 <section class="emb-sh" id="embSh" role="dialog" aria-modal="true" aria-label="Ember"></section>
 <div class="emb-toast" id="embToast" role="status"></div>
@@ -9823,7 +9912,7 @@ html.pet-on .ply-fr{display:block}
 (()=>{
 const $=id=>document.getElementById(id),D=document.documentElement;
 const cv=$('embCv');if(!cv)return;
-[cv,$('embHit'),$('embBr'),$('embScr'),$('embSh'),$('embToast')].forEach(n=>document.body.appendChild(n));
+[cv,$('embHit'),/*CAB*/$('embScr'),$('embSh'),$('embToast')].forEach(n=>document.body.appendChild(n));
 let g=cv.getContext('2d');const HIT=$('embHit'),S=$('embSh'),SC=$('embScr');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lap=()=>(typeof VW==='number'?VW:innerWidth)>=1000;
@@ -10061,7 +10150,7 @@ let BG=null;const lower=()=>{if(!breathing&&!sheetOn&&!BG&&!peek&&!meal&&!dance&
   :l?`<div class="emb-bl acc-fold"></div><div><p>${l.from?(emhEsc(l.from))+' escreveu-te algo bonito':'Guardaste uma memória feliz '+(whenWas(l.at||Date.now()))}. Queres ver?</p><button type="button" class="emb-bs">Sim, mostra</button></div>`:`<div><p>Estou aqui. Respiramos um minuto?</p><button type="button" class="emb-bs">Respira comigo</button></div>`;
  if(o)d.innerHTML=o.html;/*ACC*/
  d.insertAdjacentHTML('beforeend','<button type="button" class="emb-bx" aria-label="Fechar">\u00d7</button>');document.body.appendChild(d);
- const go=()=>{bringEnd();if(o){setTimeout(o.go,300);return}if(x)setTimeout(()=>window.happyKeep&&(happyKeep.show?happyKeep.show(x.slug):happyKeep.open()),260);else if(l)setTimeout(()=>window.happyJar&&happyJar.show(l.id),260);else setTimeout(startBreath,420)};
+ const go=()=>{bringEnd();if(o){setTimeout(o.go,300);return}if(x)setTimeout(()=>window.happyKeep&&(happyKeep.show?happyKeep.show(x.slug):happyKeep.open()),260);else if(l)setTimeout(()=>window.happyJar&&happyJar.show(l.id),260);else setTimeout(()=>openPet('breathe')/*CAB*/,420)};
  d.querySelectorAll('.emb-bs,.emb-bp').forEach(b=>b.onclick=go);d.querySelector('.emb-bx').onclick=()=>bringEnd();
  const r=lap()?34:27,b=()=>d.getBoundingClientRect();peek={x:0,y:0,r,out:0,hold:1};peek.x=b().left+parseFloat(getComputedStyle(d).paddingLeft)-r*(lap()?2:1.85);peek.y=VH-r*1.02-(lap()?18:12);
  E.x=peek.x;E.y=VH+r*3.4;E.r=r;E.s=1;E.a=1;lastK='pk';TW={x0:E.x,y0:E.y,r0:r,t0:performance.now()+120,d:RM?1:560,f:u=>back(Math.max(0,u))};D.classList.add('emb-up');clearTimeout(feedHer.up);express('happy',3);
@@ -10087,8 +10176,8 @@ function langView(){S.classList.add('acc-big');happyLang.view(S);bindCommon();S.
 function bdayView(){const b=LS.get(BK,null)||[0,0],M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
  S.innerHTML=`<h2>Quando é o teu<br>aniversário?</h2><p class="gr-sub">Só para eu poder pôr o meu chapéu.${window.happyAcc&&happyAcc.on?'':' Fica neste dispositivo.'}</p><div class="emb-bd"><select aria-label="Dia" id="embBd"><option value="">Dia</option>${Array.from({length:31},(_,i)=>`<option${b[1]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Mês" id="embBm"><option value="">Mês</option>${M.map((m,i)=>`<option value="${i+1}"${b[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><button type="button" class="emb-bs" id="embBo">Lembra-te disto</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">${b[0]?'Voltar':'Agora não'}</button>`;bindCommon();
  $('embBo').onclick=()=>{const d=+$('embBd').value,m=+$('embBm').value;if(!d||!m){$(d?'embBm':'embBd').focus();return}const mx=new Date(2024,m,0).getDate();LS.set(BK,[m,Math.min(d,mx)]);bday=isBday();E.hop=9;express('happy',2);burst(10);closeSheet();toast(bday?'Feliz aniversário!':'Vou ter o meu chapéu pronto.')}}
-function forget(){/*LOK*/look=null;LS.set(LK,null);taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('Um novo começo. Mostra-me aquilo de que gostas.')}
-function freshView(){S.innerHTML=`<h2>Começar de novo?</h2><p class="gr-sub">Vou aprender outra vez aquilo de que gostas${LS.get(BK,null)?' e o teu aniversário':''}. Tudo o que guardaste fica aqui.</p><button type="button" class="emb-bs" id="embFr">Começar de novo</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Agora não</button>`;bindCommon();$('embFr').onclick=forget}
+function forget(){/*CAB*/cabLoad();if(cabS.mem){delete cabS.mem;cabSave()}/*LOK*/look=null;LS.set(LK,null);taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('Um novo começo. Mostra-me aquilo de que gostas.')}
+function freshView(){S.innerHTML=`<h2>Começar de novo?</h2><p class="gr-sub">Vou aprender outra vez aquilo de que gostas${(cabLoad(),Object.keys(cabS.mem||{}).some(k=>k!=='no'&&k!=='ok'))?LS.get(BK,null)?', your answers in the cabin and your birthday':' and your answers in the cabin':LS.get(BK,null)?' e o teu aniversário':''}. Tudo o que guardaste fica aqui.</p><button type="button" class="emb-bs" id="embFr">Começar de novo</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Agora não</button>`;bindCommon();$('embFr').onclick=forget}
 
 /* ---------- YOURS (22 Dec): what you like shapes her. Parts are made of her own fire, or are real things in the same look as her glasses.
    One part from what you like most, and a second from the next one, if it sits somewhere else on her. Her face and body never change.
@@ -10359,9 +10448,9 @@ function put(n,x,y){const tf=`translate(${x}px,${y}px)`;n.__x=x;n.__y=y;if(n.__t
 function follow(){if(!gd)return;const b=GD.getClientRects()[0];if(!b||(lastK==='home'?!homeOpen():(lastK==='read'||lastK==='movies')&&!shown(lastK))){ground(null,1);return}
  const dx=b.left-gx,dy=b.top-gy;gx=b.left;gy=b.top;if(!dx&&!dy)return;E.x+=dx;E.y+=dy;for(const p of sparks){p.x+=dx;p.y+=dy}}
 function ground(to,gone){if(to===gd)return;if(!gone)follow();if(to===gd)return;const had=document.activeElement===HIT,at=[cv,HIT].map(n=>{const o=n.parentNode===GD;return[n,(n.__x||0)+(o?gx:0),(n.__y||0)+(o?gy:0)]}),bar=lastK==='bar';
- if(HIT.parentNode===GD||to&&!bar)document.body.insertBefore(HIT,$('embBr'));
+ if(HIT.parentNode===GD||to&&!bar)document.body.insertBefore(HIT,/*CAB*/$('embScr'));
  if(to){GD.className=bar?'bar':'';GD.style.height=bar?'0':GD.style.height;GD.__h=0;GD.style.zIndex=to===document.body?lastK==='home'?40:4:'';GD.append(cv);if(!bar)GD.append(HIT);to.appendChild(GD);const b=GD.getBoundingClientRect();gx=b.left;gy=b.top}
- else{document.body.insertBefore(cv,$('embBr'));document.body.insertBefore(HIT,$('embBr'));GD.remove();gx=gy=0}
+ else{document.body.insertBefore(cv,/*CAB*/$('embScr'));document.body.insertBefore(HIT,$('embScr'));GD.remove();gx=gy=0}
  gd=to;for(const[n,x,y]of at){const o=n.parentNode===GD;put(n,x-(o?gx:0),y-(o?gy:0))}HIT.__k='';if(had&&document.activeElement!==HIT)HIT.focus({preventScroll:true})}
 /* a page change takes a picture of her first: she has to float by then */
 new MutationObserver(()=>{if(gd&&D.classList.contains('fel-vt'))ground(null)}).observe(D,{attributes:true,attributeFilter:['class']});
@@ -10421,27 +10510,14 @@ addEventListener('pointerup',()=>{if(acOld&&breathing&&!document.hidden)sound(.3
 let holdT,downAt=0;
 HIT.addEventListener('pointerdown',e=>{if(breathing)return;e.preventDefault();lastInput=performance.now();
  if(resting){resting=false;LS.set('happy.ember.rest',false);frame.still=null;frame.stillAt=0;E.hop=8;E.flare=.6;express('happy',1.4);toast('Olá outra vez.');downAt=0;return}
- downAt=performance.now();E.ts=1.25;E.tlx=0;E.tly=-.3;glanceEnd=E.t+1.5;sound(.3,.6);holdT=setTimeout(()=>{downAt=0;startBreath()},1400)});
+ downAt=performance.now();E.ts=1.25;E.tlx=0;E.tly=-.3;glanceEnd=E.t+1.5;sound(.3,.6);holdT=setTimeout(()=>{downAt=0;/*CAB*/E.ts=1;sound(0,.8);openPet('breathe')},1400)});
 const up=()=>{clearTimeout(holdT);if(breathing)return;E.ts=1;sound(0,.8);if(downAt&&performance.now()-downAt<450){E.hop=8;sheetOn?openPet('sheet'):openSheet()}downAt=0};
 HIT.addEventListener('pointerup',up);HIT.addEventListener('pointercancel',up);
 HIT.addEventListener('pointerleave',()=>{if(downAt){clearTimeout(holdT);E.ts=1;sound(0,.8);downAt=0}});
 HIT.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resting?(resting=false,LS.set('happy.ember.rest',false)):sheetOn?openPet('sheet'):openSheet()}});
 HIT.addEventListener('contextmenu',e=>e.preventDefault());
 
-let braf,period=10.9,targetP=10.9,phase=0,lastB=0,breathEnd=0,taps=[];
-function startBreath(){$('embLong')?.remove();breathing=true;LV.stay('breath',true);/*BUG4*/D.classList.add('emb-up');E.ts=1;E.breath=E.s;E.expr='sleep';exprEnd=0;$('embBr').classList.add('emb-on');period=targetP=10.9;phase=0;lastB=performance.now();breathEnd=lastB+60000;$('embBw').dataset.k='';sound(.32,2);bloop()}
-function stopBreath(){breathing=false;LV.stay('breath',false);/*BUG4*/cancelAnimationFrame(braf);$('embBr').classList.remove('emb-on');E.breath=0;sound(0,2);express('happy',1.4);setTimeout(lower,900)}
-function bloop(){braf=requestAnimationFrame(bloop);const t=performance.now();/*BUG4*/if(t-lastB>1500){breathEnd+=t-lastB;lastB=t}const dt=(t-lastB)/1000;lastB=t;
- period+=(targetP-period)*(1-Math.exp(-dt/15));phase=(phase+dt/period)%1;const inh=.4;
- const k=phase<inh?.5-.5*Math.cos(Math.PI*phase/inh):.5+.5*Math.cos(Math.PI*(phase-inh)/(1-inh));
- E.breath+=((2.2+2*k)*/*LOK*/Math.min(1,(VH*.46-8)/290)-E.breath)*Math.min(1,dt*6);
- const w=$('embBw');if(breathEnd!==Infinity&&w.dataset.k!=='pace')w.textContent=phase<inh?'Inspira':'Larga';
- if(t>breathEnd){w.textContent='Passou um minuto. Fica o tempo que quiseres.';breathEnd=Infinity;if(window.firstLight&&!$('embLong')){const b=document.createElement('button');b.type='button';b.id='embLong';b.textContent='Para o lago';b.onclick=e=>{e.stopPropagation();stopBreath();setTimeout(()=>firstLight.open(),500)};$('embDone').before(b)}}}
-$('embDone').onclick=stopBreath;
-$('embPace').onclick=e=>{e.stopPropagation();taps=[];const w=$('embBw');w.dataset.k='pace';w.textContent='Toca onde quiseres, ao teu ritmo';$('embTp').onclick=tap};
-function tap(){taps.push(performance.now());E.flare=.5;if(taps.length>=4){const iv=(taps[3]-taps[0])/3/1000;period=Math.max(1.2,iv*2);targetP=10.9;phase=0;$('embTp').onclick=null;
- const w=$('embBw');w.textContent='A Ember apanhou o teu ritmo';setTimeout(()=>{w.dataset.k=''},2200)}}
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(breathing)stopBreath();else if(sheetOn)closeSheet()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sheetOn/*CAB*/)closeSheet()});
 
 /* ---------- 3. catches what you keep (hearts anywhere) ---------- */
 function burst(n,v=1){const k=Math.max(1,E.r/26);for(let i=0;i<n;i++)sparks.push({x:E.x+(Math.random()-.5)*E.r,y:E.y-E.r*((v>1?2.2:.8)+lift),vx:(Math.random()-.5)*110*k*v,vy:(-40-Math.random()*70)*k*v*.8,life:0,max:.8+Math.random()*.6*v,s:1.5*Math.min(2.4,k)})}
@@ -10455,7 +10531,6 @@ function story(){const P=LS.get('happy.rd.pos',{}),fresh=SHORT.filter(k=>!P[k]);
 /* Ember asks one gentle question (21 Dec): It's a lot -> the lake (First Light) / Need something gentle / Okay, actually. Staying = slow glow + small kind lines. */
 const KIND=['Aqui não tens de fazer nada.','Que bom, só estar aqui.','O chá pode esperar.','Devagar também é uma velocidade.','Podes baixar um bocadinho os ombros.','Agora não há nada para consertar.','Gosto desta parte.','Solta o ar um bocadinho mais devagar do que o puxas.','O céu faz a parte dele. Tu também.','Não faz mal sentir algum cansaço.','Algures, agora mesmo, um cão está a receber um biscoito.','Até o sol tira a noite de folga.','És boa companhia.','Mãos quentes, respiração leve.','Deixa os pensamentos passar como barquinhos.','Sem pressa. Eu não vou a lado nenhum.','O dia de hoje não tem de ser grande.','As chamas pequenas gostam de quartos sossegados.','Os teus pés estão no chão. Já chega.','O dia pode ser só um dia normal.','Trata-te com o carinho que dás a um bom amigo.','Toma, uma faiscazinha para ti.','O que é suave também é forte.','O mundo pode esperar um minuto.'];
 let stayT=0,lineT=0,lineI=Math.floor(Math.random()*KIND.length),stayOn=false,lastTouch=0;
-function door(d,img,b,s){return `<button type="button" data-d="${d}"><img src="${img}" alt=""><span><b>${b}</b>${s}</span></button>`}
 function setLine(t){const p=S.querySelector('.emb-line');if(!p)return;p.classList.remove('emb-in');void p.offsetWidth;p.textContent=t;p.classList.add('emb-in')}
 function stayTick(){clearTimeout(stayT);if(!sheetOn)return;const idle=performance.now()-lastTouch;
  if(idle>5000&&!stayOn){stayOn=true;S.classList.add('emb-stay')}
@@ -10493,8 +10568,8 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
   <button type="button" class="emh-d gr-t" data-d="fru"><div class="emh-env"></div><span class="emh-cap"><b>O teu círculo</b><small>Bilhetes para ti</small></span></button>
  </div>
  <div class="emh-lab" style="margin-top:18px">Comigo</div>
- <div class="wm"><button type="button" class="emh-d wm-p" data-d="sit"><i></i><canvas aria-hidden="true"></canvas><span class="emh-cap"><b>Festinhas</b><small>e brinquedos</small></span></button><button type="button" class="emh-d wm-s" data-d="stay"><i></i><canvas aria-hidden="true"></canvas><span class="emh-cap"><b>Ficar</b><small>só nós, a dois</small></span></button><button type="button" class="emh-d wm-g" data-d="lot"><i></i><span class="emh-cap"><b>Jogar</b><small>no lago</small></span></button></div>
- <div class="gr-two">
+ <div class="wm"><button type="button" class="emh-d wm-c" data-d="sit"><i></i><canvas aria-hidden="true"></canvas><span class="emh-cap"><b>Ember\u2019s cabin</b><small>Cook, breathe, pet me</small></span></button></div>
+ <div class="gr-one">
   <button type="button" class="emh-d emh-book" data-d="story"><div class="emh-pg"><em>${nt?'Antes de dormir':'Capítulo um'}</em>A manhã chegou devagarinho, como chegam as coisas boas, e ninguém tinha pressa nenhuma…</div><span class="emh-cap"><b>Conta um conto</b><small>5 minutos sossegados</small></span></button>
   <button type="button" class="emh-d gr-br" data-d="breath"><u></u><u></u><span class="emh-cap"><b>Respira comigo</b><small>Um minuto de calma</small></span></button>
  </div>
@@ -10512,7 +10587,6 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
  on('heavy',()=>{/*MOT*/via(heavyDay,420)/*BUG3*/});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
  on('breath',()=>{/*MOT*/via(startBreath,450)});
  on('set',()=>{E.hop=5;setView()});/*TDY*/
- on('stay',()=>{E.hop=5;openPet('stay')});/*WME*/
  on('look',()=>{E.hop=5;lookView()});on('sit',()=>{E.hop=9;openPet('sheet')});
  on('help',()=>{/*MOT*/via(()=>window.happyHelp&&happyHelp.open(),420)});
  bindCommon()}
@@ -10527,29 +10601,6 @@ function emhLanded(){setTimeout(emhDot,60);if(LS.get('happy.emh.hint',0)||sheetO
   const b=HIT.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,cx=b.left+b.width/2,x=Math.min(innerWidth-w-8,Math.max(8,cx-30)),up=b.bottom+h+20>innerHeight;
   t.style.left=x+'px';t.style.top=(up?b.top-h-12:b.bottom+10)+'px';t.style.setProperty('--ax',Math.max(12,Math.min(w-26,cx-x-7))+'px');if(up)t.classList.add('up');
   requestAnimationFrame(()=>t.classList.add('on'));const kill=()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400);removeEventListener('pointerdown',kill)};setTimeout(kill,5200);setTimeout(()=>addEventListener('pointerdown',kill),400)},900)}
-function lotView(){
- S.innerHTML=`<h2>Vens comigo ao lago?</h2><p class="emb-s emb-line emb-in">Três minutos. Só tu, eu e umas respirações lentas.</p>
- <div class="emb-lake"><div class="emb-fl"><img src="img/home/sunrise.jpg" alt=""></div><button type="button" class="emb-go" id="embLake">Ir ao lago</button></div>
- <div class="emb-row"><button type="button" class="emb-lnk" id="embOne">Só um minuto de calma aqui</button><button type="button" class="emb-lnk" data-back="1">Voltar</button></div>`;
- if(window.firstLight&&firstLight.preview){const c=firstLight.preview(S.querySelector('.emb-fl'));if(c)c.tabIndex=-1}
- $('embLake').onclick=()=>{E.hop=8;express('happy',1.4);/*MOT*/via(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)};
- $('embOne').onclick=()=>{/*MOT*/via(startBreath,450)};bindCommon()}
-function gentleView(){const J=LS.get('happy.jar',[]);const D2=[];
- const past=window.happyFuture&&happyFuture.lowNote&&happyFuture.lowNote();if(past)D2.push(door('past','img/home/leaves.jpg','Um bilhete teu','escrita para um dia como este'));
- const pc=window.happyPostcard&&happyPostcard.current&&happyPostcard.current();if(pc)D2.push(door('card',pc.img||'img/home/path.jpg','O postal desta semana',pc.by==='manu'?'do Manu':'escolhido para ti'));
- D2.push(door('story','img/home/sunrise.jpg','Uma história','cinco minutos sossegados'));
- D2.push(door('kept','img/home/pup.jpg',J.length?'O teu frasco':'Guardado',J.length?'algo que guardaste':'coisas que adoraste'));
- S.innerHTML=`<h2>Então, algo suave.</h2><p class="emb-s emb-line emb-in">Escolhe um, ou fica só um bocadinho.</p>
- <div class="emb-doors">${D2.slice(0,3).join('')}</div>
- <div class="emb-jar"><input id="embJl" placeholder="Uma frase para o teu Frasco de sorrisos" autocomplete="off" enterkeyhint="done" maxlength="280"><button type="button" id="embJk">Juntar</button></div>
- <div class="emb-row"><button type="button" class="emb-lnk" data-back="1">Voltar</button></div>`;
- const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
- on('past',()=>{/*MOT*/via(()=>happyFuture.openLow(),350)});
- on('card',()=>{/*MOT*/via(()=>happyPostcard.open(),350)});
- on('story',()=>{const k=story();/*MOT*/via(()=>window.happyReader?happyReader.open(k):toast('As histórias moram em Descontrair, Ler'),350)});
- on('kept',()=>{/*MOT*/via(()=>{if(J.length&&window.happyJar&&happyJar.show)happyJar.show();else if(window.happyKeep&&happyKeep.open)happyKeep.open();},350)});
- const jl=$('embJl');jl.oninput=()=>{touched();const r=jl.getBoundingClientRect();lookAt(r.left+Math.min(r.width-20,30+jl.value.length*8),r.top+r.height/2,2.5);E.lean=Math.max(-1,Math.min(1,(r.left+40-E.x)/150))*.5;E.flare=Math.max(E.flare,.15)};
- $("embJk").onclick=keepLine;jl.onkeydown=e=>{if(e.key==='Enter')keepLine()};bindCommon()}
 function openSheet(view){
  if(BG)bringEnd();
  S.classList.add('emh');/*ACC*/if(typeof view==='function')view(S);else askView();
@@ -10594,24 +10645,24 @@ let petAfter=0;
 const petRate=()=>pet&&!pet.end?pet.play?1:mix(RM?1:1.5,.3,pet.shown):performance.now()<petAfter?.55:1;
 const PP={hov:-9,on:false,x:0,y:0,px:0,py:0,v:0,t0:0,moved:0,over:false,type:''};let petOn=true,petKey=false,pout=null,petSayT=0,petTipOn=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),near=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-dt*k));
-function petStage(){const G=stage();G.R=Math.min(VW*.2,VH*.105);if(VW<600&&YP.some(p=>p.k==='animals')){G.R*=.92;G.sx=-side()*G.R*.3}const q=pet&&pet.lift;if(q){const dy=(q.gy-G.gy)*q.k,dx=(q.x||0)*q.k;G.gy+=dy;G.t+=dy;G.l+=dx;G.sx=(G.sx||0)+dx;G.R*=1-(1-q.r)*q.k}G.VW=VW;G.VH=VH;return G}
+function petStage(){/*CAB*/if(cabOn())return cabStage();const G=stage();G.R=Math.min(VW*.2,VH*.105);if(VW<600&&YP.some(p=>p.k==='animals')){G.R*=.92;G.sx=-side()*G.R*.3}const q=pet&&pet.lift;if(q){const dy=(q.gy-G.gy)*q.k,dx=(q.x||0)*q.k;G.gy+=dy;G.t+=dy;G.l+=dx;G.sx=(G.sx||0)+dx;G.R*=1-(1-q.r)*q.k}G.VW=VW;G.VH=VH;return G}
 /* the Home picture is the same meadow: start from where it is on the page, so night falls and the camera walks up to her */
 function homeRect(){if(!homeOpen()||!window.happyStone)return null;const s=happyStone(),i=document.querySelector('.wld-sky i');if(!s||!i||s.y<120||s.y>VH-30)return null;const b=i.getBoundingClientRect();return{l:b.left,t:b.top,w:b.width,h:b.height}}
-function petScene(){const G=pet.G;PB.style.width=G.w+'px';PB.style.height=G.h+'px';PB.style.backgroundImage=`url(img/worlds/lake-night${VW>VH?'-w':''}.webp)`}
-function petCam(e){const G=pet.G,f=pet.from,z=v=>v.toFixed(2),cam=!!f&&e<1&&!f.n;PB.classList.toggle('cam',cam);if(cam)PB.style.setProperty('--mk',(1-e).toFixed(3));if(!f){PB.style.transform=`translate(${z(G.l)}px,${z(G.t)}px)`;return}
+function petScene(){const G=pet.G;/*CAB*/if(cabOn()){cabScene();return}PB.style.width=G.w+'px';PB.style.height=G.h+'px';PB.style.backgroundImage=`url(img/worlds/lake-${/*CAB*/cabTod()}${VW>VH?'-w':''}.webp)`}
+function petCam(e){/*CAB*/if(cabOn()){cabCam();return}const G=pet.G,f=pet.from,z=v=>v.toFixed(2),cam=!!f&&e<1&&!f.n;PB.classList.toggle('cam',cam);if(cam)PB.style.setProperty('--mk',(1-e).toFixed(3));if(!f){PB.style.transform=`translate(${z(G.l)}px,${z(G.t)}px)`;return}
  PB.style.transform=`translate(${z(mix(f.l,G.l,e))}px,${z(mix(f.t,G.t,e))}px) scale(${mix(f.w/G.w,1,e).toFixed(5)},${mix(f.h/G.h,1,e).toFixed(5)})`}
-function openPet(how){if(pet||party||breathing||hidden)return false;
+function openPet(how){/*CAB*/if(how==='help'&&pet&&!pet.end)return cabHelp();if(pet||party||breathing||hidden)return false;
  if(sheetOn){/*MOT*/via(()=>openPet(how),380);return true}
  if(BG)bringEnd();if(peek){peek=null;clearTimeout(feedHer.up)}meal=null;dance=null;HRT.style.opacity=0;petTipEnd();LS.set('happy.pet.did',1);
- const now=performance.now(),f=homeRect();
- pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,hello:petHello,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};if(how==='stay')Object.assign(pet,{calm:1,shown:.55,touched:true,said:1,done:1,doneT:0,sung:1,sungT:0,stay:1,next:19});/*WME*/if(how!=='stay'&&how!=='help')plyStart(pet,how);
+ const now=performance.now(),f=null;/*CAB: no zoom from Home, she flies into the stove*/
+ pet={G:petStage(),from:RM?null:f,t0:now,d:RM?1:f?1500:900,calm:0,shown:0,t:0,said:0,beat:0,beatK:0,breath:0,touch:0,fast:0,hop:0,hello:petHello,vh:0,rot:0,sq:0,lean:0,wig:0,spin:0,tx:0,ty:0,expr:'lively',exprEnd:0,flies:[],end:0,tr:0,hintOff:0,how};if(how==='stay')Object.assign(pet,{calm:1,shown:.55,touched:true,said:1,done:1,doneT:0,sung:1,sungT:0,stay:1,next:19});/*WME*/cabStart(pet,how);
  petScene();petCam(0);PEND.classList.remove('on');PSAY.classList.remove('on');PHI.classList.remove('on');PE.hidden=false;void PE.offsetWidth;PE.classList.add('on');D.classList.add('pet-on');
  LV.stay('pet',true);/*BUG4*/lastK='pet';TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:pet.d};E.ts=1;E.a=Math.max(E.a,.6);
  history.pushState({hx:'pet'},'',location.href);openPet.f=document.activeElement;PE.focus({preventScroll:true});petBed();
  setTimeout(()=>{if(pet&&!pet.end&&(!pet.said||pet.how==='stay'/*WME*/))petHello()},RM?100:pet.d*.7);return true}
-function petHello(){if(pet.play){plyHello(pet);return}if(pet.how==='help')return;if(pet.how==='stay'){petSay('Estou aqui. Fica o tempo que quiseres.',6500);return}/*WME*/petSay(pet.how==='low'?'Estou aqui.':night()?'Ainda não consigo dormir.':'Não consigo estar quieta!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Faz-me festas devagar')},1400)}
-function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p=pet,deep=p.sub?-2:-1;p.end=now;plyStop(p);LV.stay('pet',false);/*BUG4*/if(p.shown>.5)petAfter=now+60000;PP.on=petKey=false;clearTimeout(petSayT);PSAY.classList.remove('on');PHI.classList.remove('on');PEND.classList.remove('on');
- p.from=RM?null:homeRect();const d=RM?1:p.from?1150:640,tg=seatTarget();p.t0=now;p.d=d;lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d};PE.style.transitionDelay=p.from&&!RM?'.35s':'';PE.classList.remove('on');
+function petHello(){/*CAB*/if(!pet.play){cabHello();return}if(pet.play){plyHello(pet);return}if(pet.how==='help')return;if(pet.how==='stay'){petSay('Estou aqui. Fica o tempo que quiseres.',6500);return}/*WME*/petSay(pet.how==='low'?'Estou aqui.':night()?'Ainda não consigo dormir.':'Não consigo estar quieta!',4200);const p=pet;setTimeout(()=>{if(pet===p&&!p.end&&!p.touched)petHint('Faz-me festas devagar')},1400)}
+function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p=pet,deep=-1-(p.sub||0);/*CAB*/p.end=now;cabStop(p);plyStop(p);LV.stay('pet',false);/*BUG4*/if(p.shown>.5)petAfter=now+60000;PP.on=petKey=false;clearTimeout(petSayT);PSAY.classList.remove('on');PHI.classList.remove('on');PEND.classList.remove('on');
+ p.from=null;/*CAB*/const d=RM?1:p.from?1150:640,tg=seatTarget();p.t0=now;p.d=d;lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d};PE.style.transitionDelay=p.from&&!RM?'.35s':'';PE.classList.remove('on');
  if(pout&&ac)pout.gain.setTargetAtTime(0,ac.currentTime,.15);sound(0,1);E.ts=1;
  setTimeout(()=>{if(pet!==p)return;pet=null;PE.hidden=true;dispatchEvent(new Event('happy:petend'));PE.style.transitionDelay='';D.classList.remove('pet-on');lower();express('happy',2);const f=openPet.f;if(f&&f.isConnected&&f!==document.body)try{f.focus({preventScroll:true})}catch(_){}},Math.max(d,p.from?1080:720));
  if(!fromPop&&history.state&&history.state.hx==='pet')history.go(deep)}
@@ -10631,7 +10682,7 @@ PQ('.pet-e button').onclick=()=>{if(pet&&!pet.end){plyFrom();PE.focus({preventSc
 const petNear=(x,y)=>Math.abs(x-E.x)<E.r*1.65&&y>E.y-E.r*3&&y<E.y+E.r*1.5;
 function petDown(e){PP.on=true;PP.type=e.pointerType;PP.x=PP.px=e.clientX;PP.y=PP.py=e.clientY;PP.t0=pet.t;PP.moved=0;PP.v=0;PP.over=petNear(PP.x,PP.y)}
 function petUp(){if(!PP.on)return;PP.on=false;if(pet&&!pet.end){petBed();if(pet.play){plyUp();return}if(PP.over&&pet.t-PP.t0<.28&&PP.moved<E.r*.3)petTap()}}
-PE.addEventListener('pointerdown',e=>{if(!pet||pet.end||plyDown(e)||e.target.closest('button,.hlp,.ply-nt'))return;petBed();petDown(e);try{PE.setPointerCapture(e.pointerId)}catch(_){}});
+PE.addEventListener('pointerdown',e=>{if(!pet||pet.end||plyDown(e)||e.target.closest('button,.hlp,.ply-nt,.cab-lay'))return;petBed();petDown(e);try{PE.setPointerCapture(e.pointerId)}catch(_){}});
 PE.addEventListener('pointermove',e=>{if(!pet)return;if(PP.on){PP.x=e.clientX;PP.y=e.clientY}else if(e.pointerType==='mouse'){PP.type='mouse';PP.hov=pet.t;PP.x=e.clientX;PP.y=e.clientY;pet.tx=clamp((e.clientX-E.x)/(E.r*3),-1,1);pet.ty=clamp((e.clientY-E.y)/(E.r*3),-1,1)}});
 PE.addEventListener('pointerup',petUp);PE.addEventListener('pointercancel',()=>{const w=PP.on;PP.on=false;if(w&&pet&&pet.play)plyUp(true)});PE.addEventListener('contextmenu',e=>e.preventDefault());
 let ps=null;
@@ -10641,7 +10692,7 @@ HIT.addEventListener('pointermove',e=>{if(pet&&PP.on){PP.x=e.clientX;PP.y=e.clie
  ps.d+=Math.hypot(e.clientX-ps.lx,e.clientY-ps.ly);ps.lx=e.clientX;ps.ly=e.clientY;lookAt(e.clientX,e.clientY,.5);express('happy',.9);E.lean=clamp((e.clientX-E.x)/E.r,-1,1)*.8;E.flare=Math.max(E.flare,.12);
  if(ps.d>E.r*3&&performance.now()-ps.t>380&&openPet('home')){petDown(e);PP.over=false}});
 {const off=()=>{if(ps&&ps.go&&!pet){E.hop=6;express('happy',1.4)}ps=null;petUp()};HIT.addEventListener('pointerup',off);HIT.addEventListener('pointercancel',off);for(const k of['pointerup','pointercancel','blur'])addEventListener(k,()=>setTimeout(()=>ps=null),true)}
-addEventListener('keydown',e=>{if(!pet||pet.end)return;if(e.key==='Escape'){e.stopPropagation();pet.sub?history.back():closePet()}
+addEventListener('keydown',e=>{if(!pet||pet.end||/*CAB*/D.classList.contains('fl-open'))return;if(e.key==='Escape'){e.stopPropagation();pet.sub?history.back():closePet()}
  else if(e.key===' '&&!e.target.closest('button,.hlp,textarea')){e.preventDefault();petBed();petKey=true}
  else if(e.key==='Tab'){const L=[...PE.querySelectorAll('button:not(:disabled),a[href],select,textarea')].filter(b=>b.offsetParent&&getComputedStyle(b).visibility!=='hidden'),i=L.indexOf(document.activeElement);e.preventDefault();L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus()}},true);
 addEventListener('keyup',e=>{if(e.key===' ')petKey=false});
@@ -10649,7 +10700,6 @@ addEventListener('keyup',e=>{if(e.key===' ')petKey=false});
 const petFace=(x,s)=>{pet.expr=x;pet.exprEnd=pet.t+s};
 function petTap(){burst(pet.shown>.5?9:4);if(pet.shown<.35&&!pet.done){pet.vh=2.1;E.flare=.35;petHint('Agora faz-me festas devagar');return}
  const k=pet.tr++%3;petFace('joy',1.3);petBell([523,587,659][k],.035);if(k===0){pet.vh=4.4;pet.sq=-.16}else if(k===1){pet.wig=1;pet.vh=1.4}else{if(!RM)pet.spin=.001;pet.vh=3}}
-const PLINE=[[.10,'Isso ajuda.'],[.5,'Respira comigo.',3000]];
 /* the breath she acts out (Manu, 22 Dec): a big breath in, full cheeks while she holds it, then she blows it all out.
    4 s in, 1.5 s hold (short on purpose: a long hold is hard when you are anxious), 6 s out. Four breaths, then she just rests. */
 const BIN=4,BHO=1.5,BOU=6,BCY=BIN+BHO+BOU,sm=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u)};
@@ -10681,63 +10731,28 @@ function petTick(now,dt){const p=pet,S1=p.shown,R=E.r;
  if(p.end){petCam(1-ease(clamp((now-p.t0)/p.d,0,1)));p.beatK=0;return REST}
  if(p.G.VW!==VW||p.G.VH!==VH){p.G=p.ply?playStage():petStage();p.from=null;petScene();if(p.ply)meadow()}
  if(p.lift){const q=p.lift;q.k=near(q.k,q.on?1:0,4,dt);q.gy=near(q.gy,q.y,6,dt);q.r=near(q.r,q.r1,6,dt);p.G=petStage();if(!q.on&&q.k<.004){p.lift=null;p.G=petStage()}}
- petCam(ease(clamp((now-p.t0)/p.d,0,1)));p.t+=dt;if(p.play)return playTick(p,now,dt);
- /* how fast is the hand? in Ember-widths a second, so it feels the same on every screen. Slow = 0.25 to 4.2 */
- const dx=PP.x-PP.px,dy=PP.y-PP.py,d=Math.hypot(dx,dy);PP.px=PP.x;PP.py=PP.y;PP.moved+=d;const hov=!PP.on&&p.t-PP.hov<.3&&p.t>1.2;PP.v=near(PP.v,PP.on||hov?d/R/Math.max(dt,.004):0,7,dt);
- let hand=(PP.on||hov)&&petNear(PP.x,PP.y);if(petKey){hand=true;PP.v=1.5;PP.x=E.x+Math.sin(p.t*1.4)*R*.5;PP.y=E.y-R*.3+Math.cos(p.t*1.4)*R*.8}
- const on=hand&&(hov||petKey||p.t-PP.t0>.2);p.touch=near(p.touch,on?1:0,6,dt);
- if(on){const slow=PP.v<.25?.5:PP.v<=4.2?1:.4;p.calm=Math.min(1,p.calm+dt/20*slow);p.fast=PP.v>5.2?p.fast+dt:Math.max(0,p.fast-dt*2);
-  if(!p.touched&&p.calm>.02){p.touched=true;petHint('')}
-  if(p.fast>.55){if(S1>.75){petFace('joy',.5);p.wig=Math.max(p.wig,.6);if(Math.random()<dt*14)burst(1)}else{petHint('Mais devagar');p.hintOff=p.t+2.4}}
-  else if(PP.v<4.6&&p.expr!=='joy')petFace(S1>.72?'sleep':'happy',.7);
-  const kx=clamp((PP.x-E.x)/R,-1,1);p.tx=kx*.8;p.ty=clamp((PP.y-E.y)/R,-1,1)*.6;p.lean=near(p.lean,kx*1.1,4,dt);p.rot=near(p.rot,kx*.13,4,dt);p.sq=near(p.sq,clamp(dy/R*3,-.05,.05)-.03,5,dt);
-  if(!RM&&Math.random()<dt*2.4*(1-.85*S1))sparks.push({x:PP.x,y:PP.y,vx:(Math.random()-.5)*26,vy:-34-Math.random()*30,life:0,max:1.2,s:1.2+Math.random()})}
- else{p.fast=0;if(p.calm>.12)p.calm=Math.min(1,p.calm+dt/60);p.lean=near(p.lean,0,2,dt);p.rot=near(p.rot,0,3,dt);p.sq=near(p.sq,0,9,dt);if(!PP.on&&PP.type!=='mouse'&&p.t%(S1<.4?1.7:S1<.8?4:9)<dt){p.tx=(Math.random()*2-1)*(S1<.4?.9:.3);p.ty=(Math.random()*2-1)*.4}
-  if(!RM&&S1<.3&&p.hop===0&&p.t%2.6<dt&&p.t>1)p.vh=1.5}
- if(p.hintOff&&p.t>p.hintOff){p.hintOff=0;petHint('')}
- p.shown=near(p.shown,1-Math.pow(1-p.calm,1.6),1.6,dt);
- if(p.t>p.exprEnd)p.expr=p.awake?(p.t%9>7.4?'happy':'open'):p.shown>.86?'sleep':p.shown<.42?'lively':'open';
- E.expr=p.expr;exprEnd=0;E.mouth=0;E.tlx=p.tx;E.tly=p.ty;E.lean=p.lean;E.hop=0;
- p.hop+=p.vh*dt;p.vh-=13*dt;if(p.hop<=0){if(p.vh<-1.2)p.sq=-.10;p.hop=0;p.vh=0}
- let rot=p.rot;if(p.wig>0){p.wig=Math.max(0,p.wig-dt*.85);if(!RM)rot+=Math.sin(p.t*17)*.09*p.wig}
- if(p.spin){p.spin+=dt*9.5;if(p.spin>TAU)p.spin=0}
- /* heart and breath */
- p.beat+=dt*mix(100,44,S1)/60;if(p.beat>=1){p.beat-=1;p.beatK=1;const v=mix(.32,.15,S1)*(p.done?mix(1,.3,clamp((p.t-p.doneT)/24,0,1)):1);p.beats=(p.beats||[]).concat(+p.t.toFixed(2)).slice(-60);petThump(v,0,mix(62,50,S1));petThump(v*mix(.7,.35,S1),mix(.17,.3,S1),mix(54,44,S1))}p.beatK*=Math.exp(-dt*mix(7,3.4,S1));
- if(p.calm>=.5&&p.b0==null&&!p.stay){p.b0=p.t+3.4;petHint('')}
- const bt=p.b0==null?-1:p.t-p.b0,act=bt>=0&&!p.stay&&bt<BCY*4,c=bt>=0?bt%BCY:(p.t%BCY),f=breathAt(c);p.act=near(p.act||0,act?1:0,5,dt);p.bc=c;p.bf=f;
- p.breath=near(p.breath,f.b,9,dt);E.ts=RM?1:1+(.08*(1-p.act)*S1+.21*p.act)*p.breath;const bsy=RM?0:p.act*(.075*f.st+(f.wob||0)*.004);
- if(act){if(p.t>p.exprEnd||p.expr!=='joy')E.expr='breath';E.tlx=E.tly=0;const w=f.w==='in'?'Inspira':f.w==='hold'?'Aguenta…':c<BCY-.7?'Larga':'';if(p.bw!==w){p.bw=w;w?petWord(w):PSAY.classList.remove('on');if(f.w==='out'&&w)petBell(294,.03)}}
- if(p.b0!=null&&!p.stay&&!p.sung&&bt>=BCY*4){p.sung=1;p.sungT=p.t;p.bw='';petSay('Ahh. Foi tão bom.',4600);[392,294].forEach((f,i)=>petBell(f,.035,i*.7))}
- if(petOn&&ac&&ac.state==='running'&&p.t-(p.sa||0)>.25){p.sa=p.t;master.gain.setTargetAtTime(mix(.1,.025+.1*p.breath,S1),ac.currentTime,.35)}
- for(const[k,l,ms]of PLINE)if(p.calm>=k&&p.said<k){p.said=k;petSay(l,ms||3600);petBell(392*(1+k),.04)}
- if(p.calm>=1&&!p.done){p.done=1;p.doneT=p.t}
- if(p.done&&p.sung&&!p.stay&&p.t-p.sungT>6.2){p.stay=1;p.next=p.t+17;petHint('');petSay('Fica o tempo que quiseres.',4600);PEND.classList.add('on')}
- if(p.stay&&p.t>p.next){p.next=p.t+17;lineI=(lineI+1)%KIND.length;petSay(KIND[lineI],6200);if(/spark/.test(KIND[lineI]))E.flare=.35}
- const co=(.42*(1-p.shown)).toFixed(2);if(p.co!==co){p.co=co;PCO.style.opacity=co}
- const jit=RM?0:(1-S1)*.018;return{...REST,x:(Math.sin(p.t*31)+Math.sin(p.t*23+1))*jit,j:p.hop,rot,sy:(1+p.sq)*(1+p.beatK*.025*(1-S1))*(1+bsy),th:p.spin}}
+ petCam(ease(clamp((now-p.t0)/p.d,0,1)));p.t+=dt;/*CAB*/cabTick(p,now,dt);return p.play?playTick(p,now,dt):cabCalm(p,now,dt)}
 /* warm light inside her, where your finger is */
 function petLight(r,h,t,bx,by){if(pet.touch<.02)return;g.save();shapePath(0,r,h,t);g.clip();g.globalAlpha=E.a*pet.touch*.75;const w=r*1.9;g.drawImage(PWARM,PP.x-bx-w/2,PP.y-by-w/2,w,w);g.restore();g.globalAlpha=E.a}
 /* a ghost fingertip shows the slow stroke until you do it */
 function petGhost(x0,y0,r,t){const c=t%3.4,k=clamp(c/2.4,0,1),e=k*k*(3-2*k),a=Math.min(1,c/.4)*clamp((2.8-c)/.5,0,1),x=x0+Math.sin(e*3.1)*r*.34,y=y0-r*1.25+e*r*1.75;g.globalAlpha=a*.9;g.fillStyle='rgba(255,255,255,.34)';g.beginPath();g.arc(x,y,Math.max(7,r*.27),0,7);g.fill();g.lineWidth=r>50?2:1.5;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();g.globalAlpha=1}
 function petSky(now,dt,P,f){const p=pet,r=E.r*E.s,x=E.x+P.x*r,b=p.beatK*.4*(1-p.shown)+(p.breath-.5)*.5*p.shown;
- if(!p.touched&&!PP.on&&!p.end&&p.t>2.2&&!(p.play&&(PD.n.pet>1||p.act||p.sub)))petGhost(f?f.cx:E.x,E.y,r,p.t-2.2);
+ if(!p.touched&&!PP.on&&!p.end&&p.t>2.2&&!(p.play&&(PD.n.pet>1||p.act||p.sub))/*CAB*/&&!(p.low&&(p.br||p.awake||p.t-p.lt0>12||p.t-p.lt0<3)))petGhost(f?f.cx:E.x,E.y,r,p.t-2.2);
  PHA.style.transform=`translate(${x.toFixed(1)}px,${(E.y-P.j*r).toFixed(1)}px) scale(${(r/100*(1+.12*p.shown)).toFixed(3)})`;PHA.style.opacity=Math.min(1,.8+b*.5).toFixed(2);PFL.style.transform=`translate(${x.toFixed(1)}px,${(E.y+r*.92).toFixed(1)}px) scale(${(r/100).toFixed(3)})`;PFL.style.opacity=Math.min(1,(.8+b*.5)/(1+P.j*.6)).toFixed(2);
  if(PCV.width!==VW||PCV.height!==VH){PCV.width=VW;PCV.height=VH}const G=g;if(p.act>.02&&f&&p.bf.w==='in')breathAir(f.cx,f.cy+f.r*.43,f.r,p.act);g=pg;g.clearRect(0,0,VW,VH);if(p.act>.02&&f&&p.bf.w==='out')breathAir(f.cx,f.cy+f.r*.43,f.r,p.act);
- const F=p.flies,want=p.play?(VW>800?15:9):Math.round(p.shown*p.shown*(VW>800?26:16));if(F.length<want)F.push({x:Math.random()*VW,y:VH*(.42+Math.random()*.42),p:Math.random()*6.3,s:.5+Math.random()*.8,a:0,v:.4+Math.random()*.6});if(F.length>want)F.pop();
+ const F=p.flies,want=/*CAB*/!p.out||cabTod()==='day'||cabTod()==='dawn'?0:p.play?(VW>800?15:9):Math.round(p.shown*p.shown*(VW>800?26:16));if(F.length<want)F.push({x:Math.random()*VW,y:VH*(.42+Math.random()*.42),p:Math.random()*6.3,s:.5+Math.random()*.8,a:0,v:.4+Math.random()*.6});if(F.length>want)F.pop();
  g.globalCompositeOperation='lighter';F.forEach((q,i)=>{q.a=Math.min(1,q.a+dt*.5);const a=q.a*Math.pow(Math.max(0,Math.sin(p.t*q.v+q.p)),2),w=26*q.s;if(a>.02){g.globalAlpha=a;g.drawImage(PFLY,q.x+Math.sin(p.t*.31*q.v+q.p)*46-w/2,q.y+Math.sin(p.t*.47*q.v+i)*22-w/2,w,w)}});g.globalCompositeOperation='source-over';g.globalAlpha=1;
- if(p.play&&!p.end)plySky(dt);drawSparks(dt,f);g=G}
+ /*CAB*/if(!p.end)cabSky(dt);if(p.play&&!p.end)plySky(dt);drawSparks(dt,f);g=G}
 /*WME*//* the doors in her sheet: Pet me = her close, with the fingertip. Stay = small under the moon, eyes closed. */
-function petArt(now){if(now-(petArt.at||0)<30)return;petArt.at=now;for(const k of['p','s'])wmArt(S.querySelector('.wm-'+k),k==='p',now)}
-function wmArt(b,pt,now){const c=b&&b.querySelector('canvas'),w=c?c.offsetWidth:0,h=c?c.offsetHeight:0;if(!w||!h)return;const q=Math.min(2,DPR),u=Math.min(w,120),r=u*(pt?.205:.1),gx=w*(pt?.56:.66),gy=h*(pt?.64:.66);
- if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){c.width=Math.round(w*q);c.height=Math.round(h*q);
-  /* where her stone is in each picture: 74% / 72% close, 68.3% / 78% far */
-  const W=pt?441:Math.max(w*1.5,155),H=pt?174:W*11/12,I=b.querySelector('i').style;I.backgroundSize=W+'px '+H+'px';I.backgroundPosition=(gx-W*(pt?.7395:.683))+'px '+(gy-H*(pt?.72:.78))+'px'}
- const x=gx,y=gy-r*.86,G=g,K={...E},t=RM?1.1:now/1000%3.4,m=clamp(t/2.4,0,1),f=RM?0:now/1500;g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);
- g.drawImage(PWARM,x-r*3,y-r*3,r*6,r*6);
- if(!pt){const X=w*.25,Y=h*.155,R=u*.06,a=g.createRadialGradient(X,Y,R*.8,X,Y,R*4);a.addColorStop(0,'rgba(214,228,255,.5)');a.addColorStop(1,'rgba(190,210,255,0)');g.fillStyle=a;g.fillRect(0,0,w,h*.6);g.fillStyle='#F6F3E6';g.beginPath();g.arc(X,Y,R,0,7);g.fill()}
- Object.assign(E,{x,y,r,s:1,a:1,hop:0,flare:0,mouth:0,blink:1,expr:pt?'happy':'sleep',lean:pt?Math.sin(m*3.1)*.5:0,lookX:.1,lookY:-.1});drawEmber(0,{...REST,rot:pt?Math.sin(m*3.1)*.06:0});
- if(pt)petGhost(x,y,r,t);else for(let i=0;i<8;i++){const d=9+i%3*3;g.globalAlpha=.3+.7*Math.pow(Math.sin(f+i*1.9),2);g.drawImage(PFLY,w*((i*.618+.12)%1)-d/2,h*(.4+i*.371%1*.26)-d/2,d,d)}
- g.globalAlpha=1;Object.assign(E,K);g=G}
+function petArt(now){if(now-(petArt.at||0)<30)return;petArt.at=now;/*CAB*/wmArt(S.querySelector('.wm-c'),now)}
+/*CAB: her picture on the tile: the cabin, and she sits in the stove. door.webp is 1040x359; the stove is at DOOR */
+const DOOR=[/*@door*/.587,.748,.046/*@*/];
+function wmArt(b,now){const c=b&&b.querySelector('canvas'),w=c?c.offsetWidth:0,h=c?c.offsetHeight:0;if(!w||!h)return;const q=Math.min(2,DPR),k=Math.max(w/1040,h/359),x=w/2+(DOOR[0]-.5)*1040*k,y=h/2+(DOOR[1]-.5)*359*k,r=DOOR[2]*1040*k;
+ if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){c.width=Math.round(w*q);c.height=Math.round(h*q)}
+ const G=g,B=bl,K={...E},t=RM?1:now/1000,z=t%7;g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);
+ g.globalAlpha=.75+.2*Math.sin(t*5.1)*Math.sin(t*2.3);g.drawImage(PWARM,x-r*4,y-r*4,r*8,r*8);g.globalAlpha=1;
+ bl=0/* no blanket in the fire */;Object.assign(E,{x,y,r,s:1,a:1,hop:0,flare:0,mouth:0,blink:z>6.8&&!RM?0:1,expr:z>3.4&&z<5?'joy':'happy',lean:Math.sin(t*.9)*.35,lookX:Math.sin(t*.6)*.3,lookY:-.1});drawEmber(0,{...REST,rot:Math.sin(t*.9)*.04});
+ Object.assign(E,K);bl=B;g=G}
 /* the first few times at Home: "Pet me" beside her, with the fingertip. Gone for good once you have done it. */
 let petTipT=0;
 function petTipEnd(){if(!petTipOn)return;petTipOn=0;clearTimeout(petTipT);const b=document.querySelector('.pet-tip');if(b){b.classList.remove('on');setTimeout(()=>b.remove(),380)}}
@@ -10757,16 +10772,15 @@ let PD=null;const plyLoad=()=>{const o=LS.get(PK,null)||{};PD={n:o.n&&typeof o.n
 const plySave=()=>LS.set(PK,PD),done1=k=>{PD.n[k]=Math.min(999,(PD.n[k]||0)+1);PD.last=k;plySave();plyFlower(k)},lvl=k=>{const n=PD.n[k]||0;return n<3?0:n<8?1:2};
 const PIMG=n=>`img/ember/${n}.webp`;
 PE.querySelector('.pet-c').insertAdjacentHTML('afterend','<div class="ply-fl"></div><i class="ply-sh"></i>');
-PE.insertAdjacentHTML('beforeend',`<div class="ply-dk" role="group" aria-label="Coisas para fazer com a Ember">${[['ball','Atirar','Atirar a bola','ball'],['mal','Tostar','Tostar um marshmallow','mallow0'],['ride','Desenhar','Desenhar uma viagem para a Ember',''],['dance','Dançar','Ensinar uma dança à Ember','drum'],['burn','Queimar','Queimar um pensamento mau','note']].map(([k,t,l,i])=>`<button type="button" data-y="${k}" aria-label="${l}"><i>${i?`<img data-s="${i}" alt="" draggable="false">`:'<canvas></canvas>'}</i>${t}</button>`).join('')}</div><button type="button" class="ply-ca" data-y="calm">Sentes ansiedade?<b>Acalma-te comigo</b></button>
-<div class="ply-nt"><div class="ply-pg"><label for="plyT">O que te anda a pesar?</label><textarea id="plyT" maxlength="280" autocomplete="off" aria-describedby="plyS"></textarea><small id="plyS">Só tu vês. Não fica guardado.</small></div><button type="button" class="ply-go" disabled>Dá-o à Ember</button></div><button type="button" class="ply-tk">Queres falar com alguém?</button>`);
+PE.insertAdjacentHTML('beforeend',`<div class="ply-nt"><div class="ply-pg"><label for="plyT">O que te anda a pesar?</label><textarea id="plyT" maxlength="280" autocomplete="off" aria-describedby="plyS"></textarea><small id="plyS">Só tu vês. Não fica guardado.</small></div><button type="button" class="ply-go" disabled>Dá-o à Ember</button></div><button type="button" class="ply-tk">Queres falar com alguém?</button>`);
 const FR=document.createElement('div');FR.className='ply-fr';FR.setAttribute('aria-hidden','true');FR.innerHTML='<span class="fb"><img data-s="ball" alt=""></span><canvas class="fx"></canvas>';cv.after(FR);
 const FB=FR.children[0],PTEX=new Image(),DKB=k=>PE.querySelector(`[data-y="${k}"]`),PTX=PE.querySelector('#plyT'),PGO=PE.querySelector('.ply-go'),PTK=PE.querySelector('.ply-tk'),PFW=PE.querySelector('.ply-fl');
 const plyImgs=()=>{for(const i of[...PE.querySelectorAll('img[data-s]'),...FR.querySelectorAll('img[data-s]')])if(!i.src)i.src=PIMG(i.dataset.s);if(!PTEX.src)PTEX.src='img/worlds/paper.webp';malLoad();weekLoad()};
 /* the toy of the week takes the place of the ball */
 function toyOn(){const t=WK.toy,n=t&&/^[a-z0-9-]{2,24}$/.test(t.img||'')?t.img:'ball';for(const i of[DKB('ball').querySelector('img'),FB.firstChild])if(i.dataset.s!==n){i.dataset.s=n;i.src=PIMG(n)}DKB('ball').setAttribute('aria-label',t&&n!=='ball'?'Atirar: '+(String(t.name||'ball').slice(0,20)):'Atirar a bola')}
 /* the picture sits a little higher, so there is grass in front of her for the things */
-function playStage(){const G=stage(),low=VH<480,big=VW>=900&&VH>=600,gy=low?VH*.70:big?Math.min(VH*.757,VH-218):Math.min(VH*.757,VH-(VW<360?186:VW>=700&&VH>=600?236:202)),w=VW>VH,iw=w?1800:1200,ih=w?637:1100,s=w?[.7328,.757]:[.683,.780];
- const k=Math.max(gy/(ih*s[1]),(VH-gy-(low?0:big?0:50))/(ih*(1-s[1])),VW/2/(iw*s[0]),VW/2/(iw*(1-s[0])));let R=Math.min(VW*.2,VH*(low?.115:.105)),sx=0;if(VW<600&&YP.some(p=>p.k==='animals')){R*=.92;sx=-side()*R*.3}return Object.assign(G,{gy,k,R,sx,VW,VH,w:iw*k,h:ih*k,l:VW/2-iw*k*s[0],t:gy-ih*k*s[1]})}
+function playStage(){/*CAB*/if(cabOn())return cabStage();const G=stage(),low=VH<480,big=VW>=900&&VH>=600,gy=low?VH*.70:big?Math.min(VH*.757,VH-218):Math.min(VH*.757,VH-(VW<360?186:VW>=700&&VH>=600?236:202)),w=VW>VH,iw=w?1800:1200,ih=w?637:1100,s=w?[.7328,.757]:[.683,.780];
+ const k=Math.max(gy/(ih*s[1]),(VH-gy-(low||big||/*CAB*/pet&&pet.out?0:50))/(ih*(1-s[1])),VW/2/(iw*s[0]),VW/2/(iw*(1-s[0])));let R=Math.min(VW*.2,VH*(low?.115:.105)),sx=0;if(VW<600&&YP.some(p=>p.k==='animals')){R*=.92;sx=-side()*R*.3}return Object.assign(G,{gy,k,R,sx,VW,VH,w:iw*k,h:ih*k,l:VW/2-iw*k*s[0],t:gy-ih*k*s[1]})}
 const rnd=(a,b)=>a+Math.random()*(b-a),any=a=>a[Math.floor(Math.random()*a.length)],SCL=[392,440,523,587,659,784,880,1047,1175,1319],noteY=y=>SCL[Math.max(0,Math.min(9,Math.round((1-(y/(pet.G.gy||1)))*9)))];
 /* ---------- what she says. Picked by what is happening right now, never the same one twice until all were heard.
    "|" = a short pause, then she goes on. New lines come every week in ember/week.json (see weekly.md).
@@ -10930,7 +10944,7 @@ function tagsOf(k){const p=pet,t=k.split('.')[0],h=new Date().getHours(),a=[];if
 let LNH=null;function heard(s){const h=hsh(s),i=SAID.indexOf(h);if(i>=0)SAID.splice(i,1);SAID.push(h);if(SAID.length>1600)SAID=SAID.slice(-1500);LS.set(SDK,SAID);LNH=LNH||new Set(Object.values(LN).flat().map(hsh));dispatchEvent(new CustomEvent('happy:heard',{detail:{again:i>=0,share:Math.round(SAID.filter(x=>LNH.has(x)).length/LNH.size*100)/100}}));return s}
 function pickTag(k){for(const[t,c]of tagsOf(k)){const L=LN[k+'.'+t];if(!L||Math.random()>c)continue;const un=L.filter(s=>!SAID.includes(hsh(s)));if(un.length){return heard(any(un))}}return''}
 function pickLine(k){const g=pickTag(k);if(g)return g;const a=WK.x[k]||[],b=LN[k]||[],all=[...a,...b];if(!all.length)return'';const at=s=>SAID.lastIndexOf(hsh(s)),nw=a.filter(s=>at(s)<0),un=b.filter(s=>at(s)<0);let s;if(nw.length)s=any(nw);else if(un.length)s=any(un);else{all.sort((x,y)=>at(x)-at(y));s=all[Math.floor(Math.random()*Math.max(1,Math.ceil(all.length/3)))]}return heard(s)}
-const HUSH=/^(mal\.(puff|side|dark|out|melt)|ball\.(head|high|fetch)|burn\.(last|hot|corner|edge|mid|top)|dance\.go|tap)$/;let tellT=0;function tell(k,ms=3000){const p=pet;if(!p||p.end)return'';/* small talk she has used up: then she is mostly quiet, that is better than saying it again */if(HUSH.test(k)&&Math.random()<.6&&LN[k].every(s=>SAID.includes(hsh(s))))return'';const s=pickLine(k);if(!s)return'';(p.vk||(p.vk={}))[k]=1;clearTimeout(tellT);if(k.startsWith('mal.eat.')||k.startsWith('ride.')&&k!=='ride.tip')PD.lt=k.replace('mal.eat.','mal.');if(k.startsWith('mal.eat.')&&!PD.ks.includes(k[8]))PD.ks+=k[8];if(PD.lt)plySave();const q=s.split('|');let i=0;const go=()=>{if(pet!==p||p.end||p.line)return;const l=q[i++],d=i<q.length?1500+l.length*26:Math.max(ms,1300+l.length*42);petSay(l,d);p.spk=p.t+d/1000;if(i<q.length)tellT=setTimeout(go,d+260)};go();return s}
+const HUSH=/^(mal\.(puff|side|dark|out|melt)|ball\.(head|high|fetch)|burn\.(last|hot|corner|edge|mid|top)|dance\.go|tap|cook\.(in|ex|chop|taste)\.\w+|cook\.(lid|lid\.off|log|serve|serve\.done|hum|bub|blop|thick|steam2?|soft|snap|crush|tear|rinse|crack|dust|ribbon|hot)|jig\.(fit|part|two|no|oops|mine|yours|shake|flip|near|lay|nudge|chat|ans|size)|cab\.(in|out|pad))$/;/*CAB*/let tellT=0;function tell(k,ms=3000){const p=pet;if(!p||p.end)return'';/* small talk she has used up: then she is mostly quiet, that is better than saying it again */if(HUSH.test(k)&&Math.random()<.6&&LN[k].every(s=>SAID.includes(hsh(s))))return'';const s=pickLine(k);if(!s)return'';(p.vk||(p.vk={}))[k]=1;clearTimeout(tellT);if(k.startsWith('mal.eat.')||k.startsWith('ride.')&&k!=='ride.tip')PD.lt=k.replace('mal.eat.','mal.');if(k.startsWith('mal.eat.')&&!PD.ks.includes(k[8]))PD.ks+=k[8];if(PD.lt)plySave();const q=s.split('|');let i=0;const go=()=>{if(pet!==p||p.end||p.line)return;const l=q[i++],d=i<q.length?1500+l.length*26:Math.max(ms,1300+l.length*42);petSay(l,d);p.spk=p.t+d/1000;if(i<q.length)tellT=setTimeout(go,d+260)};go();return s}
 /* which hello fits this visit */
 function helloKey(){const d=plyDays(),t=ymd(),n=Object.values(PD.n).reduce((a,b)=>a+b,0),D=new Date(),h=D.getHours(),w=D.getDay(),m=D.getMonth()+1,dd=D.getDate(),r=Math.random();if(pet.how==='low')return'hello.low';if(!n)return'hello.first';const b=LS.get(BK,null);if(b&&b[0]===m&&b[1]===dd&&LS.get('happy.ember.bdh','')!==t){LS.set('happy.ember.bdh',t);return'hello.bday'}
  if(d.length&&d[d.length-1][0]===t)return'hello.again';for(const g of[200,100,50,30,14,7])if(d.length>=g){if((PD.gr||0)<g){PD.gr=g;plySave();return'hello.grow'}break}
@@ -10953,14 +10967,14 @@ function land(){pet.sq=-.17;petThump(.2,0,90);burst(5)}
 /* ---------- ball: throw it. She heads it back, runs after it, brings it home. Tap it in the air and you keep it up together.
    Hit her with it: boing. Throw it hard and high: it goes over the hill and she comes back with a story. Later she spins it and rides it. ---------- */
 const slot=k=>{const b=DKB(k).querySelector('i').getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2,r:b.width/2}};
-const floorY=()=>pet.G.gy+E.r*.62,dustC=()=>WK.toy&&/^#[0-9a-f]{6}$/i.test(WK.toy.dust||'')?WK.toy.dust:'#6E9446',thud=v=>{if(WK.toy&&WK.toy.soft)nz(620,{to:260,d:.09,v:v*.8,ty:'lowpass'});else{petThump(v,0,120);nz(900,{d:.03,v:v*.25})}};
+const floorY=()=>/*CAB*/cabOn()?pet.G.fl:pet.G.gy+E.r*.62,dustC=()=>WK.toy&&/^#[0-9a-f]{6}$/i.test(WK.toy.dust||'')?WK.toy.dust:/*CAB*/cabOn()?'#D9B48A':'#6E9446',thud=v=>{if(WK.toy&&WK.toy.soft)nz(620,{to:260,d:.09,v:v*.8,ty:'lowpass'});else{petThump(v,0,120);nz(900,{d:.03,v:v*.25})}};
 function ballTo(s){const B=pet.ball;B.s=s;DKB('ball').classList.toggle('out',s!=='dock')}
 function throwBall(vx,vy,by){const B=pet.ball,R=E.r;ballTo('air');B.vx=vx;B.vy=vy;B.keep=0;B.still=0;B.age=0;B.hi=0;B.by=by||0;B.most=1+lvl('ball')*2+(Math.random()<.5?1:0);nz(500,{to:1500,d:.16,v:.07});petBell(330,.03);if(!RM&&by&&!pet.act&&vy<-R*19&&Math.abs(vx)<-vy*.7&&(pet.fb||0)<=0){pet.fb=2+(Math.random()*2|0);farBall()}else pet.fb=(pet.fb||0)-1}
 function ballHome(){const B=pet.ball,a={x:B.x,y:B.y,r:B.r},t0=pet.t;ballTo('home');B.sq=0;B.fn=()=>{const u=Math.min(1,(pet.t-t0)/.55),s=slot('ball');B.x=mix(a.x,s.x,u);B.y=mix(a.y,s.y,u)-E.r*1.6*4*u*(1-u)*(RM?0:1);B.r=mix(a.r,s.r*.82,u);B.rot+=.12;if(u>=1){ballTo('dock');thud(.10)}}}
 const horizon=()=>pet.G.t+pet.G.h*.552;
 /* over the hill: she goes and gets it, and has seen something there */
-function farBall(){const p=pet,B=p.ball,R=E.r,sd=B.vx<0?-1:1,X=E.x+sd*Math.min(VW*.27,R*2.4),Y=horizon(),x0=B.x,y0=B.y,r0=R*.4,top=Math.max(-R*.2,Math.min(y0,Y)-R*2.6);B.s='wait';p.big=1;tell('ball.far',1500);
- const far=u=>({x:mix(E.x,X,u),y:mix(E.y,Y-R*.10,u)}),go=(d)=>(u,t)=>{const k=d>0?u:1-u,q=far(ease(k)),v=u*5%1;E.ts=mix(1,.20,ease(k));if(u*5%1<.06&&!p.hp){p.hp=1;nz(700,{d:.05,v:.05*(1-k*.8)})}else if(v>.5)p.hp=0;const y=q.y-R*.5*4*v*(1-v)*mix(1,.22,k);if(d<0){const z=mix(1,.20,ease(k));B.x=q.x;B.y=y+R*.80*z;B.r=R*.4*z;B.on=1}return{x:q.x,y,sy:1+.10*Math.abs(1-2*v)-.16*Math.pow(Math.abs(1-2*v),7),rot:sd*d*.08,ex:'joy',arm:d<0?1:.4}};
+function farBall(q){/*CAB*/const p=pet,B=p.ball,R=E.r,W=cabHill(),sd=W.x<E.x?-1:1,X=W.x,Y=W.y,x0=B.x,y0=B.y,r0=R*.4,top=Math.max(-R*.2,Math.min(y0,Y)-R*2.6);B.s='wait';p.big=1;if(!q)tell('ball.far',1500);
+ const far=u=>({x:mix(E.x,X,u),y:mix(E.y,Y-R*.10,u)}),go=(d)=>(u,t)=>{const k=d>0?u:1-u,q=far(ease(k)),v=u*5%1;E.ts=mix(1,.26,ease(k));if(u*5%1<.06&&!p.hp){p.hp=1;nz(700,{d:.05,v:.05*(1-k*.8)})}else if(v>.5)p.hp=0;const y=q.y-R*.5*4*v*(1-v)*mix(1,.22,k);if(d<0){const z=mix(1,.20,ease(k));B.x=q.x;B.y=y+R*.80*z;B.r=R*.4*z;B.on=1}return{x:q.x,y,sy:1+.10*Math.abs(1-2*v)-.16*Math.pow(Math.abs(1-2*v),7),rot:sd*d*.08,ex:'joy',arm:d<0?1:.4}};
  p.act=seq([[.95,(u)=>{const k=ease(u);B.x=mix(x0,X,k);B.y=(1-u)*(1-u)*y0+2*u*(1-u)*top+u*u*(Y+R*.02);B.r=r0*mix(1,.15,Math.pow(u,.8));B.rot+=.3;p.tx=clamp((B.x-E.x)/R,-1,1);p.ty=-1;return{...home(),ex:'lively',sy:1+.05*u}},()=>{B.on=0;nz(400,{d:.05,v:.04})}],[1.5,go(1),()=>{E.a0=E.a}],[1.5,(u,t)=>{E.ts=.02;return{x:X,y:Y+R*.2,ex:'happy'}},()=>{nz(900,{to:1800,d:.12,v:.03});petBell(784,.02)}],[1.7,go(-1),()=>{E.ts=1;B.on=0;land();done1('ball');p.big=0;tell('ball.back',3000);ballHome()}]])}
 function fetchBall(){const p=pet,B=p.ball,lv=lvl('ball'),sd=B.x>E.x?1:-1,at={x:B.x-sd*E.r*.35,y:B.y+B.r-E.r*.92},n=Math.max(1,Math.min(4,Math.round(Math.abs(at.x-E.x)/(E.r*1.1)))),ride=lv===2&&Math.abs(at.x-E.x)>E.r;B.s='wait';rallyEnd();const cx=x=>clamp(x,E.r*1.08,VW-E.r*1.08);at.x=cx(at.x);
  const hug=q=>{B.x=q.x+sd*-.02*E.r;B.y=q.y+E.r*.80;return q};
@@ -10973,7 +10987,7 @@ function fetchBall(){const p=pet,B=p.ball,lv=lvl('ball'),sd=B.x>E.x?1:-1,at={x:B
 function rally(){const B=pet.ball;B.ral=(B.ral||0)+1;const n=B.ral;if(n===3)tell('ball.head',1200);else if(n===5)tell('ball.five',1700);else if(n>5&&n%5===0)say(n+'!',1200)}
 function rallyEnd(){const B=pet.ball,n=B.ral||0;B.ral=0;if(n>4&&n>(PD.hi||0)){PD.hi=n;plySave();setTimeout(()=>{if(pet&&!pet.end&&pet.play)say((n)+' seguidas! O nosso recorde!',3000)},300);return true}return false}
 function ballTick(dt){const p=pet,B=p.ball,R=E.r;if(!B.r)B.r=R*.38;B.sq=near(B.sq||0,0,9,dt);
- if(B.s==='dock'){B.r=slot('ball').r*.82;return}if(B.s==='home'){B.fn();return}if(B.s==='wait')return;const Rb=near(B.r,R*.40,9,dt);B.r=Rb;B.on=1;
+ if(B.s==='dock'){B.r=slot('ball').r*.82;return}if(B.s==='home'){B.fn();return}if(B.s==='wait')return;const Rb=near(B.r,R*/*CAB*/(cabOn()?.52:.40),9,dt);B.r=Rb;B.on=1;
  if(B.s==='held'){const ox=B.x;B.x=near(B.x,PP.x,26,dt);B.y=near(B.y,PP.y-Rb*.5,26,dt);B.rot+=(B.x-ox)/Rb*.6;return}
  const g=R*30,fl=floorY()-Rb+R*.38;B.age+=dt;B.vy+=g*dt;B.x+=B.vx*dt;B.y+=B.vy*dt;B.rot+=B.vx/Rb*dt;
  if(B.x<Rb||B.x>VW-Rb){B.x=clamp(B.x,Rb,VW-Rb);B.vx*=-.72;thud(.12)}
@@ -11063,7 +11077,7 @@ const TPL={heart:Array.from({length:40},(_,i)=>{const t=i/40*TAU;return[16*Math.
 const norm=P=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of P){a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y)}const s=Math.max(c-a,d-b)||1;return P.map(([x,y])=>[(x-(a+c)/2)/s,(y-(b+d)/2)/s])},TPN={heart:norm(TPL.heart),circle:norm(TPL.circle)};
 function shapeOf(Q){const N=Q.length,l=N*4,a=Q[0],b=Q[N-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])>Math.max(E.r*.9,l*.16)||l<E.r*4)return'';const P=norm(Array.from({length:40},(_,i)=>Q[Math.min(N-1,Math.round(i/40*N))])),d=T=>{let m=9;for(let o=0;o<40;o++)for(const w of[1,-1]){let s=0;for(let i=0;i<40;i++){const q=T[((i*w+o)%40+40)%40];s+=Math.hypot(P[i][0]-q[0],P[i][1]-q[1])}m=Math.min(m,s/40)}return m},h=d(TPN.heart),c=d(TPN.circle);return h<.15&&h<c*.86?'heart':c<.13?'circle':''}
 function rideLine(){const p=pet,L=p.line;if(!L||p.act){p.line=null;return}if(L.pts.length<3||lenOf(L.pts)<E.r*1.5){L.off=p.t;return}
- const Q=smooth(L.pts),N=Q.length,sc=.5,r=E.r*sc,T=i=>{const a=Q[Math.max(0,i-3)],b=Q[Math.min(N-1,i+3)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
+ const Q=smooth(L.pts),N=Q.length,sc=/*CAB*/.78,r=E.r*sc,T=i=>{const a=Q[Math.max(0,i-3)],b=Q[Math.min(N-1,i+3)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
  let turn=0,bump=0,ld=0,drop=0,dn=0,y0=1e9,y1=-1e9;for(let i=8;i<N;i+=4){const a=T(i-4),b=T(i);turn+=Math.atan2(a[0]*b[1]-a[1]*b[0],a[0]*b[0]+a[1]*b[1]);const d=Math.abs(b[1])>.35?Math.sign(b[1]):0;if(d&&d!==ld){if(ld)bump++;ld=d}if(b[1]>.55){dn+=16*b[1];drop=Math.max(drop,dn)}else dn=0;y0=Math.min(y0,Q[i][1]);y1=Math.max(y1,Q[i][1])}const loop=Math.abs(turn)>5,form=shapeOf(Q),laps=form==='circle'?3:1,len=N*4;
  /* round shapes she rides on the inside, like a loop: so she never leaves the screen */
  let d0=T(2)[0]>=0?1:-1;if(form){let a=0,b=0,q=0;for(const o of Q){a+=o[0]/N;b+=o[1]/N}for(let i=0;i<N;i+=4){const t=T(i);q+=(a-Q[i][0])*t[1]-(b-Q[i][1])*t[0]}d0=q>=0?1:-1}
@@ -11082,10 +11096,10 @@ function rideLine(){const p=pet,L=p.line;if(!L||p.act){p.line=null;return}if(L.p
 /* the example line, drawn by the ghost finger, for a tap on Draw */
 function demoLine(){const p=pet,P=[],x0=VW*.5-Math.min(VW*.4,280),x1=VW*.5+Math.min(VW*.4,280),y0=p.G.gy-E.r*3.5,A=Math.min(E.r*1.1,y0*.22);for(let i=0;i<=60;i++){const u=i/60;P.push([mix(x0,x1,u),y0-A*.5+Math.sin(u*9.6)*A*(1-.35*u)-A*.5*u])}p.demo={P,t:p.t};p.line=null;hush()}
 /* ---------- dance: you move her, she copies you, and keeps it. It becomes her hello ---------- */
-const DN=84;function danceOpen(){const p=pet;sub(1);p.toy='dance';p.rec=null;stomp.y=0;tell('dance.open',4200);petHint('Segura-me e mexe-me')}
+const DN=84;function danceOpen(){const p=pet;sub(1);/*CAB*/cabHearth();p.toy='dance';p.rec=null;stomp.y=0;tell('dance.open',4200);petHint('Segura-me e mexe-me')}
 const dPose=(x,y,vx)=>({x:E.x+x*E.r,y:E.y-y*E.r,rot:clamp(vx*.05,-.3,.3)+x*.10,sy:1+Math.min(.12,y*.06),arm:Math.min(1.1,.35+Math.abs(vx)*.12+y*.35),sw:Math.sign(vx),ex:'joy'});
 /* down from a jump: that is the drum. Dust, a ring in the grass, a thump */
-function stomp(x,y){const p=pet;if(y>stomp.y)stomp.y=y;else if(y<.10&&stomp.y>.65){const f=Math.min(1,stomp.y/1.8);stomp.y=0;petThump(.16+.18*f,0,92);nz(2200,{d:.05,v:.06*f});bits(E.x+x*E.r,E.y+E.r*.95,dustC(),4+f*6|0,.55+f*.3);(p.rip||(p.rip=[])).push([E.x+x*E.r,p.t,f])}}
+function stomp(x,y){const p=pet;if(y>stomp.y)stomp.y=y;else if(y<.10&&stomp.y>.65){const f=Math.min(1,stomp.y/1.8);stomp.y=0;/*CAB*/cabRat(.4+.6*f);petThump(.16+.18*f,0,92);nz(2200,{d:.05,v:.06*f});bits(E.x+x*E.r,E.y+E.r*.95,dustC(),4+f*6|0,.55+f*.3);(p.rip||(p.rip=[])).push([E.x+x*E.r,p.t,f])}}
 function danceRec(dt){const p=pet,C=p.rec;if(!C){if(PP.on)p.rec={x0:PP.x,y0:PP.y,t:0,a:[],x:0,y:0,b:-1,m:0};return{...home(),ex:p.t%4>3?'happy':'open'}}
  if(PP.on||C.m>.5)C.t+=dt;const tx=clamp((PP.x-C.x0)/E.r,-Math.min(2.2,VW/2/E.r-.9),Math.min(2.2,VW/2/E.r-.9)),ty=clamp((C.y0-PP.y)/E.r,0,2.4),ox=C.x;if(PP.on){C.m+=Math.hypot(tx-C.x,ty-C.y)*dt;C.x=near(C.x,tx,8,dt);C.y=near(C.y,ty,8,dt)}else{C.x=near(C.x,0,6,dt);C.y=near(C.y,0,6,dt)}
  petHint('');stomp(C.x,C.y);const vx=(C.x-ox)/dt,k=Math.round(C.y*2.2)*3+Math.round(C.x*.8);if(k!==C.b){C.b=k;petBell(SCL[clamp(Math.round(C.y*2.6+Math.abs(C.x)*.8),0,9)],.045);burst(2)}
@@ -11094,7 +11108,7 @@ function danceRec(dt){const p=pet,C=p.rec;if(!C){if(PP.on)p.rec={x0:PP.x,y0:PP.y
    const oops=[[1.15,(u,t)=>({...home(),rot:-.16*Math.sin(u*Math.PI),x:E.x-E.r*.2*Math.sin(u*Math.PI),ex:u<.6?'lively':'happy'}),0,()=>{tell('dance.oops',1300);nz(300,{d:.1,v:.1,ty:'lowpass'})}]];
    p.act=seq([[.9,u=>({...home(),ex:'joy',sy:1+.05*Math.sin(u*12)}),0,()=>tell('dance.go',1500)],...(first&&a.length>40?[...danceSteps(a.slice(0,h)),...oops,...danceSteps(a.slice(h))]:danceSteps(a)),
     [.5,u=>({...home(),y:E.y-E.r*1.1*4*u*(1-u),rot:RM?0:TAU*soft(u),ex:'joy',arm:1.1}),()=>{land();petThump(.34,0,92);bits(E.x,E.y+E.r*.95,dustC(),12,1);(p.rip||(p.rip=[])).push([E.x,p.t,1]);burst(24,1.4)},()=>{p.big=1;petBell(1047,.05)}],
-    [1.3,u=>({...home(),rot:Math.sin(u*Math.PI)*.25,sy:1-.12*Math.sin(u*Math.PI),ex:'happy'}),()=>{done1('dance');subEnd()},()=>{p.big=0;tell('dance.keep',3200)}]])}}
+    [1.3,u=>({...home(),rot:Math.sin(u*Math.PI)*.25,sy:1-.12*Math.sin(u*Math.PI),ex:'happy'}),()=>{done1('dance');subEnd()},()=>{p.big=0;tell(/*CAB*/cabPot().on&&cabPot().heat>.1?'cab.lid':'dance.keep',3200)}]])}}
  return dPose(C.x,C.y,vx)}
 function danceSteps(a){const n=a.length/2,d=n/12;let b=-1,ox=0,vx=0;return[[d,(u,t,dt)=>{const f=u*(n-1),i=Math.floor(f),w=f-i,j=Math.min(n-1,i+1),e=Math.min(1,(1-u)*6),x=mix(a[i*2],a[j*2],w)/10*e,y=mix(a[i*2+1],a[j*2+1],w)/10*e;vx=near(vx,(x-ox)/Math.max(dt,.004),10,dt);ox=x;stomp(x,y);const k=Math.round(y*2.2)*3+Math.round(x*.8);if(k!==b){b=k;petBell(SCL[clamp(Math.round(y*2.6+Math.abs(x)*.8),0,9)],.04);burst(3)}return dPose(x,y,vx)},()=>{land()}]]}
 const plyDance=(bow)=>{const p=pet;if(p.act)return;if(PD.dance&&!RM)p.act=seq([...danceSteps(PD.dance),[.7,u=>({...home(),sy:1-.1*Math.sin(u*Math.PI),ex:'joy'})]]);else{let b=0;p.act=dt=>{b+=dt/.46;const q=step(b,any.k||'small2');return q?{...home(),x:E.x+q.x*E.r,y:E.y-q.j*E.r,rot:q.rot,sy:q.sy,th:q.th,arm:q.arm,sw:q.sw,ex:'joy'}:null}}};
@@ -11129,7 +11143,7 @@ const whoof=(v=.3)=>{nz(260,{ty:'lowpass',to:900,d:.5,v,at:.09,q:.6});nz(1400,{t
 function burnOpen(){const p=pet;sub(1);p.toy='burn';p.w=0;E.lean=0;PE.classList.add('wrt');PTX.value='';PGO.disabled=true;PSAY.classList.remove('on');setTimeout(()=>PTX.focus({preventScroll:true}),RM?0:60)}
 PTX.addEventListener('input',()=>{PGO.disabled=!PTX.value.trim()});
 const HARD=/\b(suicid\w*|kill(ing)? my ?self|end my life|end it all|want(ed)? to die|wanna die|(don.?t|do not) want to (live|be here|be alive|exist)|better off (dead|without me)|hurt(ing)? my ?self|self.?harm\w*|cut(ting)? my ?self)\b/i;
-PGO.onclick=()=>{const t=PTX.value.trim();if(!t||!pet)return;const hard=HARD.test(t)||!!(window.happyWords&&happyWords.hard(t))/*SFW*/;PTX.blur();const b=PE.querySelector('.ply-pg').getBoundingClientRect();paperArt(t,b);PTX.value='';PGO.disabled=true;PE.classList.remove('wrt');const k0=b.width/PAP.w,k1=Math.min(VW*.60,E.r*3,VH*.34)/PAP.w;
+PGO.onclick=()=>{const t=PTX.value.trim();if(!t||!pet)return;const hard=HARD.test(t)||!!(window.happyWords&&happyWords.hard(t))/*SFW*/;PTX.blur();const b=PE.querySelector('.ply-pg').getBoundingClientRect();paperArt(t,b);PTX.value='';PGO.disabled=true;PE.classList.remove('wrt');const k0=b.width/PAP.w,k1=Math.min(VW*.60,E.r*/*CAB*/4.2,VH*.34)/PAP.w;
  pet.pap={x:b.left+b.width/2,y:b.top+b.height/2,a:-.02,w:0,k:k0,k1,gx:0,gy:0,s:'free',t:0,un:0,lit:0,hard,at:rnd(-.16,.16),px:0,py:0,vx:0,vy:0,first:'',n:0};const A=pet.pap;autoAim(A);PE.classList.add('brn');
  /*SFW*//* words about hurting yourself: no jokes. She takes the paper as always, with one small question you can ignore. She does not ask again */
  PE.classList.toggle('hrd',hard);if(hard){const p=pet;p.how='low';say('Ainda bem que me contaste. Estou aqui mesmo.',7000);petHint('Põe-no na minha chama');setTimeout(()=>{if(pet===p&&p.sub&&!p.end)PTK.classList.add('on')},1600)}else{tell('burn.take',3400);petHint('Põe-no na minha chama')}};
@@ -11213,7 +11227,7 @@ function papEnd(dt){const p=pet,A=p.pap,P=PAP,R=E.r;A.e+=dt;const u=Math.min(1,A
  p.act=seq([[.95,(u,s)=>{E.mouth=.22+.24*Math.abs(Math.sin(s*13));if(Math.random()<dt*9)nz(rnd(900,2200),{d:.05,v:.09});return{...home(),ex:'happy',rot:.03*Math.sin(s*6.5),sy:1+.06*Math.sin(s*13)}}],
   [.40,u=>({...home(),sy:1-.10*u,ex:'open'}),0,()=>{E.mouth=0}],
   [.36,u=>({...home(),y:E.y-R*.42*4*u*(1-u),sy:1+.2*Math.sin(u*Math.PI),ex:'lively'}),0,()=>{burst(18);E.flare=1.3;whoof(.2);petBell(880,.05);say(any(['Hic!','Hic! Ups.','Upa!']),1100);for(let i=0;i<9;i++)flake(E.x+rnd(-.2,.2)*R,E.y-R*1.7,1);for(let i=0;i<4;i++)smoke(E.x,E.y-R*1.9,1.2);star()}],
-  [2.7,(u,t)=>({...home(),ex:u<.5?'open':'happy',sy:1+.02*Math.sin(t*3)}),()=>{done1('burn');E.lookY=0;tell(two&&Math.random()<.5?'burn.done2':dur>19?'burn.slow':'burn.done',3800);subEnd()},()=>{p.ty=-1}]])}
+  [2.7,(u,t)=>({...home(),ex:u<.5?'open':'happy',sy:1+.02*Math.sin(t*3)}),()=>{done1('burn');E.lookY=0;tell(/*CAB*/p.ck?'cab.burn.cook':two&&Math.random()<.5?'burn.done2':dur>19?'burn.slow':'burn.done',3800);subEnd()},()=>{p.ty=-1}]])}
 function papDraw(dt){const p=pet,A=p.pap;if(!A)return;const P=PAP;if((A.sc||P.dirty)&&(P.dirty||p.t-(P.pt||0)>.030)){P.pt=p.t;firePaint(p.t)}const W=P.w*A.k,H=P.h*A.k;fx.save();fx.translate(A.x,A.y);fx.rotate(A.a);
  /* light from the flame below */
  fx.shadowColor='rgba(4,8,22,.45)';fx.shadowBlur=(A.lit?0:16)*fxD;fx.shadowOffsetY=(A.lit?0:8)*fxD;fx.drawImage(P.out,-W/2,-H/2,W,H);fx.restore();fx.shadowBlur=0;
@@ -11225,14 +11239,14 @@ function papDraw(dt){const p=pet,A=p.pap;if(!A)return;const P=PAP;if((A.sc||P.di
 const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const WH={pet:'Fizeste-me festas.',ball:'Jogámos à bola.',mal:'Tostámos marshmallows.',ride:'Desenhaste-me uma viagem.',dance:'Ensinaste-me uma dança.',burn:'Queimámos um pensamento mau.'};
 const plyDays=()=>{const a=LS.get(DK,[]);return Array.isArray(a)?a.filter(x=>Array.isArray(x)&&/^\d{4}-\d\d-\d\d$/.test(x[0])):[]};
-function meadow(nw){const p=pet;if(!p||!p.G)return;const a=plyDays(),G=p.G,R=G.R,top=G.t+G.h*.545,bot=VH<480?VH*.86:VH-(VW>=700&&VH>=600?206:168),S=[];
+function meadow(nw){const p=pet;if(!p||!p.G||/*CAB*/cabOn())return;const a=plyDays(),G=p.G,R=G.R,top=G.t+G.h*.545,bot=VH<480?VH*.86:VH-(VW>=700&&VH>=600?206:168),S=[];
  /* the places are always the same ones, so a flower never moves. When the meadow is full, the newest takes the oldest place */
  for(let i=0;S.length<120&&i<700;i++){const u=(i*.75488+.18)%1,v=(i*.56984+.62)%1,n=S.length,near1=n<9,d=near1?.42+.5*v:Math.pow(v,1.3),x=near1?VW/2+(u-.5)*Math.min(VW*.96,R*8):VW*(.02+.96*u),y=mix(top,bot,d),q=Math.abs(x-VW/2);
   if(q<R*1.6&&y>G.gy-R*.5||q<R*1.22&&y>G.gy-R*2.1||q<R*.8&&y>G.gy-R*3)continue;const s=R*mix(.2,.86,Math.pow(d,1.7));if(S.some(o=>Math.hypot(o.x-x,(o.y-y)*1.5)<(o.s+s)*(near1?.27:.36)))continue;S.push({x,y,s,i:n})}
  const out=[];for(let k=Math.max(0,a.length-S.length);k<a.length;k++)out.push({...S[k%S.length],d:a[k],nw:nw&&k===a.length-1});
  p.fl=out;PFW.innerHTML='';for(const o of out.slice().sort((q,w)=>q.y-w.y)){const im=new Image(),f=o.s/R/.86;im.alt='';im.src=PIMG('flower'+(VER[o.d[1]]||0)%4);im.style.cssText=`width:${o.s.toFixed(1)}px;height:${o.s.toFixed(1)}px;transform:translate(${(o.x-o.s*.47).toFixed(1)}px,${(o.y-o.s*.91).toFixed(1)}px) rotate(${((o.i*37%23)-11)}deg) scaleX(${o.i%2?-1:1});filter:brightness(${mix(.5,.94,f).toFixed(2)}) saturate(.92)`;if(o.nw)im.className='nw';PFW.appendChild(im)}}
-function plyFlower(k){const a=plyDays(),d=ymd();if(a.length&&a[a.length-1][0]===d)return;a.push([d,k]);LS.set(DK,a.slice(-800));const grow=()=>{if(!pet||pet.end||!pet.play)return;if(pet.act||pet.line||pet.sub){plyFlower.w=setTimeout(grow,900);return}meadow(true);[523,659,784].forEach((f,i)=>petBell(f,.035,i*.13));if(!PD.fl){PD.fl=true;plySave();say('Uma flor! Nasce uma em cada dia em que brincamos.',4200)}};setTimeout(grow,2600)}
-function flowerAt(x,y){const L=(pet.fl||[]).filter(o=>Math.hypot(o.x-x,o.y-o.s*.6-y)<Math.max(24,o.s*.5)).sort((a,b)=>Math.hypot(a.x-x,a.y-a.s*.6-y)-Math.hypot(b.x-x,b.y-b.s*.6-y))[0];if(!L)return false;const q=L.d,[Y,M,D]=q[0].split('-').map(Number),dt=new Date(Y,M-1,D),t=q[0]===ymd()?'Hoje':dt.toLocaleDateString('pt-PT',{day:'numeric',month:'long',...(Y===new Date().getFullYear()?{}:{year:'numeric'})});say(`${t}. ${WH[q[1]]||WH.pet}`,3600);petBell(659,.035);pet.tx=clamp((L.x-E.x)/E.r/2,-1,1);petFace('happy',1.6);return true}
+function plyFlower(k){const a=plyDays(),d=ymd();if(a.length&&a[a.length-1][0]===d)return;a.push([d,k]);LS.set(DK,a.slice(-800));const grow=()=>{if(!pet||pet.end||!pet.play)return;if(pet.act||pet.line||pet.sub){plyFlower.w=setTimeout(grow,900);return}/*CAB*/if(cabOn())cabFlower(k);else meadow(true);[523,659,784].forEach((f,i)=>petBell(f,.035,i*.13));if(!PD.fl){PD.fl=true;plySave();tell('cab.flower',4200)}};setTimeout(grow,2600)}
+function flowerAt(x,y){/*CAB*/if(cabOn())return cabNames();const L=(pet.fl||[]).filter(o=>Math.hypot(o.x-x,o.y-o.s*.6-y)<Math.max(24,o.s*.5)).sort((a,b)=>Math.hypot(a.x-x,a.y-a.s*.6-y)-Math.hypot(b.x-x,b.y-b.s*.6-y))[0];if(!L)return false;const q=L.d,[Y,M,D]=q[0].split('-').map(Number),dt=new Date(Y,M-1,D),t=q[0]===ymd()?'Hoje':dt.toLocaleDateString('pt-PT',{day:'numeric',month:'long',...(Y===new Date().getFullYear()?{}:{year:'numeric'})});say(`${t}. ${WH[q[1]]||WH.pet}`,3600);petBell(659,.035);pet.tx=clamp((L.x-E.x)/E.r/2,-1,1);petFace('happy',1.6);return true}
 /* ---------- petting, spot by spot ---------- */
 const FAV=['head','cheek','tummy'][Math.abs(Math.round(SD.tilt*50))%3];
 function spotAt(x,y){const u=(x-E.x)/E.r,v=(y-E.y)/E.r;return v<-1.35?'tip':v<-.2?'head':v>.52?'tummy':Math.abs(u)>.34?'cheek':'head'}
@@ -11242,7 +11256,7 @@ function plyTap(x,y){const p=pet;if(p.act)return;const s=spotAt(x,y);p.taps=(p.t
  if(s==='tip')return sneeze();if(Math.random()<.16&&p.t>(p.spk||0)+2)tell('tap',1100);if(s==='tummy'){for(let i=0;i<4;i++)setTimeout(giggle,i*140);return}burst(9);const k=p.tr++%3;petFace('joy',1.3);petBell([523,587,659][k],.035);if(k===0){p.vh=4.4;p.sq=-.16}else if(k===1){p.wig=1;p.vh=1.4}else{if(!RM)p.spin=.001;p.vh=3}}
 /* ---------- hand ---------- */
 function plyDown(e){const p=pet;if(!p||!p.play||p.end)return false;const b=e.target.closest('[data-y]');p.idle=p.t;p.demo=null;
- if(e.target.closest('.ply-nt,.ply-tk,.pet-x,.pet-s'))return false;PP.item=null;PP.free=false;PP.air=false;
+ if(e.target.closest('.ply-nt,.ply-tk,.pet-x,.pet-s,.cab-ft,.cab-ch,.cab-ask,.cab-lay,.hlp'))return false;/*CAB*/if(cabPadOff())return true;PP.item=null;PP.free=false;PP.air=false;
  if(p.toy==='burn'){if(p.pap&&papHit(e.clientX,e.clientY)){petBed();papGrab(e.clientX,e.clientY);petDown(e);PP.item='pap';PP.free=true;cap(e);return true}petBed();petDown(e);PP.free=true;return true}
  if(p.toy==='dance'){petBed();petDown(e);PP.free=true;cap(e);return true}
  const k=b&&b.dataset.y;petBed();
@@ -11256,24 +11270,17 @@ function plyUp(cancel){const p=pet,it=PP.item,tap=PP.moved<12&&p.t-PP.t0<.35;PP.
  if(it==='pap'){if(p.pap&&p.pap.s==='held'){p.pap.s='free';p.pap.un=0;p.pap.at=p.pap.a;if(!p.pap.lit)autoAim(p.pap)}return}
  if(it==='ball'){const B=p.ball;if(tap){if(PP.air)bumpBall(PP.x);else plyDo('ball');return}const h=PP.h.filter(q=>performance.now()-q[2]<110),a=h[0],z=h[h.length-1],d=a&&z?Math.max(16,z[2]-a[2])/1000:1;let vx=a?(z[0]-a[0])/d:0,vy=a?(z[1]-a[1])/d:0;const m=E.r*26,l=Math.hypot(vx,vy);if(l>m){vx*=m/l;vy*=m/l}throwBall(vx*.9,vy*.9,1);return}
  if(it==='mal'){const M=p.mal;if(tap){if(M.fire)malOut(M);M.s='auto';if(M.nw){M.nw=0;tell('mal.take',2600)}return}M.nw=0;if(M.s==='held'){if(M.h>.12||M.mx>.3)M.s='auto';else M.s='back'}return}
- if(btn){if(tap&&!cancel)plyDo(btn.dataset.y);return}
+ if(btn){if((tap||/*CAB: a slow press counts too*/PP.moved<12)&&!cancel)plyDo(btn.dataset.y);return}
  if(p.line&&!p.line.go){const L=p.line;if(tap||cancel){p.line=null;if(!cancel&&!flowerAt(PP.x,PP.y)){for(let i=0;i<7;i++)sparks.push({x:PP.x,y:PP.y,vx:rnd(-40,40),vy:rnd(-60,10),life:0,max:1,s:rnd(1,2)});p.tx=clamp((PP.x-E.x)/E.r/2,-1,1);p.ty=clamp((PP.y-E.y)/E.r/2,-1,1)}}else rideLine();return}
  if(PP.free||cancel)return;if(tap){if(PP.over&&PP.moved<E.r*.3)plyTap(PP.x,PP.y);else flowerAt(PP.x,PP.y)}}
 function malTake(){const M=pet.mal,s=slot('mal');Object.assign(M,malNew());M.x=s.x;M.y=s.y;M.k=.55;M.nw=1;malHeat(M,0,9e3,9e3);nz(420,{d:.06,v:.12,ty:'lowpass'})}
 /* a tap (or Enter) does the whole thing by itself */
-function plyDo(k){const p=pet;if(!p||p.end)return;p.touched=true;p.idle=p.t;
- if(k==='calm'){calmDown();return}if(k==='ball'){const B=p.ball;if(B.s==='wait'||B.s==='home')return;if(B.s==='dock'){const s=slot('ball');B.x=s.x;B.y=s.y;B.r=s.r*.82}const up=E.r*rnd(5.2,6.4),g=E.r*30,vy=-Math.sqrt(2*g*Math.max(E.r*2,B.y-(E.y-up))),T=-vy/g+Math.sqrt(2*Math.max(E.r,up-E.r*1.2)/g);throwBall((E.x+rnd(-.5,.5)*E.r-B.x)/T,vy);return}
+function plyDo(k){const p=pet;if(!p||p.end)return;p.idle=p.t;/*CAB*/if(cabDo(k))return;p.touched=true;
+ if(k==='ball'){const B=p.ball;if(B.s==='wait'||B.s==='home')return;if(B.s==='dock'){const s=slot('ball');B.x=s.x;B.y=s.y;B.r=s.r*.82}const up=E.r*rnd(5.2,6.4),g=E.r*30,vy=-Math.sqrt(2*g*Math.max(E.r*2,B.y-(E.y-up))),T=-vy/g+Math.sqrt(2*Math.max(E.r,up-E.r*1.2)/g);throwBall((E.x+rnd(-.5,.5)*E.r-B.x)/T,vy);return}
  if(p.act)return;if(k==='mal'){const M=p.mal;if(M.s==='auto'){if(M.fire)malOut(M);else feed();return}if(M.s==='dock'){malTake();M.s='auto';M.nw=0;DKB('mal').classList.add('out');tell('mal.take',2600)}return}
  if(k==='ride')demoLine();else if(k==='dance')danceOpen();else if(k==='burn')burnOpen()}
-PE.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b&&e.detail===0&&pet&&pet.play)plyDo(b.dataset.y)});
-PTK.onclick=()=>{PTK.classList.remove('on');closePet();setTimeout(()=>window.happyHelp&&happyHelp.open(),RM?200:1300)};
+PE.addEventListener('click',e=>{const b=e.target.closest('[data-y]');/*CAB*/if(b&&pet&&!pet.end&&(e.detail===0||!pet.play)){cabDo.key=e.detail===0;plyDo(b.dataset.y);cabDo.key=false}});
 /* one step deeper has its own Back */
-function sub(){const p=pet;if(p.sub)return;p.sub=1;PE.classList.add('sub');history.pushState({hx:'pet',sub:1},'',location.href)}
-function subEnd(pop){const p=pet;if(!p||!p.sub)return;p.sub=0;PE.classList.remove('sub','wrt','brn');PTK.classList.remove('on');PTX.value='';PTX.blur();if(p.pap){p.pap=null;PAP=null;plySnd.z=plySnd.r=0;PP.item=null}p.toy=null;p.rec=null;petHint('');PEND.classList.remove('on');if(!p.play){p.play=1;p.act=null;p.shown=0;p.calm=0;p.stay=0;p.done=0;p.b0=null;p.bw='';p.beatK=0;p.breath=0;p.rot=0;p.idle=p.t;PE.classList.add('ply');tell('calm.back',2200)}if(!pop&&history.state&&history.state.sub)history.back()}
-addEventListener('popstate',()=>{if(pet&&!pet.end&&pet.sub&&history.state&&history.state.hx==='pet'&&!history.state.sub)subEnd(true)});
-/* anxious: the slow way down, together. The same petting and breath as before, now by choice */
-function calmDown(){const p=pet;sub();p.act=null;p.big=0;p.line=null;p.pap=null;FP=[];p.smg=null;p.rip=null;p.hrt=null;p.ball.s='dock';p.ball.ral=0;Object.assign(p.mal,malNew());DKB('ball').classList.remove('out');DKB('mal').classList.remove('out');plySnd.z=plySnd.r=0;plySnd(0,0);front();PE.classList.remove('ply');E.mouth=0;E.ts=1;
- Object.assign(p,{play:0,calm:0,done:0,stay:0,said:0,touched:false,exprEnd:0,t:0,b0:null,bw:'',sa:0,hintOff:0,sung:0,act2:0,ox:0,rot:0,shown:0});PP.hov=-9;tell('calm',4600);setTimeout(()=>{if(pet===p&&!p.end&&!p.play&&!p.touched)petHint('Faz-me festas devagar')},1800)}
 function plyStart(p,how){p.play=1;p.ply=1;p.shown=0;p.G=playStage();p.ball={s:'dock',x:0,y:0,vx:0,vy:0,rot:0,r:0};p.mal=malNew();p.ox=0;p.idle=0;p.joy=0;p.petT=0;p.tr=0;p.flr=0;p.act=null;p.expr='open';plyImgs();PE.classList.add('ply');PE.classList.remove('sub','wrt','brn');PEND.querySelector('button').textContent='Voltar a brincar';meadow()}
 function plyHello(p){const k=helloKey();if(p.how==='low'){tell(k,4600);return}p.vh=RM?0:3.6;petFace('joy',1.6);petBell(659,.03);petBell(880,.03,.14);tell(k,3400);if(k==='hello.show')setTimeout(()=>{if(pet===p&&!p.end&&p.play)plyDance()},900);else if(k==='hello.bday')burst(40,1.8)}
 /* when you only sit there, she thinks out loud, or starts something herself. She never asks why you are quiet */
@@ -11317,18 +11324,411 @@ function plySky(dt){const p=pet,L=p.line;
   for(const[i0,k]of s>4&&!L.off?[[0,.22],[s,1]]:[[0,L.go?.22:1]])for(const[w,c]of[[.42,'rgba(255,140,60,.13)'],[.24,'rgba(255,170,80,.24)'],[.12,'rgba(255,214,130,.75)'],[.045,'rgba(255,252,235,1)']]){g.globalAlpha=a*k;g.lineWidth=R*w;g.strokeStyle=c;path(Math.min(i0,q.length-2));g.stroke()}
   g.restore();g.globalAlpha=1;if(L.demo){const[x,y]=L.demo;g.globalAlpha=.9;g.fillStyle='rgba(255,255,255,.34)';g.beginPath();g.arc(x,y,R*.24,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.globalAlpha=1}else if(!L.go&&PP.on&&Math.random()<dt*30)sparks.push({x:PP.x+rnd(-4,4),y:PP.y+rnd(-4,4),vx:rnd(-18,18),vy:rnd(-30,20),life:0,max:rnd(.5,1.1),s:rnd(.8,1.8)})}
  /* how much of the dance is left to show */
- const C=p.rec;if(p.toy==='dance'){const u=C?Math.min(1,C.t*12/DN):0,x=E.x,y=p.G.gy-R0(p)*.02;g.lineCap='round';g.lineWidth=5;for(const[c,k]of[['rgba(255,255,255,.22)',1],['rgba(255,214,130,.95)',u]]){if(k<=0)continue;g.strokeStyle=c;g.beginPath();g.ellipse(x,y,E.r*1.3,E.r*.30,0,Math.PI/2,Math.PI/2+TAU*k);g.stroke()}}
- if(!p.sub&&(plySky.n=(plySky.n||0)+1)%2)rideArt()}
+ const C=p.rec;if(p.toy==='dance'){const u=C?Math.min(1,C.t*12/DN):0,x=E.x,y=p.G.gy-R0(p)*.02;g.lineCap='round';g.lineWidth=5;for(const[c,k]of[['rgba(255,255,255,.22)',1],['rgba(255,214,130,.95)',u]]){if(k<=0)continue;g.strokeStyle=c;g.beginPath();g.ellipse(x,y,E.r*1.3,E.r*.30,0,Math.PI/2,Math.PI/2+TAU*k);g.stroke()}}/*CAB: no small picture for Draw any more*/}
 const R0=p=>p.G.R;
-/* Draw, in the grass: a line of light with a small her sliding down it */
-function rideArt(){const c=DKB('ride').querySelector('canvas'),w=c.offsetWidth,h=c.offsetHeight;if(!w)return;const q=Math.min(2,DPR);if(c.width!==Math.round(w*q)){c.width=Math.round(w*q);c.height=Math.round(h*q)}const G=g,K={...E},X=u=>w*(.235+.52*u),Y=u=>h*(.50+.30*u+.17*Math.sin(u*7.2+.6)),t=RM?.3:(pet.t%3)/3,u=.05+.70*Math.min(1,t*1.15),a=RM?1:Math.min(1,t*7)*Math.min(1,Math.max(0,(1-t)*7));g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);g.lineCap='round';
- for(const[l,s]of[[9,'rgba(255,160,70,.20)'],[4.6,'rgba(255,205,120,.75)'],[2,'#FFFBEA']]){g.lineWidth=l*w/100;g.strokeStyle=s;g.beginPath();for(let i=0;i<=30;i++){const v=i/30;i?g.lineTo(X(v),Y(v)):g.moveTo(X(v),Y(v))}g.stroke()}
- const r=w*.115,n=Math.atan2(Y(u+.02)-Y(u-.02),X(u+.02)-X(u-.02));Object.assign(E,{x:X(u)+Math.sin(n)*r*.9,y:Y(u)-Math.cos(n)*r*.95,r,s:1,a,hop:0,flare:0,mouth:0,blink:1,expr:'joy',lean:-.9,lookX:.2,lookY:0});const tg=[tongues.splice(0),nextTongue];nextTongue=1e9;const py=pet;drawEmber(0,{...REST,rot:n});tongues.push(...tg[0]);nextTongue=tg[1];g.globalAlpha=1;Object.assign(E,K);g=G}
 /* leaving, from anywhere on this page */
 function plyStop(p){if(!p.ply)return;p.act=null;p.line=null;p.demo=null;p.pap=null;p.big=0;p.rec=null;PAP=null;FP=[];fxOn=false;p.smg=null;p.stars=null;clearTimeout(tellT);plySnd.z=plySnd.r=0;PTX.value='';PTX.blur();E.mouth=0;for(const n of FR.children)n.style.opacity=0;if(PS)for(const k of[PS.a,PS.z,PS.r])k.gain.setTargetAtTime(0,ac.currentTime,.08);PE.classList.remove('ply','sub','wrt','brn');PTK.classList.remove('on')}
 /* the page of the help screen, or after a slow breath: play from here */
 function plyFrom(){const p=pet;if(p.sub){history.back();return}const o=p.G;p.how='sheet';p.b0=null;p.bw='';plyStart(p,'sheet');petHint('');PEND.classList.remove('on');petScene();p.from=RM?null:{l:o.l,t:o.t,w:o.w,h:o.h,n:1};p.t0=performance.now();p.d=900;plyHello(p)}
 /* PLY END */
+/* CABIN JS START */
+/* CABIN LINES (23 Dec 2026): what Ember says in the cabin. Same voice as block PLY: small, warm, a bit silly, 3 to 9 words. "|" = a short pause.
+   Never: guilt, "I missed you", advice, how much you eat, anything about a body. When each one is heard: KEYS.md. Test: tests/heard.js */
+const CABL={
+/* the room */
+'hello.first':['You came! Welcome to my cabin.'],
+'hello.grow':['Look out of the window. So many flowers!','All those flowers out there? That\u2019s us.','The meadow is full of our days.'],
+'cab.pad':['Draw me a ride? Or burn something?','Paper! For drawing or for burning?','A ride for me? Or a bad thought?','The pencil is ready. Which one?','Fun or fire? Both are good.','What will it be today?'],
+'cab.window':['Out of the window!','I\u2019ll get it! Through the window!','That was an excellent window throw.','Nobody saw that. I\u2019ll fetch it.','Good thing it was open!'],
+'cab.rain':['Listen. Rain on the window.','Rain outside. Us inside. Perfect.','I love rain, from in here.','The rain is knocking. Let it.','Drip, drop. Best music.','Rainy days are cabin days.'],
+'cab.flower':['A flower grew outside!','Look outside! A new flower.','Our day grew a flower.','One more flower. That\u2019s today.'],
+/* you tap the flowers you picked, the dry ones; you take something down (hold it), or put it back */
+'cab.bunch':['I say good morning to them.','They look out of the window all day.','Still smells like the meadow.','We picked well, you and me.','The tall one is a bit of a show-off.','They came home with us. Lucky.','I count them when you sleep.|I only know four.'],
+'cab.old':['They kept their colours. Look.','Crunchy now.|Still pretty.','These remember the meadow.','Old flowers, still handsome.','They smell like summer in a box.'],
+'cab.down':['All right. It\u2019s down.','Down it comes.','Gone. No fuss.','Done. More room for new things.'],
+'cab.down.back':['Back where it was.','There. Good as before.','Same place, same shine.'],
+'cab.lid':['The pot is dancing too!','Did you hear the lid? Good rhythm.','The lid knows our dance now.','Pot on drums! Sort of.'],
+'cab.burn.cook':['That one cooked our soup.','Gone. And the pot got warmer.','Bad thought, good fire.','Now it\u2019s useful, at least.'],
+/* the quiet room */
+'cab.glow':['Tap anything that glows.','See the glow? Tap one.','If it glows, we can use it.'],
+'cab.quiet':['Estou aqui.','I\u2019m here. It\u2019s warm in here.','Come in. I\u2019m here, and the lights are low.','You\u2019re here. That\u2019s enough.','Sit here with me. Nothing to do.','I\u2019m here. We can be quiet.','Come by the fire. I\u2019m here.','Hi. I\u2019m right here.'],
+'cab.breathe':['Follow my flame.','Breathe with my fire.','I go big, you breathe in.','Slowly. Just like me.','We\u2019ll do it together.'],
+'cab.breathe.stay':['Fica o tempo que quiseres.','We can keep going. Or just sit.','That was a minute. More is fine too.','I can do this all night.'],
+'cab.breathe.end':['Foi bom.','I feel softer now.','Good. My flame is slow too.','We did that together.'],
+'cab.petted':['That helps me too.','Mmm. Warm hands.','My flame is quiet now.','Just like that.','Slow is my favourite speed.'],
+'cab.lake.back':['Welcome back. It\u2019s warm here.','Back from the lake! Sit, sit.','Did the stones go plop?','You smell like lake. Nice.'],
+/* Cook: getting ready */
+'cook.start.choc':['Hot chocolate! You break, I heat.','Chocolate first. Snap it!','The best kind of breaking things.','Oh yes. A chocolate day.','I hoped you\u2019d pick this.','Mugs are ready. So am I.','Break it anywhere. No wrong pieces.'],
+'cook.start.chai':['Chai! First we crush things.','Smash the ginger. Gently. Or not.','Ooh, this one smells so good.','Round and round, with the stone.','Chai time! I love the foam part.','Ginger makes my tip tingle.','Crush, crush, crush.'],
+'cook.start.tom':['Tomato soup! Onion goes first.','Red soup! My colour!','Chop the onion. I\u2019ll be brave.','A soup like a red blanket.','You chop, I glow.','Tomato soup. Good for every weather.','Onion first. It has layers. Like me.'],
+'cook.start.nood':['Noodles! Slice the green one.','Noodle soup! The slurpy one.','Spring onion first. Little rings!','This one has an egg trick.','Chop, chop. Little green wheels.','I love a soup you can hear.','Noodles are just happy strings.'],
+'cook.start.lent':['Carrots first. Any size you like.','Lentil soup! Slow and good.','Orange soup for a slow day.','Slice away. I\u2019ll warm up.','This one takes its time. Lovely.','A soup like a hug with carrots.','Crunchy now. Soft later.'],
+'cook.whole':['Whole it is. Bold!','Big pieces are good pieces.','No cutting? Fine by me.','Whole! It will feel important.','Less work. Smart.'],
+'cook.snap':['Snap! What a good sound.','Crack! Again!','Ooh. That snap!','Best noise of the day.','It broke beautifully.','Snap! My tip jumped.'],
+'cook.crush':['Mmm! Can you smell it?','Oh, that ginger! Hello!','My nose is awake now.|I have no nose.','That smell goes right to my tip.','Smells like a warm scarf.'],
+'cook.chop.onion':['Nice cut!','Look, it has rings!','Chop! Very serious chef.','One down. It didn\u2019t mind.','Good knife work.'],
+'cook.chop.spring':['Little green wheels!','Chop! So neat. Or not.','That one rolled away. Bye!','Tiny rings for tiny fingers.','Crisp! I heard that.'],
+'cook.chop.carrot':['Crunch! Good start.','An orange coin!','Chop! It\u2019s money. We\u2019re rich.','What a good carrot sound.','That one\u2019s a wheel.'],
+'cook.chop.many':['All different. That\u2019s how I like it.','No two the same. Perfect.','That one\u2019s a boat. That one\u2019s a hat.','Crooked tastes the same.','Big, small, funny. All soup.','You have your own style.','A whole family of pieces.','Wobbly ones are the best ones.'],
+'cook.tears':['It\u2019s the onion. It always is.','My eyes! Do I have water in me?','Sneaky onion.','Onions tell very sad jokes.','Blink, blink. Nearly done.'],
+'cook.tear':['Smells like summer!','Basil! It smells green.','Tear it. No knife needed.','One leaf for me? To sniff.','Soft and green. Nice.'],
+'cook.crack':['Hello, egg!','A little sun fell out!','Clean crack! Wow.','No shell! Or nearly.','It\u2019s round and yellow. Like a friend.'],
+'cook.rinse':['Now it\u2019s clear. Splish!','Lentil bath, done.','They\u2019re so shiny now.','A swim before the soup.','Clean little coins.'],
+/* on the fire */
+'cook.wait':['My part now. You can go play.','I\u2019ll heat it. Throw me something?','This takes a minute. Marshmallow?','I\u2019ve got the pot. You rest.','Water is slow. Let\u2019s play.','Cooking is mostly waiting. Cosy waiting.','I\u2019ll call you when it bubbles.','Fire on. Want to dance meanwhile?','Leave it to me. It\u2019s my job.'],
+'cook.wait.milk':['I\u2019ll stay small. Milk likes that.','Low and slow for milk.','Tiny flame. Tiny, tiny.','Milk is shy. I\u2019ll be gentle.','Soft fire for soft milk.'],
+'cook.hot':['Whoosh! Full fire!','Bigger! I can do bigger!','Olha para mim a ir!','Turbo Ember!','Stand back. Well, not that far.','Hot, hot, hot!','You want fast? This is fast!'],
+'cook.hot.milk':['A bit higher. Not too much.','Careful, milk climbs.','Only a little. Milk is jumpy.'],
+'cook.hum':['Listen. It\u2019s humming.','The pot is singing already.','Hmmm. That\u2019s the water, not me.','It\u2019s getting warm in there.','Shh. Hear that? It\u2019s waking up.','First it hums. Then it dances.'],
+'cook.steam':['Look, tiny clouds!','The milk is getting cosy.','Steam! Very thin steam.','Warm milk smells like bedtime.','A small cloud for you.'],
+'cook.steam2':['Nearly. Don\u2019t blink. Or do.','Almost there. No bubbles, please.','One more moment.','It\u2019s just about hot.'],
+'cook.bub':['A bubble! Did you see?','Tiny bubbles! They tickle the pot.','The first ones are always shy.','Blip! There\u2019s one.','Here they come!','Bubble! And another!'],
+'cook.blop':['Blop! It said blop.','Blop. That\u2019s tomato for hello.','Blop, blop. Good soup talk.','It\u2019s bubbling like red mud.','Blop! Excuse you, soup.'],
+'cook.thick':['It\u2019s getting thick. Good.','The lentils gave up. Lovely.','Now it\u2019s a real soup.','Soft and thick, like a blanket.','The spoon goes slower. Feel it?'],
+'cook.ready':['It\u2019s bubbling! Come, come!','The pot is ready!','It boils! Did you hear?','Your water is dancing!','Ready! Chef to the stove!','Ding! I\u2019m the bell.','Hot and ready. Like me.','Bubbles everywhere! It\u2019s time!'],
+'cook.ready.milk':['The milk is hot. Come!','Warm milk, ready!','Steaming! Not boiling. I\u2019m proud.','Milk\u2019s ready. I was so careful.','Ready for the chocolate!'],
+'cook.whole.in':['Splash! The whole thing!','In one piece. Brave.','That\u2019s a big swim for one.','Bloop. No cutting today.','It fits! Just.','Big splash. I liked it.'],
+'cook.later':['That one goes in the pot.','Later, at the stove.','No cutting that one.','It\u2019s fine as it is.','That one waits for the pot.','Not on the board. In the pot!'],
+'cook.shell':['With the shell? Crunchy. No.','Crack it first. Tap, tap.','The egg is still asleep in there.','Open it on the board first.'],
+'cook.lidded':['Knock, knock. The lid is on.','Clonk! Lid first.','It bounced off the lid!','The lid says: not yet.'],
+'cook.lid':['Night night, soup.','Hat on!','Now it gets steamy in there.','Lid on. It boils sooner.','Cosy in there now.','Clonk. Best sound.'],
+'cook.lid.off':['Whoosh! A cloud!','Hello again, soup!','Steam in my face! Ha!','Oh, that smell!','Ta-daa!','The soup breathed out.'],
+'cook.log':['Mmm, oak! My favourite.','Crunch! Now I\u2019m strong.','A snack for me? Thank you!','Oh yes. That\u2019s a good log.','Dinner for me too!','Whoosh! That one was dry.','Crackle, crackle. Tasty.'],
+'cook.serve':['Careful, it\u2019s hot.','Slowly. Don\u2019t spill.','A good big spoon.','Glug, glug. Lovely.','Look at that pour!','It\u2019s smiling at me already.'],
+'cook.serve.done':['Both full! You\u2019re good at this.','One each. That\u2019s fair.','Ooh, look at them steam.','Same for you, same for me.','Two of them. My favourite number.'],
+'cook.skip':['Without it? Good too.','Your kitchen, your rules.','Fine by me.','We\u2019ll keep it for next time.','A secret recipe now.'],
+/* in the pot */
+'cook.in.choc':['Look, it\u2019s turning brown!','Chocolate clouds!','It melts so slowly. Pretty.','Sink, little squares!','The milk is wearing brown now.'],
+'cook.in.spice':['Plop! That smell!','In you go, ginger.','Now the water has ideas.','Smells like a far-away market.','Spicy bath!'],
+'cook.in.tea':['Tea leaves! Swirl, swirl.','It\u2019s going the colour of autumn.','There goes the tea.','Like tiny leaves in a pond.','Darker, darker. Good.'],
+'cook.in.milk2':['Ooh, a cloud in the tea!','Now it\u2019s the right brown.','Tea and milk. Old friends.','Watch it bloom.','Creamy! Watch out, it climbs soon.'],
+'cook.in.onion':['Tssss! Best sound there is.','Sizzle! Hello, onion.','Tss! It smells like home already.','Hear that? Lovely.','It\u2019s dancing in the oil.'],
+'cook.in.tom':['Splash! Red everywhere!','In go the tomatoes!','Plop, plop. My colour!','Red! Now we\u2019re talking.','They\u2019re swimming.'],
+'cook.in.basil':['Little green boats.','That smell! Summer!','Green on red. So pretty.','Basil on top. Fancy.','Float, leaves, float.'],
+'cook.in.nood':['Noodles in! Get cosy.','They go stiff, then they relax.|Like us.','In they slide!','A noodle nest, for swimming.','Now they\u2019ll go wobbly.'],
+'cook.in.spring':['Green confetti!','Rings on top. Party soup!','Tiny green boats.','Sprinkle, sprinkle, green.','That made it look proper.'],
+'cook.in.lent':['It sounds like rain!','Lentils in! What a rustle.','A hundred little plops.','Down they go. Bye, bye, bye.','Pour, pour. Lovely noise.'],
+'cook.in.carrot':['Plop! Plop! Orange plops!','Carrot coins in the pot!','They float! No. They don\u2019t.','In go your crooked ones. Yay.','Splash! One got me. Tss.'],
+'cook.in.cumin':['Mmm! Warm smell!','Cumin! It smells like a hug.','Now it smells like dinner.','A pinch of cosy.','Oh! That woke my tip up.'],
+'cook.dust':['Snow! Brown snow.','Cinnamon! My favourite dust.','Sprinkle, sprinkle.','It smells like December.','A tiny brown cloud.'],
+'cook.foam':['It\u2019s climbing! Pat me!','Foam! Quick, pat my head!','Up, up, up! Help! Pat me!','Too tall! Pat me small!','Whoa, foam! Pat, pat!'],
+'cook.foam.down':['Phew! Down it goes. Once more.','Good pat! It will try again.','Sneaky foam. Get ready!','Saved! One more climb.','Phew. It\u2019s not done yet.'],
+'cook.foam.done':['Twice! That\u2019s real chai.','We saved the chai!','Not one drop lost!','You and me against the foam.','Perfect. Foam: zero. Us: two.'],
+'cook.foam.self':['I ducked! All good.','I made myself small. Nothing spilled.','Got it. I turned myself down.'],
+'cook.stir':['Round and round we go.','I\u2019m going with your spoon!','Slow circles. I like these.','Wheee. Stirring is a dance.','Left, right, round. Nice.','You lead. I sway.','I could do this all evening.','It\u2019s following your spoon.','Stir, stir. My tip is dizzy.','That\u2019s the way. Round.'],
+'cook.soft':['The onion went soft. Me too.','See-through! It\u2019s ready.','Soft and sweet now.','It stopped being sharp. Nice.','Smell that? Soft onion.'],
+'cook.ribbon':['Ribbons! Look!','Egg ribbons! How pretty!','It\u2019s drawing in the soup.','Little yellow clouds!','Pour slowly. It\u2019s like magic.'],
+/* taste and sit */
+'cook.taste.choc':['Mmm. Like a warm blanket.','Oh! Velvet. Drinkable velvet.','That\u2019s good. That\u2019s very good.','My whole tip went soft.','Chocolate. No more words.'],
+'cook.taste.chai':['Ooh, it tingles!','Spicy, milky, warm. Yes.','It tastes like a busy street. A nice one.','Mmm. That wakes me up gently.','That ginger is dancing.'],
+'cook.taste.tom':['Mmm. Red and round.','Tastes like sunshine in a bowl.','Oh, that\u2019s cosy.','Sweet, warm, tomato-y. Yes!','I taste July.'],
+'cook.taste.nood':['Slurp! Sorry. Slurp!','Mmm. Long noodle. Still going.','Salty, soft, lovely.','That\u2019s a rainy day soup.','Slurp is the right word.'],
+'cook.taste.lent':['Mmm. That\u2019s a sit-down soup.','Thick and warm. Like a jumper.','Oh, that\u2019s kind soup.','I found one of your carrots!','Mmm. The slow ones are best.'],
+'cook.honest':['Hot water. A very honest soup.','Mmm. Tastes like... nothing. Clean!','Hot water! A classic.'],
+'cook.honest.milk':['Warm milk. Simple and good.','Just milk. A quiet drink.','Warm milk. My moth friends approve.'],
+'cook.ex.marsh':['It floats! It\u2019s melting!','A tiny white boat!','Hello, squishy friend.','Goo on top. The best top.'],
+'cook.ex.orange':['Zing! Orange!','It smells like winter holidays.','A little curl of sunshine.','Chocolate and orange. Clever.'],
+'cook.ex.salt':['Salt? Oh! It works!','One pinch. Big difference.','Sneaky and good.','Now the chocolate is louder.'],
+'cook.ex.cream':['Swoosh. White swirl!','A cloud on top!','Soft got softer.','Creamy. My tip melted.'],
+'cook.ex.cinn':['Cinnamon! Warm on warm.','That smells like a bakery.','A bit of brown magic.','Now it smells like a story.'],
+'cook.ex.honey':['Sweet! Thank you, bees.','Slooow honey. I love that.','Golden. Like us.','A bee worked hard for that.'],
+'cook.ex.pepper':['Ah\u2026 ah\u2026 CHOO!','Ooh, tickly!','Pepper! My tip is sneezing.','Hot! I like hot.'],
+'cook.ex.rose':['Petals! How fancy!','It\u2019s wearing flowers.','Pretty tea for us.','Smells like a garden.'],
+'cook.ex.chilli':['HOT! Whoosh!','Whoa! I grew!','Chilli! That\u2019s my cousin!','Fire on fire! Wheee!','That one bites. I like it.'],
+'cook.ex.crou':['Crunchy boats!','Bread on a red sea.','Crunch! Then soft. Best.','They float. For now.'],
+'cook.ex.cheese':['Stretchy! Look, a string!','It melts! It melts!','Cheese makes everything a hug.','Long string! Longer! Ha!'],
+'cook.ex.corn':['Little suns!','Pop! Sweet ones.','Yellow dots. Cheerful soup.','One of them winked at me.'],
+'cook.ex.sesame':['Tiny seeds. Big taste.','Sprinkle! Like small stars.','Toasty! My kind of thing.','They\u2019re so small. Hello, all of you.'],
+'cook.ex.soy':['One dark drop. Deep!','Ooh, now it\u2019s serious soup.','Salty and brown. Yum.','That made it rounder.'],
+'cook.ex.lemon':['Eee! Sour! Again!','My face! Did it fold?','Zing! Everything woke up.','Sour, then sunny.'],
+'cook.ex.yog':['Cool on hot. Nice.','A white cloud in there.','Plop. Creamy moon.','Now it\u2019s gentle.'],
+'cook.ex.mint':['Our mint! From the meadow!','We picked that. It tastes of outside.','Fresh! My nose went whoosh.','A bit of meadow in the pot.','Mint! That\u2019s today\u2019s, from the grass.'],
+'cook.ex.cori':['Green and fresh!','A little garden on top.','Leaves! Party hat for soup.','That smells so awake.'],
+'cook.sit':['Come, by the window.','One for you, one for me.','Sit. The best part starts now.','Two spoons. Two of us.','Look, there\u2019s steam on the glass.','I saved you the good seat.','Now we just sit. Lovely.','Careful, still hot. Like me.'],
+'cook.mine':['That one\u2019s mine? Really?','Two of them! You and me.','I\u2019ll have the other one. Thank you!','Dinner for two. Us two.','You made me one too!','Yay, one each.','I never cook for one.','Mine\u2019s the one that glows.'],
+'cook.hers':['Hey! That one\u2019s mine.','Mine! Okay, one spoon.','You can smell it. Sniff.','Hee. Yours is over there.'],
+'cook.eat':['Blow first. Fff.','First spoon! And?','Mmm. We made that.','Slowly. It\u2019s hot.','Same soup, same time. Nice.','It tastes like we know things.','Cosy from the inside.','Oh yes. That\u2019s the one.'],
+'cook.sip':['Both hands on the mug.','First sip! Mmm.','Careful, foam on your lip.','Warm hands, warm me.','Sip. Look outside. Sip.','We made that. You and me.','Steam on your nose!','Slow sips. No hurry.'],
+'cook.ans':['Ooh, I like that.','That\u2019s a good one.','Tell me more another time.','That made me glow.','I can picture it!','Mmm. I like knowing that.','Good answer. My favourite so far.','That sounds just like you.'],
+'cook.done':['That was a good one.','We should open a very small restaurant.','I liked that. All of it.','I\u2019m warm all the way up.','You\u2019re nice to cook with.','Leave the washing up. It\u2019ll wait.','Mmm. I\u2019ll remember that one.','Good cooking. Better company.'],
+'cook.keep':['In the book! With today\u2019s date.','Now we can make it again.','Our book is getting thicker.','Written down. Even the crooked bits.','A new page! I love new pages.','Saved. This book never forgets.','That page smells good already.','Our own cookbook. Fancy us.'],
+'cook.back':['Still warm. Just as you left it.','I kept a small flame under it.','The pot waited. Easy job.'],
+'cook.sent':['Off it goes! Still steaming.','Something warm in the post.','That will warm somebody.'],
+'cook.real.done':['You cooked a real one! Wow!','Real steam! From a real pot!','You did it. In a real kitchen!']
+};
+/* her older lines talk about the stone, the grass and the stars above her. In here she sits in the stove */
+{const W={
+'Hi! The stars came too.':'Hi! The kettle says hi too.','I kept the stone warm.':'I kept the stove warm.','Hi! Same stone, same me.':'Hi! Same stove, same me.','Morning! The grass is still wet.':'Morning! The window is still foggy.','Hi! In here it\u2019s always starry.':'Hi! In here it\u2019s always warm.',
+'Hi! Day outside, night in here.|Fancy.':'Hi! Busy outside, slow in here.|Fancy.','Shh. The grass is asleep.':'Shh. The spoons are asleep.','Hi! The sky is empty. Draw!':'Hi! The paper is empty. Draw!','Weekend! The grass is on holiday.':'Weekend! The pot is on holiday.|Or not.',
+'Everything is growing!':'Look outside! Everything is growing!','Spring! My flowers are showing off.':'Spring! The meadow is showing off.','Say hi to the moon!':'Say hi to the ceiling!','Low for brown. High for slow.':'Close for brown. High for slow.',
+'I ran all the way. Look, no puff!|Okay. Some puff.':'I climbed back in. No puff!|Okay. Some puff.','The stars were under me!':'The floor was up there!','Loop! Who put the sky down there?':'Loop! Who put the floor up there?','I touched a star! Nearly.':'I touched the ceiling! Nearly.',
+'The meadow is spinning.':'The cabin is spinning.','I\u2019m not dizzy.|The meadow is.':'I\u2019m not dizzy.|The cabin is.','Are we still in the meadow?':'Are we still in the cabin?','I\u2019ll show the fireflies.':'I\u2019ll show the spoons.',
+'I counted the stars.|I got to nine.|Then one moved.':'I counted the jars.|I got to three.|Good number.','If I hum, the grass hums back.|Listen.':'If I hum, the pot hums back.|Listen.','That stone is my best friend.|After you.':'That pot is my best friend.|After you.',
+'The moon is staring at us.|Stare back.':'The window is staring at us.|Stare back.','I named that star Kevin.':'I named that jar Kevin.','The grass isn\u2019t in a hurry either.':'The fire isn\u2019t in a hurry either.','There. The meadow got wider.':'There. The room got wider.',
+'I told the moon about your golden one.':'I told the pot about your golden one.','The stars know my name now.':'The ceiling knows my name now.','I\u2019ve been to the end of the stone.|Twice.':'I\u2019ve been to the end of the shelf.|Twice.','The grass tickles when it\u2019s windy.':'The rug tickles when I hop.','Good morning, sky!':'Good morning, ceiling!','Night catch! That\u2019s worth a star.':'Night catch! That\u2019s worth a marshmallow.'};
+for(const k in LN)LN[k]=LN[k].map(s=>W[s]||s)}
+/* ROOM START (23 Dec 2026): Ember's cabin, the new place for her page. She sits in the fire of the stove, her toys lie around in the room.
+   Two moods, one room: normal (she is awake, toys, cook) and quiet (lights low, breathe with me, the lake, talk to someone).
+   Source: happy-web/extras/cabin/ (room.js, room.css, splice.py). How the parts fit: CONTRACT.md. The toys themselves are in block PLY. */
+const cabM=/*@map*/{"p":{"size":[780,1688],"ember":[0.6182,0.7274,0.1005],"window":[-0.0172,0.212,0.3343,0.2381],"mouth":[0.4299,0.6224,0.3878,0.1794],"logs":0.7521,"hearth":[0.2702,0.8249,0.7101,0.0267],"floor":0.8973,"stove":[0.3093,0.5564,0.6302,0.2723],"counter":[-0.211,0.5981,0.5369,0.2288],"shelf":[0.4254,0.2771,0.6363,0.0834],"pot":[0.31966,0.44589,0.4735,0.10703],"lid":[0.36923,0.41825,0.3735,0.05727],"pan":[0.24103,0.46998,0.44786,0.08175],"bowl":[0.71624,0.50671,0.15214,0.04581],"basket":[0.06325,0.80016,0.24444,0.06912],"ball":[0.11795,0.76856,0.14359,0.06398],"drum":[0.74359,0.82267,0.20256,0.09558],"pad":[0.1641,0.57622,0.1265,0.02607],"book":[0.16325,0.50829,0.1265,0.08531],"vase":[0.03,0.44984,0.19487,0.13744],"pebbles":[0.17265,0.41983,0.09744,0.04226],"basketback":[0.0636,0.7822,0.2441,0.087],"potIn":[0.556,0.4795,0.1617,0.0126],"panIn":[0.5557,0.501,0.1146,0.0096],"ballHome":[0.1895,0.8006],"potall":[0.31966,0.41825,0.4735,0.13467],"jig-box":[0.83504,0.77765,0.15812,0.05964],"jig-frame":[0.55,0.125,0.16,0.108]},"l":{"size":[1440,900],"ember":[0.5295,0.7725,0.0342],"window":[0.1362,0.1648,0.2456,0.2806],"mouth":[0.4649,0.6486,0.1321,0.2116],"logs":0.8016,"hearth":[0.4103,0.8875,0.242,0.0315],"floor":0.9729,"stove":[0.4237,0.5707,0.2146,0.3213],"counter":[0.247,0.6199,0.1831,0.2699],"shelf":[0.4639,0.2415,0.2166,0.0983],"pot":[0.425,0.4363,0.16667,0.13481],"lid":[0.44213,0.4037,0.13241,0.0763],"pan":[0.39769,0.46444,0.15833,0.10519],"bowl":[0.56019,0.50741,0.05694,0.06296],"basket":[0.3375,0.85407,0.08889,0.09037],"ball":[0.35602,0.81704,0.05417,0.0837],"drum":[0.60093,0.88296,0.075,0.11704],"pad":[0.37222,0.58963,0.04861,0.04],"book":[0.37222,0.50963,0.04861,0.10963],"vase":[0.29537,0.44074,0.09306,0.17037],"pebbles":[0.24306,0.40519,0.03935,0.05852],"basketback":[0.3377,0.8329,0.0885,0.1111],"potIn":[0.5082,0.4801,0.055,0.0149],"panIn":[0.5081,0.5054,0.039,0.0114],"ballHome":[0.3832,0.8588],"potall":[0.425,0.4037,0.16667,0.16741],"jig-box":[0.60046,0.82741,0.05926,0.07926],"jig-frame":[0.745,0.17,0.12,0.245]},"cook":{"board":{"p":{"size":[936,2026],"file":"board-p","board":[0.0376,0.4153,0.9247,0.26],"back":0.2958,"ember":[0.5,0.3249,0.1277],"window":[-0.3429,-0.467,1.6858,0.5672],"knife":[0.45593,0.42021,0.16568,0.26626],"knifeAt":[0.0694,0.24],"mortarIn":[0.5,0.4263,0.4232,0.3503],"eggbowlIn":[0.5,0.4731,0.4424,0.405],"sieveIn":[0.3049,0.485,0.2764,0.4337]},"l":{"size":[1728,1080],"file":"board-l","board":[0.3057,0.3767,0.3886,0.3784],"back":0.2028,"ember":[0.5,0.2451,0.0537],"window":[0.1457,-0.9075,0.7085,0.8256],"knife":[0.48148,0.38386,0.06963,0.38756],"knifeAt":[0.0694,0.24],"mortarIn":[0.5,0.4263,0.4232,0.3503],"eggbowlIn":[0.5,0.4731,0.4424,0.405],"sieveIn":[0.3049,0.485,0.2764,0.4337]}},"stove":{"p":{"size":[936,2026],"file":"stove-p","ember":[0.5724,0.6661,0.1678],"window":[-0.8657,-0.354,0.8855,0.5139],"mouth":[0.2241,0.5778,0.7205,0.2205],"logs":0.6788,"potIn":[0.4603,0.2929,0.3207,0.0782],"potLow":[0.4618,0.3632,0.2855,0.0747],"potRim":[0.4596,0.2633,0.3462,0.0818],"panIn":[0.4611,0.3269,0.2231,0.0564],"panLow":[0.4619,0.3604,0.1961,0.0513],"panRim":[0.4606,0.301,0.2357,0.0581],"pot":[-0.23497,0.0712,1.38992,0.4992],"lid":[-0.03616,0.10849,0.99109,0.29709],"pan":[-0.41243,0.12706,1.35794,0.42351],"spoon":[0.30846,-0.0278,0.5866,0.48197]},"l":{"size":[1728,1080],"file":"stove-l","ember":[0.5313,0.7692,0.0727],"window":[-0.0915,-0.761,0.3835,0.7708],"mouth":[0.3805,0.6367,0.3121,0.3308],"logs":0.7882,"potIn":[0.4828,0.2094,0.1389,0.1173],"potLow":[0.4835,0.3149,0.1236,0.1121],"potRim":[0.4825,0.165,0.1499,0.1227],"panIn":[0.4832,0.2603,0.0966,0.0846],"panLow":[0.4835,0.3106,0.0849,0.0769],"panRim":[0.4829,0.2216,0.1021,0.0871],"pot":[0.18167,-0.1232,0.602,0.7488],"lid":[0.26778,-0.06726,0.42926,0.44563],"pan":[0.10481,-0.03941,0.58815,0.63526],"spoon":[0.41704,-0.2717,0.25407,0.72296]}},"sit":{"p":{"size":[936,2026],"file":"sit-p","ember":[0.5,0.5959,0.1526],"window":[-0.1035,-0.0931,1.207,0.4927],"counter":[0.6262,0.7469],"bowl-1In":[0.5014,0.404,0.4375,0.2747],"bowl-2In":[0.4977,0.3863,0.4291,0.2511],"mug-1In":[0.6474,0.2124,0.3065,0.1253],"mug-2In":[0.3439,0.2199,0.2924,0.126]},"l":{"size":[1728,1080],"file":"sit-l","ember":[0.5,0.6103,0.0645],"window":[0.2452,-0.3974,0.5097,0.7205],"counter":[0.6546,0.831],"bowl-1In":[0.5014,0.404,0.4375,0.2747],"bowl-2In":[0.4977,0.3863,0.4291,0.2511],"mug-1In":[0.6474,0.2124,0.3065,0.1253],"mug-2In":[0.3439,0.2199,0.2924,0.126]}}}}/*@end*/,cabKEY='happy.ember.cabin';
+/* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
+   cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
+let cabCook=null,cabFlow=null,cabJig=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/cabin.js?v=e260a93e';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('Almost here. One moment.')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&!p.sub&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('Agora não há ligação. Tenta daqui a pouco.')})}
+/* lines: lines.js wins, these only stand in when a key is missing there */
+if(typeof CABL==='object')Object.assign(LN,CABL);
+{const L={'cab.pad':['Draw or burn?'],
+ 'cab.breathe':['Follow my flame.'],'cab.breathe.stay':['Fica o tempo que quiseres.'],'cab.breathe.end':['Foi bom.'],'cab.window':['Out of the window!'],'cab.rain':['Listen. Rain on the window.'],'cab.lid':['The pot is dancing too!'],'cab.burn.cook':['That one cooked our soup.'],'cab.flower':['A flower grew outside!'],'cab.quiet':['Estou aqui.'],'cab.glow':['Tap anything that glows.'],'cab.lake.back':['Welcome back. It\u2019s warm here.'],'cab.petted':['Isso ajuda.']};for(const k in L)if(!LN[k])LN[k]=L[k]}
+let cabS={};const cabLoad=()=>{const o=LS.get(cabKEY,null);cabS=o&&typeof o==='object'&&!Array.isArray(o)?o:{}},cabSave=()=>LS.set(cabKEY,cabS);cabLoad();
+const cabOn=()=>!!pet&&!pet.out,cabHp=()=>PE.classList.contains('hlp-on'),cabTod=()=>{const h=new Date().getHours();return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<21?'dusk':'night'};
+
+/* ---------- the room: one box with the picture and everything in it, placed by map.json ---------- */
+/* k in the map, what a tap does, spoken name, name on the wall, where the name stands (a = above, b = below, m = middle) */
+const cabT=[['window','out','Look outside','Outside','m'],['vase','','','',''],['pebbles','lake','Ir ao lago','The lake','a'],['book','book','Recipe book','Recipes','a'],['pad','pad','Notepad: draw a ride, or burn a bad thought','Notepad','b'],
+ ['pot','cook','Cook with Ember','Cook','a'],['bowl','mal','Tostar um marshmallow','Marshmallows','a'],['ball','ball','Atirar a bola','Ball','a'],['jig-box','jig','Do a puzzle with Ember','Puzzle','a'],['drum','dance','Ensinar uma dança à Ember','Drum','a']];
+PE.querySelector('.ply-fl').insertAdjacentHTML('afterend',`<div class="cab-bx"><i class="cab-win"><img alt="" draggable="false"><canvas></canvas></i><img class="cab-rm" alt="" draggable="false"><img class="cab-rm cab-lo" alt="" draggable="false"><i class="cab-co"></i><i class="cab-lt"></i><div class="cab-aus">${cabT.filter(t=>t[1]).map(([k],i)=>`<img class="cab-au" data-a="${k}" style="--n:${i}" alt="" draggable="false">`).join('')}</div>${cabT.map(([k,y,l])=>y?`<button type="button" class="cab-o cab-${k}" data-y="${y}" data-k="${k}" aria-label="${l}"><i>${k==='window'?'':k==='ball'?'<img data-s="ball" alt="" draggable="false">':k==='pot'?'<img data-p="pan" alt="" draggable="false" hidden><img data-p="pot" alt="" draggable="false"><img data-p="lid" alt="" draggable="false">':`<img data-p="${k}" alt="" draggable="false">`}</i></button>`:`<i class="cab-o cab-${k}" data-k="${k}"><img data-p="${k}" alt="" draggable="false"></i>`).join('')}<img class="cab-rim" data-p="basket" alt="" draggable="false"><img class="cab-nf" alt="" hidden></div>`);
+PCV.insertAdjacentHTML('afterend',`<div class="cab-tgs" aria-hidden="true">${cabT.filter(t=>t[3]).map(t=>`<span class="cab-tag" data-t="${t[0]}">${t[3]}</span>`).join('')}</div><div class="cab-lay" hidden></div>`);
+PE.insertAdjacentHTML('beforeend',`<div class="cab-ft"><div class="cab-fn"><button type="button" class="cab-b quiet" data-c="calm">Acalma-te comigo</button></div><div class="cab-fq"><button type="button" class="cab-b main" data-c="breathe">Respira comigo</button><button type="button" class="cab-b" data-c="lake">Ir ao lago</button><button type="button" class="cab-b quiet" data-c="talk">Falar com alguém</button></div></div>
+<div class="cab-ch" role="group" aria-label="Notepad"><button type="button" class="cab-b" data-c="ride">Draw a ride</button><button type="button" class="cab-b" data-c="burn">Queimar um pensamento mau</button></div><div class="cab-ask" role="group" aria-label="Ember asks"></div>`);
+PE.classList.add('cab');
+const cabQ=s=>PE.querySelector(s),cabBX=cabQ('.cab-bx'),cabRM=cabQ('.cab-rm'),cabLO=cabQ('.cab-lo'),cabLT=cabQ('.cab-lt'),cabCO=cabQ('.cab-co'),cabWI=cabQ('.cab-win'),cabWC=cabWI.querySelector('canvas'),cabTG=cabQ('.cab-tgs'),cabLAY=cabQ('.cab-lay'),cabASK=cabQ('.cab-ask'),cabO=k=>cabBX.querySelector(`.cab-${k}`),cabNF=cabQ('.cab-nf');
+/* a picture that does not come leaves a plain shape, so the thing can still be used */
+for(const i of cabBX.querySelectorAll('img')){i.addEventListener('error',()=>i.classList.add('no'));i.addEventListener('load',()=>i.classList.remove('no'))}
+
+/* where everything is on this screen. Upright screens see the tall picture, all others the wide one. It always fills the screen, and the fire is never cut */
+function cabStage(){const k=VW/VH<.9?'p':'l',m=cabM[k],A=m.size[1]/m.size[0],w=Math.max(VW,VH/A),h=w*A,l=clamp(VW/2-m.ember[0]*w,VW-w,0),t0=k==='p'?clamp(VH-(VH<620?76:88)-(m.hearth[1]+m.hearth[3])*h,VH-h,0):VH-h;
+ let t=t0,L=l,x=l+m.ember[0]*w,y=t+m.ember[1]*h,R=m.ember[2]*w;const G={k:1,cab:k,w,h,VW,VH,hs:{x,y,r:R},R0:R};
+ /* the help list is on top: the room moves up with her, so she stands just above the words */
+ const q=pet&&pet.lift;if(q){const dy=Math.min(0,(q.gy-R*.92-y)*q.k),dx=(q.x||0)*q.k;y+=dy;x+=dx;t+=dy;L+=dx;const r=clamp((y+R*.92-6)/(R*3.5),.5,1);R*=1-(1-r)*q.k;G.hs={x,y,r:R}}
+ G.l=L;G.t=t;G.fl=t+(m.hearth[1]+m.hearth[3]*.75)*h;const s=pet&&pet.seat;if(s){x=s.x;y=s.y;R=s.r}
+ return Object.assign(G,{gy:y+R*.92,sx:x-VW/2,R})}
+function cabCam(){const G=pet.G,v=`translate(${G.l.toFixed(1)}px,${G.t.toFixed(1)}px)`;if(cabCam.v!==v){cabCam.v=v;cabBX.style.transform=v;cabTG.style.transform=v}}
+const cabBox=(k,G=pet.G)=>{const b=cabM[G.cab][k];return b&&{x:b[0]*G.w,y:b[1]*G.h,w:b[2]*G.w,h:b[3]*G.h}};
+/* the soft light around everything you can touch (render/glow.py). Its picture is the box of the thing with a margin of cabAM, a part of the room's width */
+const cabAM={p:.040,l:.0195},cabAU=k=>cabBX.querySelector(`.cab-au[data-a=${k}]`);
+/* a name never runs off the screen. Measured again when it shows, because the letters may load late */
+const cabTagX=(e,x)=>{const G=pet.G,w=e.offsetWidth/2+7;e.dataset.x=x;return clamp(x,-G.l+w,-G.l+VW-w)};
+function cabAura(k){const G=pet.G,e=cabAU(k),n=k==='pot'&&cabPot().kind==='pan'?'pan':k,b=cabBox(n==='pot'?'potall':n),m=cabAM[G.cab]*G.w;if(!e||!b)return;const u=`img/cabin/${n==='jig-box'?'jig-au':'au-'+n}-${G.cab}.webp`;if(e.getAttribute('src')!==u)e.src=u;const t=e.style;t.left=(b.x-m).toFixed(1)+'px';t.top=(b.y-m).toFixed(1)+'px';t.width=(b.w+2*m).toFixed(1)+'px';t.height=(b.h+2*m).toFixed(1)+'px'}
+function cabScene(){const G=pet.G,/* the vase, the bunch that dries, the finished puzzle */fv=cabRooms(G),px=(e,b)=>{const s=e.style;s.left=b.x.toFixed(1)+'px';s.top=b.y.toFixed(1)+'px';s.width=b.w.toFixed(1)+'px';s.height=b.h.toFixed(1)+'px'},src=(i,u)=>{if(i.getAttribute('src')!==u)i.src=u};
+ cabBX.style.width=cabTG.style.width=G.w+'px';cabBX.style.height=cabTG.style.height=G.h+'px';PE.classList.toggle('cab-l',G.cab==='l');const U=n=>`img/cabin/${n}-${G.cab}.webp`;
+ if(cabRM.getAttribute('src')!==U('room')){cabBX.classList.remove('rdy');cabRM.src=U('room');cabLO.src=U('room')&&`img/cabin/room-${G.cab}-low.webp`;const d=()=>{if(cabRM.getAttribute('src')===U('room'))cabBX.classList.add('rdy')};(cabRM.decode?cabRM.decode():Promise.resolve()).then(d,d)}
+ px(cabWI,cabBox('window'));src(cabWI.firstChild,`img/cabin/win-${cabTod()}.webp`);const M=cabBox('mouth');px(cabCO,{x:M.x,y:M.y+M.h*.45,w:M.w,h:M.h*.55});px(cabLT,{x:G.hs.x-G.l-G.R0*8,y:G.hs.y-G.t-G.R0*9,w:G.R0*16,h:G.R0*18});
+ for(const[k,y]of cabT){const e=cabO(k),b=cabBox(k);if(!e||!b)continue;if(!y){px(e,b);for(const i of e.querySelectorAll('img'))src(i,U(i.dataset.p));continue}
+  cabAura(k);
+  /* the finger needs at least 46 px, the picture keeps its own size */
+  const W=k==='window'?b:{w:Math.max(46,b.w),h:Math.max(46,b.h)};if(k!=='window'){W.x=b.x+b.w/2-W.w/2;W.y=k==='pad'?b.y-3:b.y+b.h/2-W.h/2}/* the drum hides its lower part: more room for the finger above it */if(k==='jig-box'){W.y=b.y-14;W.h=b.h+14}px(e,W);const i=e.firstChild;px(i,{x:b.x-W.x,y:b.y-W.y,w:b.w,h:b.h});
+  for(const g of i.children)if(g.dataset.p){src(g,U(g.dataset.p));if(g.dataset.p!==k){const c=cabBox(g.dataset.p);px(g,{x:c.x-b.x,y:c.y-b.y,w:c.w,h:c.h})}}}
+ const rim=cabQ('.cab-rim');src(rim,U('basket'));px(rim,cabBox('basket'));
+ for(const[k,,,n,a]of cabT){if(!n)continue;const e=cabTG.querySelector(`[data-t=${k}]`),b=cabBox(k),c=k==='pot'?cabBox(cabPot().kind==='pan'?'pan':'lid'):b;const x=cabTagX(e,b.x+b.w/2),y=a==='a'?c.y-4:a==='b'?b.y+b.h+4:b.y+b.h*.5;e.dataset.a=a;e.style.left=x.toFixed(1)+'px';e.style.top=y.toFixed(1)+'px'}
+ cabCam.v='';cabCam();cabPotSet()}
+
+/* ---------- light. The fire is the lamp: it flickers, it follows her breath, and glowing coals stay when she is out of the stove ---------- */
+function cabLight(p,dt){const G=p.G,P=p.last||{x:0,j:0},S=G.hs,x=E.x+(p.play?P.x*E.r:0),y=E.y-(p.play?P.j*E.r:0),off=p.end||Math.hypot(x-S.x,y-S.y)>S.r*1.7||E.ts<.6;p.awy=near(p.awy==null?0:p.awy,off?1:0,off?7:5,dt);
+ const n=RM?0:Math.sin(p.t*7.3)*.03+Math.sin(p.t*12.7+1)*.02+Math.sin(p.t*2.1)*.03,b=p.low?mix(.72,.42+.58*p.breath,clamp(+p.act||0,0,1)):.62,o=clamp((b+n+E.flare*.18+(p.fk||0)*.2)*(1-.5*p.awy),0,1);
+ if(Math.abs(o-(p.lo==null?-1:p.lo))>.012){p.lo=o;cabLT.style.opacity=o.toFixed(3)}const c=clamp(.25+p.awy*.75+n*2,0,1);if(Math.abs(c-(p.cg==null?-1:p.cg))>.02){p.cg=c;cabCO.style.opacity=c.toFixed(2)}}
+
+/* ---------- the pot on the stove: Cook says what is in it, the room draws the steam and lets the lid rattle ---------- */
+const cabPot=()=>pet&&pet.pot||(pet?pet.pot={kind:'pot',heat:0,lid:true,on:false}:{kind:'pot',heat:0,lid:true,on:false});
+function cabPotSet(){const q=cabPot(),e=cabO('pot'),s=n=>e.querySelector(`[data-p=${n}]`);s('pan').hidden=q.kind!=='pan';s('pot').hidden=q.kind==='pan';s('lid').hidden=q.kind==='pan'||!q.lid;if(pet&&pet.G&&pet.G.cab)cabAura('pot')}
+function cabRat(f=.6){const l=cabO('pot').querySelector(cabPot().kind==='pan'?'[data-p=pan]':'[data-p=lid]');if(!pet||pet.end||pet.out)return;if(!RM&&l.animate&&!l.hidden){const a=1.6*f;l.animate([{transform:'none'},{transform:`translate(${-a}px,${-3.2*f}px) rotate(${-a}deg)`},{transform:`translate(${a}px,0) rotate(${a*.7}deg)`},{transform:`translate(0,${-1.6*f}px)`},{transform:'none'}],{duration:300,easing:'ease-out'})}nz(2600,{q:6,d:.05,v:.05+.07*f,at:.001});nz(3300,{q:7,d:.05,v:.04+.05*f,w:.08,at:.001})}
+function cabSteam(dt){const p=pet,q=cabPot(),L=p.stm||(p.stm=[]),h=q.on?q.heat:0,b=cabBox(q.kind==='pan'?'panIn':'potIn');if(!b)return;const X=p.G.l+b.x+b.w/2,Y=p.G.t+b.y,W=b.w;
+ if(h>.3&&!(q.kind==='pot'&&q.lid&&h<.6)&&L.length<(RM?3:14)&&Math.random()<dt*(1+h*h*9))L.push({x:X+rnd(-.42,.42)*W,y:Y,l:0,m:rnd(1.6,2.8),s:W*rnd(.13,.24),w:rnd(0,6),v:rnd(.5,.9)});
+ for(let i=L.length-1;i>=0;i--){const s=L[i];s.l+=dt;const u=s.l/s.m;if(u>=1){L.splice(i,1);continue}s.y-=W*s.v*dt*(1-.4*u);s.x+=Math.sin(s.l*2.2+s.w)*W*.10*dt;const r=s.s*(1+u*2.2);g.globalAlpha=.42*Math.min(1,u*5)*(1-u);g.drawImage(PUFF,s.x-r,s.y-r,r*2,r*2)}g.globalAlpha=1;
+ if(h>.8&&q.lid&&p.t>(p.rat||0)){p.rat=p.t+rnd(.7,1.6);cabRat(.35+.4*(h-.8)/.2)}}
+
+/* ---------- the window: the real time of day, and rain on some visits ---------- */
+let cabRS=null;
+function cabRain(p,dt){const on=p.rn&&!p.out&&!p.end;if(!on){if(p.rc){p.rc=0;cabWC.getContext('2d').clearRect(0,0,cabWC.width,cabWC.height)}cabRainS(0);return}cabRainS(p.low?.8:.55);if(RM){if(p.rc)return}else if((p.rt=(p.rt||0)+dt)<1/24)return;const st=p.rt||.04;p.rt=0;p.rc=1;
+ const w=cabWI.offsetWidth,h=cabWI.offsetHeight,c=cabWC,x=c.getContext('2d');if(!w)return;if(c.width!==w||c.height!==h){c.width=w;c.height=h;p.dr=null}
+ const D=p.dr||(p.dr=Array.from({length:34},(_,i)=>({x:Math.random()*w*1.2,y:Math.random()*h,v:rnd(1.5,2.6),z:rnd(.4,1)}))),B=p.db||(p.db=Array.from({length:16},()=>({x:Math.random(),y:Math.random(),r:rnd(.8,2),v:0})));
+ x.clearRect(0,0,w,h);x.lineCap='round';x.strokeStyle='#D6E4F5';for(const d of D){d.y+=h*d.v*st;d.x-=h*d.v*st*.10;if(d.y>h){d.y=-h*.1;d.x=Math.random()*w*1.2}x.globalAlpha=.5*d.z;x.lineWidth=1.3*d.z;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x+h*.007,d.y-h*.07*d.z);x.stroke()}
+ /* drops that stay on the glass, and now and then one runs down */
+ x.fillStyle='#EAF2FB';for(const b of B){if(!b.v&&Math.random()<st*.10)b.v=rnd(.10,.3);if(b.v){b.y+=b.v*st;if(b.y>1){b.y=Math.random()*.4;b.x=Math.random();b.v=0}}x.globalAlpha=.5;x.beginPath();x.ellipse(b.x*w,b.y*h,b.r,b.r*(b.v?1.8:1.15),0,0,7);x.fill()}x.globalAlpha=1}
+function cabRainS(v){if(!pout||!ac||ac.state!=='running'||!petOn){return}if(!cabRS||cabRS.out!==pout){if(!v)return;const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(.6+.4*Math.random());const s=ac.createBufferSource(),l=ac.createBiquadFilter(),h=ac.createBiquadFilter(),k=ac.createGain();s.buffer=b;s.loop=true;l.type='lowpass';l.frequency.value=2400;h.type='highpass';h.frequency.value=500;k.gain.value=0;s.connect(l).connect(h).connect(k).connect(pout);s.start();cabRS={out:pout,k,v:0}}
+ if(cabRS.v!==v){cabRS.v=v;cabRS.k.gain.setTargetAtTime(v*.035,ac.currentTime,.6)}}
+
+/* ---------- what you can touch: a soft light around each thing (Manu, 23 Dec: no names all over the room). The name comes under your finger, under the mouse or with the Tab key, one at a time ---------- */
+let cabNT=0,cabNK='';const cabRest=()=>!!pet&&!pet.end&&!pet.out&&!pet.sub&&!cabHp();
+function cabName(k,ms,up){const t=k&&cabTG.querySelector(`[data-t=${k}]`);clearTimeout(cabNT);if(cabNK!==k){for(const e of cabTG.children)e.classList.toggle('on',e===t);for(const e of cabBX.querySelectorAll('.cab-au'))e.classList.toggle('on',e.dataset.a===k);cabNK=k}if(t){t.classList.toggle('hi',!!up);t.style.left=cabTagX(t,+t.dataset.x).toFixed(1)+'px'}if(k&&ms)cabNT=setTimeout(()=>cabName(''),ms)}
+const cabNoNames=()=>cabName('');
+/* a tap on the wall, and the first moment in the room: the light runs from the fire to each thing once */
+function cabNames(){if(!cabRest()||pet.low)return true;const G=pet.G,c=cabBX.querySelector('.cab-aus');if(cabNames.t&&performance.now()-cabNames.t<1500)return true;cabNames.t=performance.now();for(const e of c.children){const b=cabBox(e.dataset.a);if(!b||!e.animate)continue;const d=Math.hypot(b.x+b.w/2+G.l-G.hs.x,b.y+b.h/2+G.t-G.hs.y)/G.h;e.animate([{opacity:.45},{opacity:1,offset:.35},{opacity:1,offset:.6},{opacity:.6}],{duration:RM?1200:1500,delay:RM?0:d*900,easing:'ease-in-out'})}return true}
+PE.addEventListener('pointerdown',e=>{const b=e.target.closest('.cab-o[data-y]');if(b&&cabRest())cabName(b.dataset.k,1300,/^(ball|bowl)$/.test(b.dataset.k));else if(!b)cabNoNames()},true);
+PE.addEventListener('pointermove',e=>{if(cabNK&&e.buttons&&PP.moved>18)cabNoNames()});
+cabBX.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const b=e.target.closest('.cab-o[data-y]');if(b&&cabRest())cabName(b.dataset.k)});
+cabBX.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.buttons&&e.target.closest('.cab-o[data-y]')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.cab-o[data-y]')))cabNoNames()});
+cabBX.addEventListener('focusin',e=>{const b=e.target.closest('.cab-o[data-y]');if(b&&b.matches(':focus-visible')&&cabRest())cabName(b.dataset.k)});cabBX.addEventListener('focusout',()=>cabNoNames());
+/* now and then one of the things moves a little: it can be used */
+function cabWig(p){if(RM||p.low||p.out||p.sub||p.act||p.cv||PP.on||p.t<6||p.t<(p.wg||9))return;p.wg=p.t+rnd(9,15);const L=['ball','pad','bowl','drum','pot','pebbles','jig-box'].filter(k=>k!==p.wl),k=p.wl=any(L);if(k==='pot'){cabRat(.5);return}if(k==='ball'&&p.ball.s!=='dock')return;const e=cabO(k).firstChild;if(e.animate)e.animate([{transform:'none'},{transform:'rotate(-5deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'none'}],{duration:420,easing:'ease-out'})}
+
+/* ---------- one step deeper has its own Back. A step can also take the place of the one before it (cs) ---------- */
+function cabLv(k,off,cls){const p=pet,n={k,off,cls};if(p.cs){p.cs=0;p.lv[p.lv.length-1]=n}else{p.lv.push(n);history.pushState({hx:'pet',sub:p.lv.length},'',location.href)}p.sub=p.lv.length;if(cls)PE.classList.add(cls);cabNoNames()}
+const cabTop=()=>pet&&pet.lv[pet.lv.length-1];
+function cabPop(why){const p=pet,l=p.lv.pop();p.sub=p.lv.length;if(!l)return;if(l.cls)PE.classList.remove(l.cls);if(l.off)l.off(why)}
+/* close the top step now; with keep, its place in the history is used by the step that comes next */
+function cabEnd(keep){const p=pet,l=p&&cabTop();if(!l)return;if(keep){if(l.cls)PE.classList.remove(l.cls);const f=l.off;l.off=l.cls=null;if(f)f('swap');p.cs=1;return}cabPop('done');history.back()}
+/* the step that was kept is not needed after all */
+function cabFree(){const p=pet;if(!p.cs)return;p.cs=0;p.lv.pop();p.sub=p.lv.length;history.back()}
+function sub(){if(pet.sub&&!pet.cs)return;cabLv('toy',cabToyEnd,'sub')}
+const subEnd=()=>{if(pet&&cabTop()&&cabTop().k==='toy')cabEnd()};
+addEventListener('popstate',()=>{const p=pet,s=history.state;if(!p||p.end||!s||s.hx!=='pet')return;/* counted once: a step may put itself back (one page back inside Cook) */for(let k=p.sub-(s.sub||0);k-->0;)cabPop('back')});
+/* the end of dancing or burning, from any place */
+function cabToyEnd(){const p=pet;PE.classList.remove('wrt','brn');PTK.classList.remove('on');PTX.value='';PTX.blur();if(p.pap){p.pap=null;PAP=null;plySnd.z=plySnd.r=0;PP.item=null}p.toy=null;p.rec=null;p.idle=p.t;petHint('');cabSeat(null)}
+
+/* ---------- where she is: her own place is the fire. The hearth to dance, and Cook can ask for any other place ---------- */
+function cabSeat(s,ms=420){const p=pet;if(!p||!s&&!p.seat)return;p.seat=s;if(p.out)return;p.G=cabStage();lastK='pet';TW={x0:E.x,y0:E.y,r0:E.r,t0:performance.now(),d:RM?1:Math.max(1,ms)}}
+function cabHearth(){const G=pet.G,r=G.R0*1.12;cabSeat({x:G.hs.x,y:G.fl-r*.80,r})}
+
+/* where her stone is, seen through the window: that is where a very high ball lands */
+const cabHill=()=>{const G=pet.G,b=cabBox('window');return{x:G.l+b.x+b.w*(G.cab==='p'?.52:.55),y:G.t+b.y+b.h*.64}};
+/* a ball that flies into the open window is gone, and she goes after it */
+function cabThrow(p){const B=p.ball;if(RM||B.s!=='air'||!B.by||p.act||B.age>1.4||p.t<(p.wn||0))return;const G=p.G,b=cabBox('window'),x=B.x-G.l-b.x,y=B.y-G.t-b.y;if(B.vy<E.r*6&&B.age>.12&&x>b.w*.1&&x<b.w*.85&&y>b.h*.08&&y<b.h*.82){p.wn=p.t+6;farBall(1);tell('cab.window',1500)}}
+/* the flower of the day grows outside; in the room you see it stand at the window */
+function cabFlower(k){cabNF.src=PIMG('flower'+(VER[k]||0)%4);const b=cabBox('window'),s=Math.min(b.w*.34,b.h*.3);cabNF.style.cssText=`left:${b.x+b.w*.56}px;top:${b.y+b.h*.93-s}px;width:${s}px;height:${s}px`;cabNF.hidden=false;pet.tx=-.9;pet.ty=-.4}
+
+/* ---------- the notepad: draw a ride, or burn a thought ---------- */
+function cabPad(){cabLv('pad',()=>{},'pad');tell('cab.pad',2600);const b=cabQ('.cab-ch button');if(cabPad.key)b.focus({preventScroll:true})}
+/* a touch next to the two buttons puts the notepad away */
+function cabPadOff(){const l=cabTop();if(!l||l.k!=='pad')return false;cabEnd();return true}
+
+/* ---------- quiet: the lights go low. She asks nothing, nothing moves by itself ---------- */
+/* put every toy back where it lives */
+function cabToys(p){p.act=null;p.big=0;p.line=null;p.demo=null;p.pap=null;PAP=null;FP=[];p.smg=null;p.rip=null;p.hrt=null;p.rec=null;p.toy=null;p.ox=0;PP.item=null;if(p.ball){p.ball.s='dock';p.ball.ral=0;DKB('ball').classList.remove('out')}if(p.mal){Object.assign(p.mal,malNew());DKB('mal').classList.remove('out')}plySnd.z=plySnd.r=0;plySnd(0,0);front();fxDraw(0);E.mouth=0;E.ts=1;clearTimeout(tellT)}
+function cabLow(p){if(p.low)return;cabToys(p);cabNoNames();PE.classList.add('low');petHint('');Object.assign(p,{low:1,play:0,act:0,calm:0,shown:0,done:0,stay:0,said:0,touched:false,exprEnd:0,b0:null,bw:'',sa:0,hintOff:0,rot:0,wig:0,spin:0,breath:0,bf:breathAt(0),br:null,lt0:p.t});PP.hov=-9}
+function cabLit(p){if(!p.low)return;PE.classList.remove('low');Object.assign(p,{low:0,play:1,act:null,shown:0,calm:0,stay:0,done:0,br:null,bw:'',beatK:0,breath:0,rot:0,idle:p.t,awake:0});if(p.how!=='sheet')p.how='sheet';E.ts=1;hush();petHint('')}
+function cabCalmDown(){const p=pet;if(p.low)return;cabLv('low',w=>{cabLit(p);if(w!=='swap')tell('calm.back',2200)},'');cabLow(p);tell('calm',4600);setTimeout(()=>{if(pet===p&&!p.end&&p.low&&!p.touched&&!p.br&&!cabHp())petHint('Faz-me festas devagar')},1800)}
+/* you touch something: the lamps come up again, and then it does what it always does */
+function cabWake(){const p=pet;if(!p.low)return;if(p.br)cabBrEnd();const l=cabTop();if(l&&l.k==='low')cabEnd(true);else cabLit(p);petFace('happy',1.4)}
+/* breathe: 4 seconds in, 6 out, no holding. Longer out than in is what slows the heart */
+const cabIN=4,cabCY=10;
+function cabBr(c){if(c<cabIN)return breathAt(c);const o=breathAt(c+BHO),k=sm(0,.35,c-cabIN);if(k>=1)return o;const i=breathAt(3.999),q={...o};for(const n in i)if(typeof i[n]==='number')q[n]=mix(i[n],o[n]||0,k);return q}
+function cabBreathe(){const p=pet;if(p.br)return;if(!p.low)cabCalmDown();cabLv('breathe',()=>cabBrEnd(),'brt');p.br={t0:p.t+(p.t<1?2.6:1.9)};p.calm=Math.max(p.calm,.3);p.touched=true;petHint('');tell('cab.breathe',1700)}
+function cabBrEnd(){const p=pet;if(!p.br)return;const n=(p.t-p.br.t0)/cabCY;p.br=null;p.bw='';hush();PSAY.classList.remove('qk');if(n>1.5)setTimeout(()=>{if(pet===p&&!p.end&&p.low&&!p.br)tell('cab.breathe.end',2600)},420)}
+/* petting in the quiet room: her heart, her flame and the crackle slow down under your hand. Doing nothing is fine too */
+function cabCalm(p,now,dt){const S1=p.shown,R=E.r,dx=PP.x-PP.px,dy=PP.y-PP.py,d=Math.hypot(dx,dy);PP.px=PP.x;PP.py=PP.y;PP.moved+=d;const hov=!PP.on&&p.t-PP.hov<.3&&p.t-(p.lt0||0)>1.2;PP.v=near(PP.v,PP.on||hov?d/R/Math.max(dt,.004):0,7,dt);
+ let hand=(PP.on||hov)&&petNear(PP.x,PP.y);if(petKey){hand=true;PP.v=1.5;PP.x=E.x+Math.sin(p.t*1.4)*R*.5;PP.y=E.y-R*.3+Math.cos(p.t*1.4)*R*.8}
+ const on=hand&&!p.awake&&(hov||petKey||p.t-PP.t0>.2);p.touch=near(p.touch,on?1:0,6,dt);
+ if(on){const slow=PP.v<.25?.5:PP.v<=4.2?1:.4;p.calm=Math.min(1,p.calm+dt/20*slow);p.fast=PP.v>5.2?p.fast+dt:Math.max(0,p.fast-dt*2);if(!p.touched&&p.calm>.02){p.touched=true;petHint('')}
+  if(p.fast>.7&&!p.br){if(S1<=.75){petHint('Mais devagar');p.hintOff=p.t+2.4}}else if(PP.v<4.6&&p.expr!=='joy')petFace(S1>.72?'sleep':'happy',.7);
+  const kx=clamp((PP.x-E.x)/R,-1,1);p.tx=kx*.8;p.ty=clamp((PP.y-E.y)/R,-1,1)*.6;p.lean=near(p.lean,kx*1.1,4,dt);p.rot=near(p.rot,kx*.13,4,dt);p.sq=near(p.sq,clamp(dy/R*3,-.05,.05)-.03,5,dt);if(p.calm>=.12&&!p.said&&!p.br){p.said=.1;tell('cab.petted',3200)}}
+ else{p.fast=0;p.calm=Math.min(1,p.calm+dt/(p.calm>.12?60:120));p.lean=near(p.lean,0,2,dt);p.rot=near(p.rot,0,3,dt);p.sq=near(p.sq,0,9,dt);if(!PP.on&&PP.type!=='mouse'&&p.t%6<dt){p.tx=(Math.random()*2-1)*.3;p.ty=(Math.random()*2-1)*.3}}
+ if(p.hintOff&&p.t>p.hintOff){p.hintOff=0;petHint('')}
+ p.shown=near(p.shown,1-Math.pow(1-p.calm,1.6),1.6,dt);if(p.t>p.exprEnd)p.expr=p.awake?(p.t%9>7.4?'happy':'open'):p.shown>.86?'sleep':p.t%8>5.5?'happy':'open';
+ E.expr=p.expr;exprEnd=0;E.mouth=0;E.tlx=p.tx;E.tly=p.ty;E.lean=p.lean;E.hop=0;p.hop+=p.vh*dt;p.vh-=13*dt;if(p.hop<=0){if(p.vh<-1.2)p.sq=-.10;p.hop=0;p.vh=0}
+ let rot=p.rot;if(p.wig>0){p.wig=Math.max(0,p.wig-dt*.85);if(!RM)rot+=Math.sin(p.t*17)*.09*p.wig}if(p.spin){p.spin+=dt*9.5;if(p.spin>TAU)p.spin=0}
+ p.beat+=dt*mix(84,44,S1)/60;if(p.beat>=1){p.beat-=1;p.beatK=1;const v=mix(.26,.14,S1)*(p.br?.4:1)*(p.t-(p.lt0||0)>90?.4:1);petThump(v,0,mix(62,50,S1));petThump(v*mix(.7,.35,S1),mix(.17,.3,S1),mix(54,44,S1))}p.beatK*=Math.exp(-dt*mix(7,3.4,S1));
+ /* the breath. The words change at once, so the word is there when she does it */
+ const B=p.br,bt=B?p.t-B.t0:-1,act=bt>=0,c=act?bt%cabCY:p.t%cabCY,f=cabBr(c),n=Math.floor(bt/cabCY);p.act=near(+p.act||0,act?1:0,5,dt);p.bc=c<cabIN?c:c+BHO;p.bf=f;p.breath=near(p.breath,f.b,9,dt);
+ E.ts=RM?1:1+(.05*(1-p.act)*(.3+.7*S1)+.17*p.act)*p.breath;const bsy=RM?0:p.act*.075*f.st;
+ if(act){if(p.t>p.exprEnd||p.expr!=='joy')E.expr='breath';E.tlx=E.tly=0;const w=n===6?'':c<cabIN?'Inspira':c<cabCY-.7?'Larga':'';if(n===6&&!B.st){B.st=1;tell('cab.breathe.stay',5200)}else if(B.w!==w&&n!==6){B.w=w;w?petWord(w):PSAY.classList.remove('on');if(w==='Let go')petBell(294,.03)}}
+ if(petOn&&ac&&ac.state==='running'&&p.t-(p.sa||0)>.25){p.sa=p.t;master.gain.setTargetAtTime(mix(.09,.03+.1*p.breath,Math.max(S1,p.act)),ac.currentTime,.35)}
+ return{...REST,j:p.hop,rot,sy:(1+p.sq)*(1+p.beatK*.02*(1-S1))*(1+bsy),th:p.spin}}
+
+/* ---------- the lake game lies on top of the room; when it closes you are back in the cabin ---------- */
+function cabLake(){const p=pet;if(!window.firstLight||!firstLight.open)return;p.awl=1;p.lk=1;if(pout&&ac)try{pout.gain.setTargetAtTime(0,ac.currentTime,.1)}catch(_){}sound(0,.6);firstLight.open()}
+function cabBack(){const p=pet;p.awl=0;petBed();dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}));if(!p.low)setTimeout(()=>{if(pet===p&&!p.end&&!p.sub)tell('cab.lake.back',2600)},500)}
+/* the way to a real person, on top of the same room */
+function cabHelp(){const p=pet;if(p.hp)return true;if(p.br)cabEnd(!p.cs);const l=cabTop();if(l&&l.k!=='low'&&l.k!=='cook'&&!p.cs)cabEnd(true);const was=p.low;if(!was)cabLow(p);cabLv('help',()=>{p.hp=0;if(p.lift)p.lift.on=0;p.awake=0;p.stay=0;p.next=0;dispatchEvent(new Event('happy:petend'));if(!was)cabLit(p)},'');p.hp=1;return true}
+PTK.onclick=()=>{PTK.classList.remove('on');window.happyHelp&&happyHelp.open()};
+/* said when the page opens, and when the help list is put away with "Just sit with me" */
+function cabHello(){const p=pet;if(p.hp){const l=cabTop();if(l&&l.k==='help'){l.off=null;p.hp=0;cabEnd()}else p.hp=0;p.lt0=p.t;p.touched=false}else if(p.how==='help')return;tell('cab.quiet',6500);if(p.how==='low')setTimeout(()=>{if(pet===p&&!p.end&&!p.touched&&!p.br&&!p.hp)petHint('Faz-me festas devagar')},2400)}
+
+/* ---------- Cook: the room gives it a layer, her body, the sounds and a place to save ---------- */
+let cabAK=null;const cabAskEnd=v=>{const f=cabAK;if(!f)return;cabAK=null;clearTimeout(cabAsk.t);cabASK.classList.remove('on');PE.classList.remove('cab-as');f(v)};
+/* o = {q: what she asks, a: up to four answers, no: the words of the last button (null = none), ms: how long it stays} */
+function cabAsk(o){cabAskEnd(null);const p=pet;if(!p||p.end||p.low||!o||!o.q||!Array.isArray(o.a)||!o.a.length)return Promise.resolve(null);cabASK.textContent='';for(const a of o.a.slice(0,4)){const b=document.createElement('button');b.type='button';b.className='cab-b';b.textContent=a;b.onclick=()=>cabAskEnd(a);cabASK.appendChild(b)}if(o.no!==null){const b=document.createElement('button');b.type='button';b.className='cab-b quiet';b.textContent=o.no||'Agora não';b.onclick=()=>cabAskEnd(null);cabASK.appendChild(b)}say(o.q,9e5);PE.classList.add('cab-as');cabASK.classList.add('on');cabAsk.t=setTimeout(()=>cabAskEnd(null),o.ms||45000);return new Promise(r=>cabAK=v=>{hush();r(v)})}
+const cabHost={el:cabLAY,map:cabM,get rm(){return RM},get low(){return!!(pet&&pet.low)},img:n=>`img/cabin/${n}.webp`,say:(s,ms)=>say(s,ms),tell:(k,ms)=>tell(k,ms),word:w=>petWord(w),face:(n,s=1)=>{if(pet&&!pet.end)petFace(n,s)},
+ seat:(x,y,r,ms=420)=>x==null?cabSeat(null,ms):cabSeat({x,y,r},ms),flame:k=>{if(pet)pet.fk=clamp(+k||0,0,1)},bell:(f,v,w)=>petBell(f,v,w),nz:(f,o)=>nz(f,o),thump:(v,w=0,f=80)=>petThump(v,w,f),
+ room:on=>{const p=pet;if(!p||p.end||!p.ck)return;if(on)cabCkHide(p);else cabCkShow(p)},pot:o=>{if(!pet)return;Object.assign(cabPot(),o);cabPotSet()},
+ get:()=>cabS,set:o=>{for(const k in o||{})if(!/^(v|fo)$/.test(k))cabS[k]=o[k];cabSave()},circle:()=>{const n=window.happyFromUs&&happyFromUs.names;return Array.isArray(n)?n.slice(0,8):[]},send:r=>{if(!(window.happyFromUs&&happyFromUs.compose))return false;happyFromUs.compose({...r,pic:r.pic||cabHost.img(r.card)});return true},back:()=>cabCkEnd(),ask:cabAsk};
+function cabCkShow(p){if(p.cv)return;p.cv=1;cabToys(p);cabLv('cook',cabCkOff,'cabck');cabLAY.hidden=false;void cabLAY.offsetWidth;cabLAY.classList.add('on')}
+/* the layer goes away, Cook goes on by itself: the water keeps heating while you play */
+function cabCkHide(p){if(!p.cv)return;p.cv=0;cabAskEnd(null);cabLAY.classList.remove('on');setTimeout(()=>{if(!p.cv)cabLAY.hidden=true},RM?0:300);cabSeat(null);const l=cabTop();if(l&&l.k==='cook'){l.off=null;cabEnd()}}
+function cabCkOff(w){const p=pet;if(w==='back'&&cabCook.back()===true){cabLv('cook',cabCkOff,'cabck');return}p.cv=1;cabCkEnd(1)}
+function cabCkEnd(popped){const p=pet;if(!p||!p.ck)return;const v=p.cv;p.ck=0;p.cv=0;p.fk=0;cabAskEnd(null);cabLAY.classList.remove('on');setTimeout(()=>{if(!p.cv)cabLAY.hidden=true},RM?0:300);cabSeat(null);if(v&&!popped){const l=cabTop();if(l&&l.k==='cook'){l.off=null;cabEnd()}}cabCook.close()}
+function cabCookGo(how){const p=pet;if(p.ck){if(!p.cv)cabCook.tap();return}p.ck=1;hush();cabCkShow(p);cabCook.open(cabHost,how)}
+
+/* ---------- a tap on something in the room. True = done here, false = block PLY does it ---------- */
+function cabDo(k){const p=pet;if(!p||p.end||cabHp())return true;/* the finger that held a thing does not tap it too */if(cabHeld&&performance.now()-cabHeld<4000&&/^(wall|bunch|old)$/.test(k)){cabHeld=0;return true}if(k==='lake'){cabLake();return true}if(p.low&&k!=='calm')cabWake();
+ if(!p.sub||p.cs){if(k==='bunch'||k==='old'){cabMadeTap(k);return true}if(k==='out'){cabNeed(cabFlowGo);return true}if(k==='jig'||k==='wall'){cabNeed(()=>cabJigGo(k==='wall'?'frame':''));return true}if(k==='pad'){cabPad.key=cabDo.key;cabPad();return true}if(k==='cook'||k==='book'){cabNeed(()=>cabCookGo(k==='book'?'book':''));return true}}
+ if(k==='ball'||k==='mal'||k==='ride')cabFree();if(k==='dance'&&p.act){cabFree();return true}return false}
+/* a plate goes down under the finger with a small dull knock and comes up again. A quick tap shows it too */
+PE.addEventListener('pointerdown',e=>{const b=e.target.closest('.cab-b');if(!b||b.disabled)return;const t=performance.now();b.classList.add('dn');nz(2400,{d:.022,v:.05});petThump(.07,0,205);if(navigator.vibrate&&petOn)try{navigator.vibrate(8)}catch(_){}
+ const up=()=>{for(const k of['pointerup','pointercancel'])removeEventListener(k,up,true);setTimeout(()=>{b.classList.remove('dn');nz(3300,{d:.014,v:.022})},Math.max(0,95-(performance.now()-t)))};for(const k of['pointerup','pointercancel'])addEventListener(k,up,true)});
+PE.addEventListener('click',e=>{const b=e.target.closest('[data-c]'),p=pet;if(!b||!p||p.end)return;const k=b.dataset.c;petBed();
+ if(k==='calm')cabCalmDown();else if(k==='breathe')cabBreathe();else if(k==='lake')cabLake();else if(k==='talk')window.happyHelp&&happyHelp.open();
+ else if(k==='ride'){const l=cabTop();if(l&&l.k==='pad')cabEnd();plyDo('ride')}else if(k==='burn'){const l=cabTop();if(l&&l.k==='pad')cabEnd(true);plyDo('burn')}PE.focus({preventScroll:true})});
+
+/* ---------- opening, every frame, closing ---------- */
+/* the games have come: the bunch goes into the vase and the finished puzzle on the wall */
+function cabHere(p){if(p.G&&p.G.cab)cabRooms(p.G,1)}
+function cabRooms(G,now){if(!cabCook)return;if(now)cabFlowRoom.k=cabJigRoom.k='';cabFlowRoom(G);cabJigRoom(G)}
+function cabStart(p,how){Object.assign(p,{cab:1,lv:[],sub:0,cs:0,out:0,low:0,ck:0,cv:0,awl:0,seat:null,rn:0,fk:0});cabLoad();const q=how==='low'||how==='stay'||how==='help'||how==='breathe';p.rn=cabS.v&&Math.random()<.28?1:0;
+ PE.classList.remove('cab-as','out','low','pad','brt','cabck','sub','wrt','brn');cabNoNames();cabNF.hidden=true;cabLAY.hidden=true;cabLAY.classList.remove('on');cabASK.classList.remove('on');plyStart(p,how);if(q)cabLow(p);
+ cabS.v=(cabS.v||0)+1;cabSave();dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}));
+ if(how==='breathe')setTimeout(()=>{if(pet===p&&!p.end&&p.low&&!p.sub)cabBreathe()},RM?200:1500);
+ if(!q)setTimeout(()=>{if(pet===p&&!p.end)cabNames()},1100);if(!q&&cabS.v<3)setTimeout(()=>{if(pet===p&&!p.end&&!p.sub&&!p.low){cabNames();tell('cab.glow',4200)}},4200);else if(!q&&p.rn)setTimeout(()=>{if(pet===p&&!p.end&&!p.sub&&!p.low&&p.t>(p.spk||0))tell('cab.rain',2600)},7000);
+ PE.classList.add('has-ck');cabWant=null;cabLoadGames().catch(()=>{});
+ /* a pot that was left warm today is still warm */const c=cabS.cook,d=new Date(),y=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(c&&c.day===y&&c.P&&c.P.lv>.05)Object.assign(cabPot(),{kind:c.id==='choc'||c.id==='chai'?'pan':'pot',heat:.32,lid:false,on:true});cabPotSet()}
+function cabTick(p,now,dt){if(p.awl)cabBack();if(!p.out){cabLight(p,dt);cabWig(p);cabThrow(p)}cabRain(p,dt);if(p.ck)cabCook.tick(dt);if(cabCook){cabFlowTick(p,dt);cabJigTick(p,dt)}if(p.fk&&!p.end)E.flare=Math.max(E.flare,.3*p.fk)}
+function cabSky(dt){if(!pet.out)cabSteam(dt)}
+function cabStop(p){if(cabCook){cabFlowStop(p);cabJigStop(p)}cabNoNames();cabAskEnd(null);if(p.hp){p.hp=0}if(p.ck){p.ck=0;p.cv=0;cabLAY.classList.remove('on');cabCook.close()}if(cabRS&&ac)try{cabRS.v=0;cabRS.k.gain.setTargetAtTime(0,ac.currentTime,.2)}catch(_){}dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}))}
+/* ROOM END */
+/* FLOWERS IN THE ROOM (flow.js, the last part) */
+/* ---------- the way out of the window and back in. The room calls cabFlowGo() from the window, cabFlowTick(p,dt) from cabTick and cabFlowStop(p) from cabStop.
+   It has its own layer, so a pot can go on heating in Cook while you are out ---------- */
+let cabFLAY=null;const cabFHost=()=>Object.create(cabHost,{el:{value:cabFLAY},back:{value:()=>cabFlowEnd()}});
+function cabFlowGo(){const p=pet;if(!p||p.end||p.fw)return;if(!cabFLAY){cabFLAY=document.createElement('div');cabFLAY.className='cab-lay';cabFLAY.hidden=true;cabLAY.after(cabFLAY)}const wet=p.rn;p.fw=1;hush();cabToys(p);cabLv('flow',cabFlowOff,'cabck');cabFLAY.hidden=false;void cabFLAY.offsetWidth;cabFLAY.classList.add('on');nz(500,{to:900,d:.4,v:.06});if(wet)p.rn=0;cabFlow.open(cabFHost(),{wet:!!wet})}
+function cabFlowOff(w){if(w==='back'&&cabFlow.back()===true){/* after the room's popstate loop has ended, else it takes this new step away at once */setTimeout(()=>{if(pet&&!pet.end&&pet.fw)cabLv('flow',cabFlowOff,'cabck')},0);return}cabFlowEnd(1)}
+function cabFlowEnd(popped){const p=pet;if(!p||!p.fw)return;p.fw=0;cabAskEnd(null);cabFLAY.classList.remove('on');setTimeout(()=>{if(!p.fw)cabFLAY.hidden=true},RM?0:300);cabSeat(null);if(!popped){const l=cabTop();if(l&&l.k==='flow'){l.off=null;cabEnd()}}setTimeout(()=>{if(!p.fw)cabFlow.close()},RM?0:300);setTimeout(cabFlowVase,60)}
+/* the vase on the counter: empty, with the bunch, or the small glass for one or two flowers; the older bunch hangs up to dry. Called when the room is laid out and after you come home */
+const cabFM=/*@fm*/{"p":{"full":[0,0.4499,0.215,0.1372],"vase":[0.05479,0.51975,0.10598,0.06754],"mouth":[0.1058,0.5247,0.0318,0.0029],"foot":[0.1086,0.5837],"glass":[0.07188,0.53989,0.07265,0.04897],"gmouth":[0.1068,0.5453,0.0279,0.0027]},"l":{"full":[0.2958,0.4409,0.0922,0.1702],"vase":[0.325,0.5237,0.04167,0.08741],"mouth":[0.345,0.5334,0.0108,0.0034],"foot":[0.346,0.603],"glass":[0.33102,0.54667,0.03009,0.06667],"gmouth":[0.3454,0.5576,0.0095,0.0031]}}/*@fn*/;let cabFV=null;
+function cabFlowVase(){const G=pet&&pet.G,k=VW/VH<.9?'p':'l',m=cabFM[k];if(!m||!G||!G.w)return;cabFlow.ready(cabHost);const old=cabO('vase');if(old)old.style.visibility='hidden';if(!cabFV){cabFV=document.createElement('canvas');cabFV.className='cab-flv';cabFV.setAttribute('aria-hidden','true');cabBX.appendChild(cabFV)}
+ const w=G.w,h=G.h,b=cabFlow.vaseB(cabHost),one=b&&b.k.length<=4,n=one?'glass':'vase',q=m[n],mo=m[one?'gmouth':'mouth'],s=w*(k==='p'?1:.58),X0=mo[0]*w-s*.17,X1=mo[0]*w+s*.17,Y1=(q[1]+q[3])*h+2,Y0=mo[1]*h-s*.27,D=Math.min(2,devicePixelRatio||1);cabFV.width=(X1-X0)*D;cabFV.height=(Y1-Y0)*D;Object.assign(cabFV.style,{left:X0+'px',top:Y0+'px',width:X1-X0+'px',height:Y1-Y0+'px'});
+ const id=cabFlowVase.n=(cabFlowVase.n||0)+1,i=new Image(),go=()=>{if(id!==cabFlowVase.n)return;const c=cabFV.getContext('2d');c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,X1-X0,Y1-Y0);c.save();c.translate(0,0);const ok=!b||cabFlow.vase(c,X1-X0,mo[1]*h-Y0+2,b);c.restore();if(i.naturalWidth)c.drawImage(i,q[0]*w-X0,q[1]*h-Y0,q[2]*w,q[3]*h);if(!ok&&(cabFlowVase.t=(cabFlowVase.t||0)+1)<60)setTimeout(go,120+cabFlowVase.t*20);else cabFlowVase.t=0};i.onload=i.onerror=go;i.src=cabHost.img(`flow-${n}-${k}`);cabFlowDry(G,k,D);cabMade()}
+/* the bunch before this one, upside down on a nail beside the curtain */
+function cabFlowDry(G,k,D){const b=cabFlow.dryB(cabHost);if(!cabFlowDry.c){const c=cabFlowDry.c=document.createElement('canvas');c.className='cab-flv';c.setAttribute('aria-hidden','true');cabFV.before(c)}const c=cabFlowDry.c;c.hidden=!b;if(!b)return;const[x,y,ww,hh]=k==='p'?[.425,.190,.17,.14]:[.418,.165,.075,.20],w=ww*G.w,h=hh*G.h,l=h*.10;c.width=w*D;c.height=h*D;Object.assign(c.style,{left:x*G.w-w/2+'px',top:y*G.h+'px',width:w+'px',height:h+'px'});const go=n=>{if(go.id!==cabFlowDry.n)return;const z=c.getContext('2d');z.setTransform(D,0,0,D,0,0);z.clearRect(0,0,w,h);z.strokeStyle='#D9C49A';z.lineWidth=1.4;z.beginPath();z.moveTo(w/2,3);z.lineTo(w/2,l+h*.14);z.stroke();z.fillStyle='#2A1A10';z.beginPath();z.arc(w/2,3,2.4,0,7);z.fill();z.save();z.translate(0,l);const ok=cabFlow.dry(z,w,h-l,b);z.restore();if(!ok&&n<60)setTimeout(()=>go(n+1),120+n*20)};go.id=cabFlowDry.n=(cabFlowDry.n||0)+1;go(0)}
+/* from cabScene: only when the room has a new size */
+function cabFlowRoom(G){const k=[G.w|0,G.h|0,pet.t0||0,cabFlowRoom.d].join();if(!pet.fw&&cabFlowRoom.k!==k){cabFlowRoom.k=k;setTimeout(()=>{if(pet&&!pet.end&&pet.G&&!pet.out)cabFlowVase()},0)}}
+function cabFlowTick(p,dt){if(p.fw||cabFlow.state().view)cabFlow.tick(dt)}
+function cabFlowStop(p){p.fw=0;if(cabFLAY){cabFLAY.classList.remove('on');cabFLAY.hidden=true}cabFlow.close()}
+/* ---------- the puzzle in the room: the box that leans behind the drum, and the newest finished picture on the wall. room.js calls cabJigGo() from both, cabJigTick(p,dt) from cabTick and cabJigStop(p) from cabStop.
+   It has its own layer, so a pot can go on heating in Cook while you lay pieces ---------- */
+let cabJLAY=null;const cabJHost=()=>Object.create(cabHost,{el:{value:cabJLAY},back:{value:()=>cabJigEnd()}});
+function cabJigGo(how){const p=pet;if(!p||p.end||p.jg)return;if(!cabJLAY){cabJLAY=document.createElement('div');cabJLAY.className='cab-lay';cabJLAY.hidden=true;cabLAY.after(cabJLAY)}p.jg=1;hush();cabToys(p);cabLv('jig',cabJigOff,'cabck');cabJLAY.hidden=false;void cabJLAY.offsetWidth;cabJLAY.classList.add('on');nz(900,{to:500,d:.16,v:.07});cabJig.open(cabJHost(),how)}
+/* Back inside the puzzle goes one page back there, and this step stays */
+function cabJigOff(w){if(w==='back'&&cabJig.back()===true){cabLv('jig',cabJigOff,'cabck');return}cabJigEnd(1)}
+function cabJigEnd(popped){const p=pet;if(!p||!p.jg)return;p.jg=0;hush();cabAskEnd(null);cabJLAY.classList.remove('on');cabSeat(null);if(!popped){const l=cabTop();if(l&&l.k==='jig'){l.off=null;cabEnd()}}setTimeout(()=>{if(!p.jg){cabJLAY.hidden=true;cabJig.close();cabJigWall()}},RM?0:300)}
+const cabJigTick=(p,dt)=>{if(p.jg)cabJig.tick(dt)};
+function cabJigStop(p){p.jg=0;if(cabJLAY){cabJLAY.classList.remove('on');cabJLAY.hidden=true}cabJig.close()}
+/* the frame on the wall. It is only there once a puzzle is finished. Drawn when the room is laid out and after you come back from the table */
+cabO('pot').insertAdjacentHTML('beforebegin','<button type="button" class="cab-o cab-jig-frame" data-y="wall" data-k="jig-frame" aria-label="Look at your finished puzzles" hidden><i><canvas></canvas></i></button>');
+cabBX.querySelector('.cab-aus').insertAdjacentHTML('beforeend','<i class="cab-au cab-auf" data-a="jig-frame" style="--n:8" hidden></i>');
+cabTG.insertAdjacentHTML('beforeend','<span class="cab-tag" data-t="jig-frame" data-a="b">My puzzles</span>');
+function cabJigWall(){const e=cabO('jig-frame'),a=cabAU('jig-frame'),G=pet&&pet.G;if(!G||!G.cab)return;const on=e.hidden=a.hidden=!cabJig.has();if(on)return;let b=cabBox('jig-frame');/* the top of the wall is cut off on an iPad (then it hangs under the shelf) and on a phone on its side (then lower and a bit smaller) */if(b.y+G.t<6)b=G.cab==='p'?{x:.392*G.w,y:.3625*G.h,w:.094*G.w,h:.0635*G.h}:{x:b.x+b.w*.1,y:8-G.t,w:b.w*.8,h:b.h*.8};const c=e.querySelector('canvas'),D=Math.min(2,devicePixelRatio||1),n=cabJigWall.n=(cabJigWall.n||0)+1;
+ for(const x of[e,a])Object.assign(x.style,{left:b.x.toFixed(1)+'px',top:b.y.toFixed(1)+'px',width:b.w.toFixed(1)+'px',height:b.h.toFixed(1)+'px'});const t=cabTG.querySelector('[data-t=jig-frame]');t.dataset.x=b.x+b.w/2;t.style.left=b.x+b.w/2+'px';t.style.top=b.y+b.h+4+'px';
+ let tr=0;const go=()=>{if(n!==cabJigWall.n)return;c.width=Math.round(b.w*D);c.height=Math.round(b.h*D);const g=c.getContext('2d');g.scale(D,D);/* the picture may still be on its way */if(!cabJig.frame(g,b.w,b.h)&&cabJig.has()&&tr++<60)setTimeout(go,120+tr*20)};go()}
+/* from cabScene: only when the room has a new size, or you come in again */
+function cabJigRoom(G){const k=[G.w|0,G.h|0,pet.t0||0].join();if(cabJigRoom.k!==k&&!pet.jg){cabJigRoom.k=k;setTimeout(()=>{if(pet&&!pet.end&&!pet.jg)cabJigWall()},0)}}
+/* ---------- the things you made, in the room: the bunch in the vase, the older one that dries, the finished puzzle in its frame.
+   A tap: she says something about it (the frame opens your puzzles). Hold it (or right click, or the Delete key): "Take down", and for six seconds you can put it back ---------- */
+for(const[k,y,l,n,a]of[['bunch','bunch','The flowers you picked','Your flowers','b'],['old','old','The dry flowers','Dry flowers','b']]){cabO('book').insertAdjacentHTML('beforebegin',`<button type="button" class="cab-o cab-${k}" data-y="${y}" data-k="${k}" data-h aria-label="${l}" hidden><i></i></button>`);cabTG.insertAdjacentHTML('beforeend',`<span class="cab-tag" data-t="${k}" data-a="${a}">${n}</span>`)}
+cabO('jig-frame').dataset.h='';
+/* where they are. Called when the vase is drawn */
+function cabMade(){const G=pet&&pet.G;if(!G||!G.cab||!cabFlow)return;const f=cabFM[G.cab].full,d=G.cab==='p'?[.370,.190,.11,.13]:[.392,.165,.052,.19];
+ for(const[k,b,on]of[['bunch',f,cabFlow.vaseB(cabHost)],['old',d,cabFlow.dryB(cabHost)]]){const e=cabO(k),t=cabTG.querySelector(`[data-t=${k}]`),x=b[0]*G.w,y=b[1]*G.h,w=b[2]*G.w,h=b[3]*G.h;e.hidden=!on;Object.assign(e.style,{left:x.toFixed(1)+'px',top:y.toFixed(1)+'px',width:w.toFixed(1)+'px',height:h.toFixed(1)+'px'});t.dataset.x=x+w/2;t.style.left=x+w/2+'px';t.style.top=(y+h+3)+'px'}}
+/* a tap on the vase or the dry ones */
+function cabMadeTap(k){petFace('happy',1.6);tell(k==='bunch'?'cab.bunch':'cab.old',2800);if((cabS.tk||0)<2){cabS.tk=(cabS.tk||0)+1;cabSave();petHint('Hold it to take it down');setTimeout(()=>petHint(''),2800)}}
+let cabHT=0,cabHeld=0;
+function cabHold(k){if(!cabRest()||pet.low||!cabCook)return;cabHeld=performance.now();if(navigator.vibrate&&petOn)try{navigator.vibrate(12)}catch(_){}cabDown(k)}
+function cabTakeOff(k){return k==='jig-frame'?cabJig.takeDown(cabHost):cabFlow.takeDown(cabHost,k==='old'?'dry':'vase')}
+async function cabDown(k){const p=pet,ok=()=>pet===p&&!p.end&&!p.sub;cabNoNames();petHint('');if(await cabAsk({q:'Shall I take it down?',a:['Take down'],no:'Leave it'})!=='Take down'||!ok())return;
+ const undo=cabTakeOff(k),draw=()=>{cabFlowVase();cabJigWall()};nz(1400,{d:.12,v:.05});draw();if(await cabAsk({q:pickLine('cab.down'),a:['Put it back'],no:null,ms:6000})==='Put it back'){undo();if(pet===p&&!p.end){draw();tell('cab.down.back',2200)}}}
+PE.addEventListener('pointerdown',e=>{const b=e.target.closest('.cab-o[data-h]');clearTimeout(cabHT);if(!b||e.button)return;const x=e.clientX,y=e.clientY,mv=v=>{if(Math.hypot(v.clientX-x,v.clientY-y)>12)off()},off=()=>{clearTimeout(cabHT);for(const n of['pointerup','pointercancel'])removeEventListener(n,off,true);removeEventListener('pointermove',mv,true)};for(const n of['pointerup','pointercancel'])addEventListener(n,off,true);addEventListener('pointermove',mv,true);cabHT=setTimeout(()=>{off();cabHold(b.dataset.k)},520)},true);
+PE.addEventListener('contextmenu',e=>{const b=e.target.closest('.cab-o[data-h]');if(!b)return;e.preventDefault();if(performance.now()-cabHeld>900)cabHold(b.dataset.k)});
+PE.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.cab-o[data-h]');if(b&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault();cabHold(b.dataset.k)}});
+/* CABIN JS END */
 function lookArt(c,ks,o={}){const w=c.width,h=c.height,G=g,K={...E},Y=YP.slice(),W0=where,L0=lastK,b0=bl,T=tongues.splice(0),nt=nextTongue;g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);if(!o.keep)g.clearRect(0,0,w,h);
  const sd=SD.side;if(o.side)SD.side=o.side;YP.length=0;for(const k of ks)YP.push({k,to:1,a:o.a??1,v:0,at:0});where='';lastK='';bl=0;nextTongue=1e9;const pp=pet;pet=null;
  Object.assign(E,{x:o.x??w/2,y:o.y??h*.66,r:o.r??w*.17,s:1,a:1,hop:0,flare:0,mouth:0,blink:1,expr:o.expr||'open',lean:0,lookX:o.lx??.25,lookY:.15,t:o.t??2});drawEmber(0,REST);
@@ -11337,10 +11737,10 @@ function lookArt(c,ks,o={}){const w=c.width,h=c.height,G=g,K={...E},Y=YP.slice()
 raf=requestAnimationFrame(frame);
 let said=false;try{said=sessionStorage.getItem('happy.ember.hi')}catch(e){}
 if(!said){try{sessionStorage.setItem('happy.ember.hi','1')}catch(e){}setTimeout(rise,500)}else{const tg=seatTarget();E.x=tg.x;E.y=tg.y;E.r=tg.r;E.s=1;E.a=1}
-/*ACC*/const accState=()=>({fed,en,taste:{...taste},bday:LS.get(BK,null),ate:LS.get(ATE,[]),play:PD,days:plyDays(),/*LOK*/look});
-function accSet(o){fed=o.fed;LS.set(FED,fed);en=Math.max(0,Math.min(FULL-1,o.en));LS.set(EN,en);LS.set(ATE,o.ate||[]);if(o.play||!o.fed)LS.set(PK,o.play||{});if(o.days||!o.fed)LS.set(DK,o.days||[]);plyLoad();taste={...o.taste};LS.set(TK,taste);/*LOK*/look=o.look===''||PART[o.look]?o.look:null;LS.set(LK,look);if(o.bday)LS.set(BK,o.bday);else try{localStorage.removeItem(BK)}catch(e){}bday=isBday();shape(true)}
+/*ACC*/const accState=()=>({fed,en,taste:{...taste},bday:LS.get(BK,null),ate:LS.get(ATE,[]),play:PD,days:plyDays(),/*LOK*/look,/*CAB*/cab:(cabLoad(),{book:cabS.book||[],mem:cabS.mem||{},flow:cabS.flow||{},jig:cabS.jig||{}})});
+function accSet(o){fed=o.fed;LS.set(FED,fed);en=Math.max(0,Math.min(FULL-1,o.en));LS.set(EN,en);LS.set(ATE,o.ate||[]);if(o.play||!o.fed)LS.set(PK,o.play||{});if(o.days||!o.fed)LS.set(DK,o.days||[]);/*CAB*/if(o.cab){cabLoad();cabS.book=o.cab.book||[];cabS.mem=o.cab.mem||{};if(o.cab.flow)cabS.flow={...cabS.flow,...o.cab.flow};if(o.cab.jig)cabS.jig=o.cab.jig;cabSave();if(pet&&!pet.end&&typeof cabHere==='function')cabHere(pet)}else if(!o.fed){cabS={};cabSave()}plyLoad();taste={...o.taste};LS.set(TK,taste);/*LOK*/look=o.look===''||PART[o.look]?o.look:null;LS.set(LK,look);if(o.bday)LS.set(BK,o.bday);else try{localStorage.removeItem(BK)}catch(e){}bday=isBday();shape(true)}
 function cheer(){E.hop=11;E.flare=.8;express('joy',2.2);if(!RM){sqv=-4;burst(16);setTimeout(()=>{E.hop=9},620);setTimeout(()=>{E.hop=7},1180)}}
-window.happyEmber={/* a still or live picture of her in any look */art:lookArt,lookView,/*LAN*/langView,/*FND*/heavyDay,state:accState,setState:accSet,cheer,strip:bringBack,openPet,closePet,get pet(){return pet},get parts(){return YP.map(p=>[p.k,+p.a.toFixed(2)])},learn,bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,startBreath,stopBreath,express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
+window.happyEmber={/* a still or live picture of her in any look */art:lookArt,lookView,/*LAN*/langView,/*FND*/heavyDay,state:accState,setState:accSet,cheer,strip:bringBack,openPet,closePet,get pet(){return pet},get parts(){return YP.map(p=>[p.k,+p.a.toFixed(2)])},learn,bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,/*CAB*/express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
 })();
 </script>
 <!-- EMB END -->
@@ -12255,7 +12655,7 @@ try{document.createElement('i').animate([{opacity:0},{opacity:1}],{easing:SPR,du
 
 /* ================= 1 Press ================= */
 const TAP='button,a[href],[role=button],[role=tab],summary,label[for],.ld-t,.wmini,.m4-p,.tk,.mc,.rc,.post';
-const OWN='.ply-dk button,#embHit,.hold,.hb-hold,.h4-hold,.bk-sp,.pc-main,.fru-hb,.fru-sun,.jar-glass';           /* these have a press of their own */
+const OWN='.cab-o,#embHit,.hold,.hb-hold,.h4-hold,.bk-sp,.pc-main,.fru-hb,.fru-sun,.jar-glass';           /* these have a press of their own */
 /* drop the 20-odd different ":active" shrinks, so every button presses the same way */
 function unify(){const walk=rs=>{for(const r of rs){if(r.cssRules&&!r.selectorText){walk(r.cssRules);continue}const s=r.selectorText;if(!s||!s.includes(':active')||!r.style)continue;const t=r.style.getPropertyValue('transform').trim();if(/^scale\([^)]*\)$/.test(t)&&!/fru-sun/.test(s))r.style.removeProperty('transform')}};
  for(const sh of document.styleSheets){try{walk(sh.cssRules)}catch(e){}}}
@@ -12741,7 +13141,7 @@ function aside(start,el,cls,sel){const g=cur;let n=0;if(!g)return false;S.classL
  const back=()=>{if(cur!==g)return;S.classList.remove('ln-away');D.classList.add('ln-on');rest(S.querySelector(sel),()=>cur===g&&!S.classList.contains('ln-away'))};
  const go=()=>{if(D.classList.contains('emb-hide')&&n++<25){setTimeout(go,120);return}start();if(!el.classList.contains(cls)){back();return}
   const m=new MutationObserver(()=>{if(!el.classList.contains(cls)){m.disconnect();back()}});m.observe(el,{attributes:true,attributeFilter:['class']})};go();return true}
-const breathe=()=>{const B=$('embBr'),E=window.happyEmber;if(B&&E&&E.startBreath)aside(()=>E.startBreath(),B,'emb-on','.ln-min')};
+const breathe=()=>{const E=window.happyEmber;if(E&&E.openPet)aside(()=>E.openPet('breathe'),D,'pet-on','.ln-min')/*CAB*/};
 /* "Just sit with me" on the help screen, opened from a lesson. Your place in the lesson is saved first */
 function sit(){const E=window.happyEmber;if(!cur||closing||!E||!E.openPet)return false;const go=()=>aside(()=>E.openPet('low'),D,'pet-on','.ln-hp');
  if(D.classList.contains('rd-on')){happyReader.close();setTimeout(go,450)}else go();return true}
@@ -13760,7 +14160,14 @@ async function jarSync(sb,uid,first){
 
 /* ---------- Ember, your name, notes to future you <-> account ---------- */
 const num=v=>Math.max(0,Math.min(1e6,Math.round(+v||0)));
-const clean=e=>{e=e&&typeof e==='object'?e:{};const t={};for(const k in e.taste||{})if(/^[a-z]{2,12}$/.test(k))t[k]=Math.min(99,num(e.taste[k]));const b=Array.isArray(e.bday)&&+e.bday[0]&&+e.bday[1]?[+e.bday[0],+e.bday[1]]:null;return{fed:num(e.fed),en:Math.min(11,num(e.en)),taste:t,bday:b,ate:(Array.isArray(e.ate)?e.ate:[]).filter(s=>typeof s==='string'&&s.length<90).slice(-300),play:cleanP(e.play),days:cleanD(e.days),/*LOK*/look:e.look===undefined?undefined:/^[a-z]{0,12}$/.test(e.look)&&e.look!==null?e.look:null}};
+const clean=e=>{e=e&&typeof e==='object'?e:{};const t={};for(const k in e.taste||{})if(/^[a-z]{2,12}$/.test(k))t[k]=Math.min(99,num(e.taste[k]));const b=Array.isArray(e.bday)&&+e.bday[0]&&+e.bday[1]?[+e.bday[0],+e.bday[1]]:null;return{fed:num(e.fed),en:Math.min(11,num(e.en)),taste:t,bday:b,ate:(Array.isArray(e.ate)?e.ate:[]).filter(s=>typeof s==='string'&&s.length<90).slice(-300),play:cleanP(e.play),days:cleanD(e.days),/*LOK*/look:e.look===undefined?undefined:/^[a-z]{0,12}$/.test(e.look)&&e.look!==null?e.look:null,/*CAB*/cab:e.cab===undefined?undefined:cleanC(e.cab)}};
+/*CAB: the recipe book [day, recipe, extras] and her small questions you answered. An older page does not know them, then nothing is taken away*/function cleanC(o){o=o&&typeof o==='object'?o:{};const m={},M=o.mem&&typeof o.mem==='object'&&!Array.isArray(o.mem)?o.mem:{};for(const k of Object.keys(M).sort())if(/^[a-z]{3,10}$/.test(k)&&typeof M[k]==='string'&&M[k].length<60)m[k]=M[k];if(typeof M.ok==='boolean')m.ok=M.ok;const no=(Array.isArray(M.no)?M.no:[]).filter(x=>/^[a-z]{3,10}$/.test(x)).slice(-20);if(no.length)m.no=no;
+ return{book:(Array.isArray(o.book)?o.book:[]).filter(x=>Array.isArray(x)&&/^\d{4}-\d\d-\d\d$/.test(x[0])&&/^[a-z]{3,5}$/.test(x[1])).map(x=>[x[0],x[1],(Array.isArray(x[2])?x[2]:[]).filter(e=>/^[a-z]{2,8}$/.test(e)).slice(0,2)]).slice(-200),mem:m,flow:cleanF(o.flow),jig:cleanJ(o.jig)}}
+/* the flowers: today's bunch, the vase, the dry ones, the day you picked mint */const cabD=d=>/^\d{4}-\d\d-\d\d$/.test(d);function cleanF(o){o=o&&typeof o==='object'?o:{};const B=b=>b&&cabD(b.d)&&typeof b.k==='string'&&/^([a-z][0-9a-z]){1,60}$/.test(b.k)?{d:b.d,k:b.k,...(/^[a-z]{2,8}$/.test(b.r||'')?{r:b.r}:{})}:null;return{now:B(o.now),vase:B(o.vase),dry:(Array.isArray(o.dry)?o.dry:[]).map(B).filter(Boolean).slice(0,3),mint:cabD(o.mint)?o.mint:''}}
+/* the puzzles: the one on the table, the half-done ones in their boxes, the finished ones. A piece is [x, y, how it lies, [parts]] */function cleanJ(o){o=o&&typeof o==='object'?o:{};const n0=v=>Number.isFinite(+v)?+v:0,P=p=>p&&/^[fj]$/.test(p.s)&&typeof p.k==='string'&&/^[\w.:-]{1,80}$/.test(p.k)?{s:p.s,k:p.k}:null,O=v=>v==='L'?'L':'P',N=n=>{const p=n&&P(n.p);if(!p||!(n.c>2&&n.c<9&&n.r>1&&n.r<9)||!Array.isArray(n.g)||n.g.length>64||!n.g.every(q=>Array.isArray(q)&&Array.isArray(q[3])&&q[3].every(Number.isInteger)))return null;return{p,o:O(n.o),c:+n.c,r:+n.r,sd:n0(n.sd),st:n0(n.st),g:n.g.map(q=>[n0(q[0]),n0(q[1]),n0(q[2]),q[3].slice(0,64)]),h:Array.isArray(n.h)?[n0(n.h[0]),String(n.h[1]).slice(0,6)]:0,m:n0(n.m),t:n0(n.t)}},D=d=>{const p=d&&P(d.p);return p&&cabD(d.d)?{p,o:O(d.o),n:n0(d.n),d:d.d,...(d.sd==null?{}:{sd:n0(d.sd)}),/* w: when it was hung up, 0 = it does not hang */...(d.w==null?{}:{w:n0(d.w)}),...(d.x?{x:1}:{})}:null},A=v=>Array.isArray(v)?v:[];return{now:N(o.now),box:A(o.box).map(N).filter(Boolean).slice(0,24),done:A(o.done).map(D).filter(Boolean).slice(0,300),c:n0(o.c)}}
+function joinC(r,l,b){if(!l)return r;if(!r)return l;const J=JSON.stringify,B=b||{book:[],mem:{}},P=x=>x.map(J),bk=m3(P(r.book),P(l.book),P(B.book)).map(x=>JSON.parse(x)).sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0),V=m=>Object.keys(m).filter(k=>k!=='no').map(k=>J([k,m[k]])),mem=Object.fromEntries(m3(V(r.mem),V(l.mem),V(B.mem)).map(x=>JSON.parse(x))),no=m3(r.mem.no,l.mem.no,B.mem.no);if(no.length)mem.no=no;return cleanC({book:bk,mem,flow:joinFl(r.flow,l.flow,B.flow),jig:joinJg(r.jig,l.jig,B.jig)})}
+/* flowers: what only one phone changed counts; when both did, the newer day */function joinFl(r,l,b){r=cleanF(r);l=cleanF(l);b=cleanF(b);const J=JSON.stringify,K=x=>J([x.now,x.vase]),d=x=>[x.now&&x.now.d,x.vase&&x.vase.d].filter(Boolean).sort().pop()||'',w=K(l)===K(b)?r:K(r)===K(b)?l:d(r)>d(l)?r:l;return{now:w.now,vase:w.vase,dry:m3(r.dry.map(J),l.dry.map(J),b.dry.map(J)).map(x=>JSON.parse(x)).filter(x=>J(x)!==J(w.vase)).sort((x,y)=>x.d<y.d?1:-1).slice(0,3),mint:r.mint>l.mint?r.mint:l.mint}}
+/* puzzles: the one played last stays on the table, another one that was on a table goes into its box, never away */function joinJg(r,l,b){r=cleanJ(r);l=cleanJ(l);b=cleanJ(b);const J=JSON.stringify,k=n=>n.p.s+n.p.k+n.sd,by={};for(const x of[r,l])for(const n of[x.now,...x.box])if(n&&(!by[k(n)]||n.t>by[k(n)].t))by[k(n)]=n;const all=x=>[x.now,...x.box].filter(Boolean).map(k),L=m3(all(r),all(l),all(b)),T=[r.now,l.now].filter(n=>n&&L.includes(k(n))).sort((x,y)=>y.t-x.t),one=J(l.now)===J(b.now)?r.now:J(r.now)===J(b.now)?l.now:T[0]||null,now=one&&L.includes(k(one))?by[k(one)]:null;return{now,box:L.filter(x=>!now||x!==k(now)).map(x=>by[x]).sort((x,y)=>y.t-x.t),/* a picture is finished once: the newer day, then the one that hangs */done:m3(r.done.map(J),l.done.map(J),b.done.map(J)).map(x=>JSON.parse(x)).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:(y.w||0)-(x.w||0)).filter((x,i,A)=>A.findIndex(y=>y.p.s===x.p.s&&y.p.k===x.p.k)===i),c:Math.max(r.c,l.c)}}
 /*PLY*/function cleanP(o){o=o&&typeof o==='object'?o:{};const n={};for(const k of['pet','ball','mal','ride','dance','burn'])if(num((o.n||{})[k]))n[k]=Math.min(999,num(o.n[k]));const d=Array.isArray(o.dance)&&o.dance.length>3?o.dance.slice(0,168).map(v=>Math.max(-60,Math.min(60,Math.round(+v||0)))):null;return{n,last:/^[a-z]{3,5}$/.test(o.last||'')?o.last:'',dance:d,fl:!!o.fl,gr:Math.min(999,num(o.gr)),hi:Math.min(9999,num(o.hi))}}
 function cleanD(a){return(Array.isArray(a)?a:[]).filter(x=>Array.isArray(x)&&/^\d{4}-\d\d-\d\d$/.test(x[0])&&/^[a-z]{3,5}$/.test(x[1])).map(x=>[x[0],x[1]]).slice(-800)}
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
@@ -13789,7 +14196,7 @@ function putMore(m){LS.set('happy.feed.seen',m.seen?seenMix(m.seen,LS.get('happy
 const mineNow=()=>({learn:lrn(),more:more(),ember:clean(window.happyEmber?happyEmber.state():{}),name:String(LS.get(NAME,'')||'').slice(0,24),future:list('happy.future').slice(-60)});
 /* two Embers become one: what grew on each side since the last visit is added up */
 function join(rem,loc,base){const r=clean(rem),b=base?clean(base):null,t={};for(const k of new Set([...Object.keys(r.taste),...Object.keys(loc.taste)]))t[k]=Math.max(0,Math.min(99,(r.taste[k]||0)+(loc.taste[k]||0)-(b?b.taste[k]||0:0)));
- return{/*LOK*/look:r.look===undefined?loc.look:!b||b.look===undefined?loc.look??r.look:loc.look!==b.look?loc.look:r.look,fed:Math.max(0,r.fed+loc.fed-(b?b.fed:0)),en:!b?Math.max(r.en,loc.en):loc.en!==b.en?loc.en:r.en,taste:t,bday:!b?loc.bday||r.bday:JSON.stringify(loc.bday)!==JSON.stringify(b.bday)?loc.bday:r.bday,ate:[...new Set([...r.ate,...loc.ate])].slice(-300),play:joinP(r.play,loc.play,b&&b.play),days:cleanD([...new Map([...loc.days,...r.days]).entries()].sort((x,y)=>x[0]<y[0]?-1:1))}}
+ return{/*LOK*/look:r.look===undefined?loc.look:!b||b.look===undefined?loc.look??r.look:loc.look!==b.look?loc.look:r.look,fed:Math.max(0,r.fed+loc.fed-(b?b.fed:0)),en:!b?Math.max(r.en,loc.en):loc.en!==b.en?loc.en:r.en,taste:t,bday:!b?loc.bday||r.bday:JSON.stringify(loc.bday)!==JSON.stringify(b.bday)?loc.bday:r.bday,ate:[...new Set([...r.ate,...loc.ate])].slice(-300),play:joinP(r.play,loc.play,b&&b.play),days:cleanD([...new Map([...loc.days,...r.days]).entries()].sort((x,y)=>x[0]<y[0]?-1:1)),/*CAB*/cab:joinC(r.cab,loc.cab,b&&b.cab)}}
 /*PLY*/function joinP(r,l,b){const n={};for(const k of new Set([...Object.keys(r.n),...Object.keys(l.n)]))n[k]=Math.max(0,(r.n[k]||0)+(l.n[k]||0)-(b?b.n[k]||0:0));const J=JSON.stringify,mine=!b||J(l.dance)!==J(b.dance);return cleanP({n,last:l.last||r.last,dance:mine?l.dance||r.dance:r.dance||l.dance,fl:l.fl||r.fl,gr:Math.max(l.gr,r.gr),hi:Math.max(l.hi,r.hi)})}
 function joinNotes(a,b){const m={};for(const n of [...(Array.isArray(a)?a:[]),...b]){if(!n||typeof n.t!=='string'||!n.id)continue;const o=m[n.id];m[n.id]=o?Object.assign({},o,n,{done:!!(o.done||n.done)}):n}return Object.values(m).sort((x,y)=>(x.at||0)-(y.at||0)).slice(-60)}
 async function stateSync(sb,uid){
