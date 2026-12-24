@@ -991,7 +991,7 @@ const CABFL={
 'flow.back':['यह रहा तुम्हारा गुलदस्ता। अब भी ताज़ा!','मैंने तुम्हारा गुलदस्ता सँभालकर रखा।','तुम्हारा गुलदस्ता अब भी यहीं है।','कुछ और फूल चुनें?','मैंने पूरे वक़्त तुम्हारे फूल थामे रखे।'],
 'flow.days':['हर चमकता फूल साथ बिताया एक दिन है।|किसी एक पर टैप करो।'],
 'flow.tulip':['हमारे फूलदान के ट्यूलिप बढ़ गए हैं!','देखा? ट्यूलिप रातोंरात बढ़ गए।'],
-'flow.gate':['चलो, बगीचे में चलते हैं!','आओ, तुम्हें बगीचा दिखाती हूँ।','बगीचा इसी गेट के पीछे है।'],
+'flow.gate':['चलो, बग़ीचे में चलते हैं!','आओ, तुम्हें बग़ीचा दिखाती हूँ।','बग़ीचा इसी गेट के पीछे है।'],
 /* you come to another part of the meadow */
 'flow.at.field':['गेहूँ और पॉपी! मुझे यह जगह बहुत पसंद है।','गेहूँ और पॉपी का पूरा खेत।'],
 'flow.at.brook':['यहाँ ज़मीन गीली है। ब्लूबेल को यही पसंद है।','यहाँ कितने सारे नन्हे नीले फूल हैं।'],
@@ -1481,7 +1481,7 @@ function onKey(e){const k=e.key;if(!/^(Arrow(Left|Right|Up|Down)|Enter| )$/.test
  if(!TI)return;if(TI.st==='wrap'&&/Left|Right/.test(k)){const i=RO.indexOf(TI.rib);takeRoll(RO[(i+(k==='ArrowLeft'?-1:1)+RO.length)%RO.length]);lv.textContent='रिबन: '+({red:'लाल',sun:'पीला',sky:'नीला',cream:'क्रीम',rose:'गुलाबी'}[TI.rib])+'';return}if(TI.au||!/Enter| /.test(k))return;if(TI.st==='strip')stripAll();else if(TI.st==='wrap'){if(TI.wr)step('bow');else{if(!TI.rib)takeRoll('red');autoWrap()}}else if(TI.st==='bow')TI.au='bow';else if(TI.st==='snip'){if(TI.cut==null)autoSnip();else step('done')}}
 
 /* ---------- what the room uses ---------- */
-function build(){el=document.createElement('div');el.className='fw';el.innerHTML='<canvas class="fw-cv" tabindex="0" role="application" aria-label="मैदान"></canvas><div class="fw-ar"><button type="button" class="cab-b quiet" aria-label="बाएँ चलो"><i></i></button><button type="button" class="cab-b quiet" aria-label="दाएँ चलो"><i></i></button></div><button type="button" class="cab-b quiet fw-gb" hidden>बगीचे में जाओ</button><div class="fw-ft"><p class="fw-h fw-ch" aria-live="polite"></p><div class="fw-bt" hidden></div></div><p class="fw-lv" aria-live="polite"></p>';
+function build(){el=document.createElement('div');el.className='fw';el.innerHTML='<canvas class="fw-cv" tabindex="0" role="application" aria-label="मैदान"></canvas><div class="fw-ar"><button type="button" class="cab-b quiet" aria-label="बाएँ चलो"><i></i></button><button type="button" class="cab-b quiet" aria-label="दाएँ चलो"><i></i></button></div><button type="button" class="cab-b quiet fw-gb" hidden>बग़ीचे में जाओ</button><div class="fw-ft"><p class="fw-h fw-ch" aria-live="polite"></p><div class="fw-bt" hidden></div></div><p class="fw-lv" aria-live="polite"></p>';
  cv=el.querySelector('.fw-cv');/* what lies over her: the bunch, what she wears, what you hold. She is drawn above the whole room (z 76), so this has to stand beside her in the page, not in the room */up=document.createElement('canvas');up.className='fw-up';up.setAttribute('aria-hidden','true');g=cv.getContext('2d');q=up.getContext('2d');ft=el.querySelector('.fw-ft');hn=el.querySelector('.fw-h');bt=el.querySelector('.fw-bt');lv=el.querySelector('.fw-lv');arr=el.querySelector('.fw-ar');gb=el.querySelector('.fw-gb');gb.onclick=()=>H.garden&&H.garden();[...arr.children].forEach((b,i)=>b.onclick=()=>walk(i?1:-1));
  cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onMove);cv.addEventListener('pointerup',onUp);cv.addEventListener('pointercancel',onUp);cv.addEventListener('keydown',onKey);cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('wheel',e=>{if(view!=='mead')return;e.preventDefault();const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;cam+=cl(d,-90,90)/U*.7;gone_hint('walk')},{passive:false});addEventListener('resize',()=>{if(open_)size_()})}
 function size_(){if(!el||!el.isConnected)return;const r=el.getBoundingClientRect();W=r.width||innerWidth;Hh=r.height||innerHeight;D=Math.min(W*Hh>700000?1.5:2,devicePixelRatio||1);for(const c of[cv,up]){c.width=Math.round(W*D);c.height=Math.round(Hh*D)}up.style.cssText=`left:${r.left}px;top:${r.top}px;width:${W}px;height:${Hh}px`;el.classList.toggle('fw-low',Hh<480);el.classList.toggle('fw-wide',W>=900&&Hh>=480);geo();if(TI)tieGeo();if(HD_&&!P){if(HD_.from){HD_.x=G.bx;HD_.y=G.by-G.bu*2}drop()}home(1)}
@@ -2135,21 +2135,21 @@ return{open,close,tick,frame,frameBox,/* "Take down" in the room: the one on the
    Never: guilt, how many weeds are left as a number, hurry, advice, "I missed you". A weed is never bad, it only stands in the wrong place. Test: tests/gard-heard.js */
 const CABGL={
 /* you come into a patch */
-'gard.first':['चलो, साथ मिलकर जंगली घास निकालते हैं।','जंगली घास पकड़ो और खींचकर निकालो।','यह रहा हमारा बगीचा। जंगली घास से भरा है!'],
+'gard.first':['चलो, साथ मिलकर जंगली घास निकालते हैं।','जंगली घास पकड़ो और खींचकर निकालो।','यह रहा हमारा बग़ीचा। जंगली घास से भरा है!'],
 'gard.at.straw':['हमारी स्ट्रॉबेरी इस सारी जंगली घास के नीचे हैं।','जंगली घास ने स्ट्रॉबेरी को छुपा रखा है।','मुझे नीचे स्ट्रॉबेरी दिख रही हैं!','स्ट्रॉबेरी की क्यारी को थोड़ी मदद चाहिए।','चलो, स्ट्रॉबेरी को आज़ाद करते हैं।','स्ट्रॉबेरी को धूप पसंद है। चलो, जगह बनाते हैं।'],
 'gard.at.veg':['सब्ज़ियों को थोड़ी रोशनी चाहिए।','यहीं कहीं गाजरें हैं।','बेल टमाटर के पौधों पर चढ़ रही है।','चलो, सब्ज़ियों को थोड़ी जगह देते हैं।','इस जंगली घास के नीचे एक कद्दू है।','हमारी सब्ज़ियाँ यहीं उगती हैं।'],
 'gard.at.flow':['फूलों की क्यारी जंगली घास से भरी है।','इस सबके नीचे ट्यूलिप हैं।','चलो, अपने फूल ढूँढ़ते हैं।','सूरजमुखी बुरी तरह उलझे हुए हैं।','चलो, फूलों को थोड़ी जगह देते हैं।','इन फूलों को थोड़ी रोशनी चाहिए।'],
 'gard.at.pond':['तालाब डकवीड से ढका है।','इस सारे हरे के नीचे पानी है।','चलो, तालाब साफ़ करते हैं।','डकवीड को पानी से पोंछकर हटा सकते हैं।','यहाँ हमारा एक छोटा तालाब है।','तालाब के पास कितनी अच्छी शांति है।'],
-'gard.again':['यह रहा हमारा बगीचा। चलो, आगे बढ़ते हैं।','क्यारी वैसी ही है, जैसी हमने छोड़ी थी।','यहाँ से हम काफ़ी जंगली घास निकाल चुके हैं।','हम यहीं रुके थे।','थोड़ी और जंगली घास निकालें?','बगीचे में लौटकर अच्छा लगा।'],
-'gard.nice':['यह क्यारी अब भी प्यारी लगती है।','यहाँ ज़रा भी जंगली घास नहीं। कितना अच्छा है।','यहाँ सब कुछ अच्छे से बढ़ रहा है।','चाहो तो पौधों को पानी दे सकते हैं।','मुझे इस बगीचे में बैठना पसंद है।','अब यहाँ कितना साफ़-सुथरा है।'],
+'gard.again':['यह रहा हमारा बग़ीचा। चलो, आगे बढ़ते हैं।','क्यारी वैसी ही है, जैसी हमने छोड़ी थी।','यहाँ से हम काफ़ी जंगली घास निकाल चुके हैं।','हम यहीं रुके थे।','थोड़ी और जंगली घास निकालें?','बग़ीचे में लौटकर अच्छा लगा।'],
+'gard.nice':['यह क्यारी अब भी प्यारी लगती है।','यहाँ ज़रा भी जंगली घास नहीं। कितना अच्छा है।','यहाँ सब कुछ अच्छे से बढ़ रहा है।','चाहो तो पौधों को पानी दे सकते हैं।','मुझे इस बग़ीचे में बैठना पसंद है।','अब यहाँ कितना साफ़-सुथरा है।'],
 'gard.wild':['जंगली घास लौट आई। चलो, फिर से शुरू करते हैं।','लो, जंगली घास फिर आ गई!','सब फिर से जंगली हो गया। कहाँ से शुरू करें?','इतनी सारी जंगली घास! मुझे इसे निकालना पसंद है।'],
-'gard.dawn':['गुड मॉर्निंग! बगीचा अभी जाग रहा है।','पत्ते रात से अब तक गीले हैं।','इतनी सुबह बगीचे में कितनी शांति है।','चिड़ियाँ जाग चुकी हैं।'],
-'gard.dusk':['शाम को बगीचा बहुत प्यारा लगता है।','आसमान मेरी तरह नारंगी है।','जंगली घास निकालने के लिए अच्छी शाम है।','सूरज बगीचे के पीछे डूब रहा है।'],
-'gard.night':['अँधेरा है, पर मैं तुम्हारा दीया बन सकती हूँ।','जंगली घास पर रोशनी मैं डालूँगी।','रात को बगीचा कितना शांत होता है।','पास रहो, बगीचा मैं रोशन करूँगी।'],
+'gard.dawn':['गुड मॉर्निंग! बग़ीचा अभी जाग रहा है।','पत्ते रात से अब तक गीले हैं।','इतनी सुबह बग़ीचे में कितनी शांति है।','चिड़ियाँ जाग चुकी हैं।'],
+'gard.dusk':['शाम को बग़ीचा बहुत प्यारा लगता है।','आसमान मेरी तरह नारंगी है।','जंगली घास निकालने के लिए अच्छी शाम है।','सूरज बग़ीचे के पीछे डूब रहा है।'],
+'gard.night':['अँधेरा है, पर मैं तुम्हारा दीया बन सकती हूँ।','जंगली घास पर रोशनी मैं डालूँगी।','रात को बग़ीचा कितना शांत होता है।','पास रहो, बग़ीचा मैं रोशन करूँगी।'],
 'gard.rain':['बारिश ने मिट्टी को नरम कर दिया।','बारिश के बाद जंगली घास आसानी से निकलती है।','बारिश के बाद कितनी अच्छी ख़ुशबू है।','अब मिट्टी अच्छी नरम है।'],
 /* the whole garden */
-'gard.plan':['यह रहा पूरा बगीचा।','कौन-सी क्यारी करें?','क्यारी चुनो, हम वहीं चलेंगे।','हमारे बगीचे में चार क्यारियाँ हैं।','अब कहाँ काम करें?','कोई भी क्यारी चुन सकते हैं।'],
-'gard.plan.nice':['हमारा बगीचा देखो! हर क्यारी साफ़ है।','अब पूरा बगीचा प्यारा लगता है।','मैं पूरा दिन इस बगीचे को देख सकती हूँ।','हमारे बगीचे में ज़रा भी जंगली घास नहीं।'],
+'gard.plan':['यह रहा पूरा बग़ीचा।','कौन-सी क्यारी करें?','क्यारी चुनो, हम वहीं चलेंगे।','हमारे बग़ीचे में चार क्यारियाँ हैं।','अब कहाँ काम करें?','कोई भी क्यारी चुन सकते हैं।'],
+'gard.plan.nice':['हमारा बग़ीचा देखो! हर क्यारी साफ़ है।','अब पूरा बग़ीचा प्यारा लगता है।','मैं पूरा दिन इस बग़ीचे को देख सकती हूँ।','हमारे बग़ीचे में ज़रा भी जंगली घास नहीं।'],
 'gard.gate':['चलो, मैदान में चलते हैं!','आओ, कुछ फूल चुनते हैं।','मैदान इसी गेट के पीछे है।'],
 /* pulling */
 'gard.tough':['यह घास कसकर जमी है।','यह जड़ गहरी है। खींचते रहो।','हिल रहा है! थोड़ा और खींचो।','यह घास निकलना ही नहीं चाहती।','जड़ आ रही है, धीरे-धीरे।','बड़ी ज़िद्दी घास है।','लगे रहो, जड़ हिल रही है!'],
@@ -2187,7 +2187,7 @@ const CABGL={
 'gard.open':['देखो, वह पौधा फिर खड़ा हो गया!','उस पौधे को फिर रोशनी मिल गई।','अब वह पौधा कितना बेहतर लगता है।','देखा, वह पौधा कैसे अँगड़ाई ले रहा है?','वह पौधा सारा वक़्त यहीं नीचे था।','अब उस पौधे को धूप महसूस हो रही है।'],
 'gard.few':['बस थोड़ी ही जंगली घास बची है।','यह क्यारी लगभग हो गई।','बस थोड़ी-सी जंगली घास और।','यह क्यारी लगभग साफ़ है।'],
 'gard.worm':['केंचुआ! मतलब मिट्टी अच्छी है।','नमस्ते, केंचुए! हम बस सफ़ाई कर रहे हैं।','देखो, एक केंचुआ ऊपर आया।','केंचुए मिट्टी को भुरभुरी रखते हैं।','वह केंचुआ यहीं रहता है।'],
-'gard.robin':['रॉबिन! कोई मिट्टी खोदे, तो रॉबिन आ जाते हैं।','देखो, एक रॉबिन हमें देख रहा है।','रॉबिन केंचुए ढूँढ़ रहा है।','हमारे बगीचे में एक रॉबिन है!'],
+'gard.robin':['रॉबिन! कोई मिट्टी खोदे, तो रॉबिन आ जाते हैं।','देखो, एक रॉबिन हमें देख रहा है।','रॉबिन केंचुए ढूँढ़ रहा है।','हमारे बग़ीचे में एक रॉबिन है!'],
 'gard.frog':['हमारे तालाब में एक मेंढक है!','मेंढक! यह तालाब में छुपा था।','देखो, यहाँ एक मेंढक रहता है।'],
 'gard.frog.tap':['नमस्ते, मेंढक!','मेंढक नमस्ते कह रहा है।','यह मेंढक कितना ऊँचा बोलता है।'],
 /* the wheelbarrow, and what Ember burns */
@@ -2210,7 +2210,7 @@ const CABGL={
 'gard.clean.veg':['सब्ज़ियों की क्यारी साफ़ है!','देखो, सब्ज़ियाँ कितनी सलीक़े से लगी हैं।','अब सब्ज़ियों को बढ़ने की जगह है।','वह बड़ा नारंगी कद्दू देखो!'],
 'gard.clean.flow':['इतने सारे फूल देखो!','फूलों की क्यारी साफ़ है। कितनी सुंदर!','अब हर फूल दिखता है।','फूलों को फिर से जगह मिल गई।'],
 'gard.clean.pond':['अब तालाब कितना शांत लगता है।','तालाब साफ़ है। मेंढक को पसंद आया।','कितना प्यारा तालाब है हमारा।','मैं इस तालाब के पास घंटों बैठ सकती हूँ।'],
-'gard.clean.all':['हर क्यारी साफ़ है। हमारा बगीचा देखो!','हमने पूरा बगीचा साथ मिलकर साफ़ किया।','यह आख़िरी क्यारी थी। हमारा बगीचा सुंदर है।'],
+'gard.clean.all':['हर क्यारी साफ़ है। हमारा बग़ीचा देखो!','हमने पूरा बग़ीचा साथ मिलकर साफ़ किया।','यह आख़िरी क्यारी थी। हमारा बग़ीचा सुंदर है।'],
 'gard.before':['पहले यह इतना जंगली था।','यक़ीन नहीं होता, यह इतना जंगली था।','यह सब हमने मिलकर साफ़ किया।','कितना फ़र्क़ है! अब बहुत अच्छा लगता है।'],
 /* a real plant by mistake */
 'gard.oops.near':['ध्यान से, वह जंगली घास नहीं है।','रुको, वह पौधा यहीं रहना चाहिए।','वह जंगली घास नहीं है। छोड़ सकते हैं।'],
@@ -2218,7 +2218,7 @@ const CABGL={
 'gard.oops.car':['यह जंगली घास नहीं, गाजर है!','तुमने तो गाजर निकाल ली!','गाजर! इसे खा लो, या वापस लगा दो।'],
 'gard.oops.back':['लो, यह वापस ज़मीन में है।','पौधा वापस अपनी जगह पर है।','वह पौधा अच्छे से बढ़ेगा।'],
 /* what somebody lost */
-'gard.lost.gnome':['बगीचे का नन्हा रखवाला! यह जंगली घास के नीचे था।','हमें एक नन्हा रखवाला मिला! यह यहाँ खड़ा रह सकता है।'],
+'gard.lost.gnome':['बग़ीचे का नन्हा रखवाला! यह जंगली घास के नीचे था।','हमें एक नन्हा रखवाला मिला! यह यहाँ खड़ा रह सकता है।'],
 'gard.lost.key':['एक पुरानी चाबी! पता नहीं, यह क्या खोलती है।','यह चाबी किसी ने बहुत पहले खोई होगी।'],
 'gard.lost.marble':['एक कंचा! किसी ने यहाँ खो दिया था।','देखो, मिट्टी में एक कंचा था!'],
 'gard.lost.boat':['खिलौने वाली नाव! इसकी जगह तो तालाब में है।','एक छोटी नाव! चलो, इसे तालाब में छोड़ते हैं।'],
@@ -2241,7 +2241,7 @@ const CABGL={
 'gard.plant.forget':['फ़ॉरगेट-मी-नॉट कितने सुंदर नीले होते हैं।','फ़ॉरगेट-मी-नॉट को गीली मिट्टी पसंद है।'],
 'gard.plant.bell':['ब्लूबेल कितने नीले हैं।','ब्लूबेल को तालाब के पास अच्छा लगता है।'],
 /* a tap on Ember */
-'gard.tap':['हाय! अब कौन-सी घास?','तुम्हारे साथ बगीचे में काम करना मुझे पसंद है।','नमस्ते! मैं यहीं हूँ।','गुदगुदी हो रही है!','मुझे ताज़ी मिट्टी की ख़ुशबू पसंद है।','हम अच्छी टीम हैं।','आराम से करो, हमें कोई जल्दी नहीं।']};
+'gard.tap':['हाय! अब कौन-सी घास?','तुम्हारे साथ बग़ीचे में काम करना मुझे पसंद है।','नमस्ते! मैं यहीं हूँ।','गुदगुदी हो रही है!','मुझे ताज़ी मिट्टी की ख़ुशबू पसंद है।','हम अच्छी टीम हैं।','आराम से करो, हमें कोई जल्दी नहीं।']};
 /* GARDEN START (24 Dec 2026): pull the weeds with Ember until a patch is nice and clean.
    Manu, 24 Dec 01:16: "look at a garden and remove the different types of weed from the garden and after sometime the garden becomes nice and clean".
    The room gives `host` (CONTRACT.md). Pictures: render/gard.py + gardcut.py + gardpub.py. Her words: gard-lines.js. How to join and test: GARD.md.
@@ -2259,7 +2259,7 @@ const PLAN={p:{s:[1200,1860],gate:[.4164,.1215,.1712,.1232],front:.7696,b:[[.085
  l:{s:[2400,1500],gate:[.4571,.1687,.0878,.1493],front:.6667,b:[[.0635,.6057,.2493,.6057,.0957,.3888,.2678,.3888,.0432,.04],[.2925,.6057,.4784,.6057,.3079,.3888,.48,.3888,.0432,.04],[.5216,.6057,.7075,.6057,.52,.3888,.6921,.3888,.0432,.04],[.7507,.6057,.9365,.6057,.7322,.3888,.9043,.3888,.0432,.04]]}};
 /* light of the hour: what the pictures are multiplied with. The second one is for what is close to Ember, the third for a plant that still lies under the weeds */
 const LIT={dawn:['#FFE2CF','#FFEAD8'],day:['#FFFFFF','#FFFFFF'],dusk:['#F6BC98','#FFD0A6'],night:['#6C86BC','#E3B793']};
-const NM={dan:'डैंडेलियन',chick:'चिकवीड',but:'रेंगता बटरकप',thi:'थिसल',gra:'घास',goo:'चिपकू घास',cre:'बिटरक्रेस',bin:'बेल',duck:'डकवीड',straw:'स्ट्रॉबेरी',let:'लेट्यूस',car:'गाजर',tom:'टमाटर',pump:'कद्दू',sun:'सूरजमुखी',tulip:'ट्यूलिप',mari:'गेंदे',lupin:'लूपिन',peony:'पियोनी',daisy:'डेज़ी',lav:'लैवेंडर',poppy:'पॉपी',fern:'फ़र्न',forget:'Forget-me-nots',bell:'ब्लूबेल',gnome:'बगीचे का नन्हा रखवाला',key:'पुरानी चाबी',marble:'कंचा',boat:'खिलौने वाली नाव',frog:'मेंढक',rake:'रेक',can:'वॉटरिंग कैन',barrow:'ठेला',gate:'मैदान',pstraw:'स्ट्रॉबेरी',pveg:'सब्ज़ियाँ',pflow:'फूल',ppond:'तालाब'};
+const NM={dan:'डैंडेलियन',chick:'चिकवीड',but:'रेंगता बटरकप',thi:'थिसल',gra:'घास',goo:'चिपकू घास',cre:'बिटरक्रेस',bin:'बेल',duck:'डकवीड',straw:'स्ट्रॉबेरी',let:'लेट्यूस',car:'गाजर',tom:'टमाटर',pump:'कद्दू',sun:'सूरजमुखी',tulip:'ट्यूलिप',mari:'गेंदे',lupin:'लूपिन',peony:'पियोनी',daisy:'डेज़ी',lav:'लैवेंडर',poppy:'पॉपी',fern:'फ़र्न',forget:'Forget-me-nots',bell:'ब्लूबेल',gnome:'बग़ीचे का नन्हा रखवाला',key:'पुरानी चाबी',marble:'कंचा',boat:'खिलौने वाली नाव',frog:'मेंढक',rake:'रेक',can:'वॉटरिंग कैन',barrow:'ठेला',gate:'मैदान',pstraw:'स्ट्रॉबेरी',pveg:'सब्ज़ियाँ',pflow:'फूल',ppond:'तालाब'};
 const IDS=['straw','veg','flow','pond'];
 
 let H=null,el,cv,up,g,q,ft,bt,all,tag,lv,W=0,Hh=0,D=1,T=0,open_=false,view='',tod='day',wet=false,kbd=false,sel=null,G=null,C=null,ps=null;
@@ -2604,7 +2604,7 @@ function nameT(){const h=ME;if(BF||view==='plan'&&!(hov||sel)){name('');return}i
  if(h.on&&h.w&&h.t>.12&&h.mode!=='duck'){const p=at(h.w),k=p[2];name(nameOf(h.w),h.mode==='pull'||h.mode==='plant'?p[0]:h.x,(h.mode==='run'?Math.min(p[1],h.y):h.mode==='wind'?p[1]-k*2.1:h.mode==='mat'?Math.min(p[1],h.y)-k*.3:p[1]-k*1.1)-(h.mode==='run'?64:46));return}
  if(h.on&&h.it&&h.mode==='held'&&h.ht<1.6){const n={leaf:'dan',rt:'dan',plant:h.it.b}[h.it.k]||h.it.k;name(NM[n]||'',h.hx,h.hy-h.k*1.1-44);return}
  const s=sel||hov;if(s&&!h.on){if(typeof s==='string'){const b=G[s];name(NM[s],b[0],b[1]-b[2]*(s==='rake'?2.7:1.7)-34);return}const p=at(s);if(!s.gone){name(nameOf(s),p[0],p[1]-p[2]*(s.b==='sun'||s.b==='tom'||s.k==='bin'?2.4:1.15)-34);return}}name('')}
-const lab=()=>{if(!cv)return;const n=ps?left(ps):0;cv.setAttribute('aria-label',view==='plan'?'पूरा बगीचा, चार क्यारियाँ। चुनने के लिए बाएँ और दाएँ, खोलने के लिए एंटर।':`${NM['p'+(ps?ps.id:'straw')]}. ${n?'बाक़ी जंगली घास: '+(n)+'। चुनने के लिए ऐरो, निकालने के लिए एंटर।':'कोई जंगली घास नहीं बची।'}`)};
+const lab=()=>{if(!cv)return;const n=ps?left(ps):0;cv.setAttribute('aria-label',view==='plan'?'पूरा बग़ीचा, चार क्यारियाँ। चुनने के लिए बाएँ और दाएँ, खोलने के लिए एंटर।':`${NM['p'+(ps?ps.id:'straw')]}. ${n?'बाक़ी जंगली घास: '+(n)+'। चुनने के लिए ऐरो, निकालने के लिए एंटर।':'कोई जंगली घास नहीं बची।'}`)};
 
 /* ================= hand and keys ================= */
 let pid=null;const pos=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -2685,7 +2685,7 @@ function bed(dt){g.setTransform(D,0,0,D,0,0);if(!SO){return}g.drawImage(SO,0,0,W
  if(PULLS&&!st().tip)setS({tip:1})}
 
 /* ---------- what the room uses ---------- */
-function build(){el=document.createElement('div');el.className='gd';el.innerHTML='<canvas class="gd-cv" tabindex="0" role="application" aria-label="बगीचा"></canvas><p class="cab-tag gd-nm" aria-hidden="true"></p><button type="button" class="cab-b quiet gd-all">सारी क्यारियाँ</button><div class="gd-ft"><div class="gd-bt" hidden></div></div><p class="gd-lv" aria-live="polite"></p>';
+function build(){el=document.createElement('div');el.className='gd';el.innerHTML='<canvas class="gd-cv" tabindex="0" role="application" aria-label="बग़ीचा"></canvas><p class="cab-tag gd-nm" aria-hidden="true"></p><button type="button" class="cab-b quiet gd-all">सारी क्यारियाँ</button><div class="gd-ft"><div class="gd-bt" hidden></div></div><p class="gd-lv" aria-live="polite"></p>';
  cv=el.querySelector('.gd-cv');/* what you hold and what flies lies over Ember. She is drawn above the whole room (z 76), so this picture stands beside her in the page */up=document.createElement('canvas');up.className='gd-up';up.setAttribute('aria-hidden','true');g=cv.getContext('2d');q=up.getContext('2d');ft=el.querySelector('.gd-ft');bt=el.querySelector('.gd-bt');all=el.querySelector('.gd-all');tag=el.querySelector('.gd-nm');lv=el.querySelector('.gd-lv');all.onclick=()=>{all.blur();plan();if(kbd)cv.focus({preventScroll:true})};
  cv.addEventListener('pointerdown',onDown);cv.addEventListener('pointermove',onMove);cv.addEventListener('pointerup',onUp);cv.addEventListener('pointercancel',onUp);cv.addEventListener('pointerleave',()=>{if(pid==null)hov=null});cv.addEventListener('keydown',onKey);cv.addEventListener('blur',()=>{sel=null});cv.addEventListener('contextmenu',e=>e.preventDefault());addEventListener('resize',()=>{if(open_)size_()})}
 function size_(){if(!el||!el.isConnected)return;const r=el.getBoundingClientRect(),k0=G&&G.k;W=r.width||innerWidth;Hh=r.height||innerHeight;D=Math.min(W*Hh>700000?1.5:2,devicePixelRatio||1);for(const c of[cv,up]){c.width=Math.round(W*D);c.height=Math.round(Hh*D)}el.classList.toggle('gd-low',Hh<480);el.classList.toggle('gd-wide',W/Hh>=.9&&Hh>=480);geo();WT=null;if(k0&&k0!==G.k)drop();if(ME.on)letGo(ME);if(EH.on)letGo(EH);HELP=null;for(const n in TP){TP[n].x=G[n][0];TP[n].y=G[n][1];TP[n].on=0}TOOL='';
