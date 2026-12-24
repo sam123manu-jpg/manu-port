@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>This page is not here</title>
+<script>
+/* Every wrong address on happember.com ends here: a capital letter, a slash too much or a page name goes to the right place. Source: happy-web/extras/new-home/404.html (the old address has its own, share/404.html) */
+(function(){var p=location.pathname,l=p.toLowerCase().replace(/^\/happy(?=\/|$)/,"")||"/",t="",m;
+if(l==="/"||l==="/index.html")t="/";
+else if(m=l.match(/^\/(hi|es|pt|br|de|fr|ar)(?:\/|\.html\/?)?$/))t="/"+m[1];
+else if(/^\/(en|s)\/?$/.test(l))t="/";
+else if(m=l.match(/^\/(?:(hi|es|pt|br|de|fr|ar)\/)?(news|slow|sunrise|shake|simple|feedfix|movies|read|habits|onestep|learn|kept|calm)\/?$/))t="/"+(m[1]||"")+"#"+m[2];
+else if(m=l.match(/^\/s\/(?:(hi|es|pt|br|de|fr|ar)\/)?[a-z0-9-]+\/?$/))t=l.replace(/\/?$/,"/");
+if(t&&t!==p)location.replace(t.indexOf("#")>0?t.replace("#",location.search+"#"):t+location.search+location.hash)})();
+</script>
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;font-display:swap;src:url(/fonts/sg-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px;text-align:center;background:linear-gradient(#CFE6FF,#FFE9C2 70%,#FFD9A0);color:#18181B;font:500 18px/1.4 'Schibsted Grotesk',system-ui,sans-serif}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance;max-width:14ch}
+a{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:18px;background:#18181B;color:#FFFCF6;font-weight:750;font-size:18px;text-decoration:none}
+img{display:block;width:120px;height:120px;border-radius:28px}
+</style>
+</head>
+<body>
+<img src="/img/icon-180.png" alt="" width="180" height="180" onerror="this.remove()">
+<h1 id="t">This page is not here.</h1>
+<a id="b" href="/">Open Happy</a>
+<script>
+(function(){var T={hi:["यह पेज यहाँ नहीं है।","Happy खोलो"],es:["Esta página no está aquí.","Abrir Happy"],pt:["Esta página não está aqui.","Abrir o Happy"],br:["Esta página não está aqui.","Abrir o Happy"],de:["Diese Seite gibt es hier nicht.","Happy öffnen"],fr:["Cette page n’est pas ici.","Ouvrir Happy"],ar:["هذه الصفحة ليست هنا.","فتح Happy"]},
+m=location.pathname.toLowerCase().match(/^\/(?:s\/)?(hi|es|pt|br|de|fr|ar)\//),k=m&&m[1];
+if(!k)(navigator.languages||[navigator.language||""]).some(function(x){x=x.toLowerCase();k=x==="pt-br"?"br":x.split("-")[0];return k==="en"||T[k]||(k="")});
+if(!T[k])return;var R=document.documentElement;R.lang=k==="br"?"pt-BR":k==="pt"?"pt-PT":k;if(k==="ar")R.dir="rtl";
+document.title=document.getElementById("t").textContent=T[k][0];document.getElementById("b").textContent=T[k][1];if(k==="hi"||k==="ar")document.getElementById("t").style.letterSpacing="0";
+document.getElementById("b").href="/"+k})();
+</script>
+</body>
+</html>

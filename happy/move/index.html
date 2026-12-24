@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Happy has a new home</title>
+<link rel="icon" href="../img/icon-180.png">
+<meta name="theme-color" content="#CFE6FF">
+<!-- The move of saved things from manupratap.com/happy to happember.com (24 Dec 2026). One page for both addresses.
+     Old address: one tap opens this page at the new address, which asks for the things; they go straight from page to page, never over a server. Nothing is deleted at the old address.
+     Sign-in keys (sb-) and the Face ID mark stay behind. Source: happy-web/extras/new-home/ -->
+<style>
+@font-face{font-family:'Schibsted Grotesk';font-weight:400 900;font-display:swap;src:url(../fonts/sg-latin.woff2) format('woff2')}
+@font-face{font-family:'Rubik Arab';font-weight:300 900;font-display:swap;src:url(../fonts/rubik-arab.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Noto Deva';font-weight:400 900;font-display:swap;src:url(../fonts/noto-deva.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+*{box-sizing:border-box;margin:0}
+html{background:#FFD9A0}
+body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));text-align:center;color:#18181B;
+ background:linear-gradient(#CFE6FF,#FFE9C2 68%,#FFD9A0);font:500 19px/1.45 'Schibsted Grotesk','Rubik Arab','Noto Deva',system-ui,sans-serif}
+.sun{position:relative;width:132px;height:70px;overflow:hidden;border-bottom:4px solid #18181B;margin-bottom:10px}
+.sun i{position:absolute;left:16px;bottom:0;width:100px;height:50px;border-radius:100px 100px 0 0;background:linear-gradient(#FFD27A,#FF8A3D);transform:translateY(calc((1 - var(--p,.35))*50px));transition:transform .6s cubic-bezier(.22,1,.36,1)}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.08;font-weight:800;letter-spacing:-.03em;text-wrap:balance;max-width:14ch}
+:lang(hi) h1,:lang(ar) h1{letter-spacing:0;line-height:1.3}
+p{max-width:30ch;color:#3F3A36;text-wrap:balance}
+#a b{font-weight:800;color:#18181B}
+.go{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px}
+button,.b{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:18px;background:#18181B;color:#FFFCF6;font:750 19px/1.2 inherit;font-family:inherit;font-weight:750;font-size:19px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button:active,.b:active{transform:scale(.97)}
+.q{background:none;color:#18181B;font-size:17px;font-weight:650;min-height:48px;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #18181B;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="sun" aria-hidden="true"><i></i></div>
+<h1 id="t" aria-live="polite"></h1>
+<p id="a" hidden></p>
+<p id="s" hidden></p>
+<div class="go"><button id="b" type="button" hidden></button><button id="c" class="q" type="button" hidden></button></div>
+<script>
+(function(){
+'use strict';
+var OLD='https://manupratap.com',NEW='https://happember.com',L=location,isOld=/(^|\.)manupratap\.com$/.test(L.hostname),$=function(i){return document.getElementById(i)};
+/* title, second line, button, for people with an account, on the way, done, close, open, did not work, still safe, again, later, safe at the old address */
+var T={
+en:['Happy has a new home.','Your saved things come with you.','Take me there','Then sign in once more, with the code from your email.','Your things are on their way.','Everything is there.','You can close this page.','Open Happy','That did not work.','Your things are still safe here.','Try again','Go without them for now','Your things are still safe at the old address.'],
+hi:['Happy का नया घर है।','तुम्हारी सहेजी हुई चीज़ें साथ आएँगी।','वहाँ चलो','फिर एक बार साइन इन करो, ईमेल में आए कोड से।','तुम्हारी चीज़ें आ रही हैं।','सब कुछ पहुँच गया।','अब यह पेज बंद कर सकते हो।','Happy खोलो','यह नहीं हो पाया।','तुम्हारी चीज़ें यहाँ सुरक्षित हैं।','फिर से कोशिश करो','अभी उनके बिना चलो','तुम्हारी चीज़ें पुराने पते पर सुरक्षित हैं।'],
+es:['Happy tiene casa nueva.','Lo que guardaste va contigo.','Llévame allí','Después, inicia sesión una vez más con el código de tu correo.','Tus cosas están en camino.','Ya está todo allí.','Puedes cerrar esta página.','Abrir Happy','No ha funcionado.','Tus cosas siguen a salvo aquí.','Probar otra vez','Ir sin ellas por ahora','Tus cosas siguen a salvo en la dirección antigua.'],
+pt:['O Happy tem uma casa nova.','O que guardaste vai contigo.','Leva-me até lá','Depois, inicia sessão mais uma vez, com o código do teu email.','As tuas coisas vão a caminho.','Já está tudo lá.','Podes fechar esta página.','Abrir o Happy','Não funcionou.','As tuas coisas continuam a salvo aqui.','Tentar outra vez','Ir sem elas por agora','As tuas coisas continuam a salvo no endereço antigo.'],
+br:['O Happy está de casa nova.','O que você salvou vai junto.','Me leva até lá','Depois, entre mais uma vez, com o código do seu e-mail.','Suas coisas estão a caminho.','Já está tudo lá.','Você pode fechar esta página.','Abrir o Happy','Não deu certo.','Suas coisas continuam seguras aqui.','Tentar de novo','Ir sem elas por enquanto','Suas coisas continuam seguras no endereço antigo.'],
+de:['Happy hat ein neues Zuhause.','Was du gespeichert hast, kommt mit.','Bring mich hin','Melde dich dort noch einmal an, mit dem Code aus deiner E-Mail.','Deine Sachen sind unterwegs.','Alles ist angekommen.','Du kannst diese Seite schließen.','Happy öffnen','Das hat nicht geklappt.','Deine Sachen sind hier weiter sicher.','Noch einmal versuchen','Erst mal ohne sie weiter','Deine Sachen sind unter der alten Adresse weiter sicher.'],
+fr:['Happy a une nouvelle maison.','Ce que tu as gardé vient avec toi.','Emmène-moi là-bas','Ensuite, connecte-toi encore une fois, avec le code reçu par e-mail.','Tes affaires sont en route.','Tout est arrivé.','Tu peux fermer cette page.','Ouvrir Happy','Ça n’a pas marché.','Tes affaires sont toujours en sécurité ici.','Réessayer','Y aller sans elles pour l’instant','Tes affaires sont toujours en sécurité à l’ancienne adresse.'],
+ar:['صار لتطبيق Happy بيت جديد.','كل ما حفظته يأتي معك.','إلى البيت الجديد','بعدها يلزم تسجيل الدخول مرة أخرى، بالرمز الذي يصل بالبريد.','أشياؤك في الطريق.','وصل كل شيء.','يمكن إغلاق هذه الصفحة الآن.','فتح Happy','لم ينجح ذلك.','أشياؤك ما زالت محفوظة هنا.','محاولة أخرى','المتابعة من دونها الآن','أشياؤك ما زالت محفوظة في العنوان القديم.']};
+var to='',m=/[#&]to=([^&]*)/.exec(L.hash);try{to=m?decodeURIComponent(m[1]):''}catch(e){}
+/* only ever a page of our own */
+function target(base){try{var u=new URL(to.replace(/^[\/\\]+/,''),base+'/');if(u.origin===base)return u.href}catch(e){}return base+'/'}
+var LS=null;try{LS=localStorage;LS.length}catch(e){LS=null}
+function get(k){try{return LS&&LS.getItem(k)}catch(e){return null}}
+var lang=(/^(hi|es|pt|br|de|fr|ar)(?=[\/?#]|$)/.exec(to)||[])[1]||get('happy.lang')||get('happy.lang.auto')||'';
+if(!T[lang])(navigator.languages||[navigator.language||'']).some(function(x){x=x.toLowerCase();lang=x==='pt-br'?'br':x.split('-')[0];return !!T[lang]});
+var W=T[lang]||T.en,R=document.documentElement;R.lang={pt:'pt-PT',br:'pt-BR'}[lang]||(T[lang]?lang:'en');if(lang==='ar')R.dir='rtl';document.title=W[0];
+function sun(p){document.body.style.setProperty('--p',p)}
+function txt(id,s){var e=$(id);e.hidden=!s;if(s)e.textContent=s}
+function show(t,a,s,b,fb,c,fc){txt('t',t);txt('a',a);txt('s',s);txt('b',b);$('b').onclick=fb||null;txt('c',c);$('c').onclick=fc||null}
+/* photos, voices and films: bytes + type in IndexedDB, the same store as in the app */
+function db(){return new Promise(function(ok,no){var t=setTimeout(function(){no(Error('slow'))},6000),r=indexedDB.open('happy-jar',1);r.onupgradeneeded=function(){r.result.createObjectStore('m')};r.onsuccess=function(){clearTimeout(t);ok(r.result)};r.onerror=function(){clearTimeout(t);no(r.error)}})}
+function tx(d,mode,f){return new Promise(function(ok,no){var t=d.transaction('m',mode),q=f(t.objectStore('m'));t.oncomplete=function(){ok(q&&q.result)};t.onerror=t.onabort=function(){no(t.error||Error('stopped'))}})}
+
+if(isOld){
+ var STAY=/^(sb-|manu-|mp-)|^happy-kept-pk$|^happy\.(moved|later|lang\.go|acc\.code)$/,things={},ids=[],D=null,packed,w=null,timer=0,at=0,acc=!!get('sb-wjkqnuhoptscpxlwirwf-auth-token');
+ var pack=function(){things={};for(var i=0;LS&&i<LS.length;i++){var k=LS.key(i);if(!STAY.test(k))things[k]=LS.getItem(k)}
+  return db().then(function(d){D=d;return tx(d,'readonly',function(s){return s.getAllKeys()})}).then(function(k){ids=k})};
+ packed=pack();packed.catch(function(){});
+ var start=function(){
+  at=0;w=window.open(NEW+'/move/#to='+encodeURIComponent(to),'_blank');
+  if(!w)return fail();
+  sun(.5);show(W[4]);clearTimeout(timer);timer=setTimeout(fail,25000)};
+ var fail=function(){clearTimeout(timer);if(w){try{w.postMessage({hap:'stop'},NEW)}catch(e){}}w=null;sun(.35);packed=pack();packed.catch(function(){});
+  show(W[8],W[9],'',W[10],start,W[11],function(){try{sessionStorage.setItem('happy.later','1')}catch(e){}L.replace(target(NEW))})};
+ var home=function(){sun(.35);show(W[0],W[1],acc?W[3]:'',W[2],start);
+  var b=document.createElement('b');b.textContent='happember.com';b.dir='ltr';$('a').prepend(b,document.createElement('br'))};
+ addEventListener('message',function(e){
+  if(e.origin!==NEW||!w||e.source!==w||!e.data)return;var d=e.data.hap,me=w;clearTimeout(timer);timer=setTimeout(fail,25000);
+  if(d==='ready'){if(at)return;at=1;packed.then(function(){me.postMessage({hap:'things',ls:things,n:ids.length},NEW)}).catch(fail)}
+  else if(d==='next'){var i=e.data.i;if(!(i>=0&&i<ids.length))return;sun(.5+.5*i/ids.length);
+   tx(D,'readonly',function(s){return s.get(ids[i])}).then(function(v){me.postMessage({hap:'media',i:i,id:ids[i],v:v},NEW)}).catch(fail)}
+  else if(d==='done'){clearTimeout(timer);w=null;try{LS.setItem('happy.moved',String(Date.now()))}catch(x){}
+   sun(1);show(W[5],W[6],'',W[7],function(){L.replace(target(NEW))})}
+  else if(d==='bad')fail()});
+ home();return}
+
+/* ---------- the new address ---------- */
+var op=window.opener,go=function(){L.replace(target(L.origin))};
+if(!op||op===window){go();return}
+var got=null,n=0,DB=null,stop=0,alive=setInterval(function(){if(!got)say({hap:'ready'})},250),late;
+function say(x){try{op.postMessage(x,OLD)}catch(e){}}
+function wait(){clearTimeout(late);late=setTimeout(function(){bad()},25000)}
+function bad(){if(stop)return;stop=1;clearInterval(alive);clearTimeout(late);say({hap:'bad'});sun(.35);show(W[8],W[12],'',W[7],go)}
+sun(.4);show(W[4]);say({hap:'ready'});wait();
+addEventListener('message',function(e){
+ if(e.origin!==OLD||e.source!==op||!e.data||stop)return;var d=e.data;wait();
+ if(d.hap==='stop'){bad();return}
+ if(d.hap==='things'&&!got){got=d.ls||{};n=d.n|0;clearInterval(alive);if(!LS){bad();return}
+  if(!n||!mine()){end();return}
+  db().then(function(x){DB=x;say({hap:'next',i:0})}).catch(bad)}
+ else if(d.hap==='media'&&got){var i=d.i;sun(.4+.5*(i+1)/n);
+  tx(DB,'readonly',function(s){return s.getKey(d.id)}).then(function(k){return k===undefined&&d.v?tx(DB,'readwrite',function(s){return s.put(d.v,d.id)}):0})
+  .then(function(){if(i+1<n)say({hap:'next',i:i+1});else end()}).catch(bad)}});
+function J(s){try{return JSON.parse(s)}catch(e){return undefined}}
+/* somebody is signed in here with another account: their things are not mixed */
+function mine(){var u=J(get('sb-wjkqnuhoptscpxlwirwf-auth-token')||'null'),me=u&&u.user&&u.user.id,o=J(got['happy-kept-uid']||'""');return !(me&&o&&o!==me)}
+function key(x){return x&&typeof x==='object'?String(x.id||x.slug||JSON.stringify(x)):JSON.stringify(x)}
+function end(){
+ var on=!!get('sb-wjkqnuhoptscpxlwirwf-auth-token'),was={},put={},k;
+ if(mine())for(k in got){if(/^sb-|^happy-kept-pk$/.test(k)||typeof got[k]!=='string')continue;
+  var a=got[k],b=get(k);
+  if(b===null||b===''||b==='[]'||b==='{}'||b==='null'||b==='""'){put[k]=a;continue}
+  if(a===b)continue;var x=J(a),y=J(b);
+  if(Array.isArray(x)&&Array.isArray(y)){var seen={},u=x.concat(y).filter(function(z){var q=key(z);return seen[q]?false:(seen[q]=1)});put[k]=JSON.stringify(u);continue}
+  if(/^happy(-kept-uid|\.acc\.)/.test(k)&&on)continue;
+  /* the same thing at both addresses: the longer history wins, the other one is kept aside */
+  if(!on){was[k]=b;put[k]=a}}
+ /* hearts from before an account go up with the next visit */
+ if(on&&mine()&&got['happy-kept']&&!J(got['happy-kept-uid']||'""')){var h=J(got['happy-kept'])||[],p=J(put['happy-kept-pend']||get('happy-kept-pend')||'[]')||[];h.forEach(function(z){if(z&&z.slug&&p.indexOf(z.slug)<0)p.push(z.slug)});put['happy-kept-pend']=JSON.stringify(p)}
+ if(Object.keys(was).length)put['happy.before']=JSON.stringify(was);
+ var back={};
+ try{for(k in put){back[k]=get(k);LS.setItem(k,put[k])}}
+ catch(e){for(k in back)try{if(back[k]===null)LS.removeItem(k);else LS.setItem(k,back[k])}catch(x){}bad();return}
+ stop=1;clearTimeout(late);say({hap:'done'});sun(1);show(W[5]);setTimeout(go,700)}
+})();
+</script>
+</body>
+</html>
