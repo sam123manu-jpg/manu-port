@@ -987,7 +987,7 @@ function afterLink(){
    if(Date.now()-(Date.parse(u.created_at)||Date.now())>36e5){try{localStorage.removeItem('happy.fvs')}catch(e){}clearInterval(T);return}}
   const o=window.happyOver&&happyOver(),home=happyHome.isOpen,here=home?'home':[...document.querySelectorAll('section[role=tabpanel]')].filter(s=>!s.hidden).map(s=>s.id)[0]||'feed';
   if(o||R.matches('.rd-on,.fl-open,.jar-open,.fru-open')){busy=true;top=o?o.id:'';if(o&&o.id==='fruJoin'){seen='join';seenIn=on}if(o&&o.id==='bkOpen'&&want==='read')seen='read';home0=home;return}
-  const joined=want==='join'&&seen&&!/[?&]join=/.test(location.search);
+  const FU=window.happyFromUs,joined=want==='join'&&seen&&on&&!/[?&]join=/.test(location.search)&&!(FU&&FU.waits&&(FU.waits()||FU.going()))/*EGT*/;
   if(want&&!seen){/* the invite or the book has not opened yet */if(now-born>12e3)want='';home0=home;busy=false;return}
   if(busy||home&&!home0){busy=false;armed=now;at=here;need=joined?2700:seen==='read'&&!home?900:home&&!home0?800:1700}home0=home;
   if(!armed)return;
@@ -996,7 +996,7 @@ function afterLink(){
   if(now-armed<need||now-last<500)return;
   const c=(()=>{try{return JSON.parse(raw('happy.acc.code'))}catch(e){return null}})();
   if(!on&&c&&Date.now()-c.t<9e5){armed=0;return}/* she waits for the six numbers */
-  if(want==='join'&&!joined&&on&&!seenIn)return;/* the invite comes back right after signing in */
+  if(want==='join'&&!joined&&on&&!seenIn&&!(FU&&FU.waits&&FU.waits())/*EGT*/)return;/* the invite comes back right after signing in */
   const books=!home&&seen==='read'&&document.getElementById('read')&&!document.getElementById('read').hidden;
   if(!home&&!books&&top!=='fruJoin'&&!joined)return;/* the page under an invite can be the Feed */
   clearInterval(T);try{localStorage.setItem('happy.fvs','on');localStorage.setItem('happy.fvs.n',(+raw('happy.fvs.n')||0)+1)}catch(e){}
@@ -7151,15 +7151,16 @@ window.happyTop=(()=>{const $=id=>document.getElementById(id),esc=s=>String(s).r
 const day=v=>{const d=new Date(v+'T12:00'),o={day:'numeric',month:'long'};if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';return d.toLocaleDateString('de-DE',o)};
 function note(f){const who=[...new Map(f.map(n=>[n.who,n.name]))],nm=who.map(w=>w[1]);
  return `<button type="button" class="ksf-b ksf-p" data-k="note"><span class="ksf-w" aria-hidden="true">${who.slice(0,2).map(([,n])=>happyPpl.win({id:'',n},{note:1}).replace('<button type="button"','<span').replace(/<\/button>$/,'</span>')).join('')}</span><span class="tx">${f.length>1?'':'<i>Von deinen Leuten</i>'}<b>${f.length>1?`${f.length} neue Nachrichten`:`Eine Nachricht von ${esc(nm[0])}`}</b><small>${esc(f.length>1?happyFromUs.listOf(nm):f[0].when)}</small></span><span class="go" aria-hidden="true">Öffnen</span></button>`}
+/*EGT*/const invite=w=>`<button type="button" class="ksf-b ksf-p" data-k="invite"><span class="ksf-w" aria-hidden="true">${happyPpl.win({id:'',n:w.from||'?'},{note:1}).replace('<button type="button"','<span').replace(/<\/button>$/,'</span>')}</span><span class="tx"><b>${w.from?`Einladung von ${esc(w.from)}`:'Deine Einladung'}</b><small>Sie wartet hier auf dich</small></span><span class="go" aria-hidden="true">Öffnen</span></button>`;
 const letter=x=>`<button type="button" class="ksf-b ksf-l" data-k="letter"><span class="en" aria-hidden="true"></span><span class="tx"><i>${x.date===happyFuture.today()?'Öffnet sich heute':`War für den ${esc(day(x.date))}`}</i><b>Eine Nachricht von früher, von dir</b><small>Geschrieben ${esc(x.ago)}</small></span><span class="go" aria-hidden="true">Öffnen</span></button>`;
 function paint(){const q=$('ldQ');if(!q)return;const U=window.happyFromUs,F=window.happyFuture,f=U&&U.fresh?U.fresh():[],d=F&&F.due?F.due()[0]:null;let el=$('ksfTop');
- const h=(f.length?note(f):'')+(d?letter(d):'');if(h===was&&!!el===!!h)return;
+ const w=/*EGT: an invite you put off waits here, below a note and a letter*/!(f.length&&d)&&U&&U.waits&&U.waits(),h=(f.length?note(f):'')+(d?letter(d):'')+(w?invite(w):'');if(h===was&&!!el===!!h)return;
  /* it has just been opened: the change waits until the letter covers Home */if(held&&Date.now()<held){setTimeout(paint,held-Date.now()+20);return}
  was=h;const again=!!el;if(!h){el.remove()}else{if(!el){el=document.createElement('div');el.id='ksfTop';el.addEventListener('click',tap);q.before(el)}el.innerHTML=h;const n=el.children.length;el.classList.toggle('two',n>1);setTimeout(()=>el.querySelectorAll('.cw-w').forEach((w,i)=>setTimeout(()=>w.classList.add('on'),i*160)),again?0:350)}
  fit()}
 /* small cards when two stand in one row: two of these on a phone, or one beside the film of the evening */
 const fit=()=>{if(window.happyFtu)happyFtu.order();if(window.happyLake)happyLake();const el=$('ksfTop'),ld=$('ld');if(el)el.classList.toggle('c',el.children.length>1||ld.classList.contains('wld-two'))};
-function tap(e){const b=e.target.closest('[data-k]');if(!b)return;held=Date.now()+700;if(b.dataset.k==='note')happyFromUs.openFresh();else{const x=happyFuture.due()[0];if(x)happyFuture.show(x.id)}}
+function tap(e){const b=e.target.closest('[data-k]');if(!b)return;held=Date.now()+700;if(b.dataset.k==='note')happyFromUs.openFresh();else if(b.dataset.k==='invite')happyFromUs.openWait();/*EGT*/else{const x=happyFuture.due()[0];if(x)happyFuture.show(x.id)}}
 ['happy:day','pageshow'].forEach(t=>addEventListener(t,paint));document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
 {const ld=$('ld');if(ld)new MutationObserver(()=>{const el=$('ksfTop');if(el)el.classList.toggle('c',el.children.length>1||ld.classList.contains('wld-two'))}).observe(ld,{attributes:true,attributeFilter:['class']})}
 return paint})();happyTop();
@@ -7388,7 +7389,7 @@ function paintAcc(){var A=document.getElementById('kepAcc');if(!A)return;
  var neu=mode==='up';
  A.innerHTML='<form id="kepF" novalidate><label>E-Mail<input type="email" name="email" autocomplete="username webauthn" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>Passwort<input type="password" name="password" autocomplete="'+(neu?'new-password':'current-password')+'" minlength="6" required></label><p class="kep-msg" id="kepMsg"></p><div class="row2"><button class="kep-pri" type="submit">'+(neu?'Konto erstellen':'Anmelden')+'</button><button type="button" class="kep-lk" data-a="mode">'+(neu?'Schon ein Konto? Anmelden':'Neu hier? Konto erstellen')+'</button></div>'+(!neu?'<button type="button" class="kep-lk kep-fgt" data-a="forgot">Passwort vergessen?</button>':'')+(!neu&&window.PublicKeyCredential?'<div class="kep-pk"><span>'+(hasFace?'Face ID':'einen Passkey')+' schon eingeschaltet?</span><button type="button" class="kep-sec" data-a="pkin">'+(hasFace?'Face ID nutzen':'Passkey nutzen')+'</button></div>':'')+'</form>'}
 function msg(t){var m=document.getElementById('kepMsg');if(m)m.textContent=t||''}
-function errText(e){var c=e&&(e.code||'')||'',s=String(e&&e.message||'');/*ACC*/if(c==='acc_pending')return 'Noch ist nicht alles gespeichert. Melde dich ab, wenn du online bist.';if(c==='acc_nofit')return 'Einige Fotos oder Sprachnachrichten passten nicht in dein Konto und verschwinden von diesem Gerät. Wenn das okay ist, melde dich noch einmal ab.';
+function errText(e){var c=e&&(e.code||'')||'',s=String(e&&e.message||'');/*ACC*/if(c==='acc_pending')return /*EGT*/navigator.onLine===false?'Noch ist nicht alles gespeichert. Melde dich ab, wenn du online bist.':'Noch ist nicht alles gespeichert. Versuch es gleich noch einmal.';if(c==='acc_nofit')return 'Einige Fotos oder Sprachnachrichten passten nicht in dein Konto und verschwinden von diesem Gerät. Wenn das okay ist, melde dich noch einmal ab.';
  if(c==='invalid_credentials'||/invalid login/i.test(s))return 'E-Mail und Passwort passen nicht zusammen.';
  if(c==='weak_password'||/password/i.test(s)&&/least|short|weak/i.test(s))return 'Nimm mindestens 6 Zeichen für das Passwort.';
  if(c==='validation_failed'||/email/i.test(s)&&/invalid/i.test(s))return 'Prüf die E-Mail-Adresse.';
@@ -7412,7 +7413,7 @@ document.getElementById('kepAcc').addEventListener('click',function(e){var b=e.t
  if(a==='mode'){var em=(document.querySelector('#kepF [name=email]')||{}).value||'';mode=mode==='in'?'up':'in';paintAcc();var f=document.querySelector('#kepF [name=email]');if(f){f.value=em;(em?document.querySelector('#kepF [name=password]'):f).focus()}return}
  if(a==='forgot'||a==='back'){var em2=(document.querySelector('#kepF [name=email]')||{}).value||'';mode=a==='forgot'?'fp':'in';paintAcc();var f2=document.querySelector('#kepF [name=email]');if(f2){f2.value=em2;f2.focus()}return}
  if(a==='pw'||a==='pwx'){pwOpen=a==='pw';paintAcc();var p2=document.querySelector('#kepPw [name=password]');if(p2)p2.focus();return}
- var free;if(a==='out'){busy=true;/*WAI*/free=happyBusy(b,'Wird abgemeldet…');/*ACC*/leave().then(function(){busy=false;note('Abgemeldet. Deine Sachen sind sicher in deinem Konto.',{},3500)}).catch(function(err){busy=false;free();note(errText(err),{},3500)});return}
+ var free;if(a==='out'){busy=true;/*WAI*/free=happyBusy(b,'Wird abgemeldet…');/*ACC*/leave().then(function(){busy=false;note('Abgemeldet. Deine Sachen sind sicher in deinem Konto.',{},3500)}).catch(function(err){busy=false;free();/*EGT*/if(err&&err.code==='acc_nofit'&&window.happyAcc&&happyAcc.left3){close();setTimeout(function(){happyAcc.left3()},420);return}note(errText(err),{},3500)});return}
  if(a==='pk'){busy=true;free=happyBusy(b);loadSb().then(function(){return /*BUG4*/window.happyLeave.face(sb.auth.registerPasskey())}).then(function(r){busy=false;if(r.error)throw r.error;wr(PKF,1);paintAcc()}).catch(function(err){busy=false;free();if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('Das ließ sich hier nicht einschalten. Dein Passwort funktioniert weiter.')});return}
  if(a==='pkin'){busy=true;free=happyBusy(b);loadSb().then(function(){return /*BUG4*/window.happyLeave.face(sb.auth.signInWithPasskey())}).then(function(r){busy=false;if(r.error)throw r.error;user=r.data.user;wr(PKF,1);return afterIn()}).catch(function(err){busy=false;free();if(!/abort|cancel|NotAllowed/i.test(String(err&&(err.name||err.message))))msg('Hier ist kein Passkey. Nimm deine E-Mail und dein Passwort.')})}
 });
@@ -8738,7 +8739,9 @@ let lost=false;const isIn=()=>{try{return !!localStorage.getItem(TOK)}catch(e){r
 async function who(){const was=isIn(),u0=user&&user.id;lost=false;
  try{await loadSb();const r=await sb.auth.getSession();user=r.data.session&&r.data.session.user||null}catch(e){lost=was;throw e}
  if(!user||user.id!==u0){me=null;circle=null;members=[]}if(!user){lost=was&&isIn();return null}
-/*PPL*/ const h=await sb.rpc('circle_home');if(h.error){lost=true;return user}take(h.data||{});joinedSee();return user}
+/*PPL*/ const h=await sb.rpc('circle_home');if(h.error){lost=true;return user}take(h.data||{});joinedSee();/*EGT*/renamed();return user}
+/* the name you gave yourself also stands on your notes. It is sent again on the next visit when there was no connection */
+function renamed(){const v=LS.get('ren','');if(!v||!me||!sb)return;if(v===me.display_name){LS.set('ren','');return}sb.rpc('rename_me',{name:v}).then(r=>{if(r.error||!me)return;LS.set('ren','');me.display_name=v;const m=members.find(x=>x.user_id===user.id);if(m)m.display_name=v},()=>{})}
 /* ---------- PPL: your circle = your people (24 Dec 2026). One person = one window, one group = one house. Rules: happy-web/extras/circle2/README.md ----------
    members keeps its old shape: you first, then your people, who you wrote to or who came last goes first. circle.id = you */
 const K=window.happyPpl,hue=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return h%5},ts=d=>Date.parse(d)||0;
@@ -8803,7 +8806,7 @@ function sheet(id,html){let s=$(id);if(!s){s=document.createElement('div');s.id=
  s._d=[];/*PPL*/s.innerHTML='<div class="dim"></div><div class="kep-pan"><div class="grab"></div>'+html+'</div>';requestAnimationFrame(()=>s.classList.add('on'));
  if(!s.dataset.h){s.dataset.h=1;history.pushState({fru:id,on:under(id)/*PPL*/},'')}return s}
 let quiet=0;
-/*MOT*/let lastSh=null;function closeSheet(s,fromPop){if(!s||!s.classList.contains('on'))return;lastSh=s;quiet=Date.now()+900;s.classList.remove('on');if(s.dataset.h){delete s.dataset.h;if(!fromPop&&history.state&&history.state.fru)/*PPL*/history.go(-1-(s._d||[]).length)}if(s.id==='fruNote')keepDraft(s);/*JOI*/if(s.id==='fruArc'&&s.jnw){s.jnw=0;joinedMet();paintRow()}/*BUG3*/stopRec()}
+/*MOT*/let lastSh=null;function closeSheet(s,fromPop){if(!s||!s.classList.contains('on'))return;lastSh=s;quiet=Date.now()+900;s.classList.remove('on');if(s.dataset.h){delete s.dataset.h;if(!fromPop&&history.state&&history.state.fru)/*PPL*/history.go(-1-(s._d||[]).length)}if(s.id==='fruNote')keepDraft(s);/*EGT*/if(s.id==='fruJoin')putOff();/*JOI*/if(s.id==='fruArc'&&s.jnw){s.jnw=0;joinedMet();paintRow()}/*BUG3*/stopRec()}
 addEventListener('popstate',()=>{document.querySelectorAll('.fru-sh.on').forEach(s=>{/*LNK*/if(history.state&&history.state.fru===s.id){/*PPL*/while((s._d||[]).length>(history.state.d||0))shallow(s);return}/* back from the book: the invite stays */if(history.state&&history.state.on&&history.state.on.includes(s.id))return;/*PPL*/delete s.dataset.h;closeSheet(s,true)});if(ly&&ly.classList.contains('on')&&!(history.state&&history.state.fruly))closeLayer(true)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){/*PPL*/const s=topSh();if(s&&(s._d||[]).length)history.back();else if(s)closeSheet(s);else if(ly&&ly.classList.contains('on'))closeLayer()}});
 /*PPL*//* deep(): the next page inside the same sheet, with its own Back. Back on the phone goes one page back too */
@@ -8839,6 +8842,14 @@ const look=async()=>{await loadSb();const r=await sb.rpc('invite_peek',{code:JOI
 /* this phone knows the invite already: your own link, or you two are connected */
 function known2(d){if(d.state==='mine'){cleanUrl();toast('Das ist dein eigener Einladungslink. Schick ihn an jemanden, den du magst.');return true}
  if(d.state==='in'){cleanUrl();toast(d.group?'Du bist schon in dieser Gruppe.':'Du und '+(d.name||'diese Person')+', ihr seid schon verbunden.');return true}}
+/*EGT*//* the right code is the join. It goes out in the background as soon as the account answers, so it also counts when you close Happy right then. q.done: joined, and not told yet */
+let jq=Promise.resolve();const spot=()=>{const q=LS.get('spot',0);return JOIN&&q&&q.c===JOIN?q:null},goes=q=>!!q&&!!q.go&&Date.now()-q.go<18e5;
+function joinQ(){const q=spot();if(!goes(q))return;const c=JOIN;jq=(async()=>{const u=await who();if(!u)return;let name=me&&me.display_name||'';for(let i=0;!name&&i<16;i++){try{name=JSON.parse(localStorage.getItem('happy.name')||'""')||''}catch(e){}if(!name)await new Promise(ok=>setTimeout(ok,500))}
+ if(!name)return;const j=await sb.rpc('join_invite',{code:c,name});if(j.error||!j.data||!/^(new|in)$/.test(j.data.state))return;const z=spot();if(z)LS.set('spot',{...z,go:0,done:j.data.state,g:j.data.group||''})})().catch(()=>{})}
+/* told once: here with your circle, on a later visit only the line (the welcome note stands on Home) */
+async function landed(q,fresh){const n=FROM||'diese Person',m=q.g?(q.done==='in'?'Du bist schon in dieser Gruppe.':'Du bist jetzt in '+(q.g)+'.'):q.done==='in'?'Du und '+(n)+', ihr seid schon verbunden.':'Du und '+(n)+', ihr seid jetzt verbunden.';await who();await fetchNotes().catch(()=>{});cleanUrl();paintRow();if(fresh)openArchive();toast(m)}
+/* you closed the invite: it leaves the address, so it does not jump up again, and waits on Home */
+function putOff(){let d=0;const f=()=>{if(d)return;d=1;if(spot())cleanUrl(true);if(window.happyTop)happyTop()};addEventListener('popstate',()=>setTimeout(f,60),{once:true});setTimeout(f,700)}
 /* now: who() has just run */
 async function openJoin(mode,own,now){mode=mode||'up';let signed=false,d=null;if(!JOIN){openInvite();return}
  try{/*OPN*/if(!now&&isIn())await who();signed=!!user}catch(e){}/*BUG3*/if(isIn()&&lost){toast('Gerade keine Verbindung. Versuch es gleich noch einmal.');paintRow();return}
@@ -8861,7 +8872,7 @@ async function openJoin(mode,own,now){mode=mode||'up';let signed=false,d=null;if
  const got=x=>{if(!s.classList.contains('on')&&s.dataset.h===undefined)return;d=x;if(x.state==='ended'||x.state==='full'){noSpot(s,x.state==='full');return}if(known2(x)){closeSheet(s);return}s.draw()};
  const run=()=>{const q=LS.get('spot',0);if(!q||!q.go)return;const go=Date.now()-q.go<18e5;q.go=0;LS.set('spot',q);if(go&&signed&&name&&q.c===JOIN&&W.querySelector('.cw-sun'))joinNow()};
  if(d){got(d);if(d.state==='ok')run()}else look().then(x=>{got(x);if(x.state==='ok')run()}).catch(()=>{const p=W.querySelector('.cw-pap p');if(p)p.textContent=HELLO;run()})}
-function cleanUrl(keep){if(JOIN){const u=new URL(location.href);u.searchParams.delete('join');u.searchParams.delete('from');history.replaceState(history.state,'',u.pathname+u.search+u.hash);/*CIR*/if(keep===true)jkept=true;else{JOIN=null/*BUG3*/;LS.set('spot',0)}}}
+function cleanUrl(keep){if(JOIN){const u=new URL(location.href);u.searchParams.delete('join');u.searchParams.delete('from');history.replaceState(history.state,'',u.pathname+u.search+u.hash);/*CIR*/if(keep===true)jkept=true;else{JOIN=null/*BUG3*/;LS.set('spot',0);/*EGT*/window.happyTop&&happyTop()}}}
 /* ---------- Home row ---------- */
 let unseen=0,sealedN=0,smiles=[];
 /* ---------- Letterbox on Home (v3) ---------- */
@@ -9001,13 +9012,13 @@ let ownIs=null;if(window.happyLeave)happyLeave.room('own',()=>{const t=document.
 function ownNote(n,v){ownIs=n.id;const till=new Date(n.created_at).getTime()+3*36e5,can=()=>Date.now()<till&&(n.kind==='text'||!!n.body);const to0=sentTo(n),to=to0==='everyone'?'Dein ganzer Kreis':to0[0].toUpperCase()+to0.slice(1)/*PPL*/,rs=arcRs.filter(q=>q.moment_id===n.id);
  const later=n.lock_kind==='date'&&new Date(n.open_at)>new Date(),st=later?[LOCK,(to)+' kann sie am '+(new Date(n.open_at).toLocaleDateString('de-DE',{day:'numeric',month:'long'}).replace(' ',' '))+' lesen. Nicht vorher.']:rs.length?['<span class="brd-own"></span>',rs.length>1?`${listNames(rs.map(q=>nameOf(q.user_id)))} haben sie als Vögel zurückgeschickt.`:`${nameOf(rs[0].user_id)} hat sie als Vogel zurückgeschickt.`]/*BRD*/:n.lock_kind==='low'?[LOCK,(to)+' kann sie an einem trüben Tag lesen.']:[EYE,(to)+' kann sie jetzt lesen.'];
  const s=full('fruOwn',`<p class="det-hd">Von dir gesendet</p><div class="det-sh"><div class="fru-pp-n"><div class="det-md"></div><p class="t">${esc(n.body)}</p>${n.occasion?`<span class="oc">${esc(n.occasion)}</span>`:''}<div class="by">An ${esc(to0)} · ${esc(when(n.created_at))}</div></div></div><p class="det-st">${st[0]}<span>${esc(st[1])}${can()?`<small>Bis ${new Date(till).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} kannst du die Worte noch ändern.</small>`:''}</span></p><div class="det-act"></div><button class="kep-x" type="button" aria-label="Schließen">\u00d7</button>`,'det-one det-own');
- const act=s.querySelector('.det-act'),P=s.querySelector('.t');const bw=s.querySelector('.brd-own');/*BRD*/if(bw&&n.kind!=='photo')happyBirds.own(bw,n,rs[0].user_id,'');if(n.media_path)msrc(n).then(u=>{s.querySelector('.det-md').innerHTML=mhtml(n,u);if(bw&&n.kind==='photo')happyBirds.own(bw,n,rs[0].user_id,u)}).catch(()=>{});
- const rest=()=>{s.classList.remove('det-ed');act.innerHTML=`${can()?`<button type="button" class="det-pill" data-a="fix">${PEN}Worte ändern</button>`:''}<button type="button" class="det-lk" data-a="back">${BACK}Zurücknehmen</button>`};
+ const act=s.querySelector('.det-act'),P=s.querySelector('.t'),tl=/*EGT: until they opened it and answered*/n.to.length===1&&n.lock_kind!=='low'&&!rs.length&&!!per(n.to[0]);const bw=s.querySelector('.brd-own');/*BRD*/if(bw&&n.kind!=='photo')happyBirds.own(bw,n,rs[0].user_id,'');if(n.media_path)msrc(n).then(u=>{s.querySelector('.det-md').innerHTML=mhtml(n,u);if(bw&&n.kind==='photo')happyBirds.own(bw,n,rs[0].user_id,u)}).catch(()=>{});
+ const rest=()=>{s.classList.remove('det-ed');act.innerHTML=`${/*EGT*/tl?`<button type="button" class="det-pill" data-a="tell">${esc(nameOf(n.to[0]))} Bescheid sagen</button>`:''}${can()?`<button type="button" class="${tl?'det-lk':'det-pill'}" data-a="fix">${PEN}Worte ändern</button>`:''}<button type="button" class="det-lk" data-a="back">${BACK}Zurücknehmen</button>`};
  const back2=()=>{closeSheet(s);after(()=>openArchive('out'))};
  const fix=()=>{s.classList.add('det-ed');const t=document.createElement('textarea');t.maxLength=140;t.value=n.body;t.setAttribute('aria-label','Deine Nachricht');P.replaceWith(t);const gr=()=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};t.oninput=gr;gr();t.focus();t.setSelectionRange(t.value.length,t.value.length);
   act.innerHTML='<button type="button" class="det-pill" data-a="save">Speichern</button><button type="button" class="det-lk" data-a="no">Abbrechen</button>';
   act.querySelector('[data-a=no]').onclick=()=>{t.replaceWith(P);rest()};act.querySelector('[data-a=save]').onclick=async e=>{const v=t.value.trim();if(!v)return t.focus();if(!can()){t.replaceWith(P);rest();const q=s.querySelector('.det-st small');if(q)q.remove();toast('Die 3 Stunden sind um. Die Worte bleiben, wie sie waren.');return}/*WAI*/const free=happyBusy(e.currentTarget||e.target,'Wird gespeichert…');const r=await sb.from('moments').update({body:v}).eq('id',n.id).select('id');if(r.error||!r.data.length){free();toast('Speichern hat nicht geklappt. Versuch es gleich noch einmal.');return}n.body=v;toast('Gespeichert. '+(n.to.length===1?(to)+' sieht':'Alle sehen')+' die neuen Worte.');back2()}};
- act.onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='fix')fix();else if(a.dataset.a==='back'){const free=happyBusy(a);/*PPL*/const r=await sb.rpc('take_back',{note:n.id});if(r.error||!r.data){free();toast('Zurücknehmen hat nicht geklappt. Versuch es gleich noch einmal.');return}back2();
+ act.onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='fix')fix();/*EGT*/else if(a.dataset.a==='tell')tellThem(nameOf(n.to[0]),later?new Date(n.open_at).toLocaleDateString('de-DE',{day:'numeric',month:'long'}):'');else if(a.dataset.a==='back'){const free=happyBusy(a);/*PPL*/const r=await sb.rpc('take_back',{note:n.id});if(r.error||!r.data){free();toast('Zurücknehmen hat nicht geklappt. Versuch es gleich noch einmal.');return}back2();
    setTimeout(()=>happyLetters.undo('Zurückgenommen.',async()=>{const q=await sb.rpc('take_back',{note:n.id,undo:true});if(q.error||!q.data)toast('Zurückholen hat nicht geklappt.');openArchive('out')},()=>{if(n.media_path)sb.storage.from(BUCKET).remove([n.media_path]).catch(()=>{})}),700)}};rest();if(v!=null&&can()){fix();const t=s.querySelector('textarea');t.value=v;t.oninput()}}
 const mates=()=>members.filter(m=>m.user_id!==user.id);
 /* ---------- special days: notes for the same day open together ---------- */
@@ -9119,8 +9130,9 @@ const pickFor=s=>openPick(s,{h:'Für wen ist sie?',ids:cTo,vil:1,on:ids=>{cTo=id
 /* it is on its way. For a few seconds you can take it back, or tell your friend about it yourself: Happy never sends messages */
 function left2(id,path,z){const one=z.to.length===1,w=forTxt(z.to),d=z.lk==='date'?new Date(z.dt+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'short'}):'';
  const acts=[['Rückgängig',async()=>{const r=await sb.rpc('take_back',{note:id}).then(x=>x,e=>({error:e}));if(r.error||!r.data){toast('Zurücknehmen hat nicht geklappt. Versuch es gleich noch einmal.');return}if(path)sb.storage.from(BUCKET).remove([path]).catch(()=>{});if(draft||happyOver()){toast('Zurückgenommen.');return}att=z.att;kind=z.kind;link=z.link;cLk=z.lk;cTo=z.to;draft={b:z.b,dt:z.dt,oc:z.oc};openCompose()}]];
- if(one&&z.lk==='none'&&navigator.share)acts.push([''+(nameOf(z.to[0]))+' Bescheid sagen',()=>{navigator.share({text:'Ich habe dir in Happy eine Nachricht dagelassen.',url:SITE}).catch(()=>{})}]);
- K.bar(d?'Für '+(w)+' dagelassen. Öffnet sich am '+(d)+'.':z.lk==='low'?'Für '+(w)+' dagelassen. Öffnet sich an einem trüben Tag.':'Für '+(w)+' dagelassen.',acts)}
+ /*EGT*/if(one&&z.lk!=='low')acts.push([''+(nameOf(z.to[0]))+' Bescheid sagen',()=>{tellThem(nameOf(z.to[0]),d)}]);
+ K.bar(d?'Für '+(w)+' dagelassen. Öffnet sich am '+(d)+'.':z.lk==='low'?'Für '+(w)+' dagelassen. Öffnet sich an einem trüben Tag.':one?'Für '+(w)+' dagelassen. Happy schickt '+(w)+' keine Mitteilung.':'Für '+(w)+' dagelassen. Happy verschickt keine Mitteilungen.'/*EGT*/,acts,one?12e3:8e3);const u=document.querySelector('.cw-un');if(u){u.classList.add('egt-u');/* it goes when something else is opened, so it never lies over a sheet */const off=x=>{if(!u.isConnected)return document.removeEventListener('click',off,true);if(!u.contains(x.target)&&x.target.closest&&x.target.closest('button,a,[role=button]'))u.remove()};setTimeout(()=>document.addEventListener('click',off,true),500)}}
+/*EGT*/async function tellThem(n,day){const text=day?'Ich habe dir in Happy einen Brief dagelassen. Er öffnet sich am '+(day)+'.':'Ich habe dir in Happy eine Nachricht dagelassen.';if(navigator.share)try{await navigator.share({text,url:SITE});return}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(text+'\n'+SITE);toast('Kopiert. Schick es an '+(n)+'.')}catch(e){}}
 /*BUG3*//* what is in the note is always drawn from the note itself, so nothing can be in it that you don't see */
 function attHtml(){if(!att)return '';const u=att.url||(att.url=URL.createObjectURL(att.blob)),x=w=>`<button type="button" class="x" aria-label="${w} entfernen">×</button>`;
  return kind==='photo'?`<div class="fru-att"><img alt="" src="${u}"><span>Foto ist dabei</span>${x('Foto')}</div>`
@@ -9138,7 +9150,7 @@ function pick(k,s){const er=s.querySelector('#fruEr');er.textContent='';
  cam=k;LV.mark();/*PHO*/happyPick(k==='photo'?'image/*':'video/*',f=>{const done=()=>{cam='';LV.unmark()};if(!f){done();return}
   drawAtt(s,`<div class="fru-att" role="status">Lädt: ${k}…</div>`);const job=coming=(async()=>{
   if(k==='photo'){try{return await put({blob:await shrink(f),ext:'jpg',type:'image/jpeg'},'photo')}catch(e){er.textContent='Dieses Foto ließ sich nicht lesen.'}}
-  else{if(f.size>25*1048576){er.textContent='Das Video ist zu groß. Bleib unter 30 Sekunden.';return}
+  else{if(f.size>25*1048576){er.textContent=`Dieses Video hat ${Math.ceil(f.size/1048576)} MB. 25 MB passen. Ein kürzeres geht.`;/*EGT*/return}
    const d=await dur(f);if(d>31){er.textContent='Das Video darf höchstens 30 Sekunden lang sein.';return}
    return await put({blob:f,ext:f.type.includes('quicktime')?'mov':f.type.includes('webm')?'webm':'mp4',type:f.type||'video/mp4',d},'video')}})();
   job.then(async ok=>{if(coming===job)coming=null;if(ok)await Promise.race([bq,LV.nap(1500)]);done();if(!ok&&!s.dataset.sent)drawAtt(s)})})}
@@ -9162,11 +9174,12 @@ async function shrink(f){const bmp=await createImageBitmap(f).catch(async()=>{co
 function openInvite(o){joinedHide();o=o&&o.gid?o:LS.get('inviting',null)||{};LS.set('inviting',null);const n0=me&&me.display_name||(()=>{try{return JSON.parse(localStorage.getItem('happy.name')||'""')||''}catch(e){return ''}})();let k=o.k||'own',ready=null;const gid=o.gid||null;
  const op=(v,t,d)=>`<button type="button" class="cw-op" data-k="${v}" aria-pressed="${k===v}"><span class="pic"></span><span class="tx"><span><b>${t}</b><span>${d}</span></span><span class="cw-t">${K.I.ok}</span></span></button>`;
  const s=sheet('fruAdd',`<div class="kep-hd"><div><h2>${gid?'Jemanden zu '+(esc(o.g))+' einladen':'Jemanden einladen'}</h2></div><button class="kep-x" type="button" aria-label="Schließen">\u00d7</button></div>
-  ${gid?'':`<div class="cw-ops" role="group" aria-label="Wen lädst du ein">${op('own','Einen lieben Menschen','Ihr könnt euch gegenseitig schreiben.')+op('fam','Eine Familie oder Gruppe','Wer dazukommt, kann allen schreiben.')}</div><label class="fru-f" id="addG" hidden><span class="fru-sr">Name der Gruppe</span><input class="fru-in" name="g" maxlength="30" placeholder="Name der Gruppe" value="${esc(o.g||'')}"></label>`}
+  ${isIn()?'':/*EGT*/`<button type="button" class="egt-si" data-a="si"><span><b>Hast du schon einen Kreis?</b><small>Deine Nachrichten warten auf dich.</small></span><i>Anmelden</i></button>`}${gid?'':`<div class="cw-ops" role="group" aria-label="Wen lädst du ein">${op('own','Einen lieben Menschen','Ihr könnt euch gegenseitig schreiben.')+op('fam','Eine Familie oder Gruppe','Wer dazukommt, kann allen schreiben.')}</div><label class="fru-f" id="addG" hidden><span class="fru-sr">Name der Gruppe</span><input class="fru-in" name="g" maxlength="30" placeholder="Name der Gruppe" value="${esc(o.g||'')}"></label>`}
   <h3 class="cw-h">Die erste Nachricht, die sie finden</h3><div class="fru-pap"><textarea class="fru-ta" maxlength="140" aria-label="Die erste Nachricht, die sie finden">${esc(o.hello||HELLO)}</textarea></div>
   ${n0?'':`<label class="fru-f"><span class="fru-sr">Dein Vorname</span><input class="fru-in" name="n" maxlength="24" autocomplete="given-name" placeholder="Dein Vorname"></label>`}
   ${me?'<button type="button" class="cw-lk" data-a="stop"><span>Meine alten Links beenden</span></button>':''}
   <div class="cw-dock">${isIn()?'':'<p class="cw-p">Zuerst lernt Ember dich kennen, damit Nachrichten dich immer finden.</p>'}<p class="fru-err" aria-live="polite"></p><button type="button" class="fru-go">Einladung schicken</button></div>`);
+ /*EGT*/{const b=s.querySelector('[data-a=si]');if(b)b.onclick=()=>{LS.set('arc',Date.now());LS.set('start',0);closeSheet(s);setTimeout(()=>happyAcc.open('in'),650)}}
  const er=s.querySelector('.fru-err'),go=s.querySelector('.fru-go'),G=s.querySelector('#addG'),gi=s.querySelector('[name=g]'),ni=s.querySelector('[name=n]'),tx=s.querySelector('textarea');
  s.querySelectorAll('.cw-op .pic').forEach((p,i)=>{const z=Math.min(1,(p.clientHeight||112)/108);(i?[['mid',112]]:[['bcot',72],['bcot',72]]).forEach(([h,w])=>{const H=new K.House(h,Math.round(w*z));H.set(1);p.append(H.c)})});
  const kind2=v=>{k=v;ready=null;s.querySelectorAll('.cw-op').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));if(G)G.hidden=k!=='fam';go.textContent='Einladung schicken'};kind2(k);s.oninput=()=>{ready=null;er.textContent='';go.textContent='Einladung schicken'};
@@ -9282,17 +9295,17 @@ async function low(){if(!me)return false;const r=await sb.rpc('unlock_low');if(r
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mood="in"]');if(!b||+b.dataset.v>2||!me)return;
  try{const f=await low();if(f)setTimeout(()=>offer(f),700)}catch(x){}});
 /* ---------- start ---------- */
-async function start(){segKept();try{if(!localStorage.getItem(TOK)&&!JOIN){paintRow();return}/*OPN*/if(localStorage.getItem(TOK))await who();paintRow();/*BUG4*/if(JOIN&&(!jkept||user&&(LS.get('spot',0)||{}).go)){/*PPL*/if(user||!LV.will('code'))openJoin(user?'in':'up',false,true);if(me)fetchNotes().catch(()=>{});return}if(!me)return;await arrived();await fetchNotes();maybeShow()}catch(e){paintRow()}}
+/*EGT*/let inNow=false;async function start(){segKept();try{if(!localStorage.getItem(TOK)&&!JOIN){paintRow();return}/*OPN*/if(localStorage.getItem(TOK))await who();paintRow();/*EGT*/await jq;{const q=spot();if(q&&q.done&&user){await landed(q,inNow);inNow=false;return}}/*BUG4*/if(JOIN&&(!jkept||user&&(LS.get('spot',0)||{}).go)){/*PPL*/if(user||!LV.will('code'))openJoin(user?'in':'up',false,true);if(me)fetchNotes().catch(()=>{});return}if(!me)return;await arrived();await fetchNotes();maybeShow()}catch(e){paintRow()}}
 new MutationObserver(()=>segKept()).observe(document.body,{childList:true});
 const ld=$('ld');if(ld)new MutationObserver(()=>{const b=$('fruBox'),d=$('ldDoors'),gr=$('ldGrid')||d;if(d&&(!b||b.parentNode!==gr.parentNode||!(gr.compareDocumentPosition(b)&4)))paintRow()}).observe(ld,{childList:true,subtree:true});
-/*BUG3*/const tokId=v=>{try{return JSON.parse(v).user.id||''}catch(e){return ''}},forget=()=>{/*WAI*/urls.clear();sentHere=[];/*JOI*/joinedHide();me=null;user=null;circle=null;members=[];groups=[];past=0;LS.set('last',null);notes=[];sealed=[];smiles=[];/*BRD*/if(window.happyBirds)happyBirds.home([],[]);arcAll=[];arcSent=[];/*KSF*/DL().forEach(x=>drop(x.id));noteOff()};
+/*BUG3*/const tokId=v=>{try{return JSON.parse(v).user.id||''}catch(e){return ''}},forget=()=>{/*WAI*/urls.clear();sentHere=[];/*JOI*/joinedHide();me=null;user=null;circle=null;members=[];groups=[];past=0;LS.set('last',null);LS.set('ren','')/*EGT*/;notes=[];sealed=[];smiles=[];/*BRD*/if(window.happyBirds)happyBirds.home([],[]);arcAll=[];arcSent=[];/*KSF*/DL().forEach(x=>drop(x.id));noteOff()};
 const again=()=>{if(lost&&isIn())who().then(()=>{paintRow();if(JOIN&&!jkept/*CIR*/){openJoin('in',false,true);return}if(me)return fetchNotes().then(maybeShow)}).catch(()=>{})};addEventListener('online',()=>setTimeout(again,800));
-addEventListener('storage',e=>{if(e.key===TOK&&tokId(e.newValue)!==tokId(e.oldValue)){forget();start()}});/*ACC*/addEventListener('happy:in',()=>{me=null;const go=()=>document.querySelector('.emb-sh.emb-on')?setTimeout(go,400):start().then(()=>{/*BUG4*/const t=LS.get('start',0);LS.set('start',0);if(Date.now()-t<9e5&&!JOIN)openInvite()/*PPL*/});go()});addEventListener('happy:gone',()=>{forget();LS.set('mem',0);paintRow()});
+addEventListener('storage',e=>{if(e.key===TOK&&tokId(e.newValue)!==tokId(e.oldValue)){forget();start()}});/*ACC*/addEventListener('happy:in',()=>{me=null;/*EGT*/inNow=true;joinQ();const go=()=>document.querySelector('.emb-sh.emb-on')?setTimeout(go,400):start().then(()=>{/*BUG4*/const t=LS.get('start',0);LS.set('start',0);if(Date.now()-t<9e5&&!JOIN)openInvite()/*PPL*/;/*EGT*/else if(Date.now()-LS.get('arc',0)<9e5&&!JOIN)openArchive();LS.set('arc',0);inNow=false});go()});addEventListener('happy:gone',()=>{forget();LS.set('mem',0);paintRow()});
 /*BUG4*/function renew(){if(!ly||!ly.classList.contains('on')||!ly._ns||Date.now()-ly._at<3e6)return;ly._at=Date.now();
  ly._ns.forEach(async(z,k)=>{const el=ly._sls[k]&&ly._sls[k].querySelector('.m>*');if(!el||(el.tagName==='IMG'?el.naturalWidth:!el.paused))return;const u=await msrc(z.n).catch(()=>'');if(!u)return;z.src=u;const t=el.currentTime||0;el.src=u;if(t)el.currentTime=t})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(rec&&rec.cut)rec.cut();return}renew();if(me)/*JOI*/joinedLook().catch(()=>{}).then(()=>me&&fetchNotes()).catch(()=>{});else again()/*BUG3*/});
 let ready=Promise.resolve();const go0=()=>{ready=start()};if(document.readyState==='loading')addEventListener('DOMContentLoaded',go0);else go0();
-window.happyFromUs={/*KSF*/fresh:()=>newNotes().map(n=>({id:n.id,who:n.author_id,name:nameOf(n.author_id),when:when(n.t)})),listOf:listNames,openFresh:()=>{const f=newNotes();openLayer(true,'',f.length?{list:f}:0)},/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:/*CAB: a bowl from Ember's cabin comes with its words and its picture. A note you had begun is never touched*/o=>{if(!me)return toast('Gerade keine Verbindung. Versuch es gleich noch einmal.');openCompose(null,!!(o&&(o.text||o.fresh))/*KSF: the note you had begun waits in its own place*/);const s=$('fruNote'),tx=s&&s.querySelector('#fruTx');if(s)s.classList.toggle('cab-up',!!(o&&o.text));if(!o||!o.text)return;if(!tx)return;if(draft&&(tx.value||att)){toast('Du hast schon eine Nachricht angefangen. Mach die zuerst fertig.');return}tx.value=String(o.text).slice(0,140);tx.dispatchEvent(new Event('input',{bubbles:true}));if(!o.pic)return;const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=720;g.fillStyle='#F3E3C6';g.fillRect(0,0,720,720);g.drawImage(i,40,40,640,640);c.toBlob(b=>{if(!b||att||s.dataset.sent||!s.isConnected||!tx.value)return;att={blob:b,ext:'jpg',type:'image/jpeg'};kind='photo';drawAtt(s)},'image/jpeg',.86)};i.src=o.pic},get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>JOIN&&!mates().length?openJoin('up'):openInvite()/*PPL*/,hue:i=>{const m=mates()[i];return m?hue(m.user_id):i%5},/*DET*/ui:{sheet,full,close:closeSheet,after}};/*FND*/window.happyFromUs.invite=invite;/*JOI*/window.happyFromUs.isNew=i=>{const m=user&&members.filter(p=>p.user_id!==user.id)[i];return !!m&&joinedNew().includes(m.user_id)};
+window.happyFromUs={/*KSF*/fresh:()=>newNotes().map(n=>({id:n.id,who:n.author_id,name:nameOf(n.author_id),when:when(n.t)})),listOf:listNames,openFresh:()=>{const f=newNotes();openLayer(true,'',f.length?{list:f}:0)},/*BUG3*/open:()=>notes.length||sealed.length?openLayer(false):openArchive(),low:()=>low().then(f=>{if(f)offer(f);return !!f}),notes:v=>openArchive(v),compose:/*CAB: a bowl from Ember's cabin comes with its words and its picture. A note you had begun is never touched*/o=>{if(!me)return toast('Gerade keine Verbindung. Versuch es gleich noch einmal.');openCompose(null,!!(o&&(o.text||o.fresh))/*KSF: the note you had begun waits in its own place*/);const s=$('fruNote'),tx=s&&s.querySelector('#fruTx');if(s)s.classList.toggle('cab-up',!!(o&&o.text));if(!o||!o.text)return;if(!tx)return;if(draft&&(tx.value||att)){toast('Du hast schon eine Nachricht angefangen. Mach die zuerst fertig.');return}tx.value=String(o.text).slice(0,140);tx.dispatchEvent(new Event('input',{bubbles:true}));if(!o.pic)return;const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=720;g.fillStyle='#F3E3C6';g.fillRect(0,0,720,720);g.drawImage(i,40,40,640,640);c.toBlob(b=>{if(!b||att||s.dataset.sent||!s.isConnected||!tx.value)return;att={blob:b,ext:'jpg',type:'image/jpeg'};kind='photo';drawAtt(s)},'image/jpeg',.86)};i.src=o.pic},get member(){return known()},get code(){return circle&&circle.invite_code||''},get myName(){return me&&me.display_name||''},get names(){return user?members.filter(m=>m.user_id!==user.id).map(m=>m.display_name):[]},start:()=>JOIN&&!mates().length?openJoin('up'):openInvite()/*PPL*/,hue:i=>{const m=mates()[i];return m?hue(m.user_id):i%5},/*DET*/ui:{sheet,full,close:closeSheet,after}};/*FND*/window.happyFromUs.invite=invite;/*EGT*/window.happyFromUs.waits=()=>{const q=spot();return q&&jkept&&!q.done&&!(isIn()&&goes(q))?{from:FROM}:null};window.happyFromUs.openWait=()=>openJoin('up');window.happyFromUs.going=()=>goes(spot());window.happyFromUs.rename=v=>{LS.set('ren',String(v||'').trim());renamed()};/*JOI*/window.happyFromUs.isNew=i=>{const m=user&&members.filter(p=>p.user_id!==user.id)[i];return !!m&&joinedNew().includes(m.user_id)};
 })();
 </script>
 <!-- FRU END -->
@@ -10222,6 +10235,7 @@ window.happyRdSound={open(){reading=true;if(st.on){if(!live||hush||!voice&&!wait
    <p class="ksf-n" id="jarN" aria-live="polite" hidden></p>
    <div class="jar-tools"><button type="button" id="jarPh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.500 0 0 1 5.500 7H8l1.500-2.500h5L16 7h2.500A1.500 1.500 0 0 1 20 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17.500z"/><circle cx="12" cy="12.800" r="3.400"/></svg>Foto</button><button type="button" id="jarVo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/></svg>Stimme</button><label id="jarWh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14" rx="2.500"/><path d="M4 10h16M8.500 3.500v3.500M15.500 3.500v3.500"/></svg><span id="jarWt">Heute</span><input type="date" id="jarWd" aria-label="Wann es war"></label></div>
    <p class="jar-msg" id="jarMsg" role="status"></p>
+   <p class="egt-rm" id="jarRoom" hidden></p>
    <button type="button" class="jar-safe" id="jarSafe" hidden>Nur auf diesem <span>Handy</span>.<b>Zum Sichern anmelden</b></button>
   </div>
  </div>
@@ -10270,7 +10284,7 @@ function draw(drop){const B=$('jarB'),L=mine(),show=(L.length?L:HAPPY).slice(-27
  show.forEach((x,i)=>{if(x.kind==='photo')src(x).then(u=>{const e=B.querySelector(`[data-i="${i}"]`);if(u&&e)e.style.setProperty('background-image',`url("${u}")`,'important')})});
  $('jarS').textContent=L.length?'Deine schönen Momente. Ab und zu kommt einer zu dir zurück.':'Leg eine schöne Erinnerung hinein. Eines Tages kommt sie zu dir zurück.';
  const a=$('jarAllB');a.hidden=!L.length;a.textContent=L.length===1?'Ansehen':`Alle ${L.length} ansehen`;safe()}
-function safe(){$('jarSafe').querySelector('span').textContent=/iPhone|Android.*Mobile/.test(navigator.userAgent)?'Handy':'Gerät';$('jarSafe').hidden=!mine().length||!window.happyAcc||happyAcc.on}
+function safe(){$('jarSafe').querySelector('span').textContent=/iPhone|Android.*Mobile/.test(navigator.userAgent)?'Handy':'Gerät';$('jarSafe').hidden=!mine().length||!window.happyAcc||happyAcc.on;if(window.happyRoomLine)happyRoomLine()/*EGT*/}
 /* o.blob = a photo, a voice or a film. Lines still work without one (reader, Ember). */
 function add(it,o){o=o||{};it=Object.assign({kind:'line',at:Date.now()},it);it.t=String(it.t||'').trim().slice(0,1000)/*KSF*/;if(!it.t&&!o.blob)return null;it.id='j'+it.at+'_'+Math.floor(Math.random()*1e4);
  const put=()=>{J=load();J.push(it);if(!save()){J.pop();return null}told(it);dispatchEvent(new CustomEvent('happy:jar',{detail:it}));if(!sh.hidden)draw(true);return it};
@@ -10287,7 +10301,7 @@ async function card(x,veil){if(!x.happy)x=J.find(y=>y.id===x.id)||x;const c=$('j
  if(veil&&!x.happy){c.innerHTML=`<div class="jar-veil" id="jarVeil" role="button" tabindex="0"><small>${label}</small><div class="jar-vt">Öffnen?</div><span class="jar-vo">Öffnen</span></div>`;
   $('jarVeil').onclick=()=>card(x,false);$('jarVeil').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card(x,false)}}}
  else{const u=has(x)?await src(x):'';if(cur!==x)return;
-  const m=!has(x)?'':!u?`<p class="jar-nom" style="font-size:16px;margin-bottom:12px">Lässt sich gerade nicht öffnen (${x.kind==='voice'?'Sprachnachricht':x.kind==='video'?'Video':'Foto'}). Versuch es noch einmal, wenn du online bist.</p>`:x.kind==='photo'?`<img class="jar-im" alt="Dein Foto" src="${u}">`:x.kind==='video'?`<video class="jar-im" controls playsinline src="${u}"></video>`:`<audio controls src="${u}"></audio>`;
+  const m=!has(x)?'':!u&&!x.media&&!x.nofit&&window.happyAcc&&happyAcc.on?`<p class="jar-nom" style="font-size:16px;margin-bottom:12px">Dein Glas war voll, darum gibt es das nur auf dem Handy, auf dem du es hinzugefügt hast.</p>`/*EGT*/:!u?`<p class="jar-nom" style="font-size:16px;margin-bottom:12px">Lässt sich gerade nicht öffnen (${x.kind==='voice'?'Sprachnachricht':x.kind==='video'?'Video':'Foto'}). Versuch es noch einmal, wenn du online bist.</p>`:x.kind==='photo'?`<img class="jar-im" alt="Dein Foto" src="${u}">`:x.kind==='video'?`<video class="jar-im" controls playsinline src="${u}"></video>`:`<audio controls src="${u}"></audio>`;
   c.innerHTML=`<small>${label}</small>${m}${x.t?`<p${x.t.length>280?' class="ksf-lg"':''}>${esc(x.t)}</p>`:''}${book}${x.from?`<div class="jar-fr"><span>${esc(x.from.slice(0,1).toUpperCase())}</span>Von ${esc(x.from)}</div>`:''}<div class="jar-acts">${x.happy?(x.k?'<button type="button" class="jar-k" data-a="read">Lesen</button>':''):`<button type="button" class="jar-k" data-a="close">${x.close?'Öfter ✓':'Öfter zeigen'}</button><button type="button" data-a="tuck">30 Tage ausblenden</button>`}${x.k&&!x.happy?'<button type="button" data-a="read">Buch öffnen</button>':''}${x.happy?'':'<button type="button" class="jar-rm" data-a="rm">Entfernen</button>'}</div>`;
   if(!x.happy){upd(x,{seen:Date.now()});LS.set('happy.jar.last',x.id)}
   c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
@@ -10361,10 +10375,11 @@ $('jarAdd').onclick=keepIn;$('jarIn').onkeydown=e=>{if(e.key==='Enter'&&!e.shift
 $('jarSafe').onclick=()=>{close();setTimeout(()=>window.happyAcc&&happyAcc.open('up'),420)};
 
 /* ---------- see all ---------- */
+/*EGT*//* only on this phone: the account had no room */const HERE=()=>`<em class="egt-here">Nur auf diesem ${/iPhone|Android.*Mobile/.test(navigator.userAgent)?'Handy':'Gerät'}</em>`;
 const PAP=['#FFF3D6','#FFE1DC','#E4F0FF','#E6F6E4'];
 function all(){const L=mine().slice().sort((a,b)=>when(b)-when(a)),G=$('jarGr');$('jarAlT').textContent=L.length===1?'1 schöne Erinnerung':(L.length)+' schöne Erinnerungen';
  G.innerHTML=L.map((x,i)=>{const cap=(x.from?'Vom '+(x.from)+', ':'')+fmt(when(x)),r=[-1.3,1,.6,-.8,1.4][i%5],w=x.t?`<p>${esc(x.t.length>120?x.t.slice(0,117)+'\u2026':x.t)}</p>`:'';
-  return `<button type="button" class="jar-n" data-id="${esc(x.id)}" style="--r:${r}deg;--p:${PAP[i%4]}">`+(x.kind==='photo'||x.kind==='video'?`<span class="jar-pr"><i></i>${w}<small>${x.kind==='video'?'Video. ':''}${esc(cap)}</small></span>`:`<span class="jar-pp">${x.kind==='voice'?`<span class="jar-wv" role="img" aria-label="Sprachnachricht">${[9,17,26,14,30,22,12,24,16,8].map(h=>`<u style="height:${h}px"></u>`).join('')}</span>`:''}${w}<small>${esc(cap)}</small></span>`)+'</button>'}).join('');
+  return `<button type="button" class="jar-n" data-id="${esc(x.id)}" style="--r:${r}deg;--p:${PAP[i%4]}">`+(x.kind==='photo'||x.kind==='video'?`<span class="jar-pr"><i></i>${w}<small>${x.kind==='video'?'Video. ':''}${esc(cap)}</small>${/*EGT*/x.nofit?HERE():''}</span>`:`<span class="jar-pp">${x.kind==='voice'?`<span class="jar-wv" role="img" aria-label="Sprachnachricht">${[9,17,26,14,30,22,12,24,16,8].map(h=>`<u style="height:${h}px"></u>`).join('')}</span>`:''}${w}<small>${esc(cap)}</small>${x.nofit?HERE():''}</span>`)+'</button>'}).join('');
  const by=id=>J.find(y=>y.id===id);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const x=by(e.target.dataset.id);if(x&&x.kind==='photo')src(x).then(u=>{const i=e.target.querySelector('.jar-pr i');if(i&&u)i.style.backgroundImage=`url("${u}")`})}),{root:$('jarAll'),rootMargin:'300px'});
  G.querySelectorAll('.jar-n').forEach(b=>{io.observe(b);b.onclick=()=>{const x=by(b.dataset.id);if(x)card(x,false)}})}
@@ -10408,7 +10423,7 @@ setTimeout(homeRow,900);setTimeout(homeRow,2500);addEventListener('happy:jar',pa
 /* the account changed the list (sign-in, another device, sign-out) */
 function reload(){J=load();paintRow();if(!sh.hidden){draw();if(!$('jarAll').hidden)J.length?all():allOff()}}
 
-window.happyJar={add,show,open,close,list:()=>load(),reload,store,has:o=>load().some(x=>x.origin&&x.origin===o),forget(){if(att)setAtt(null);/*BUG4*/pend='';$('jarIn').value='';$('jarWd').value='';paintWhen();LS.set(DR,null);for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}return store.clear().catch(()=>{})}};
+window.happyJar={/*EGT*/src,day:x=>fmt(when(x)),upd,remove,drop(x){urls[x.id]&&URL.revokeObjectURL(urls[x.id]);delete urls[x.id];store.del(x.id).catch(()=>{});draw();paintRow();if(!$('jarAll').hidden)all()},add,show,open,close,list:()=>load(),reload,store,has:o=>load().some(x=>x.origin&&x.origin===o),forget(){if(att)setAtt(null);/*BUG4*/pend='';$('jarIn').value='';$('jarWd').value='';paintWhen();LS.set(DR,null);for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}return store.clear().catch(()=>{})}};
 })();
 </script>
 <!-- JAR END -->
@@ -12827,6 +12842,83 @@ window.happyTonight={pick:current,always:AW,toggle:toggleAW};
 })();
 </script>
 <!-- TNT END -->
+<!-- EGT START: "Make room" in the Smile jar, the quiet line when it is nearly full, and small looks of plan 1 and 2 (24 Dec 2026, thread "Plan Happy's eight unfinished parts"). Source: happy-web/extras/eight/ -->
+<style id="egtCss">
+/* the jar: one quiet line, only from 50 of 60 MB on */
+.egt-rm{margin:8px auto 0;max-width:36ch;text-align:center;text-wrap:balance;color:rgba(255,255,255,.9);font:500 14.5px/1.35 var(--ft),system-ui,sans-serif}.egt-rm[hidden]{display:none}
+@media(max-height:620px){.jar-in:has(#jarRoom:not([hidden])) .jar-stage{min-height:170px!important}.jar-in:has(#jarRoom:not([hidden])) .jar-glass{width:min(112vw,36svh)!important}}
+.egt-rm button{display:inline;border:0;background:none;color:#fff;font:700 14.5px/1.35 var(--ft),system-ui,sans-serif;padding:12px 6px;margin:-12px 0;cursor:pointer;text-decoration:underline;text-decoration-color:#FFD25E;text-decoration-thickness:2px;text-underline-offset:4px}
+.egt-here{display:block;margin:4px 4px 0;font:650 13px/1.25 var(--ft),system-ui,sans-serif;font-style:normal;color:#8A3B06}
+/* Make room: it lies on top of the jar */
+#egtRm{z-index:74}
+.egt-m{position:sticky;top:0;z-index:2;height:44px;border-radius:14px;margin:16px 0 4px;background:#EFE5D3;overflow:hidden;box-shadow:0 0 0 6px #FFFCF6}
+.egt-m i{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(90deg,#FFC04D,#FF8A3D);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+[dir=rtl] .egt-m i{transform-origin:100% 50%}
+.egt-m b{position:absolute;inset:0;display:flex;align-items:center;padding:0 16px;font-size:16px;font-weight:750;color:#2B1206;letter-spacing:-.01em}
+.egt-w{margin:10px 0 0;min-height:22px;font-size:15px;line-height:1.4;color:#5B4A3A}
+.egt-l{margin:12px 0 0;padding:0;list-style:none}
+.egt-l li{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(24,24,27,.09)}
+.egt-l li:first-child{border-top:0}
+.egt-l li.off{opacity:0;transform:translateX(24px);transition:opacity .3s,transform .3s}
+.egt-t{position:relative;flex:none;width:84px;height:84px;border-radius:14px;background:#E7DFD1 center/cover no-repeat;overflow:hidden;display:grid;place-items:center;color:#7A4A1E}
+.egt-t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.egt-t svg{position:relative;width:30px;height:30px}.egt-t.f svg{color:#fff;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+.egt-x{flex:1;min-width:0}.egt-x b{display:flex;justify-content:space-between;gap:10px;font-size:17px;font-weight:750;letter-spacing:-.015em}.egt-x b span:first-child{min-width:0;overflow-wrap:anywhere}.egt-x b span:last-child{flex:none}
+.egt-x small{display:block;font-size:14px;color:#6B5D50;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.egt-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.egt-a button{min-height:44px;border:0;border-radius:999px;padding:0 15px;font:700 14.5px/1.15 var(--ft),system-ui,sans-serif;cursor:pointer;background:#F1E9DB;color:#18181B}
+.egt-a button[data-a=rm]{background:none;padding:0 8px;color:#A5320F}.egt-a button.sure{background:#A5320F!important;color:#fff!important;padding:0 15px!important}
+.egt-more{display:block;width:100%;min-height:48px;border:0;border-radius:999px;background:#F1E9DB;font:700 15px var(--ft),system-ui,sans-serif;color:#18181B;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.egt-m i,.egt-l li.off{transition:none}}
+/* signed out: you may have a circle already */
+.egt-si{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;margin:14px 0 4px;padding:10px 10px 10px 16px;border:0;border-radius:18px;background:#6B1018;color:#FFF6EA;text-align:start;font:inherit;cursor:pointer}
+.egt-si b{display:block;font-size:17px;font-weight:750;letter-spacing:-.015em;line-height:1.2}.egt-si small{display:block;margin-top:2px;font-size:14px;color:#FFE4CB}.egt-si i{flex:none;font-style:normal;font-size:14.5px;font-weight:750;padding:12px 17px;border-radius:999px;background:#FFF6EA;color:#3A0A0E}
+.emb-sh.emh .egt-nm{margin:-4px 0 12px;font:500 14px/1.35 var(--ft),system-ui,sans-serif;color:#D9C2AA}
+/* the line after a note: its words have a row of their own, so they are never cut */
+@media(max-width:350px){#ksfTop.c .ksf-p{gap:7px;padding-inline-end:4px}#ksfTop.c .ksf-p b{font-size:12.5px;letter-spacing:-.02em}}
+.cw-un.egt-u{flex-wrap:wrap;justify-content:flex-start;border-radius:24px;padding:14px 14px 14px 18px;row-gap:10px}.cw-un.egt-u>span{flex:1 0 100%;display:block;white-space:normal;overflow:visible;max-height:none;-webkit-line-clamp:none}.cw-un.egt-u button{max-width:100%!important;overflow:visible}
+/* a new person's menu on Home: Home is bold, not the page they were on last */
+html.ftu-lab.ld-open nav.tabs>button[aria-selected=true] .sm{font-weight:600!important}html.ftu-lab.ld-open nav.tabs>#t-home .sm{font-weight:800!important}
+</style>
+<script id="egtJs">
+(()=>{
+/* the jar holds 60 MB in an account. It says so before it is full, and lets you choose what goes */
+const $=id=>document.getElementById(id),J=window.happyJar;if(!J)return;const MB=1048576;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PH=/iPhone|Android.*Mobile/.test(navigator.userAgent),DEV=PH?'Handy':'Gerät',R=()=>window.happyAcc&&happyAcc.room||null,waits=()=>J.list().filter(x=>x.nofit).length;
+/* how many photos still fit: counted with the size of your own photos */
+const fits=r=>{const s=J.list().filter(x=>x.kind==='photo'&&x.media).map(x=>r.size(x.media)).filter(Boolean),a=s.length>4?s.reduce((p,q)=>p+q,0)/s.length:3e5;return Math.floor((r.max-r.used)/a)};
+const line=window.happyRoomLine=()=>{const p=$('jarRoom');if(!p)return;const r=R(),n=waits();let t='';if(r&&(n||r.used>=r.max))t=`Dein Glas ist voll. Neue Fotos bleiben nur auf diesem ${DEV}.`;else if(r&&r.used>=50*MB){const k=fits(r);t=k>=10?`Noch Platz für etwa ${Math.floor(k/10)*10} Fotos.`:'Noch Platz für ein paar Fotos.'}
+ p.hidden=!t;if(!t){p.textContent='';return}if(p.dataset.t!==t||!p.firstChild){p.dataset.t=t;p.innerHTML=`<span>${esc(t)}</span> <button type="button">Platz machen</button>`;p.querySelector('button').onclick=()=>J.makeRoom()}};
+const IC={video:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg>',voice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/></svg>',photo:''};
+const name=x=>x.kind==='video'?x.from?`Video von ${x.from}`:'Video':x.kind==='voice'?x.from?`Sprachnachricht von ${x.from}`:'Sprachnachricht':x.from?`Foto von ${x.from}`:'Foto',SAVE=`Auf dem ${DEV} sichern`,size=b=>{const n=b>=MB?Math.round(b/MB):Math.max(.1,b/MB).toFixed(1);return`${n} MB`};
+const day=J.day;
+let show=30;
+J.makeRoom=()=>{const U=window.happyFromUs&&happyFromUs.ui;if(!U)return;show=30;const s=U.sheet('egtRm','<div class="kep-hd"><div><h2>Platz machen</h2></div><button class="kep-x" type="button" aria-label="Schließen">\u00d7</button></div><div class="egt-m" aria-hidden="true"><i></i><b></b></div><p class="egt-w" role="status"></p><ul class="egt-l"></ul>');
+ s.onclick=e=>tap(s,e);paint(s);const r=R();if(!r)happyAcc.sync()};
+const items=r=>J.list().filter(x=>x.media).map(x=>({x,b:r.size(x.media)})).sort((a,b)=>b.b-a.b);
+function meter(s,r){s.querySelector('.egt-m i').style.transform=`scaleX(${Math.min(1,r.used/r.max)})`;s.querySelector('.egt-m b').textContent=`${Math.min(60,Math.round(r.used/MB))} von ${Math.round(r.max/MB)} MB`;
+ const n=waits(),w=s.querySelector('.egt-w'),had=+s.dataset.n||0;w.textContent=n&&r.used<r.max?'Es ist wieder Platz. Was gewartet hat, wird jetzt gespeichert.':n?(n===1?`Eins wartet auf diesem ${DEV}. Entferne etwas Großes, dann ist Platz.`:`${n} warten auf diesem ${DEV}. Entferne etwas Großes, dann ist Platz.`):had?'Jetzt ist alles in deinem Konto.':'Das Größte zuerst. Sichere, was du behalten willst, dann entferne es hier.';if(n)s.dataset.n=n}
+function paint(s){const r=R(),L=s.querySelector('.egt-l');if(!r){s.querySelector('.egt-w').textContent='Einen Moment…';return}meter(s,r);const A=items(r);
+ L.innerHTML=A.slice(0,show).map(({x,b})=>`<li data-id="${esc(x.id)}"><span class="egt-t ${x.kind==='video'?'f':''}">${IC[x.kind]||''}</span><div class="egt-x"><b><span>${esc(name(x))}</span><span>${size(b)}</span></b><small>${esc(day(x))}${x.t?' \u00b7 '+esc(x.t):''}</small><div class="egt-a"><button type="button" data-a="save">${SAVE}</button><button type="button" data-a="rm">Entfernen</button></div></div></li>`).join('')+(A.length>show?'<li><button type="button" class="egt-more" data-a="more">Mehr zeigen</button></li>':'');
+ if(!A.length)s.querySelector('.egt-w').textContent='In deinem Konto sind keine Fotos oder Videos.';
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const x=J.list().find(y=>y.id===e.target.dataset.id);if(!x||x.kind==='voice')return;const t=e.target.querySelector('.egt-t');
+  /* a film is only fetched when it is on this phone already: 25 MB for one small picture is too much */if(x.kind==='photo')J.src(x).then(u=>{if(u)t.style.backgroundImage=`url("${u}")`});else J.store.get(x.id).then(b=>b&&J.src(x)).then(u=>{if(!u)return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='metadata';v.src=u+'#t=0.1';t.prepend(v)}).catch(()=>{})}),{root:s.querySelector('.kep-pan'),rootMargin:'200px'});L.querySelectorAll('[data-id]').forEach(x=>io.observe(x))}
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','audio/mp4':'m4a','audio/mpeg':'mp3','audio/webm':'webm','audio/ogg':'ogg','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'},got={};
+/* the phone's own share sheet has "Save"; without one the browser downloads it. Fetching a film can take longer than the phone remembers your tap: then one more tap */
+async function save(x,b){let f=got[x.id];if(!f){const free=happyBusy(b);try{const u=await J.src(x);if(!u)throw 0;const q=await(await fetch(u)).blob();f=got[x.id]=new File([q],'happy-'+new Date(x.when||x.at).toISOString().slice(0,10)+'.'+(EXT[q.type]||'bin'),{type:q.type})}catch(e){free();b.textContent='Noch einmal versuchen';return}free()}
+ if(PH&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});delete got[x.id]}catch(e){if(e&&e.name==='NotAllowedError'){b.textContent='Bereit. Nochmal tippen';return}}b.textContent=SAVE;return}
+ const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);delete got[x.id];b.textContent='Gemerkt'}
+function tap(s,e){const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='more'){show+=60;paint(s);return}const li=b.closest('[data-id]'),x=li&&J.list().find(y=>y.id===li.dataset.id);if(!x)return;
+ if(b.dataset.a==='save'){save(x,b);return}
+ if(!b.dataset.sure){s.querySelectorAll('.sure').forEach(o=>{o.className='';delete o.dataset.sure;o.textContent='Entfernen'});b.dataset.sure=1;b.className='sure';b.textContent=x.t?'Entfernen, Text behalten':'Für immer entfernen?';return}
+ if(x.t){happyAcc.fileDel(x);J.upd(x,{kind:'line',media:null});J.drop(x)}else J.remove(x);
+ li.classList.add('off');setTimeout(()=>li.remove(),320);const r=R();if(r)meter(s,r)}
+addEventListener('happy:room',()=>{line();const s=$('egtRm');if(s&&s.classList.contains('on')){s.querySelector('.egt-l').children.length?meter(s,R()):paint(s)}});
+/* Escape closes this sheet, not the jar under it */
+addEventListener('keydown',e=>{const s=$('egtRm');if(e.key==='Escape'&&s&&s.classList.contains('on')&&!document.querySelector('#fruAsk.on')){e.stopImmediatePropagation();e.preventDefault();happyFromUs.ui.close(s)}},true);
+addEventListener('happy:gone',()=>line());line();
+})();
+</script>
+<!-- EGT END -->
 <!-- FUT START: Notes to future you (saved on this device; open on a date or on a low day). No sign-in, no circle needed. Source: happy-web/extras/future/fut.html -->
 <style id="futCss">
 .fut{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 4px;padding:16px 18px;border:0;border-radius:22px;cursor:pointer;text-align:left;
@@ -15116,14 +15208,18 @@ const unrow=(r,o)=>{const x=Object.assign({},o,{id:r.id,t:r.body,kind:r.kind,at:
 const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','audio/mp4':'m4a','audio/mpeg':'mp3','audio/webm':'webm','audio/ogg':'ogg','video/mp4':'mp4','video/quicktime':'mov','video/webm':'webm'};
 const patch=(id,o)=>{const J=jar(),x=J.find(y=>y.id===id);if(x){Object.assign(x,o);LS.set('happy.jar',J)}return x};
 let full=0,warned=0;
-async function jarSync(sb,uid,first){
- for(const g of list(GONE)){if(g.media){const f=await sb.storage.from('jar').remove([g.media]);if(f.error)throw f.error}const r=await sb.from('jar_notes').delete().eq('id',g.id);if(r.error)throw r.error;LS.set(GONE,list(GONE).filter(y=>y.id!==g.id))}
- const want=first?jar().map(x=>x.id):list(UP);
+/*EGT*//* 60 MB of photos, voices and films in one account. room.u = used, room.f = the size of every file. Asked on the first visit of the day here and after every change */
+const MAX=62914560;let room=null;async function weigh(sb,uid){const f={};let u=0;for(let i=0;;i+=1000){const r=await sb.storage.from('jar').list(uid,{limit:1000,offset:i});if(r.error)throw r.error;for(const x of r.data||[]){const n=+(x.metadata&&x.metadata.size)||0;f[uid+'/'+x.name]=n;u+=n}if((r.data||[]).length<1000)break}room={u,f};dispatchEvent(new Event('happy:room'))}
+async function jarSync(sb,uid){
+ let moved=!room;for(const g of list(GONE)){if(g.media){const f=await sb.storage.from('jar').remove([g.media]);if(f.error)throw f.error;moved=true}/* keep: only the film goes, the words stay */if(!g.keep){const r=await sb.from('jar_notes').delete().eq('id',g.id);if(r.error)throw r.error}LS.set(GONE,list(GONE).filter(y=>y.id!==g.id||!!y.keep!==!!g.keep))}
+ if(moved)await weigh(sb,uid);moved=false;
+ /* there is room again: what waited on this phone goes up by itself */if(room.u<MAX){const w=jar().filter(x=>x.nofit).map(x=>x.id);if(w.length){const J=jar();J.forEach(x=>delete x.nofit);LS.set('happy.jar',J);LS.set(UP,[...new Set([...list(UP),...w])])}}
+ const want=list(UP);
  for(const id of want){let x=jar().find(y=>y.id===id);if(x){
   if(x.kind!=='line'&&KD.includes(x.kind)&&!x.media&&!x.nofit){const b=await happyJar.store.get(id).catch(()=>null);
    if(b){const p=uid+'/'+id+'.'+(EXT[b.type]||'bin'),u=await sb.storage.from('jar').upload(p,b,{contentType:b.type,upsert:false});
     const dup=u.error&&/exists|duplicate/i.test(u.error.message||''),no=u.error&&!dup&&(/row-level|policy|too large|exceeded/i.test(u.error.message||'')||+u.error.statusCode===413);
-    if(no){patch(id,{nofit:1});full=1}else if(u.error&&!dup)throw u.error;else patch(id,{media:p})}}
+    if(no){patch(id,{nofit:1});full=1}else if(u.error&&!dup)throw u.error;else patch(id,{media:p});moved=true}}
   x=jar().find(y=>y.id===id);if(x){const r=await sb.from('jar_notes').upsert(row(x),{onConflict:'user_id,id'});if(r.error)throw r.error}}
   LS.set(UP,list(UP).filter(y=>y!==id))}
  let rows=[];for(let i=0;;i+=1000){const r=await sb.from('jar_notes').select('id,body,kind,media_path,src,by_name,book,from_name,origin,happened_at,close,tuck_at,created_at').order('created_at').order('id').range(i,i+999);if(r.error)throw r.error;rows=rows.concat(r.data);if(r.data.length<1000)break}
@@ -15131,7 +15227,7 @@ async function jarSync(sb,uid,first){
  const now=jar(),wait=list(UP),gone=list(GONE).map(g=>g.id),by={};now.forEach(x=>by[x.id]=x);
  const out=rows.filter(r=>!gone.includes(r.id)&&!wait.includes(r.id)).map(r=>unrow(r,by[r.id])).concat(now.filter(x=>wait.includes(x.id)));
  now.forEach(x=>{if(!out.some(y=>y.id===x.id))happyJar.store.del(x.id).catch(()=>{})});
- out.sort((a,b)=>(a.at||0)-(b.at||0));LS.set('happy.jar',out);happyJar.reload()}
+ out.sort((a,b)=>(a.at||0)-(b.at||0));LS.set('happy.jar',out);happyJar.reload();if(moved)await weigh(sb,uid)/*EGT*/}
 
 /* ---------- Ember, your name, notes to future you <-> account ---------- */
 const num=v=>Math.max(0,Math.min(1e6,Math.round(+v||0)));
@@ -15168,23 +15264,33 @@ const joinMore=(r,l,b)=>{r=obj(r);b=obj(b);return{seen:seenMix(r.seen,l.seen),po
 function putMore(m){LS.set('happy.feed.seen',m.seen?seenMix(m.seen,LS.get('happy.feed.seen',{})):{});LS.set('happy.feed.sync',m.seen||{});LS.set('happy.rd.pos',m.pos);LS.set('happy.rd.marks',m.marks);LS.set('happy.always',m.fav);if(m.habit)LS.set('happy.habit.v1',m.habit);else LS.del('happy.habit.v1');const S=m.step||stp(),Q=fd(obj(m.feed));LS.set('ff-steps',Q.s);LS.set('ff-done',Q.d);LS.set('ff-start',Q.b);LS.set('ff-weeks',Q.w);LS.set('ff-seen',Q.v);if(Q.a.length)LS.set('ff-apps',Q.a);LS.set('happy.lifts',Q.l);LS.set('os-n',S.n);LS.set('os-days',S.d);LS.set('os-rd',S.rd);LS.set('os-r',S.r);dispatchEvent(new CustomEvent('happy:step'));
  if(window.happyHabits&&happyHabits.reload)happyHabits.reload();dispatchEvent(new CustomEvent('happy:always'));dispatchEvent(new CustomEvent('happy:reader',{detail:{}}))}
 /*LRN: its own key next to more, so an older page can't drop it*/const lrn=()=>window.happyLearn?happyLearn.all():{};
-const mineNow=()=>({learn:lrn(),more:more(),ember:clean(window.happyEmber?happyEmber.state():{}),name:String(LS.get(NAME,'')||'').slice(0,24),future:fitNotes(list('happy.future'))/*KSF*/});
+const mineNow=()=>({learn:lrn(),more:more(),ember:clean(window.happyEmber?happyEmber.state():{}),name:String(LS.get(NAME,'')||'').slice(0,24)});/*EGT: the letters have their own rows*/
 /* two Embers become one: what grew on each side since the last visit is added up */
 function join(rem,loc,base){const r=clean(rem),b=base?clean(base):null,t={};for(const k of new Set([...Object.keys(r.taste),...Object.keys(loc.taste)]))t[k]=Math.max(0,Math.min(99,(r.taste[k]||0)+(loc.taste[k]||0)-(b?b.taste[k]||0:0)));
  return{/*LOK*/look:r.look===undefined?loc.look:!b||b.look===undefined?loc.look??r.look:loc.look!==b.look?loc.look:r.look,fed:Math.max(0,r.fed+loc.fed-(b?b.fed:0)),en:!b?Math.max(r.en,loc.en):loc.en!==b.en?loc.en:r.en,taste:t,bday:!b?loc.bday||r.bday:JSON.stringify(loc.bday)!==JSON.stringify(b.bday)?loc.bday:r.bday,ate:[...new Set([...r.ate,...loc.ate])].slice(-300),play:joinP(r.play,loc.play,b&&b.play),days:cleanD([...new Map([...loc.days,...r.days]).entries()].sort((x,y)=>x[0]<y[0]?-1:1)),/*CAB*/cab:joinC(r.cab,loc.cab,b&&b.cab)}}
 /*PLY*/function joinP(r,l,b){const n={};for(const k of new Set([...Object.keys(r.n),...Object.keys(l.n)]))n[k]=Math.max(0,(r.n[k]||0)+(l.n[k]||0)-(b?b.n[k]||0:0));const J=JSON.stringify,mine=!b||J(l.dance)!==J(b.dance);return cleanP({n,last:l.last||r.last,dance:mine?l.dance||r.dance:r.dance||l.dance,fl:l.fl||r.fl,gr:Math.max(l.gr,r.gr),hi:Math.max(l.hi,r.hi)})}
-function joinNotes(a,b){const m={};for(const n of [...(Array.isArray(a)?a:[]),...b]){if(!n||typeof n.t!=='string'||!n.id)continue;const o=m[n.id];m[n.id]=o?Object.assign({},o,n,{done:!!(o.done||n.done)}):n}return fitNotes(Object.values(m).sort((x,y)=>(x.at||0)-(y.at||0)))}
-/*KSF*//* room for 200 letters, or 240,000 bytes. When it is full, the oldest letters that you have read go first, never one that still waits */
-function fitNotes(a){const size=l=>new Blob([JSON.stringify(l)]).size;if(a.length<=200&&JSON.stringify(a).length<8e4)return a;a=a.slice();while(a.length>200||size(a)>24e4){let i=a.findIndex(x=>x.gone);if(i<0)i=a.findIndex(x=>x.done);if(i<0)break;a.splice(i,1)}return a}
+/*EGT*//* letters to yourself: one row each in the account, as many as you like. LBASE keeps a short mark of every letter as it was after the last visit, so the phone where something changed wins, and an opened letter stays opened.
+   old: letters that still lie in the account's one packet (written by an older page) */
+const LBASE='happy.future.base',okL=n=>n&&n.id&&typeof n.t==='string',mark=n=>{let h=5381;for(const c of JSON.stringify([n.t,n.open,n.date||'',!!n.done,!!n.gone]))h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+const lrow=(n,u)=>({user_id:u,id:String(n.id).slice(0,60),body:n.gone?'':String(n.t).slice(0,4000),opens:n.open==='date'?'date':'low',open_on:n.open==='date'&&/^\d{4}-\d\d-\d\d$/.test(n.date||'')?n.date:null,written_at:new Date(n.at||Date.now()).toISOString(),opened_at:n.openedAt?new Date(n.openedAt).toISOString():null,done:!!n.done,gone:!!n.gone});
+const unlrow=r=>Object.assign({id:r.id,t:r.body,at:Date.parse(r.written_at),open:r.opens,date:r.open_on||'',done:r.done},r.opened_at?{openedAt:Date.parse(r.opened_at)}:{},r.gone?{gone:1}:{});
+function joinLetters(rows,loc,b){const m={};for(const n of rows)if(okL(n))m[n.id]=n;for(const n of loc){if(!okL(n))continue;const o=m[n.id];m[n.id]=!o?n:b[n.id]===mark(n)?o:Object.assign({},o,n,{done:!!(o.done||n.done)})}return Object.values(m).sort((x,y)=>(x.at||0)-(y.at||0))}
+async function letterSync(sb,uid,old){let rows=[];for(let i=0;;i+=1000){const r=await sb.from('letters').select('id,body,opens,open_on,written_at,opened_at,done,gone').eq('user_id',uid).order('id').range(i,i+999);if(r.error)throw r.error;rows=rows.concat(r.data.map(unlrow));if(r.data.length<1000)break}
+ const B=obj(LS.get(LBASE,null)),b=B.uid===uid?obj(B.h):{},was=Object.fromEntries(rows.map(n=>[n.id,mark(n)])),R=Object.fromEntries(rows.map(n=>[n.id,n]));for(const n of arr(old))if(okL(n)){const o=R[n.id];R[n.id]=!o||n.gone?n:n.done&&!o.done?{...o,done:true,openedAt:n.openedAt}:o}
+ const next=joinLetters(Object.values(R),list('happy.future'),b);
+ const up=next.filter(n=>was[n.id]!==mark(n)).map(n=>lrow(n,uid));for(let i=0;i<up.length;i+=20){const w=await sb.from('letters').upsert(up.slice(i,i+20),{onConflict:'user_id,id'});if(w.error)throw w.error}
+ /* a letter written or opened while this was on its way stays */
+ const h=Object.fromEntries(next.map(n=>[n.id,mark(n)])),out=joinLetters(next,list('happy.future'),b);LS.set('happy.future',out);LS.set(LBASE,{uid,h});if(window.happyFuture)happyFuture.paint()}
 async function stateSync(sb,uid){
  const q=await sb.from('user_state').select('data').eq('user_id',uid).maybeSingle();if(q.error)throw q.error;
+ /*EGT*/let lbad=null;try{await letterSync(sb,uid,q.data&&q.data.data&&q.data.data.future)}catch(e){lbad=e}
  const rem=q.data&&q.data.data||{},loc=mineNow(),B=LS.get(BASE,null),base=B&&B.uid===uid?B:null;
- const next=Object.assign({},rem,{ember:join(rem.ember,loc.ember,base&&base.ember),name:base?(loc.name!==base.name?loc.name:String(rem.name||'')):loc.name||String(rem.name||''),future:joinNotes(rem.future,loc.future),more:joinMore(rem.more,loc.more,base&&base.more)});if(window.happyLearn)next.learn=happyLearn.join(rem.learn,loc.learn,base&&base.learn);/*LRN*//*LAN*/if(window.happyLang){const l=happyLang.join(rem.lang,base&&base.lang);if(l)next.lang=l}
+ const next=Object.assign({},rem,{ember:join(rem.ember,loc.ember,base&&base.ember),name:base?(loc.name!==base.name?loc.name:String(rem.name||'')):loc.name||String(rem.name||''),future:lbad?rem.future||[]:[]/*EGT: the packet lets them go only after every letter has its row*/,more:joinMore(rem.more,loc.more,base&&base.more)});if(window.happyLearn)next.learn=happyLearn.join(rem.learn,loc.learn,base&&base.learn);/*LRN*//*LAN*/if(window.happyLang){const l=happyLang.join(rem.lang,base&&base.lang);if(l)next.lang=l}
  if(JSON.stringify(next)!==JSON.stringify(rem)){const w=await sb.from('user_state').upsert({user_id:uid,data:next,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(w.error)throw w.error}
  /* things you did while this was on its way are kept: they count again next time */
  const later=mineNow(),e=join(next.ember,later.ember,loc.ember);
- LS.set(BASE,{uid,ember:next.ember,name:next.name,more:next.more,learn:next.learn,/*LAN*/lang:next.lang});if(window.happyLang)happyLang.got(next.lang);if(window.happyLearn){const w=happyLearn.join(next.learn,later.learn,loc.learn);if(JSON.stringify(w)!==JSON.stringify(later.learn))happyLearn.put(w)}/*LRN*/{const w=joinMore(next.more,later.more,loc.more);if(JSON.stringify(w)!==JSON.stringify(later.more))putMore(w)}LS.set(NAME,later.name!==loc.name?later.name:next.name);LS.set('happy.future',joinNotes(next.future,later.future));
- if(window.happyEmber&&JSON.stringify(e)!==JSON.stringify(later.ember))happyEmber.setState(e);if(window.happyFuture)happyFuture.paint();hello()}
+ LS.set(BASE,{uid,ember:next.ember,name:next.name,more:next.more,learn:next.learn,/*LAN*/lang:next.lang});if(window.happyLang)happyLang.got(next.lang);if(window.happyLearn){const w=happyLearn.join(next.learn,later.learn,loc.learn);if(JSON.stringify(w)!==JSON.stringify(later.learn))happyLearn.put(w)}/*LRN*/{const w=joinMore(next.more,later.more,loc.more);if(JSON.stringify(w)!==JSON.stringify(later.more))putMore(w)}LS.set(NAME,later.name!==loc.name?later.name:next.name);
+ if(window.happyEmber&&JSON.stringify(e)!==JSON.stringify(later.ember))happyEmber.setState(e);if(window.happyFuture)happyFuture.paint();hello();if(lbad)throw lbad/*EGT*/}
 
 /* one sync at a time; another one follows if something changed meanwhile */
 let run=null,again=false,firstDue=false,timer=0,failed=false,syncs='';/*WAI*/
@@ -15192,7 +15298,7 @@ function sync(first){firstDue=firstDue||!!first;if(run){again=true;return run}
  run=(async()=>{try{do{again=false;const sb=await cli(),s=await sb.auth.getSession(),u=s.data.session&&s.data.session.user;if(!u)return false;syncs=u.id;
    /* whatever door was used to sign in: things left here by someone else never go into this account, and a first visit never drops what is on this device */
    const B0=LS.get(BASE,null);if(B0&&B0.uid&&B0.uid!==u.id)await api.left();const f=firstDue||!LS.get(BASE,null);
-   if(window.happyJar)await jarSync(sb,u.id,f);if(f)firstDue=false;await stateSync(sb,u.id)}while(again);failed=false;if(full){full=0;tell('In deinem Glas ist kein Platz mehr für Fotos und Stimmen. Worte passen noch.')}return true}catch(e){failed=true;return false}finally{run=null;syncs=''}})();return run}
+   /*EGT*/let bad=null;if(window.happyJar){/* a first visit: what is here is written down as waiting, so nothing gets lost when this stops halfway */if(f)LS.set(UP,[...new Set([...list(UP),...jar().map(x=>x.id)])]);firstDue=false;try{await jarSync(sb,u.id)}catch(e){bad=e}}else firstDue=false;await stateSync(sb,u.id);if(bad)throw bad}while(again);failed=false;if(full){full=0;tell(`Dein Glas ist voll. Neue Fotos bleiben nur auf diesem ${DEV}.`)}return true}catch(e){failed=true;return false}finally{run=null;syncs=''}})();return run}
 const soon=(ms=1500)=>{if(!isOn())return;clearTimeout(timer);timer=setTimeout(()=>sync(),ms)};
 const tell=m=>window.happyEmber&&happyEmber.toast(m);
 const dirty=()=>{const B=LS.get(BASE,null);if(!B)return true;const n=mineNow();return JSON.stringify([n.ember,n.name])!==JSON.stringify([clean(B.ember),B.name])||JSON.stringify(n.more)!==JSON.stringify(B.more)||JSON.stringify(n.learn)!==JSON.stringify(B.learn||{})/*LRN*/||failed||!!list(UP).length||!!list(GONE).length};
@@ -15285,16 +15391,20 @@ async function welcome(S,neu){const my=++turn;drop();drop=()=>{};const open=S.cl
  S.scrollTop=0;if(!early)happyEmber.cheer();const nf=S.querySelector('.acc-nf'),ok=()=>{const v=nf&&nf.nick.value.trim().slice(0,24);if(v){LS.set(NAME,v);hello();soon()}happyEmber.closeSheet();if(v)tell('Hallo, '+(v)+'!')};if(nf){drop=lift(S);nf.onsubmit=e=>{e.preventDefault();ok()}}S.querySelector('[data-x=ok]').onclick=ok;S.querySelector('[data-x=ok]').focus({preventScroll:true});
  const b=S.querySelector('[data-x=face]');if(b)b.onclick=()=>{/*WAI*/const free=happyBusy(b);/*BUG4*/window.happyLeave.face(A.addPasskey()).then(()=>{b.remove();S.querySelector('.acc-m').textContent='Alles klar. Ich erkenne dich.';happyEmber.cheer()}).catch(()=>{free();S.querySelector('.acc-m').textContent='Das ging hier nicht. Ein Code per E-Mail geht immer.'})}}
 /* signed in: your name, sign out */
-function me(S){turn++;S.classList.add('acc-big');S.innerHTML=`<h2>Du und ich</h2><p class="acc-s">Angemeldet als ${esc(A.mail()||'du')}</p><form class="acc-f" novalidate><label>Wie ich dich nenne<input type="text" name="nick" autocomplete="given-name" maxlength="24" value="${esc(nm())}"></label><button class="acc-go" type="submit">Speichern</button></form><p class="acc-m" role="alert" style="margin-top:10px"></p><div class="acc-lk"><button type="button" data-x="pw">Passwort</button><button type="button" data-x="out">Abmelden</button></div><div class="acc-lk acc-del"><button type="button" data-x="del">Mein Konto löschen</button></div>`;S.scrollTop=0;
- S.querySelector('form').onsubmit=e=>{e.preventDefault();LS.set(NAME,e.target.nick.value.trim().slice(0,24));hello();sync();happyEmber.closeSheet();tell(nm()?'Hallo, '+(nm())+'!':'Gespeichert.')};
+function me(S){turn++;S.classList.add('acc-big');S.innerHTML=`<h2>Du und ich</h2><p class="acc-s">Angemeldet als ${esc(A.mail()||'du')}</p><form class="acc-f" novalidate><label>Wie ich dich nenne<input type="text" name="nick" autocomplete="given-name" maxlength="24" value="${esc(nm()/*EGT*/||window.happyFromUs&&happyFromUs.myName||'')}"></label>${window.happyFromUs&&happyFromUs.member?'<p class="egt-nm">Deine Leute sehen diesen Namen auch.</p>':''}<button class="acc-go" type="submit">Speichern</button></form><p class="acc-m" role="alert" style="margin-top:10px"></p><div class="acc-lk"><button type="button" data-x="pw">Passwort</button><button type="button" data-x="out">Abmelden</button></div><div class="acc-lk acc-del"><button type="button" data-x="del">Mein Konto löschen</button></div>`;S.scrollTop=0;
+ S.querySelector('form').onsubmit=e=>{e.preventDefault();LS.set(NAME,e.target.nick.value.trim().slice(0,24));/*EGT*/if(window.happyFromUs&&happyFromUs.rename)happyFromUs.rename(nm());hello();sync();happyEmber.closeSheet();tell(nm()?'Hallo, '+(nm())+'!':'Gespeichert.')};
  S.querySelector('[data-x=pw]').onclick=()=>{/*MOT*/const o=()=>K.open();window.happyMove&&happyMove.ember?happyMove.ember(o):(happyEmber.closeSheet(),setTimeout(o,380))};
  S.querySelector('[data-x=del]').onclick=()=>wipe(S);
- const o=S.querySelector('[data-x=out]');o.onclick=()=>{/*WAI*/const free=happyBusy(o,'Wird abgemeldet…');A.out().then(()=>{happyEmber.closeSheet();tell('Bis bald. Deine Sachen sind sicher.')}).catch(e=>{free();S.querySelector('.acc-m').textContent=A.err(e)})}}
+ const o=S.querySelector('[data-x=out]');o.onclick=()=>{/*WAI*/const free=happyBusy(o,'Wird abgemeldet…');A.out().then(()=>{happyEmber.closeSheet();tell('Bis bald. Deine Sachen sind sicher.')}).catch(e=>{free();/*EGT*/if(e&&e.code==='acc_nofit'){stay(S);return}S.querySelector('.acc-m').textContent=A.err(e)})}}
+/*EGT*//* what is only on this phone goes with the sign-out: say what, and offer to make room */
+function stay(S){if(!S||!S.isConnected||S.nodeType!==1){happyEmber.openSheet(stay);return}turn++;S.classList.add('acc-big');const L=jar().filter(x=>x.nofit),n=L.length,ph=L.every(x=>x.kind==='photo'),h=n===1?ph?'Ein Foto ginge verloren':'Eine Erinnerung ginge verloren':ph?`${n} Fotos gingen verloren`:`${n} Erinnerungen gingen verloren`;S.innerHTML=`<h2>${h}</h2><p class="acc-s">${n===1?`Dein Glas ist voll, darum gibt es das nur auf diesem ${DEV}. Mach Platz, dann kommt es in dein Konto.`:`Dein Glas ist voll, darum gibt es sie nur auf diesem ${DEV}. Mach Platz, dann kommen sie in dein Konto.`}</p><button type="button" class="acc-go" data-x="room">Platz machen</button><button type="button" class="acc-go2" data-x="yes">${n===1?'Trotzdem abmelden':'Trotzdem abmelden'}</button><p class="acc-m" role="alert" style="margin-top:12px"></p>`;S.scrollTop=0;
+ S.querySelector('[data-x=room]').onclick=()=>{happyEmber.closeSheet();setTimeout(()=>happyJar.makeRoom(),420)};
+ const y=S.querySelector('[data-x=yes]');y.onclick=()=>{const free=happyBusy(y,'Wird abgemeldet…');warned=Date.now();A.out().then(()=>{happyEmber.closeSheet();tell('Bis bald. Deine Sachen sind sicher.')}).catch(e=>{free();S.querySelector('.acc-m').textContent=A.err(e)})}}
 
 /* your name: no account needed */
 function who(S){turn++;S.classList.add('acc-big');drop();drop=lift(S);S.innerHTML=`<h2>Wie soll ich<br>dich nennen?</h2><form class="acc-f" novalidate style="margin-top:18px"><label><span class="acc-sr">Dein Name</span><input type="text" name="nick" autocomplete="given-name" maxlength="24" value="${esc(nm())}"></label><button class="acc-go" type="submit">Speichern</button></form><div class="acc-lk"><button type="button" data-x="no">Jetzt nicht</button></div>`;S.scrollTop=0;
  S.querySelector('[data-x=no]').onclick=()=>happyEmber.closeSheet();
- S.querySelector('form').onsubmit=e=>{e.preventDefault();LS.set(NAME,e.target.nick.value.trim().slice(0,24));hello();soon();happyEmber.closeSheet();happyEmber.cheer();tell(nm()?'Hallo, '+(nm())+'!':'Okay.')}}
+ S.querySelector('form').onsubmit=e=>{e.preventDefault();LS.set(NAME,e.target.nick.value.trim().slice(0,24));/*EGT*/if(isOn()&&window.happyFromUs&&happyFromUs.rename)happyFromUs.rename(nm());hello();soon();happyEmber.closeSheet();happyEmber.cheer();tell(nm()?'Hallo, '+(nm())+'!':'Okay.')}}
 /* delete the account and everything in it, one clear question first */
 function wipe(S){S.innerHTML=`<h2>Alles löschen?</h2><p class="acc-s">Dein Glas, deine gemerkten Karten, deine Nachrichten an deine Leute und was ich über dich weiß, verschwinden aus deinem Konto und von diesem ${DEV}. Das lässt sich nicht rückgängig machen.</p><button type="button" class="acc-go" data-x="keep">Nein, behalten</button><button type="button" class="acc-go2" data-x="yes">Ja, mein Konto löschen</button><p class="acc-m" role="alert" style="margin-top:12px"></p>`;S.scrollTop=0;
  S.querySelector('[data-x=keep]').onclick=()=>me(S);const y=S.querySelector('[data-x=yes]');y.onclick=()=>{/*WAI*/const free=happyBusy(y);clearTimeout(timer);A.wipe().then(()=>{happyEmber.closeSheet();tell('Gelöscht. Du kannst jederzeit neu anfangen.')}).catch(()=>{/*WAI*/free();S.querySelector('.acc-m').textContent='Das hat nicht geklappt. Dein Konto ist noch da. Versuch es noch einmal, wenn du online bist.'})}}
@@ -15323,11 +15433,14 @@ const api=window.happyAcc={get on(){return isOn()},
  rows:()=>isOn()?`<button type="button" data-d="me" data-s="Dein Name, abmelden">Du und ich</button>`:`<button type="button" data-d="who" data-s="Damit ich dich begrüßen kann">Dein Name</button><button type="button" data-d="me" data-s="Anmelden, auf jedem Handy oder Browser">Merk dir mich</button>`,
  form,me,who,wipe,sync,soon,m3,mergeHabit,toJar,friend,join,
  jar(id){LS.set(UP,[...new Set([...list(UP),id])]);soon()},
- jarDel(x){LS.set(UP,list(UP).filter(y=>y!==x.id));if(!isOn()&&!LS.get(BASE,null))return;LS.set(GONE,[...list(GONE),{id:x.id,media:x.media||''}]);soon()},
+ jarDel(x){LS.set(UP,list(UP).filter(y=>y!==x.id));if(!isOn()&&!LS.get(BASE,null))return;LS.set(GONE,[...list(GONE),{id:x.id,media:x.media||''}]);/*EGT*/if(room&&x.media){room.u-=room.f[x.media]||0;delete room.f[x.media]}soon()},
+ /*EGT*/get room(){return room&&isOn()?{used:room.u,max:MAX,size:p=>room.f[p]||0}:null},
+ /* only the photo, voice or film goes, the words stay */fileDel(x){const m=x.media;if(!m)return;LS.set(GONE,[...list(GONE),{id:x.id,media:m,keep:1}]);LS.set(UP,[...new Set([...list(UP),x.id])]);if(room){room.u-=room.f[m]||0;delete room.f[m]}soon(300)},
+ left3:()=>stay(),
  async file(p){const sb=await cli(),r=await sb.storage.from('jar').download(p);if(r.error)throw r.error;return r.data},
  /* before sign-out everything must be in the account; nothing is cleared until it is */
- async leave(){const ok=await sync();if(!ok||list(UP).length||list(GONE).length)throw{code:'acc_pending'};if(jar().some(x=>x.nofit)&&Date.now()-warned>60000){warned=Date.now();throw{code:'acc_nofit'}}},
- async left(){clearTimeout(timer);for(const k of['happy.jar',UP,GONE,BASE,NAME,'happy.future','happy.jar.last','happy.jar.back','happy.rd.pos','happy.rd.marks','happy.always','happy.learn','os-last'/*LRN*/])LS.del(k);dispatchEvent(new Event('happy:learn'));putMore({pos:{},marks:{},fav:[],habit:null});await happyJar.forget();if(window.happyEmber)happyEmber.setState({fed:0,en:0,taste:{},bday:null,ate:[]});if(window.happyFuture)happyFuture.paint();paint()}};
+ async leave(){const ok=await sync();if(!ok||list(UP).length||list(GONE).length)throw{code:'acc_pending'};if(jar().some(x=>x.nofit)&&Date.now()-warned>60000)throw{code:'acc_nofit'}/*EGT*/},
+ async left(){clearTimeout(timer);room=null/*EGT*/;for(const k of['happy.jar',UP,GONE,BASE,LBASE,NAME,'happy.future','happy.jar.last','happy.jar.back','happy.rd.pos','happy.rd.marks','happy.always','happy.learn','os-last'/*LRN*/])LS.del(k);dispatchEvent(new Event('happy:learn'));putMore({pos:{},marks:{},fav:[],habit:null});await happyJar.forget();if(window.happyEmber)happyEmber.setState({fed:0,en:0,taste:{},bday:null,ate:[]});if(window.happyFuture)happyFuture.paint();paint()}};
 addEventListener('happy:in',()=>{LS.del(CODE);LS.set('happy.acc.met',1);paint();if(!run||!syncs)sync(true)});api.landed=()=>{LS.set('happy.acc.met',1);paint();return A.land().then(()=>sync(true)).catch(()=>{})};
 addEventListener('happy:gone',paint);
 /*BUG4*/window.happyLeave.room('code',()=>{const S=$('embSh');return S&&S.classList.contains('emb-on')&&S.querySelector('.acc-code')&&sent()?1:0},()=>{if(sent()&&!isOn())api.open()});
