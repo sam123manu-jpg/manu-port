@@ -810,12 +810,6 @@ html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
 #fv-say>*{transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1)}#fv-say.off>*{opacity:0;transform:translateY(10px)}
 #fvs #fv-skip{inset:auto;left:50%;bottom:calc(clamp(14px,3.4vh,34px) + env(safe-area-inset-bottom,0px)*.5);transform:translateX(-50%);z-index:9;padding:0 24px;height:48px;border-radius:24px;background:rgba(6,20,40,.5);font-weight:650;white-space:nowrap;transition:opacity .3s}
 /*EGT*/#fvs #fv-lb{position:absolute;z-index:9;inset:auto;top:calc(12px + env(safe-area-inset-top,0px));left:14px;height:48px;min-width:48px;padding:0 16px 0 7px;border-radius:24px;display:flex;align-items:center;gap:7px;direction:ltr;background:rgba(8,22,52,.62);color:#FFF6E6;font:680 16px/1 'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:0;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:fv-lb .5s .2s both}#fvs #fv-lb[hidden]{display:none}#fv-lb i{width:36px;height:44px;margin:0 -2px 0 0;background:url(img/welcome/lantern.webp) center/contain no-repeat;transition:transform .5s}#fv-lb svg{width:24px;height:24px}#fvs #fv-lb:active{transform:scale(.96)}#fv-lb.go i{animation:lan-sw .7s ease-in-out infinite alternate}@keyframes fv-lb{from{opacity:0;transform:translateY(-10px)}}
-#fvs .fv-lt{position:absolute;width:84px;height:84px;margin:-42px;border-radius:50%;z-index:3;padding:0;transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
-.fv-lt i{position:absolute;inset:0;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 3px rgba(255,236,196,.85),0 0 34px 12px rgba(255,201,110,.55),inset 0 0 18px rgba(255,220,150,.6);animation:fv-fl 5s ease-in-out infinite alternate}
-.fv-lt:nth-child(2) i{animation-duration:6.2s;animation-delay:-2s}.fv-lt:nth-child(3) i{animation-duration:5.6s;animation-delay:-4s}
-@keyframes fv-fl{from{transform:translate(-5px,6px)}to{transform:translate(6px,-8px)}}
-#fv-lights{z-index:3;pointer-events:none}#fv-lights button:not(.fv-got){pointer-events:auto}/*WAY*/
-#fv-lights.fv-hide .fv-lt:not(.fv-got){opacity:0;transform:scale(.3);pointer-events:none}.fv-lt.fv-got{pointer-events:none;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .4s}.fv-lt.fv-got i{animation-duration:3.6s;box-shadow:0 0 0 5px rgba(255,236,196,.9),0 0 40px 16px rgba(255,201,110,.6)}#fv-lights.fv-off .fv-lt{opacity:0}
 #fv-taste{z-index:6;pointer-events:none;opacity:0;transition:opacity .4s;visibility:hidden}#fv-taste.on{opacity:1;pointer-events:auto;visibility:visible}
 .fv-mid{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
 .fv-print{top:clamp(150px,24vh,250px);width:min(62vw,290px,33vh);background:#FFFDF8;padding:10px 10px 14px;border-radius:4px;color:#1B1712;box-shadow:0 30px 50px -18px rgba(0,10,30,.75);animation:fv-dev 1s cubic-bezier(.22,1,.36,1) both}
@@ -823,21 +817,66 @@ html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
 .fv-print span{display:block;position:relative;aspect-ratio:1/1;background:url(img/welcome/raven.jpg) center/cover;border-radius:2px;animation:fv-px 1.6s .25s both}
 @keyframes fv-px{from{filter:brightness(2.2) saturate(0) contrast(.4)}to{filter:none}}
 .fv-print b{display:block;margin-top:10px;font-size:15.500px;line-height:1.2;text-align:left;letter-spacing:-.01em}
-#fvs .fv-go{background:#FFC145;color:#23150A;font-weight:750;height:52px;padding:0 26px;border-radius:26px;box-shadow:0 12px 24px -10px rgba(0,0,0,.6);display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
-.fv-go:active,.fv-door:active{transform:scale(.96)}
 #fvs #fv-hb{position:absolute;right:-22px;top:calc(min(62vw,290px,33vh) - 62px);width:62px;height:62px;border-radius:50%;background:#E6396B;box-shadow:0 10px 22px -6px rgba(120,0,40,.7);animation:fv-hb 1.5s 1.4s ease-in-out infinite}
 #fv-hb svg{width:30px;display:block;margin:auto}@keyframes fv-hb{50%{transform:scale(1.13)}}
-#fv-thr{position:absolute;left:0;width:100%}
-#fv-ans{font-size:clamp(23px,6vw,34px);line-height:1.12;font-weight:750;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance;text-shadow:0 2px 18px rgba(4,22,56,.6)}
 #fv-home{z-index:8;inset:auto 0 0;background:#FFFDF8;color:#15120E;border-radius:30px 30px 0 0;padding:24px 18px 26px;transform:translateY(105%);visibility:hidden;transition:transform .9s cubic-bezier(.22,1,.36,1);padding-bottom:max(26px,env(safe-area-inset-bottom))}
 #fv-home.on{transform:none;visibility:visible}
-.fv-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:860px;margin:0 auto}
-#fvs .fv-door{padding:0;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:.74;text-align:left;color:#fff;background-size:cover;background-position:center;transition:transform .16s}
-.fv-door b{position:absolute;left:10px;right:4px;bottom:12px;font-size:clamp(13.5px,4.2vw,17px);line-height:1.08;letter-spacing:-.02em;text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.fv-door::before{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(8,8,18,.72))}
-#fvs #fv-all{display:block;margin:10px auto 0;font-weight:550;color:#6A5F54;text-decoration:underline;text-underline-offset:4px;padding:0 16px}
-@media(min-width:800px){#fvs .fv-lt{width:112px;height:112px;margin:-56px}#fvs .fv-door{aspect-ratio:1.7}.fv-door b{font-size:21px;left:18px;bottom:16px}#fv-home{padding:26px 24px 24px}}
-@media(max-height:520px){#fv-say{top:14px}#fv-say h1{font-size:25px}#fv-say p{font-size:15px;margin-top:4px}#fvs .fv-lt{width:72px;height:72px;margin:-36px}.fv-print{top:52px;width:min(24vw,42vh)}#fvs #fv-hb{top:calc(min(24vw,42vh) - 52px);width:52px;height:52px}.fv-print b{font-size:13px;margin-top:7px}#fv-ans{font-size:20px;margin-bottom:8px}#fvs .fv-door{aspect-ratio:2.1}#fvs .fv-go{height:44px}#fv-home{padding:16px 20px 6px}#fvs #fv-all{margin-top:4px}}
+/*ONB: the first minute (24 Dec 2026, second version). Bad news lies on Ember, you throw it away and it burns, one good thing, what Happy is, the house room by room, one question */
+#fvs button{-webkit-appearance:none;appearance:none}
+#fvs .fv-go{background:#FFC145;color:#23150A;font-weight:750;height:54px;padding:0 30px;border-radius:27px;font-size:19px;box-shadow:0 14px 28px -12px rgba(0,0,0,.65);display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.fv-go:active{transform:scale(.96)}
+#fv-brand{inset:auto;left:0;right:0;top:calc(clamp(16px,3.6vh,38px) + env(safe-area-inset-top,0px)*.4);z-index:4;display:flex;justify-content:center;align-items:center;gap:9px;font-size:25px;font-weight:800;letter-spacing:-.035em;line-height:1;pointer-events:none;transition:opacity .5s;direction:ltr}
+#fv-brand i{width:30px;height:15px;border-radius:30px 30px 0 0;background:linear-gradient(#FFC145,#FF8A3C)}
+#fvs.fv-nb #fv-brand{opacity:0}
+/* the pile of bad news */
+#fv-pile{z-index:6;pointer-events:none;perspective:900px}
+#fvs .fv-pp{position:absolute;left:0;top:0;padding:0;min-height:0;pointer-events:auto;touch-action:none;cursor:grab;transform-origin:50% 50%;will-change:transform}
+#fvs .fv-pp:active{cursor:grabbing}.fv-pp canvas{display:block;width:100%;height:100%}
+.fv-pp::before{content:"";position:absolute;inset:6% 5% 4%;z-index:-1;border-radius:4px;box-shadow:0 16px 26px 0 rgba(0,8,26,.5);transition:opacity .25s}.fv-pp.hot::before{opacity:0}
+.fv-pp.nudge{animation:fv-nudge 2.6s .1s ease-in-out infinite}@keyframes fv-nudge{0%,14%,78%,100%{translate:0 0;rotate:0deg}46%{translate:44px -16px;rotate:5deg}56%{translate:44px -16px;rotate:5deg}}
+/* the finger */
+#fv-stage>#fv-fg{inset:auto;width:58px;height:58px;margin:-11px 0 0 -27px;z-index:9;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}#fv-stage>#fv-fg.on{opacity:1;visibility:visible;transition:opacity .4s}
+#fv-fg svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,8,26,.5))}#fv-fg::before{content:"";position:absolute;left:27px;top:12px;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
+#fv-fg.tap svg{animation:fv-tap 1.5s ease-in-out infinite}#fv-fg.tap::before{animation:fv-rip 1.5s ease-out infinite}@keyframes fv-tap{0%,100%{transform:translate(5px,13px)}38%,52%{transform:none}}@keyframes fv-rip{0%,40%{opacity:0;transform:scale(.2)}46%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
+#fv-fg.swipe{animation:fv-swp 2.6s ease-in-out infinite}@keyframes fv-swp{0%{transform:translate(4px,14px);opacity:0}14%{transform:none;opacity:1}46%,56%{transform:translate(64px,-22px);opacity:1}74%,100%{transform:translate(84px,-22px);opacity:0}}
+/* Skip asks */
+#fv-stage>#fv-ask{inset:auto 0 0;z-index:12;padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px));background:#FFFDF8;color:#15120E;border-radius:30px 30px 0 0;text-align:center;transform:translateY(105%);visibility:hidden;transition:transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s}#fv-stage>#fv-ask.on{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#fv-ask b{display:block;font-size:27px;font-weight:750;letter-spacing:-.03em;line-height:1.1}#fv-ask p{margin:8px auto 20px;font-size:17px;color:#4F463C;max-width:340px;text-wrap:balance}#fv-ask div{display:flex;justify-content:center;gap:10px;max-width:420px;margin:0 auto}#fv-ask div button{flex:1 1 0;padding:0 14px;justify-content:center}
+#fvs #fv-ask .fv-no{height:54px;border-radius:27px;background:#EBE4D8;color:#15120E;font-weight:700;font-size:18px}#fvs #fv-ask .fv-go{box-shadow:none;font-size:18px}
+#fv-shd{z-index:11;background:rgba(5,11,32,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}#fvs.fv-as #fv-shd{opacity:1;visibility:visible;transition:opacity .3s}
+#fv-cv2{z-index:7;pointer-events:none}
+#fv-act{inset:auto;left:0;right:0;bottom:calc(clamp(14px,3.4vh,34px) + env(safe-area-inset-bottom,0px)*.5 + 64px);z-index:8;display:flex;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .45s,transform .6s cubic-bezier(.22,1,.36,1)}#fv-act.on{opacity:1;visibility:visible;transform:none}#fv-act button{pointer-events:auto}
+/* the house */
+#fv-house{z-index:4;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s;background:#0E2148}#fv-house.on{opacity:1;visibility:visible;transition:opacity .7s}
+#fv-house .fh-sky{inset:0}#fvs.fv-wy :is(#fv-say,#fv-brand){z-index:6}#fvs.fv-wy #fv-cv{background:linear-gradient(rgba(10,61,131,.96) 34%,rgba(10,61,131,0) 56%)}
+#fv-hs{position:absolute;inset:0;z-index:1;overflow:hidden auto;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center}#fv-hs::-webkit-scrollbar{display:none}#fv-hs.fix{overflow:hidden}
+#fv-hs>.fh{margin:0;flex:none;will-change:auto}
+#fv-house::after{content:"";position:absolute;z-index:2;inset:0 0 auto;height:var(--hd,200px);background:linear-gradient(#0C1F4C 74%,rgba(12,31,76,0));pointer-events:none}#fv-house.side::after{display:none}
+#fvs .fhr{min-height:0;font:700 calc(var(--fs)*1px)/1.06 'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif;color:#2B1A10;letter-spacing:-.018em}
+#fvs .fh.fh-dk .fhr.fv-sn:not(.fh-lit) .fhi::after{opacity:.42}#fvs .fh.fh-dk .fhr.fv-sn:not(.fh-lit) b{opacity:.62}
+#fvs .fh .fh-em img{opacity:0;transition:opacity .6s}#fvs .fh .fh-em{background:radial-gradient(circle at 50% 60%,#9A5220,#4A2014 74%)}#fvs .fh .fh-nt{transition:opacity 1s}#fvs .fh.fh-dk.fv-dr .fh-nt{opacity:.12}#fvs .fh.fh-dk.fv-dr .fhd b{color:#FFF6E6}
+#fvs.fv-hm #fv-say{z-index:6}
+#fvs.fv-side #fv-say{left:auto;right:auto;inset-inline-start:clamp(28px,4.4vw,84px);width:var(--sw);top:50%;transform:translateY(-58%);text-align:start;padding:0}#fvs.fv-side #fv-say h1{font-size:clamp(36px,4vw,62px)}#fvs.fv-side #fv-say p{font-size:20px}
+/* two rooms come forward, side by side */
+#fv-pair{z-index:6;pointer-events:none;display:flex;justify-content:center;gap:12px;padding:0 12px;inset:auto;left:0;right:0;opacity:0;visibility:hidden;transition:opacity .4s}#fv-pair.on{opacity:1;visibility:visible}
+#fvs .fv-pc{pointer-events:auto;flex:0 1 250px;padding:0;text-align:start;color:#2B1A10;border-radius:7px;background:linear-gradient(#FFF7E8,#EBDAC2);box-shadow:0 34px 60px -22px rgba(0,0,0,.9),0 0 70px -6px rgba(255,186,88,.55),inset 0 1.5px 0 #fff;transform:translateY(46px) scale(.86);opacity:0;transition:transform .7s cubic-bezier(.2,1.2,.36,1),opacity .35s}
+#fv-pair.on .fv-pc{transform:none;opacity:1}#fv-pair.on .fv-pc+.fv-pc{transition-delay:.55s}
+.fv-pc i{display:block;margin:8px 8px 0;aspect-ratio:1/.92;border-radius:2px;background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(80,40,14,.35)}
+.fv-pc span{display:block;padding:11px 12px 14px;font:550 16px/1.25 'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:-.005em;color:#4E3826}.fv-pc b{display:block;margin-bottom:4px;font-weight:800;font-size:20px;line-height:1.08;letter-spacing:-.025em;color:#2B1A10}
+/* the question */
+.fv-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:880px;margin:0 auto}
+#fvs .fv-door{padding:0;border-radius:20px;overflow:hidden;position:relative;height:clamp(112px,21.5vh,190px);min-height:0;text-align:start;color:#fff;background-size:cover;background-position:center;transition:transform .16s}
+.fv-door span{position:absolute;inset:auto 0 0;padding:26px 6px 10px 10px;background:linear-gradient(transparent,rgba(8,8,18,.5) 34%,rgba(8,8,18,.8));font-size:clamp(14.5px,4.2vw,17px);font-weight:750;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.fv-door small{display:block;margin-top:4px;font-size:13px;font-weight:600;letter-spacing:-.005em;color:#FFE3BC}
+.fv-door:active{transform:scale(.96)}
+#fvs #fv-all{display:block;margin:8px auto 0;font-weight:600;color:#5E5348;text-decoration:underline;text-underline-offset:4px;padding:0 16px}
+#fvs #fv-nx{position:absolute;inset:auto;right:14px;bottom:calc(clamp(14px,3.4vh,34px) + env(safe-area-inset-bottom,0px)*.5);z-index:9;height:48px;padding:0 24px;border-radius:24px;background:#FFC145;color:#23150A;font-weight:750;opacity:0;pointer-events:none}#fvs #fv-nx:focus-visible,#fvs.fv-rm.fv-hm #fv-nx{opacity:1;pointer-events:auto}
+@media(min-width:800px){#fvs .fv-door{height:clamp(120px,20vh,176px)}.fv-door span{font-size:20px;padding:34px 14px 14px 16px}.fv-door small{font-size:15px}#fv-home{padding:26px 24px 20px}.fv-pc b{font-size:24px}.fv-pc span{font-size:18px;padding:13px 16px 18px}#fv-brand{font-size:30px}#fv-brand i{width:36px;height:18px}}
+@media(max-height:600px) and (max-width:799px){.fv-pc span{font-size:15px;padding:9px 10px 11px}.fv-pc b{font-size:18px}#fv-brand{font-size:21px;gap:7px}#fv-brand i{width:24px;height:12px}}
+@media(min-height:521px) and (max-width:799px){#fvs.fv-nt .fv-door{height:clamp(96px,17.6vh,170px)}#fvs.fv-nt #fv-say{top:clamp(62px,10vh,110px)}#fvs.fv-nt #fv-say p{margin-top:8px}}
+@media(max-width:340px){#fv-say h1{font-size:29px}.fv-door span{font-size:13.5px;padding-inline:9px 3px}.fv-door small{font-size:12.5px}}
+@media(max-height:600px) and (min-height:521px){.fv-print{width:29vh}#fvs #fv-hb{top:calc(29vh - 62px)}}
+@media(max-height:520px){#fv-say{top:14px}#fv-say h1{font-size:25px}#fv-say p{font-size:15px;margin-top:4px}.fv-print{top:52px;width:min(24vw,42vh)}#fvs #fv-hb{top:calc(min(24vw,42vh) - 52px);width:52px;height:52px}.fv-print b{font-size:13px;margin-top:7px}#fv-home{padding:16px 20px 6px}.fv-doors{grid-template-columns:repeat(6,minmax(0,1fr))}#fvs .fv-door{height:112px}#fvs #fv-all{margin-top:2px}#fvs .fv-go{height:46px}#fvs #fv-ask .fv-no{height:46px}#fv-brand{display:none}#fvs.fv-ld #fv-say{left:clamp(28px,4.4vw,84px);right:auto;width:38vw;top:46%;transform:translateY(-56%);text-align:start;padding:0}#fvs.fv-ld #fv-say h1{font-size:32px}#fvs.fv-ld #fv-say p{font-size:17px;margin-top:8px}#fvs.fv-ld #fv-skip{left:clamp(28px,4.4vw,84px);transform:none}#fvs.fv-side #fv-skip{left:auto;inset-inline-start:clamp(28px,4.4vw,84px);transform:none}.fv-print{top:34px;left:56%}#fv-act{left:72%;bottom:14px}}
 @media(prefers-reduced-motion:reduce){#fvs *{animation:none!important;transition-duration:.01s!important}.fv-print{transform:translateX(-50%) rotate(-3deg)}}
 </style>
 <script>
@@ -848,23 +887,16 @@ let fvPop=null;addEventListener('popstate',e=>{if(fvPop&&fvPop())e.stopImmediate
 function start(o){/*LNK*/o=o&&(o.k||o.lan)?o:{};/*LAN*/const LX=window.happyLang;/*FST: this scene moves while the page behind it is still being built*/const requestAnimationFrame=window.happyOpening&&happyOpening.raf||window.requestAnimationFrame.bind(window);
 if(document.getElementById('fvs')||!window.HTMLDialogElement)return;
 const D=document.createElement('dialog');D.id='fvs';D.tabIndex=-1;D.setAttribute('aria-label','Bienvenue sur Happy');
-D.innerHTML=`<div id="fv-stage"><div class="fv-sky" id="fv-dawn"><div class="fv-pic"></div></div><div class="fv-sky" id="fv-night"><div class="fv-pic"></div></div><div id="fv-sun"></div><div id="fv-lights"></div><div id="fv-lan"></div><canvas id="fv-cv"></canvas><div id="fv-say" aria-live="polite"><h1></h1><p></p></div><div id="fv-taste"></div><button type="button" id="fv-lb" hidden></button><button type="button" id="fv-skip">Passer, entrer directement</button><button type="button" id="fv-met">J’ai déjà une Ember</button><div id="fv-home"><div class="fv-doors"></div><button type="button" id="fv-all">Ou tout voir</button></div></div>`;
+D.innerHTML=`<div id="fv-stage"><div class="fv-sky" id="fv-dawn"><div class="fv-pic"></div></div><div class="fv-sky" id="fv-night"><div class="fv-pic"></div></div><div id="fv-sun"></div><div id="fv-lights"></div><div id="fv-house"><div class="fh-sky"><i class="fh-st"></i><i class="fh-mo"></i></div><div id="fv-hs"></div></div><div id="fv-lan"></div><canvas id="fv-cv"></canvas><div id="fv-brand"><i></i><span></span></div><div id="fv-say" aria-live="polite"><h1></h1><p></p></div><div id="fv-pair"></div><div id="fv-taste"></div><div id="fv-pile"></div><canvas id="fv-cv2" style="display:none"></canvas><div id="fv-act"></div><button type="button" id="fv-nx">Suivant</button><div id="fv-fg" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#FFFDF8" stroke="#23150A" stroke-width=".7" stroke-linejoin="round" d="M18.840 15.870l-4.540-2.260c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.500-1.500-1.500S10 6.670 10 7.500v10.740l-3.430-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.940 4.940c.27.27.65.44 1.060.44h6.790c.75 0 1.330-.55 1.440-1.280l.75-5.270c.01-.07.02-.14.02-.2 0-.62-.38-1.160-.91-1.380z"/></svg></div><div id="fv-shd"></div><div id="fv-ask" role="alertdialog" aria-labelledby="fv-askt"><b id="fv-askt">Passer la visite ?</b><p>Ça prend moins d’une minute, et tu verras où se trouve chaque chose.</p><div><button type="button" class="fv-no">Oui, passer</button><button type="button" class="fv-go">Continuer</button></div></div><button type="button" id="fv-lb" hidden></button><button type="button" id="fv-skip">Passer, entrer directement</button><button type="button" id="fv-met">J’ai déjà une Ember</button><div id="fv-home"><div class="fv-doors"></div><button type="button" id="fv-all">Ou tout voir</button></div></div>`;
 document.body.appendChild(D);/*LNK*/if(o.k){D.classList.add('fv-soft');setTimeout(()=>{D.classList.remove('fv-soft');if(!gone)R.classList.add('fvs-on')},820)}else R.classList.add('fvs-on');D.showModal();D.focus();
 const $=i=>document.getElementById('fv-'+i),LSET=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const cv=$('cv'),g=cv.getContext('2d');let W,H,seat,R0,pic;
-const PL=[
- {id:'see',img:'news',name:'Des photos sur un fil',door:'Quelque chose de joli',place:'news',line:'De belles choses à voir.'},
- {id:'simple',img:'simple',name:'Une pelote de laine',door:'Quelque chose d’expliqué',place:'simple',line:'Les choses compliquées, en mots simples.'},
- {id:'slow',img:'calm',name:'Une lanterne',door:'Un moment calme',place:'calm',line:'Un moment calme, quand c’est trop.'}];
-const AT=()=>W>800?(H<520?[[.2,.42],[.44,.4],[.68,.42]]:[[.24,.46],[.47,.36],[.74,.45]]):[[.2,.44],[.55,.36],[.8,.5]];
 /* ---- place the meadow so the stone is where Ember stands ---- */
 function size(){W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(d,0,0,d,0,0);
  const w=W>800,asp=w?1800/637:1200/1100,S=w?[.7328,.7345]:[.683,.757];let ph=Math.max(H*.76,W/asp),pw=ph*asp,l=Math.max(W-pw,Math.min(0,W*.5-S[0]*pw));
  for(const n of['night','dawn','day']){if(!$(n))continue;const p=$(n).firstChild;p.style.cssText=`left:${l}px;top:${H-ph}px;width:${pw}px;height:${ph}px;background-image:url(img/worlds/lake-${n==='day'?'dawn':n}${w?'-w':''}.webp)`}
  R0=Math.min(46,Math.max(34,H*.05));seat={x:l+S[0]*pw,y:H-ph+S[1]*ph-R0*.92};pic={l,pw,ph};
- [...D.querySelectorAll('.fv-lt')].forEach((b,i)=>{const p=AT()[i];b.style.left=p[0]*W+'px';b.style.top=p[1]*H+'px'})}
-$('lights').innerHTML=PL.map((p,i)=>`<button class="fv-lt" data-i="${i}" aria-label="${p.name}"><i style="background-image:url(img/worlds/${p.img}.webp)"></i></button>`).join('');
-D.querySelector('.fv-doors').innerHTML=PL.map(p=>`<button class="fv-door" data-p="${p.place}" style="background-image:url(img/worlds/${p.img}.webp)"><b>${p.door}</b></button>`).join('');
+ const c2=$('cv2'),x2=c2.getContext('2d');c2.width=W*d;c2.height=H*d;c2.style.width=W+'px';c2.style.height=H+'px';x2.setTransform(d,0,0,d,0,0)}
 /* ---- Ember: same drawing as on the site ---- */
 const E={x:0,y:0,s:.62,ts:.62,t:0,hop:0,vh:0,expr:'sleep',blink:1,lookX:0,lookY:.2,lean:0,flare:0,nb:2,bt:-1,tx:null,ty:0,glow:.35,tg:.35};
 const spr=(n,st)=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),q=x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);st.forEach(([o,k])=>q.addColorStop(o,k));x.fillStyle=q;x.fillRect(0,0,n,n);return c};
@@ -894,38 +926,35 @@ let sp=[];const burst=(x,y,n)=>{if(!RM)for(let i=0;i<n;i++){const a=Math.random(
 const fly=Array.from({length:22},()=>({x:Math.random(),y:.42+Math.random()*.5,p:Math.random()*9,s:5+Math.random()*8}));let nightA=1;
 /* ---- loop ---- */
 let run=true,mode='wake',drag=null,hold=0,holding=false,fromSeat=true,gen=0,last=0,hearts=[];
-function loop(now){const dt=Math.min(.05,(now-last)/1000||.016);last=now;E.t+=dt;
- if(mode==='wake'){hold=Math.max(0,Math.min(1,hold+(holding?dt/.8:0)));E.ts=.62+hold*.38;E.tg=.35+hold*.5;E.flare=hold*.4;if(hold>=1)wake()}
- else E.flare*=Math.exp(-dt*2.5);
- const tx=E.tx===null?seat.x:E.tx,ty=E.tx===null?seat.y:E.ty,k=1-Math.exp(-dt*(drag?16:5)),ox=E.x;E.x+=(tx-E.x)*k;E.y+=(ty-E.y)*k;const vx=(E.x-ox)/dt;E.lean+=((-Math.max(-1,Math.min(1,vx/500)))-E.lean)*.2;
+function loop(now){if(!run)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;E.t+=dt;
+ E.flare*=Math.exp(-dt*2.5);if(burning.length||mode==='pile')pileTick(dt);if(HS&&(mode==='house'||cam))houseTick(dt);fgTick(dt);
+ const tx=E.tx===null?seat.x:E.tx,ty=E.tx===null?seat.y:E.ty,k=1-Math.exp(-dt*(mode==='house'?9:5)),ox=E.x;E.x+=(tx-E.x)*k;E.y+=(ty-E.y)*k;const vx=(E.x-ox)/dt;E.lean+=((-Math.max(-1,Math.min(1,vx/500)))-E.lean)*.2;
  E.lookX+=((Math.abs(tx-E.x)>6?Math.sign(tx-E.x):0)-E.lookX)*.12;
  E.s+=(E.ts-E.s)*(1-Math.exp(-dt*7));E.glow+=(E.tg-E.glow)*.06;E.vh-=900*dt;E.hop=Math.max(0,E.hop+E.vh*dt);if(!E.hop)E.vh=0;
  if(E.bt<0&&E.t>E.nb){E.bt=0;E.nb=E.t+2+Math.random()*3}if(E.bt>=0){E.bt+=dt;const q=E.bt/.16;E.blink=q<.5?1-q*1.8:Math.min(1,.1+(q-.5)*1.8);if(q>=1){E.bt=-1;E.blink=1}}
  g.clearRect(0,0,W,H);
  if(nightA>.02)for(const f of fly){g.globalAlpha=nightA*(.35+.35*Math.sin(E.t*1.2+f.p));const x=(f.x+Math.sin(E.t*.13+f.p)*.03)*W,y=(f.y+Math.cos(E.t*.17+f.p)*.02)*H;g.drawImage(SPK,x-f.s,y-f.s,f.s*2,f.s*2)}
  g.globalAlpha=1;
- if(mode==='breath'){const b=R0*E.s*4.2;g.globalAlpha=.5;g.drawImage(SPK,E.x-b,E.y-R0*.4-b,b*2,b*2);g.globalAlpha=1}
  ember();
- for(let i=sp.length;i--;){const p=sp[i];p.l+=dt;const q=p.l/p.m;if(q>=1){sp.splice(i,1);continue}p.vy+=40*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=1-q;g.drawImage(SPK,p.x-p.s,p.y-p.s,p.s*2,p.s*2)}
+ const pg=$('cv2').style.display?g:g2;if(pg===g2)g2.clearRect(0,0,W,H);for(let i=sp.length;i--;){const p=sp[i];p.l+=dt;const q=p.l/p.m;if(q>=1){sp.splice(i,1);continue}p.vy+=(p.ash?26:40)*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;pg.globalAlpha=1-q;if(p.ash){pg.save();pg.translate(p.x,p.y);pg.rotate(p.a+E.t*3);pg.fillStyle='#1B1512';pg.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);pg.restore()}else pg.drawImage(SPK,p.x-p.s,p.y-p.s,p.s*2,p.s*2)}pg.globalAlpha=1;
  for(let i=hearts.length;i--;){const h=hearts[i];h.l+=dt/.85;if(h.l>=1){hearts.splice(i,1);h.done();continue}const e=h.l*h.l*(3-2*h.l),x=h.x+(E.x-h.x)*e,y=h.y+(E.y-h.y)*e-Math.sin(h.l*3.14)*110,s=30*(1-.55*e);g.globalAlpha=1;g.fillStyle='#E6396B';g.beginPath();g.moveTo(x,y+s*.45);g.bezierCurveTo(x-s*.9,y-s*.15,x-s*.45,y-s*.75,x,y-s*.28);g.bezierCurveTo(x+s*.45,y-s*.75,x+s*.9,y-s*.15,x,y+s*.45);g.fill()}
- g.globalAlpha=1;thread&&thread.draw(dt);sun&&sunTick(dt);if(run)requestAnimationFrame(loop)}
+ g.globalAlpha=1;sun&&sunTick(dt);if(run)requestAnimationFrame(loop)}
 /* ---- words ---- */
-async function say(a,b='',lg){const s=$('say'),k=++say.k;s.classList.add('off');await wait(RM?0:240);if(k!==say.k)return;/*LAN*/s.lang=lg||R.lang;s.children[0].textContent=a;s.children[1].textContent=b;s.classList.remove('off')}say.k=0;
+async function say(a,b='',lg){const s=$('say'),k=++say.k;s.classList.add('off');await wait(RM?0:240);if(k!==say.k)return;/*LAN*/s.lang=lg||R.lang;s.children[0].textContent=nm(a);s.children[1].textContent=nm(b);s.classList.remove('off')}say.k=0;
 const jump=v=>{if(!RM){E.vh=v;E.hop=1}};
 /* ---- steps ---- */
 /*EGT*/const first=localStorage.getItem('happy.fvs')!=='done';let G=0,off=null,at=-1;
 const guard=()=>{if(G||gone)return;try{history.pushState({hx:'fvs'},'',location.href);G=1}catch(e){}};
 /* do this once our entry is out of the history */
 const past=fn=>{if(!G||!history.state||history.state.hx!=='fvs'){G=0;fn();return}let d=0;const go=()=>{if(d)return;d=1;off=null;G=0;fn()};off=go;history.back();setTimeout(go,400)};
-const stepBack=()=>{if(gone)return;if(mode==='home'){leave('');return}if(mode==='away'||mode==='load'||got===3){guard();return}
- const pic=at>=0,had=mode==='hunt'||D.classList.contains('lan-on');gen++;hearts=[];drag=null;sp=[];E.tx=null;
- if(had){at=-1;$('lights').classList.add('fv-hide');D.querySelectorAll('.fv-got').forEach(b=>b.style.opacity=0);$('lan').classList.remove('away');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();lbShow();return}
- shut();if(pic){const b=D.querySelectorAll('.fv-lt')[at];b.classList.remove('fv-got');b.style.opacity=b.style.transform='';at=-1}E.expr='open';E.ts=1;hunt()};
+const stepBack=()=>{if(gone)return;if($('ask').classList.contains('on')){askOff();guard();return}if(mode==='home'){leave('');return}if(mode==='away'||mode==='load'){guard();return}const i=ORDER.indexOf(cur);
+ if(i>0){if(cur==='house'&&hb>0&&!HS.fix){guard();beat(hb-1);return}step(ORDER[i-1]);return}
+ const had=!!LX;gen++;clean();E.tx=null;cur='';if(!had||o.k){guard();step('pile');return}$('lan').classList.remove('away');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();lbShow()};
 fvPop=()=>{if(!G)return false;G=0;if(off)off();else stepBack();return true};
 /* the wrong lantern? The language of the phone waits in the corner until this first visit is over. Does Happy not speak it: back to all of them */
-const lbShow=()=>{const b=$('lb'),p=LX&&LX.phone(),on=first&&LX&&LX.chosen&&p!==LX.here&&mode!=='lan';b.hidden=!on;if(!on||b.dataset.l===p)return;b.dataset.l=p;b.lang=LX.tag(p||'en');
+const lbShow=()=>{const b=$('lb'),q=LX&&LX.phone(),p=LX&&q===LX.here?'':q,on=first&&LX&&LX.chosen&&mode!=='lan';b.hidden=!on;if(!on||b.dataset.l===p)return;b.dataset.l=p;b.lang=LX.tag(p||'en');
  b.innerHTML='<i></i>'+(p?`<span>${LX.L[p][1]}${LX.L[p][5]?' ('+LX.L[p][5]+')':''}</span>`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>');b.setAttribute('aria-label',p?LX.L[p][1]:LX.L[LX.here][2]);
- b.onclick=async()=>{if(b.disabled)return;if(!p){if(mode==='home'){$('home').classList.remove('on');got=3}gen++;hearts=[];thread=null;shut();got=0;nightA=1;past(()=>{D.querySelectorAll('.fv-lt').forEach(x=>{x.classList.remove('fv-got');x.style.opacity=x.style.transform=x.style.zIndex=x.style.transition=''});$('lights').classList.remove('fv-off');$('lights').classList.add('fv-hide');$('night').style.opacity=1;const y=$('day');y&&y.remove();sun=null;E.tx=null;E.expr='sleep';E.ts=.62;E.tg=.35;$('skip').style.opacity=$('skip').style.visibility='';lamps();lbShow()});return}
+ b.onclick=async()=>{if(b.disabled)return;if(!p){if(mode==='home')$('home').classList.remove('on');clean();gen++;cur='';past(()=>{nightA=1;$('night').style.opacity=1;const y=$('day');y&&y.remove();sun=null;E.tx=null;E.expr='sleep';E.ts=.62;E.tg=.35;$('skip').style.opacity=$('skip').style.visibility='';lamps();lbShow()});return}
   b.disabled=true;b.classList.add('go');const ok=await Promise.race([LX.load(p),wait(15e3)]);if(!ok){b.disabled=false;b.classList.remove('go');return}
   const h=mode==='home';gen++;gone=true;past(()=>LX.go(p,{first:1,k:o.k||'',h}))}};
 /*LAN*//* the lanterns: each says hello in one language. The biggest one is the language of the phone. Tap yours: it floats down, Ember wakes and answers in it */
@@ -935,80 +964,169 @@ const lanBox=()=>{const B=[...$('lan').children],n=B.length,t=$('say').getBoundi
  B.forEach((x,i)=>{const p=P[i]||P[0],q=w*p[2];x.style.cssText=`left:${p[0]*W}px;top:${t+Math.max(q/2,Math.min(h-q/2,p[1]*h))}px;--lanw:${q}px;--land:${.12+i*.1}s;--lans:${5.2+i*.6}s`})};
 /* the line under the title: "choose your language" in the other languages, one after the other */
 let lanT=0;function lanTurn(K){clearInterval(lanT);const m=gen,p=$('say').children[1];let i=0;lanT=setInterval(()=>{if(mode!=='lan'||m!==gen){clearInterval(lanT);p.classList.remove('lan-f');p.removeAttribute('aria-hidden');p.removeAttribute('lang');return}if(document.hidden)return;p.setAttribute('aria-hidden','true');p.classList.add('lan-f');setTimeout(()=>{if(mode!=='lan'||m!==gen)return;i=(i+1)%K.length;p.lang=LX.tag(K[i]);p.textContent=LX.L[K[i]][2];p.classList.remove('lan-f')},420)},2600)}
-function lamps(){mode='lan';D.classList.add('lan-on');const big=LX.phone()||LX.here,K=[big,...Object.keys(LX.L).filter(k=>k!==big)];$('lan').innerHTML=K.map(LX.lamp).join('');$('say').children[0].textContent=LX.L[LX.here][2];$('say').children[1].textContent='\u00a0';lanBox();
+function lamps(){mode='lan';cur='';D.classList.remove('fv-nb','fv-hm');$('lan').classList.remove('away');D.classList.add('lan-on');const big=LX.phone()||LX.here,K=[big,...Object.keys(LX.L).filter(k=>k!==big)];$('lan').innerHTML=K.map(LX.lamp).join('');$('say').children[0].textContent=LX.L[LX.here][2];$('say').children[1].textContent='\u00a0';lanBox();
  const T=K.filter(k=>LX.L[k][2]!==LX.L[LX.here][2]);say(LX.L[LX.here][2],o.k==='in'?'Bienvenue dans le cercle. Ember va te faire visiter.':LX.L[T[0]][2]);if(o.k!=='in')lanTurn(T);$('lan').onclick=e=>{const b=e.target.closest('.lan-l');if(b&&mode==='lan')tapLamp(b)}}
 const lanSeat=b=>{const w=b.offsetWidth,q=R0*2.7;b.classList.add('my');b.style.transform=`translate(${Math.min(W-q*.6,seat.x+R0*2.75)-parseFloat(b.style.left)}px,${seat.y-R0*.42-parseFloat(b.style.top)}px) scale(${q/w})`};
-const lanUp=b=>{b.classList.add('up');b.style.transform+=` translateY(${-H*1.5}px)`;setTimeout(()=>{/*EGT*/if(mode==='lan')return;$('lan').innerHTML='';D.classList.remove('lan-on')},2900)};
+const lanUp=b=>{b.classList.add('up');b.style.transform+=` translateY(${-H*1.5}px)`;setTimeout(()=>{/*EGT*/if(mode==='lan'||!$('lan'))return;$('lan').innerHTML='';D.classList.remove('lan-on')},2900)};
 const awake=()=>{E.expr='happy';E.ts=1;E.tg=.75;D.classList.remove('acc-met');$('skip').textContent='Passer'};
 async function tapLamp(b){const l=b.dataset.l,same=l===LX.here,m=gen;mode=same?'busy':'away';const ready=same?1:LX.load(l);if(same)LX.set(l);else $('skip').style.visibility=$('met').style.visibility='hidden';lanSeat(b);$('lan').classList.add('away');$('say').classList.add('off');await wait(RM?60:880);if(m!==gen)return;
- awake();jump(330);burst(E.x,E.y-20,26);say(LX.L[l][3],LX.L[l][4],LX.tag(l));await wait(2300);if(m!==gen)return;if(same){lanUp(b);E.expr='open';hunt();return}
+ awake();jump(330);burst(E.x,E.y-20,26);say(LX.L[l][3],LX.L[l][4],LX.tag(l));await wait(2300);if(m!==gen)return;if(same){lanUp(b);step('pile');return}
  if(await Promise.race([ready,wait(15e3)])){LX.go(l,{first:1,k:o.k||''});return}
  $('skip').style.visibility=$('met').style.visibility='';$('lan').classList.remove('away');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();await wait(900);say(LX.L[LX.here][2],'Celle-⁠là n’est pas accessible pour l’instant. Réessaie dans un moment.')}
 /* the same evening, on the page of the new language */
-async function lanCame(){const l=LX.here,m=gen;mode='busy';D.classList.add('lan-on');awake();E.s=1;E.glow=.75;const s=$('say');s.lang=LX.tag(l);s.children[0].textContent=LX.L[l][3];s.children[1].textContent=LX.L[l][4];$('lan').innerHTML=LX.lamp(l);const b=$('lan').firstChild;b.style.cssText=`left:${W/2}px;top:${H/2}px;--lanw:${Math.min(W*.43,216)}px;transition:none;animation:none`;lanSeat(b);b.offsetWidth;b.style.transition='';/*EGT*/guard();lbShow();await wait(1300);if(m!==gen)return;lanUp(b);E.expr='open';if(o.h){skip();return}hunt()}
-function wake(){mode='hunt';holding=false;/*ACC*/D.classList.remove('acc-met');E.expr='happy';E.ts=1;E.tg=.75;jump(330);burst(E.x,E.y-20,26);setTimeout(()=>{if(E.expr==='happy')E.expr='open'},1500);$('lights').classList.remove('fv-hide');$('skip').textContent='Passer';hunt()}
-let got=0,liked=false;const keepRaven=()=>{if(!liked)return;liked=false;const K=window.happyKeep,S=window.happySlugOf;if(!K||!S)return;for(const c of document.querySelectorAll('#news .r[data-i]')){const f=S(+c.dataset.i);if(f&&f.slug==='clip-raven-copies-moms-voice'){const b=c.querySelector('[data-keep]');if(b&&!K.has(f.slug))K.tap(b);return}}};const hunt=()=>{mode='hunt';/*EGT*/guard();lbShow();if(got)orbs();$('lights').classList.remove('fv-hide');say(['Trois lumières attendent.','Encore deux.','Une dernière lumière.'][got],got?'':'Touches-⁠en une. Ember ira.')};
-async function grab(i){if(mode!=='hunt')return;mode='busy';/*EGT*/at=i;guard();drag=null;const b=D.querySelectorAll('.fv-lt')[i],r=b.getBoundingClientRect();E.tx=r.left+r.width/2;E.ty=r.top+r.height/2;const m=gen;await wait(RM?50:420);if(m!==gen)return;
- burst(E.tx,E.ty,34);E.expr='happy';b.style.opacity=0;b.style.transform='scale(.3)';b.classList.add('fv-got');$('lights').classList.add('fv-hide');await wait(260);if(m!==gen)return;E.tx=null;T[PL[i].id](PL[i],m)}
-const open=h=>{$('lights').style.opacity=0;$('taste').innerHTML=h;$('taste').classList.add('on')},shut=()=>{thread=null;$('lights').style.opacity=1;$('taste').classList.remove('on')};
-async function done(p,m){shut();/*EGT*/at=-1;got++;nightA=1-got/3;$('night').style.opacity=[1,.74,.5,.5][got];orbs();if(got===3){sunrise();burst(E.x,E.y-40,40);for(let i=0;i<46;i++)setTimeout(()=>m===gen&&sp.push({x:Math.random()*W,y:H*(.62+Math.random()*.4),vx:(Math.random()-.5)*22,vy:-40-Math.random()*90,l:0,m:1.8+Math.random()*1.6,s:5+Math.random()*9}),RM?0:i*34)}E.expr='happy';jump(300);burst(E.x,E.y-30,18);say(p.line,'');await wait(2300);if(m!==gen)return;E.expr='open';got<3?hunt():finish()}
-let thread=null;
-const orbs=()=>{const G=[...D.querySelectorAll('.fv-got')],n=G.length,w=G[0]?G[0].offsetWidth:84;G.forEach((b,i)=>{const a=(i-(n-1)/2)*.62,R=R0*3.1,x=seat.x+Math.sin(a)*R,y=seat.y-R0*.3-Math.cos(a)*R;b.style.opacity=1;b.style.transform=`translate(${x-parseFloat(b.style.left)}px,${y-parseFloat(b.style.top)}px) scale(${46/w})`})};
+async function lanCame(){const l=LX.here,m=gen;D.classList.remove('fv-nb');mode='busy';D.classList.add('lan-on');awake();E.s=1;E.glow=.75;const s=$('say');s.lang=LX.tag(l);s.children[0].textContent=LX.L[l][3];s.children[1].textContent=LX.L[l][4];$('lan').innerHTML=LX.lamp(l);const b=$('lan').firstChild;b.style.cssText=`left:${W/2}px;top:${H/2}px;--lanw:${Math.min(W*.43,216)}px;transition:none;animation:none`;lanSeat(b);b.offsetWidth;b.style.transition='';/*EGT*/guard();lbShow();await wait(1300);if(m!==gen)return;lanUp(b);if(o.h){skip();return}step('pile')}
 /* morning spreads out from Ember */
 let sun=null;
 function sunrise(){const d=$('dawn'),x=seat.x,y=seat.y,r=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+60;if(RM){$('night').style.opacity=0;return}
  const c=d.cloneNode(true);c.id='fv-day';c.style.clipPath='circle(0px)';$('sun').before(c);$('sun').style.left=x+'px';$('sun').style.top=y+'px';sun={c,x,y,r,t:0}}
 function sunTick(dt){sun.t+=dt/2.3;const p=Math.min(1,sun.t),e=p*p*(3-2*p),q=e*sun.r,o=$('sun').style;sun.c.style.clipPath=`circle(${q}px at ${sun.x}px ${sun.y}px)`;o.transform=`scale(${Math.max(.02,q/80)})`;o.opacity=p<.65?1:(1-p)/.35;if(p>=1){$('night').style.opacity=0;sun.c.style.clipPath='none';sun=null;o.opacity=0}}
-const T={
- see(p,m){say('Regarde celle-⁠ci.','');open(`<div class="fv-mid fv-print"><span></span><b>Un corbeau imite la voix de sa maman et trompe tout le monde</b><button id="fv-hb" aria-label="Aimer. Le cœur va à Ember"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21C5 15.500 2 12 2 8.200A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 10 2.200C22 12 19 15.500 12 21z"/></svg></button></div>`);
-  $('hb').onclick=e=>{if($('hb').disabled)return;$('hb').disabled=true;const r=$('hb').getBoundingClientRect();$('hb').style.opacity=0;hearts.push({x:r.left+31,y:r.top+31,l:RM?.99:0,done(){if(m!==gen)return;E.s=1.3;jump(380);liked=true;burst(E.x,E.y-20,22);setTimeout(()=>m===gen&&done(p,m),700)}})}},
- simple(p,m){say('Pourquoi les mauvaises nouvelles font-⁠elles autant de bruit ?','Tire sur le fil.');const low=H<520,h=low?130:230,top=low?64:Math.min(H*.3,seat.y-300);open(`<canvas id="fv-thr" style="top:${top}px;height:${h}px"></canvas><button id="fv-pull" class="fv-mid" style="top:${top}px;width:100%;height:${h}px" aria-label="Tirer sur le fil"></button><div id="fv-ac" class="fv-mid" style="top:${top+(low?88:158)}px;width:min(90%,560px);opacity:0;visibility:hidden;transition:opacity .5s"><p id="fv-ans">Ton cerveau repère d’abord le danger.<br>Les bonnes choses sont juste plus discrètes.</p><button class="fv-go" style="margin-top:0">Ça aide</button></div>`);
-  const c=$('thr'),x=c.getContext('2d'),d=Math.min(2,devicePixelRatio||1);c.width=W*d;c.height=h*d;x.scale(d,d);let k=0,tk=0,px=null,fin=false,drawn=false;const N=260,cw=Math.min(150,W*.34);
-  const pt=u=>{const a=u*6.283,tw=1-k,xa=W/2+cw*(.7*Math.sin(a*4+.4)+.36*Math.sin(a*6.6+1.7)),ya=h*.48+h*.4*(.66*Math.cos(a*5.1)+.36*Math.sin(a*7.3+.6)),xb=-20+(W+40)*u,yb=h*.56+Math.sin(u*7+E.t*1.2)*6*(1+tw);const s=k<1?k*k*(3-2*k):1;return[xa+(xb-xa)*s,ya+(yb-ya)*s]};
-  thread={draw(dt){const still=Math.abs(tk-k)<.0015;if(still&&drawn&&!(tk>=1&&!fin))return;drawn=true;k=still?tk:k+(tk-k)*(1-Math.exp(-dt*7));x.clearRect(0,0,W,h);const P=Array.from({length:N+1},(_,i)=>pt(i/N));x.lineCap=x.lineJoin='round';const line=(w,s,o)=>{x.lineWidth=w;x.strokeStyle=s;x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]+o):x.moveTo(p[0],p[1]+o));x.stroke()};
-   x.globalAlpha=.28;line(11,'#04122B',7);x.globalAlpha=1;
-   const bit=(i,j,w,c,cap)=>{x.lineCap=cap;x.lineWidth=w;x.strokeStyle=c;x.beginPath();for(let q=Math.max(0,i);q<=Math.min(N,j);q++)q===Math.max(0,i)?x.moveTo(...P[q]):x.lineTo(...P[q]);x.stroke()};
-   const flat=k>.85;for(let pass=0;pass<(flat?2:1);pass++)for(let j=0;j<N;j+=10){if(!flat||!pass){bit(j-1,j+11,13,'#8A5A14','butt');bit(j-3,j+12,10.5,'#DB9A2F','round');bit(j-3,j+12,5.5,'#F3BE5C','round')}if(flat&&!pass)continue;
-    x.lineWidth=1.3;x.strokeStyle='rgba(120,74,10,.42)';x.lineCap='round';x.beginPath();for(let q=j;q<Math.min(N,j+11);q++){const A=P[q],B=P[q+1]||A,n=Math.max(1,Math.round(Math.hypot(B[0]-A[0],B[1]-A[1])/4.5)),an=Math.atan2(B[1]-A[1],B[0]-A[0])+.95;for(let z=0;z<n;z++){const cx=A[0]+(B[0]-A[0])*z/n,cy=A[1]+(B[1]-A[1])*z/n;x.moveTo(cx-Math.cos(an)*4.6,cy-Math.sin(an)*4.6);x.lineTo(cx+Math.cos(an)*4.6,cy+Math.sin(an)*4.6)}}x.stroke()}
-   if(tk>=1&&!fin&&k>.97){fin=true;E.expr='happy';jump(280);say('Pourquoi les mauvaises nouvelles font-⁠elles autant de bruit ?','');const a=$('ac');a.style.visibility='visible';a.style.opacity=1;$('pull').remove();a.querySelector('button').onclick=e=>{e.currentTarget.disabled=true;if(m===gen)done(p,m)}}}};
-  const b=$('pull');let moved=0;b.style.touchAction='none';b.onpointerdown=e=>{px=[e.clientX,e.clientY];moved=0;b.setPointerCapture(e.pointerId)};b.onpointermove=e=>{if(!px)return;const q=Math.hypot(e.clientX-px[0],e.clientY-px[1]);moved+=q;px=[e.clientX,e.clientY];tk=Math.min(1,tk+q/360)};b.onpointerup=b.onpointercancel=()=>{px=null};b.onclick=()=>{if(moved<8)tk=Math.min(1,tk+.34)}},
- async slow(p,m){mode='breath';$('lights').style.opacity=0;E.tx=seat.x;E.ty=Math.min(seat.y,H*.55);E.expr='sleep';E.ts=.8;await say('Inspire.','Grandis avec Ember.');await wait(500);const go=async(a,b,ms)=>{const t0=performance.now();while(performance.now()-t0<ms){if(m!==gen)return 1;const q=(performance.now()-t0)/ms;E.s=E.ts=a+(b-a)*(.5-.5*Math.cos(q*3.1416));await new Promise(requestAnimationFrame)}};
-  if(m!==gen||await go(.8,1.7,4000))return;say('Et expire.','');if(await go(1.7,.9,4500))return;E.ts=1;E.tx=null;mode='busy';done(p,m)}};
-async function finish(){mode='home';const m=gen;$('skip').style.opacity=0;$('skip').style.visibility='hidden';E.expr='happy';E.ts=1;home()}
-function home(){mode='home';/*EGT*/at=-1;guard();lbShow();LSET('happy.fvs','done');$('lights').classList.add('fv-hide');shut();nightA=0;if(got<3||!sun)$('night').style.opacity=0;$('skip').style.visibility='hidden';say('Qu’est-⁠ce qui aiderait, là, maintenant ?','');keepRaven();
- const h=$('home');/*LNK*/const nb=o.k==='in'&&document.querySelector('#ksfTop [data-k=note] b')/*KSF*/;if(nb){o.note=1;const a=$('all');a.className='fv-note';a.innerHTML='<svg viewBox="0 0 26 19" aria-hidden="true"><rect x="1" y="1" width="24" height="17" rx="2.500" fill="#FFFDF8"/><path d="M1.500 2.500 13 11 24.500 2.500" fill="none" stroke="#23150A" stroke-width="1.800" stroke-linejoin="round"/></svg>';a.append('Ouvrir '+(nb.textContent.replace(/^Une /,'la ').replace(/^Un /,'le ')))}h.classList.add('on');const y=H-h.offsetHeight-R0*.92-8;if(seat.y>y){E.tx=H<520?W*.9:W*.5;E.ty=y}E.expr='happy';setTimeout(()=>{if(mode==='home')E.expr='open'},1800);E.ts=.9;E.tg=.6;
- /* the lights you found become the doors */
- const G=[...D.querySelectorAll('.fv-got')],ds=[...D.querySelectorAll('.fv-door')];
- if(G.length===3&&!RM){ds.forEach(d=>d.style.opacity=0);setTimeout(()=>{const top=H-h.offsetHeight;G.forEach(b=>{const i=+b.dataset.i,d=ds[i],x=d.offsetLeft+d.offsetWidth/2,y=top+d.offsetTop+d.offsetHeight/2,q=b.offsetWidth;b.style.zIndex=9;b.style.transition=`transform .8s ${i*.09}s cubic-bezier(.5,0,.2,1),opacity .35s ${.72+i*.09}s`;b.style.transform=`translate(${x-parseFloat(b.style.left)}px,${y-parseFloat(b.style.top)}px) scale(${Math.min(d.offsetWidth,d.offsetHeight)/q})`;b.style.opacity=0;
-   d.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:420,delay:640+i*90,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'});d.style.opacity=1});$('lights').style.zIndex=9},450)}else G.forEach(b=>b.style.opacity=0);
+/*ONB START: the first minute. pile, see, why, house, home. Back goes one step back, Skip goes to home */
+let cur='',told=false;const ORDER=['pile','see','why','house'];
+/* ---- the finger: where to tap, how to swipe. It comes when nobody touches anything for a moment, and goes at the first touch ---- */
+let fgI=0,fgK='';const fgOff=()=>{fgI=0;if(fgK){fgK='';$('fg').className=''}};
+const fgTick=dt=>{if($('ask').classList.contains('on')){fgOff();return}fgI+=dt;let e=null,k='tap',w=2.2;
+ if(mode==='lan'){e=$('lan').firstChild;w=2.6}else if(mode==='pile'){const t=topP();e=t&&t.st==='rest'?t.el:null;k='swipe';w=1.1}else if(cur==='see'){e=$('hb');if(e&&e.disabled)e=null;w=2.4}else if(cur==='why'){e=$('act').classList.contains('on')?$('act').firstChild:null;w=4.5}
+ if(!e){fgOff();return}if(fgI<w||fgK)return;fgK=k;const q=e.getBoundingClientRect(),f=$('fg');f.style.left=q.left+q.width*(k==='swipe'?.42:.55)+'px';f.style.top=q.top+q.height*(k==='swipe'?.6:mode==='lan'?.7:.6)+'px';f.className='on '+k;if(k==='swipe'&&!RM)e.classList.add('nudge')};
+/* ---- Skip asks first: one tap by mistake must not cost the first visit ---- */
+const askOff=()=>{const a=$('ask');if(a.classList.contains('on')){a.classList.remove('on');D.classList.remove('fv-as');touchT=performance.now()-2200;idle=0;$('skip').focus({preventScroll:true,focusVisible:false})}};
+const askSkip=()=>{if(mode==='home'||mode==='away')return;const a=$('ask');if(a.classList.contains('on'))return;cam=null;a.classList.add('on');D.classList.add('fv-as');setTimeout(()=>a.classList.contains('on')&&a.querySelector('.fv-go').focus({preventScroll:true,focusVisible:false}),60)};
+const clean=()=>{fgOff();D.classList.remove('fv-wy','fv-ld','fv-nt');hearts=[];sp=[];shut();$('act').classList.remove('on');$('pile').innerHTML='';papers=[];$('cv2').style.display='none';houseOff();$('lights').classList.add('fv-hide')};
+const step=n=>{gen++;clean();cur=n;D.classList.toggle('fv-ld',n==='pile'||n==='see'||n==='why');mode='busy';guard();lbShow();({pile,see,why,house,home})[n](gen)};
+const fv2=(a,b)=>{D.classList.toggle('fv-nb',!a);D.classList.toggle('fv-hm',!!b)};
+const open=h=>{$('taste').innerHTML=h;$('taste').classList.add('on')},shut=()=>$('taste').classList.remove('on');
+const act=(t,f)=>{const a=$('act');a.innerHTML=`<button type="button" class="fv-go">${t}</button>`;a.firstChild.onclick=e=>{e.currentTarget.disabled=true;f()};a.classList.add('on');setTimeout(()=>{if(a.classList.contains('on')&&a.firstChild)a.firstChild.focus({preventScroll:true,focusVisible:false})},600)};
+/* ---- 1. bad news lies on her. Swipe, tap or wait: it flies off and burns ---- */
+const BAD=['Encore une mauvaise nouvelle','Tu ne vas pas croire à quel point c’est grave','Les experts sont très inquiets','Tout va de mal en pis'];
+let papers=[],PW,PH;const PW0=()=>Math.min(W*.8,H<520?300:380);let noise=null,NW,NH;
+const g2=$('cv2').getContext('2d');
+const fbm=(w,h)=>{const o=new Float32Array(w*h);let amp=1,sum=0;for(let c=5;c<90;c*=2.1){const k=Math.ceil(c),m=Math.ceil(c*h/w)+1,r=Float32Array.from({length:(k+2)*(m+2)},Math.random);for(let y=0;y<h;y++){const v=y/h*(m-1),j=v|0,q=v-j,qq=q*q*(3-2*q);for(let x=0;x<w;x++){const u=x/w*k,i=u|0,p=u-i,pp=p*p*(3-2*p),a=j*(k+2)+i,b=a+k+2;o[y*w+x]+=amp*((r[a]*(1-pp)+r[a+1]*pp)*(1-qq)+(r[b]*(1-pp)+r[b+1]*pp)*qq)}}sum+=amp;amp*=.55}for(let i=0;i<o.length;i++)o[i]/=sum;return o};
+/* one sheet of newspaper: big black words, grey lines, a grey photo */
+function sheet(t,n){const d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas'),x=c.getContext('2d'),rt=R.dir==='rtl',m=PW*.062;c.width=PW*d;c.height=PH*d;x.scale(d,d);
+ x.fillStyle=['#D9D3C6','#E2DCCF','#D4CEC1','#E6E0D3'][n%4];x.fillRect(0,0,PW,PH);
+ const I=papers.tex;if(I&&I.naturalWidth){x.globalCompositeOperation='multiply';x.drawImage(I,n*30,n*22,380,380*PH/PW,0,0,PW,PH);x.globalCompositeOperation='source-over'}
+ let q=x.createLinearGradient(0,0,PW,PH);q.addColorStop(0,'rgba(255,255,255,.22)');q.addColorStop(.5,'rgba(120,110,95,.02)');q.addColorStop(1,'rgba(60,50,40,.22)');x.fillStyle=q;x.fillRect(0,0,PW,PH);
+ x.fillStyle='#1A1815';x.fillRect(m,m,PW-2*m,2.2);x.fillRect(m,m+4.6,PW-2*m,.8);
+ /* the headline fills the width, two or three lines */
+ x.direction=rt?'rtl':'ltr';x.textAlign=rt?'right':'left';x.textBaseline='alphabetic';const up=/^(en|de|es|pt|br|fr)/.test(R.lang),T=up?t.toLocaleUpperCase(R.lang):t,w=T.split(' '),fam=getComputedStyle(D).fontFamily,tall=/^(hi|ar)/.test(R.lang)?1.24:.9;
+ const lay=z=>{x.font=`900 ${z}px ${fam}`;try{x.letterSpacing=up?-z*.045+'px':'0px'}catch(e){}const L=[];let l='';for(const k of w){const v=l?l+' '+k:k;if(l&&x.measureText(v).width>PW-2*m){L.push(l);l=k}else l=v}L.push(l);return L};
+ let z=PW*.2,L;const room=PH*.56;for(;z>14;z-=1){L=lay(z);if(L.length*z*tall<=room&&L.every(l=>x.measureText(l).width<=PW-2*m))break}
+ x.fillStyle='#191713';let y=m+10+z*(tall>1?.98:.8);for(const l of L){x.fillText(l,rt?PW-m:m,y);y+=z*tall}try{x.letterSpacing='0px'}catch(e){}
+ y+=PH*.03-z*(tall>1?.62:.42);const ph=PH-m-y,pw=PW*.36,bx=n%2?m:PW-m-pw;
+ if(ph>26){q=x.createLinearGradient(bx,y,bx+pw,y+ph);q.addColorStop(0,'#6E6A62');q.addColorStop(1,'#2E2B27');x.fillStyle=q;x.fillRect(bx,y,pw,ph);x.save();x.beginPath();x.rect(bx,y,pw,ph);x.clip();x.fillStyle='rgba(20,18,16,.75)';x.beginPath();x.moveTo(bx,y+ph);x.lineTo(bx+pw*.3,y+ph*.45);x.lineTo(bx+pw*.52,y+ph*.74);x.lineTo(bx+pw*.78,y+ph*.3);x.lineTo(bx+pw,y+ph*.62);x.lineTo(bx+pw,y+ph);x.fill();x.fillStyle='rgba(235,228,214,.17)';for(let i=0;i<pw;i+=3.2)for(let j=(i/3.2%2)*1.6;j<ph;j+=3.2){x.beginPath();x.arc(bx+i,y+j,.85,0,7);x.fill()}x.restore();
+  x.fillStyle='rgba(40,36,32,.5)';const lx=n%2?m+pw+10:m,lw=PW-2*m-pw-10,cw=(lw-9)/2;for(let c2=0;c2<2;c2++)for(let j=y+1;j<PH-m-2;j+=6.2)x.fillRect(lx+c2*(cw+9),j,cw*(j+6.2>=PH-m-2?.55:.93+.07*Math.sin(j*3+c2)),1.9)}
+ /* folds */
+ q=x.createLinearGradient(PW*.5-9,0,PW*.5+9,0);q.addColorStop(0,'rgba(60,50,40,0)');q.addColorStop(.48,'rgba(60,50,40,.16)');q.addColorStop(.52,'rgba(255,255,255,.3)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(PW*.5-9,0,18,PH);return c}
+const put=p=>{p.el.style.transform=`translate3d(${p.x-PW/2}px,${p.y-PH/2}px,0) rotateX(${p.rx||0}deg) rotateY(${p.ry||0}deg) rotate(${p.r}deg)`};
+function pile(m){fv2(0);told=false;nightA=1;$('night').style.opacity=1;E.expr='open';E.ts=.8;E.tg=.5;say('Trop de mauvaises nouvelles ?','Balaie-⁠la d’un geste.');
+ const top=H<520?64:Math.max(146,H*.215),cx=Math.max(PW0()/2+8,Math.min(W-PW0()/2-8,seat.x));PW=Math.round(Math.min(PW0(),(seat.y-R0*.62-top)*1.32));PH=Math.round(PW*.74);/* it lies on her head: only her eyes look out under it */const cy=seat.y-R0*.62-PH/2;
+ E.tx=null;NW=Math.round(PW/1.7);NH=Math.round(PH/1.7);noise=noise&&noise.length===NW*NH?noise:fbm(NW,NH);
+ const tex=papers.tex||new Image;if(!tex.src)tex.src='img/worlds/paper.webp';const build=()=>{if(m!==gen)return;papers=[];papers.tex=tex;const P=$('pile');P.innerHTML='';
+  BAD.forEach((t,i)=>{const el=document.createElement('button'),c=document.createElement('canvas');el.type='button';el.className='fv-pp';el.setAttribute('aria-label',t);el.style.width=PW+'px';el.style.height=PH+'px';const art=sheet(t,i);c.width=art.width;c.height=art.height;const x=c.getContext('2d');x.drawImage(art,0,0);el.append(c);P.append(el);
+   const p={el,c,x,art,t,bx:cx+[-14,16,-8,4][i]*(PW/320),by:cy+[-16,14,4,-2][i],br:[-9,7,-4,3][i],st:'in',b:0,ig:[[.1,1],[.95,.9],[.5,1.05],[.9,1]][i]};p.x=p.bx;p.y=p.by;p.r=p.br;put(p);papers.push(p);el.tabIndex=i===BAD.length-1?0:-1;
+   if(RM){p.st='rest'}else{const F=el.style.transform;el.animate([{transform:`translate3d(${p.x-PW/2+(i%2?90:-90)}px,${-PH-60}px,0) rotate(${p.br+(i%2?38:-38)}deg) scale(1.16)`},{transform:F+' scale(1.03)',offset:.86,easing:'ease-out'},{transform:F}],{duration:620,delay:120+i*230,easing:'cubic-bezier(.5,0,.85,.5)',fill:'backwards'}).onfinish=()=>{p.st='rest';E.s*=.93;E.vh=60}}
+   el.addEventListener('pointerdown',e=>{const q=topP();if(p!==q||p.st!=='rest')return;idle=0;p.st='drag';p.g=[e.clientX,e.clientY];p.h=[[e.clientX,e.clientY,performance.now()]];try{el.setPointerCapture(e.pointerId)}catch(_){}});
+   el.addEventListener('pointermove',e=>{if(p.st!=='drag')return;const dx=e.clientX-p.g[0],dy=e.clientY-p.g[1];p.x=p.bx+dx;p.y=p.by+dy;p.r=p.br+dx*.05;p.ry=Math.max(-26,Math.min(26,dx*.1));p.rx=Math.max(-20,Math.min(20,-dy*.08));p.h.push([e.clientX,e.clientY,performance.now()]);if(p.h.length>8)p.h.shift();put(p)});
+   const upp=e=>{if(p.st!=='drag')return;const A=p.h[0],B=p.h[p.h.length-1],dt=Math.max(16,B[2]-A[2]),dx=p.x-p.bx,dy=p.y-p.by,ds=Math.hypot(dx,dy),vx=(B[0]-A[0])/dt*1000,vy=(B[1]-A[1])/dt*1000;
+    if(e.type==='pointercancel'&&ds<30||ds>=8&&ds<44&&Math.hypot(vx,vy)<260){p.st='back';return}
+    if(ds<8){p.st='rest';return}/* a tap: click does it */p.swiped=performance.now();toss(p,vx||dx*4,vy||dy*4)};el.addEventListener('pointerup',upp);el.addEventListener('pointercancel',upp);
+   el.onclick=()=>{const q=topP();if(!q||performance.now()-(q.swiped||-1e4)<400)return;if(p===q&&p.st==='rest'){idle=0;const s=papers.length%2?1:-1;toss(p,s*330,-260)}}})};
+ const fin=()=>{let d=0;const f=()=>{if(!d){d=1;build()}};tex.complete?f():(tex.onload=tex.onerror=f,setTimeout(f,900))};document.fonts&&document.fonts.load?Promise.race([document.fonts.load("900 40px 'Schibsted Grotesk'",'A'),wait(700)]).then(fin,fin):fin();
+ $('cv2').style.display='';idle=0;mode='pile'}
+let idle=0;const topP=()=>papers[papers.length-1];
+function toss(p,vx,vy,self){if(p.st==='burn'||!papers.includes(p))return;const v=Math.hypot(vx,vy)||1,s=Math.min(430,Math.max(250,v))/v;p.vx=vx*s;p.vy=vy*s-40;p.vr=(p.vx>0?1:-1)*(20+Math.random()*26);p.st='burn';p.b=0;if(self){p.vx=0;p.vy=-46;p.vr=5;p.ig=[.5,.62]}p.el.classList.remove('nudge');p.el.classList.add('hot');p.el.style.pointerEvents='none';papers.splice(papers.indexOf(p),1);burning.push(p);
+ const n=topP();if(n){n.el.tabIndex=0;if(document.activeElement===p.el)n.el.focus({preventScroll:true})}
+ const left=papers.length,m=gen;E.ts=[1.12,1.02,.94,.86][left];E.tg=[.95,.8,.7,.6][left];E.flare=.7;jump(220);
+ if(left<BAD.length-1)$('say').children[1].classList.add('fv-dim');
+ if(!left){E.expr='happy';jump(420);say('Voilà, c’est mieux.','');setTimeout(()=>{if(m===gen){burst(E.x,E.y-20,30)}},260);wait(RM?900:1500).then(()=>m===gen&&step('see'))}}
+let burning=[];
+/* fire eats the sheet: where the noise is lower than the heat, the paper is gone; just before that it glows, and before that it turns brown */
+function burn(p,dt){p.b+=dt/(RM?.4:1.25);p.vx*=Math.exp(-dt*2.4);p.vy=p.vy*Math.exp(-dt*2.4)-90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.ry=(p.ry||0)+(p.vx>0?1:-1)*24*dt;p.rx=(p.rx||0)+16*dt;put(p);
+ if(p.b>=1){p.el.remove();burning.splice(burning.indexOf(p),1);return}if(RM){p.el.style.opacity=1-p.b;return}
+ if(!p.m){p.m=document.createElement('canvas');p.m.width=NW;p.m.height=NH;p.mx=p.m.getContext('2d');p.md=p.mx.createImageData(NW,NH);p.f=document.createElement('canvas');p.f.width=NW;p.f.height=NH;p.fx=p.f.getContext('2d');p.fd=p.fx.createImageData(NW,NH);const ax=p.ig[0],ay=p.ig[1]*NH/NW,mx=Math.max(Math.hypot(ax,ay),Math.hypot(1-ax,ay),Math.hypot(ax,NH/NW-ay),Math.hypot(1-ax,NH/NW-ay));p.v=new Float32Array(NW*NH);for(let y=0;y<NH;y++)for(let x=0;x<NW;x++)p.v[y*NW+x]=.62*Math.hypot(x/NW-ax,y/NW-ay)/mx+.38*noise[y*NW+x]}
+ const h=.06+p.b*.92,M=p.md.data,F=p.fd.data,V=p.v,rim=[];for(let i=0,j=0;i<V.length;i++,j+=4){const e=V[i]-h;M[j+3]=e<=0?0:e<.006?e*42500:255;let r=0,g=0,b=0,a=0;if(e>0&&e<.15){if(e<.011){r=255;g=236;b=170;a=255;if(Math.random()<.004)rim.push(i)}else if(e<.026){const q=(e-.011)/.015;r=255;g=190-110*q;b=70-50*q;a=255}else{const q=(e-.026)/.124;r=30+50*q;g=14+30*q;b=6+16*q;a=235*(1-q)*(1-q)}}F[j]=r;F[j+1]=g;F[j+2]=b;F[j+3]=a}
+ p.mx.putImageData(p.md,0,0);p.fx.putImageData(p.fd,0,0);const x=p.x_||(p.x_=p.c.getContext('2d')),w=p.c.width,q=p.c.height;x.globalCompositeOperation='copy';x.drawImage(p.art,0,0);x.globalCompositeOperation='destination-in';x.drawImage(p.m,0,0,w,q);x.globalCompositeOperation='source-atop';x.drawImage(p.f,0,0,w,q);x.globalCompositeOperation='source-over';
+ const a=p.r*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);for(const i of rim.slice(0,7)){const X=(i%NW)/NW*PW-PW/2,Y=(i/NW|0)/NH*PH-PH/2,px=p.x+X*cs-Y*sn,py=p.y+X*sn+Y*cs;sp.push({x:px,y:py,vx:p.vx*.3+(Math.random()-.5)*70,vy:-50-Math.random()*90,l:0,m:.7+Math.random()*.9,s:3+Math.random()*7});if(Math.random()<.4)sp.push({x:px,y:py,vx:(Math.random()-.5)*60,vy:-20-Math.random()*50,l:0,m:1.2+Math.random(),s:2+Math.random()*4,ash:1,a:Math.random()*6})}}
+function pileTick(dt){for(const p of[...burning])burn(p,dt);for(const p of papers)if(p.st==='back'){const k=1-Math.exp(-dt*14);p.x+=(p.bx-p.x)*k;p.y+=(p.by-p.y)*k;p.r+=(p.br-p.r)*k;p.rx=(p.rx||0)*(1-k);p.ry=(p.ry||0)*(1-k);put(p);if(Math.hypot(p.x-p.bx,p.y-p.by)<.6){p.st='rest';p.rx=p.ry=0}}
+ if(mode!=='pile')return;const t=topP();if(!t||t.st!=='rest'){idle=0;return}if($('ask').classList.contains('on'))return;idle+=dt;
+ /* nobody touches it: Ember burns a hole in it herself */
+ if(idle>11){idle=8.6;toss(t,0,0,1)}}
+const keepRaven=()=>{if(!liked)return;liked=false;const K=window.happyKeep,S=window.happySlugOf;if(!K||!S)return;for(const c of document.querySelectorAll('#news .r[data-i]')){const f=S(+c.dataset.i);if(f&&f.slug==='clip-raven-copies-moms-voice'){const b=c.querySelector('[data-keep]');if(b&&!K.has(f.slug))K.tap(b);return}}};let liked=false;
+/* ---- 2. one good thing, and where a heart goes ---- */
+function see(m){fv2(0);E.tx=null;E.expr='open';E.ts=1.1;E.tg=.9;say('Ça aussi, c’est arrivé.','Touche le cœur.').then(()=>{if(m!==gen)return;open(`<div class="fv-mid fv-print"><span></span><b>Un corbeau imite la voix de sa maman et trompe tout le monde</b><button id="fv-hb" aria-label="Aimer. Le cœur va à Ember"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 21C5 15.500 2 12 2 8.200A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 10 2.200C22 12 19 15.500 12 21z"/></svg></button></div>`);{const q=D.querySelector('.fv-print');if(H>=520)q.style.top=Math.max(q.offsetTop,$('say').getBoundingClientRect().bottom+14)+'px'}houseLoad();
+ D.querySelector('.fv-print').onclick=e=>{if(!e.target.closest('#fv-hb'))$('hb').click()};/* the photo itself counts too */
+ $('hb').onclick=()=>{if($('hb').disabled)return;$('hb').disabled=true;const r=$('hb').getBoundingClientRect();$('hb').style.opacity=0;hearts.push({x:r.left+31,y:r.top+31,l:RM?.99:0,done(){if(m!==gen)return;E.s=1.4;E.expr='happy';jump(400);liked=true;burst(E.x,E.y-20,26);say('Ember le garde.','');wait(1700).then(()=>m===gen&&step('why'))}})}})}
+/* ---- 3. what Happy is, in one sentence ---- */
+/* the name of the app. A new name goes in HERE, the sentences of all eight languages follow */
+const APP='Happy',nm=t=>t.replace(/Happy/g,APP);D.querySelector('#fv-brand span').textContent=APP.toLowerCase();
+const WHAT='Happy est un endroit calme avec de bonnes nouvelles, des jeux tranquilles et une petite flamme nommée Ember.';
+function why(m){fv2(1);D.classList.add('fv-wy');told=true;E.expr='happy';E.ts=1.45;E.tg=1;houseLoad();say('Ton téléphone peut te refaire du bien.',WHAT).then(()=>{if(m!==gen)return;const t=$('say').getBoundingClientRect().bottom,b=H-(H<520?120:150);E.tx=H<520?W*.86:W/2;E.ty=H<520?H*.5:Math.max(t+R0*2.6,(t+b)/2+R0*.5);act('Entre',()=>step('house'))});setTimeout(()=>{if(m===gen)E.expr='open'},1500)}
+/* ---- 4. the house, room by room. It is the house of Find, so the way back to every room is known later ---- */
+const BEAT=[
+ {r:[],h:'Voici Happy.',p:'Une petite maison. Chaque fenêtre est un endroit pour toi.'},
+ {r:['news','slow','sunrise','shake'],h:'Ici, tu souris.',p:'De bonnes nouvelles, des vidéos drôles, un lever de soleil.'},
+ {r:['calm','min','sit','heavy'],h:'Ici, tu ralentis.',p:'',pair:1},
+ {r:['simple','feedfix','onestep','habits','learn'],h:'Ici, les soucis rapetissent.',p:'Des choses difficiles en mots simples, et un petit pas.'},
+ {r:['movies','read','ton','card','kept','jar','cir','fut'],h:'Ici, tu te reposes.',p:'Des films, des livres et un bocal pour tes moments heureux.'},
+ {r:['help'],h:'Et ici, une vraie personne.',p:'Gratuit, quand une journée pèse trop.'}];
+let HS=null,hb=-1,hT=0,cam=null,hEm=null,touchT=0;
+function houseLoad(){if(houseLoad.d)return;const go=()=>{if(!window.happyFind||!happyFind.put)return false;houseLoad.d=1;const K=innerWidth>=768?'lap':'phone';for(const s of[`img/worlds/fnd-house2-${K}1.webp`,`img/worlds/fnd-night${innerWidth>820?'-w':''}.webp`,'img/worlds/calm.webp','img/worlds/fnd-r-cab.webp']){const i=new Image;i.src=s}return true};if(!go()){let n=0;const t=setInterval(()=>{if(go()||n++>80)clearInterval(t)},250)}}
+function houseLay(){const s=$('hs'),wide=W>=1000&&W>H*1.15||H<520;HS=happyFind.put(s,o=>{const phone=o.W<600;return wide?Math.min((H-(H<520?-260:56))/o.H,W*(H<520?.56:.6)/(o.W+30)):phone?Math.min(W,470)/o.W:Math.min((W-40)/o.W,(H-330)/o.H)});HS.wide=wide;HS.h.classList.remove('fh-off');HS.h.classList.add('fh-dk');
+ D.classList.toggle('fv-side',wide);$('house').classList.toggle('side',wide);const u=HS.u,hw=HS.o.W*u,hh=HS.o.H*u;
+ HS.top=wide?Math.max(H<520?20:28,(H-hh)/2):H<620?168:208;HS.fix=HS.top+hh<=H+4;$('house').style.setProperty('--hd',HS.top+24+'px');s.classList.toggle('fix',HS.fix);
+ s.style.paddingTop=HS.top+'px';s.style.alignItems=wide?'flex-end':'center';s.style.paddingInlineEnd=wide?Math.max(20,W*.03)+'px':0;D.style.setProperty('--sw',W-hw-W*.03-Math.min(84,Math.max(28,W*.044))-50+'px');
+ let f=$('hs').querySelector('.fv-ft');if(!f){f=document.createElement('div');f.className='fv-ft';s.append(f)}f.style.cssText=`flex:none;height:${HS.fix?0:92}px`;
+ HS.seen=HS.seen||0;const el=id=>HS.h.querySelector(`[data-go="${id}"]`);BEAT.forEach(b=>{b.e=b.r.map(el).filter(Boolean);if(!b.e.length){b.c=0;return}const T=b.e.map(e=>[e.offsetTop,e.offsetTop+e.offsetHeight]);b.c=HS.top+(Math.min(...T.map(t=>t[0]))+Math.max(...T.map(t=>t[1])))/2})}
+const camTo=(i,quick)=>{const s=$('hs'),b=BEAT[i];if(!HS||HS.fix)return;const mid=HS.wide?H*.5:(HS.top+H-76)/2,max=s.scrollHeight-H,to=i?Math.max(0,Math.min(max,b.c-mid)):0;cam=RM||quick?(s.scrollTop=to,null):{a:s.scrollTop,b:to,t:0,d:Math.max(.7,Math.min(1.25,Math.abs(to-s.scrollTop)/330))}};
+function beat(i,quiet){if(i===hb||!HS)return;hb=i;const b=BEAT[i],m=gen;HS.h.querySelectorAll('.fh-lit').forEach(e=>{e.classList.remove('fh-lit');e.classList.add('fv-sn')});$('pair').classList.toggle('on',!!b.pair);HS.h.classList.toggle('fv-dr',i===BEAT.length-1);hT=0;
+ say(b.h,b.p).then(()=>{if(m===gen&&hb===i&&!HS.wide)$('house').style.setProperty('--hd',Math.max(HS.top+24,($('say').getBoundingClientRect().bottom+8)/.8)+'px')});if(!quiet)camTo(i);let k=0;const light=()=>{if(m!==gen||hb!==i)return;const e=b.e[k++];if(!e){hEm=b.e.length?{e:b.e[b.e.length-1],rest:1}:null;return}e.classList.add('fh-lit');hEm={e};setTimeout(light,RM?0:b.e.length>5?120:190)};
+ if(b.pair)houseTwo();hEm=b.e.length?{e:b.e[0]}:null;setTimeout(light,RM||quiet?60:430)}
+function houseTwo(){const p=$('pair');p.innerHTML=[['calm','calm','Premières lueurs','Un jeu calme de respiration au bord du lac, 3 minutes.'],['sit','fnd-r-cab','La cabane d’Ember','Sa maison. Cuisine, joue ou reste au coin du feu avec elle.']].map(([k,i,a,b])=>`<button type="button" class="fv-pc" data-p="${k}"><i style="background-image:url(img/worlds/${i}.webp)"></i><span><b>${a}</b>${b}</span></button>`).join('');
+ if(HS.wide){const r=HS.h.getBoundingClientRect();p.style.cssText=`left:${r.left}px;right:auto;width:${r.width}px;top:${H*.5}px;transform:translateY(-50%)`}else p.style.cssText=`top:${HS.top+(H<620?0:18)}px`}
+function house(m){fv2(0,1);told=true;E.expr='open';E.ts=.62;E.tg=.7;if(!(window.happyFind&&happyFind.put)){/* the page is still loading, or it is broken: go on without the house */if(!house.w){house.w=1;$('say').classList.add('off');let n=0;const t=setInterval(()=>{if(m!==gen){clearInterval(t);return}if(window.happyFind&&happyFind.put||n++>24){clearInterval(t);window.happyFind&&happyFind.put?house(m):step('home')}},250);return}step('home');return}
+ mode='house';hb=-1;$('hs').scrollTop=0;houseLay();$('house').classList.add('on');cam=null;$('hs').scrollTop=0;
+ if(!RM)HS.h.animate([{transform:'translateY(34vh)',opacity:0},{transform:'none',opacity:1}],{duration:950,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});beat(0);hT=-.6}
+const houseOff=()=>{$('house').classList.remove('on');$('pair').classList.remove('on');D.classList.remove('fv-side');hEm=null;cam=null;hb=-1};
+const nextB=()=>{if(mode!=='house')return;if(hb<BEAT.length-1)beat(hb+1);else lightsOn()};
+/* every window is lit now. Then the one question */
+function lightsOn(){if(mode!=='house')return;const m=gen;mode='busy';$('pair').classList.remove('on');HS.h.classList.remove('fh-dk');HS.h.querySelectorAll('.fh-lit').forEach(e=>e.classList.remove('fh-lit'));hEm=null;$('say').classList.add('off');if(!HS.fix)cam=RM?null:{a:$('hs').scrollTop,b:0,t:0,d:1.5};wait(RM?200:HS.fix?1100:1700).then(()=>m===gen&&step('home'))}
+function houseTick(dt){const s=$('hs');if(cam){cam.t+=dt/cam.d;const q=Math.min(1,cam.t),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;s.scrollTop=cam.a+(cam.b-cam.a)*e;if(q>=1)cam=null}
+ if(mode!=='house')return;
+ if(hEm){const r=hEm.e.getBoundingClientRect(),z=HS.u*50;if(hEm.rest){const f=hEm.e.parentNode.getBoundingClientRect();E.tx=hb===5?r.right-30:Math.min(W-26,r.right-R0*.3);E.ty=r.top-HS.u*14}else{E.tx=r.left+r.width/2;E.ty=r.top+z}if(BEAT[hb].pair&&hEm.rest){const c=$('pair').lastChild.getBoundingClientRect();E.tx=(c.left+c.right)/2;E.ty=c.top-R0*.42}}
+ else{const w=HS.h.querySelector('.fh-em');if(w){const r=w.getBoundingClientRect();E.tx=r.left+r.width/2;E.ty=r.top+r.height*.52}}
+ if(RM||document.hidden||$('ask').classList.contains('on'))return;if(performance.now()-touchT<3000)return;hT+=dt;if(hT>(BEAT[hb].pair?5.6:hb?3:2.9))nextB()}
+/* ---- 5. one question, six real places ---- */
+const DOORS=[['news','news','Fais-⁠moi sourire','Fil'],['calm','calm','Aide-⁠moi à me calmer','Premières lueurs'],['sit','fnd-r-cab','Tiens-⁠moi compagnie','La cabane d’Ember'],['simple','simple','Un truc m’inquiète','En mots simples'],['movies','movies','Aide-⁠moi à décrocher','Regarder'],['heavy','fnd-r-heavy','Vas-⁠y doucement avec moi','Une journée difficile']];
+D.querySelector('.fv-doors').innerHTML=DOORS.map(([k,i,a,b])=>`<button class="fv-door" data-p="${k}" style="background-image:url(img/worlds/${i}.webp)"><span>${a}<small>${b}</small></span></button>`).join('');
+function home(){askOff();mode='home';cur='home';fv2(0);guard();lbShow();LSET('happy.fvs','done');if(first&&!localStorage.getItem('happy.onb'))LSET('happy.onb','1');$('lights').classList.add('fv-hide');shut();/* who skipped reads here what Happy is: on the dark sky, where the words are easy to read */D.classList.toggle('fv-nt',!told);if(!told)D.classList.add('fv-wy');else{if(!RM)sunrise();else $('night').style.opacity=0;nightA=0}$('skip').style.opacity=0;$('skip').style.visibility='hidden';const said=say('Qu’est-⁠ce qui aiderait, là, maintenant ?',told?'':WHAT);keepRaven();
+ const h=$('home');/*LNK*/const nb=o.k==='in'&&document.querySelector('#ksfTop [data-k=note] b')/*KSF*/;if(nb){o.note=1;const a=$('all');a.className='fv-note';a.innerHTML='<svg viewBox="0 0 26 19" aria-hidden="true"><rect x="1" y="1" width="24" height="17" rx="2.500" fill="#FFFDF8"/><path d="M1.500 2.500 13 11 24.500 2.500" fill="none" stroke="#23150A" stroke-width="1.800" stroke-linejoin="round"/></svg>';a.append('Ouvrir '+(nb.textContent.replace(/^Une /,'la ').replace(/^Un /,'le ')))}h.classList.add('on');const y=H-h.offsetHeight-R0*.92-8;E.tx=H<520?W*.9:W*.5;E.ty=Math.min(y,seat.y);E.expr='happy';setTimeout(()=>{if(mode==='home')E.expr='open'},1800);const seatH=()=>{if(mode!=='home')return;const a=E.ty-$('say').getBoundingClientRect().bottom;if(a<R0*(told?1.7:.95)){/* no room under the words: she stands at the side */E.tx=W-R0*1.15;E.ts=told?.62:.5}else{E.tx=H<520?W*.9:W*.5;E.ts=Math.min(.9,a/(R0*(told?2.7:1.9)))}};seatH();said.then(seatH);E.tg=.6;
+ if(!RM)D.querySelectorAll('.fv-door').forEach((d,i)=>d.animate([{opacity:0,transform:'translateY(40px) scale(.86)'},{opacity:1,transform:'none'}],{duration:520,delay:300+i*70,easing:'cubic-bezier(.2,1.25,.4,1)',fill:'backwards'}));
  setTimeout(()=>{const f=D.querySelector('.fv-door');f&&f.focus({preventScroll:true,focusVisible:false})},1500)}
-function skip(){if(mode==='home'||mode==='away')return;/*LAN*/if(mode==='lan')LX.keep(LX.here);/*WAY: Skip is no choice*/$('lan').innerHTML='';D.classList.remove('lan-on');/*LNK*/if(o.k==='read'){leave('read');return}/*ACC*/D.classList.remove('acc-met');if(sun){sun.t=1}gen++;hearts=[];D.querySelectorAll('.fv-sky').forEach(s=>s.style.transitionDuration='.9s');D.querySelectorAll('.fv-got').forEach(b=>b.style.opacity=0);$('lights').classList.add('fv-off');home()}
+function skip(){if(mode==='home'||mode==='away')return;askOff();/*LAN*/if(mode==='lan')LX.keep(LX.here);/*WAY: Skip is no choice*/$('lan').innerHTML='';D.classList.remove('lan-on');/*LNK*/if(o.k==='read'){leave('read');return}/*ACC*/D.classList.remove('acc-met');gen++;clean();home()}
+/*ONB END*/
 /* leave: to one place, or to the whole Home */
 let gone=false;
 function leave(to){if(gone)return;gone=true;LSET('happy.fvs','done');/*OPN*/const go=()=>{const H0=window.happyHome;
- if(to){if(H0&&H0.isOpen)H0.close();if(to==='calm'&&window.firstLight)firstLight.open();else{if(to==='news'&&window.happyFeed)happyFeed.feed.scrollTop=0;if(location.hash!=='#'+to)location.hash=to}}
+ if(to){if(H0&&H0.isOpen)H0.close();if(to==='calm'&&window.firstLight)firstLight.open();else if(to==='sit'||to==='heavy'||to==='help'||to==='jar'){if(H0&&!H0.isOpen)H0.open();setTimeout(()=>window.happyFind&&happyFind.go(to),RM?0:420)}else{if(to==='news'&&window.happyFeed)happyFeed.feed.scrollTop=0;if(location.hash!=='#'+to)location.hash=to}}
  else if(H0&&!H0.isOpen)H0.open()};/* Happy is still coming in: its colour and the sun stand there, and it goes on once it is built */if(document.readyState==='loading'){window.happyOpening&&happyOpening.tint(to&&to!=='calm'?to:'home');document.addEventListener('DOMContentLoaded',()=>past(go))}else past(go)/*EGT*/;$('lb').hidden=true;
- R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{run=false;D.close();D.remove();/*EGT*/if(!G)fvPop=null},RM?0:740)}
-$('skip').onclick=skip;/*LNK*/const skT=t=>{if(o.k==='read'&&!D.classList.contains('acc-met'))$('skip').textContent=t};/*ACC*/if(window.happyKeep&&happyKeep.auth&&!happyKeep.auth.on()||!window.happyKeep&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token')){D.classList.add('acc-met');$('skip').textContent='Passer'}$('met').onclick=()=>{leave('');/*OPN*/let n=0;const w=()=>window.happyAcc&&!(window.happyOpening&&happyOpening.on)?happyAcc.open('in'):n++<200&&setTimeout(w,150);setTimeout(w,RM?200:900)};
-D.querySelector('.fv-doors').onclick=e=>{const b=e.target.closest('.fv-door');if(b)leave(b.dataset.p)};
+ R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{window.happyOnb&&happyOnb.start();run=false;D.close();D.remove();/*EGT*/if(!G)fvPop=null},RM?0:740)}
+$('skip').onclick=askSkip;/*LNK*/const skT=t=>{if(o.k==='read'&&!D.classList.contains('acc-met'))$('skip').textContent=t};/*ACC*/if(window.happyKeep&&happyKeep.auth&&!happyKeep.auth.on()||!window.happyKeep&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token')){D.classList.add('acc-met');$('skip').textContent='Passer'}if(RM)D.classList.add('fv-rm');$('met').onclick=()=>{leave('');/*OPN*/let n=0;const w=()=>window.happyAcc&&!(window.happyOpening&&happyOpening.on)?(happyAcc.open('in'),back()):n++<200&&setTimeout(w,150);setTimeout(w,RM?200:900);
+ const back=()=>{if(!first)return;let up=0,no=0;const t=setInterval(()=>{const K=window.happyKeep;if(K&&K.auth&&K.auth.on()||no>4&&!up){clearInterval(t);return}if(window.happyOver&&happyOver()){up=1;no=0;return}if(++no<4)return;if(!up)return;clearInterval(t);let c=null;try{c=JSON.parse(localStorage.getItem('happy.acc.code'))}catch(e){}if(c&&Date.now()-c.t<9e5||!window.happyHome||!happyHome.isOpen)return;LSET('happy.fvs','on');try{localStorage.removeItem('happy.onb')}catch(e){}start(o)},300)}};
+D.querySelector('.fv-doors').onclick=e=>{const b=e.target.closest('.fv-door');if(b)leave(b.dataset.p)};$('nx').onclick=nextB;$('ask').querySelector('.fv-go').onclick=askOff;$('ask').querySelector('.fv-no').onclick=skip;$('shd').onclick=askOff;D.addEventListener('pointerdown',fgOff,true);
+/* a lit room opens. Anywhere else goes on to the next one */
+$('pair').onclick=e=>{const b=e.target.closest('.fv-pc');if(b&&mode==='house')leave(b.dataset.p)};$('hs').onclick=e=>{if(mode!=='house')return;const b=e.target.closest('.fhr[data-go]');if(b&&b.matches('.fh-lit,.fv-sn')){const id=b.dataset.go;leave(id)}else nextB()};
+for(const t of['pointerdown','wheel','touchmove'])$('hs').addEventListener(t,()=>{if(t!=='pointerdown'){touchT=performance.now()}cam=null},{passive:true});let sT=0;$('hs').addEventListener('scroll',()=>{if(cam||mode!=='house'||!HS||HS.fix||performance.now()-touchT>1200)return;touchT=performance.now();clearTimeout(sT);sT=setTimeout(()=>{if(mode!=='house')return;const mid=$('hs').scrollTop+(HS.top+H-76)/2;let i=0,d=1e9;BEAT.forEach((b,k)=>{const q=Math.abs((k?b.c:HS.top+HS.u*140)-mid);if(q<d){d=q;i=k}});beat(i,1)},90)},{passive:true});
 $('all').onclick=()=>{leave('');/*LNK*/if(o.note)setTimeout(()=>{const b=document.querySelector('#ksfTop [data-k=note]')/*KSF*/;b&&b.click()},RM?200:850)};skT('Passer, retour aux livres');
-$('lights').onclick=e=>{const b=e.target.closest('.fv-lt');if(b)grab(+b.dataset.i)};
 /*BUG3*//* before the first touch, or on a second Escape, the browser closes this window whatever we say: open it again after "Skip", or go on to Home */
 let skipAt=-1e4;
 /*EGT*//* on Android, Back asks this window to close: that is one step back too. Escape on a keyboard skips, as before */
 let esc=-1e4;const byKey=()=>performance.now()-esc<600;D.addEventListener('keydown',e=>{if(e.key==='Escape')esc=performance.now()},true);
-D.addEventListener('cancel',e=>{e.preventDefault();/*EGT*/if(!byKey()&&!gone){history.back();return}if(mode==='home')leave('');else{skip();skipAt=performance.now()}});
-D.addEventListener('close',()=>{if(gone)return;/*EGT*/if(!byKey()&&G){D.showModal();history.back();return}if(mode==='home'&&performance.now()-skipAt>400){leave('');return}D.showModal();if(mode!=='home')skip()});
+D.addEventListener('cancel',e=>{e.preventDefault();/*EGT*/if(!byKey()&&!gone){history.back();return}if(mode==='home')leave('');else if($('ask').classList.contains('on')){skip();skipAt=performance.now()}else askSkip()});
+D.addEventListener('close',()=>{if(gone)return;/*EGT*/if(!byKey()&&G){D.showModal();history.back();return}if(mode==='home'&&performance.now()-skipAt>400){leave('');return}D.showModal();if(mode!=='home'){if($('ask').classList.contains('on'))skip();else askSkip()}});
 /* ---- hands ---- */
-const st=$('stage');
-st.addEventListener('pointerdown',e=>{if(e.target.closest('#fv-skip,#fv-home,#fv-taste.on'))return;if(mode==='wake'){holding=true;return}if(mode==='hunt'){drag={x:e.clientX,y:e.clientY,on:false}}});
-D.addEventListener('pointermove',e=>{if(mode!=='hunt'||!drag)return;if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.on=true;E.tx=e.clientX;E.ty=e.clientY-24;
- [...D.querySelectorAll('.fv-lt:not(.fv-got)')].forEach(b=>{const r=b.getBoundingClientRect();if(mode==='hunt'&&Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY)<r.width*.62)grab(+b.dataset.i)})});
-const up=()=>{if(drag&&mode==='hunt')E.tx=null;drag=null};D.addEventListener('pointerup',up);D.addEventListener('pointercancel',up);
-D.addEventListener('keydown',e=>{if(mode==='wake'&&(e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){holding=true;e.preventDefault()}if(e.key==='Escape')e.stopPropagation()});
+D.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();if(mode==='house'&&(e.key==='ArrowRight'||e.key==='ArrowDown')){e.preventDefault();nextB()}});
 D.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('resize',()=>{if(!run)return;const s=E.tx===null;size();/*LAN*/if(mode==='lan')lanBox();if(s){E.x=seat.x;E.y=seat.y}if(mode==='home'){const y=H-$('home').offsetHeight-R0*.92-8;E.tx=H<520?W*.9:W*.5;E.ty=Math.min(y,seat.y)}else orbs()});
-size();E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');const begin=()=>{/*LAN*/R.classList.remove('lan-go');if(LX&&o.lan)lanCame();else if(LX&&!LX.chosen)lamps();else /*LNK*/o.k==='in'?say('C’est bon, tu es là.','Réveille Ember. Elle va te faire visiter.'):say('Voici Ember.','Touche-⁠la pour la réveiller.')};/*OPN*/const O=window.happyOpening,ln=LX&&!LX.chosen;if(!O||LX&&o.lan)begin();else{const m=gen;mode='load';D.classList.add('fv-load');O.all([O.letters(),O.pic(`img/worlds/lake-night${W>800?'-w':''}.webp`),ln&&O.pic('img/welcome/lantern.webp'),ln&&document.fonts&&document.fonts.load('500 18px "Lan Deva"','\u0928').catch(()=>{})],7000).then(()=>{D.classList.remove('fv-load');if(m===gen&&mode==='load'&&!gone){mode='wake';begin()}})}requestAnimationFrame(loop);
+addEventListener('resize',()=>{if(!run)return;const w0=W,h0=H,s=E.tx===null;size();/*LAN*/if(mode==='lan')lanBox();if(s){E.x=seat.x;E.y=seat.y}if(mode==='home'){const y=H-$('home').offsetHeight-R0*.92-8;E.tx=H<520?W*.9:W*.5;E.ty=Math.min(y,seat.y)}else if(W!==w0||Math.abs(H-h0)>120){if(cur==='house'&&mode==='house'){const i=hb;houseLay();hb=-1;BEAT.slice(0,i).forEach(b=>b.e&&b.e.forEach(e=>e.classList.add('fv-sn')));beat(i)}else if(cur==='pile'&&mode==='pile')step('pile');else if(cur==='why')step('why')}});
+size();E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');const begin=()=>{/*LAN*/R.classList.remove('lan-go');if(LX&&o.lan)lanCame();else if(LX&&!LX.chosen)lamps();else /*LNK*/{mode='busy';awake();E.expr='happy';const m=gen,l=LX&&LX.here;o.k==='in'?say('C’est bon, tu es là.','Ember va te faire visiter.'):l&&say(LX.L[l][3],LX.L[l][4]);jump(300);guard();lbShow();wait(l||o.k?1700:200).then(()=>m===gen&&step('pile'))}};/*OPN*/const O=window.happyOpening,ln=LX&&!LX.chosen;if(!O||LX&&o.lan)begin();else{const m=gen;mode='load';D.classList.add('fv-load');O.all([O.letters(),O.pic(`img/worlds/lake-night${W>800?'-w':''}.webp`),ln&&O.pic('img/welcome/lantern.webp'),ln&&document.fonts&&document.fonts.load('500 18px "Lan Deva"','\u0928').catch(()=>{})],7000).then(()=>{D.classList.remove('fv-load');if(m===gen&&mode==='load'&&!gone){mode='busy';begin()}})}requestAnimationFrame(loop);
 window.happyFirst={go:leave,E,get mode(){return mode}};
 }
 /*LNK START: people who come by a link (invite, book, a shared section) see what they came for first. Then Ember offers the game, once, with Skip.
@@ -7273,7 +7391,7 @@ return paint})();happyTop();
 .story .keep{background:rgba(24,24,27,.08);color:#18181B}
 
 /* Kept in the tab bar (phone) and header (laptop) */
-#t-kept{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z'/%3E%3C/svg%3E");--dk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.4 1.1 4.8 2.9 1.4-1.8 2.8-2.9 4.8-2.9 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z'/%3E%3C/svg%3E")}
+/*ONB: her flame, it was a heart*/#t-kept{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M13 2.500c.300 3.700 5.900 6.200 5.900 12a6.900 6.700 0 0 1-13.800 0c0-2.400 1.200-3.900 2.300-5.600.5 1.300 1.100 1.900 2 2.300-.2-3.400 1.200-6.700 3.600-8.700z'/%3E%3Cpath d='M9.800 15v.5M14.200 15v.5'/%3E%3C/svg%3E");--dk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M13 2.500c.300 3.700 5.900 6.200 5.900 12a6.900 6.700 0 0 1-13.800 0c0-2.400 1.200-3.900 2.300-5.600.5 1.300 1.100 1.900 2 2.300-.2-3.400 1.200-6.700 3.600-8.700z'/%3E%3Cpath d='M9.800 15v.5M14.200 15v.5'/%3E%3C/svg%3E")}
 @media(min-width:821px){.tabs #t-kept{display:inline-flex;align-items:center;gap:7px}.tabs #t-kept::before{content:"";width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:var(--dk) center/17px 17px no-repeat;mask:var(--dk) center/17px 17px no-repeat}}
 #t-kept.kep-ping::before{animation:kepPing .7s cubic-bezier(.2,1.6,.4,1);background:#E8912D}
 @keyframes kepPing{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
@@ -7424,7 +7542,7 @@ if(feed){var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeo
 
 /* ---------- Kept in tab bar / header ---------- */
 var nav=document.querySelector('nav.tabs'),tabEl=null;
-if(nav&&!document.getElementById('t-kept')){tabEl=document.createElement('button');tabEl.type='button';tabEl.id='t-kept';tabEl.setAttribute('aria-haspopup','dialog');tabEl.setAttribute('aria-label','Favoris');tabEl.innerHTML='<span class="lg">Favoris</span><span class="sm">Favoris</span>';nav.appendChild(tabEl);
+if(nav&&!document.getElementById('t-kept')){tabEl=document.createElement('button');tabEl.type='button';tabEl.id='t-kept';tabEl.setAttribute('aria-haspopup','dialog');/*ONB*/tabEl.setAttribute('aria-label','Ember');tabEl.innerHTML='<span class="lg">Ember</span><span class="sm">Ember</span>';nav.appendChild(tabEl);
  tabEl.addEventListener('click',function(e){e.stopPropagation();open()})}
 function ping(){if(!tabEl)return;tabEl.classList.remove('kep-ping');void tabEl.offsetWidth;tabEl.classList.add('kep-ping')}
 
@@ -7981,6 +8099,7 @@ const A=[
  ['add','Ajouter quelqu’un à ton cercle',()=>'La personne reçoit un lien de ta part','add invite people person friend mum mom dad sister brother girlfriend boyfriend partner family member circle join link ajouter inviter gens personne ami amie mere pere maman papa soeur frere copine copain conjoint famille membre cercle rejoindre lien','+',()=>F().member?F().invite():F().start()],
  ['write','Écrire un petit mot à ton cercle',()=>'Une phrase, une photo, ta voix ou une vidéo','write send note message photo voice video circle people friend birthday ecrire envoyer mot message photo voix video ami amie anniversaire','fnd-r-cir',()=>F().compose(),()=>F().member],
  /*LOK*/['look','Le look d’Ember',()=>'Choisis-⁠en un, ou juste elle','look looks change dress outfit style shape wave fox leaves curl headphones flame ember back look apparence changer habits style forme vague renard feuilles boucle casque flamme','fnd-ember',()=>E().openSheet(E().lookView)],
+ /*ONB*/['tour','Fais-⁠moi visiter',()=>'Ce qu’est Happy, pièce par pièce','tour tutorial guide intro introduction onboarding welcome around about app visite tutoriel guide introduction bienvenue début c’est quoi l’appli','fnd-ember',()=>setTimeout(()=>window.happyWelcome&&happyWelcome(),260)],
  /*LAN*/['lang','Changer de langue',()=>'Happy avec tes mots à toi','language languages translate translation english hindi spanish portuguese german french arabic bhasha espa\u00f1ol idioma lengua ingl\u00e9s lingua portugues brasil deutsch sprache fran\u00e7ais langue \u0639\u0631\u0628\u064a \u092d\u093e\u0937\u093e \u0939\u093f\u0928\u094d\u0926\u0940 \u0939\u093f\u0902\u0926\u0940 \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940','fnd-r-lang',()=>E().openSheet(E().langView)],
  ['music','Changer la musique',()=>'Le son de toute l’appli','music sound song mute volume quiet vibe off musique son chanson muet couper volume silence','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Pluie, ventilateur ou ruisseau',()=>'Un son régulier, aussi pendant que tu lis','rain noise fan stream steady white background sound concentrate focus quiet window tent water pluie bruit ventilateur ruisseau blanc fond son concentration concentrer calme fenetre tente eau','fnd-r-music',()=>happyRdSound.openSheet()],
@@ -8017,7 +8136,7 @@ function find(q){const W=window.happyWords,hard=W.hard(q)||W.scare(q),R=places(q
 function places(q){const w=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(ne |n['’ ])(\w+) pas\b/g,'$2').replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(x=>x&&!STOP.has(x));if(!w.length)return[];
  const all=[...A.filter(a=>!a[6]||a[6]()).map((a,i)=>({id:a[0],t:a[1],s:a[2](),k:a[3],im:a[4],go:a[5],act:1,i})),...P.filter(ok).map((p,i)=>({id:p[0],t:p[1],s:p[5],k:p[6],im:p[2],c:p[3],go:p[7],i:i+9})),.../*LRN*/((window.happyLearn&&happyLearn.find)||[]).map(([k,t,w,im],i)=>({id:'ln-'+k,t,s:'Une courte leçon',k:w,im,les:1,go:lesGo(k),i:i+60}))];const safe=/\b(hurt|hopeless|scare|afraid|unsafe|threat|abus|violen)/i.test(q)||!!(window.happyWords&&(happyWords.hard(q)||happyWords.scare(q)))/*SFW*/;
  return all.map(o=>{const T=o.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').split(' '),K=o.k.split(' ');let s=0,hit=0,sure=0;for(const x of w){const a=Math.max(0,...T.map(t=>near(x,t))),b=Math.max(0,...K.map(t=>near(x,t)));if(a||b){hit++;if(a>1||b>1)sure=1;s+=Math.max(a*2,b*1.5)}}if(safe&&o.id==='help'){s+=80;hit=hit||1;sure=1}/*SFW*//* these words: real people first */if(o.les)s*=.7;/* a page comes before a lesson with the same word */return{...o,sure,n:hit?s+(hit===w.length?6:0):0}}).filter((o,i,l)=>o.n>0&&(o.sure||!l.some(x=>x.sure))).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,5)}
-window.happyFind={find:q=>find(q).map(o=>o.t),open,/*EGT*/page:id=>page(id)()};
+window.happyFind={/*ONB: the first visit walks through this same house*/put:(t,U)=>{const s0=S;S=t;try{const f=t.querySelector('.fv-ft');t.innerHTML=house();f&&t.append(f);const h=t.querySelector('.fh'),o=HOUSE[h.dataset.k],u=U(o);t.style.setProperty('--u',u.toFixed(4)+'px');h.style.setProperty('--fs',Math.max(9.5,o.fs*u).toFixed(2));fitN(h);return{h,o,u}}finally{S=s0}},go:id=>{const p=P.find(p=>p[0]===id);p&&p[7]()},find:q=>find(q).map(o=>o.t),open,/*EGT*/page:id=>page(id)()};
 /* ---------- Happy is one little house: every place is a lit room. Drawn by house.py, the numbers below are house-*.json ---------- */
 const HOUSE={
  /*SHF*/phone:{W:390,H:1292,BL:14,fs:12.6,sh:[[409.3,443.5],[584.4,618.6],[759.9,794.2],[935.5,969.7],[1111.5,1145.7]],bd:[[115.6,133.5],[225.9,243.8]],hd:[[271.8,295.8],[444.2,470.9],[619.8,646.0],[795.3,821.1],[970.8,996.2]],lb:46,g:28,x0:[26.75],p:85.5,w:80,h:100,eb:274,fp:174,rows:[['feel'],['calm'],['und','grow'],['rest'],['mine']],door:[32,1158,56,90],dt:[126,1172,226],sm:[262,26],rb:262,solo:[195,150,50]},
@@ -10824,7 +10943,7 @@ html.pet-on #embCv{z-index:76}html.pet-on #embHit{pointer-events:none}
 .pet-e.on{opacity:1;visibility:visible;transition-delay:0s}
 .emb-pet .pet-e button{border-bottom:1.5px solid;padding:10px 2px 6px;white-space:nowrap;text-shadow:0 1px 14px rgba(6,8,34,.9)}
 
-/*CAB*/.wm{margin:0 0 10px}
+/*CAB*/.wm{margin:0 0 10px}/*ONB*/.emb-sh.emh .onb-wm{margin:4px 0 0}.onb-wm .emh-cap small{white-space:normal!important}.onb-lk .lok-in{margin:0!important}.emb-sh.emh .onb-h{margin:22px 0 0;text-align:center;font:750 22px/1.1 var(--ft),system-ui,sans-serif;letter-spacing:-.025em;color:#FBEEDD}.onb-ft{display:flex;justify-content:center;gap:26px;margin:14px 0 0}.onb-ft .emb-lnk{margin:0!important;min-height:44px}
 .wm .emh-d{display:block;width:100%;height:164px;background:#1E140D}
 .wm i{position:absolute;inset:0;background:url(img/cabin/door.webp) 50% 50%/cover}
 .wm canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -11668,7 +11787,10 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
  const pics=['pup','sunfl','park','pup'].map(p=>`<i style="background-image:url(img/home/${p}.jpg)"></i>`).join('');
  S.classList.add('gr');
  const KS=K.slice().sort((a,b)=>(b.at||0)-(a.at||0));
- S.innerHTML=`<h2>Tes petits bonheurs</h2><p class="gr-sub">${KS.length?knows()||'Je les garde bien.':'Touche un cœur, n’importe où. Je l’attrape.'}<button type="button" class="lok-in" data-d="look">Changer le look d’Ember</button></p>
+ /*ONB*/S.innerHTML=`<h2>Avec Ember</h2><p class="gr-sub onb-lk"><button type="button" class="lok-in" data-d="look">Changer le look d’Ember</button></p>
+ ${past?`<button type="button" class="emh-row" data-d="past"><div class="emh-art"><div class="emh-sl" style="top:22px;transform:rotate(-3deg)">Pour un jour comme celui-⁠ci</div></div><div class="emh-tx"><b>Un petit mot de toi</b><span>Tu l’as écrit pour aujourd’hui</span></div></button>`:''}
+ <div class="wm onb-wm"><button type="button" class="emh-d wm-c" data-d="sit"><i></i><canvas aria-hidden="true"></canvas><span class="emh-cap"><b>La cabane d’Ember</b><small>Cuisiner, jouer, rester près du feu</small></span></button></div>
+ <h3 class="onb-h">Tes petits bonheurs</h3><p class="gr-sub">${KS.length?knows()||'Je les garde bien.':'Touche un cœur, n’importe où. Je l’attrape.'}</p>
  ${/*ACC*/window.happyAcc?happyAcc.row():''}
  ${KS.length?`<div class="gr-st">${KS.slice(0,8).map((x,i)=>`<button type="button" class="gr-p" style="--r:${[-4,3,-2,4,-3,2,-4,3][i]}deg" aria-label="${emhEsc(x.title)}">${printI(x)}</button>`).join('')}<button type="button" class="gr-all" data-d="all">Tout voir</button></div>`:''}
  ${past?`<button type="button" class="emh-row" data-d="past"><div class="emh-art"><div class="emh-sl" style="top:22px;transform:rotate(-3deg)">Pour un jour comme celui-⁠ci</div></div><div class="emh-tx"><b>Un petit mot de toi</b><span>Tu l’as écrit pour aujourd’hui</span></div></button>`:''}
@@ -11676,13 +11798,12 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
   <button type="button" class="emh-d gr-t" data-d="jar"><img src="img/worlds/jar2-s.webp" alt=""><span class="emh-cap"><b>Bocal à sourires</b>${last?`<q>${emhEsc(last)}</q>`:'<small>Souvenirs heureux</small>'}</span></button>
   <button type="button" class="emh-d gr-t" data-d="fru"><div class="emh-env"></div><span class="emh-cap"><b>Ton cercle</b><small>Des petits mots pour toi</small></span></button>
  </div>
- <div class="emh-lab" style="margin-top:18px">Avec moi</div>
- <div class="wm"><button type="button" class="emh-d wm-c" data-d="sit"><i></i><canvas aria-hidden="true"></canvas><span class="emh-cap"><b>La cabane d’Ember</b><small>Cuisiner, respirer, câliner</small></span></button></div>
- <div class="gr-one">
+ <div class="gr-one" style="margin-top:10px">
   <button type="button" class="emh-d emh-book" data-d="story"><div class="emh-pg"><em>${nt?'Avant de dormir':'Chapitre un'}</em>Le matin est arrivé doucement, comme arrivent les bonnes choses, et personne n’était pressé…</div><span class="emh-cap"><b>Une histoire ?</b><small>5 minutes tranquilles</small></span></button>
   <button type="button" class="emh-d gr-br" data-d="breath"><u></u><u></u><span class="emh-cap"><b>Respirer avec moi</b><small>Une minute de calme</small></span></button>
  </div>
  <div class="tdy-hard"><button type="button" data-d="heavy"><img src="img/worlds/o-heal.webp" alt="">C’est une journée difficile</button><button type="button" data-d="help"><img src="img/worlds/o-people.webp" alt="">Parler à quelqu’un</button></div>
+ <div class="onb-ft"><button type="button" class="emb-lnk" data-d="tour">Fais-⁠moi visiter</button><button type="button" class="emb-lnk" data-d="set2">Réglages</button></div>
  <button type="button" class="tdy-gear" data-d="set" aria-label="Réglages d’Ember" title="Réglages d’Ember"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button>`;/*TDY*/
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
  on('lot',()=>{E.hop=8;express('happy',1.4);/*MOT*/via(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
@@ -11695,7 +11816,7 @@ function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS
  on('all',()=>{/*MOT*/via(()=>happyKeep.open(),350)});S.querySelectorAll('.gr-p').forEach(b=>b.onclick=()=>{/*MOT*/via(()=>happyKeep.open(),350)});
  on('heavy',e=>{/*WAI*/const free=happyBusy(e.currentTarget,'Je suis là…');/*MOT*/via(()=>heavyDay().finally(free),420)/*BUG3*/});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
  on('breath',()=>{/*MOT*/via(startBreath,450)});
- on('set',()=>{E.hop=5;setView()});/*TDY*/
+ on('set',()=>{E.hop=5;setView()});/*ONB*/on('set2',()=>{E.hop=5;setView()});on('tour',()=>{via(()=>window.happyWelcome&&happyWelcome(),350)});/*TDY*/
  on('look',()=>{E.hop=5;lookView()});on('sit',()=>{E.hop=9;openPet('sheet')});
  on('help',()=>{/*MOT*/via(()=>window.happyHelp&&happyHelp.open(),420)});
  bindCommon()}
@@ -11866,9 +11987,9 @@ function wmArt(b,now){const c=b&&b.querySelector('canvas'),w=c?c.offsetWidth:0,h
 let petTipT=0;
 function petTipEnd(){if(!petTipOn)return;petTipOn=0;clearTimeout(petTipT);const b=document.querySelector('.pet-tip');if(b){b.classList.remove('on');setTimeout(()=>b.remove(),380)}}
 function petTip(){if(LS.get('happy.pet.did',0)||LS.get('happy.pet.tip',0)>=3)return;
- const no=!homeOpen()||hidden||sheetOn||resting||pet||party||breathing||meal||dance||peek||TW||lastK!=='home'||E.a<.9||document.hidden||document.elementFromPoint(E.x,E.y)!==HIT||document.querySelector('.emh-tip,.emb-toast[style*="opacity: 1"]');
+ const no=/*ONB*/(window.happyOnb&&happyOnb.busy)||!homeOpen()||hidden||sheetOn||resting||pet||party||breathing||meal||dance||peek||TW||lastK!=='home'||E.a<.9||document.hidden||document.elementFromPoint(E.x,E.y)!==HIT||document.querySelector('.emh-tip,.emb-toast[style*="opacity: 1"]');
  if(no){petTipT=setTimeout(petTip,1500);return}
- LS.set('happy.pet.tip',LS.get('happy.pet.tip',0)+1);const b=document.createElement('button');b.type='button';b.className='pet-tip';b.textContent='Câline-⁠moi';b.onclick=()=>openPet('home');document.body.appendChild(b);
+ LS.set('happy.pet.tip',LS.get('happy.pet.tip',0)+1);const b=document.createElement('button');b.type='button';b.className='pet-tip';/*ONB*/b.textContent='Viens dans ma cabane';b.onclick=()=>openPet('home');document.body.appendChild(b);
  b.style.transform=`translate(${Math.round(E.x-E.r*1.5-b.offsetWidth)}px,${Math.round(E.y-E.r*1.1-22)}px)`;void b.offsetWidth;b.classList.add('on');petTipOn=performance.now();petTipT=setTimeout(petTipEnd,7600)}
 addEventListener('scroll',petTipEnd,{passive:true,capture:true});addEventListener('resize',petTipEnd);document.addEventListener('pointerdown',e=>{if(!(e.target.closest&&e.target.closest('.pet-tip')))petTipEnd()},true);
 setTimeout(petTip,5200);
@@ -16131,7 +16252,7 @@ const S=demo?{}:get('happy.wake',{});let calm=0,direct=/[?&]read=/.test(location
 const save=()=>{if(!demo)put('happy.wake',S)};
 const likes=()=>(window.happyEmber&&happyEmber.fed)||0;
 function may(id){return !S[id]&&(demo||!!raw('happy.fvs')&&!calm&&direct!==id&&!S.old&&likes()<=12)}
-document.addEventListener('click',e=>{const c=e.target.closest?q=>e.target.closest(q):()=>0;if(c('#fv-met')){S.old=1;save()}/* "I already have an Ember" = not a new person */else if(c('#fv-skip')&&S.old){S.old=0;save()}const t=c('#ldGrid .ld-t');if(!t)return;const s=document.querySelector('#ldDoors [aria-selected=true]');calm=s&&/^I feel/.test(s.textContent.trim())?1:0},true);
+document.addEventListener('click',e=>{const c=e.target.closest?q=>e.target.closest(q):()=>0;if(c('#fv-met')){S.old=1;save()}/* "I already have an Ember" = not a new person */else if(c('#fv-skip,#fv-lan,#fv-pile,#fv-act')&&S.old){S.old=0;save()}const t=c('#ldGrid .ld-t');if(!t)return;const s=document.querySelector('#ldDoors [aria-selected=true]');calm=s&&/^I feel/.test(s.textContent.trim())?1:0},true);
 /* ---------- where the picture is on the page ---------- */
 function geom(a){const i=a.pic,W=i.clientWidth,H=i.clientHeight;if(!W||!H)return null;const cs=getComputedStyle(i),u=cs.backgroundImage,k=a.bed?'b':/-w\.webp/.test(u)?'w':'p',o=R[a.id][k],z=cs.backgroundSize.split(' ')[0],s=/%$/.test(z)?W*parseFloat(z)/100/o.W:Math.max(W/o.W,H/o.H),pc=(v,d)=>/%$/.test(v)?parseFloat(v)/100:d;
  return{k,o,s,x:(W-o.W*s)*pc(cs.backgroundPositionX,.5),y:(H-o.H*s)*pc(cs.backgroundPositionY,.5)}}
@@ -16198,6 +16319,43 @@ window.happyWake={ids:IDS,get now(){return A&&A.id},get tip(){return A&&A.n?A.n.
 })();
 </script>
 <!-- WKE END -->
+<!-- ONH START: after the first visit (24 Dec 2026). The first time a new person stands on Home, the house they walked through flies into the magnifier at the top, and one line says it is in there. Once, never for people who were here before, never over something else. Starts when block FVS writes happy.onb = 1. Source: happy-web/extras/onboarding/ -->
+<style id="onhCss">
+.onh-b{position:fixed;z-index:47;left:0;top:0;border:0;min-height:50px;max-width:min(260px,72vw);padding:12px 18px;background:#FFF8EC;color:#2A1A10;font:700 17px/1.2 "Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:-.01em;text-align:start;text-wrap:balance;border-radius:18px;box-shadow:0 14px 30px -8px rgba(20,14,40,.55);opacity:0;transform:translateY(-8px) scale(.9);transition:opacity .3s,transform .45s cubic-bezier(.2,1.4,.4,1);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.onh-b::before{content:"";position:absolute;top:-8px;left:var(--ax,80%);width:18px;height:10px;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.onh-b.l::before,.onh-b.r::before{top:calc(50% - 9px);width:10px;height:18px}.onh-b.l::before{left:auto;right:-8px;clip-path:polygon(0 0,100% 50%,0 100%)}.onh-b.r::before{left:-8px;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.onh-b.on{opacity:1;transform:none}.onh-b:focus-visible{outline:3px solid #E87A3E;outline-offset:3px}
+.onh-h{position:fixed;left:0;top:0;z-index:48;pointer-events:none;transform-origin:0 0;will-change:transform;filter:none}
+#fndB.onh-hop .fnd-lens{animation:onh-hop .9s cubic-bezier(.3,1.5,.5,1)}@keyframes onh-hop{0%{scale:1}30%{scale:1.32}100%{scale:1}}
+@media(prefers-reduced-motion:reduce){.onh-b{transition:opacity .2s;transform:none}#fndB.onh-hop .fnd-lens{animation:none}}
+</style>
+<script id="onhJs">
+window.happyOnb=(()=>{
+const KEY='happy.onb',raw=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}},put=v=>{try{localStorage.setItem(KEY,v)}catch(e){}},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
+let T=0,B=null,at=-1e9,on=false,flown=false;
+const lens=()=>{const b=document.getElementById('fndB');if(!b||!b.offsetWidth)return null;const l=b.querySelector('.fnd-lens')||b,r=l.getBoundingClientRect();return r.width&&r.top>-4&&r.bottom<innerHeight?{b,r}:null};
+const calm=()=>!document.hidden&&window.happyHome&&happyHome.isOpen&&!document.getElementById('fvs')&&!(window.happyOver&&happyOver())&&!document.querySelector('.pet-tip,.emh-tip,.fru-offer,.emb-bg.on')&&!document.documentElement.matches('.rd-on,.fl-open,.jar-open,.fru-open');
+function end(){if(!B)return;const b=B;B=null;on=false;at=performance.now();b.classList.remove('on');setTimeout(()=>b.remove(),350);removeEventListener('scroll',end,true);removeEventListener('resize',end);document.removeEventListener('pointerdown',off,true)}
+const off=e=>{if(B&&!B.contains(e.target))end()};
+/* the house gets small and goes into the glass. It is drawn once on a small canvas, rooms and all, so the phone moves one flat picture */
+async function draw(w){const F=window.happyFind;if(!F||!F.put)return null;const t=document.createElement('div');t.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;overflow:hidden;width:1px;height:1px';document.body.append(t);
+ try{const H=F.put(t,o=>w/(o.W+2*o.BL)),o=H.o,u=H.u,I=[...H.h.querySelectorAll('img')];const ok=await Promise.race([Promise.all(I.map(i=>i.decode().then(()=>1,()=>0))),wait(1800)]);const big=H.h.querySelector(':scope>img');if(!ok||!big.naturalWidth)return null;
+  const d=Math.min(2,devicePixelRatio||1),c=document.createElement('canvas'),x=c.getContext('2d'),h=o.H*u,q=H.h.getBoundingClientRect(),X=o.BL*u;c.width=w*d;c.height=h*d;x.scale(d,d);x.fillStyle='#F3B25E';
+  for(const i of I){if(i===big||!i.naturalWidth)continue;const b=i.closest('.fhi,.fh-em');if(!b)continue;const r=b.getBoundingClientRect(),z=Math.max(r.width/i.naturalWidth,r.height/i.naturalHeight),sw=r.width/z,sh=r.height/z;x.drawImage(i,(i.naturalWidth-sw)/2,(i.naturalHeight-sh)/2,sw,sh,r.left-q.left+X,r.top-q.top,r.width,r.height)}
+  const dr=o.door;x.fillRect(dr[0]*u+X,dr[1]*u,dr[2]*u,dr[3]*u);x.drawImage(big,0,0,w,h);c.className='onh-h';c.style.width=w+'px';c.style.height=h+'px';return{c,h}}catch(e){return null}finally{t.remove()}}
+async function fly(l){if(RM||flown)return;const lap=innerWidth>=768,w=lap?Math.min(620,innerWidth*.44):Math.min(216,innerWidth*.52,innerHeight*.27),D=await draw(w);if(!D||!calm())return;
+ const{c,h}=D,x=(innerWidth-w)/2,y=Math.max(64,(innerHeight-h)/2),cx=l.r.left+l.r.width*.38,cy=l.r.top+l.r.height*.38,k=14/h;document.body.append(c);flown=true;
+ await c.animate([{transform:`translate(${x}px,${y+70}px) scale(1)`,opacity:0},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1,offset:.24,easing:'linear'},{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1,offset:.42,easing:'cubic-bezier(.6,0,.35,1)'},{transform:`translate(${cx-w*k*.5}px,${cy-h*k*.5}px) scale(${k})`,opacity:1,offset:.95},{transform:`translate(${cx-w*k*.5}px,${cy-h*k*.5}px) scale(${k})`,opacity:0}],{duration:1800}).finished.catch(()=>{});c.remove()}
+async function show(){if(on)return;on=true;let l=lens();if(l){await fly(l);l=lens()}if(!l||!calm()){/* something else came up: the line waits for a quiet moment */on=false;start();return}put(2);
+ l.b.classList.add('onh-hop');setTimeout(()=>l.b.classList.remove('onh-hop'),1000);const b=B=document.createElement('button');b.type='button';b.className='onh-b';b.textContent='Toute la maison est là-dedans.';b.onclick=()=>{end();l.b.click()};document.body.append(b);
+ const w=b.offsetWidth,h=b.offsetHeight,cx=l.r.left+l.r.width/2;let x,y;if(innerWidth>820){x=Math.max(12,Math.min(innerWidth-w-12,cx-w*.75));y=l.r.bottom+14;b.style.setProperty('--ax',Math.max(14,Math.min(w-32,cx-x-9))+'px')}else{/* on a phone the menu lies right under the glass: the line stands beside it */const R=cx>innerWidth/2;b.classList.add(R?'l':'r');x=R?l.r.left-w-8:l.r.right+8;y=Math.max(6,l.r.top+l.r.height*.42-h/2)}b.style.left=x+'px';b.style.top=y+'px';void b.offsetWidth;b.classList.add('on');at=performance.now();
+ setTimeout(()=>{addEventListener('scroll',end,{passive:true,capture:true});addEventListener('resize',end);document.addEventListener('pointerdown',off,true)},500);setTimeout(()=>{if(B===b)end()},9000)}
+let n=0;const tick=()=>{if(raw()!=='1'){clearInterval(T);T=0;return}if(calm()&&lens()){if(++n>1){clearInterval(T);T=0;show()}}else n=0};
+const start=()=>{if(raw()==='1'&&!T){n=0;T=setInterval(tick,500)}};
+addEventListener('load',start);if(document.readyState==='complete')start();
+return{start,/* Ember's own bubble waits while this one is due or was just here */get busy(){return raw()==='1'||on||!!B||performance.now()-at<25e3}}})();
+</script>
+<!-- ONH END -->
 <!-- HNT START: small text you can read (23 Dec 2026, Manu could not see hints and pale words). Only colours and shadows, no sizes. Source: happy-web/extras/hints/ (hnt.html, splice.py) -->
 <style id="hntCss">
 /* light words on a picture: full white and a soft dark edge, no bar */
