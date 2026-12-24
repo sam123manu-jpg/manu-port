@@ -7310,7 +7310,7 @@ html.fl-open #fndB,html.fru-open #fndB,html.rd-on #fndB{display:none}
 .fhp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fhi::before{content:"";position:absolute;z-index:1;inset:0;box-shadow:inset 0 12px 16px -8px rgba(20,6,0,.6),inset 0 0 14px rgba(40,14,0,.28);pointer-events:none}
 .fhi::after{content:"";position:absolute;z-index:2;inset:0;background:#050B20;opacity:0;transition:opacity .45s ease var(--d,0ms);pointer-events:none}
-.fhr b{position:absolute;z-index:3;left:-2px;right:-2px;bottom:0;display:grid;place-items:center;font:inherit;text-wrap:balance;transition:opacity .35s}
+.fhr b{position:absolute;z-index:3;left:-2px;right:-2px;bottom:0;display:grid;place-items:center;font:inherit;text-wrap:balance;/*SHF*/transition:opacity .35s}
 .fhr::after{content:"";position:absolute;z-index:4;inset:0;border-radius:4px;pointer-events:none}
 .fhr:focus{outline:0}.fhr:focus-visible::after{box-shadow:0 0 0 3.5px #FFC15C}
 .fhr:active .fhp{transform:scale(1.1);transition-duration:.15s}
@@ -7322,7 +7322,7 @@ html.fl-open #fndB,html.fru-open #fndB,html.rd-on #fndB{display:none}
 .fhw .fhi i{position:absolute;left:17%;top:8%;width:66%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 calc(var(--fs)*1.75px)/1 var(--ft),system-ui,sans-serif;font-style:normal;color:#fff;background:var(--c);box-shadow:0 3px 6px -1px rgba(70,24,0,.6),inset 0 1.5px 1px rgba(255,255,255,.28);transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 .fhw .fhi i svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}
 .fhw .fhi>img{position:absolute;left:12%;top:16%;width:76%}
-.fhw b{color:#FFF6E6;text-shadow:0 1px 3px #0a1020,0 0 9px #0a1020,0 0 4px #0a1020;font-weight:700}
+.fhw b{font-weight:700}/*SHF: the names stand on a board now*/
 @media(hover:hover){.fhw:hover .fhi i{transform:scale(1.07)}}
 .fhw.fhx{cursor:default;pointer-events:none}
 .fh-em{position:absolute;z-index:1;border-radius:50%;overflow:hidden}.fh-em img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -7335,7 +7335,7 @@ html.fl-open #fndB,html.fru-open #fndB,html.rd-on #fndB{display:none}
 .fh.fh-off .fh-nt{opacity:.8;transition-duration:0s}.fh.fh-off .fhi::after{opacity:.94;transition-duration:0s;transition-delay:0s}
 .fh.fh-dk .fh-nt{opacity:.62}.fh.fh-dk .fhr:not(.fh-lit) .fhi::after{opacity:.8;transition-delay:0s}.fh.fh-dk .fhr:not(.fh-lit) b,.fh.fh-dk h3{opacity:.2}
 .fh.fh-dk .fhr.fh-lit::after{box-shadow:0 0 46px 10px rgba(255,186,88,.62)}.fh.fh-dk .fhr.fh-lit[data-go]:not(.fhd)::after{bottom:calc(var(--u)*var(--lb));z-index:1}.fh.fh-dk .fhd.fh-lit::after{box-shadow:none}.fh.fh-dk .fhr.fh-lit b{color:#FFE9C4}
-.fhw::after{inset:0 calc(var(--u)*9) calc(var(--u)*21);border-radius:50%}
+.fhw::after{inset:0 calc(var(--u)*9) auto;aspect-ratio:1;border-radius:50%}/*SHF*/
 .fh-sky::before{content:"";position:absolute;inset:0;z-index:2;background:#050B20;opacity:0;transition:opacity .6s}.fnd.ty .fh-sky::before{opacity:.42}
 /* the answer: its room comes to the front */
 .fha{position:absolute;left:50%;top:calc(80px + env(safe-area-inset-top));transform:translateX(-50%);z-index:8;width:calc(100% - 88px);box-sizing:border-box;flex:none;max-width:592px;margin:0 auto;padding:0 14px}
@@ -7449,27 +7449,37 @@ function find(q){const w=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036
 window.happyFind={find:q=>find(q).map(o=>o.t),open};
 /* ---------- Happy is one little house: every place is a lit room. Drawn by house.py, the numbers below are house-*.json ---------- */
 const HOUSE={
- phone:{W:390,H:1216,BL:14,fs:12.4,lb:34,g:28,x0:[26.75],p:85.5,w:80,h:100,eb:258,fp:162,rows:[['feel'],['calm'],['und','grow'],['rest'],['mine']],door:[32,1082,56,90],dt:[126,1096,226],sm:[262,26],rb:246,solo:[195,140,50]},
- lap:{W:960,H:744,BL:40,fs:14.2,lb:36,g:30,x0:[35,491],p:110,w:104,h:112,eb:188,fp:178,rows:[['feel','calm'],['und','grow','rest'],['mine']],door:[520,598,74,124],dt:[628,632,260],sm:[779,18],rb:176,solo:[480,108,46]}};
-const WINS=/*WIN*/{"phone":[[107.67,88.99,24.81],[195.0,88.99,24.81],[282.33,88.99,24.81],[91.76,179.87,25.3],[195.0,179.87,25.3],[298.24,179.87,25.3]],"lap":[[213.62,110.65,34.18],[320.17,110.65,34.18],[426.72,110.65,34.18],[533.28,110.65,34.18],[639.83,110.65,34.18],[746.38,110.65,34.18]],"phone1":[[195.0,138.53,50.16]],"lap1":[[480.0,106.97,46.18]]}/*WIN*/;
+ /*SHF*/phone:{W:390,H:1292,BL:14,fs:12.6,sh:[[409.3,443.5],[584.4,618.6],[759.9,794.2],[935.5,969.7],[1111.5,1145.7]],bd:[[115.6,133.5],[225.9,243.8]],hd:[[271.8,295.8],[444.2,470.9],[619.8,646.0],[795.3,821.1],[970.8,996.2]],lb:46,g:28,x0:[26.75],p:85.5,w:80,h:100,eb:274,fp:174,rows:[['feel'],['calm'],['und','grow'],['rest'],['mine']],door:[32,1158,56,90],dt:[126,1172,226],sm:[262,26],rb:262,solo:[195,150,50]},
+ lap:{W:960,H:780,BL:40,fs:14.6,sh:[[346.5,382.7],[534.4,570.6],[722.2,758.9]],bd:[[155.8,174.5]],hd:[[199.7,224.9],[383.9,412.1],[571.7,599.4]],lb:48,g:30,x0:[35,491],p:110,w:104,h:108,eb:200,fp:186,rows:[['feel','calm'],['und','grow','rest'],['mine']],door:[520,634,74,124],dt:[628,668,260],sm:[779,18],rb:188,solo:[480,114,46]}};
+const WINS=/*WIN*/{"phone":[[107.84,83.43,24.76],[195.0,83.43,24.76],[282.16,83.43,24.76],[91.77,190.57,25.3],[195.0,190.57,25.3],[298.23,190.57,25.3]],"lap":[[214.44,107.41,34.07],[320.67,107.41,34.07],[426.89,107.41,34.07],[533.11,107.41,34.07],[639.33,107.41,34.07],[745.56,107.41,34.07]],"phone1":[[195.0,148.25,50.18]],"lap1":[[480.0,112.93,46.18]]}/*WIN*/;
 const NAME={feel:'Ficar bem',calm:'Acalmar',und:'Entender',grow:'Crescer',rest:'Relaxar',mine:'O que é seu'};
 const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg>',GO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const LENS=`<span class="fnd-lens" aria-hidden="true"><i><img src="${W}fnd-peek.webp" alt=""></i><img src="${W}fnd-lens-s.webp" alt=""></span>`;
 const lap=()=>innerWidth>=768,box=(l,t,w,h)=>`left:calc(var(--u)*${l});top:calc(var(--u)*${t});width:calc(var(--u)*${w});height:calc(var(--u)*${h})`;
 function house(){
- const K=lap()?'lap':'phone',o=HOUSE[K],mem=F().member,im=`${W}fnd-house-${K}${mem?'':'1'}.webp`;let h='';
+ const K=lap()?'lap':'phone',o=HOUSE[K],mem=F().member,im=`${W}fnd-house2-${K}${mem?'':'1'}.webp`;let h='';
  /* attic: your people; no circle = Ember at the window, never an empty seat */
  if(mem){const n=(F().names||[]).slice(0,5),w=[['me',F().myName||'Você',0]].concat(n.map((x,i)=>['open',x,i+1]));if(n.length<5)w.push(['add','Adicionar',PLUS]);if(w.length<6)w.push(['write','Escrever',PEN]);
-  WINS[K].forEach(([x,y,r],i)=>{const q=w[i],R=r+2,at=`left:calc(var(--u)*${(x-R-9).toFixed(1)});top:calc(var(--u)*${(y-R).toFixed(1)});width:calc(var(--u)*${2*R+18});height:calc(var(--u)*${(2*R+21).toFixed(1)})`,inn=`left:calc(var(--u)*9);width:calc(var(--u)*${2*R});height:calc(var(--u)*${2*R})`;
+  WINS[K].forEach(([x,y,r],i)=>{const q=w[i],R=r+2,/*SHF*/bd=o.bd[K==='phone'&&i>2?1:0],bw=(K==='lap'?106:i>2?103:88)-6,at=`left:calc(var(--u)*${(x-R-9).toFixed(1)});top:calc(var(--u)*${(y-R).toFixed(1)});width:calc(var(--u)*${2*R+18});height:calc(var(--u)*${(bd[1]-y+R).toFixed(1)})`,inn=`left:calc(var(--u)*9);width:calc(var(--u)*${2*R});height:calc(var(--u)*${2*R})`;
    if(!q){h+=`<span class="fhr fhw fhx" style="${at}"><span class="fhi" style="${inn}"><img src="${W}${i===5?'o3-daisy':'o3-candle'}.webp" alt=""></span></span>`;return}
-   const act=typeof q[2]==='string';h+=`<button type="button" class="fhr fhw" data-cir="${q[0]}" style="${at}"${q[0]==='add'?' aria-label="Adicionar alguém ao seu círculo"':q[0]==='write'?' aria-label="Escrever um bilhete para o seu círculo"':''}><span class="fhi" style="${inn}"><i style="--c:${act?'#18181B':HUE[q[2]%6]}">${act?q[2]:esc(q[1][0]||'Y')}</i></span><b>${esc(q[0]==='me'?'Você':q[1])}</b></button>`})}
+   const act=typeof q[2]==='string';h+=`<button type="button" class="fhr fhw" data-cir="${q[0]}" style="${at}"${q[0]==='add'?' aria-label="Adicionar alguém ao seu círculo"':q[0]==='write'?' aria-label="Escrever um bilhete para o seu círculo"':''}><span class="fhi" style="${inn}"><i style="--c:${act?'#18181B':HUE[q[2]%6]}">${act?q[2]:esc(q[1][0]||'Y')}</i></span><b data-w="${bw}" data-one="1" data-h="${(bd[1]-bd[0]).toFixed(1)}" style="${box((R+9-bw/2).toFixed(1),(bd[0]-y+R).toFixed(1),bw,(bd[1]-bd[0]).toFixed(1))}">${esc(q[0]==='me'?'Você':q[1])}</b></button>`})}
  else{const[x,y,r]=WINS[K+'1'][0],R=r+2;h+=`<span class="fh-em" style="${box((x-R).toFixed(1),(y-R).toFixed(1),2*R,2*R)}"><img src="${W}fnd-ember.webp" alt=""></span>`}
  o.rows.forEach((gs,r)=>{let c=0;const y=o.eb+r*o.fp+o.g;/*LRN: a wall has four rooms, or five narrower ones*/const wall=[];gs.forEach(g=>{const k=P.filter(p=>p[4]===g).length,w=wall[wall.length-1];if(w&&w.n<4)w.n+=k;else wall.push({n:k})});{let f=0;wall.forEach((w,i)=>{w.f=f;f+=w.n;w.x=o.x0[i];w.p=4*o.p/Math.max(4,w.n)})}const at=i=>wall.find(w=>i<w.f+w.n)||wall[0],X=i=>{const w=at(i);return +(w.x+(i-w.f)*w.p).toFixed(2)};
-  gs.forEach(g=>{h+=`<h3 style="${box(X(c)+2,y-o.g+1,o.p*2,o.g-6)}">${NAME[g]}</h3>`;
-  P.filter(p=>p[4]===g).forEach(p=>{const x=X(c);c++;   h+=`<button type="button" class="fhr" data-go="${p[0]}" style="${box(x,y,+(at(c-1).p-o.p+o.w).toFixed(2),o.h+o.lb)};--d:${Math.round((o.rows.length-1-r)*75+(c%4)*35)}ms"><span class="fhi" style="height:calc(var(--u)*${o.h})"><span class="fhs">${pic(p[2])}</span></span><b style="height:calc(var(--u)*${o.lb-2})">${esc(p[1])}</b></button>`})})});
+  gs.forEach(g=>{h+=`<h3 style="${box(X(c)+2,o.hd[r][0],o.p*2,(o.hd[r][1]-o.hd[r][0]).toFixed(1))}">${NAME[g]}</h3>`;
+  P.filter(p=>p[4]===g).forEach(p=>{const x=X(c);c++;   h+=`<button type="button" class="fhr" data-go="${p[0]}" style="${box(x,y,+(at(c-1).p-o.p+o.w).toFixed(2),o.h+o.lb)};--d:${Math.round((o.rows.length-1-r)*75+(c%4)*35)}ms"><span class="fhi" style="height:calc(var(--u)*${o.h})"><span class="fhs">${pic(p[2])}</span></span><b data-w="${(at(c-1).p-5).toFixed(1)}" data-h="${(o.sh[r][1]-o.sh[r][0]).toFixed(1)}" style="${box((o.w-o.p+5)/2,(o.sh[r][0]-y).toFixed(1),(at(c-1).p-5).toFixed(1),(o.sh[r][1]-o.sh[r][0]).toFixed(1))}">${esc(p[1])}</b></button>`})})});
  const[dx,dy,dw,dh]=o.door,[tx,ty,tw]=o.dt;h+=`<button type="button" class="fhr fhd" data-go="help" style="${box(dx-4,dy-6,tx+tw-dx,dh+10)}"><b style="left:calc(var(--u)*${tx-dx+4});top:calc(var(--u)*${ty-dy+6})">Falar com alguém<small>Pessoas de verdade, de graça</small></b></button>`;
  return `<div class="fh fh-off" data-k="${K}" style="--W:${o.W};--H:${o.H};--BL:${o.BL};--lb:${o.lb};--m:url(${im})">${RM?'':`<i class="fh-sm" style="left:calc(var(--u)*${o.sm[0]});top:calc(var(--u)*${o.sm[1]-18})"></i>`.repeat(4)}${h}<img src="${im}" alt="" decoding="async"><span class="fh-nt"></span></div>`}
-function size(){const h=S&&S.querySelector('.fh');if(!h)return;const o=HOUSE[h.dataset.k],w=innerWidth,u=h.dataset.k==='phone'?Math.min(w,470)/o.W:Math.max(.78,Math.min((w-60)/o.W,(innerHeight-83)/o.H,1.5)),free=innerHeight-83-o.H*u;h.style.marginTop=h.dataset.k==='lap'&&free>80?Math.min(free*.42,260).toFixed(0)+'px':'';S.style.setProperty('--u',u.toFixed(4)+'px');h.style.setProperty('--fs',Math.max(h.dataset.k==='phone'?11.6:12,o.fs*u).toFixed(2))}
+function size(){const h=S&&S.querySelector('.fh');if(!h)return;const o=HOUSE[h.dataset.k],w=innerWidth,u=h.dataset.k==='phone'?Math.min(w,470)/o.W:Math.max(.78,Math.min((w-60)/o.W,(innerHeight-83)/o.H,1.5)),free=innerHeight-83-o.H*u;h.style.marginTop=h.dataset.k==='lap'&&free>80?Math.min(free*.42,260).toFixed(0)+'px':'';S.style.setProperty('--u',u.toFixed(4)+'px');h.style.setProperty('--fs',Math.max(h.dataset.k==='phone'?11.6:12,o.fs*u).toFixed(2));fitN(h)}
+/*SHF: one letter size for the whole house: the largest at which every name fits its shelf (two lines) or its board on the roof (one line). A name that is much longer than the others gets its own size. The letters themselves stand in the middle of the wood, also tall Hindi and Arabic ones*/
+function fitN(h){const B=[...h.querySelectorAll('b[data-w]')],u=parseFloat(S.style.getPropertyValue('--u')),fs=parseFloat(h.style.getPropertyValue('--fs'));if(!B.length||!u)return;const c=fitN.c||(fitN.c=document.createElement('canvas').getContext('2d')),y=getComputedStyle(B[0]),lh=parseFloat(y.lineHeight)/parseFloat(y.fontSize)||1.06;c.font=`${y.fontWeight} 100px ${y.fontFamily}`;const m0=c.measureText('H'),F=(m0.fontBoundingBoxAscent-m0.fontBoundingBoxDescent)/200||.33;const ls=parseFloat(y.letterSpacing)/parseFloat(y.fontSize)||0,A=[0,0],D=[0,0];
+  const w=(t,g)=>{const m=c.measureText(t);A[g]=Math.max(A[g],m.actualBoundingBoxAscent/100);D[g]=Math.max(D[g],m.actualBoundingBoxDescent/100);return m.width/100+t.length*ls};
+  /*for each name: the largest size on one line [a], and at its best on one or two lines [b]*/
+  const fit=B.map(b=>{const t=b.textContent.trim(),g=b.dataset.one?1:0,W=b.dataset.w*u,Y=b.dataset.h*u-3.2;let m=9e9;if(!g)for(const x of t.matchAll(/\s+|\u00ad/g))m=Math.min(m,Math.max(w(t.slice(0,x.index)+(x[0]==='\u00ad'?'-':''),g),w(t.slice(x.index+x[0].length),g)));return{b,g,W,Y,m,l:W/w(t.replace(/\u00ad/g,''),g)}});
+  for(const f of fit){f.a=Math.min(f.l,f.Y/(A[f.g]+D[f.g]));f.z=Math.max(f.a,Math.min(f.W/f.m,f.Y/(A[f.g]+D[f.g]+lh)))}
+  const one=(g,x)=>Math.min(x,...fit.filter(f=>f.g===g).map(f=>f.z)),k=Math.max(fs*.9,one(0,fs)),r=Math.max(k*.85,one(1,k));
+  for(const {b,g,a,z} of fit){const q=Math.max(9,Math.min(g?r:k,z));b.style.fontSize=q.toFixed(2)+'px';b.style.marginTop=(((A[g]-D[g])/2-F)*q).toFixed(2)+'px';b.style.whiteSpace=g||q<=a?'nowrap':''}
+  /*the words beside the door stop before the ivy*/
+  const d=h.querySelector('.fhd b');if(d)for(const e of[d,d.querySelector('small')]){if(!e)continue;e.style.fontSize='';const q=getComputedStyle(e),z=parseFloat(q.fontSize),t=(e===d?d.firstChild:e).textContent.trim();c.font=`${q.fontWeight} 100px ${q.fontFamily}`;const m=(h.dataset.k==='phone'?190:258)*u/(c.measureText(t).width/100+t.length*(parseFloat(q.letterSpacing)/z||0));if(m<z)e.style.fontSize=m.toFixed(2)+'px'}}
 let S=null,top=null,raf=0;
 const sc=()=>S.querySelector('.fh-sc');
 /* look into the rooms: the picture sits behind the frame, so it moves a little when you scroll or move the mouse */
@@ -7524,7 +7534,7 @@ function click(e){if(e.target.closest('.kep-x'))return close();
 const b=document.createElement('button');b.id='fndB';b.type='button';b.setAttribute('aria-label','Encontrar tudo');b.innerHTML=LENS+'<span>Buscar</span>';b.onclick=()=>open();document.querySelector('.top').appendChild(b);
 setTimeout(()=>b.classList.add('fnd-gl'),1800);
 /* fetch the house when the phone has nothing else to do, or the moment a finger comes near */
-let got=0;const get=()=>{if(got)return;got=1;const K=lap()?'lap':'phone';[`fnd-house-${K}${F().member?'':'1'}`,lap()?'fnd-night-w':'fnd-night',...P.filter(p=>/^fnd-r/.test(p[2])).map(p=>p[2])].forEach(n=>{new Image().src=W+n+'.webp'})};
+let got=0;const get=()=>{if(got)return;got=1;const K=lap()?'lap':'phone';[`fnd-house2-${K}${F().member?'':'1'}`,lap()?'fnd-night-w':'fnd-night',...P.filter(p=>/^fnd-r/.test(p[2])).map(p=>p[2])].forEach(n=>{new Image().src=W+n+'.webp'})};
 b.addEventListener('pointerenter',get);b.addEventListener('touchstart',get,{passive:true});/*OPN*/setTimeout(()=>{const g=()=>(window.requestIdleCallback||setTimeout)(get);window.happyOpening?happyOpening.after(g):g()},6000);
 document.addEventListener('click',e=>{const c=e.target.closest('#fruBox [data-cir]');if(c){e.stopPropagation();cirGo(c.dataset.cir)()}},true);
 })();
