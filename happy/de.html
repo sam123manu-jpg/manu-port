@@ -8048,10 +8048,10 @@ async function openArchive(view){arcView=view||'in';arcWho='';
  if(me)try{await fetchAll()}catch(e){if(!arcAll.length)arcAll=notes.slice();bad=!arcAll.length&&!arcSent.length}/*MOT*/if(!w0||w0!==was())paintArc(s,bad||!me&&lost)}
 function mini(n,i,mine){const rot=['-2deg','1.6deg','1deg','-1.4deg'][i%4];
  const cap=mine?(n.recipient_id?'An '+(nameOf(n.recipient_id)):members.length===2?'An '+(mates()[0].display_name):'An alle')+' · '+when(n.created_at):nameOf(n.author_id)+' · '+when(n.t)+(n.lock_kind==='low'?' · für einen trüben Tag':'');
- let sub='';if(mine){const rs=arcRs.filter(r=>r.moment_id===n.id);if(n.lock_kind==='date'&&new Date(n.open_at)>new Date())sub='Öffnet sich am '+(new Date(n.open_at).toLocaleDateString('de-DE',{day:'numeric',month:'short'}));else if(rs.length)sub=n.recipient_id?(nameOf(n.recipient_id))+': ein Lächeln':'Hat jemanden zum Lächeln gebracht';else if(n.lock_kind==='low')sub='Wartet auf einen trüben Tag'}
+ let sub='',brd=0/*BRD*/;if(mine){const rs=arcRs.filter(r=>r.moment_id===n.id);if(n.lock_kind==='date'&&new Date(n.open_at)>new Date())sub='Öffnet sich am '+(new Date(n.open_at).toLocaleDateString('de-DE',{day:'numeric',month:'short'}));else if(rs.length)sub=n.recipient_id?'Ein Vogel von '+(nameOf(n.recipient_id)):'Ein Vogel kam zurück'/*BRD*/,brd=1;else if(n.lock_kind==='low')sub='Wartet auf einen trüben Tag'}
  const pic=n.media_path&&(n.kind==='photo'||n.kind==='video');const media=pic?`<i class="fru-mi" data-mp="${i}"></i>`:n.kind==='voice'&&n.media_path?`<span class="fru-mv">${ICO.voice}Sprachnachricht</span>`:'';
  const occ=n.occasion?`<span class="fru-mc" style="color:#C2410C;font-weight:700">${esc(n.occasion)}</span>`:'';
- return `<div class="fru-mini${pic?'':' fru-mt'}" style="--r:${rot};cursor:pointer"${mine?` data-own="${i}" role="button" tabindex="0" aria-label="Deine gesendete Nachricht öffnen"`:` data-open="${i}" role="button" tabindex="0" aria-label="Nachricht von ${esc(nameOf(n.author_id))} öffnen"`}>${media}${n.body?`<p>${esc(n.body)}</p>`:n.link_url?'<p>Ein Link</p>':''}${occ}<span class="fru-mc">${esc(cap)}</span>${sub?`<span class="fru-ms">${ICO.sun}${esc(sub)}</span>`:''}</div>`}
+ return `<div class="fru-mini${pic?'':' fru-mt'}" style="--r:${rot};cursor:pointer"${mine?` data-own="${i}" role="button" tabindex="0" aria-label="Deine gesendete Nachricht öffnen"`:` data-open="${i}" role="button" tabindex="0" aria-label="Nachricht von ${esc(nameOf(n.author_id))} öffnen"`}>${media}${n.body?`<p>${esc(n.body)}</p>`:n.link_url?'<p>Ein Link</p>':''}${occ}<span class="fru-mc">${esc(cap)}</span>${sub?`<span class="fru-ms">${brd&&window.happyBirds?happyBirds.img:ICO.sun/*BRD*/}${esc(sub)}</span>`:''}</div>`}
 /*BUG3*//* whole days between today and a day: 0 today, 1 tomorrow */
 const inDays=d=>{const m=x=>new Date(x).setHours(0,0,0,0);return Math.round((m(d)-m(Date.now()))/864e5)},inTxt=d=>{const n=inDays(d);return n<1?'heute':n===1?'morgen':'in '+(n)+' Tagen'};
 function paintArc(s,bad){const B=s.querySelector('#fruArcB');if(!B)return;/*JOI*/if(me&&!bad&&joinedNew().length)s.jnw=1;B.className='';
@@ -8076,9 +8076,9 @@ const listNames=a=>a.length>1?(a.slice(0,-1).join(', '))+' und '+(a[a.length-1])
 let ownIs=null;if(window.happyLeave)happyLeave.room('own',()=>{const t=document.querySelector('#fruOwn.on textarea');return t&&ownIs?{id:ownIs,v:t.value}:null},async d=>{try{if(!me)await who();await fetchAll();const n=arcSent.find(x=>x.id===d.id);if(n)ownNote(n,d.v)}catch(e){}});
 /* Manu 23 Dec: the words can change only in the first 3 hours. The database checks it too */
 function ownNote(n,v){ownIs=n.id;const till=new Date(n.created_at).getTime()+3*36e5,can=()=>Date.now()<till&&(n.kind==='text'||!!n.body);const oth=members.filter(m=>m.user_id!==user.id),to=n.recipient_id?nameOf(n.recipient_id):oth.length===1?oth[0].display_name:'Dein ganzer Kreis',rs=arcRs.filter(q=>q.moment_id===n.id);
- const later=n.lock_kind==='date'&&new Date(n.open_at)>new Date(),st=later?[LOCK,(to)+' kann sie am '+(new Date(n.open_at).toLocaleDateString('de-DE',{day:'numeric',month:'long'}).replace(' ',' '))+' lesen. Nicht vorher.']:rs.length?[ICO.sun.replace('#18181B','currentColor'),(listNames(rs.map(q=>nameOf(q.user_id))))+' hat darüber gelächelt.']:n.lock_kind==='low'?[LOCK,(to)+' kann sie an einem trüben Tag lesen.']:[EYE,(to)+' kann sie jetzt lesen.'];
+ const later=n.lock_kind==='date'&&new Date(n.open_at)>new Date(),st=later?[LOCK,(to)+' kann sie am '+(new Date(n.open_at).toLocaleDateString('de-DE',{day:'numeric',month:'long'}).replace(' ',' '))+' lesen. Nicht vorher.']:rs.length?['<span class="brd-own"></span>',rs.length>1?`${listNames(rs.map(q=>nameOf(q.user_id)))} haben sie als Vögel zurückgeschickt.`:`${nameOf(rs[0].user_id)} hat sie als Vogel zurückgeschickt.`]/*BRD*/:n.lock_kind==='low'?[LOCK,(to)+' kann sie an einem trüben Tag lesen.']:[EYE,(to)+' kann sie jetzt lesen.'];
  const s=full('fruOwn',`<p class="det-hd">Von dir gesendet</p><div class="det-sh"><div class="fru-pp-n"><div class="det-md"></div><p class="t">${esc(n.body)}</p>${n.occasion?`<span class="oc">${esc(n.occasion)}</span>`:''}<div class="by">An ${esc(n.recipient_id?nameOf(n.recipient_id):oth.length===1?oth[0].display_name:'alle')} · ${esc(when(n.created_at))}</div></div></div><p class="det-st">${st[0]}<span>${esc(st[1])}${can()?`<small>Bis ${new Date(till).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} kannst du die Worte noch ändern.</small>`:''}</span></p><div class="det-act"></div><button class="kep-x" type="button" aria-label="Schließen">\u00d7</button>`,'det-one det-own');
- const act=s.querySelector('.det-act'),P=s.querySelector('.t');if(n.media_path)msrc(n).then(u=>{s.querySelector('.det-md').innerHTML=mhtml(n,u)}).catch(()=>{});
+ const act=s.querySelector('.det-act'),P=s.querySelector('.t');const bw=s.querySelector('.brd-own');/*BRD*/if(bw&&n.kind!=='photo')happyBirds.own(bw,n,rs[0].user_id,'');if(n.media_path)msrc(n).then(u=>{s.querySelector('.det-md').innerHTML=mhtml(n,u);if(bw&&n.kind==='photo')happyBirds.own(bw,n,rs[0].user_id,u)}).catch(()=>{});
  const rest=()=>{s.classList.remove('det-ed');act.innerHTML=`${can()?`<button type="button" class="det-pill" data-a="fix">${PEN}Worte ändern</button>`:''}<button type="button" class="det-lk" data-a="back">${BACK}Zurücknehmen</button>`};
  const back2=()=>{closeSheet(s);after(()=>openArchive('out'))};
  const fix=()=>{s.classList.add('det-ed');const t=document.createElement('textarea');t.maxLength=140;t.value=n.body;t.setAttribute('aria-label','Deine Nachricht');P.replaceWith(t);const gr=()=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};t.oninput=gr;gr();t.focus();t.setSelectionRange(t.value.length,t.value.length);
@@ -8241,16 +8241,32 @@ let ly=null,notes=[],sealed=[];
    a note can be written long before its day */
 async function fetchNotes(){if(!me)return;const since=new Date(Date.now()-30*864e5).toISOString(),T=()=>sb.from('moments').select('id,author_id,recipient_id,body,kind,media_path,link_url,lock_kind,open_at,created_at,occasion,by_name').neq('author_id',user.id);
  const [a,d,l,w,sl,mine]=await Promise.all([T().gte('created_at',since).order('created_at',{ascending:false}).limit(20),T().eq('lock_kind','date').gte('open_at',since).order('open_at',{ascending:false}).limit(20),T().eq('lock_kind','low').order('created_at',{ascending:false}).limit(60),
-  sb.from('moment_unlocks').select('moment_id,created_at').eq('user_id',user.id),sb.rpc('sealed_moments'),sb.from('moments').select('id').eq('author_id',user.id).order('created_at',{ascending:false}).limit(120)]);
+  sb.from('moment_unlocks').select('moment_id,created_at').eq('user_id',user.id),sb.rpc('sealed_moments'),sb.from('moments').select('id,body,kind,media_path,link_url'/*BRD*/).eq('author_id',user.id).order('created_at',{ascending:false}).limit(120)]);
  if(a.error||d.error||l.error||sl.error)throw a.error||d.error||l.error||sl.error;   /* no signal: keep what is here */
  const at=new Map((w.data||[]).map(x=>[x.moment_id,x.created_at])),one=new Map([...a.data,...d.data,...l.data].map(n=>[n.id,n]));
  one.forEach(n=>{if(n.by_name)left[n.author_id]=n.by_name});notes=[...one.values()].map(n=>({...n,t:n.lock_kind==='date'?n.open_at:n.created_at,u:n.lock_kind==='date'?n.open_at:n.lock_kind==='low'&&at.get(n.id)||n.created_at})).filter(n=>Date.now()-new Date(n.u)<30*864e5).sort((x,y)=>new Date(y.u)-new Date(x.u)).slice(0,30);
  sealed=sl.data||[];const seen=LS.get('seen',[]);unseen=notes.filter(n=>!seen.includes(n.id)&&Date.now()-new Date(n.u)<7*864e5).length;sealedN=sealed.length;
  const ids=(mine.data||[]).map(x=>x.id);smiles=[];
- if(ids.length){const rs=await sb.from('moment_reactions').select('moment_id,user_id,created_at').in('moment_id',ids).gte('created_at',since);const sm=LS.get('smiles',[]);
-  smiles=[...new Set((rs.data||[]).filter(x=>!sm.includes(x.moment_id+x.user_id)).map(x=>nameOf(x.user_id)))];window.__fruRs=rs.data||[]}
- const rr=await sb.from('moment_reactions').select('moment_id').eq('user_id',user.id);window.__fruMine=(rr.data||[]).map(x=>x.moment_id);
+ if(ids.length){const rs=await sb.from('moment_reactions').select('moment_id,user_id,created_at,birds,last_at').in('moment_id',ids).neq('user_id',user.id).gte('last_at',since);const sm=LS.get('smiles',[]);/*BRD*/
+  smiles=[...new Set((rs.data||[]).filter(x=>!sm.includes(brdKey(x))).map(x=>nameOf(x.user_id)))];if(!rs.error){window.__fruRs=rs.data||[];
+  if(window.happyBirds)happyBirds.home(rs.data.map(x=>{const n=mine.data.find(q=>q.id===x.moment_id);return{key:brdKey(x),uid:x.user_id,name:nameOf(x.user_id),at:x.last_at,birds:x.birds,n,pic:n.kind==='photo'?()=>msrc(n):null,open:()=>openSent(n.id)}}),sm)}}else if(window.happyBirds&&!mine.error)happyBirds.home([],[]);
+ const rr=await sb.from('moment_reactions').select('moment_id,last_at').eq('user_id',user.id);if(!rr.error){window.__fruMine=rr.data.map(x=>x.moment_id);window.__fruAt=Object.fromEntries(rr.data.map(x=>[x.moment_id,Date.parse(x.last_at)]))}
  paintRow()}
+/*BRD*/const brdKey=x=>x.moment_id+x.user_id+(x.last_at===x.created_at?'':x.last_at);
+async function openSent(id){try{if(!me)await who();await fetchAll();const n=arcSent.find(q=>q.id===id);if(n)ownNote(n)}catch(e){toast('Gerade keine Verbindung. Versuch es gleich noch einmal.')}}
+/* the button and the line under a note: idle, hold, sent */
+const BIRD='<i class="brd-i"><img src="img/letters/bird.webp" alt=""></i>',brdHint=n=>(window.__fruMine||[]).includes(n.id)?(Date.now()-((window.__fruAt||{})[n.id]||0)>72e6?'Tut sie noch gut? Halte die Nachricht gedrückt, dann fliegt ein neuer Vogel.':''):n.lock_kind==='low'?(nameOf(n.author_id))+' erfährt dann, dass du diese Nachricht geöffnet hast.':'Oder halte die Nachricht gedrückt. Je mehr sie dir bedeutet, desto länger.';
+const brdApi={uid:()=>user.id,get:sl=>{const b=sl.querySelector('.fru-sun');return b&&ly._ns.find(q=>q.n.id===b.dataset.smile)},
+ can(sl){const o=brdApi.get(sl);return !!o&&!sl._bz&&(!(window.__fruMine||[]).includes(o.n.id)||Date.now()-((window.__fruAt||{})[o.n.id]||0)>72e6)},
+ say(sl,k,c){const o=brdApi.get(sl);if(!o)return;const b=sl.querySelector('.fru-sun'),h=sl.querySelector('.brd-h'),nm=nameOf(o.n.author_id);if(!b.dataset.jar)b.querySelector('span').textContent=k==='hold'?(c>1?'Lass los, dann fliegen sie':'Lass los, dann fliegt er'):k==='sent'?(c>1?'Sie fliegen zu '+(nm):'Er fliegt zu '+(nm)):'Vogel schicken';if(b.dataset.jar&&k==='sent')h.textContent=c>1?'Sie fliegen zu '+(nm):'Er fliegt zu '+(nm);else h.textContent=k==='idle'?brdHint(o.n):''},
+ async send(sl,c){const o=brdApi.get(sl);if(!o||sl._bz)return;const id=o.n.id,b=sl.querySelector('.fru-sun'),h=sl.querySelector('.brd-h'),jar=b.dataset.jar;sl._bz=1;if(!jar)b.setAttribute('aria-pressed','true');brdApi.say(sl,'sent',c);
+  const r=await sb.rpc('send_birds',{note:id,n:c}).then(x=>x,e=>({error:e}));
+  if(r.error){sl._bz=0;if(!jar)b.setAttribute('aria-pressed','false');brdApi.say(sl,'idle');h.textContent='Er konnte nicht losfliegen. Versuch es noch einmal, wenn du online bist.';return}
+  window.__fruMine=[...new Set([...(window.__fruMine||[]),id])];(window.__fruAt=window.__fruAt||{})[id]=Date.now();
+  const done=()=>{clearTimeout(t);sl._bz=0;h.textContent='';if(!jar&&b.isConnected&&window.happyAcc)happyAcc.toJar(b,happyJar.has(id)?'in':'ask')},t=setTimeout(done,7000);
+  const x=document.createElement('button');x.type='button';x.textContent=c>1?'Alle zurückholen':'Zurückholen';if(jar)h.append(' ');h.append(x);
+  x.onclick=async()=>{x.disabled=true;clearTimeout(t);const q=await sb.from('moment_reactions').delete().eq('moment_id',id).eq('user_id',user.id).then(y=>y,e=>({error:e}));if(q.error){h.textContent='Gerade keine Verbindung. Versuch es gleich noch einmal.';setTimeout(done,3000);return}
+   window.__fruMine=window.__fruMine.filter(y=>y!==id);delete window.__fruAt[id];sl._bz=0;if(!jar)b.setAttribute('aria-pressed','false');brdApi.say(sl,'idle')}}};
 async function msrc(n){if(!n.media_path)return '';/*BUG3*/const u=await Promise.race([sb.storage.from(BUCKET).createSignedUrl(n.media_path,3600),new Promise(ok=>setTimeout(()=>ok({}),8000))]);return u.data&&u.data.signedUrl||''}
 function mhtml(n,src){if(!src)return n.media_path?`<p class="fru-nl">Nicht geladen (${n.kind==='voice'?'Sprachnachricht':esc(n.kind)}). Öffne diese Nachricht noch einmal, wenn du online bist.</p>`:'';/*BUG3*/if(n.kind==='photo')return `<div class="m"><img alt="" src="${esc(src)}"></div>`;if(n.kind==='video')return `<div class="m"><video controls playsinline preload="metadata" src="${esc(src)}"></video></div>`;if(n.kind==='voice')return `<div class="m"><audio controls preload="metadata" src="${esc(src)}"></audio></div>`;return ''}
 const gIx=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%4};
@@ -8260,15 +8276,14 @@ async function layer(onlyNew,intro,opt){opt=opt||{};if(!opt.list&&!notes.length&
  const seen=LS.get('seen',[]);let list=opt.list||(onlyNew?notes.filter(n=>!seen.includes(n.id)&&Date.now()-new Date(n.u)<7*864e5/*BUG3*/):notes);if(!list.length)list=notes;
  if(!ly){ly=document.createElement('div');ly.className='fru-ly';ly.setAttribute('role','dialog');ly.setAttribute('aria-modal','true');ly.setAttribute('aria-label','Nachrichten von deinen Leuten');document.body.appendChild(ly);
   ly.addEventListener('click',async e=>{if(e.target.closest('.fru-close'))return closeLayer();const nv=e.target.closest('.fru-nav');if(nv){ly._go(ly._cur+(nv.classList.contains('fru-next')?1:-1));return}
-   const b=e.target.closest('[data-smile]');if(b){/*ACC*/if(b.dataset.jar==='ask'){const z=ly._ns.find(q=>q.n.id===b.dataset.smile);if(z)happyAcc.friend(b,z.n,nameOf(z.n.author_id),z.src);return}if(b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');b.classList.add('fru-pp');b.querySelector('span').textContent='Gelächelt';
-    const r=await sb.from('moment_reactions').insert({moment_id:b.dataset.smile});if(r.error&&!/duplicate/i.test(r.error.message)){b.setAttribute('aria-pressed','false');b.querySelector('span').textContent='Musste lächeln'}else{/*ACC*/window.__fruMine=[...(window.__fruMine||[]),b.dataset.smile];if(window.happyAcc)setTimeout(()=>b.isConnected&&happyAcc.toJar(b,happyJar.has(b.dataset.smile)?'in':'ask'),1300)}return}
+   const b=e.target.closest('[data-smile]');if(b){/*ACC*/if(b.dataset.jar==='ask'){const z=ly._ns.find(q=>q.n.id===b.dataset.smile);if(z)happyAcc.friend(b,z.n,nameOf(z.n.author_id),z.src);return}if(b.getAttribute('aria-pressed')!=='true')happyBirds.one(b.closest('.fru-sl'))/*BRD*/;return}
    const sl=e.target.closest('.fru-sl');if(sl&&!sl.classList.contains('on')&&ly._sls){const k=ly._sls.indexOf(sl);if(k>=0)ly._go(k)}});
-  addEventListener('keydown',e=>{if(!ly.classList.contains('on')||document.querySelector('.fru-sh.on'))return;if(e.key==='ArrowRight')ly._go(ly._cur+1);else if(e.key==='ArrowLeft')ly._go(ly._cur-1)})}
+  /*BRD*/happyBirds.reader(ly,brdApi);addEventListener('keydown',e=>{if(!ly.classList.contains('on')||document.querySelector('.fru-sh.on'))return;if(e.key==='ArrowRight')ly._go(ly._cur+1);else if(e.key==='ArrowLeft')ly._go(ly._cur-1)})}
  const mine=window.__fruMine||[];const rot=['-2.2deg','1.4deg','-1deg','2deg'];
  const ns=await Promise.all(list.map(async n=>({n,src:await msrc(n)})));
  const cards=ns.map(({n,src},i)=>{const nm=nameOf(n.author_id),was=!opt.opened&&n.lock_kind!=='none'&&!seen.includes(n.id),sm=mine.includes(n.id);
   return `<div class="fru-sl${was?' fru-was':''}"><div class="fru-wrap"><article class="fru-note" style="--r:${rot[i%4]}">${mhtml(n,src)}${n.body?`<p>${esc(n.body)}</p>`:''}${n.link_url&&/^https:\/\//.test(n.link_url)?`<a class="l" href="${esc(n.link_url)}" target="_blank" rel="noopener noreferrer">Link öffnen ↗</a>`:''}<div class="fru-by"><span class="fru-av g${gIx(n.author_id)}">${esc(nm.slice(0,1).toUpperCase())}</span>${esc(nm)} · ${esc(when(n.t))}${n.lock_kind==='low'?' · für einen Tag wie heute':''}</div></article>${was?ENV(nm,1):''}</div>
-  <button type="button" class="fru-sun" data-smile="${esc(n.id)}" aria-pressed="${sm}"><i>${ICO.sun}</i><span>${sm?'Gelächelt':'Musste lächeln'}</span></button></div>`});
+  <button type="button" class="fru-sun" data-smile="${esc(n.id)}" aria-pressed="${sm}">${BIRD}<span>${sm?'Geschickt':'Vogel schicken'}</span></button><p class="brd-h">${esc(brdHint(n))}</p></div>`});
  const sc=(opt.list?[]:sealed).map(x=>{const low=x.lock_kind!=='date',d=low?0:inDays(x.open_at);/*BUG3*/
   return `<div class="fru-sl fru-ssl"><div class="fru-seal"><div class="fru-stx"><span>${x.occasion?esc(x.occasion)+' · ':''}${esc(x.author_name)} hat dir das geschrieben</span><b class="${low?'fru-lw':''}">${low?'Für einen trüben Tag':d<1?'Heute':d===1?'Morgen':(d)+' Tage'}</b><span>${low?'Öffnet sich an einem Tag, an dem es dir nicht gut geht':'Öffnet sich am '+(esc(new Date(x.open_at).toLocaleDateString('de-DE',{day:'numeric',month:'long'})))}</span></div><div class="fru-envs"><div class="fru-env fru-bk"></div>${ENV(x.author_name)}</div></div></div>`});
  const all=[...cards,...sc],bgs=[...ns.map(x=>x.n.kind==='photo'&&x.src?x.src:''),...(opt.list?[]:sealed).map(()=>'night')];
@@ -8286,7 +8301,7 @@ async function layer(onlyNew,intro,opt){opt=opt||{};if(!opt.list&&!notes.length&
  trk.addEventListener('scroll',()=>requestAnimationFrame(act),{passive:true});
  ly.classList.add('on');R.classList.add('fru-open');history.pushState({fruly:1},'');requestAnimationFrame(act);
  LS.set('seen',[...new Set([...seen,...list.map(n=>n.id)])].slice(-200));unseen=0;
- const sm=LS.get('smiles',[]);LS.set('smiles',[...new Set([...sm,...(window.__fruRs||[]).map(x=>x.moment_id+x.user_id)])].slice(-400));smiles=[];paintRow();
+ const sm=LS.get('smiles',[]);LS.set('smiles',[...new Set([...sm,...(window.__fruRs||[]).map(brdKey)/*BRD*/])].slice(-400));smiles=[];paintRow();
  setTimeout(()=>ly.querySelector('.fru-close')?.focus({preventScroll:true}),80)}
 function closeLayer(fromPop){if(!ly)return;ly.classList.remove('on');R.classList.remove('fru-open');ly.querySelectorAll('video,audio').forEach(m=>{try{m.pause()}catch(e){}});if(!fromPop&&history.state&&history.state.fruly)history.back()}
 /* special days take the screen once; everyday notes wait in the Letterbox */
@@ -8302,7 +8317,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-mood
 async function start(){segKept();try{if(!localStorage.getItem(TOK)&&!JOIN){paintRow();return}await who();paintRow();/*BUG4*/if(JOIN){if(user||!LV.will('code'))openJoin(user?'in':'up');return}if(!me)return;await arrived();await fetchNotes();maybeShow()}catch(e){paintRow()}}
 new MutationObserver(()=>segKept()).observe(document.body,{childList:true});
 const ld=$('ld');if(ld)new MutationObserver(()=>{const b=$('fruBox'),d=$('ldDoors'),gr=$('ldGrid')||d;if(d&&(!b||b.parentNode!==gr.parentNode||!(gr.compareDocumentPosition(b)&4)))paintRow()}).observe(ld,{childList:true,subtree:true});
-/*BUG3*/const tokId=v=>{try{return JSON.parse(v).user.id||''}catch(e){return ''}},forget=()=>{/*JOI*/joinedHide();me=null;user=null;circle=null;members=[];notes=[];sealed=[];smiles=[];arcAll=[];arcSent=[];noteOff()};
+/*BUG3*/const tokId=v=>{try{return JSON.parse(v).user.id||''}catch(e){return ''}},forget=()=>{/*JOI*/joinedHide();me=null;user=null;circle=null;members=[];notes=[];sealed=[];smiles=[];/*BRD*/if(window.happyBirds)happyBirds.home([],[]);arcAll=[];arcSent=[];noteOff()};
 const again=()=>{if(lost&&isIn())who().then(()=>{paintRow();if(JOIN&&!me){openJoin('in');return}if(me)return fetchNotes().then(maybeShow)}).catch(()=>{})};addEventListener('online',()=>setTimeout(again,800));
 addEventListener('storage',e=>{if(e.key===TOK&&tokId(e.newValue)!==tokId(e.oldValue)){forget();start()}});/*ACC*/addEventListener('happy:in',()=>{me=null;const go=()=>document.querySelector('.emb-sh.emb-on')?setTimeout(go,400):start().then(()=>{/*BUG4*/const t=LS.get('start',0);LS.set('start',0);if(Date.now()-t<9e5&&!me)openJoin('in',true)});go()});addEventListener('happy:gone',()=>{forget();LS.set('mem',0);paintRow()});
 /*BUG4*/function renew(){if(!ly||!ly.classList.contains('on')||!ly._ns||Date.now()-ly._at<3e6)return;ly._at=Date.now();
@@ -11578,7 +11593,7 @@ const chTitle=x=>x.c==null?x.b.t:(TT[x.k+':'+x.c]||x.b.t);
 /* Manu's postcard: shown for 8 days after he posts it. Cached so Home paints it at once. */
 const FRESH=8*864e5;
 function manuCard(){const m=LS.get('happy.pc',null);return m&&m.body&&Date.now()-new Date(m.t)<FRESH?m:null}
-function card(){const m=manuCard();if(m)return{by:'manu',body:m.body,img:m.img||'',t:m.t};const a=AUTO[mod(weekIdx(),AUTO.length)];return{by:'happy',body:a[1],img:a[0]}}
+function card(){const m=manuCard();if(m)return{by:'manu',id:m.id/*STP*/,body:m.body,img:m.img||'',t:m.t};const a=AUTO[mod(weekIdx(),AUTO.length)];return{by:'happy',body:a[1],img:a[0]}}
 const dstr=d=>d.toLocaleDateString('de-DE',{day:'numeric',month:'short'}).toUpperCase();
 function html(p,x){const ws=weekStart();
  return `<p class="pc-k"><span>Sonntagspost</span><span class="pc-stamp" aria-hidden="true">${esc(dstr(p.t?new Date(p.t):ws))}</span></p>
@@ -11602,6 +11617,7 @@ function layer(inner,label){const v=document.createElement('div');v.className='p
 function open(){const p=card(),x=current();const L=layer(`<div class="pc" style="margin:0;box-shadow:none;background:none;padding:6px 0 0">${html(p,x).replace(/<button type="button" class="pc-own"[\s\S]*$/,'')}</div>`,'Sonntagspost');
  L.v.querySelector('.pc').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='read'){let go=()=>{go=()=>{};onClick({target:a})};addEventListener('popstate',()=>go(),{once:true});setTimeout(()=>go(),350);L.close()}});
  if(owner){const b=document.createElement('button');b.type='button';b.className='tdy-pw';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'+(p.by==='manu'?'Neue Postkarte schreiben':'Postkarte dieser Woche schreiben');b.onclick=()=>{let go=()=>{go=()=>{};writer()};addEventListener('popstate',()=>go(),{once:true});setTimeout(()=>go(),350);L.close()};L.v.querySelector('.pc').append(b)}/*TDY*/
+ /*STP*/if(p.by==='manu'&&p.id&&window.happyStamps)happyStamps.door(L,p,owner);
  if(window.happyEmber&&happyEmber.express)happyEmber.express('happy',1.4)}
 /* fetch the newest postcard (plain REST, no library) */
 async function refresh(){try{const r=await fetch(SB+'/rest/v1/postcards?select=id,created_at,body,photo_path&order=created_at.desc&limit=1',{headers:{apikey:KEY}});if(!r.ok)return;const j=await r.json();const p=j[0];
@@ -11610,7 +11626,7 @@ async function refresh(){try{const r=await fetch(SB+'/rest/v1/postcards?select=i
  const m={id:p.id,body:p.body,t:p.created_at,img:p.photo_path?SB+'/storage/v1/object/public/postcards/'+p.photo_path:''};
  if(!old||old.id!==m.id||old.body!==m.body){LS.set('happy.pc',m);if(m.img){const i=new Image();i.onload=i.onerror=paint;i.src=m.img}else paint()}}catch(e){}}
 /* owner: Manu's accounts see "Write this week's postcard" */
-async function checkOwner(){try{if(!localStorage.getItem(TOK)||!window.happyKeep||!happyKeep.client)return;const c=await happyKeep.client();if(!c)return;const r=await c.rpc('is_postcard_owner');if(r.data===true){owner=true;paint()}}catch(e){}}
+async function checkOwner(){try{if(!localStorage.getItem(TOK)||!window.happyKeep||!happyKeep.client)return;const c=await happyKeep.client();if(!c)return;const r=await c.rpc('is_postcard_owner');if(r.data===true){owner=true;paint();/*STP*/const p=card();if(p.by==='manu'&&window.happyStamps)happyStamps.news(p)}}catch(e){}}
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/jpeg',.85)};im.onerror=rej;im.src=u})}
 /*BUG4*//* words and photo wait on this phone until the postcard is sent */
 const PC='happy.pc.draft',LV=window.happyLeave;addEventListener('happy:gone',()=>LV.del(PC));LV.room('postcard',()=>document.querySelector('.pcv.on #pcwT')?1:0,()=>{if(localStorage.getItem(TOK))writer()});
@@ -11618,7 +11634,7 @@ function writer(){let blob=null,coming=null;
  const L=layer(`<h2>Die Postkarte dieser Woche</h2><label class="pcw-ph" id="pcwPh">Füg ein Foto von einem Moment hinzu<input type="file" accept="image/*" hidden id="pcwF"></label>
  <textarea class="pcw-ta" id="pcwT" maxlength="240" placeholder="Ein bis drei Zeilen. Alle auf Happy sehen das."></textarea>
  <div class="pcw-row"><span id="pcwN">0/240</span><button type="button" class="pcw-go" id="pcwGo" disabled>An alle schicken</button></div>
- <div class="pcw-row"><span>Unterschrieben mit „— Manu“. Keine Antworten, keine Namen. 8 Tage zu sehen.</span></div>`,'Postkarte dieser Woche schreiben');
+ <div class="pcw-row"><span>Unterschrift „— Manu“. Wer sie liest, kann eine Marke aufkleben, ohne Namen. 8 Tage zu sehen.</span></div>`,'Postkarte dieser Woche schreiben');/*STP*/const fst=window.happyStamps&&happyStamps.first();if(fst)L.v.querySelector('.pcw-ta').after(fst);
  const t=L.v.querySelector('#pcwT'),go=L.v.querySelector('#pcwGo'),ph=L.v.querySelector('#pcwPh');
  t.oninput=()=>{L.v.querySelector('#pcwN').textContent=t.value.length+'/240';go.disabled=!t.value.trim();t.value.trim()||blob?LV.set(PC,{t:t.value,p:!!blob}):LV.del(PC)};
  const pic=()=>{ph.style.backgroundImage='url('+URL.createObjectURL(blob)+')';ph.firstChild.textContent=''},w=LV.get(PC,null);
@@ -11628,7 +11644,7 @@ function writer(){let blob=null,coming=null;
   const job=coming=(async()=>{try{blob=await shrink(f);pic();LV.set(PC,{t:t.value,p:true});happyJar.store.put('pc-draft',blob).catch(()=>{});return true}catch(x){ph.firstChild.textContent='Dieses Foto hat nicht geladen. Versuch ein anderes.'}finally{LV.unmark()}})();job.then(()=>{if(coming===job)coming=null})};
  go.onclick=async()=>{go.disabled=true;/*BUG4*/if(coming){go.textContent='Einen Moment…';if(!await coming){go.disabled=false;go.textContent='An alle schicken';return}}go.textContent='Wird gesendet…';try{const c=await happyKeep.client();let path=null;
   if(blob){path=Date.now().toString(36)+'.jpg';const u=await c.storage.from('postcards').upload(path,blob,{contentType:'image/jpeg'});if(u.error)throw u.error}
-  const ins=await c.from('postcards').insert({body:t.value.trim(),photo_path:path});if(ins.error)throw ins.error;
+  const ins=await c.from('postcards').insert({body:t.value.trim(),photo_path:path}).select('id').single();if(ins.error)throw ins.error;/*STP*/{const b=fst&&fst.querySelector('[aria-pressed=true]');if(b&&ins.data)await happyStamps.send(ins.data.id,b.dataset.k).catch(()=>{})}
   LV.del(PC);happyJar.store.del('pc-draft').catch(()=>{});L.close();await refresh();paint();if(window.happyEmber)happyEmber.toast('Gesendet. Jetzt sehen es alle auf der Startseite.')}catch(x){go.disabled=false;go.textContent='Noch einmal versuchen'}}}
 paint();
 const ld=$('ld');if(ld)new MutationObserver(()=>{const d=$('ldDoors'),el=$('gftCard');if(d&&(!el||!el.isConnected))paint()}).observe(ld,{childList:true,subtree:true});
@@ -12004,10 +12020,10 @@ function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)ret
  const own=$('gftCard')&&$('gftCard').querySelector('.pc-own');let ob=$('ftuOwn');
  if(own){if(!ob){ob=document.createElement('button');ob.type='button';ob.id='ftuOwn';ob.className='ftu-own';ob.addEventListener('click',()=>{const o=$('gftCard')&&$('gftCard').querySelector('.pc-own');if(o)o.click()})}if(ob.getAttribute('aria-label')!==own.textContent){ob.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Schreiben</span>';ob.title=own.textContent;ob.setAttribute('aria-label',own.textContent)}}/*TDY*/else if(ob){ob.remove();ob=null}
  if(!el.isConnected)q.before(el);if(ob&&!ob.isConnected)el.after(ob);order();
- const k=key(p)+seen;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
+ /*STP*/const nw=!!(window.happyStamps&&happyStamps.isNew());const k=key(p)+seen+nw;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
  el.setAttribute('aria-label',seen?'Die Postkarte dieser Woche noch einmal öffnen':'Eine Postkarte ist für dich gekommen. Öffne sie');
  el.innerHTML=`<span class="ftu-art" aria-hidden="true"><span class="ftu-bk"></span><span class="ftu-pc" style="background-image:url('${esc(p.img||'img/home/sunrise.jpg')}')"></span><span class="ftu-fr"></span><span class="ftu-fl"></span><span class="ftu-seal"></span></span>
- <span class="ftu-tx"><span class="ftu-k">Sonntagspost</span><span class="ftu-t">${seen?'Die Postkarte dieser Woche':'Eine Postkarte ist da'}</span><span class="ftu-s">${esc(seen?(from)+' · und ein ruhiges Kapitel':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'Öffnen'}</span>`}
+ <span class="ftu-tx"><span class="ftu-k">Sonntagspost</span><span class="ftu-t">${nw/*STP*/?'Neue Briefmarken':seen?'Die Postkarte dieser Woche':'Eine Postkarte ist da'}</span><span class="ftu-s">${esc(seen?(from)+' · und ein ruhiges Kapitel':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'Öffnen'}</span>`}
 function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!el.classList.contains('ftu-seen');
  LS.set('happy.ftu.pc',key(p));
  if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},/*MOT*/380)}else{happyPostcard.open();setTimeout(env,500)}}
@@ -14359,6 +14375,220 @@ html.wld-clear:not(.wld-lt) body #spRow.sp-row button:not([aria-current=true]){o
 .vt .tk:not([aria-pressed=true])::before{content:"";width:22px;height:22px;box-sizing:border-box;border:2px solid #77716a;border-radius:50%;grid-area:1/1}.vt .tk svg{grid-area:1/1}
 </style>
 <!-- HNT END -->
+<!-- BRD START: paper birds, the answer to a circle note. Hold the note, it folds into a bird, let go and it flies to the person who wrote it. Source: happy-web/extras/birds/brd.src.html -->
+<style id="brdCss">
+.fru-ly .fru-note{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:scale .3s cubic-bezier(.32,.72,0,1)}
+.fru-ly .fru-note img{-webkit-touch-callout:none;-webkit-user-drag:none}
+.fru-ly.brd-on .fru-sl.on .fru-note{scale:.97}
+.fru-ly.brd-on .ft,.fru-ly.brd-on .hd,.fru-ly.brd-on .fru-nav{opacity:.25;transition:opacity .3s}
+/* the glow behind a note is wider than its slide: without this a swipe could push the note itself aside */
+.fru-ly .fru-sl{overflow-x:hidden}
+.fru-sun{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fru-sun i.brd-i{background:radial-gradient(circle at 50% 36%,#FFD98A,#EE7B34)}
+.fru-sun i.brd-i img{width:78%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none}
+.brd-h{margin:0;max-width:300px;min-height:44px;display:grid;place-items:center;text-align:center;font:600 15px/1.35 var(--ft),system-ui,sans-serif;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.brd-h button{border:0;background:none;color:inherit;font:inherit;font-weight:700;min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.fru-sl.fru-was .brd-h{opacity:0}.fru-sl.fru-was.fru-opn .brd-h{opacity:1;transition:opacity .4s 1.3s}
+.fru-ly>.brd-g{position:absolute;z-index:3;overflow:hidden;pointer-events:none;background:#FFFCF6;color:#4a4238;border-radius:5px;padding:14px;font:700 21px/1.2 var(--ft),system-ui,sans-serif;letter-spacing:-.02em;filter:drop-shadow(0 14px 14px rgba(0,0,0,.4))}
+.brd-g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fru-ly>.brd-b,.brd-sky>.brd-b{position:absolute;left:0;top:0;z-index:4;pointer-events:none;filter:drop-shadow(0 9px 8px rgba(0,0,0,.32))}
+.brd-b canvas,.brd-t canvas{display:block;width:100%;height:auto}
+.fru-ly>.brd-b canvas{animation:brdBob 1.4s ease-in-out infinite alternate}
+@keyframes brdBob{from{transform:translateY(4px) rotate(2deg) scaleY(1.03)}to{transform:translateY(-5px) rotate(-4deg) scaleY(.95)}}
+.brd-sky{position:absolute;left:0;right:0;top:0;overflow:hidden;overflow:clip;pointer-events:none;z-index:3}
+.brd-t{position:absolute;border:0;background:none;padding:0;margin:0;cursor:pointer;pointer-events:auto;font:700 13px/1 var(--ft),system-ui,sans-serif;color:#18181B;-webkit-tap-highlight-color:transparent;transition:transform .14s}
+.brd-t::before{content:"";position:absolute;inset:-6px -4px}
+.brd-t:active{transform:scale(.95)}
+.brd-t:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.brd-t canvas{filter:drop-shadow(0 6px 5px rgba(0,0,0,.34))}
+.brd-t span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#FFFCF6;border-radius:6px;padding:4px 7px 5px}
+.det-own .det-md img,.det-own .det-md video{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:40vh;max-height:40svh;object-fit:cover;border-radius:3px;margin-bottom:12px}
+.brd-own{flex:none;width:64px}.brd-own canvas{display:block;width:100%;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
+.fru-ms img.brd-m{width:20px;height:auto;flex:none;filter:drop-shadow(0 1px 1px rgba(90,60,20,.7))}
+@media(prefers-reduced-motion:reduce){.fru-ly>.brd-b canvas{animation:none}}
+</style>
+<script id="brdJs">
+window.happyBirds=(()=>{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,E='cubic-bezier(.32,.72,0,1)',W=404,H=360,MAX=7,SRC='img/letters/bird.webp';
+/* every paper face of the bird: where it is on the picture, and which part of the note is on it (render/bird.py) */
+const T=[[[[204.0,244.1],[285.7,-0.8],[186.5,128.7]],[[1.012,-0.062],[0.873,-0.671],[0.789,-0.335]]],[[[120.0,231.9],[198.0,359.0],[221.0,271.4]],[[0.399,0.181],[0.63,0.496],[0.63,0.286]]],[[[204.0,244.1],[186.5,128.7],[141.3,236.6]],[[1.142,-0.192],[0.919,-0.465],[0.961,-0.184]]],[[[120.0,231.9],[-0.5,93.9],[152.8,266.8]],[[1.309,-0.729],[0.952,-1.023],[1.372,-0.603]]],[[[322.7,159.5],[285.7,-0.8],[204.0,244.1]],[[1.05,-0.226],[0.743,-0.541],[0.882,0.068]]],[[[175.0,319.1],[198.0,359.0],[120.0,231.9]],[[1.8,-0.884],[1.8,-0.674],[1.569,-0.989]]],[[[129.8,290.6],[-0.5,93.9],[120.0,231.9]],[[2.542,-1.773],[2.122,-2.193],[2.479,-1.899]]],[[[268.9,285.7],[221.0,271.4],[198.0,359.0]],[[0.71,0.29],[0.5,0.416],[0.5,0.626]]],[[[198.0,359.0],[175.0,319.1],[268.9,285.7]],[[1.67,-0.544],[1.67,-0.754],[1.88,-0.88]]],[[[261.8,282.8],[322.7,159.5],[204.0,244.1]],[[0.928,0.206],[0.92,-0.096],[0.752,0.198]]],[[[127.1,251.3],[53.6,266.2],[186.3,262.5]],[[2.131,-1.286],[2.089,-1.005],[2.312,-1.278]]],[[[269.1,304.8],[356.8,231.9],[268.9,285.7]],[[1.456,-0.372],[1.75,-0.784],[1.49,-0.49]]],[[[186.3,262.5],[181.0,306.2],[247.6,297.5]],[[1.922,-0.888],[2.09,-0.594],[2.098,-0.896]]],[[[268.9,285.7],[356.8,231.9],[246.0,328.7]],[[2.66,-1.66],[2.92,-1.954],[2.626,-1.542]]],[[[53.6,266.2],[11.1,283.4],[186.3,262.5]],[[1.959,-0.875],[2.043,-0.539],[2.182,-1.148]]],[[[186.3,262.5],[11.1,283.4],[181.0,306.2]],[[2.052,-1.018],[1.913,-0.409],[2.22,-0.724]]],[[[356.8,231.9],[347.0,249.7],[403.5,282.7]],[[1.88,-0.914],[1.838,-0.822],[2.019,-0.809]]],[[[403.5,282.7],[338.2,258.8],[356.8,231.9]],[[3.189,-1.979],[3.008,-1.992],[3.05,-2.084]]]];
+const WING=[0,2,4,9,10,14,15];
+const PAPER=['#FFF6E4','#FBD8CC','#CFE3F8','#D9EDC8'];
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%4};
+let ready=null;const shade=new Image();
+const load=()=>ready=ready||new Promise((ok,no)=>{shade.onload=()=>ok();shade.onerror=()=>{ready=null;no()};shade.src=SRC});
+/* the note as paper: its words, its photo, or the wave of a voice */
+function paper(n,el,col){const c=document.createElement('canvas'),S=c.width=c.height=320,g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,S,S);
+ const w=el&&(el.naturalWidth||el.videoWidth),h=el&&(el.naturalHeight||el.videoHeight);
+ if(w&&h){const k=Math.max(S/w,S/h);try{g.drawImage(el,(S-w*k)/2,(S-h*k)/2,w*k,h*k);g.globalAlpha=.24;g.fillRect(0,0,S,S);c.pic=1;return c}catch(e){}}
+ g.fillStyle='#4A4238';
+ if(n.kind==='voice'&&!n.body){for(let y=0;y<4;y++)for(let i=0;i<20;i++){const a=8+30*Math.abs(Math.sin(i*1.7+y*2.3)*Math.cos(i*.6+y));g.fillRect(i*16+4,y*80+40-a,8,a*2)}return c}
+ let t=n.body||'';if(!t&&n.link_url)try{t=new URL(n.link_url).hostname.replace(/^www\./,'')}catch(e){}if(!t)return c;
+ g.font='700 27px '+(getComputedStyle(document.documentElement).getPropertyValue('--ft')||'system-ui')+',system-ui,sans-serif';g.textBaseline='top';
+ const ws=t.split(/\s+/);let i=0;for(let y=4;y<S;y+=34){let l='';while(l.length<60){const x=l+(l?' ':'')+ws[i%ws.length];if(l&&g.measureText(x).width>S-8)break;l=x;i++}g.fillText(l,4,y)}
+ return c}
+function draw(n,el,uid,w){const c=document.createElement('canvas'),k=w*Math.min(2,devicePixelRatio||1)/W;c.width=Math.round(W*k);c.height=Math.round(H*k);const g=c.getContext('2d'),col=PAPER[hue(uid)],S=320,tex=paper(n,el,col),pt=g.createPattern(tex,'repeat');
+ g.drawImage(shade,0,0,c.width,c.height);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='source-atop';
+ /* a photo is on the wings only: tail, neck and head stay paper, so the bird stands out from its own photo */
+ for(const [i,[p,q]] of T.entries()){if(tex.pic&&!WING.includes(i))continue;const [x0,y0,x1,y1,x2,y2]=p.flat().map(v=>v*k),[u0,v0,u1,v1,u2,v2]=q.flat().map(v=>v*S),d=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0);if(!d)continue;
+  const a=((x1-x0)*(v2-v0)-(x2-x0)*(v1-v0))/d,b=((x2-x0)*(u1-u0)-(x1-x0)*(u2-u0))/d,e=((y1-y0)*(v2-v0)-(y2-y0)*(v1-v0))/d,f=((y2-y0)*(u1-u0)-(y1-y0)*(u2-u0))/d;
+  g.save();g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x2,y2);g.closePath();g.clip();g.transform(a,e,b,f,x0-a*u0-b*v0,y0-e*u0-f*v0);g.fillStyle=pt;g.beginPath();g.moveTo(u0,v0);g.lineTo(u1,v1);g.lineTo(u2,v2);g.closePath();g.fill();g.restore()}
+ g.globalCompositeOperation='multiply';g.drawImage(shade,0,0,c.width,c.height);return c}
+const pic=src=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();const t=setTimeout(()=>ok(null),6000);i.onload=()=>{clearTimeout(t);ok(i)};i.onerror=()=>{clearTimeout(t);ok(null)};i.src=src});
+
+/* ---------- the reader: hold, fold, let go ---------- */
+const SPOT=[[.5,.24],[.2,.2],[.8,.2],[.36,.12],[.65,.115],[.1,.1],[.9,.095]],SIZE=[1,.8,.85,.62,.62,.5,.52];
+let ly=null,A=null,st=null,flock=[],every=0,mute=0;
+function fold(sl){const i=flock.length;if(i>=MAX)return;const o=A.get(sl);if(!o)return;const a=ly.getBoundingClientRect(),nt=sl.querySelector('.fru-note'),r=nt.getBoundingClientRect(),x0=r.left-a.left+r.width/2,y0=Math.max(a.height*.3,Math.min(a.height*.6,r.top-a.top+r.height/2)),mw=Math.min(a.width,760),x1=a.width/2+(SPOT[i][0]-.5)*mw,y1=a.height*SPOT[i][1]+14,s=SIZE[i],w=a.width>760?150:124;
+ const el=nt.querySelector('.m img,.m video'),b=document.createElement('div');b.className='brd-b';b.style.cssText=`width:${w}px;margin:${-w*H/W/2}px 0 0 ${-w/2}px`;b.append(draw(o.n,el,A.uid(),w));b._p=[x1,y1,s];ly.append(b);flock.push(b);
+ if(i&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
+ b.style.transform=`translate(${x1}px,${y1}px) scale(${s})`;if(RM)return;
+ const g=document.createElement('div');g.className='brd-g';g.style.cssText=`left:${r.left-a.left}px;top:${r.top-a.top}px;width:${r.width}px;height:${r.height}px`;if(el&&el.tagName==='IMG'){const m=new Image();m.src=el.src;m.alt='';g.append(m)}else g.textContent=o.n.body||'';ly.append(g);
+ const P=['0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%','18% 18%,50% 0%,82% 18%,100% 50%,82% 82%,50% 100%,18% 82%,0% 50%','30% 40%,56% 8%,64% 44%,86% 50%,60% 62%,48% 84%,40% 62%,16% 56%'].map(p=>`polygon(${p})`);
+ const end=()=>g.remove();g.animate([{clipPath:P[0],transform:'none',opacity:i?0:.9},{clipPath:P[1],transform:'translateY(-14px) rotate(-6deg) scale(.7)',opacity:1,offset:.5},{clipPath:P[2],transform:'translateY(-34px) rotate(-10deg) scale(.42)',opacity:1,offset:.85},{clipPath:P[2],transform:'translateY(-40px) rotate(-10deg) scale(.4)',opacity:0}],{duration:480,easing:'ease-in-out'}).finished.then(end,end);setTimeout(end,900);
+ b.animate([{transform:`translate(${x0}px,${y0-30}px) scale(.5)`,opacity:0},{transform:`translate(${x0}px,${y0-44}px) scale(1.12)`,opacity:1,offset:.25},{transform:`translate(${x1}px,${y1}px) scale(${s})`,opacity:1}],{duration:900,delay:330,fill:'backwards',easing:E})}
+function fly(){const f=flock;flock=[];const aw=ly.clientWidth,ah=ly.clientHeight;f.forEach((b,i)=>{const [x,y,s]=b._p,d=RM?300:1150,dl=RM?0:i*90;
+  b.animate(RM?[{opacity:1},{opacity:0}]:[{transform:`translate(${x}px,${y}px) scale(${s})`},{transform:`translate(${x+aw*.2}px,${y+14}px) scale(${s*1.05}) rotate(4deg)`,offset:.3},{transform:`translate(${aw+160}px,${y-ah*.2}px) scale(${s*.55}) rotate(-12deg)`}],{duration:d,delay:dl,fill:'forwards',easing:'cubic-bezier(.5,0,.75,.6)'});setTimeout(()=>b.remove(),d+dl+60)})}
+const drop=()=>{flock.forEach(b=>b.remove());flock=[]};
+function clear(){if(!st)return;clearTimeout(st.t);clearInterval(every);st=null;ly.classList.remove('brd-on')}
+function cancel(){if(!st)return;const on=st.on,sl=st.sl;clear();if(on){mute=Date.now();drop();A.say(sl,'idle')}}
+async function begin(){const s=st;if(!s)return;s.on=1;ly.classList.add('brd-on');A.say(s.sl,'hold',1);if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}
+ try{await load()}catch(e){if(st===s)cancel();return}if(st!==s)return;s.t0=1;fold(s.sl);every=setInterval(()=>{fold(s.sl);A.say(s.sl,'hold',flock.length);if(flock.length>=MAX)clearInterval(every)},620)}
+function letgo(){const s=st;if(!s)return;clear();if(!s.on)return;mute=Date.now();const n=Math.max(1,flock.length);if(!flock.length&&s.t0===undefined){A.say(s.sl,'idle');return}
+ setTimeout(fly,RM?0:flock.length===1?760:320);A.send(s.sl,n)}
+function reader(el,api){ly=el;A=api;load().catch(()=>{});
+ el.addEventListener('pointerdown',e=>{if(st)return cancel();if(e.button||!e.isPrimary)return;const sl=e.target.closest('.fru-sl.on'),z=e.target.closest('.fru-note,.fru-sun');if(!sl||!z||e.target.closest('a,audio,video,.frs-card,button:not(.fru-sun)')||!A.can(sl)||z.matches('.fru-sun')&&z.dataset.jar)return;
+  st={sl,x:e.clientX,y:e.clientY,t:setTimeout(begin,320)}});
+ el.addEventListener('pointermove',e=>{if(st&&!st.on&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>10)clear()});
+ el.addEventListener('pointerup',letgo);el.addEventListener('pointercancel',cancel);addEventListener('pointerup',e=>{if(st&&!el.contains(e.target))letgo()});
+ el.addEventListener('touchmove',e=>{if(st&&st.on&&e.cancelable)e.preventDefault()},{passive:false});
+ el.addEventListener('contextmenu',e=>{if(st)e.preventDefault()});el.addEventListener('dragstart',e=>{if(e.target.closest('.fru-note,.fru-sun'))e.preventDefault()});
+ el.addEventListener('click',e=>{if(Date.now()-mute<450&&!e.target.closest('.fru-close,.fru-nav,.brd-h')){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('visibilitychange',()=>document.hidden&&cancel());addEventListener('blur',cancel)}
+/* one tap on the button = one bird */
+async function one(sl){if(st||!A.can(sl))return;try{await load()}catch(e){}if(shade.naturalWidth){fold(sl);setTimeout(fly,RM?0:1000)}A.send(sl,1)}
+
+/* ---------- the writer: on Home a flock flies past and one bird stays beside Ember for a day ---------- */
+const KEY='happy.birds',get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+let box=null,here=[],sig='',io=null,run=0;
+function place(){if(!box||!here.length||!window.happyStone)return;const s=happyStone(),sk=document.querySelector('.wld-sky');if(!s||!sk)return;const h=sk.offsetHeight+'px';if(box.style.height!==h)box.style.height=h;const b=box.getBoundingClientRect(),big=innerWidth>760,w=big?86:66;
+ const g=big?26:14,x1=s.x-b.left-w-(big?74:52),y1=s.y-b.top-w*H/W-(big?6:24);
+ here.forEach((o,i)=>{const k=i===2&&!big?.8:1,x=i===2&&!big?x1-w*.5:x1-i*(w+g),y=y1+(big?[8,-6,12]:[0,-14,-66])[i];o.w=w*k;o.x=x;o.y=y;o.b.hidden=x<4;o.b.style.left=x+'px';o.b.style.top=y+'px';o.b.style.width=w*k+'px'})}
+async function home(list,seen){const m=get(),now=Date.now(),by=new Map();for(const o of list){if(m[o.key]?now-m[o.key]>864e5:seen.includes(o.key))continue;const p=by.get(o.uid);if(!p||o.at>p.at)by.set(o.uid,o)}
+ const L=[...by.values()].sort((a,b)=>b.at<a.at?-1:1).slice(0,3),k=L.map(o=>o.key).join();if(k===sig&&(box||!k))return;sig=k;const me=++run;if(io){io.disconnect();io=null}if(box){box.remove();box=null}here=[];if(!L.length)return;
+ const ld=document.getElementById('ld');if(!ld)return;const P=await Promise.all(L.map(o=>o.pic?o.pic().then(pic).catch(()=>null):null));try{await load();if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){sig='';return}if(me!==run)return;
+ box=document.createElement('div');box.className='brd-sky';here=L.map((o,i)=>{const b=document.createElement('button');b.type='button';b.className='brd-t';b.setAttribute('aria-label','Ein Papiervogel von '+(o.name)+'. Öffne die Nachricht, die du geschickt hast');b.append(draw(o.n,P[i],o.uid,86));const t=document.createElement('span');t.textContent=o.name;b.append(t);b.addEventListener('click',()=>o.open());box.append(b);return{...o,b,img:P[i]}});
+ ld.append(box);place();const ro=new ResizeObserver(place);const sk=document.querySelector('.wld-sky');if(sk)ro.observe(sk);
+ const fresh=here.filter(o=>!m[o.key]);if(!fresh.length)return;fresh.forEach(o=>o.b.style.visibility='hidden');
+ io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting)||document.hidden)return;io.disconnect();io=null;setTimeout(()=>{if(me===run)arrive(fresh)},700)});fresh.forEach(o=>io.observe(o.b))}
+function arrive(fresh){const m=get();fresh.forEach(o=>m[o.key]=Date.now());for(const k in m)if(Date.now()-m[k]>40*864e5)delete m[k];set(m);place();const bw=box.clientWidth;
+ fresh.forEach((o,j)=>{const show=()=>{o.b.style.visibility=''};if(RM){show();return}const t0=j*900;
+  for(let i=1;i<Math.min(MAX,o.birds||1);i++){const s=[0,.8,.72,.6,.62,.48,.5][i],b=document.createElement('div');b.className='brd-b';b.style.width=o.w*s*1.2+'px';b.append(draw(o.n,o.img,o.uid,o.w));box.append(b);const y=o.y-60-i*17;b.animate([{transform:`translate(-120px,${y+70}px) rotate(6deg)`},{transform:`translate(${bw*.5}px,${y-14}px) rotate(-3deg)`,offset:.5},{transform:`translate(${bw+60}px,${y-70}px) rotate(-9deg) scale(.7)`}],{duration:2500,delay:t0+i*170,fill:'both',easing:'linear'});setTimeout(()=>b.remove(),t0+i*170+2560)}
+  setTimeout(show,t0);o.b.animate([{transform:`translate(${-o.x-130}px,-70px) rotate(8deg) scale(1.5)`},{transform:'translate(-18px,-34px) rotate(-8deg) scale(1.06)',offset:.8},{transform:'none'}],{duration:1500,delay:t0,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'});
+  const t=o.b.querySelector('span');t.animate([{opacity:0},{opacity:1}],{duration:260,delay:t0+1450,fill:'backwards'})})}
+return{reader,one,home,busy:()=>!!st,
+ /* the bird next to a note you sent */
+ async own(el,n,uid,src){try{const p=await pic(n.kind==='photo'?src:'');await load();el.replaceChildren(draw(n,p,uid,64))}catch(e){}},
+ img:'<img class="brd-m" src="'+SRC+'" alt="">'}
+})();
+</script>
+<!-- BRD END -->
+<!-- STP START: stamps on the Sunday postcard. Readers stick on where it found them, nobody's name is sent. Source: happy-web/extras/birds/stp.src.html -->
+<style id="stpCss">
+.stp-s{display:block;position:relative;aspect-ratio:104/126;filter:drop-shadow(0 3px 3px rgba(40,24,8,.36))}
+.stp-s svg{display:block;width:100%;height:100%}
+.stp-go{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin:18px 0 0;min-height:64px;padding:8px 18px;border:0;border-radius:16px;background:#2B1B10;color:#FBF4E8;font:700 17px var(--ft),system-ui,sans-serif;cursor:pointer;transition:transform .14s}
+.stp-go:active,.stp-w button:active{transform:scale(.97)}
+.stp-go>span{display:flex}.stp-go .stp-s{width:36px;margin:-14px -7px -6px}.stp-go .stp-s:nth-child(1){transform:rotate(-9deg)}.stp-go .stp-s:nth-child(2){transform:rotate(5deg) translateY(-3px)}
+.stp-bk h2{margin:2px 44px 16px 2px;min-height:2.3em;font:750 25px/1.15 var(--ft),system-ui,sans-serif;letter-spacing:-.025em;color:#2B1B10;text-wrap:balance;outline:none;display:flex;align-items:center}
+.stp-f{position:relative;aspect-ratio:5/4;border-radius:8px;background:linear-gradient(165deg,#F6EAD3,#EBD9B8);box-shadow:inset 0 0 0 1px rgba(107,82,64,.16)}
+.stp-p{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.stp-m{position:absolute;width:92%;left:38%;top:46%;opacity:.75;pointer-events:none;mix-blend-mode:multiply}
+.stp-tr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;margin:18px 0 4px}
+.stp-tr button{border:0;background:none;padding:0;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font:650 13.5px/1.15 var(--ft),system-ui,sans-serif;color:#2B1B10;align-self:start;transition:transform .14s}
+.stp-tr button:active{transform:scale(.95)}.stp-tr .stp-s{max-width:70px;margin:0 auto 6px;pointer-events:none}
+.stp-lo{min-height:52px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;font:600 15px/1.35 var(--ft),system-ui,sans-serif;color:#6B5240}
+.stp-lo button{border:0;background:none;padding:0 4px;min-height:44px;font:inherit;font-weight:700;color:#A3431F;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.stp-fly{position:fixed;z-index:190;pointer-events:none;margin:0}
+.stp-w{margin:14px 0 2px}.stp-w p{margin:0 0 8px;font:650 15px var(--ft),system-ui,sans-serif;color:#2B1B10}
+.stp-w div{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.stp-w button{border:0;background:none;padding:3px;border-radius:8px;cursor:pointer;transition:transform .14s}.stp-w button[aria-pressed=true]{background:#2B1B10}
+.stp-w button:focus-visible,.stp-tr button:focus-visible,.stp-go:focus-visible,.stp-lo button:focus-visible{outline:3px solid #A3431F;outline-offset:3px}
+@media(min-width:560px){.stp-tr{grid-template-columns:repeat(7,1fr);gap:8px 4px}.stp-tr button{font-size:12.5px}.stp-f{aspect-ratio:2/1}}
+@media(max-width:360px){.stp-bk h2{font-size:21px}.stp-go{font-size:16px;padding:8px 10px;gap:12px}.stp-tr{gap:10px 4px}.stp-tr button{font-size:12.5px;letter-spacing:-.01em}.stp-tr .stp-s{max-width:46px}.stp-f{aspect-ratio:3/2}}
+</style>
+<script id="stpJs">
+window.happyStamps=(()=>{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,E='cubic-bezier(.32,.72,0,1)',SB='https://wjkqnuhoptscpxlwirwf.supabase.co',PUB='sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* name on the tray, line when somebody else has it too, line when you are the first */
+const P={bed:['Im Bett','Noch jemand hat sie im Bett gelesen','Die erste Marke aus dem Bett'],rain:['Im Regen','Noch jemand war im Regen','Die erste Marke aus dem Regen'],tea:['Beim Tee','Noch jemand hat sie beim Tee gelesen','Die erste Marke beim Tee'],walk:['Zu Fuß','Noch jemand hat sie auf einen Spaziergang mitgenommen','Die erste Marke vom Spaziergang'],sofa:['Auf dem Sofa','Noch jemand war auf dem Sofa','Die erste Marke vom Sofa'],night:['Nachts wach','Noch jemand war wach','Die erste Marke aus der Nacht'],else:['Woanders','Sie hat auch andere in der Ferne gefunden','Sie reist weiter, als wir dachten']};
+const HOME=[['night','Sie hat jemandem nachts Gesellschaft geleistet'],['rain','Sie hat jemanden im Regen gefunden'],['bed','Sie wurde im Bett gelesen'],['tea','Jemand hat sie beim Tee gelesen'],['walk','Jemand hat sie auf einen Spaziergang mitgenommen'],['sofa','Sie kam bei jemandem auf dem Sofa an'],['else','Sie hat jemanden in der Ferne gefunden']];
+const K=Object.keys(P);
+let holes='';for(let i=0;i<=8;i++)for(const y of[0,126])holes+=`<circle cx="${i*13}" cy="${y}" r="4"/>`;for(let i=1;i<9;i++)for(const x of[0,104])holes+=`<circle cx="${x}" cy="${i*14}" r="4"/>`;
+let id=0;const art=k=>{const m='stp'+id++;return `<span class="stp-s"><svg viewBox="0 0 104 126" aria-hidden="true"><mask id="${m}"><rect width="104" height="126" fill="#fff"/><g fill="#000">${holes}</g></mask><g mask="url(#${m})"><rect width="104" height="126" fill="#FFFDF7"/><image href="img/letters/st-${k}.webp" x="8" y="8" width="88" height="110" preserveAspectRatio="xMidYMid slice"/></g></svg></span>`};
+const mark=r=>`<svg class="stp-m" style="transform:rotate(${r}deg)" viewBox="0 0 96 80" fill="none" stroke="#33265A" stroke-width="2.2" aria-hidden="true"><circle cx="32" cy="40" r="28"/><circle cx="32" cy="40" r="20" stroke-width="1.4"/><path d="M20 42a12 12 0 0 1 24 0M16 46h32M61 28q8-5 16 0t14 0M63 40q8-5 14 0t14 0M61 52q8-5 16 0t14 0"/></svg>`;
+const rnd=i=>{const x=Math.sin(i*91.7+3)*9999;return x-Math.floor(x)};
+/* n places on the card: [x%, y%, width%, turn] */
+function slots(n){const c=n<=4?n:n<=8?4:n<=15?5:n<=24?6:8,r=Math.ceil(n/c),w=n<=2?23:n<=4?20:n<=8?18:n<=15?14.5:n<=24?12:9.4;return Array.from({length:n},(_,i)=>{const row=Math.floor(i/c),inr=row===r-1?n-row*c:c;return[(i%c+.5)/inr*90+5+(rnd(i)-.5)*4,(row+.5)/r*88+6+(rnd(i+50)-.5)*4,w,(rnd(i+9)-.5)*18]})}
+/* no list, no numbers: a mixed handful, at most 40, every kind that came is in it */
+function mix(c,max){const L=[],q=K.filter(k=>c[k]>0).map(k=>[k,c[k]]);const sum=q.reduce((a,x)=>a+x[1],0);if(sum>max)q.forEach(x=>x[1]=Math.max(1,Math.floor(x[1]/sum*max)));while(q.some(x=>x[1]>0)&&L.length<max)for(const x of q)if(x[1]>0&&L.length<max){L.push(x[0]);x[1]--}return L}
+const put=(f,k,[x,y,w,r],pm=1)=>{const s=document.createElement('div');s.className='stp-p';s.setAttribute('role','img');s.setAttribute('aria-label','Marke: '+(P[k][0]));s.style.cssText=`left:${x}%;top:${y}%;width:${w}%;--r:${r}deg`;s.innerHTML=art(k)+(pm?mark(r*2-8):'');f.append(s);return s};
+/* the database: only which stamp and a random key made for this one postcard */
+const call=async(fn,a)=>{const go=window.happyLeave&&happyLeave.fetch||fetch,r=await go(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:PUB,'content-type':'application/json'},body:JSON.stringify(a)});if(!r.ok)throw Error(fn);return r.status===204?null:r.json()};
+const key=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-')};
+const mine=c=>{const m=get('happy.stp',{});return m.id===c?m:null};
+async function send(c,s){const m=mine(c)||{id:c,k:key()};await call('put_stamp',{card_id:c,key:m.k,s});m.s=s;set('happy.stp',m)}
+const others=(c,p)=>{const o={...c},m=mine(p.id);if(m&&m.s&&o[m.s])o[m.s]--;return o},total=c=>K.reduce((a,k)=>a+(c[k]||0),0);
+let own=null;
+async function news(p){if(!p||!p.id)return;try{const c=await call('stamp_counts',{card_id:p.id});own={id:p.id,n:total(others(c,p))};if(window.happyFtu)happyFtu.env()}catch(e){}}
+const isNew=()=>{if(!own||!own.n)return false;const o=get('happy.stp.n',{});return o.id!==own.id||own.n>o.n};
+
+/* ---------- the button under the postcard ---------- */
+function door(L,p,owner){const pc=L.v.querySelector('.pc'),b=document.createElement('button');b.type='button';b.className='stp-go';const m=mine(p.id);
+ const face=(t,a,z)=>{b.innerHTML=`<span aria-hidden="true">${art(a)}${art(z)}</span>`;b.append(t);if(!b.isConnected)pc.querySelector('.pc-main').after(b)};
+ b.onclick=()=>turn(L,()=>back(L,p,owner));
+ if(!owner){face(m&&m.s?'Marken ansehen':'Marke aufkleben','tea','night');return}
+ call('stamp_counts',{card_id:p.id}).then(c=>{const l=mix(c,2);if(l.length&&L.v.isConnected)face('Marken ansehen',l[0],l[1]||l[0])}).catch(()=>{})}
+/* the card turns over in its own box */
+async function turn(L,swap){const b=L.v.querySelector('.pcv-in');if(L.busy)return;L.busy=1;const go=(a,z,e)=>b.animate([{transform:`perspective(1200px) rotateY(${a}deg)`},{transform:`perspective(1200px) rotateY(${z}deg)`}],{duration:210,easing:e,fill:'forwards'});
+ let x=null;if(!RM){x=go(0,90,'cubic-bezier(.5,0,.9,.6)');await Promise.race([x.finished,new Promise(r=>setTimeout(r,320))])}swap();b.scrollTop=0;if(!RM){const y=go(-90,0,'cubic-bezier(.1,.5,.3,1)');x.cancel();await Promise.race([y.finished,new Promise(r=>setTimeout(r,320))]);y.cancel()}L.busy=0;
+ const f=b.querySelector('.stp-bk:not([hidden]) h2')||b.querySelector('.stp-go');if(f)f.focus({preventScroll:true})}
+function back(L,p,owner){const pc=L.v.querySelector('.pc');pc.hidden=true;pc.style.display='none';let d=L.v.querySelector('.stp-bk');if(d)d.remove();d=document.createElement('div');d.className='stp-bk';d.innerHTML='<h2 tabindex="-1" aria-live="polite"></h2><div class="stp-f"></div><div class="stp-x"></div><div class="stp-lo"></div>';L.v.querySelector('.pcv-in').append(d);
+ const h=d.querySelector('h2'),f=d.querySelector('.stp-f'),x=d.querySelector('.stp-x'),lo=d.querySelector('.stp-lo');let cnt={},busy=0;
+ const say=t=>{if(h.textContent===t)return;h.textContent=t;if(!RM)h.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:E})};
+ const foot=(t,chg)=>{lo.innerHTML='';const s=document.createElement('span');s.textContent=t;lo.append(s);if(chg){const c=document.createElement('button');c.type='button';c.textContent='Meine Marke ändern';c.onclick=pick;lo.append(c)}const b=document.createElement('button');b.type='button';b.textContent='Zurückdrehen';b.onclick=()=>turn(L,()=>{d.remove();pc.hidden=false;pc.style.display='';const g=pc.querySelector('.stp-go'),m=mine(p.id);if(g&&!owner&&m&&m.s)g.lastChild.textContent='Marken ansehen'});lo.append(b)};
+ const fill=(list,drop,room=0)=>{f.replaceChildren();const S=slots(list.length+room);return list.map((k,i)=>{const s=put(f,k,S[i]);if(drop&&!RM)s.animate([{opacity:0,transform:`translate(-50%,-80%) rotate(${S[i][3]+10}deg) scale(1.5)`},{opacity:1,transform:`translate(-50%,-50%) rotate(${S[i][3]}deg)`}],{duration:280,delay:200+i*Math.min(140,1500/list.length),fill:'backwards',easing:'cubic-bezier(.4,0,.6,1)'});return s})};
+ const counts=()=>call('stamp_counts',{card_id:p.id}).then(c=>cnt=c).catch(()=>{});
+ function done(k){const o=others(cnt,p);x.innerHTML='';say(o[k]>0?P[k][1]:P[k][2]);foot('Niemand sieht deinen Namen.',1)}
+ function pick(){busy=0;say('Wo hat dich diese Postkarte gefunden?');foot('Niemand sieht deinen Namen.');fill(mix(others(cnt,p),12),0,1);
+  x.innerHTML='<div class="stp-tr">'+K.map(k=>`<button type="button" data-k="${k}">${art(k)}${P[k][0]}</button>`).join('')+'</div>';
+  for(const b of x.firstChild.children){let g=null;
+   b.onpointerdown=e=>{if(busy||e.button)return;g={x:e.clientX,y:e.clientY};try{b.setPointerCapture(e.pointerId)}catch(_){}};
+   b.onpointermove=e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.f&&Math.hypot(dx,dy)<9)return;if(!g.f)g.f=lift(b);g.f.style.transform=`translate(${dx}px,${dy}px) rotate(-5deg) scale(1.12)`};
+   b.onpointerup=e=>{const q=g;g=null;if(!q||!q.f)return;b._d=Date.now();const c=f.getBoundingClientRect(),X=(e.clientX-c.left)/c.width*100,Y=(e.clientY-c.top)/c.height*100;if(X>0&&X<100&&Y>0&&Y<100)land(b,q.f,[Math.min(88,Math.max(12,X)),Math.min(80,Math.max(20,Y))]);else home(b,q.f)};
+   b.onpointercancel=()=>{if(g&&g.f)home(b,g.f);g=null};
+   b.onclick=()=>{if(busy||Date.now()-(b._d||0)<400)return;const o=mix(others(cnt,p),12).length,S=slots(o+1)[o];f.scrollIntoView({block:'nearest'});land(b,lift(b),[S[0],S[1]])}}}
+ const lift=b=>{const s=b.querySelector('.stp-s'),r=s.getBoundingClientRect(),q=s.cloneNode(true);q.classList.add('stp-fly');q.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px`;L.v.append(q);s.style.opacity=0;q._r=r;return q};
+ function home(b,q){const e=()=>{q.remove();const s=b.querySelector('.stp-s');if(s)s.style.opacity=''};if(RM)return e();q.animate([{transform:q.style.transform||'none'},{transform:'none'}],{duration:300,easing:E}).finished.then(e,e)}
+ async function land(b,q,at){busy=1;const k=b.dataset.k,wd=slots(mix(others(cnt,p),12).length+1)[0][2]+(f.clientWidth>420?0:1),s=put(f,k,[at[0],at[1],wd,-5],0);s.style.visibility='hidden';
+  const c=f.getBoundingClientRect(),w=c.width*wd/100,r=q._r,z=w/r.width,tx=c.left+c.width*at[0]/100-(r.left+r.width/2),ty=c.top+c.height*at[1]/100-(r.top+r.height/2),M=(m,o)=>`translate(${tx}px,${ty+o}px) rotate(-5deg) scale(${z*m})`;
+  const ok=send(p.id,k).then(()=>true,()=>false);
+  if(!RM){const a=q.animate([{transform:q.style.transform||'none',easing:'cubic-bezier(.3,.7,.2,1)'},{transform:M(1.35,-22),offset:.7,easing:'cubic-bezier(.6,0,.9,.6)'},{transform:M(1,0)}],{duration:620,fill:'forwards'});await Promise.race([a.finished.catch(()=>0),new Promise(r=>setTimeout(r,900))])}
+  q.remove();s.style.visibility='';
+  if(!await ok){s.remove();busy=0;const a=b.querySelector('.stp-s');if(a)a.style.opacity='';foot('Sie klebt nicht. Versuch es noch einmal, wenn du online bist.');return}
+  s.insertAdjacentHTML('beforeend',mark(-14));if(!RM)s.lastChild.animate([{transform:'rotate(-26deg) scale(1.9)',opacity:0},{transform:'rotate(-14deg) scale(.94)',opacity:.9,offset:.75},{transform:'rotate(-14deg)',opacity:.75}],{duration:260,easing:'ease-in'});
+  await counts();await new Promise(r=>setTimeout(r,RM?0:420));if(!d.isConnected)return;busy=0;done(k);h.focus({preventScroll:true})}
+ const m=mine(p.id);
+ if(owner){say('Deine Postkarte ist zurück');foot('');counts().then(()=>{if(!d.isConnected)return;const o=others(cnt,p),z=HOME.find(q=>o[q[0]]>0);say(z?z[1]:'Deine eigene Marke klebt darauf');fill(mix(cnt,40),1);set('happy.stp.n',{id:p.id,n:total(o)});if(own)own.n=total(o);if(window.happyFtu)happyFtu.env()});return}
+ if(m&&m.s){say(P[m.s][0]);foot('Niemand sieht deinen Namen.',1);counts().then(()=>{if(!d.isConnected||busy)return;const o=mix(others(cnt,p),23);fill([...o,m.s],0);done(m.s)})}
+ else{pick();counts().then(()=>{if(d.isConnected&&!busy&&!mine(p.id))fill(mix(others(cnt,p),12),1,1)})}}
+/* ---------- Manu writes: the first stamp is his, so the card never starts bare ---------- */
+function first(){const e=document.createElement('div');e.className='stp-w';e.innerHTML='<p>Wo schreibst du sie? Wenn du magst, klebt deine Marke zuerst.</p><div>'+K.map(k=>`<button type="button" data-k="${k}" aria-pressed="false" aria-label="${P[k][0]}" title="${P[k][0]}">${art(k)}</button>`).join('')+'</div>';e.onclick=v=>{const b=v.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';for(const c of e.querySelectorAll('button'))c.setAttribute('aria-pressed',String(on&&c===b))};return e}
+return{door,news,isNew,first,send}
+})();
+</script>
+<!-- STP END -->
 <!-- CNT START: how much Happy is used, without names (23 Dec 2026, Manu said yes). Only totals leave the phone: visits, Feed stories seen, Ember lines heard. No id, no text, no topic. Source: happy-web/extras/count/ (cnt.html, counts.sql, splice.py, numbers/) -->
 <script id="cntJs">
 (()=>{
