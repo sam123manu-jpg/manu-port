@@ -1961,6 +1961,11 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
 #sunrise.sky-flat{background:var(--sky-img) 50% 50%/cover no-repeat #3b3850}
 #sunrise.sky-flat #srCv,#sunrise.sky-flat #srOld,#sunrise.sky-flat #skyHint{display:none}
 #srOld.fade{transition:opacity .9s ease}
+/*TOP: menu words over the sky, the same white and soft edge as block HNT*/
+html.phn-doc header.top.lgt-sun:not(#lgt) :is(.logo,.tabs button){color:#fff!important;opacity:1!important;--mb-ic:#fff;text-shadow:0 0 3px rgba(34,12,48,.62),0 0 10px rgba(34,12,48,.62)!important}
+html.phn-doc header.top.lgt-sun:not(#lgt) .tabs button svg{filter:drop-shadow(0 0 2px rgba(34,12,48,.6))}
+@media(min-width:821px) and (max-width:1000px){html:not(.ld-open) header.top.lgt-sun:not(#lgt) :is(.logo,.fl-btn,.tabs button),html:not(.ld-open) #spRow.sp-row.lgt-sun:not(#lgt) button{color:#fff!important;opacity:1!important;text-shadow:0 0 3px rgba(34,12,48,.62),0 0 12px rgba(34,12,48,.62)!important}}
+#sunrise.sky-flat::before{content:"";position:absolute;inset:0 0 auto;height:190px;background:linear-gradient(rgba(34,12,48,.56),rgba(34,12,48,.5) 55%,rgba(34,12,48,0));pointer-events:none}
 .sr-shade{height:62%;background:linear-gradient(180deg,rgba(20,12,30,0),rgba(20,12,30,.42) 29%,rgba(16,10,26,.50) 62%,rgba(16,10,26,.14) 90%);transition:opacity .42s ease}
 .sr-txt{pointer-events:none;transition:opacity .42s ease;max-width:none}
 .sr-foot{transition:opacity .42s ease;pointer-events:none}
@@ -6341,7 +6346,7 @@ const SAND={p:[.628,.705],l:[.672,.775]};                /* wet sand starts, dry
 const SKYH={p:.5,l:.56};                                 /* the sky layer covers this much of the picture */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform sampler2D A,B,SA,SB,M,N,D;uniform vec2 R,cov,anc,par,sun,wob;uniform float k,t,asp,sh,hy,sea,e,dr,night,wobA,front,wetF,sand0,sand1,flash,hasS,moon;uniform vec4 shoot;uniform float shootA;
+uniform sampler2D A,B,SA,SB,M,N,D;uniform vec2 R,cov,anc,par,sun,wob;uniform float k,t,asp,sh,hy,sea,e,dr,night,wobA,front,wetF,sand0,sand1,flash,hasS,moon;uniform vec4 shoot;uniform float shootA;uniform vec2 top;
 float n(vec2 p){return texture2D(N,p).r;}
 vec3 cmp(vec2 q){return mix(texture2D(A,q).rgb,texture2D(B,q).rgb,k);}
 vec3 skyc(vec2 q){vec2 s=vec2(q.x,clamp(q.y/sh,.002,.998));return mix(texture2D(SA,s).rgb,texture2D(SB,s).rgb,k);}
@@ -6433,6 +6438,8 @@ void main(){
     o=mix(o,wv,in_*smoothstep(sand0-.005,sand0+.02,q.y));}
   }
  }
+ /*TOP: the menu words lie here; only what is brighter than they can bear is taken down, and the sun stays bright below the words*/
+ if(top.x>0.){float ty=(1.-gl_FragCoord.y/R.y)*top.x,m=max(dot(o,vec3(.30,.59,.11)),.001);float g=min(1.,top.y*(1.-exp(-m/top.y))/m),z=1.-smoothstep(.30,1.,ty);vec2 sq=(q-sun)*vec2(asp,1.);z*=1.-exp(-dot(sq,sq)*900.)*smoothstep(.36,.52,ty);o*=mix(vec3(1.),g*mix(vec3(1.),vec3(.97,.94,1.16),(1.-g)*1.6),z);}
  o+=(h2(gl_FragCoord.xy+fract(t))-.5)/255.;
  gl_FragColor=vec4(o,1.);
 }`;
@@ -6534,7 +6541,7 @@ function draw(now){
  const f1=(n,x)=>gl.uniform1f(U[n],x),f2=(n,x,y)=>gl.uniform2f(U[n],x,y);
  f2('R',cv.width,cv.height);f2('cov',v.cx,v.cy);f2('anc',v.ax,v.ay);f2('par',-PX.x*.010,-PX.y*.008);f2('sun',S.x,S.y);f2('wob',wobP?wobP.x:0,wobP?wobP.y:0);
  f1('k',k);f1('t',t%5400);f1('asp',c.asp);f1('sh',SKYH[asp]);f1('hy',scene==='b'?sunAt(0).y:sunAt(-.6).y);f1('sea',scene==='b'?1:0);f1('e',e);f1('dr',Math.tan(.62*Math.PI/180)/(2*Math.tan(c.vf/2*Math.PI/180)));f1('night',night);f1('wobA',wa);f1('front',front);f1('wetF',wet);f1('sand0',sd[0]);f1('sand1',sd[1]);f1('flash',flashV);f1('hasS',set.s[a]?1:0);
- if(U.shoot)gl.uniform4f(U.shoot,sx,sy,star?star.dx:1,star?star.dy:0);f1('shootA',sa);
+ if(U.shoot)gl.uniform4f(U.shoot,sx,sy,star?star.dx:1,star?star.dy:0);f1('shootA',sa);/*TOP*/{const w=innerWidth>820,m=document.documentElement.classList.contains('phn-doc');f2('top',w||m?H/(w?330:250):0,.60)}
  gl.drawArrays(gl.TRIANGLES,0,3);
  snow(now,dt,e)}
 function snow(now,dt,e){if(!parts.length)return;const L=[];const g=H*.09;
