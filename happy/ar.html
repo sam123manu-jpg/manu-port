@@ -454,11 +454,14 @@ em{font-style:normal;font-weight:inherit}
 
 .wd{display:inline-block}
 .r.mem-far{content-visibility:hidden}/*MEM*/
-.r:not(.on) .wd,.r:not(.on) .up,.r:not(.on) .kw{opacity:0}
+.r:not(.on):not(.seen) .wd,.r:not(.on):not(.seen) .up,.r:not(.on):not(.seen) .kw{opacity:0}
 .on .wd{animation:defog 1.6s cubic-bezier(.16,1,.3,1) calc(var(--d)*70ms + .15s) backwards}
 @keyframes defog{from{opacity:0;filter:blur(14px);transform:translateY(.18em)}}
 .on .up{animation:up 1.1s cubic-bezier(.16,1,.3,1) calc(.45s + var(--d,0)*.12s) backwards}
 @keyframes up{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
+/*AND: Android phones: the words still clear up out of the fog, but at once, and only the first time. No blur on whole cards: it cost the phone too much */
+html.phn-and .on .wd{animation-duration:.8s;animation-delay:calc(var(--d)*25ms)}html.phn-and .on .up{animation:upA .55s cubic-bezier(.16,1,.3,1) calc(.05s + var(--d,0)*50ms) backwards}@keyframes upA{from{opacity:0;transform:translateY(14px)}}
+html .r.r.seen :is(.wd,.up,.kw){animation:none}.r.seen .st{transform:translateY(calc(var(--v)*-1em))}
 
 .kw{position:absolute;right:0;left:0;top:25%;transform:translateY(calc(-50% + var(--p)*-160px));text-align:center;pointer-events:none;font:var(--dw) min(calc(165vw / var(--n)),300px,30vh)/1 var(--fd),sans-serif;font-stretch:var(--ds);letter-spacing:0;color:color-mix(in srgb,var(--fg) 24%,transparent);white-space:nowrap;opacity:calc(1 - var(--ap))}
 .on .kw{animation:kwIn 2.4s cubic-bezier(.16,1,.3,1) backwards}
@@ -547,8 +550,9 @@ input{flex:1 1 160px;font:inherit;font-size:16px;padding:14px 20px;border-radius
 .story .col{perspective:1300px}
 .stage{position:relative;transform-style:preserve-3d;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .pop{position:absolute;z-index:1;pointer-events:none;opacity:calc(1 - var(--ap)*1.4);transform:translateX(var(--ox,0)) translateZ(var(--z)) rotate(var(--rot,0deg))}
-.r:not(.on) .pop{opacity:0}
+.r:not(.on):not(.seen) .pop{opacity:0}
 .on .pop{animation:popOut 1.3s cubic-bezier(.2,1.15,.3,1) calc(.55s + var(--d)*.16s) backwards}
+/*AND*/html.phn-and .on .pop{animation-duration:.8s;animation-delay:calc(.08s + var(--d)*80ms)}html .r.r.seen .pop{animation:none}
 @keyframes popOut{from{opacity:0;transform:translateX(var(--ox,0)) translateY(60px) translateZ(0) rotate(0deg) scale(.85)}}
 .pop .in{animation:bob 7s ease-in-out calc(var(--d)*-2.3s) infinite}
 @keyframes bob{50%{transform:translateY(-7px)}}
@@ -3098,6 +3102,7 @@ let active=-1,tick=false,lastY=0,vel=0;
 const target=PAL.sun.map(hex),curPal=PAL.sun.map(hex);
 function setActive(i){
  if(!Number.isFinite(i)||i===active||i<0||i>=secs.length)return;
+ /*AND*/if(document.documentElement.classList.contains('phn-and')){const n=performance.now();if(secs[active]&&n-setActive.t>900)secs[active].classList.add('seen');setActive.t=n}
  secs[active]?.classList.remove('on');active=i;const s=secs[i];s.classList.add('on');
  const P=PAL[ORDER[i].pal];P.forEach((h,k)=>{target[k]=hex(h);document.documentElement.style.setProperty('--'+'abc'[k],h)});
  const rest=secs.length-1-i,secsLeft=ORDER.slice(i+1).reduce((a,f)=>a+(f.k==='clip'?20:f.k==='story'?10:7),0);
@@ -3117,7 +3122,7 @@ function onScroll(){
  if(feed.hidden||!h)return;
  if(!feed.hidden){dayT=dayOf(y/(secs[0].offsetHeight||h));goldT=sm(9,secs.length-3,y/(secs[0].offsetHeight||h));if(reduce)gold=goldT}
  if(reduce&&!feed.hidden){day=dayT;draw(0)}
- {const i=Math.round(y/(secs[0].offsetHeight||h));near(i);setActive(i)}/*MEM*/
+ {/*AND: the next card starts when a third of it is there, not half*/const q=y/(secs[0].offsetHeight||h),i=Math.round(document.documentElement.classList.contains('phn-and')?q+Math.sign(q-(onScroll.q??q))*.2:q);onScroll.q=q;near(i);setActive(i)}/*MEM*/
  secs.forEach(s=>{const p=(s.offsetTop-y)/h;if(Math.abs(p)<1.6){s.style.setProperty('--p',p.toFixed(3));s.style.setProperty('--ap',Math.min(1,Math.abs(p)).toFixed(3))}});
 }
 feed.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
@@ -5725,6 +5730,7 @@ html.phn-bar-min:not(.phn-doc) .tabs button .sm,html.phn-bar-min:not(.phn-doc) .
    scroll and shows the page under it, like any normal site. The open screen joins the page flow (html.phn-doc). ===== */
 @media (max-width:600px){
 html.phn-doc,html.phn-doc body{overflow:visible!important;height:auto!important;overscroll-behavior-y:auto!important}
+/*AND: pulling down at the top would load the page again in Chrome */html.phn-and.phn-doc,html.phn-and.phn-doc body{overscroll-behavior-y:contain!important}
 html.phn-doc :is(#ld,#news,#simple,#slow,#habits,#read,#movies,#feedfix,#onestep,[role=tabpanel]).phn-act{position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;height:auto!important;min-height:100lvh;overflow:visible!important}
 html.phn-doc #phnFloor{display:none!important}
 html.phn-doc.phn-feed{scroll-snap-type:y mandatory}
@@ -5917,8 +5923,10 @@ new MutationObserver(fq).observe(R,{attributes:true,attributeFilter:['class']});
 addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.happyOpening&&happyOpening.busy))floor()},600);/*FST*/window.happyOpening?happyOpening.built(floor):floor();
 /* iPhone Safari: the open screen scrolls the page itself (so Safari can shrink its bar). Old code still reads
    screen.scrollTop / scrollTo / clientHeight, so those are mapped to the page scroll for the open screen. */
-{const ios=window.__phnIOS||((/iP(hone|od)/.test(navigator.userAgent))&&!navigator.standalone);
+/*AND: Android phones the same: Chrome, Samsung Internet and Firefox slide their bars away only when the page itself scrolls. Not when Happy stands on the home screen as an app: no bars there */
+{const and=/Android.*Mobile/.test(navigator.userAgent)&&!matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,ios=window.__phnIOS||and||((/iP(hone|od)/.test(navigator.userAgent))&&!navigator.standalone);
  if(ios&&mq.matches){
+  if(and)R.classList.add('phn-and');
   const ST=Object.getOwnPropertyDescriptor(Element.prototype,'scrollTop'),CH=Object.getOwnPropertyDescriptor(Element.prototype,'clientHeight');
   const SKIP=['sunrise','shake'];
   const panels=[...document.body.children].filter(e=>(e.id==='ld'||e.getAttribute('role')==='tabpanel')&&!SKIP.includes(e.id));
@@ -5931,7 +5939,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.hap
    P.scrollBy=function(a,b){if(P!==act)return Element.prototype.scrollBy.apply(P,arguments);toWin(a,b,true)};
   });
   const shown=e=>!e.hidden&&getComputedStyle(e).display!=='none';
-  const pick=()=>{const ld=document.getElementById('ld');if(R.classList.contains('ld-open')&&ld&&shown(ld))return ld;return panels.find(e=>e.id!=='ld'&&shown(e))||null};
+  const pick=f=>{/*AND*/if(!f&&!R.classList.contains('phn-doc'))return act;const ld=document.getElementById('ld');if(R.classList.contains('ld-open')&&ld&&shown(ld))return ld;return panels.find(e=>e.id!=='ld'&&shown(e))||null};
   const sync=()=>{/*FST*/if(window.happyOpening&&happyOpening.busy)return;const n=pick();if(n===act)return;R.classList.remove('phn-sp-hide','phn-bar-min');const old=act;if(old){saved.set(old,lastY);old.classList.remove('phn-act')}
    act=n;R.classList.toggle('phn-feed',!!act&&act.id==='news');
    if(!act&&[...document.querySelectorAll('#sunrise,#shake')].some(shown))window.scrollTo(0,0);
@@ -5964,6 +5972,11 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.hap
   R.classList.add('phn-doc');/*FST*/{const f=()=>{sync();nexts()};window.happyOpening?happyOpening.built(f):f()}
   new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']});
   panels.forEach(P=>new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['hidden','style']}));
+  /*AND: turned on its side (wider than 600) the screens scroll in their own box again, turned back the page scrolls. The place is kept */
+  const turn=()=>{const on=mq.matches,F=window.happyFeed;if(on===R.classList.contains('phn-doc'))return;const card=P=>P.id==='news'&&F?(P.querySelectorAll('.r')[F.active]||P).offsetTop:null;
+   if(!on){const o=act,y=lastY;act=null;saved.clear();if(o)o.classList.remove('phn-act');R.classList.remove('phn-doc','phn-feed','phn-sp-hide','phn-bar-min');if(o)ST.set.call(o,card(o)??y)}
+   else{const n=pick(1),y=n?ST.get.call(n):0;R.classList.add('phn-doc');sync();if(n&&n===act)window.scrollTo(0,card(n)??y)}};
+  mq.addEventListener('change',turn);
   addEventListener('scroll',()=>{if(act&&act.isConnected&&!act.hidden&&act===pick())lastY=scrollY;if(act)act.dispatchEvent(new Event('scroll'))},{passive:true});
  }}
 })();
@@ -6425,8 +6438,9 @@ function frame(now){raf2=0;
  if(!sk.hidden&&(run||Math.abs(target-bD)>.002||sk.classList.contains('done')&&now<endAt))raf2=requestAnimationFrame(frame)}
 function kick(){if(!raf2)raf2=requestAnimationFrame(frame)}
 function fade(to,ms,cb){if(!audio){cb&&cb();return}const from=audio.volume,s=performance.now();const st=()=>{const k=clamp((performance.now()-s)/ms,0,1);try{audio.volume=lerp(from,to,k)}catch(e){}if(k<1)setTimeout(st,40);else cb&&cb()};st()}
+/*AND*/function prep(){if(!audio){audio=new Audio(SONG.src+'#t='+SONG.start);audio.preload='auto';audio.addEventListener('loadedmetadata',()=>{if(audio.currentTime<SONG.start-.5)audio.currentTime=SONG.start})}}
 function begin(){
- if(!audio){audio=new Audio(SONG.src+'#t='+SONG.start);audio.preload='auto';audio.addEventListener('loadedmetadata',()=>{if(audio.currentTime<SONG.start-.5)audio.currentTime=SONG.start})}
+ prep();
  try{audio.currentTime=SONG.start}catch(e){}
  audio.volume=0;const pp=audio.play();pp&&pp.catch(()=>{});fade(1,900);
  /* iPhone asks once for motion; tapping still works if you say no */
@@ -6446,7 +6460,7 @@ $('skFeed').addEventListener('click',()=>{reset();const b=$('t-news');b&&b.click
 sk.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;tap()});
 document.addEventListener('keydown',e=>{if(sk.hidden||!run)return;if(e.code==='Space'||e.key===' '){e.preventDefault();tap()}else if(e.key==='Escape')reset()});
 addEventListener('resize',()=>{if(!sk.hidden){skSize();if(lastW){const w=lastW;lastW='';setWord(w)}kick()}});
-new MutationObserver(()=>{if(sk.hidden){reset()}else{skSize();kick()}}).observe(sk,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(()=>{if(sk.hidden){reset()}else{skSize();kick();/*AND*/setTimeout(()=>sk.hidden||prep(),700)}}).observe(sk,{attributes:true,attributeFilter:['hidden']});
 if(!sk.hidden)requestAnimationFrame(()=>{skSize();kick()});
 if(!$('shake').hidden||!$('sunrise').hidden){wasOn=true;requestAnimationFrame(hd)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)reset()});
@@ -6556,7 +6570,7 @@ img[src^="data:image/svg"]{filter:none!important;object-fit:cover}
  .hnv-sheet .dim{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
  .hnv-sheet .hnv-pan{position:absolute;right:0;left:0;bottom:0;background:#FFFCF6;color:#18181B;border-radius:20px 20px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.22,1,.36,1);max-height:86vh;overflow:auto}
  html.mb-night .hnv-sheet .hnv-pan{background:#18181D;color:#F4EFE6}
- .hnv-sheet.on{pointer-events:auto}.hnv-sheet.on .dim{opacity:1}.hnv-sheet.on .hnv-pan{transform:none}
+ .hnv-sheet.on{pointer-events:auto}.hnv-sheet.on .dim{opacity:1}.hnv-sheet.on .hnv-pan{transform:none}/*AND*/.hnv-sheet:not(.on){visibility:hidden;transition:visibility 0s .32s}
  .hnv-sheet .grab{width:40px;height:5px;border-radius:3px;background:currentColor;opacity:.25;margin:0 auto 12px}
  .hnv-sheet .hnv-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
  .hnv-sheet h2{flex:1;margin:0;font-size:19px;font-weight:800;letter-spacing:0}
