@@ -6621,11 +6621,13 @@ const SAND={p:[.628,.705],l:[.672,.775]};                /* wet sand starts, dry
 const SKYH={p:.5,l:.56};                                 /* the sky layer covers this much of the picture */
 const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform sampler2D A,B,SA,SB,M,N,D;uniform vec2 R,cov,anc,par,sun,wob;uniform float k,t,asp,sh,hy,sea,e,dr,night,wobA,front,wetF,sand0,sand1,flash,hasS,moon;uniform vec4 shoot;uniform float shootA;uniform vec2 top;
+uniform sampler2D A,B,SA,SB,M,N,D;uniform vec2 R,cov,anc,par,sun,wob;uniform float k,t,asp,sh,hy,sea,e,dr,night,wobA,front,wetF,sand0,sand1,flash,hasS,moon;uniform vec4 shoot;uniform float shootA;uniform vec2 top;uniform sampler2D C;uniform float deg,veil;
 float n(vec2 p){return texture2D(N,p).r;}
 vec3 cmp(vec2 q){return mix(texture2D(A,q).rgb,texture2D(B,q).rgb,k);}
 vec3 skyc(vec2 q){vec2 s=vec2(q.x,clamp(q.y/sh,.002,.998));return mix(texture2D(SA,s).rgb,texture2D(SB,s).rgb,k);}
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+/*BIG: thin clouds in front of the sun. One tile, 40 x 14 degrees, fixed in height, drifting sideways. x = how thick, y = the same, soft */
+vec2 cl(vec2 p){vec2 a=vec2((p.x-.5)*asp,hy-p.y)/deg;float w=smoothstep(26.,13.,abs(p.x-sun.x)*asp/deg);return texture2D(C,vec2(fract(a.x/40.+t*.00042+.31),1.-(a.y+1.)/13.)).rg*w*step(a.y,12.)*veil;}
 void main(){
  vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R;
  vec2 q=anc+(f-.5)*cov;
@@ -6655,18 +6657,40 @@ void main(){
   float hgt=clamp((hy-p.y)/hy,0.,1.);vec2 fl=vec2(.020+.030*hgt,-.002);
   float p1=fract(t/54.),p2=fract(t/54.+.5);
   vec2 nn=(vec2(n(p*1.4+t*.0012),n(p*1.4+.37-t*.001))-.5)*.010*hgt;
-  s=mix(skyc(p-fl*(p1-.5)+nn),skyc(p-fl*(p2-.5)+nn),abs(p1*2.-1.));
+  vec2 b=p+nn;float w1=abs(p1*2.-1.),el=(hy-p.y)/deg-3.2;
+  if(sea<.5&&abs(el)<2.2){float w=smoothstep(-1.3,1.3,el+(n(vec2(p.x*.8+t*.0008,p.y*6.))-.5)*1.7);
+   vec2 lo=vec2(b.x,max(b.y,hy-2.7*deg)),hi=vec2(b.x,min(b.y,hy-3.75*deg));
+   s=mix(mix(skyc(lo-fl*(p1-.5)),skyc(lo-fl*(p2-.5)),w1),mix(skyc(hi-fl*(p1-.5)),skyc(hi-fl*(p2-.5)),w1),w);}
+  else s=mix(skyc(b-fl*(p1-.5)),skyc(b-fl*(p2-.5)),w1);
  }
  /* the sun itself */
- vec2 sd=(p-sun)*vec2(asp,1.);float r=length(sd),px=1.2/R.y*cov.y;
- float up=smoothstep(-1.4,.2,e);
- float disc=smoothstep(dr+px,dr-px,r);
+ /*BIG: light is added up like on film: a bright disc, gold close to it, orange further out; clouds take light away where they are thick and glow where they are thin*/
+ vec2 sd=(p-sun)*vec2(asp,1.);float lowS=exp(-max(e,0.)/2.4);
+ float r=length(sd),px=1.2/R.y*cov.y,rd=length(sd*vec2(1.,1.+.10*lowS));
+ float up=smoothstep(-3.6,.2,e),day=smoothstep(1.,7.,e),wd=r/deg,ed=max(rd-dr,0.)/deg;
  vec3 hot=mix(vec3(1.,.88,.66),vec3(1.,.985,.94),smoothstep(-.7,1.1,e));
- hot=mix(hot,vec3(.30,1.,.50),flash);
- float gl=exp(-max(r-dr,0.)/(dr*.9))*.62+exp(-r/(dr*5.))*.34;
- s=1.-(1.-s)*(1.-hot*gl*up*.85);
- s=mix(s,mix(max(hot,s),hot,flash),disc);
- s=mix(s,vec3(.42,.96,.56),flash*.55*exp(-r/(dr*1.6)));
+ vec3 near_=mix(vec3(1.,.50,.13),vec3(1.,.74,.40),day),far_=mix(vec3(1.,.36,.12),vec3(1.,.58,.30),day);
+ float Ts=exp(-cl(sun).y*1.2);
+ if(al<.99){ /* only where there is sky */
+ vec2 cd=cl(p)*mix(.36,1.,smoothstep(1.2,6.5,wd)); /* a bright sun burns through */
+ float T=exp(-cd.x*3.1);
+ /* rays: how much cloud stands between this place and the sun */
+ float ray=1.;if(wd<20.&&veil>0.){float j=h2(gl_FragCoord.xy),a=0.;for(int i=0;i<4;i++){a+=cl(mix(p,sun,(float(i)+j)/4.)).y;}ray=exp(-a*.78);}
+ float aur=exp(-ed/.7)*1.05+exp(-ed/2.8)*.50*(.40+.60*ray);
+ float wide=exp(-wd/9.)*.46*(.15+.85*ray);
+ float air=exp(-wd/8.)*up;s*=mix(vec3(1.),mix(vec3(1.02,.80,.60),vec3(1.02,.92,.80),day),air);
+ vec3 amb=s*mix(vec3(.66,.47,.52),vec3(.88,.82,.84),day);
+ vec3 L=(near_*aur+far_*wide)*up;
+ vec3 cloud=1.-(1.-amb)*exp(-(near_*(exp(-wd/3.6)*1.55)+far_*exp(-wd/8.)*.62)*up*(.22+1.10*T));
+ s=1.-(1.-s)*exp(-L);
+ float sf=px+deg*cd.y*1.1,disc=smoothstep(dr+sf,dr-sf,rd),lim=min(rd/dr,1.);
+ float bt=clamp((sd.y/dr)*.5+.5,0.,1.)*lowS;
+ vec3 dc=mix(vec3(1.,.56,.17),vec3(1.,.82,.52),day)*mix(vec3(1.),vec3(1.,.66,.42),bt)*5.4*(1.-.52*lim*lim);
+ s=mix(s,1.-(1.-s)*exp(-dc),disc*(1.-flash));
+ s=mix(cloud,s,T);
+ s=mix(s,vec3(.30,1.,.50),disc*flash);
+ s=mix(s,vec3(.42,.96,.56),flash*.55*exp(-ed/.9));
+ }
  /* stars, and now and then a falling one */
  if(night>0.&&hasS>.5){
   vec2 g=p*vec2(asp,1.)*78.,ci=floor(g);float hh=h2(ci);
@@ -6677,12 +6701,12 @@ void main(){
    s+=vec3(1.)*shootA*exp(-length(u)*260.);}
  }
  vec3 o=mix(s,c,smoothstep(.02,.98,al));
- o=1.-(1.-o)*(1.-hot*al*up*exp(-r/(dr*5.))*.10);
+ o=1.-(1.-o)*(1.-mix(hot,near_,.5)*al*up*(exp(-r/(deg*2.6))*.26+exp(-r/(deg*8.))*.05)*(.35+.65*Ts));
  if(sea>.5&&p.y>hy){
   /* glitter on the sun's path */
   float dp=p.y-hy,lx=(p.x-sun.x)*asp/(dp+.03),ly=log(dp+.012),sp=n(vec2(lx*.55+t*.013,ly*1.5-t*.030))*n(vec2(lx*.8-t*.017,ly*2.3-t*.022+.4));
-  float path=exp(-pow((p.x-sun.x)*asp/(.018+dp*.10),2.))*(1.-smoothstep(sand0,sand1,p.y))*up;
-  o=1.-(1.-o)*(1.-hot*path*smoothstep(.27,.46,sp)*.92);
+  float path=(.45+.55*Ts)*exp(-pow((p.x-sun.x)*asp/(.030+dp*.13),2.))*(1.-smoothstep(sand0,sand1,p.y))*up;
+  o=1.-(1.-o)*(1.-mix(hot,mix(vec3(1.,.72,.36),vec3(1.,.90,.70),smoothstep(1.,7.,e)),.8)*path*smoothstep(.27,mix(.46,.72,smoothstep(.07,.2,dp)),sp)*mix(.92,.55,smoothstep(.07,.2,dp)));
   float dry=smoothstep(sand0-.01,sand0+.05,p.y);
   if(dry>0.){
    float lob=(n(vec2(q.x*.42+front*.2,.31))-.5)*.060+(n(vec2(q.x*1.5,.77+front*.5))-.5)*.014;
@@ -6771,6 +6795,7 @@ async function pick(sc,md,anim,e){
  const o=set,om=mask;set=st;if(om&&om!==mk)gl.deleteTexture(om);mask=mk;maskPx=mp;geo=g;free(o);ready=true;wave=null;wet=0;parts=[];star=null;clearD();size();
  api.draw(performance.now());if(!shown){shown=true}sec.classList.add('sky-on');sec.classList.remove('sky-flat');
  api.onpick&&api.onpick();
+ /*BIG: the clouds come after the first picture, so nothing waits for them*/if(!G.C&&!G.Cw){const g=G;g.Cw=bmp('veil').then(b=>{if(!gl||G!==g)return;const x=tex(b);gl.bindTexture(gl.TEXTURE_2D,x);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);b.close&&b.close();g.C=x;g.Ct=performance.now();if(reduce)g.Ct-=2e3;api.draw(performance.now())}).catch(()=>{g.Cw=null})}
  /* then the light next to it, then the rest when the phone is free */
  const K=eKey(),n2=clampI(e>K[n]?n+1:n-1);await one(st,n2,my);if(my!==tok)return;api.draw(performance.now());
  if(!low()){await new Promise(r=>setTimeout(r,900));for(const i of [3,2,4,1,0]){if(my!==tok||sec.hidden)return;await one(st,i,my)}}}
@@ -6785,7 +6810,8 @@ function view(){const c=CAM[scene+asp],va=W/H;let cx=1,cy=1;if(va<c.asp)cx=va/c.
  /* keep the sun and the horizon in the picture */
  const s=sunAt(0),hor=s.y;const ax=Math.max(cx/2,Math.min(1-cx/2,.5*.5+s.x*.5)),ay=Math.max(cy/2,Math.min(1-cy/2,asp==='p'?.5:hor+cy*.02));/*EGT*/if(asp==='p'&&innerWidth<=600){const y=sunAt(lift(scene==='b'?4:7)).y-cy*(186/H-.5);return{c,cx,cy,ax,ay:Math.max(cy/2,Math.min(ay,y))}}return{c,cx,cy,ax,ay}}
 function sunAt(e){const c=CAM[scene+asp],r=Math.PI/180,az=AZ[scene+asp+mode]*r,el=e*r,X=Math.sin(az)*Math.cos(el),Y=Math.cos(az)*Math.cos(el),Z=Math.sin(el),yr=c.yaw*r,x=X*Math.cos(yr)-Y*Math.sin(yr),y=Y*Math.cos(yr)+X*Math.sin(yr),p=c.pitch*r,f=y*Math.cos(p)+Z*Math.sin(p),u=-y*Math.sin(p)+Z*Math.cos(p),t=Math.tan(c.vf/2*r);return{x:.5+x/f/(2*t*c.asp),y:.5-u/f/(2*t)}}
-const lift=e=>e+.57*Math.exp(-Math.max(e,0)/2.2);          /* air bends light: the sun looks a little higher near the horizon */
+/*BIG: how large the sun is, half its width in degrees. The camera zooms on it like a photo does; at the real minute of sunset its last edge still goes*/const SUNR={p:1.9,l:2.2},rad=()=>SUNR[asp];
+const lift=e=>e+.57*Math.exp(-Math.max(e,0)/2.2)-(rad()-.27)*Math.exp(-Math.max(e,0)/3.2);          /* air bends light: the sun looks a little higher near the horizon */
 function toImg(x,y){const v=view();return{x:v.ax+(x/W-.5)*v.cx,y:v.ay+(y/H-.5)*v.cy}}
 function clearD(){dx.clearRect(0,0,dc.width,dc.height);dDirty=true}
 function draw(now){
@@ -6805,17 +6831,17 @@ function draw(now){
   else wave=null}
  else if(wet>0)wet=Math.max(0,wet-dt/14);
  /* green flash: only as the last edge of the sun goes into the sea, and not every time */
- const lim=lift(e)+.62;if(scene==='b'&&mode==='s'){if(lim>1.2)flashOk=null;const inw=lim>0&&lim<.30;if(inw&&flashOk===null)flashOk=api.force||Math.random()<.4;flashV+=((inw&&flashOk?1:0)-flashV)*Math.min(1,dt*7)}else flashV=0;
+ const lim=lift(e)+rad();if(scene==='b'&&mode==='s'){if(lim>1.2)flashOk=null;const inw=lim>0&&lim<.30;if(inw&&flashOk===null)flashOk=api.force||Math.random()<.4;flashV+=((inw&&flashOk?1:0)-flashV)*Math.min(1,dt*7)}else flashV=0;
  const night=Math.max(0,Math.min(1,(-e-4)/3.5));
  if(night>.45&&!star&&now>starNext){if(!starNext)starNext=now+3500;else{const an=(.28+Math.random()*.35)*(Math.random()<.5?1:-1),l=Math.random();star={t:now,x:v.ax+(l-.5)*v.cx*.7,y:v.ay-v.cy/2+(.10+Math.random()*.12)*v.cy,dx:Math.sign(an)*Math.cos(an),dy:Math.abs(Math.sin(an)),d:950+Math.random()*400};if(Math.sign(an)*(star.x-v.ax)>0)star.dx*=-1}}
  let sa=0,sx=0,sy=0;if(star){const u=(now-star.t)/star.d;if(u>=1.25){star=null;starNext=now+9000+Math.random()*13000}else{sa=Math.sin(Math.min(1,u/1.25)*Math.PI)*1.2*night;sx=star.x+star.dx*u*.30/c.asp*.6;sy=star.y+star.dy*u*.30*.6}}
  let wa=0;if(wobP){const u=(now-wobP.t)/900;if(u>=1)wobP=null;else wa=(1-u)*(1-u)}
  const U=G.m.u;gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.BLEND);gl.useProgram(G.m.p);gl.bindBuffer(gl.ARRAY_BUFFER,G.q);gl.enableVertexAttribArray(0);gl.bindAttribLocation&&0;const loc=G.loc??(G.loc=gl.getAttribLocation(G.m.p,'p'));gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- [[set.c[a],'A'],[set.c[b],'B'],[set.s[a],'SA'],[set.s[b],'SB'],[mask,'M'],[G.N,'N'],[G.D,'D']].forEach(([x,n],j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,x);if(n==='D'&&dDirty){gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,dc);if(dDirty!==2)dDirty=false}gl.uniform1i(U[n],j)});
+ [[set.c[a],'A'],[set.c[b],'B'],[set.s[a],'SA'],[set.s[b],'SB'],[mask,'M'],[G.N,'N'],[G.D,'D'],[G.C||G.N,'C']].forEach(([x,n],j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,x);if(n==='D'&&dDirty){gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,dc);if(dDirty!==2)dDirty=false}gl.uniform1i(U[n],j)});
  if(!wave&&dDirty===2)dDirty=false;
  const f1=(n,x)=>gl.uniform1f(U[n],x),f2=(n,x,y)=>gl.uniform2f(U[n],x,y);
  f2('R',cv.width,cv.height);f2('cov',v.cx,v.cy);f2('anc',v.ax,v.ay);f2('par',-PX.x*.010,-PX.y*.008);f2('sun',S.x,S.y);f2('wob',wobP?wobP.x:0,wobP?wobP.y:0);
- f1('k',k);f1('t',t%5400);f1('asp',c.asp);f1('sh',SKYH[asp]);f1('hy',scene==='b'?sunAt(0).y:sunAt(-.6).y);f1('sea',scene==='b'?1:0);f1('e',e);f1('dr',Math.tan(.62*Math.PI/180)/(2*Math.tan(c.vf/2*Math.PI/180)));f1('night',night);f1('wobA',wa);f1('front',front);f1('wetF',wet);f1('sand0',sd[0]);f1('sand1',sd[1]);f1('flash',flashV);f1('hasS',set.s[a]?1:0);
+ f1('k',k);f1('t',t%5400);f1('asp',c.asp);f1('sh',SKYH[asp]);f1('hy',scene==='b'?sunAt(0).y:sunAt(-.6).y);f1('sea',scene==='b'?1:0);f1('e',e);{const dg=Math.tan(Math.PI/180)/(2*Math.tan(c.vf/2*Math.PI/180));f1('deg',dg);f1('dr',dg*rad());const vw=G.C?Math.min(1,(now-G.Ct)/1400):0;f1('veil',vw*vw*(3-2*vw)*Math.max(0,Math.min(1,(e+6)/4)))}f1('night',night);f1('wobA',wa);f1('front',front);f1('wetF',wet);f1('sand0',sd[0]);f1('sand1',sd[1]);f1('flash',flashV);f1('hasS',set.s[a]?1:0);
  if(U.shoot)gl.uniform4f(U.shoot,sx,sy,star?star.dx:1,star?star.dy:0);f1('shootA',sa);/*TOP*/{const w=innerWidth>/*TPM*/600,m=document.documentElement.classList.contains('phn-doc');f2('top',w||m?H/(w?330:250):0,.60)}
  gl.drawArrays(gl.TRIANGLES,0,3);
  snow(now,dt,e)}
