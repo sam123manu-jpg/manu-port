@@ -5472,7 +5472,7 @@ function room(){
  const gap=Math.floor(Math.min(ph?(N===3?(vw>480?150:141):172):N===3?320:350,(vw-(ph?6:40))/N));css.setProperty('--gap',gap+'px');css.setProperty('--cw',Math.min(gap-8,300)+'px');css.setProperty('--N',N);css.setProperty('--off',N===2&&vw>=gap*3?gap/2+'px':'0px');
  fitTitle();const c=cols.querySelector(ph?'.sel .h4-u':'.h4-u'),p=cols.querySelector('.h4-p');if(!c||!p)return;
  /* phone: 316 px for the plates, the task and the two buttons, always the same, so no text can make a plant smaller */
- const under=ph?316:c.getBoundingClientRect().top+46-p.getBoundingClientRect().bottom+24+(navLow.matches?126:0),sh=Math.round(Math.max(ph?310:360,Math.min(ph?Math.max(480,vw*1.1):900,vh-under-(ph?0:10))));
+ const under=ph?316:c.getBoundingClientRect().top+46-p.getBoundingClientRect().bottom+24+(navLow.matches?/*TPM*/0:0),sh=Math.round(Math.max(ph?310:360,Math.min(ph?Math.max(480,vw*1.1):900,vh-under-(ph?0:10))));
  /* the words have their own place above the plants, also when there are none: a plant must never get smaller when you press */
  const wd=$('hbMsg'),many=main.classList.contains('h4-many'),low=!ph&&vh<700,mt=ph?161:low?116:126;wd.style.fontSize='';if(!ph&&many&&wd.offsetWidth>vw-26)wd.style.fontSize=Math.max(13,Math.floor(parseFloat(getComputedStyle(wd).fontSize)*(vw-26)/wd.offsetWidth*10)/10)+'px';
  const ceil=ph?166:mt+(many?low?36:48:Math.max(wd.offsetHeight,low?76:104)+14);css.setProperty('--mt',mt+'px');
@@ -5800,7 +5800,7 @@ html.phn-doc.sp-row-on body #feedfix .ffnav{top:calc(var(--mb-st,0px) + 48px + v
 /* open screen starts below the tab bar; its own colour fills the space */
 html.phn-doc .phn-act{border-top:var(--phn-tr) solid transparent!important}
 html.phn-doc #news.phn-act{border-top:0!important}
-html.phn-doc #news.phn-act>.r{height:100svh!important;padding-top:calc(66px + var(--phn-tr) + 40px)!important}
+html.phn-doc #news.phn-act>.r{height:100svh!important;padding-top:calc(var(--mb-st,0px) + 66px + var(--phn-tr) + 40px)!important}
 /* header-row buttons */
 html.phn-doc .fl-btn.m{top:calc(var(--mb-st,0px) + 6px)!important;bottom:auto!important;left:118px!important;height:36px!important;min-width:36px!important;width:36px;padding:0!important;border-radius:18px!important;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s!important}
 html.phn-doc .fl-btn.m span{display:none!important}
@@ -5965,8 +5965,10 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.hap
 /* iPhone Safari: the open screen scrolls the page itself (so Safari can shrink its bar). Old code still reads
    screen.scrollTop / scrollTo / clientHeight, so those are mapped to the page scroll for the open screen. */
 /*AND: Android phones the same: Chrome, Samsung Internet and Firefox slide their bars away only when the page itself scrolls. Not when Happy stands on the home screen as an app: no bars there */
-{const and=/Android.*Mobile/.test(navigator.userAgent)&&!matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,ios=window.__phnIOS||and||((/iP(hone|od)/.test(navigator.userAgent))&&!navigator.standalone);
- if(ios&&mq.matches){
+/*TPM: now every browser, and Happy on the home screen too: one menu, at the top. Opened wide (turned phone, tablet) = starts when the window gets narrow */
+{const and=/Android/.test(navigator.userAgent),late=!mq.matches;
+ const go=()=>{
+  const p0=late&&(R.classList.contains('ld-open')?document.getElementById('ld'):[...document.querySelectorAll('[role=tabpanel]')].find(e=>!e.hidden&&e.offsetHeight)),y0=p0?p0.scrollTop:0;
   if(and)R.classList.add('phn-and');
   const ST=Object.getOwnPropertyDescriptor(Element.prototype,'scrollTop'),CH=Object.getOwnPropertyDescriptor(Element.prototype,'clientHeight');
   const SKIP=['sunrise','shake'];
@@ -6019,7 +6021,8 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.hap
    else{const n=pick(1),y=n?ST.get.call(n):0;R.classList.add('phn-doc');sync();if(n&&n===act)window.scrollTo(0,card(n)??y)}};
   mq.addEventListener('change',turn);
   addEventListener('scroll',()=>{if(act&&act.isConnected&&!act.hidden&&act===pick())lastY=scrollY;if(act)act.dispatchEvent(new Event('scroll'))},{passive:true});
- }}
+  /*TPM: the same place as before*/if(p0&&p0===act){const F=window.happyFeed;window.scrollTo(0,p0.id==='news'&&F?(p0.querySelectorAll('.r')[F.active]||p0).offsetTop:y0)}};
+ if(late)mq.addEventListener('change',go,{once:true});else go()}
 })();
 </script>
 <!-- PHN END -->
@@ -6543,7 +6546,7 @@ function draw(now){
  const f1=(n,x)=>gl.uniform1f(U[n],x),f2=(n,x,y)=>gl.uniform2f(U[n],x,y);
  f2('R',cv.width,cv.height);f2('cov',v.cx,v.cy);f2('anc',v.ax,v.ay);f2('par',-PX.x*.010,-PX.y*.008);f2('sun',S.x,S.y);f2('wob',wobP?wobP.x:0,wobP?wobP.y:0);
  f1('k',k);f1('t',t%5400);f1('asp',c.asp);f1('sh',SKYH[asp]);f1('hy',scene==='b'?sunAt(0).y:sunAt(-.6).y);f1('sea',scene==='b'?1:0);f1('e',e);f1('dr',Math.tan(.62*Math.PI/180)/(2*Math.tan(c.vf/2*Math.PI/180)));f1('night',night);f1('wobA',wa);f1('front',front);f1('wetF',wet);f1('sand0',sd[0]);f1('sand1',sd[1]);f1('flash',flashV);f1('hasS',set.s[a]?1:0);
- if(U.shoot)gl.uniform4f(U.shoot,sx,sy,star?star.dx:1,star?star.dy:0);f1('shootA',sa);/*TOP*/{const w=innerWidth>820,m=document.documentElement.classList.contains('phn-doc');f2('top',w||m?H/(w?330:250):0,.60)}
+ if(U.shoot)gl.uniform4f(U.shoot,sx,sy,star?star.dx:1,star?star.dy:0);f1('shootA',sa);/*TOP*/{const w=innerWidth>/*TPM*/600,m=document.documentElement.classList.contains('phn-doc');f2('top',w||m?H/(w?330:250):0,.60)}
  gl.drawArrays(gl.TRIANGLES,0,3);
  snow(now,dt,e)}
 function snow(now,dt,e){if(!parts.length)return;const L=[];const g=H*.09;
@@ -7365,7 +7368,7 @@ addEventListener('load',()=>setTimeout(add,300));
 #news .wx-hero .fact{bottom:auto!important;z-index:2}
 #news .wx-hero .fact.f1{left:20px!important;right:auto!important;top:calc(70px + 6vh)!important}
 #news .wx-hero .fact.f2{right:20px!important;left:auto!important;top:calc(70px + 17vh)!important}
-html.phn-doc #news .wx-hero .fact.f1{top:calc(66px + var(--phn-tr,0px) + 60px)!important}
+html.phn-doc #news .wx-hero .fact.f1{top:calc(var(--mb-st,0px) + 66px + var(--phn-tr,0px) + 60px)!important}
 @media(min-width:900px){
  #news .wx-hero .pan{left:max(56px,7vw)!important;right:auto!important;width:min(640px,46vw)!important;bottom:clamp(64px,10vh,110px)!important}
  #news .wx-hero .pan h2{font-size:clamp(44px,4.6vw,76px)!important}
@@ -14603,7 +14606,7 @@ if(jg&&jb&&jc){
 <!-- FED START: Feed photo stories as big prints. Source: happy-web/extras/feed-photo/ -->
 <style id="fedCss">
 /* FED (22 Dec 2026): the 6 full-screen photo stories become one big photo print, in the same frame and with the same button row as the other story cards. The sky stays visible around it. Every other card is untouched. */
-#news .r.wx-hero{--ft:calc(var(--phn-tr,0px) + 64px);--fb:calc(var(--mb-off,0px) + 34px);--fx:max(12px,calc(50% - 330px))}
+#news .r.wx-hero{--ft:calc(var(--mb-st,0px) + var(--phn-tr,0px) + 64px);--fb:calc(var(--mb-off,0px) + 34px);--fx:max(12px,calc(50% - 330px))}
 #news .wx-bg{inset:var(--ft) var(--fx) var(--fb);border:8px solid #FFFCF6;border-radius:10px;-webkit-mask-image:none;mask-image:none;opacity:1;background:#1B1A20;box-shadow:0 40px 60px -34px rgba(0,0,0,.6),0 -6px 30px rgba(0,0,0,.14);transform:rotate(-.7deg)}
 #news .wx-bg::after{background:linear-gradient(rgba(8,10,18,0) 32%,rgba(8,10,18,.6) 58%,rgba(8,10,18,.86))}
 #news .wx-hero .pan{left:calc(var(--fx) + 24px)!important;right:calc(var(--fx) + 20px)!important;bottom:calc(var(--fb) + 26px)!important}
@@ -15469,6 +15472,53 @@ if(sh){let y0=null,dy=0;
 })();
 </script>
 <!-- MOB END -->
+<!-- TPM START: the menu at the top in every window up to 820 px (24 Dec 2026, Manu: "i think we got rid of the bottom pill design, why does it keep coming back?"). Up to 600 px every browser and the home screen app get the phone page of PHN (html.phn-doc). 601 to 820 px (tablets, open foldables, turned phones, half windows): one row, logo, menu, Breathe, music, Find. Source: happy-web/extras/top-menu/ -->
+<style id="tpmCss">
+@media(min-width:601px) and (max-width:820px){
+html:root{--mb-h:0px}
+#sunrise#sunrise{--sr-b:calc(var(--mb-off) + 14px)}#shake#shake{--sk-b:calc(var(--mb-off) + 14px)}
+html #news#news{bottom:0!important}
+html body header.top .tabs.tabs{top:calc(var(--mb-st) + 4px)!important;bottom:auto!important;left:124px!important;right:222px!important;width:auto!important;height:50px!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;z-index:1;grid-auto-columns:auto}
+html body header.top .tabs.tabs button{height:50px!important;min-width:0!important;padding:0 1px!important;gap:4px!important;font-size:12px!important;letter-spacing:-.01em!important;opacity:.88}
+html:not(.wld-clear) body header.top .tabs.tabs button{color:inherit!important}
+html body header.top .tabs.tabs button:is([aria-selected=true],[aria-current]){opacity:1}
+html:not(.ld-open) body header.top .tabs.tabs button:is([aria-selected=true],[aria-current]) .sm,html.ld-open body header.top .tabs.tabs #t-home .sm{font-weight:800}
+html.mnu.mnu-s:not(.wld-clear) body header.top .tabs.tabs button{color:var(--mnu-i)!important}
+html body header.top .tabs.tabs button::before{width:22px;height:22px;-webkit-mask-size:22px 22px;mask-size:22px 22px;transform:none!important}
+html body header.top .tabs.tabs button::after{top:auto!important;bottom:-4px!important}
+html body header.top .tabs.tabs::before{display:none!important}
+/* Breathe and music: in the header, like on the phone */
+html body .fl-btn.m.fl-btn{top:calc(var(--mb-st) + 7px)!important;bottom:auto!important;left:auto!important;right:120px!important;height:44px!important;border-radius:22px!important;padding:0 14px 0 12px!important;background:linear-gradient(180deg,#FFC680,#FF9E52)!important;color:#2B1707!important;text-shadow:none!important;box-shadow:0 2px 10px rgba(60,24,0,.22)!important;opacity:1!important;transform:none!important}
+html body .hnv-vibe.hnv-vibe{top:calc(var(--mb-st) + 7px)!important;height:44px!important;width:44px!important;padding:0!important;justify-content:center;right:68px!important}
+html body .hnv-vibe.hnv-vibe .t{display:none!important}
+html .kep-undo.kep-undo{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+html body .fl-btn.m.fl-btn i{width:10px!important;height:10px!important;background:#FFF8EA!important;box-shadow:0 0 0 3px rgba(255,255,255,.3)!important;animation:none!important}
+/* Home: the line about new stories stands where the other pages have Breathe and music */
+html body .sclk.sclk{top:calc(var(--mb-st) + 21px)!important;right:70px!important;left:auto!important;width:auto!important;max-width:152px;padding:0!important}html body .sclk.sclk .sl{font-size:12px!important;letter-spacing:-.01em;white-space:nowrap;text-align:end}
+/* the small row under the menu: words easier to read; dark on the pale One step, like the menu above it */
+html body #spRow#spRow.sp-row button:not([aria-current=true]):not([aria-selected=true]){opacity:.88!important}
+html.wld-clear.wld-lt body #spRow#spRow.sp-row button:not([aria-current=true]):not([aria-selected=true]){color:#13243A!important}
+#sndMp #sndAutoTxt{display:none}
+html:not(.mb-feed) #prog#prog{opacity:0}
+}
+/* a turned phone: little height. The small row goes away once you scroll (as on a laptop), big words are smaller */
+@media(min-width:601px) and (max-width:820px) and (max-height:500px){
+html.mnu.mnu-s body #spRow#spRow.sp-row{opacity:0!important;pointer-events:none!important}
+html body #news#news .r.intro{padding-top:112px!important}html body #news#news .r.intro h1{font-size:44px!important}
+#shake#shake .sk-st h2{font-size:38px}#shake#shake .sk-st.s0 h2{transform:translateX(-190px)}/* beside Ember, not behind her */#shake#shake .sk-st.s0 p{display:none}
+#sunrise#sunrise .sky-sw{position:relative;top:70px}
+}
+/* narrower than 700: the sun of the logo without the word */
+@media(min-width:601px) and (max-width:699px){
+html body header.top .logo{font-size:0!important}
+html body header.top .tabs.tabs{left:58px!important}
+html body header.top .tabs.tabs button{font-size:11.5px!important}
+}
+@media(min-width:601px) and (max-width:659px){html body header.top .tabs.tabs{left:50px!important;right:216px!important}html body header.top .tabs.tabs button{font-size:11px!important;letter-spacing:-.03em!important}}
+/* Happy as an app on an iPhone: the clock pushes Back down, so her words in the cabin go down too */
+.emb-pet.cab .pet-say{margin-top:calc(env(safe-area-inset-top,0px)*.8)}
+</style>
+<!-- TPM END -->
 <script>/* H2: reveal Home once every part is in place */
 (function(){var R=document.documentElement;if(R.classList.contains('mem-wait'))requestAnimationFrame(function(){R.classList.add('mem-in');R.classList.remove('mem-wait');setTimeout(function(){R.classList.remove('mem-in')},400)});/*MEM*/if(!R.classList.contains('ld-wait'))return;
 function go(){if(!R.classList.contains('ld-wait'))return;R.classList.add('ld-rev');R.classList.remove('ld-wait');var g=document.getElementById('ldGrid');if(g&&g.classList.contains('in')){g.classList.remove('in');void g.offsetWidth;g.classList.add('in')}setTimeout(function(){R.classList.remove('ld-rev')},600)}
@@ -15598,7 +15648,7 @@ function tip(a){const r=R[a.id],b=[...a.s.querySelectorAll(r.on)].find(e=>e.offs
  const small=innerWidth<900&&!r.up,see=small?.98:r.see||.4;
  if(small){/* a few points short of room for her words: the page moves up by just that, but never under a finger that already scrolls */const doc=document.documentElement.classList.contains('phn-doc'),el=doc?window:a.s,at=doc?scrollY:a.s.scrollTop,d=Math.ceil(b.getBoundingClientRect().bottom+NEED-lowest());if(d>0&&d<=150&&at<4)el.scrollBy({top:d+2,behavior:RM?'auto':'smooth'})}
  a.io=new IntersectionObserver(e=>{if(e[e.length-1].intersectionRatio>=see)show()},{threshold:[.4,.6,.85,.98],rootMargin:small?`0px 0px ${lowest()-NEED-innerHeight}px 0px`:'0px'});a.io.observe(b)}
-const NEED=100,lowest=()=>innerHeight-(innerWidth>=900?24:document.documentElement.classList.contains('phn-doc')?12:130);
+const NEED=100,lowest=()=>innerHeight-(innerWidth>=900?24:document.documentElement.classList.contains('phn-doc')?12:/*TPM*/24);
 /* under the button; when there is no room there, next to it on a laptop, else above it. Ember stands at its right end */
 function put2(a){const b=a.b.getBoundingClientRect(),h=a.h.getBoundingClientRect(),lap=innerWidth>=900,ox=h.left+a.h.clientLeft-a.h.scrollLeft,oy=h.top+a.h.clientTop-(a.h===a.s&&document.documentElement.classList.contains('phn-doc')?0:a.h.scrollTop)/* on iPhone the page itself scrolls and scrollTop only repeats that */,p=5,rs=getComputedStyle(a.b).borderTopLeftRadius,rd=rs.endsWith('%')?1e3:parseFloat(rs)||14,W=innerWidth,H=innerHeight,n=a.n.style,g=a.g.style;
  g.left=b.left-p-ox+'px';g.top=b.top-p-oy+'px';g.width=b.width+2*p+(R[a.id].pr||0)+'px';g.height=b.height+2*p+'px';g.borderRadius=Math.min(rd,b.height/2)+p+'px';
