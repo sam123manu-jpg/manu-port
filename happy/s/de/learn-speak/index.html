@@ -98,5 +98,15 @@ if(n){$('from').textContent=w?("Von {1}").replace('{1}',n):("{1} hat dir das ges
 if(j){$('who').textContent=n||"Diese Person";$('ja').href='../../../de?join='+encodeURIComponent(j)+(n?'&from='+encodeURIComponent(n):'');$('join').hidden=false}
 })();
 </script>
+<script id="langLine">/*EGT*//* your phone speaks another language than this page, and Happy has the same page in it: one tap */
+(function(){/* you found it yourself in Find: nobody sent it */var y=document.getElementById("eye");if(y&&/[?&]find=/.test(location.search))y.textContent="";var L={en:["Read in English","en"],hi:["हिन्दी में पढ़ो","hi"],es:["Leer en español","es"],pt:["Ler em português","pt-PT"],br:["Ler em português","pt-BR"],de:["Auf Deutsch lesen","de"],fr:["Lire en français","fr"],ar:["القراءة بالعربية","ar"]},
+m=location.pathname.match(/^(.*\/s\/)(?:(hi|es|pt|br|de|fr|ar)\/)?([^\/]+)\/?(?:index\.html)?$/);if(!m)return;var here=m[2]||"en",me="";
+try{me=localStorage.getItem("happy.lang")||""}catch(e){}
+if(!L[me]){me="";(navigator.languages||[navigator.language||""]).some(function(x){x=x.toLowerCase();me=x==="pt-br"?"br":x.split("-")[0];if(me==="br"&&x!=="pt-br")me="";return L[me]||(me="")});}
+me=me||"en";if(me===here)return;
+var g=document.querySelector(".logo"),a=document.createElement("a"),r=document.createElement("div");a.href=m[1]+(me==="en"?"":me+"/")+m[3]+"/"+location.search;a.lang=L[me][1];a.dir=me==="ar"?"rtl":"ltr";a.textContent=L[me][0];
+a.style.cssText="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;background:#18181B;color:#FFFCF6;font-weight:700;font-size:15px;line-height:1.2;letter-spacing:0;text-decoration:none";
+if(getComputedStyle(g).position==="absolute"){/* a lesson: the logo lies on the picture */a.style.cssText+=";position:absolute;z-index:3;right:16px;top:calc(max(18px,env(safe-area-inset-top)) - 9px)";g.parentNode.insertBefore(a,g.nextSibling);return}
+r.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap";g.parentNode.insertBefore(r,g);r.appendChild(g);r.appendChild(a)})();</script>
 </body>
 </html>

@@ -449,6 +449,24 @@ const W=window.happyWords={hard:t=>each(t).some(x=>ONLY.test(norm(x))||see(HARD,
 /* one small question under a place where you write. It never stops or changes what you write, and it leaves by itself */
 ask(f,at){let b=null,t=0,h=0;const look=v=>{if(W.hard(v)){if(!b){b=document.createElement('button');b.type='button';b.className='sfw-q';b.textContent=ASK[document.documentElement.lang]||'Do you want to talk to someone?';b.onclick=()=>window.happyHelp&&happyHelp.open({solo:1});at.after(b)}b.hidden=false;clearTimeout(h);h=setTimeout(()=>{if(!f.value)b.hidden=true},3e4)}else if(b&&v.trim())b.hidden=true};
  f.addEventListener('input',()=>{const v=f.value;clearTimeout(t);t=setTimeout(()=>look(v),500)});if(f.value)look(f.value)}};
+/*EGT*//* what a person types in Find on a bad day, in all languages: talk = somebody to talk to comes first, sleep = a slow minute and a book, tense = breathing. A star is any ending. One slip of the finger is forgiven */
+const BAD={talk:[
+ 'depress*','depression','lonely','loneliness','alone','sad','sadness','grief','griev*','grieving','mourning','heartbroken','heartbreak','breakup','break up','broke up','divorce','therapy','therapist','psychologist','psychiatrist','counsellor','counselor','counselling','samaritans','sos','hotline','helpline','worthless','numb','feel empty','feeling empty','empty inside','hate myself','hate my life','addict*','addiction','alcohol*','drugs','raped','rape','cutting','911','988','999','112','116123','died','passed away','hopeless','cry','crying','unloved','mental health','bullied','bullying','miscarriage','ugly','nobody likes me','nobody loves me','no friends',
+ 'depre','depresion','deprimid*','deprimido','solo','sola','soledad','duelo','luto','ruptura','me dejo','divorcio','terapia','terapeuta','psicolog*','psicologo','psicologa','psiquiatra','vacio','vacia','no valgo nada','me odio','odio mi vida','adiccion*','droga*','violacion','cortarme','murio','fallecio','triste*','tristeza','llorar','llorando','lloro','sin esperanza','acoso','salud mental','nadie me quiere','nadie me entiende','024','717003717',
+ 'deprimida','sozinho','sozinha','solidao','fim do namoro','separacao','vazio','vazia','me odeio','odeio me','odeio a minha vida','odeio minha vida','vicio','alcool*','estupro','morreu','faleceu','chorar','chorando','choro','sem esperanca','cvv','188','saude mental','ninguem gosta de mim','ninguem me ama',
+ 'depressiv*','niedergeschlagen','einsam*','einsamkeit','allein','alleine','trauer*','traurig*','liebeskummer','trennung','scheidung','therapie','therapeut*','psycholog*','psychologe','psychologin','telefonseelsorge','seelsorge','wertlos','innere leere','fühle mich leer','hasse mich','hasse mein leben','sucht','süchtig','alkohol*','drogen','vergewaltig*','ritzen','gestorben','verstorben','weinen','heulen','hoffnungslos','mobbing','gemobbt','keine freunde','110',
+ 'deprim*','déprime','déprimé','seul','seule','solitude','deuil','rupture','chagrin*','therapeute','psychologue','psy','vide','me déteste','déteste ma vie','drogue*','violée','décédé*','mort','morte','tristesse','pleurer','pleure','désespoir','désespéré*','harcèlement','harcelé*','3114','santé mentale','personne ne m aime',
+ 'डिप्रेशन','अवसाद','अकेल*','अकेलापन','तन्हा*','तनहा*','दुखी','दुख','उदास*','रोना','रो रही','रो रहा','ब्रेकअप','तलाक','थेरेपी','थेरेपिस्ट','मनोवैज्ञानिक','काउंसलर','खालीपन','खुद से नफरत','नशा','शराब','गुजर गए','गुजर गई','मर गए','मर गई','निराश*','दिल टूट*','akela','akeli','akelapan','akelaapan','udaas','udas','dukhi','rona','tanha',
+ 'اكتئاب','مكتئب*','وحيد*','وحدي','لوحدي','الوحدة','وحدة','حزن','حزين*','الحزن','بكاء','أبكي','ابكي','انفصال','طلاق','علاج نفسي','طبيب نفسي','أخصائي نفسي','يائس*','يأس','أكره نفسي','أكره حياتي','إدمان','كحول','مخدرات','اغتصاب','توفي*','مات','ماتت','تنمر','لا أحد يحبني','زعلان*'],
+sleep:['insomnia','sleepless','cant sleep','can t sleep','cannot sleep','not sleeping','can t fall asleep','cant fall asleep','wide awake','awake','nightmare*','nightmares','insomnio','no puedo dormir','no duermo','desvelad*','pesadilla*','insonia','não consigo dormir','nao durmo','pesadelo*','schlaflos*','schlaflosigkeit','nicht schlafen','schlafstörung*','einschlafen','wach','alptraum','albtraum','albträume','alpträume','insomnie*','sommeil','pas à dormir','pas dormir','cauchemar*','नींद नहीं*','नींद न','अनिद्रा','बुरे सपने','neend nahi','neend nahin','neend nhi','أرق','الأرق','لا أستطيع النوم','لا أنام','مش عارف أنام','مش قادر أنام','ما أقدر أنام','كابوس','كوابيس'],
+tense:['anxi*','anxiety','anxious','panic*','stress*','stressed','angry','anger','furious','rage','overwhelm*','overwhelmed','nervous','burnout','burned out','burnt out','meditat*','meditation','meditate','calm down','tense','ansiedad','ansios*','pánico','estres*','estresad*','enojad*','enfadad*','rabia','agobi*','agobiado','nervios*','medita*','relaj*','agotad*','ansiedade','raiva','zangad*','irritad*','sobrecarregad*','nervos*','esgotad*','exaust*','angst*','panik*','gestresst*','wut','wütend*','überfordert*','nervös*','unruhig*','meditation','meditieren','entspann*','entspannung','erschöpft*','anxiété','anxieu*','angoiss*','panique*','colère','énervé*','débordé*','nerveu*','médit*','détendre','burn out','épuisé*','चिंता','घबराहट','बेचैन*','तनाव','टेंशन','गुस्सा','गुस्से','पैनिक','मेडिटेशन','ghabrahat','ghabrahat','tension','gussa','قلق','قلقان*','توتر','متوتر*','ضغط','غضب','غاضب*','عصبي*','هلع','تأمل','استرخاء','مرهق*']};
+const MD={},SEED={};for(const k in BAD){MD[k]=any(BAD[k].map(w=>norm(w).replace(/ ال(?=\S{3})/g,' ').trim()+(w.endsWith('*')?O:'')));SEED[k]=BAD[k].map(w=>norm(w).trim()).filter(w=>!w.includes(' ')&&w.length>5)}
+/* 1 = one letter wrong, missing, too many or two swapped; long words may have two */
+const slip=(a,b)=>{const n=a.length,m=b.length,L=Math.min(n,m)>7?2:1;if(Math.abs(n-m)>L)return false;let p=[],r=Array.from({length:m+1},(_,j)=>j);for(let i=1;i<=n;i++){const c=[i];for(let j=1;j<=m;j++){c[j]=Math.min(r[j]+1,c[j-1]+1,r[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],p[j-2]+1)}p=r;r=c}return r[m]<=L};
+const HELP=/^ (?:(?:please|i need|need) )?(?:help|ayuda|ajuda|socorro|auxilio|hilfe|aide|au secours|मदद|madad|بچاو|مساعده|ساعدوني|النجده)(?: me| please)? $/;
+W.slip=slip;W.plain=t=>norm(t).trim();
+W.mood=(t,soft)=>{const n=norm(t).replace(/ ال(?=\S{3})/g,' ');if(!n.trim())return'';if(HELP.test(n))return'talk';for(const k of['sleep','talk','tense'])if(MD[k].test(n))return k;
+ if(soft){const x=n.trim().split(' ');if(x.length<4)for(const w of x)if(w.length>5)for(const k of['talk','sleep','tense'])if(SEED[k].some(s=>slip(w,s)))return k}return''};
 })();
 </script>
 <!-- SFW END -->
@@ -796,6 +814,7 @@ html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
 #fv-say p{font-size:18px;margin:12px 0 0;text-shadow:0 1px 12px rgba(4,22,56,.6)}
 #fv-say>*{transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1)}#fv-say.off>*{opacity:0;transform:translateY(10px)}
 #fvs #fv-skip{inset:auto;left:50%;bottom:calc(clamp(14px,3.4vh,34px) + env(safe-area-inset-bottom,0px)*.5);transform:translateX(-50%);z-index:9;padding:0 24px;height:48px;border-radius:24px;background:rgba(6,20,40,.5);font-weight:650;white-space:nowrap;transition:opacity .3s}
+/*EGT*/#fvs #fv-lb{position:absolute;z-index:9;inset:auto;top:calc(12px + env(safe-area-inset-top,0px));left:14px;height:48px;min-width:48px;padding:0 16px 0 7px;border-radius:24px;display:flex;align-items:center;gap:7px;direction:ltr;background:rgba(8,22,52,.62);color:#FFF6E6;font:680 16px/1.2 'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:0;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:fv-lb .5s .2s both}#fvs #fv-lb[hidden]{display:none}#fv-lb i{width:36px;height:44px;margin:0 -2px 0 0;background:url(img/welcome/lantern.webp) center/contain no-repeat;transition:transform .5s}#fv-lb svg{width:24px;height:24px}#fvs #fv-lb:active{transform:scale(.96)}#fv-lb.go i{animation:lan-sw .7s ease-in-out infinite alternate}@keyframes fv-lb{from{opacity:0;transform:translateY(-10px)}}
 #fvs .fv-lt{position:absolute;width:84px;height:84px;margin:-42px;border-radius:50%;z-index:3;padding:0;transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
 .fv-lt i{position:absolute;inset:0;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 3px rgba(255,236,196,.85),0 0 34px 12px rgba(255,201,110,.55),inset 0 0 18px rgba(255,220,150,.6);animation:fv-fl 5s ease-in-out infinite alternate}
 .fv-lt:nth-child(2) i{animation-duration:6.2s;animation-delay:-2s}.fv-lt:nth-child(3) i{animation-duration:5.6s;animation-delay:-4s}
@@ -829,10 +848,12 @@ html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
 <script>
 (function(){
 const R=document.documentElement;
+/*EGT*//* one entry in the history stands for "there is a step before this one". Heard first, so the page under it does not answer too */
+let fvPop=null;addEventListener('popstate',e=>{if(fvPop&&fvPop())e.stopImmediatePropagation()});
 function start(o){/*LNK*/o=o&&(o.k||o.lan)?o:{};/*LAN*/const LX=window.happyLang;/*FST: this scene moves while the page behind it is still being built*/const requestAnimationFrame=window.happyOpening&&happyOpening.raf||window.requestAnimationFrame.bind(window);
 if(document.getElementById('fvs')||!window.HTMLDialogElement)return;
 const D=document.createElement('dialog');D.id='fvs';D.tabIndex=-1;D.setAttribute('aria-label','Happy में स्वागत है');
-D.innerHTML=`<div id="fv-stage"><div class="fv-sky" id="fv-dawn"><div class="fv-pic"></div></div><div class="fv-sky" id="fv-night"><div class="fv-pic"></div></div><div id="fv-sun"></div><div id="fv-lights"></div><div id="fv-lan"></div><canvas id="fv-cv"></canvas><div id="fv-say" aria-live="polite"><h1></h1><p></p></div><div id="fv-taste"></div><button type="button" id="fv-skip">इसे छोड़ो, सीधे अंदर चलो</button><button type="button" id="fv-met">मेरे पास पहले से एक एम्बर है</button><div id="fv-home"><div class="fv-doors"></div><button type="button" id="fv-all">या सब कुछ देखो</button></div></div>`;
+D.innerHTML=`<div id="fv-stage"><div class="fv-sky" id="fv-dawn"><div class="fv-pic"></div></div><div class="fv-sky" id="fv-night"><div class="fv-pic"></div></div><div id="fv-sun"></div><div id="fv-lights"></div><div id="fv-lan"></div><canvas id="fv-cv"></canvas><div id="fv-say" aria-live="polite"><h1></h1><p></p></div><div id="fv-taste"></div><button type="button" id="fv-lb" hidden></button><button type="button" id="fv-skip">इसे छोड़ो, सीधे अंदर चलो</button><button type="button" id="fv-met">मेरे पास पहले से एक एम्बर है</button><div id="fv-home"><div class="fv-doors"></div><button type="button" id="fv-all">या सब कुछ देखो</button></div></div>`;
 document.body.appendChild(D);/*LNK*/if(o.k){D.classList.add('fv-soft');setTimeout(()=>{D.classList.remove('fv-soft');if(!gone)R.classList.add('fvs-on')},820)}else R.classList.add('fvs-on');D.showModal();D.focus();
 const $=i=>document.getElementById('fv-'+i),LSET=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const cv=$('cv'),g=cv.getContext('2d');let W,H,seat,R0,pic;
@@ -897,6 +918,21 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000||.016);last=now;E.t+=dt
 async function say(a,b='',lg){const s=$('say'),k=++say.k;s.classList.add('off');await wait(RM?0:240);if(k!==say.k)return;/*LAN*/s.lang=lg||R.lang;s.children[0].textContent=a;s.children[1].textContent=b;s.classList.remove('off')}say.k=0;
 const jump=v=>{if(!RM){E.vh=v;E.hop=1}};
 /* ---- steps ---- */
+/*EGT*/const first=localStorage.getItem('happy.fvs')!=='done';let G=0,off=null,at=-1;
+const guard=()=>{if(G||gone)return;try{history.pushState({hx:'fvs'},'',location.href);G=1}catch(e){}};
+/* do this once our entry is out of the history */
+const past=fn=>{if(!G||!history.state||history.state.hx!=='fvs'){G=0;fn();return}let d=0;const go=()=>{if(d)return;d=1;off=null;G=0;fn()};off=go;history.back();setTimeout(go,400)};
+const stepBack=()=>{if(gone)return;if(mode==='home'){leave('');return}if(mode==='away'||mode==='load'||got===3){guard();return}
+ const pic=at>=0,had=mode==='hunt'||D.classList.contains('lan-on');gen++;hearts=[];drag=null;sp=[];E.tx=null;
+ if(had){at=-1;$('lights').classList.add('fv-hide');D.querySelectorAll('.fv-got').forEach(b=>b.style.opacity=0);$('lan').classList.remove('away');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();lbShow();return}
+ shut();if(pic){const b=D.querySelectorAll('.fv-lt')[at];b.classList.remove('fv-got');b.style.opacity=b.style.transform='';at=-1}E.expr='open';E.ts=1;hunt()};
+fvPop=()=>{if(!G)return false;G=0;if(off)off();else stepBack();return true};
+/* the wrong lantern? The language of the phone waits in the corner until this first visit is over. Does Happy not speak it: back to all of them */
+const lbShow=()=>{const b=$('lb'),p=LX&&LX.phone(),on=first&&LX&&LX.chosen&&p!==LX.here&&mode!=='lan';b.hidden=!on;if(!on||b.dataset.l===p)return;b.dataset.l=p;b.lang=LX.tag(p||'en');
+ b.innerHTML='<i></i>'+(p?`<span>${LX.L[p][1]}${LX.L[p][5]?' ('+LX.L[p][5]+')':''}</span>`:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>');b.setAttribute('aria-label',p?LX.L[p][1]:LX.L[LX.here][2]);
+ b.onclick=async()=>{if(b.disabled)return;if(!p){if(mode==='home'){$('home').classList.remove('on');got=3}gen++;hearts=[];thread=null;shut();got=0;nightA=1;past(()=>{D.querySelectorAll('.fv-lt').forEach(x=>{x.classList.remove('fv-got');x.style.opacity=x.style.transform=x.style.zIndex=x.style.transition=''});$('lights').classList.remove('fv-off');$('lights').classList.add('fv-hide');$('night').style.opacity=1;const y=$('day');y&&y.remove();sun=null;E.tx=null;E.expr='sleep';E.ts=.62;E.tg=.35;$('skip').style.opacity=$('skip').style.visibility='';lamps();lbShow()});return}
+  b.disabled=true;b.classList.add('go');const ok=await Promise.race([LX.load(p),wait(15e3)]);if(!ok){b.disabled=false;b.classList.remove('go');return}
+  const h=mode==='home';gen++;gone=true;past(()=>LX.go(p,{first:1,k:o.k||'',h}))}};
 /*LAN*//* the lanterns: each says hello in one language. The biggest one is the language of the phone. Tap yours: it floats down, Ember wakes and answers in it */
 /* places: x, y, size, for eight. The big one in the middle, just over Ember, the others in an arch around it; where there is little room: two rows, or one, of the same size */
 const lanBox=()=>{const B=[...$('lan').children],n=B.length,t=$('say').getBoundingClientRect().bottom+(H<520?6:22),b=seat.y-R0*(H<520?.4:1.5),h=b-t,tall=H>W,one=!tall&&h<190,low=!one&&h<270,z=tall?Math.min(.76,.31*h/Math.min(W*.37,h*.42,190)):.84;
@@ -907,20 +943,20 @@ let lanT=0;function lanTurn(K){clearInterval(lanT);const m=gen,p=$('say').childr
 function lamps(){mode='lan';D.classList.add('lan-on');const big=LX.phone()||LX.here,K=[big,...Object.keys(LX.L).filter(k=>k!==big)];$('lan').innerHTML=K.map(LX.lamp).join('');$('say').children[0].textContent=LX.L[LX.here][2];$('say').children[1].textContent='\u00a0';lanBox();
  const T=K.filter(k=>LX.L[k][2]!==LX.L[LX.here][2]);say(LX.L[LX.here][2],o.k==='in'?'आओ, आओ! एम्बर तुम्हें सब दिखाएगी।':LX.L[T[0]][2]);if(o.k!=='in')lanTurn(T);$('lan').onclick=e=>{const b=e.target.closest('.lan-l');if(b&&mode==='lan')tapLamp(b)}}
 const lanSeat=b=>{const w=b.offsetWidth,q=R0*2.7;b.classList.add('my');b.style.transform=`translate(${Math.min(W-q*.6,seat.x+R0*2.75)-parseFloat(b.style.left)}px,${seat.y-R0*.42-parseFloat(b.style.top)}px) scale(${q/w})`};
-const lanUp=b=>{b.classList.add('up');b.style.transform+=` translateY(${-H*1.5}px)`;setTimeout(()=>{$('lan').innerHTML='';D.classList.remove('lan-on')},2900)};
+const lanUp=b=>{b.classList.add('up');b.style.transform+=` translateY(${-H*1.5}px)`;setTimeout(()=>{/*EGT*/if(mode==='lan')return;$('lan').innerHTML='';D.classList.remove('lan-on')},2900)};
 const awake=()=>{E.expr='happy';E.ts=1;E.tg=.75;D.classList.remove('acc-met');$('skip').textContent='आगे'};
 async function tapLamp(b){const l=b.dataset.l,same=l===LX.here,m=gen;mode=same?'busy':'away';const ready=same?1:LX.load(l);if(same)LX.set(l);else $('skip').style.visibility=$('met').style.visibility='hidden';lanSeat(b);$('lan').classList.add('away');$('say').classList.add('off');await wait(RM?60:880);if(m!==gen)return;
  awake();jump(330);burst(E.x,E.y-20,26);say(LX.L[l][3],LX.L[l][4],LX.tag(l));await wait(2300);if(m!==gen)return;if(same){lanUp(b);E.expr='open';hunt();return}
  if(await Promise.race([ready,wait(15e3)])){LX.go(l,{first:1,k:o.k||''});return}
  $('skip').style.visibility=$('met').style.visibility='';$('lan').classList.remove('away');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();await wait(900);say(LX.L[LX.here][2],'वह अभी पहुँच से दूर है। थोड़ी देर में फिर कोशिश करो।')}
 /* the same evening, on the page of the new language */
-async function lanCame(){const l=LX.here,m=gen;mode='busy';D.classList.add('lan-on');awake();E.s=1;E.glow=.75;const s=$('say');s.lang=LX.tag(l);s.children[0].textContent=LX.L[l][3];s.children[1].textContent=LX.L[l][4];$('lan').innerHTML=LX.lamp(l);const b=$('lan').firstChild;b.style.cssText=`left:${W/2}px;top:${H/2}px;--lanw:${Math.min(W*.43,216)}px;transition:none;animation:none`;lanSeat(b);b.offsetWidth;b.style.transition='';await wait(1300);if(m!==gen)return;lanUp(b);E.expr='open';hunt()}
+async function lanCame(){const l=LX.here,m=gen;mode='busy';D.classList.add('lan-on');awake();E.s=1;E.glow=.75;const s=$('say');s.lang=LX.tag(l);s.children[0].textContent=LX.L[l][3];s.children[1].textContent=LX.L[l][4];$('lan').innerHTML=LX.lamp(l);const b=$('lan').firstChild;b.style.cssText=`left:${W/2}px;top:${H/2}px;--lanw:${Math.min(W*.43,216)}px;transition:none;animation:none`;lanSeat(b);b.offsetWidth;b.style.transition='';/*EGT*/guard();lbShow();await wait(1300);if(m!==gen)return;lanUp(b);E.expr='open';if(o.h){skip();return}hunt()}
 function wake(){mode='hunt';holding=false;/*ACC*/D.classList.remove('acc-met');E.expr='happy';E.ts=1;E.tg=.75;jump(330);burst(E.x,E.y-20,26);setTimeout(()=>{if(E.expr==='happy')E.expr='open'},1500);$('lights').classList.remove('fv-hide');$('skip').textContent='आगे';hunt()}
-let got=0,liked=false;const keepRaven=()=>{if(!liked)return;liked=false;const K=window.happyKeep,S=window.happySlugOf;if(!K||!S)return;for(const c of document.querySelectorAll('#news .r[data-i]')){const f=S(+c.dataset.i);if(f&&f.slug==='clip-raven-copies-moms-voice'){const b=c.querySelector('[data-keep]');if(b&&!K.has(f.slug))K.tap(b);return}}};const hunt=()=>{mode='hunt';$('lights').classList.remove('fv-hide');say(['तीन रोशनियाँ इंतज़ार में हैं।','दो और।','एक आख़िरी रोशनी।'][got],got?'':'किसी एक पर टैप करो। एम्बर वहाँ जाएगी।')};
-async function grab(i){if(mode!=='hunt')return;mode='busy';drag=null;const b=D.querySelectorAll('.fv-lt')[i],r=b.getBoundingClientRect();E.tx=r.left+r.width/2;E.ty=r.top+r.height/2;const m=gen;await wait(RM?50:420);if(m!==gen)return;
+let got=0,liked=false;const keepRaven=()=>{if(!liked)return;liked=false;const K=window.happyKeep,S=window.happySlugOf;if(!K||!S)return;for(const c of document.querySelectorAll('#news .r[data-i]')){const f=S(+c.dataset.i);if(f&&f.slug==='clip-raven-copies-moms-voice'){const b=c.querySelector('[data-keep]');if(b&&!K.has(f.slug))K.tap(b);return}}};const hunt=()=>{mode='hunt';/*EGT*/guard();lbShow();if(got)orbs();$('lights').classList.remove('fv-hide');say(['तीन रोशनियाँ इंतज़ार में हैं।','दो और।','एक आख़िरी रोशनी।'][got],got?'':'किसी एक पर टैप करो। एम्बर वहाँ जाएगी।')};
+async function grab(i){if(mode!=='hunt')return;mode='busy';/*EGT*/at=i;guard();drag=null;const b=D.querySelectorAll('.fv-lt')[i],r=b.getBoundingClientRect();E.tx=r.left+r.width/2;E.ty=r.top+r.height/2;const m=gen;await wait(RM?50:420);if(m!==gen)return;
  burst(E.tx,E.ty,34);E.expr='happy';b.style.opacity=0;b.style.transform='scale(.3)';b.classList.add('fv-got');$('lights').classList.add('fv-hide');await wait(260);if(m!==gen)return;E.tx=null;T[PL[i].id](PL[i],m)}
 const open=h=>{$('lights').style.opacity=0;$('taste').innerHTML=h;$('taste').classList.add('on')},shut=()=>{thread=null;$('lights').style.opacity=1;$('taste').classList.remove('on')};
-async function done(p,m){shut();got++;nightA=1-got/3;$('night').style.opacity=[1,.74,.5,.5][got];orbs();if(got===3){sunrise();burst(E.x,E.y-40,40);for(let i=0;i<46;i++)setTimeout(()=>m===gen&&sp.push({x:Math.random()*W,y:H*(.62+Math.random()*.4),vx:(Math.random()-.5)*22,vy:-40-Math.random()*90,l:0,m:1.8+Math.random()*1.6,s:5+Math.random()*9}),RM?0:i*34)}E.expr='happy';jump(300);burst(E.x,E.y-30,18);say(p.line,'');await wait(2300);if(m!==gen)return;E.expr='open';got<3?hunt():finish()}
+async function done(p,m){shut();/*EGT*/at=-1;got++;nightA=1-got/3;$('night').style.opacity=[1,.74,.5,.5][got];orbs();if(got===3){sunrise();burst(E.x,E.y-40,40);for(let i=0;i<46;i++)setTimeout(()=>m===gen&&sp.push({x:Math.random()*W,y:H*(.62+Math.random()*.4),vx:(Math.random()-.5)*22,vy:-40-Math.random()*90,l:0,m:1.8+Math.random()*1.6,s:5+Math.random()*9}),RM?0:i*34)}E.expr='happy';jump(300);burst(E.x,E.y-30,18);say(p.line,'');await wait(2300);if(m!==gen)return;E.expr='open';got<3?hunt():finish()}
 let thread=null;
 const orbs=()=>{const G=[...D.querySelectorAll('.fv-got')],n=G.length,w=G[0]?G[0].offsetWidth:84;G.forEach((b,i)=>{const a=(i-(n-1)/2)*.62,R=R0*3.1,x=seat.x+Math.sin(a)*R,y=seat.y-R0*.3-Math.cos(a)*R;b.style.opacity=1;b.style.transform=`translate(${x-parseFloat(b.style.left)}px,${y-parseFloat(b.style.top)}px) scale(${46/w})`})};
 /* morning spreads out from Ember */
@@ -944,7 +980,7 @@ const T={
  async slow(p,m){mode='breath';$('lights').style.opacity=0;E.tx=seat.x;E.ty=Math.min(seat.y,H*.55);E.expr='sleep';E.ts=.8;await say('साँस अंदर लो।','एम्बर के साथ बढ़ो।');await wait(500);const go=async(a,b,ms)=>{const t0=performance.now();while(performance.now()-t0<ms){if(m!==gen)return 1;const q=(performance.now()-t0)/ms;E.s=E.ts=a+(b-a)*(.5-.5*Math.cos(q*3.1416));await new Promise(requestAnimationFrame)}};
   if(m!==gen||await go(.8,1.7,4000))return;say('और छोड़ो।','');if(await go(1.7,.9,4500))return;E.ts=1;E.tx=null;mode='busy';done(p,m)}};
 async function finish(){mode='home';const m=gen;$('skip').style.opacity=0;$('skip').style.visibility='hidden';E.expr='happy';E.ts=1;home()}
-function home(){mode='home';LSET('happy.fvs','done');$('lights').classList.add('fv-hide');shut();nightA=0;if(got<3||!sun)$('night').style.opacity=0;$('skip').style.visibility='hidden';say('अभी किस बात से अच्छा लगेगा?','');keepRaven();
+function home(){mode='home';/*EGT*/at=-1;guard();lbShow();LSET('happy.fvs','done');$('lights').classList.add('fv-hide');shut();nightA=0;if(got<3||!sun)$('night').style.opacity=0;$('skip').style.visibility='hidden';say('अभी किस बात से अच्छा लगेगा?','');keepRaven();
  const h=$('home');/*LNK*/const nb=o.k==='in'&&document.querySelector('#ksfTop [data-k=note] b')/*KSF*/;if(nb){o.note=1;const a=$('all');a.className='fv-note';a.innerHTML='<svg viewBox="0 0 26 19" aria-hidden="true"><rect x="1" y="1" width="24" height="17" rx="2.500" fill="#FFFDF8"/><path d="M1.500 2.500 13 11 24.500 2.500" fill="none" stroke="#23150A" stroke-width="1.800" stroke-linejoin="round"/></svg>';a.append(''+(nb.textContent.replace(/^A /,'the '))+' खोलो')}h.classList.add('on');const y=H-h.offsetHeight-R0*.92-8;if(seat.y>y){E.tx=H<520?W*.9:W*.5;E.ty=y}E.expr='happy';setTimeout(()=>{if(mode==='home')E.expr='open'},1800);E.ts=.9;E.tg=.6;
  /* the lights you found become the doors */
  const G=[...D.querySelectorAll('.fv-got')],ds=[...D.querySelectorAll('.fv-door')];
@@ -956,16 +992,18 @@ function skip(){if(mode==='home'||mode==='away')return;/*LAN*/if(mode==='lan')LX
 let gone=false;
 function leave(to){if(gone)return;gone=true;LSET('happy.fvs','done');/*OPN*/const go=()=>{const H0=window.happyHome;
  if(to){if(H0&&H0.isOpen)H0.close();if(to==='calm'&&window.firstLight)firstLight.open();else{if(to==='news'&&window.happyFeed)happyFeed.feed.scrollTop=0;if(location.hash!=='#'+to)location.hash=to}}
- else if(H0&&!H0.isOpen)H0.open()};/* Happy is still coming in: its colour and the sun stand there, and it goes on once it is built */if(document.readyState==='loading'){window.happyOpening&&happyOpening.tint(to&&to!=='calm'?to:'home');document.addEventListener('DOMContentLoaded',go)}else go();
- R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{run=false;D.close();D.remove()},RM?0:740)}
+ else if(H0&&!H0.isOpen)H0.open()};/* Happy is still coming in: its colour and the sun stand there, and it goes on once it is built */if(document.readyState==='loading'){window.happyOpening&&happyOpening.tint(to&&to!=='calm'?to:'home');document.addEventListener('DOMContentLoaded',()=>past(go))}else past(go)/*EGT*/;$('lb').hidden=true;
+ R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{run=false;D.close();D.remove();/*EGT*/if(!G)fvPop=null},RM?0:740)}
 $('skip').onclick=skip;/*LNK*/const skT=t=>{if(o.k==='read'&&!D.classList.contains('acc-met'))$('skip').textContent=t};/*ACC*/if(window.happyKeep&&happyKeep.auth&&!happyKeep.auth.on()||!window.happyKeep&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token')){D.classList.add('acc-met');$('skip').textContent='आगे'}$('met').onclick=()=>{leave('');/*OPN*/let n=0;const w=()=>window.happyAcc&&!(window.happyOpening&&happyOpening.on)?happyAcc.open('in'):n++<200&&setTimeout(w,150);setTimeout(w,RM?200:900)};
 D.querySelector('.fv-doors').onclick=e=>{const b=e.target.closest('.fv-door');if(b)leave(b.dataset.p)};
 $('all').onclick=()=>{leave('');/*LNK*/if(o.note)setTimeout(()=>{const b=document.querySelector('#ksfTop [data-k=note]')/*KSF*/;b&&b.click()},RM?200:850)};skT('इसे छोड़ो, किताबों पर वापस चलो');
 $('lights').onclick=e=>{const b=e.target.closest('.fv-lt');if(b)grab(+b.dataset.i)};
 /*BUG3*//* before the first touch, or on a second Escape, the browser closes this window whatever we say: open it again after "Skip", or go on to Home */
 let skipAt=-1e4;
-D.addEventListener('cancel',e=>{e.preventDefault();if(mode==='home')leave('');else{skip();skipAt=performance.now()}});
-D.addEventListener('close',()=>{if(gone)return;if(mode==='home'&&performance.now()-skipAt>400){leave('');return}D.showModal();if(mode!=='home')skip()});
+/*EGT*//* on Android, Back asks this window to close: that is one step back too. Escape on a keyboard skips, as before */
+let esc=-1e4;const byKey=()=>performance.now()-esc<600;D.addEventListener('keydown',e=>{if(e.key==='Escape')esc=performance.now()},true);
+D.addEventListener('cancel',e=>{e.preventDefault();/*EGT*/if(!byKey()&&!gone){history.back();return}if(mode==='home')leave('');else{skip();skipAt=performance.now()}});
+D.addEventListener('close',()=>{if(gone)return;/*EGT*/if(!byKey()&&G){D.showModal();history.back();return}if(mode==='home'&&performance.now()-skipAt>400){leave('');return}D.showModal();if(mode!=='home')skip()});
 /* ---- hands ---- */
 const st=$('stage');
 st.addEventListener('pointerdown',e=>{if(e.target.closest('#fv-skip,#fv-home,#fv-taste.on'))return;if(mode==='wake'){holding=true;return}if(mode==='hunt'){drag={x:e.clientX,y:e.clientY,on:false}}});
@@ -1012,7 +1050,7 @@ try{/*LNK*/if((location.hash.length>1&&location.hash!=='#welcome'||/[?&](join|re
  /*LAN*/const lc=window.happyLang&&happyLang.came,lf=!!(lc&&lc.first);show=lf||location.hash==='#welcome'||plain&&v!=='done'&&n<2&&(v==='on'||/*LNK*/v==='link'||!localStorage.getItem('ld-last'));if(v==='link'&&!show)afterLink();
  if(show&&v!=='done'){localStorage.setItem('happy.fvs','on');localStorage.setItem('happy.fvs.n',n+(lf?0:1))}}catch(e){}
 if(location.hash==='#welcome')history.replaceState(null,'',location.pathname+'#home');
-if(show){const c=window.happyLang&&happyLang.came;/*LAN*/start(c&&c.first?{k:c.k,lan:1}:0)}
+if(show){const c=window.happyLang&&happyLang.came;/*LAN*/start(c&&c.first?{k:c.k,lan:1,h:c.h/*EGT*/}:0)}
 addEventListener('hashchange',()=>{if(location.hash==='#welcome'){history.replaceState(null,'',location.pathname+'#home');if(window.happyHome&&!happyHome.isOpen)happyHome.open();start()}});
 /* "Show me around" in Ember's sheet */
 addEventListener('load',()=>{const S=document.getElementById('embSh');if(!S)return;const add=()=>{const g=S.querySelector('.gr-sm');if(!g||g.querySelector('.fv-re'))return;const b=document.createElement('button');b.type='button';b.className='fv-re';b.textContent='मुझे सब दिखाओ';b.onclick=()=>{/*MOT*/if(window.happyMove&&happyMove.ember)return happyMove.ember(start);window.happyEmber&&happyEmber.closeSheet();setTimeout(start,350)};g.prepend(b)};new MutationObserver(add).observe(S,{childList:true,subtree:true});add()});
@@ -2186,7 +2224,7 @@ html.hd-light .top{color:#18181B;--fg:#18181B;--fg2:rgba(24,24,27,.74);--tsh:non
 .dact .sq{border-radius:999px;padding:14px 24px;font-size:16px}
 .wgo{background:var(--mc);color:#12131A}.wgo:hover{filter:brightness(1.08)}
 .mute{background:var(--sf2);color:#F4EFE6}.mute:hover{background:rgba(244,239,230,.2)}
-.wmsg{font-size:15px;font-weight:600;color:rgba(244,239,230,.7)}
+.egt-mo{height:48px;padding:0 20px;border:0;border-radius:24px;background:#F4EFE6;color:#18181B;font:700 15px/1.2 var(--ft),system-ui,sans-serif;cursor:pointer;touch-action:manipulation}.egt-mo[hidden],#wPick[hidden],#wDealB[hidden],#wAllB[hidden]{display:none!important}/*EGT*/.wmsg{font-size:15px;font-weight:600;color:rgba(244,239,230,.7)}
 .allb{justify-self:start;background:none;color:#F4EFE6;font-weight:800;font-size:clamp(22px,2.4vw,30px);letter-spacing:0;padding:12px 0;border:0}
 .allb span{font-size:.6em;display:inline-block;transition:transform .3s}
 .allb[aria-expanded=true] span{transform:rotate(180deg)}
@@ -2355,7 +2393,7 @@ details.more{background:var(--sf);padding:0 14px}details.more summary{cursor:poi
 .pl{border:0;padding:0;width:min(100% - 24px,960px);background:#000;color:#F4EFE6;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .pl::backdrop{background:rgba(10,11,16,.8)}
 .pl .fr{aspect-ratio:16/9;position:relative}.pl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pl .x{position:absolute;right:0;top:-52px;background:#F4EFE6;color:#18181B}
+.pl .x{position:absolute;right:0;top:-52px;background:#F4EFE6;color:#18181B}/*EGT*/.pl{overflow:visible;max-height:none;width:min(100% - 24px,960px,(100dvh - 136px)*16/9)}@media(max-height:500px) and (orientation:landscape){.pl{width:min(100% - 230px,(100dvh - 24px)*16/9)}.pl .x{top:0;right:auto;left:calc(100% + 10px)}}
 @media(max-width:820px){.ost{grid-template-columns:1fr;min-height:0}.why ul{grid-template-columns:1fr}.reel{grid-auto-columns:64vw}}
 @media(prefers-reduced-motion:reduce){.rv,.still img,.tile img,.rc img,.mini i,.bar i{transition:none!important}.anim .ch:not(.in) .rv{opacity:1;transform:none}}
 </style>
@@ -2391,7 +2429,7 @@ details.more{background:var(--sf);padding:0 14px}details.more summary{cursor:poi
    <div class="dact">
     <button type="button" class="sq wgo" id="wDealB">3 नई दिखाओ</button>
     <button type="button" class="sq mute" id="wPick">मेरे लिए एक चुनो</button>
-    <span class="wmsg" id="wMsg"></span>
+    <span class="wmsg" id="wMsg"></span><button type="button" class="egt-mo" id="egtMore" hidden>मेरे पास और समय है</button><!--EGT-->
    </div>
    <button type="button" class="allb" id="wAllB" aria-expanded="false" aria-controls="wAll"></button>
    <div id="wAll" hidden><ul class="wall" id="wWall"></ul></div>
@@ -2643,7 +2681,7 @@ const W=[
 ].map(a=>({t:a[0],k:a[1],l:a[2],y:a[3],m:a[4],r:a[5],yt:a[6],s:a[7]}));
 // mood tags (Claude's judgement from each title's tone)
 const MOOD={'Paddington 2':'cosy','Paddington':'cosy','My Neighbor Totoro':'cosy','Kiki\u2019s Delivery Service':'cosy','Ponyo':'cosy','The Intouchables':'lift','Chef':'cosy','Sing Street':'lift','Amélie':'cosy','The Secret Life of Walter Mitty':'lift','Ratatouille':'lift','Singin\u2019 in the Rain':'lift','Groundhog Day':'laugh','The Princess Bride':'laugh','The Intern':'cosy','Napoleon Dynamite':'laugh','School of Rock':'laugh','Elf':'laugh','Ferris Bueller\u2019s Day Off':'laugh','Hairspray':'lift','Mrs. Doubtfire':'laugh','Zootopia':'laugh','Mamma Mia!':'lift','Legally Blonde':'lift','Night at the Museum':'laugh','The Lego Movie':'laugh','Bluey':'cosy',"गुल्लक":'cosy',"ये मेरी फ़ैमिली":'cosy','Ted Lasso':'lift','Parks and Recreation':'laugh','Schitt\u2019s Creek':'laugh','Derry Girls':'laugh','Brooklyn Nine-Nine':'laugh','Call My Agent!':'laugh','Welcome to Waikiki':'laugh','Abbott Elementary':'laugh','The Good Place':'laugh','Business Proposal':'laugh',"मामला लीगल है":'laugh','Paquita Salas':'laugh','The Makanai':'cosy','Haikyu!!':'lift','Kaguya-sama: Love Is War':'laugh','The Disastrous Life of Saiki K.':'laugh','Nichijou':'laugh','Spy x Family':'laugh','Barakamon':'cosy','Delicious in Dungeon':'cosy','Laid-Back Camp':'cosy','K-On!':'cosy','Skip and Loafer':'cosy',"ज़िंदगी ना मिलेगी दोबारा":'lift',"क्वीन":'lift',"इंग्लिश विंग्लिश":'lift',"बजरंगी भाईजान":'lift','Whisper of the Heart':'cosy','Spirited Away':'lift','Swing Girls':'laugh','Shall We Dance?':'cosy','Campeones':'laugh','Little Forest':'cosy','Soul Kitchen':'laugh','Welcome to the Sticks':'laugh','Ernest & Celestine':'cosy','The Way He Looks':'cosy'};
-W.forEach(w=>w.mo=w.k==='curious'?'curious':(MOOD[w.t]||'laugh'));window.happyWatch={get list(){return W}};
+W.forEach(w=>w.mo=w.k==='curious'?'curious':(MOOD[w.t]||'laugh'));window.happyWatch={get list(){return W},/*EGT*/show:yt=>show(yt)};
 const MC={laugh:'#FFB703',cosy:'#2EC4B6',lift:'#FF5D8F',curious:'#9BB8FF'};
 const MN={laugh:'हँसी',cosy:'सुकून',lift:'हौसला',curious:'जिज्ञासा'};
 const TN={20:'20 मिनट',60:'1 घंटा',120:'2 घंटे'};
@@ -2656,7 +2694,9 @@ let wl=store.get('w-l','कोई भी');if(!LANGS.includes(wl))wl='कोई 
 const len=w=>w.k==='film'?`${Math.floor(w.m/60)} घं ${w.m%60} मि`:w.k==='curious'?'छोटा वीडियो':`${w.m} मिनट के एपिसोड`;
 const kindName={film:'फ़िल्म',series:'सीरीज़',anime:'एनीमे',curious:'दिलचस्प वीडियो'};
 const where=w=>w.k==='curious'?ytUrl(w.yt):`https://www.google.com/search?q=${encodeURIComponent(w.t+' '+(w.k==='film'?w.y+' film':'series')+' where to watch')}`;
-const pool=()=>W.filter(w=>(!wt||FIT[wt](w))&&(!wm||w.mo===wm)&&(wl==='Any'||(wl==='World'?!['अंग्रेज़ी'].includes(w.l):w.l===wl)));
+const inL=w=>wl==='Any'||(wl==='World'?!['अंग्रेज़ी'].includes(w.l):w.l===wl),own=()=>W.filter(w=>(!wt||FIT[wt](w))&&(!wm||w.mo===wm)&&inL(w));
+/*EGT*//* 20 minutes and a mood: few titles are that short, so short videos fill the rest. The time you said stays */
+const fill=()=>wt===20&&wm&&wm!=='curious'&&own().length<3,pool=()=>fill()?[...own(),...W.filter(w=>w.k==='curious'&&inL(w))]:own();
 const fmtT=d=>d.toLocaleTimeString('hi-IN-u-hc-h23',{hour:'numeric',minute:'2-digit'});
 function doneBy(w){if(w.k==='curious')return '';let m=w.m,eps='';if(w.k!=='film'){const n=w.m<=10?3:(wt===60&&w.m<=30?2:1);m=w.m*n;eps=n+(n===1?' एपिसोड':' एपिसोड')}return `<b>${esc(fmtT(new Date(Date.now()+m*60000)))}</b><span>ख़त्म: ${eps?', '+(eps)+' के बाद':''}</span>`}
 const PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>';
@@ -2675,16 +2715,17 @@ async function deal(anim){clearInterval(pickT);
  const d=$('wDeal');
  if(anim&&!reduce&&d.children.length){d.classList.remove('picking');d.querySelectorAll('.card').forEach(c=>{c.classList.remove('lit');c.classList.add('down')});await wait(450)}
  const p=pool();let fresh=p.filter(w=>!seenDeal.has(w.yt));if(fresh.length<3){seenDeal=new Set(dealt.map(w=>w.yt));fresh=p.filter(w=>!seenDeal.has(w.yt));if(fresh.length<3)fresh=p}
- const pick=[];const c=[...fresh];while(pick.length<3&&c.length){pick.push(c.splice(Math.floor(Math.random()*c.length),1)[0])}
- pick.sort((a,b)=>(b.r||0)-(a.r||0));dealt=pick;pick.forEach(w=>seenDeal.add(w.yt));
+ /*EGT*/const pick=[],f0=fill(),mine=f0?own():[],c=[...mine,...fresh.filter(w=>!mine.includes(w))];while(pick.length<3&&c.length){const m=c.findIndex(w=>mine.includes(w));pick.push(c.splice(m>=0?m:Math.floor(Math.random()*c.length),1)[0])}
+ pick.sort((a,b)=>(b.r||0)-(a.r||0));if(one){const i=pick.indexOf(one);pick.splice(i<0?pick.length-1:i,1);pick.unshift(one);one=null}dealt=pick;pick.forEach(w=>seenDeal.add(w.yt));
  d.classList.remove('picking','dealing');d.innerHTML=pick.map(card).join('');
  d.querySelectorAll('.cimg img').forEach(im=>im.addEventListener('load',()=>{if(im.naturalWidth<=120)im.src=thumb(im.closest('[data-yt]').dataset.yt,'hqdefault')},{once:true}));/*BUG3*/
  if(anim&&!reduce){void d.offsetWidth;d.classList.add('dealing');await wait(300)}
  d.querySelectorAll('.card').forEach(c=>c.classList.remove('down'));
- $('wMsg').textContent=!p.length?'कुछ नहीं मिला। कोई और मूड या भाषा चुनकर देखो।':p.length<3?`सिर्फ़ ${p.length} मिली।`:`${p.length} मिलीं।`;
+ /*EGT*/$('egtMore').hidden=!(wt===20&&(f0||!p.length));$('wDealB').hidden=!p.length;$('wAllB').hidden=$('wPick').hidden=!p.length;$('wMsg').textContent=!p.length?'कुछ नहीं मिला। दूसरा समय, मूड या भाषा चुनकर देखो।':f0?!mine.length?'इस मूड में इतना छोटा कुछ नहीं है। ये छोटे वीडियो हैं।':mine.length===1?'एक इस मूड का है। बाकी छोटे वीडियो हैं।':'दो इस मूड के हैं। तीसरा एक छोटा वीडियो है।':p.length<3?`सिर्फ़ ${p.length} मिली।`:`${p.length} मिलीं।`;
  $('wPick').disabled=pick.length<2;$('wResH').textContent=pick.length===1?'आज रात के लिए एक।':pick.length?`आज रात के लिए ${['','एक','दो','तीन'][pick.length]}।`:'अभी कुछ नहीं मिला।';
  busy=false;if(more){more=false;return deal(true)}/*BUG3*/
 }
+/*EGT: Find opens one film*/let one=null;async function show(yt){const w=W.find(x=>x.yt===yt);if(!w)return;wt=0;wm='';wl='कोई भी';wShow(false);one=w;await deal(false);const c=$('wDeal').querySelector('.card');if(!c)return;c.style.scrollMarginTop='70px';$('wDeal').classList.add('picking');c.classList.add('lit');setTimeout(()=>c.scrollIntoView({behavior:'instant',block:matchMedia('(max-width:820px)').matches?'start':'center'}),60)}
 let pickT;
 function pickOne(){
  const d=$('wDeal'),cs=[...d.querySelectorAll('.card')];if(cs.length<2||busy)return;clearInterval(pickT);
@@ -2717,14 +2758,14 @@ wMinis();
 $('wLuck').addEventListener('click',async()=>{wt=0;wm='';save();wShow(true);wTop();await deal(true);setTimeout(()=>{pickOne();setTimeout(()=>{const l=document.querySelector('#wDeal .card.lit');if(l)l.scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:820px)').matches?'start':'center'})},reduce?50:1900)},reduce?0:350)});
 
 const save=()=>{store.set('w-t',wt);store.set('w-m',wm);store.set('w-l',wl)};
-$('wTime').addEventListener('click',e=>{const mi=e.target.closest('.wmini');if(mi){const w=W.find(x=>x.yt===mi.dataset.yt);play(mi.dataset.yt,w&&w.t);return}const b=e.target.closest('.tm');if(!b)return;wt=+b.dataset.t;if(wm===null)wm='';if(wt===20)wm=wm===null?null:(wm==='curious'||wm===''?wm:null);else if(wm==='curious')wm=null;save();wShow(true);wTop();if(stage()===3)deal(true)});
-$('wMood').addEventListener('click',e=>{const b=e.target.closest('.tm');if(!b)return;wm=b.dataset.m;if(wm==='curious')wt=20;else if(wt===20)wt=0;save();wShow(true);wTop();deal(true)});
+$('wTime').addEventListener('click',e=>{const mi=e.target.closest('.wmini');if(mi){const w=W.find(x=>x.yt===mi.dataset.yt);play(mi.dataset.yt,w&&w.t);return}const b=e.target.closest('.tm');if(!b)return;wt=+b.dataset.t;if(wm===null)wm='';/*EGT: the mood stays with every time*/if(wt!==20&&wm==='curious')wm=null;save();wShow(true);wTop();if(stage()===3)deal(true)});
+$('wMood').addEventListener('click',e=>{const b=e.target.closest('.tm');if(!b)return;wm=b.dataset.m;if(wm==='curious')wt=20;/*EGT: 20 minutes stays*/save();wShow(true);wTop();deal(true)});
 $('movies').addEventListener('click',e=>{const k=e.target.closest('[data-skip]');if(!k)return;if(k.dataset.skip==='t')wt=0;else wm='';save();wShow(true);wTop();if(stage()===3)deal(true)});
 $('wSumT').addEventListener('click',()=>{wt=null;save();wShow(true);wTop()});
 $('wSumM').addEventListener('click',()=>{wm=null;save();wShow(true);wTop()});
 $('wLangB').addEventListener('click',()=>{const l=$('wLang');l.hidden=!l.hidden;$('wLangB').setAttribute('aria-expanded',!l.hidden)});
 $('wLang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;wl=b.dataset.l;save();wShow(false);$('wLang').hidden=false;$('wLangB').setAttribute('aria-expanded',true);deal(true)});
-$('wDealB').addEventListener('click',()=>deal(true));
+$('wDealB').addEventListener('click',()=>deal(true));/*EGT*/$('egtMore').addEventListener('click',()=>{wt=60;if(!pool().length)wt=0;save();wShow(true);wTop();deal(true)});
 $('wPick').addEventListener('click',pickOne);
 $('wAllB').addEventListener('click',()=>{const a=$('wAll');a.hidden=!a.hidden;$('wAllB').setAttribute('aria-expanded',!a.hidden)});
 const wpl=$('wPl');
@@ -2848,6 +2889,7 @@ function drawWeek(){
  $('ffChart').innerHTML=h;$('ffChart').setAttribute('aria-label','पिछले 8 हफ़्ते: '+(got.map(v=>WK[v-1]).join(', ')||'अभी कोई जवाब नहीं'));
  $('ffTrend').textContent=got.length<2?(got.length?'सेव हो गया। अगले संडे आओ और फ़र्क़ देखो।':'हफ़्ते में एक बार अपने मन का मौसम चुनो। यहाँ तुम्हारा चार्ट बनता जाएगा। सिर्फ़ इसी डिवाइस पर सेव।'):(got[got.length-1]>got[got.length-2]?'पिछली बार से बेहतर। तुम्हारे बदलाव काम कर रहे हैं।':got[got.length-1]<got[got.length-2]?'थोड़ा कम। ऐप वाले क़दमों में से एक और करके देखो।':'पिछली बार जैसा। टिके रहना भी अच्छा है।');
 }
+/*EGT: the plan has begun, so the page opens at the 60 seconds of today*/new MutationObserver(()=>{if(ff.hidden||!done.length)return;const go=()=>{const c=ff.querySelector('.ch.c6');if(!ff.hidden&&c)c.scrollIntoView({behavior:'instant',block:'start'})};go();requestAnimationFrame(()=>requestAnimationFrame(go))}).observe(ff,{attributes:true,attributeFilter:['hidden']});
 $('ffWeek').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;weeks[thisWk]=+b.dataset.s;store.set('ff-weeks',weeks);drawWeek()});
 drawWeek();
 const SHARE='इससे मेरी सोशल मीडिया फ़ीड शांत हो गई। 10 मिनट, मुफ़्त: https://manupratap.com/happy/hi#feedfix';
@@ -2884,6 +2926,9 @@ let osRaw='';const OSK=['os-n','os-days','os-r','os-rd','ff-steps','ff-done','ff
 function reread(){newDay();const v=osHas();if(v===osRaw)return false;osRaw=v;const O=(k,a)=>{const x=store.get(k,a?[]:{});return x&&typeof x==='object'&&Array.isArray(x)===!!a?x:a?[]:{}},n=store.get('os-n',0),r=store.get('os-r',0);
  osN=typeof n==='number'?n:0;osDays=O('os-days',1);osR=r>=0&&r<LAD.length?r:0;osRD=O('os-rd');stepsDone=O('ff-steps');done=O('ff-done',1);weeks=O('ff-weeks');seen=O('ff-seen',1);
  const pk=O('ff-apps',1).filter(a=>APPS[a]);if(pk.length){picked=pk;if(!picked.includes(app))app=picked[0]}return true}
+/*EGT*/window.happyDays=()=>{if(!hRaf&&reread())drawAll();const o=[],at=d=>Date.parse(d+'T12:00'),T=tryNow(),t=T&&happyLearn.all()[T.k],mine=t&&new Date(t.at).toDateString()!==new Date().toDateString();
+ if(!doneToday()&&(osDays.length||mine))o.push({k:'onestep',t:T?T.tri:LAD[osR].join(' '),at:Math.max(osDays.length?at([...osDays].sort().pop()):0,mine?t.at:0)});
+ if(!done.includes(today)&&done.length)o.push({k:'feedfix',at:at([...done].sort().pop())});return o};
 const drawAll=()=>{if(!hRaf&&!os.classList.contains('os-yay'))drawOS();drawApp();drawDays();drawWeek();drawVids()};
 ['pointerdown','click','keydown','change'].forEach(t=>addEventListener(t,e=>{if(e.target.closest&&e.target.closest('#onestep,#feedfix'))reread()},true));
 {const again=()=>{if(!document.hidden&&!hRaf&&reread())drawAll()};addEventListener('storage',e=>{if(e.key===null||OSK.includes(e.key))again()});addEventListener('pageshow',again);document.addEventListener('visibilitychange',again)}
@@ -3265,10 +3310,10 @@ function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout
 async function share(f){
  const sl=shareSlug(f),url=sl?`https://manupratap.com/happy/s/hi/${sl}/`:'https://manupratap.com/happy/hi';
  const lead={clip:'इससे चेहरे पर मुस्कान आ गई:',joke:'इससे मुझे हँसी आई:',smart:'बूझो तो जानें!',gold:'सुनो तो:',simple:'इससे मुझे सुकून मिला:'}[f.k]||'एक अच्छी ख़बर:';
- const text=`${lead} ${plain(f.k==='num'?f.lab:(f.h||f.q||''))}`;
+ const text=`${lead} ${plain(f.k==='num'?f.n.toLocaleString('hi-IN-u-hc-h23')+' '+f.lab/*EGT*/:(f.h||f.q||''))}`;
  if(navigator.share&&!window.claude){try{await navigator.share({text,url});return}catch(err){if(err&&err.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text+'\n'+url);toast('कॉपी हो गया। किसी दोस्त को पेस्ट करके भेजो।')}catch(err){toast('यहाँ कॉपी नहीं हो पाया।')}
-}/*SHR END*//*KEP-HOOK*/window.happySlugOf=i=>{const f=ORDER[i];if(!f)return null;const slug=shareSlug(f);return slug?{slug,kind:f.k,title:plain(String(f.k==='num'?(f.n?f.n.toLocaleString('hi-IN-u-hc-h23')+' '+f.lab:f.lab):(f.h||f.q||f.topic||'')))}:null};/*KEP-HOOK END*/
+}/*SHR END*//*EGT*/window.happyStories=()=>F.map(f=>{const s=shareSlug(f);return s&&{k:f.k,w:f.w,slug:s,id:f.id,ph:f.k==='story'&&(PHOTO[FACT[f.w][0]]||[])[0],t:plain(String(f.k==='num'?f.n.toLocaleString('hi-IN-u-hc-h23')+' '+f.lab:f.h||f.q||f.topic||'')),at:ORDER.indexOf(f)}}).filter(Boolean);/*KEP-HOOK*/window.happySlugOf=i=>{const f=ORDER[i];if(!f)return null;const slug=shareSlug(f);return slug?{slug,kind:f.k,title:plain(String(f.k==='num'?(f.n?f.n.toLocaleString('hi-IN-u-hc-h23')+' '+f.lab:f.lab):(f.h||f.q||f.topic||'')))}:null};/*KEP-HOOK END*/
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function mood(b){
  const w=b.dataset.mood,v=+b.dataset.v;
@@ -4229,6 +4274,7 @@ pick.addEventListener('click',e=>{
 function vid(v,big){const [id,t,ch,len]=v;return `<a class="m2-vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener" data-v="${esc(id)}" aria-label="वीडियो चलाओ: ${esc(t)}"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/${big?'maxresdefault':'hqdefault'}.jpg" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}else this.remove()"><span class="m2-pl" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 1.8v12.4L13.5 8z"/></svg></span><span class="m2-tx"><b>${esc(t)}</b><span>${esc(ch)} · ${esc(len)}</span></span></a>`}
 const numB=s=>String(s).split(/(\d(?:[\d,.]*\d)?%?)/).map((x,i)=>i%2?`<b>${esc(x)}</b>`:esc(x)).join('');
 let io=null,vidOn=false,scrs=[];
+/*EGT*/addEventListener('happy:floor',()=>{if(vidOn){ansEl.querySelectorAll('.m2-vid iframe').forEach(f=>f.remove());vidOff()}});
 const vidOff=()=>{if(vidOn){vidOn=false;window.dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}))}};
 const ticks=document.createElement('nav');ticks.className='m3-ticks';ticks.setAttribute('aria-label','जवाब के पन्ने');ticks.hidden=true;$('m2').appendChild(ticks);
 function countUp(el){const raw=el.dataset.n||'',m=raw.match(/\d[\d,.]*/);if(!m||reduce){el.textContent=raw;return}
@@ -4293,6 +4339,51 @@ if(logo){
 })();
 </script>
 <!-- MIS2 END -->
+<!-- EGS START: one sound at a time (24 Dec 2026, thread "Plan Happy's eight unfinished parts"). Who is heard: the last one you started. Music and rain step aside for a voice, a film, the microphone, First Light and Ember's cabin, and go on after. The pause button on every page. Source: happy-web/extras/eight/ -->
+<style id="egsCss">
+.hnv-vibe .ps{display:none}
+.hnv-vibe:is(.on,.egt-pz) .eq{display:none!important}.hnv-vibe:is(.on,.egt-pz)>svg:not(.ps){display:none}
+.hnv-vibe.on .ps.a,.hnv-vibe.egt-pz .ps.b{display:block}
+.hnv-vibe .t{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:820px){
+ html.ld-open .hnv-vibe:is(.on,.egt-pz){display:inline-flex}
+ html.ld-open body .hnv-vibe.hnv-vibe:is(.on,.egt-pz){width:auto;height:40px;margin-top:-3px;padding:0 14px 0 11px!important;border-radius:14px;background:#18181B;color:#FFFDF9}
+ html.ld-open body .hnv-vibe.hnv-vibe:is(.on,.egt-pz) .t{display:block!important;font-size:15px}
+ html.ld-open .hnv-vibe:is(.on,.egt-pz)::after{content:"";position:absolute;inset:-4px}
+ html.ld-open.egt-snd .sclk{display:none!important}
+}
+@media(min-width:821px){html.ld-open .snd-mp:is(.on,.pz){z-index:41}}
+/* the sound line in a book */
+#rdR .egt-rw{position:relative;display:flex}
+#rdR .egt-rw .rds-b{flex:1}
+#rdR #egtRp{position:absolute;right:4px;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--rtx);color:var(--rbg)}
+#rdR #egtRp[hidden]{display:none}#rdR #egtRp svg{width:18px;height:18px}
+#rdR .egt-rw:has(#egtRp:not([hidden])) .rds-b{padding-right:58px;min-height:52px;border-radius:26px}
+@media(max-width:599px){#rdR .egt-rw{order:-1;flex:1 0 100%}}
+</style>
+<script id="egsJs">
+window.happyHush=(()=>{
+const on=new Set(),list=new Set(),R=document.documentElement;let was=false,hid=0,back=0;
+const tell=()=>{const v=on.size>0;if(v!==was){was=v;dispatchEvent(new CustomEvent('happy:hush',{detail:v}))}};
+const quiet=not=>{for(const m of list)if(m!==not)try{m.pause()}catch(e){}};
+/* k = who wants to be heard. Everybody has an own name, so one that ends never wakes the music under another one */
+const set=(k,v)=>{if(v){on.add(k);if(k!=='media')quiet()}else on.delete(k);tell()};
+/* you started something new: a clip, a song or a film that still plays makes room */
+const floor=()=>{quiet();dispatchEvent(new Event('happy:floor'))};
+addEventListener('happy:video',e=>{const d=e.detail||{},k=d.by||'video';if(d.by&&d.playing)floor();set(k,!!d.playing)});
+/* a voice note or a film you can hear. When its page closes, it stops */
+const heard=m=>!m.muted&&m.volume>0,seen=m=>!m.controls||!m.checkVisibility||m.checkVisibility({visibilityProperty:true});
+const see=()=>{for(const m of list){if(m.isConnected&&!m.paused&&!seen(m))m.pause();if(!m.isConnected||m.paused){if(!m.isConnected)try{m.pause()}catch(e){}list.delete(m)}}if(list.size)setTimeout(see,500);else set('media',false)};
+document.addEventListener('play',e=>{const m=e.target;if(!heard(m))return;quiet(m);if(!list.size)setTimeout(see,500);list.add(m);set('media',true)},true);
+/* the microphone: first quiet, then record */
+{const M=navigator.mediaDevices,g=M&&M.getUserMedia;if(g)M.getUserMedia=async function(o){const loud=!was&&!!playing();set('mic',true);if(loud)await happyLeave.nap(650);let s;try{s=await g.call(M,o)}catch(e){set('mic',false);throw e}
+ const w=setInterval(()=>{if(s.getTracks().every(t=>t.readyState==='ended')){clearInterval(w);set('mic',false)}},500);return s}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{back=hid?Date.now()-hid:0}});
+/* what music or rain plays right now, by name */
+const playing=()=>window.happyRdSound&&happyRdSound.name()||window.happySong&&happySong.name&&happySong.name()||'';
+return{set,floor,playing,get on(){return was},get long(){return back>18e5}}})();
+</script>
+<!-- EGS END -->
 <!-- SND START: feed sound, auto-scroll, spark game (18 Dec 2026). Songs made with Gemini (Lyria 3.5). Audio in audio/. -->
 <style>
 .snd-sun{position:fixed;left:0;top:0;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;pointer-events:none;z-index:1;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,214,140,.55),rgba(255,183,3,.18) 38%,rgba(255,183,3,0) 68%);opacity:0;transform:translate3d(var(--sx,50vw),var(--sy,50vh),0) scale(var(--ss,1));will-change:transform,opacity}
@@ -4436,7 +4527,7 @@ function stopSrc(fade){
  try{g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,fade/4);s.stop(ctx.currentTime+fade+.05)}catch(e){}
 }
 let playTok=0;
-/*RDS*/window.happySong={stop(){if(mode!=='off')setMode('off')},ui:()=>ui()};
+/*RDS*//*EGT*/window.happySong={stop(){if(mode!=='off')setMode('off')},ui:()=>ui(),name:()=>mode!=='off'&&!pz?TR[mode].n:'',pic:()=>A+TR[mode].c,born:false};
 async function play(k,from){/*RDS*/window.happyRdSound&&happyRdSound.music();/*BUG4*/
  const tok=++playTok;if(sOld&&ctx)sFresh();ensureCtx();if(ctx.state!=='running')await Promise.race([ctx.resume().catch(()=>{}),LV.nap(1500)]);
  const tile=sheet.querySelector(`[data-k="${k}"]`);tile&&tile.classList.add('ld');
@@ -4453,7 +4544,7 @@ async function play(k,from){/*RDS*/window.happyRdSound&&happyRdSound.music();/*B
  else{lyr.hidden=true;follow=false}
  chorusOn();ui();
 }
-function setMode(k,fromEnd){
+function setMode(k,fromEnd){/*EGT*/if(k!=='off'){happyHush.floor();happySong.born=!H.feed.hidden&&!homeOn()}
  if(k==='off'){playTok++;pz=sCut=false;/*BUG4*/if(ctx&&ctx.state==='suspended'&&!duck)ctx.resume();stopSrc(fromEnd?.1:.6);mode='off';lyr.hidden=true;follow=false;if(chorusSrc){try{chorusSrc.stop()}catch(e){}chorusSrc=null}ui();return}
  play(k);
 }
@@ -4473,9 +4564,9 @@ function blip(freq,t=.35,vol=.12,type='sine'){
 function hush(){if(!ctx||!srcGain)return;const n=ctx.currentTime;srcGain.gain.cancelScheduledValues(n);srcGain.gain.setTargetAtTime(.6,n,.05);srcGain.gain.setTargetAtTime(1,n+1.5,.3)}
 function chime(){hush();[784,1175,1568].forEach((f,i)=>setTimeout(()=>blip(f,2.2-i*.4,.09-i*.02),i*90))}
 function chord(){[262,330,392,523].forEach((f,i)=>setTimeout(()=>blip(f,3.2,.05,'triangle'),i*120))}
-addEventListener('happy:video',e=>setDuck(!!(e.detail&&e.detail.playing)));
+addEventListener('happy:hush',e=>setDuck(e.detail));/*EGT*/
 function setDuck(v){
- if(duck===v||!ctx)return;duck=v;
+ if(duck===v)return;duck=v;if(!ctx)return;
  if(v){master.gain.setTargetAtTime(0,ctx.currentTime,.15);setTimeout(()=>{if(duck)ctx.suspend()},500)}
  else{if(pz)return;/*BUG4*/const up=()=>{if(mode!=='off')master.gain.setTargetAtTime(.9,ctx.currentTime,.3)};if(sOld)sBack(up);else ctx.resume().then(up)}
 }
@@ -4490,7 +4581,7 @@ function ui(){
  $('sndPPi').innerHTML=pl?'<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>':'<path d="M8 5v14l11-7z"/>';
  $('sndPP').setAttribute('aria-label',pl?`${TR[k].t} रोको`:`${TR[k].t} चलाओ`);
  $('sndDisc').setAttribute('aria-label',on?`आवाज़: ${TR[mode].n}। आवाज़ बदलो`:'कोई आवाज़ चुनो');
- sheet.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===mode));
+ sheet.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===mode&&!pz/*EGT*/));
  const g=sheet.querySelector('[data-game]');if(g)g.textContent=game?'चालू':'बंद';/*RDS*/window.happyRdSound&&happyRdSound.face(on);
  autoUI();
 }
@@ -4508,12 +4599,12 @@ $('sndTxt').addEventListener('click',()=>sheet.hidden?openSheet():closeSheet());
 // one tap plays (last chosen sound, or this week's song); tap again pauses; tap again resumes where it was
 $('sndPP').addEventListener('click',()=>{/*RDS*/if(window.happyRdSound&&happyRdSound.pp(mode!=='off'))return;
  if(mode==='off'){const k=store.get('sndLast','rap');setMode(TR[k]?k:'rap');return}
- /*BUG4*/if(pz&&sOld){play(mode,sAt());return}
- if(pz){pz=false;ctx.resume().then(()=>{if(!duck)master.gain.setTargetAtTime(.9,ctx.currentTime,.2)});ui();return}
+ /*BUG4*/if(pz&&sOld){happyHush.floor();play(mode,sAt());return}
+ /*EGT*/if(pz)happyHush.floor();if(pz){pz=false;ctx.resume().then(()=>{if(!duck)master.gain.setTargetAtTime(.9,ctx.currentTime,.2)});ui();return}
  pz=true;if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,.06);setTimeout(()=>{if(pz)ctx.suspend()},180)}ui();
 });
 sheet.addEventListener('click',e=>{
- const t=e.target.closest('[data-k]');if(t){const k=t.dataset.k;if(k===mode&&k!=='rap'&&!sCut/*BUG4*/)setMode('off');else{setMode(k);if(k==='rap')closeSheet()}return}
+ const t=e.target.closest('[data-k]');if(t){const k=t.dataset.k;if(k===mode&&pz/*EGT*/)$('sndPP').click();else if(k===mode&&k!=='rap'&&!sCut/*BUG4*/)setMode('off');else{setMode(k);if(k==='rap')closeSheet()}return}
  if(e.target.closest('[data-off]')){setMode('off');closeSheet();return}
  if(e.target.closest('[data-game]')){game=!game;store.set('sndGame',game);ui()}
 });
@@ -4647,7 +4738,6 @@ function loop(now){
  // active card changes
  const a=H.active;
  if(a!==lastActive){lastActive=a;
-  if(!H.secs[a]?.querySelector('.vframe iframe'))setDuck(false);
   if(a===H.secs.length-1){endLine();if(mode!=='off'&&mode!=='rap'){chord();if(ctx){master.gain.setTargetAtTime(0,ctx.currentTime,2);const m=mode;setTimeout(()=>{if(mode===m)setMode('off')},7000)}}if(auto){auto=false;autoUI()}}
   if(auto&&!paused)startCard();
  }
@@ -4684,8 +4774,8 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 // clips: music pauses while a YouTube clip plays
-new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.tagName==='IFRAME'&&n.closest('.vframe')){setDuck(true);if(auto&&!paused){paused=true;autoUI()}}}).observe(H.feed,{childList:true,subtree:true});
-document.addEventListener('visibilitychange',()=>{if(!ctx)return;/*BUG4*/if(document.hidden){sOld=true;try{ctx.suspend().catch(()=>{})}catch(e){}}else if(!duck&&!pz&&mode!=='off')sBack()});
+new MutationObserver(ms=>{let f=0;for(const m of ms){for(const n of m.addedNodes)if(n.tagName==='IFRAME'&&n.closest('.vframe')){f=1;if(auto&&!paused){paused=true;autoUI()}}for(const n of m.removedNodes)if(n.tagName==='IFRAME')f=1}/*EGT*/if(f)happyHush.set('clip',!!H.feed.querySelector('.vframe iframe'))}).observe(H.feed,{childList:true,subtree:true});
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;/*BUG4*/if(document.hidden){sOld=true;try{ctx.suspend().catch(()=>{})}catch(e){}}else if(!pz&&mode!=='off'&&happyHush.long){pz=true;ui()}/*EGT: half an hour away = it waits for you*/else if(!duck&&!pz&&mode!=='off')sBack()});
 ui();
 }
 }
@@ -4733,7 +4823,7 @@ function open(o){
  const f=document.createElement('iframe');f.src='calm/hi.html'+(o&&o.worry?'?worry='+encodeURIComponent(o.worry):o&&o.breathe?'?breathe=5':'');f.setAttribute('aria-label','पहली किरण');/*LGT*/f.allow='microphone; autoplay';
  wrap.appendChild(f);document.body.appendChild(wrap);
  document.documentElement.classList.add('fl-open','mob-hide-bar');
- dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}));
+ dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true,by:'light'/*EGT*/}}));
  {const w=wrap;requestAnimationFrame(()=>requestAnimationFrame(()=>wrap===w&&w.classList.add('on')))}/*BUG3*/
  f.addEventListener('load',()=>{try{f.contentWindow.focus()}catch(e){}});
  if(location.hash!=='#calm'){prevHash=location.hash;history.pushState({fl:1},'','#calm')}
@@ -4744,7 +4834,7 @@ function close(fromHash){
  try{w.querySelector('iframe').contentWindow.postMessage({happy:'calm-pause'},'*')}catch(e){}
  setTimeout(()=>w.remove(),900);
  document.documentElement.classList.remove('fl-open','mob-hide-bar');
- dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}));
+ window.happyLakeQuiet=false;dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false,by:'light'/*EGT*/}}));
  if(!fromHash&&location.hash==='#calm'){if(history.state&&history.state.fl)history.back();else history.replaceState(null,'',location.pathname+location.search+(prevHash||''))}
 }
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.happy==='calm-close')close()});
@@ -5039,6 +5129,7 @@ songs.addEventListener('click',e=>{const b=e.target.closest('[data-yt]');if(!b||
  const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&playsinline=1&rel=0`;f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f);b.classList.add('on');
  songOn=true;dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}))});
 function stopSongs(){if(!songOn)return;songs.querySelectorAll('.lb-song.on').forEach(x=>{x.classList.remove('on');x.querySelector('iframe')?.remove()});songOn=false;dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}))}
+addEventListener('happy:floor',stopSongs);/*EGT*/
 /* draw sketches when they scroll into view */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('drawn');io.unobserve(en.target)}}),{root:sec,threshold:.35}):null;
 sec.querySelectorAll('.lb-sk.draw').forEach(s=>{if(io&&!reduce)io.observe(s);else s.classList.add('drawn')});
@@ -5411,9 +5502,9 @@ const KEY='happy.habit.v1';
 let S=null,raw;
 /*KSF*//* Happy can be open twice. What the phone holds is the truth: syncS() reads it again before every change, so an old page never writes old days over new ones */
 const pullS=()=>{let v=null;try{v=localStorage.getItem(KEY)}catch(e){return false}if(v===raw)return false;raw=v;try{S=JSON.parse(v||'null')}catch(e){S=null}return true},syncS=()=>pullS()&&(fit(),true);pullS();
-const save=()=>{const v=JSON.stringify(S);try{localStorage.setItem(KEY,v);raw=v}catch(e){}};
+const save=()=>{const v=JSON.stringify(S);try{localStorage.setItem(KEY,v);raw=v}catch(e){}/*EGT*/dispatchEvent(new Event('happy:habit'))};
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const today=()=>dk(new Date());
+/*EGT: for Sleep and everything before bed the day ends at 4 in the morning*/const lateK=k=>k==='sleep'||!!S&&((k===S.l?S:(S.h||{})[k]||{}).w==='bed'),today=k=>{const d=new Date();if(lateK(k||S&&S.l))d.setHours(d.getHours()-4);return dk(d)};
 const dayAdd=(k,n)=>{const[y,m,d]=k.split('-').map(Number);return dk(new Date(y,m-1,d+n))};
 const daysBetween=(a,b)=>{const[y1,m1,d1]=a.split('-').map(Number),[y2,m2,d2]=b.split('-').map(Number);return Math.round((new Date(y2,m2-1,d2)-new Date(y1,m1-1,d1))/864e5)};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -5427,7 +5518,7 @@ $('hbWhen').innerHTML=WHEN.map(([k,t])=>`<button type="button" data-w="${k}">${t
 $('hbPicks').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;chosen=b.dataset.l;if(chosen==='sleep'){start(null);return}$('hbBack').innerHTML='&larr; कोई और आदत चुनो';$('hbStep1').hidden=true;$('hbStep2').hidden=false;sec.scrollTo({top:0});if(R.classList.contains('phn-doc'))scrollTo(0,0)});/*HB3*/
 $('hbWhen').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)start(b.dataset.w)});
 $('hbBack').addEventListener('click',()=>{if(mode==='time'){mode='first';render();return}$('hbStep2').hidden=true;$('hbStep1').hidden=false});/*HB3*/
-function start(w){/*KSF*/syncS();if(mode==='time')turn(chosen);const old=S,H=(old&&old.h)||{},same=!!old&&old.l===chosen,o=shelf();/*HB3*/if(old&&!same){if(mode!=='add'&&H[chosen]&&H[chosen].on){look(chosen);return}H[old.l]=pack(old,mode!=='swap');if(mode==='swap')o.splice(o.indexOf(old.l),1,chosen)}/*BUG3: only the time changed*/const b=same?old:H[chosen];delete H[chosen];if(!o.includes(chosen))o.push(chosen);S={l:chosen,r:same?old.r:0,w,s:b&&b.s||today(),rs:same?old.rs:today(),d:b&&b.d||{},h:H,o};mode='first';save();note();render(true);sec.scrollTo({top:0});if(R.classList.contains('phn-doc'))scrollTo(0,0)}
+function start(w){/*KSF*/syncS();if(mode==='time')turn(chosen);const old=S,H=(old&&old.h)||{},same=!!old&&old.l===chosen,o=shelf();/*HB3*/if(old&&!same){if(mode!=='add'&&H[chosen]&&H[chosen].on){look(chosen);return}H[old.l]=pack(old,mode!=='swap');if(mode==='swap')o.splice(o.indexOf(old.l),1,chosen)}/*BUG3: only the time changed*/const b=same?old:H[chosen];delete H[chosen];if(!o.includes(chosen))o.push(chosen);S={l:chosen,r:same?old.r:0,w,s:b&&b.s||today(chosen),rs:same?old.rs:today(chosen),d:b&&b.d||{},h:H,o};mode='first';save();note();render(true);sec.scrollTo({top:0});if(R.classList.contains('phn-doc'))scrollTo(0,0)}
 /* HB3: up to three habits. S stays the habit you look at; the others wait in S.h with on:1; S.o = the order on the shelf; no "on" = put away, its days are kept */
 const PL={move:'sun',sleep:'lav',read:'daisy'};/*HB4*/
 const cnt=x=>Object.keys(x&&x.d||{}).length,dayw=n=>n+(n===1?' दिन':' दिन');
@@ -5467,15 +5558,15 @@ function words(state,first){
  if(state&&first){const w=GROWN[S.l][n]||DAYS[n];if(w)return`<b>दिन ${n}</b> <span>${w}${n===66?'<em> ज़्यादातर आदतें अब अपने-आप होने लगती हैं।</em>':''}</span>`}
  const o=shelf(),one=o.length>1,two=x=>one?esc(x):esc(x).replace('. ','.<br>');
  if(state)return two(message(state));if(!one)return two(message());
- let g=99;o.forEach(k=>{const d=Object.keys((k===S.l?S:S.h[k]).d||{}).sort().pop();if(d)g=Math.min(g,daysBetween(d,t))});
+ let g=99;o.forEach(k=>{const d=Object.keys((k===S.l?S:S.h[k]).d||{}).sort().pop();if(d)g=Math.min(g,daysBetween(d,today(k)))});
  return g===2?'<em>कल आराम का दिन था। </em>आज एक नया दिन है।':g>2&&g<99?'वापस देखकर अच्छा लगा।<em> तुम्हारे पौधे वैसे ही हैं जैसे छोड़े थे।</em>':'';
 }
-function dots(d,s,lit){const t=today();let h='';for(let i=20;i>=0;i--){const v=d[dayAdd(t,-i)];h+=`<b class="${v===2?'on':v===1?'bit':''}${i?'':' today'}"></b>`}return h}
+function dots(d,k){const t=today(k);let h='';for(let i=20;i>=0;i--){const v=d[dayAdd(t,-i)];h+=`<b class="${v===2?'on':v===1?'bit':''}${i?'':' today'}"></b>`}return h}
 /* the line under the task: when it happens, or what comes next. On the phone it also says what the wall says on a laptop */
 function line(k,x,state,first){
- const rec=x.d[today()],n=cnt(x),nb=nextBig(n),w=WHEN.find(y=>y[0]===x.w);
+ const rec=x.d[today(k)],n=cnt(x),nb=nextBig(n),w=WHEN.find(y=>y[0]===x.w);
  if(phq.matches&&k===sel){if(state&&first&&k===S.l){const g=GROWN[k][n]||DAYS[n];if(g)return[1,g+(n===66?' ज़्यादातर आदतें अब अपने-आप होने लगती हैं।':'')]}
-  if(!rec&&!state){const d=Object.keys(x.d).sort().pop(),g=d?daysBetween(d,today()):0;if(g===2)return[1,'आज एक नया दिन है।'];if(g>2)return[1,'वापस देखकर अच्छा लगा।']}}
+  if(!rec&&!state){const d=Object.keys(x.d).sort().pop(),g=d?daysBetween(d,today(k)):0;if(g===2)return[1,'आज एक नया दिन है।'];if(g>2)return[1,'वापस देखकर अच्छा लगा।']}}
  return rec===2?[1,nb?`अगला बड़ा बदलाव दिन ${nb} पर`:'पूरा बड़ा']:rec===1?[1,'आज थोड़ा किया']:[0,w?w[1]:'ज़्यादातर रातें']}
 const say=(k,l)=>{const p=cols.querySelector(`[data-k="${k}"] .h4-tx p`);if(p){p.classList.toggle('lit',!!l[0]);put(p,esc(l[1]))}};
 function show(k,move){
@@ -5490,7 +5581,7 @@ function column(k){const e=document.createElement('div');e.className='h4-c'+(k==
  e.innerHTML='<div class="h4-p"><div class="h4-lit"></div><div class="h4-im"></div>'+(k==='+'?'':'<span class="h4-tag"></span><div class="h4-new"></div>')+`</div><button type="button" class="h4-nm" data-a="${k==='+'?'add':'sel'}"></button><div class="h4-tx">`+'<h2></h2>'+(k==='+'?'':'<p></p>')+'</div>'+(k==='+'?`<button type="button" class="h4-plus" data-a="add" aria-label="आदत जोड़ो"><span>${plus}</span></button>`:'<button type="button" class="h4-hold" data-a="hold"></button><div class="h4-u"></div><div class="h4-w"><div class="h4-d" aria-hidden="true"></div><p class="h4-cap">तुम्हारे पिछले 3 हफ़्ते</p></div><div class="h4-e"><p class="h4-pj"></p><button type="button" class="h4-ln" data-a="more">यह आदत बदलो</button></div>');return e}
 function draw(state,first){
  const o=shelf(),ks=[...o,...(o.length<3?['+']:[])],t=today();main.dataset.n=ks.length;
- const nw=seen&&o.find(k=>!seen.includes(k));if(nw)sel=nw;else if(state)sel=S.l;else if(!o.includes(sel))sel=o.find(k=>(k===S.l?S:S.h[k]).d[t]!==2)||S.l;seen=o;
+ const nw=seen&&o.find(k=>!seen.includes(k));if(nw)sel=nw;else if(state)sel=S.l;else if(!o.includes(sel))sel=o.find(k=>(k===S.l?S:S.h[k]).d[today(k)]!==2)||S.l;seen=o;
  [...cols.children].forEach(e=>{if(!ks.includes(e.dataset.k))e.remove()});
  ks.forEach((k,i)=>{let e=cols.querySelector(`[data-k="${k}"]`);const isNew=!e;if(isNew)e=column(k);if(cols.children[i]!==e)cols.insertBefore(e,cols.children[i]||null);
   e.style.setProperty('--i',i+1);const q=c=>e.querySelector(c),im=q('.h4-im'),plant=k==='+'?['move','sleep','read'].find(x=>!o.includes(x)):k,x=k==='+'?null:k===S.l?S:S.h[k],n=x?cnt(x):0,u=pic(plant,n);
@@ -5500,14 +5591,14 @@ function draw(state,first){
    if(!im.children.length||g.complete)go();else g.onload=()=>{g.onload=null;go()}}
   else if(state&&k===S.l&&!reduce&&im.lastChild)grow(e,im.lastChild,[],k,n);
   if(k==='+'){put(q('h2'),'आदत जोड़ो');put(q('.h4-nm'),plus+'<span>जोड़ो<i> आदत</i></span>');return}
-  const l=L[k],rg=l.r[rOk(k,x.r)],rec=x.d[t];
+  const l=L[k],rg=l.r[rOk(k,x.r)],rec=x.d[today(k)];
   e.setAttribute('aria-label',l.n);
   const tag=q('.h4-tag');tag.hidden=!n;if(!tag.textContent.split(' ').includes(String(n))){tag.textContent='दिन '+(n);if(state&&k===S.l&&!reduce)tag.animate([{transform:'translate(-50%,-50%) scale(.8)',background:'#FFC95E'},{transform:'translate(-50%,-50%) scale(1.22)',background:'#FFC95E',offset:.35},{transform:'translate(-50%,-50%)',background:'#FFD98A',offset:.7},{transform:'translate(-50%,-50%)'}],{duration:1300,delay:160,easing:'cubic-bezier(.3,.7,.3,1)'})}
   put(q('h2'),esc(rg[0])+'.');const nt=e.__w!==undefined&&e.__w!==x.w;e.__w=x.w;say(k,nt?[0,(WHEN.find(y=>y[0]===x.w)||[0,'ज़्यादातर रातें'])[1]]:line(k,x,state,first));/*a new time shows at once, also when today is done*/put(q('.h4-nm'),(rec===2?tick:'')+'<span>'+l.n+'</span>');q('.h4-nm').setAttribute('aria-label',l.n+(rec===2?', आज हो गया':''));
   const b=q('.h4-hold');b.classList.toggle('done',rec===2);b.setAttribute('aria-disabled',rec===2);
   put(b,rec===2?(tick)+'आज हो गया':(rec===1?'पूरा किया':'मैंने कर लिया')+'<small>दबाकर रखो</small>');b.setAttribute('aria-label',`${rg[0]}: ${rec===2?'आज हो गया':'मैंने कर लिया'}`);
   put(q('.h4-u'),rec?`<button type="button" class="h4-ln" data-a="undo" aria-label="${l.n}: आज का वापस लो">वापस लो</button>`:'<button type="button" class="h4-ln" data-a="bit">थोड़ा किया</button>');
-  put(q('.h4-d'),dots(x.d));
+  put(q('.h4-d'),dots(x.d,k));
   as(k,()=>{const[pj,cm]=projection(),i=pj.indexOf(': ');put(q('.h4-pj'),`${esc(pj.slice(0,i))}<b>${esc(pj.slice(i+2))}</b>${esc(cm)}`);const on=Object.keys(S.d).filter(d=>d>=S.rs).length,up=S.r<l.r.length-1&&on>=7;const m=q('[data-a=more]');m.classList.toggle('go',up);put(m,up?'थोड़ा और?':'यह आदत बदलो')});
   const nx=n+(rec?0:1);if(nx<=66&&nx!==n)setTimeout(()=>{new Image().src=pic(k,nx)},900)});
  main.classList.toggle('h4-many',o.length>1);put($('hbMsg'),words(state,first));show(sel);room()}
@@ -5616,11 +5707,11 @@ cols.addEventListener('pointerdown',e=>{const b=e.target.closest('.h4-hold');if(
 cols.addEventListener('contextmenu',e=>{if(e.target.closest('.h4-hold'))e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hEnd()});
 /* redraw when the day changes or the section opens */
-let shownDay=today();
-new MutationObserver(()=>{if(!sec.hidden){if(today()!==shownDay)shownDay=today();render()}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!sec.hidden&&today()!==shownDay){shownDay=today();render()}});
+const dayNow=()=>today('sleep')+today('move')+today('read');let shownDay=dayNow();
+new MutationObserver(()=>{if(!sec.hidden){shownDay=dayNow();render()}}).observe(sec,{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!sec.hidden&&dayNow()!==shownDay){shownDay=dayNow();render()}});
 fit();render();
-window.happyHabits={get state(){return S},render,/*HB3*/add(k){syncS();/*KSF*/if(!S||!L[k])return false;if(shelf().includes(k)){look(k);return true}chosen=k;if(k==='sleep'){mode='add';start(null);return true}setup('add',2);return true},reload(){raw=undefined;syncS();render()}};
+window.happyHabits={get state(){return S},/*EGT: the habit you did last and not yet today, for Home*/next(){syncS();let b=null;for(const k of shelf()){const x=k===S.l?S:S.h[k],t=today(k),D=Object.keys(x.d||{}).sort();if(x.d&&x.d[t]||!D.length&&x.s===t)continue;const at=Date.parse((D.pop()||x.s)+'T12:00');if(!b||at>b.at)b={k,at,t:L[k].r[rOk(k,x.r)][0],s:(WHEN.find(y=>y[0]===x.w)||[0,'ज़्यादातर रातें'])[1]}}return b},show(k){if(shelf().includes(k)){sel=k;render()}},render,/*HB3*/add(k){syncS();/*KSF*/if(!S||!L[k])return false;if(shelf().includes(k)){look(k);return true}chosen=k;if(k==='sleep'){mode='add';start(null);return true}setup('add',2);return true},reload(){raw=undefined;syncS();render()}};
 /*KSF*//* you come back to this page, or another page of Happy changed something: show the newest days. Not while you hold the button */
 {const again=()=>{if(!document.hidden&&!hRaf&&syncS())render()};addEventListener('storage',e=>{if(e.key===KEY||e.key===null)again()});addEventListener('pageshow',again);document.addEventListener('visibilitychange',again)}
 addEventListener('claude:export',e=>{if(!S)return;const A=[[S.l,S.d],...shelf().filter(k=>k!==S.l).map(k=>[k,S.h[k].d||{}])];e.detail.setRows('#habits',A.flatMap(([l,d])=>Object.keys(d).sort().map(k=>({Date:k,Habit:L[l].n,Did:d[k]===2?'all':'a bit'}))))});
@@ -6259,6 +6350,7 @@ const vid=on=>dispatchEvent(new CustomEvent('happy:video',{detail:{playing:on}})
 /* 2: a feed clip stops when you leave the Feed (other tab, Home, calm game) */
 const news=$('news');
 function stopClips(tell){let n=0;news&&news.querySelectorAll('.vframe iframe').forEach(f=>{f.remove();n++});if(n&&tell)vid(false)}
+/*EGT*/addEventListener('happy:floor',()=>stopClips(false));
 if(news){
  new MutationObserver(()=>{if(news.hidden)stopClips(true)}).observe(news,{attributes:true,attributeFilter:['hidden']});
  let was=R.className;
@@ -6274,7 +6366,7 @@ const musicOn=()=>{const t=$('sndPPt');return !!t&&['रोको'].includes(t.t
 const onFeed=()=>news&&!news.hidden&&!R.classList.contains('ld-open');
 let wasFeed=onFeed();
 function musicCheck(){const pp=$('sndPP'),f=onFeed();if(!pp||f===wasFeed)return;wasFeed=f;/*RDS*/if(window.happyRdSound&&happyRdSound.state.last){musicAway=false;return}   /* act only when you enter or leave the Feed */
- if(!f){if(musicOn()){us=1;pp.click();us=0;musicAway=true}}
+ if(!f){if(musicOn()&&(!window.happySong||happySong.born)/*EGT: music you started on another page goes on*/){us=1;pp.click();us=0;musicAway=true}}
  else if(musicAway){musicAway=false;if(!musicOn()){us=1;pp.click();us=0}}}
 let us=0;$('sndPP')&&$('sndPP').addEventListener('click',()=>{if(!us)musicAway=false});   /* you pressed Play or Pause yourself: your choice wins */
 if(news){new MutationObserver(musicCheck).observe(news,{attributes:true,attributeFilter:['hidden']});
@@ -6577,7 +6669,7 @@ function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;W=w;H=h;co
  if(set&&geo&&geo[1]!==(w/h<.8?'p':'l'))pick(scene,mode,false)}
 function view(){const c=CAM[scene+asp],va=W/H;let cx=1,cy=1;if(va<c.asp)cx=va/c.asp;else cy=c.asp/va;
  /* keep the sun and the horizon in the picture */
- const s=sunAt(0),hor=s.y;const ax=Math.max(cx/2,Math.min(1-cx/2,.5*.5+s.x*.5)),ay=Math.max(cy/2,Math.min(1-cy/2,asp==='p'?.5:hor+cy*.02));return{c,cx,cy,ax,ay}}
+ const s=sunAt(0),hor=s.y;const ax=Math.max(cx/2,Math.min(1-cx/2,.5*.5+s.x*.5)),ay=Math.max(cy/2,Math.min(1-cy/2,asp==='p'?.5:hor+cy*.02));/*EGT*/if(asp==='p'&&innerWidth<=600){const y=sunAt(lift(scene==='b'?4:7)).y-cy*(186/H-.5);return{c,cx,cy,ax,ay:Math.max(cy/2,Math.min(ay,y))}}return{c,cx,cy,ax,ay}}
 function sunAt(e){const c=CAM[scene+asp],r=Math.PI/180,az=AZ[scene+asp+mode]*r,el=e*r,X=Math.sin(az)*Math.cos(el),Y=Math.cos(az)*Math.cos(el),Z=Math.sin(el),yr=c.yaw*r,x=X*Math.cos(yr)-Y*Math.sin(yr),y=Y*Math.cos(yr)+X*Math.sin(yr),p=c.pitch*r,f=y*Math.cos(p)+Z*Math.sin(p),u=-y*Math.sin(p)+Z*Math.cos(p),t=Math.tan(c.vf/2*r);return{x:.5+x/f/(2*t*c.asp),y:.5-u/f/(2*t)}}
 const lift=e=>e+.57*Math.exp(-Math.max(e,0)/2.2);          /* air bends light: the sun looks a little higher near the horizon */
 function toImg(x,y){const v=view();return{x:v.ax+(x/W-.5)*v.cx,y:v.ay+(y/H-.5)*v.cy}}
@@ -6757,7 +6849,7 @@ function frame(now){raf2=0;
  sk.style.setProperty('--b',bD.toFixed(3));drawSun(now,bD);
  if(!sk.hidden&&(run||Math.abs(target-bD)>.002||sk.classList.contains('done')&&now<endAt))raf2=requestAnimationFrame(frame)}
 function kick(){if(!raf2)raf2=requestAnimationFrame(frame)}
-function fade(to,ms,cb){if(!audio){cb&&cb();return}const from=audio.volume,s=performance.now();const st=()=>{const k=clamp((performance.now()-s)/ms,0,1);try{audio.volume=lerp(from,to,k)}catch(e){}if(k<1)setTimeout(st,40);else cb&&cb()};st()}
+/*EGT*/let fadeN=0;/* a new fade ends the one before: Again never goes silent */function fade(to,ms,cb){if(!audio){cb&&cb();return}const from=audio.volume,s=performance.now(),me=++fadeN;const st=()=>{if(me!==fadeN)return;const k=clamp((performance.now()-s)/ms,0,1);try{audio.volume=lerp(from,to,k)}catch(e){}if(k<1)setTimeout(st,40);else cb&&cb()};st()}
 /*AND*/function prep(){if(!audio){audio=new Audio(SONG.src+'#t='+SONG.start);audio.preload='auto';audio.addEventListener('loadedmetadata',()=>{if(audio.currentTime<SONG.start-.5)audio.currentTime=SONG.start})}}
 function begin(){
  prep();
@@ -6771,11 +6863,12 @@ function begin(){
  setTimeout(()=>$('skStop').focus({preventScroll:true}),50);
 }
 function halt(){run=false;removeEventListener('devicemotion',onMotion);if(audio){const a=audio;fade(0,700,()=>a.pause())}vid(false)}
-function finish(){if(!run)return;halt();sk.classList.remove('run');sk.classList.add('done');endAt=performance.now()+2500;kick();setTimeout(()=>$('skAgain').focus({preventScroll:true}),80)}
+function finish(){if(!run)return;halt();sk.classList.remove('run');sk.classList.add('done');endAt=performance.now()+2500;kick();/*EGT*//* you were still tapping along: for a moment nothing on the end picture takes a tap */
+ const no=x=>{if(x.type.startsWith('key')&&![' ','Enter'].includes(x.key))return;x.preventDefault();x.stopImmediatePropagation()},T=['pointerdown','pointerup','click','keydown','keyup'];T.forEach(t=>addEventListener(t,no,true));setTimeout(()=>{T.forEach(t=>removeEventListener(t,no,true));if(sk.classList.contains('done'))$('skAgain').focus({preventScroll:true})},1500)}
 function reset(){if(run)halt();sk.classList.remove('run','done');acc=0;flare=0;$('skRing').style.strokeDashoffset=100;kick()}
 $('skGo').addEventListener('click',begin);
 $('skAgain').addEventListener('click',begin);
-$('skStop').addEventListener('click',()=>{reset()});
+$('skStop').addEventListener('click',()=>{reset()});addEventListener('happy:floor',()=>{if(run)reset()});/*EGT*/
 $('skFeed').addEventListener('click',()=>{reset();const b=$('t-news');b&&b.click()});
 sk.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;tap()});
 document.addEventListener('keydown',e=>{if(sk.hidden||!run)return;if(e.code==='Space'||e.key===' '){e.preventDefault();tap()}else if(e.key==='Escape')reset()});
@@ -7028,11 +7121,13 @@ setInterval(()=>{if(!document.hidden)topFit()},1500);
 /* ---------- Music: "Set the vibe" (phone) ---------- */
 {const pp=$('sndPP'),disc=$('sndDisc');if(pp&&disc){
  const v=document.createElement('button');v.type='button';v.className='hnv-vibe';v.setAttribute('aria-label','संगीत: माहौल बनाओ');
- v.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">माहौल बनाओ</span>';
+ v.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><svg class="ps a" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg><svg class="ps b" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span class="t">माहौल बनाओ</span>';
  document.body.appendChild(v);
  const vw=()=>{const w=Math.round(v.getBoundingClientRect().width||124)+'px';if(vw.w!==w){vw.w=w;R.style.setProperty('--hnv-vw',w)}};/*LGT: only when it changes*/
- v.addEventListener('click',()=>disc.click());
- const sync=()=>{const on=/pause/i.test(pp.getAttribute('aria-label')||'');v.classList.toggle('on',on);v.querySelector('.t').textContent=on?'माहौल चालू':'माहौल बनाओ'};
+ /*EGT: while something plays, one tap pauses it. On Home it waits there a moment, so a wrong tap is no loss */
+ let on='',last='',pzT=0;const wait=y=>{clearTimeout(pzT);v.classList.toggle('egt-pz',!!y);if(y)pzT=setTimeout(()=>{wait(0);sync()},8000)};
+ v.addEventListener('click',()=>{if(on){const h=R.classList.contains('ld-open');last=on;pp.click();if(h)wait(1);sync()}else if(v.classList.contains('egt-pz')){wait(0);pp.click();sync()}else disc.click()});
+ const sync=()=>{on=happyHush.on?'':happyHush.playing();if(on)wait(0);const pzd=v.classList.contains('egt-pz');v.classList.toggle('on',!!on);R.classList.toggle('egt-snd',!!on||pzd);v.querySelector('.t').textContent=on||(pzd?last:'माहौल बनाओ');v.setAttribute('aria-label',on?`${on} रोको`:pzd?`${last} चलाओ`:'संगीत: माहौल बनाओ')};addEventListener('happy:hush',()=>{sync();vw()});
  new MutationObserver(()=>{sync();vw()}).observe(pp,{attributes:true,attributeFilter:['aria-label']});sync();/*FST*/window.happyOpening?happyOpening.built(vw):vw();addEventListener('resize',vw);
 }}
 
@@ -7158,13 +7253,13 @@ function note(f){const who=[...new Map(f.map(n=>[n.who,n.name]))],nm=who.map(w=>
 /*EGT*/const invite=w=>`<button type="button" class="ksf-b ksf-p" data-k="invite"><span class="ksf-w" aria-hidden="true">${happyPpl.win({id:'',n:w.from||'?'},{note:1}).replace('<button type="button"','<span').replace(/<\/button>$/,'</span>')}</span><span class="tx"><b>${w.from?`${esc(w.from)} का इनवाइट`:'तुम्हारा इनवाइट'}</b><small>यहाँ तुम्हारे लिए रुका है</small></span><span class="go" aria-hidden="true">खोलो</span></button>`;
 const letter=x=>`<button type="button" class="ksf-b ksf-l" data-k="letter"><span class="en" aria-hidden="true"></span><span class="tx"><i>${x.date===happyFuture.today()?'आज खुलेगी':`${esc(day(x.date))} के लिए थी`}</i><b>तुम्हारी अपनी लिखी एक पुरानी चिट्ठी</b><small>${esc(x.ago)} लिखा</small></span><span class="go" aria-hidden="true">खोलो</span></button>`;
 function paint(){const q=$('ldQ');if(!q)return;const U=window.happyFromUs,F=window.happyFuture,f=U&&U.fresh?U.fresh():[],d=F&&F.due?F.due()[0]:null;let el=$('ksfTop');
- const w=/*EGT: an invite you put off waits here, below a note and a letter*/!(f.length&&d)&&U&&U.waits&&U.waits(),h=(f.length?note(f):'')+(d?letter(d):'')+(w?invite(w):'');if(h===was&&!!el===!!h)return;
+ const w=/*EGT: an invite you put off waits here, below a note and a letter*/!(f.length&&d)&&U&&U.waits&&U.waits(),h=(f.length?note(f):'')+(d?letter(d):'')+(w?invite(w):'')||(window.happyCarry?happyCarry.html():'');if(h===was&&!!el===!!h)return;
  /* it has just been opened: the change waits until the letter covers Home */if(held&&Date.now()<held){setTimeout(paint,held-Date.now()+20);return}
  was=h;const again=!!el;if(!h){el.remove()}else{if(!el){el=document.createElement('div');el.id='ksfTop';el.addEventListener('click',tap);q.before(el)}el.innerHTML=h;const n=el.children.length;el.classList.toggle('two',n>1);setTimeout(()=>el.querySelectorAll('.cw-w').forEach((w,i)=>setTimeout(()=>w.classList.add('on'),i*160)),again?0:350)}
  fit()}
 /* small cards when two stand in one row: two of these on a phone, or one beside the film of the evening */
 const fit=()=>{if(window.happyFtu)happyFtu.order();if(window.happyLake)happyLake();const el=$('ksfTop'),ld=$('ld');if(el)el.classList.toggle('c',el.children.length>1||ld.classList.contains('wld-two'))};
-function tap(e){const b=e.target.closest('[data-k]');if(!b)return;held=Date.now()+700;if(b.dataset.k==='note')happyFromUs.openFresh();else if(b.dataset.k==='invite')happyFromUs.openWait();/*EGT*/else{const x=happyFuture.due()[0];if(x)happyFuture.show(x.id)}}
+function tap(e){const b=e.target.closest('[data-k]');if(!b)return;held=Date.now()+700;if(b.dataset.k==='note')happyFromUs.openFresh();else if(b.dataset.k==='invite')happyFromUs.openWait();/*EGT*/else if(b.dataset.k==='carry')happyCarry.go(b);else{const x=happyFuture.due()[0];if(x)happyFuture.show(x.id)}}
 ['happy:day','pageshow'].forEach(t=>addEventListener(t,paint));document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
 {const ld=$('ld');if(ld)new MutationObserver(()=>{const el=$('ksfTop');if(el)el.classList.toggle('c',el.children.length>1||ld.classList.contains('wld-two'))}).observe(ld,{attributes:true,attributeFilter:['class']})}
 return paint})();happyTop();
@@ -7898,19 +7993,36 @@ const A=[
 ];
 const ok=p=>!p[8]||p[8]();
 const POS={habits:'100% 50%','fnd-r-card':'70% 50%','fnd-r-min':'50% 47%'};
-const pic=im=>im==='+'?`<span class="fhl">${(F().names||[]).slice(0,2).map((x,i)=>`<i style="--c:${HUE[(F().hue?F().hue(i):i)+1]}">${esc(x[0])}</i>`).join('')}<i style="--c:#18181B">${PLUS}</i></span>`:`<span class="fhp"><img src="${W+im}.webp" alt=""${POS[im]?` style="object-position:${POS[im]}"`:''}></span>`;
+const pic=im=>im&&im.tx?/*EGT*/`<span class="fhp egt-tb" style="--c:${im.c};--x:${im.x}"><i lang="${im.l}">${esc(im.tx)}</i></span>`:im&&im.src?`<span class="fhp"><img src="${esc(im.src)}" alt="" onerror="this.onerror=null;this.src='${W}${(P.find(p=>p[0]===(im.f||'news'))||[])[2]}.webp'"></span>`:im==='+'?`<span class="fhl">${(F().names||[]).slice(0,2).map((x,i)=>`<i style="--c:${HUE[(F().hue?F().hue(i):i)+1]}">${esc(x[0])}</i>`).join('')}<i style="--c:#18181B">${PLUS}</i></span>`:`<span class="fhp"><img src="${W+im}.webp" alt=""${POS[im]?` style="object-position:${POS[im]}"`:''}></span>`;
 const HUE=['#C2551F','#2A5FD0','#0E7A6B','#7A3EB8','#B8315A','#4C6B1F'];
 /* faces + Add: one drawing, used in the finder, on Home and in Your circle */
 const faces=(who,cur)=>{const a=F().names||[],n=a.length>5?a.slice(0,3):a/*PPL*/,G=i=>F().hue?F().hue(i):i%5,me=F().myName||'तुम';return `<div class="cir">${who?`<button type="button" data-who="" aria-pressed="${!cur}" class="g0"><i>सब</i>सब</button>`:(a.length>5?'':`<button type="button" data-cir="me" class="g0"><i>${esc(me[0]||'Y')}</i>तुम</button>`)}${n.map((x,i)=>`<button type="button" class="g${G(i)+1}${/*JOI*/F().isNew&&F().isNew(i)?' nw':''}" ${who?`data-who="${esc(who[i]||'')}" aria-pressed="${!!cur&&cur===who[i]}"`:'data-cir="open"'}><i>${esc(x[0])}</i>${esc(x)}</button>`).join('')}${a.length>5?`<button type="button" class="g0" data-cir="me"><i>${a.length}</i>सब</button>`:''}<button type="button" class="add" data-cir="add" aria-label="अपने लोगों में किसी को जोड़ो"><i>${PLUS}</i>जोड़ो</button></div>`};
 window.happyFaces=faces;
 /* ---------- matching: every typed word must fit a word we know; small typos are fine ---------- */
 const STOP=new Set('a an the to my me i in of for on is it do how can want need with and some something where find open go show please का की के को से में पर है हैं और या मैं मुझे मेरा मेरी मेरे कैसे क्या यह वह चाहिए करना करो करें खोलो दिखाओ ढूँढो ढूंढो कहाँ कहां'.split(' '));
-const near=(a,b)=>{if(b.startsWith(a))return a.length===b.length?3:2;if(a.length<4||Math.abs(a.length-b.length)>1)return 0;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return 0;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}return 1};
+const near=(a,b)=>{if(b.startsWith(a))return a.length===b.length?3:2;if(a.length<4||Math.abs(a.length-b.length)>2)return 0;/*EGT: two letters swapped is one slip too*/return happyWords.slip(a,b)?1:0};
 /*LRN: a lesson opens on its own page*/const lesGo=k=>()=>{page('learn')();let n=0;const t=setInterval(()=>{const s=$('learn');if(s&&!s.hidden&&!(window.happyHome&&happyHome.isOpen)){clearInterval(t);happyLearn.open(k)}else if(n++>30)clearInterval(t)},80)};
-function find(q){const w=q.toLowerCase().replace(/[^\p{L}\p{M}\p{N} ]/gu,' ').split(/\s+/).filter(x=>x&&!STOP.has(x));if(!w.length)return[];
+/*EGT: titles. Every word you type must fit the title or the writer. Books open on their page, a film lies first on the table in Watch, a story opens in the Feed*/
+let TI=null;const nz=t=>happyWords.plain(t),when=(id,f)=>()=>{page(id)();let n=0;const t=setInterval(()=>{const s=$(id);if(s&&!s.hidden&&!(window.happyHome&&happyHome.isOpen)){clearInterval(t);f()}else if(n++>40)clearInterval(t)},80)};
+const story=x=>()=>{const G=window.happyFeed,at=()=>{const o=happyStories().find(y=>y.slug===x.slug);return o?o.at:-1};if(at()<0&&x.k==='story')G.song([x.w]);if(at()>=0){when('news',()=>G.go(at()))();return}const l=window.happyLang&&happyLang.here;location.href='s/'+(l&&l!=='en'?l+'/':'')+x.slug+'/?find=1'};
+function titles(){if(TI)return TI;TI=[];const add=(id,t,s,more,im,go)=>TI.push({id,t,s,im,go,ti:1,full:[...new Set((id[1]==='s'?[t]:[t,...more]).filter(Boolean).map(nz))],T:nz([t,...more].filter(Boolean).join(' ')).split(' ').filter(x=>x&&!STOP.has(x))});
+ for(const b of(window.happyBooks&&happyBooks.list)||[])add('tb-'+b.k,b.t,`Book by ${b.a}`,[b.en,b.a],{tx:b.s||b.t,c:b.c,x:b.x,l:b.l},when('read',()=>happyBooks.open(b.k)));
+ for(const m of(window.happyWatch&&happyWatch.list)||[])add('tf-'+m.yt,m.t,'In Watch',[],{src:`https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg`,f:'movies'},when('movies',()=>happyWatch.show(m.yt)));
+ for(const x of(window.happyStories?happyStories():[]))add('ts-'+x.slug,x.t,'In the Feed',[x.k==='story'?x.w:''],{src:x.k==='clip'?`https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`:x.ph?`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(x.ph.replace(/ /g,'_'))}?width=500`:`s/img/${x.slug}.jpg`},story(x));
+ return TI}
+function byTitle(q){const n=nz(q),w=n.split(' ').filter(x=>x&&!STOP.has(x));if(n.replace(/ /g,'').length<(/[a-z]/.test(n)?3:2)||!w.length&&n.length<4)return[];
+ return titles().map((o,i)=>{let s=0,sure=1;const same=o.full.includes(n);for(const x of w){const b=Math.max(0,...o.T.map(t=>near(x,t)));if(!b&&!same)return null;if(b<2)sure=0;s+=b}if(!w.length&&!same)return null;return{...o,i:i+200,same,sure:same||sure,n:s*1.3+3+(same?14:0)}}).filter(Boolean).sort((a,b)=>b.n-a.n||a.i-b.i)}
+function find(q){const W=window.happyWords,hard=W.hard(q)||W.scare(q),R=places(q);if(hard)return R;
+ const T=byTitle(q),sure=l=>l.some(o=>o.sure),any=sure(R)||sure(T),m=W.mood(q,!any),get=id=>{const p=P.find(p=>p[0]===id)||A.find(p=>p[0]===id);return p&&(p.length>7?{id,t:p[1],s:p[5],im:p[2],go:p[7],sure:1}:{id,t:p[1],s:p[2](),im:p[4],go:p[5],act:1,sure:1})},mix=(...l)=>{const s=new Set();return l.flat().filter(o=>o&&!s.has(o.id)&&s.add(o.id)).slice(0,5)};
+ const exact=T.filter(o=>o.same);
+ if(m){const c={talk:['help','heavy','calm'],sleep:['मिनट','read','rain','help'],tense:['calm','मिनट','help']}[m].map(get);return m==='talk'?mix(c,exact,R.filter(o=>o.sure)):mix(exact,c,R.filter(o=>o.sure))}
+ const L=[...R,...T].filter(o=>o.sure||!any).sort((a,b)=>b.n-a.n||a.i-b.i);
+ if(W.sad(q))return L.length?mix(L.slice(0,1),get('help'),L):mix(['help','heavy','calm'].map(get));
+ return L.slice(0,5)}
+function places(q){const w=q.toLowerCase().replace(/[^\p{L}\p{M}\p{N} ]/gu,' ').split(/\s+/).filter(x=>x&&!STOP.has(x));if(!w.length)return[];
  const all=[...A.filter(a=>!a[6]||a[6]()).map((a,i)=>({id:a[0],t:a[1],s:a[2](),k:a[3],im:a[4],go:a[5],act:1,i})),...P.filter(ok).map((p,i)=>({id:p[0],t:p[1],s:p[5],k:p[6],im:p[2],c:p[3],go:p[7],i:i+9})),.../*LRN*/((window.happyLearn&&happyLearn.find)||[]).map(([k,t,w,im],i)=>({id:'ln-'+k,t,s:'एक छोटा लेसन',k:w,im,les:1,go:lesGo(k),i:i+60}))];const safe=/\b(hurt|hopeless|scare|afraid|unsafe|threat|abus|violen)/i.test(q)||!!(window.happyWords&&(happyWords.hard(q)||happyWords.scare(q)))/*SFW*/;
  return all.map(o=>{const T=o.t.toLowerCase().split(' '),K=o.k.split(' ');let s=0,hit=0,sure=0;for(const x of w){const a=Math.max(0,...T.map(t=>near(x,t))),b=Math.max(0,...K.map(t=>near(x,t)));if(a||b){hit++;if(a>1||b>1)sure=1;s+=Math.max(a*2,b*1.5)}}if(safe&&o.id==='help'){s+=80;hit=hit||1;sure=1}/*SFW*//* these words: real people first */if(o.les)s*=.7;/* a page comes before a lesson with the same word */return{...o,sure,n:hit?s+(hit===w.length?6:0):0}}).filter((o,i,l)=>o.n>0&&(o.sure||!l.some(x=>x.sure))).sort((a,b)=>b.n-a.n||a.i-b.i).slice(0,5)}
-window.happyFind={find:q=>find(q).map(o=>o.t),open};
+window.happyFind={find:q=>find(q).map(o=>o.t),open,/*EGT*/page:id=>page(id)()};
 /* ---------- Happy is one little house: every place is a lit room. Drawn by house.py, the numbers below are house-*.json ---------- */
 const HOUSE={
  /*SHF*/phone:{W:390,H:1292,BL:14,fs:12.6,sh:[[409.3,443.5],[584.4,618.6],[759.9,794.2],[935.5,969.7],[1111.5,1145.7]],bd:[[115.6,133.5],[225.9,243.8]],hd:[[271.8,295.8],[444.2,470.9],[619.8,646.0],[795.3,821.1],[970.8,996.2]],lb:46,g:28,x0:[26.75],p:85.5,w:80,h:100,eb:274,fp:174,rows:[['feel'],['calm'],['und','grow'],['rest'],['mine']],door:[32,1158,56,90],dt:[126,1172,226],sm:[262,26],rb:262,solo:[195,150,50]},
@@ -7993,7 +8105,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&S&&S.classList.contains('on'
 const cirGo=k=>k==='add'?()=>F().invite():k==='write'?()=>F().compose():()=>F().notes();
 function click(e){if(e.target.closest('.kep-x'))return close();
  const c=e.target.closest('[data-cir]');if(c){if(c.dataset.cir==='add'){F().invite();return}return walk(c,cirGo(c.dataset.cir))}
- const g=e.target.closest('[data-go]');if(!g)return;const id=g.dataset.go,o=P.find(p=>p[0]===id),a=A.find(p=>p[0]===id);if(id==='add'&&F().member){F().invite();return}walk(g,o?o[7]:a?a[5]:lesGo(id.slice(3))/*LRN*/)}
+ const g=e.target.closest('[data-go]');if(!g)return;const id=g.dataset.go,o=P.find(p=>p[0]===id),a=A.find(p=>p[0]===id);if(id==='add'&&F().member){F().invite();return}walk(g,o?o[7]:a?a[5]:/*EGT*/(titles().find(x=>x.id===id)||{}).go||lesGo(id.slice(3))/*LRN*/)}
 /* ---------- the button ---------- */
 const b=document.createElement('button');b.id='fndB';b.type='button';b.setAttribute('aria-label','कुछ भी ढूँढो');b.innerHTML=LENS+'<span>ढूँढो</span>';b.onclick=()=>open();document.querySelector('.top').appendChild(b);
 setTimeout(()=>b.classList.add('fnd-gl'),1800);
@@ -9607,7 +9719,7 @@ window.happyBooks={open:k=>open(B.find(b=>b.k===k)),close:()=>close(),get list()
 .rd-title .rd-tb{font-size:clamp(30px,7vw,52px);line-height:1.32;letter-spacing:0;font-style:italic;max-width:16ch}
 .rd-title .rd-ta{margin-top:18px;font-family:var(--ft),system-ui,sans-serif;font-size:13px;letter-spacing:0;text-transform:uppercase;color:var(--rtx2)}
 .rd-title hr{width:44px;border:0;border-top:1px solid currentColor;opacity:.3;margin:22px 0 0}
-.rd-title.rd-gone{opacity:0;pointer-events:none}
+.rd-title.rd-gone{opacity:0;pointer-events:none}/*EGT*/.rd-title.egt-h .rd-ta{font-size:16.5px;line-height:1.4;letter-spacing:0;text-transform:none;font-weight:500;max-width:27ch;text-wrap:balance}.egt-rb{position:relative;z-index:8;pointer-events:auto;display:flex;flex-direction:column;gap:10px;margin-top:30px;width:min(100%,240px)}#rdR .egt-rb button{height:54px;border:0;border-radius:18px;background:#18181B;color:#FFFDF6;font:700 16px/1.2 var(--ft),system-ui,sans-serif;cursor:pointer}#rdR .egt-rb button[data-a=out]{background:color-mix(in srgb,currentColor 12%,transparent);color:inherit}#rdR[data-tint=night] .egt-rb button[data-a=again]{background:#F4EFE6;color:#18181B}
 /* controls */
 .rd-bar{position:absolute;left:0;right:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;
  font-size:14px;color:var(--rtx);background:color-mix(in srgb,var(--rbg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -9671,7 +9783,7 @@ html.rd-on .bk-open{visibility:hidden}
    <button type="button" data-t="sepia" style="background:#EAE0CE" aria-label="पुराना काग़ज़"></button>
    <button type="button" data-t="night" style="background:#141210" aria-label="रात"></button>
   </span>
-  <button type="button" class="rds-b" id="rdsB"><i></i><span>आवाज़</span><em>बंद</em></button><!--RDS-->
+  <span class="egt-rw"><button type="button" class="rds-b" id="rdsB"><i></i><span>आवाज़</span><em>बंद</em></button><button type="button" id="egtRp" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button></span><!--RDS-->
   <button type="button" id="rdBedB">सोने से पहले</button>
  </div>
 <!--RDS-P-->
@@ -9734,7 +9846,7 @@ function render(a,b){win=[a,b];let h='';for(let i=a;i<=b;i++)h+=chHtml(i);if(b==
  FL.querySelectorAll('.rd-ln').forEach(el=>el.addEventListener('click',e=>{if(el.classList.contains('rd-kept'))return;if(!keep(el.dataset.l))return;/*BUG3*/el.classList.add('rd-kept');flare(e)}));
  const own=FL.querySelector('.rd-own');own&&own.addEventListener('click',()=>openWrite());
  FL.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',relayout,{once:true})})}
-let rlT;function relayout(){clearTimeout(rlT);rlT=setTimeout(()=>{if(!BOOK||T)return;const a=anchor();layout();goAnchor(a)},120)}
+let rlT;function relayout(){clearTimeout(rlT);rlT=setTimeout(()=>{if(!BOOK||T)return;/*EGT*/again()},120)}
 
 /* ---------- layout + pages ---------- */
 function layout(){
@@ -9762,13 +9874,23 @@ function foot(){if(!BOOK)return;const s=curSec();if(chIdx[s]===-1){$('rdFoot').t
 const BLK='.rd-ch>p,.rd-ch>blockquote,.rd-ch>img';
 function anchor(){const en=FL.querySelector('.rd-end');if(en&&colOf(en)<=page)return{c:BOOK.ch.length-1,i:-1,o:0};
  const ps=[...FL.querySelectorAll(BLK)];if(!ps.length)return{c:win[0],i:0,o:0};
- /* the block showing at the top of this page, and how many pages into it we are */
- let p=null,pc=0;for(const x of ps){const c=colOf(x);if(c>page)break;p=x;pc=c}
- if(!p){const sec=FL.querySelector('.rd-ch');return{c:sec?+sec.dataset.c:win[0],i:0,o:0}}
- const sec=p.closest('.rd-ch');return{c:+sec.dataset.c,i:[...sec.querySelectorAll(':scope>p,:scope>blockquote,:scope>img')].indexOf(p),o:page-pc}}
+ /*EGT*//* what stands at the top of this page: a block that began earlier and runs on here (then also the letter it runs on with), or else the first block that begins here */
+ const at=ps.map(colOf);let j=at.findIndex(c=>c>=page),f=0,p=null;if(j<0)j=ps.length;
+ if(j>0&&ps[j-1].tagName!=='IMG'){const n=letterAt(ps[j-1],page);if(n>0){p=ps[j-1];f=n}}
+ if(!p&&chStarts.includes(page)&&(j>=ps.length||at[j]===page&&ps[j]===blk(ps[j].closest('.rd-ch'))[0])){const c=chIdx[chStarts.lastIndexOf(page)];return{c:c<0?BOOK.ch.length-1:c,i:0,o:0}}
+ if(!p)p=ps[Math.min(j,ps.length-1)];
+ const sec=p.closest('.rd-ch'),i=blk(sec).indexOf(p),o=Math.max(0,page-colOf(p));return f?{c:+sec.dataset.c,i,o,f}:{c:+sec.dataset.c,i,o}}
+const blk=s=>[...s.children].filter(x=>/^(P|BLOCKQUOTE|IMG)$/.test(x.tagName));
+/* the page a letter of a block stands on; and the first letter of a block that stands on this page or later, 0 = none */
+function letters(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),L=[];let n=0,x;while(x=w.nextNode()){L.push([n,x]);n+=x.length}return{L,n}}
+function pageOf(T0,k){let a=T0.L[0];for(const b of T0.L){if(b[0]>k)break;a=b}const r=document.createRange(),q=Math.min(k-a[0],a[1].length-1);r.setStart(a[1],Math.max(0,q));r.setEnd(a[1],Math.max(0,q)+1);const b=r.getBoundingClientRect();if(!b.width&&!b.height)return null;return colOf({getBoundingClientRect:()=>({left:b.left-(b.left-FL.getBoundingClientRect().left-(parseFloat(FL.style.getPropertyValue('--rm'))||0))%(VP.clientWidth/perView)})})}
+function letterAt(el,pg){const T0=letters(el);if(!T0.n)return 0;let lo=0,hi=T0.n;const pof=k=>{for(let i=k;i<Math.min(T0.n,k+8);i++){const v=pageOf(T0,i);if(v!==null)return v}return 1e9};if(pof(T0.n-1)===1e9?false:pof(T0.n-1)<pg)return 0;while(lo<hi){const m=lo+hi>>1;if(pof(m)<pg)lo=m+1;else hi=m}return lo<T0.n&&pof(lo)===pg?lo:0}
+/* set the page anew and stay at the same line, also when you go bigger, smaller and turn the phone a few times */
+let held=null;function again(fn){const a=held&&held.p===page&&held.n===pages?held.a:anchor();fn&&fn();layout();goAnchor(a);held={a,p:page,n:pages}}
 function findEl(a){if(a.i===-1)return FL.querySelector('.rd-end');const sec=FL.querySelector(`.rd-ch[data-c="${a.c}"]`);if(!sec)return null;
- const ps=sec.querySelectorAll(':scope>p,:scope>blockquote,:scope>img');return a.i>0?ps[Math.min(a.i,ps.length-1)]:sec}
-function goAnchor(a,glow){const el=findEl(a);if(!el){show(0);return}show(colOf(el)+(a.o&&a.i>0?Math.min(a.o,3):0));
+ const ps=sec.querySelectorAll(':scope>p,:scope>blockquote,:scope>img');return a.i>0/*EGT*/||a.f&&ps.length?ps[Math.min(a.i,ps.length-1)]:sec}
+/*EGT*/function pageAt(a,el){const q=a.f&&a.i>=0&&el.tagName!=='IMG'&&!el.classList.contains('rd-ch')?letters(el):null,pf=q&&q.n>a.f?pageOf(q,a.f):null;return pf!==null?pf:colOf(el)+(a.o&&a.i>0?Math.min(a.o,3):0)}
+function goAnchor(a,glow){const el=findEl(a);if(!el){show(0);return}show(pageAt(a,el));
  if(glow&&a.i>0&&el.tagName==='P'){el.classList.remove('rd-glow');void el.offsetWidth;el.classList.add('rd-glow')}}
 /* keep a 3-chapter window around the reader */
 function rewin(c,a){const n=BOOK.ch.length,lo=Math.max(0,c-1),hi=Math.min(n-1,c+1);if(lo===win[0]&&hi===win[1])return false;
@@ -9776,9 +9898,11 @@ function rewin(c,a){const n=BOOK.ch.length,lo=Math.max(0,c-1),hi=Math.min(n-1,c+
 function edge(){const c=curCh();if((c===win[0]&&c>0)||(c===win[1]&&c<BOOK.ch.length-1)){rewin(c,anchor())}}
 /* saving */
 let saveT;function save(now){clearTimeout(saveT);const put=()=>{if(!META||!BOOK)return;const P=LS.get('happy.rd.pos',{}),a=anchor();
- P[META.k]={c:a.c,i:a.i,o:a.o||0,at:Date.now()};if(BOOK.v)P[META.k].v=BOOK.v;/*LRN*/LS.set('happy.rd.pos',P);dispatchEvent(new CustomEvent('happy:reader',{detail:{k:META.k}}))};if(now===true)put();else saveT=setTimeout(put,350)}
-function mkey(){const a=anchor();return a.c+':'+a.i}
-function isMarked(){if(!META)return false;return (LS.get('happy.rd.marks',{})[META.k]||[]).includes(mkey())}
+ P[META.k]={c:a.c,i:a.i,o:a.o||0,at:Date.now()};/*EGT*/{const x=BOOK.ch[a.c];if(BOOK.ch.length>1&&x&&x.n&&!x.lb&&BOOK.ch[0].n)P[META.k].q=1}if(a.f)P[META.k].f=a.f;if(BOOK.v)P[META.k].v=BOOK.v;/*LRN*/LS.set('happy.rd.pos',P);dispatchEvent(new CustomEvent('happy:reader',{detail:{k:META.k}}))};if(now===true)put();else saveT=setTimeout(put,350)}
+function mkey(){const a=anchor();return a.c+':'+a.i+(a.f?':'+a.f:'')}/*EGT*/
+const markA=m=>{const[c,i,f]=m.split(':').map(Number);return{c,i,f:f||0}};
+function marksHere(){if(!META||!BOOK)return[];return(LS.get('happy.rd.marks',{})[META.k]||[]).filter(m=>{const a=markA(m);if(a.i!==-1&&(a.c<win[0]||a.c>win[1]))return false;const el=findEl(a);return !!el&&pageAt(a,el)===page})}
+function isMarked(){return marksHere().length>0}
 
 /* ---------- page curl ---------- */
 /*FST: each copy costs as much as the text itself, so the book opened after three times the work. They come when the page stands, one by one, or at once when you turn a page before that */
@@ -9873,12 +9997,16 @@ function ctl(on){R.classList.toggle('rd-ctl',on);/*RDS*/if(!on&&window.happyRdSo
 
 /* ---------- controls ---------- */
 $('rdBack').onclick=()=>close();
+/*EGT: your bookmarks first, with the words that stand there, then the chapters*/function chs(){if(!META||!BOOK)return;const N=BOOK.ch,M=[...new Set(LS.get('happy.rd.marks',{})[META.k]||[])].map(m=>({m,...markA(m)})).filter(a=>a.i===-1||N[a.c]).sort((x,y)=>(x.i===-1)-(y.i===-1)||x.c-y.c||x.i-y.i||x.f-y.f);
+ const say=a=>{if(a.i===-1)return'';const t=document.createElement('template');t.innerHTML=N[a.c].h;const p=[...t.content.children].filter(x=>/^(P|BLOCKQUOTE|IMG)$/.test(x.tagName)),x=p[Math.min(Math.max(a.i,0),p.length-1)];let s=x?x.textContent.replace(/\s+/g,' '):'';if(a.f)s=s.slice(a.f).replace(/^\S*\s/,'');return(a.f&&s?"…":"")+s.trim().slice(0,90)};
+ $('rdChs').innerHTML=M.map(a=>{const c=N[a.c]||{},w=a.i===-1?'':N.length>1?c.t||label(c,a.c):'';return`<button type="button" class="egt-mk" data-m="${a.m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z" fill="currentColor"/></svg><span>${w?`<small>${esc(w)}</small>`:''}<b>${a.i===-1?'आख़िरी पन्ना':esc(say(a))}</b></span></button>`}).join('')+(N.length>1?N.map((c,i)=>`<button type="button" data-c="${i}"><small>${esc(c.n||i+1)}</small><span>${esc(c.t||label(c,i))}</span></button>`).join(''):'');
+ $('rdChB').hidden=N.length<2&&!M.length;$('rdChB').textContent=N.length<2?'बुकमार्क':'भाग'}
 $('rdChB').onclick=()=>{const c=$('rdChs'),on=!c.classList.contains('rd-v');c.classList.toggle('rd-v',on);
- if(on){const cc=curCh();c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.c===cc));const a=c.querySelector('[aria-current="true"]');a&&a.scrollIntoView({block:'center'})}};
-$('rdChs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;if(!rewin(c,{c,i:0}))goAnchor({c,i:0});save();ctl(false)};
-$('rdRibB').onclick=()=>{if(!META)return;const M=LS.get('happy.rd.marks',{}),k=mkey(),a=M[META.k]||[];const i=a.indexOf(k);i>=0?a.splice(i,1):a.push(k);M[META.k]=a;LS.set('happy.rd.marks',M);
+ if(on){const cc=curCh();c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.c===cc));const a=c.querySelector('[aria-current="true"]');/*EGT*/if(c.querySelector('.egt-mk'))c.scrollTop=0;else a&&a.scrollIntoView({block:'center'})}};
+$('rdChs').onclick=e=>{const b=e.target.closest('button');if(!b)return;/*EGT*/if(b.dataset.m){const a=markA(b.dataset.m);if(a.i===-1)a.c=BOOK.ch.length-1;if(!rewin(a.c,a))goAnchor(a,true);save();ctl(false);return}const c=+b.dataset.c;if(!rewin(c,{c,i:0}))goAnchor({c,i:0});save();ctl(false)};
+$('rdRibB').onclick=()=>{if(!META)return;const M=LS.get('happy.rd.marks',{}),k=mkey(),h=marksHere()/*EGT*/,i=h.length?0:-1,a=(M[META.k]||[]).filter(m=>!h.includes(m));if(i<0)a.push(k);M[META.k]=a;LS.set('happy.rd.marks',M);/*EGT*/chs();$('rdChs').classList.remove('rd-v');
  $('rdRib').classList.toggle('rd-v',i<0);toast(i<0?'बुकमार्क लग गया':'बुकमार्क हट गया')};
-function refont(d){const a=anchor();fs=Math.max(15,Math.min(26,fs+d));LS.set('happy.rd.fs',fs);layout();goAnchor(a)}
+function refont(d){/*EGT*/again(()=>{fs=Math.max(15,Math.min(26,fs+d));LS.set('happy.rd.fs',fs)})}
 $('rdAm').onclick=()=>refont(-1);$('rdAp').onclick=()=>refont(1);
 $('rdTints').onclick=e=>{const b=e.target.closest('button');if(b){setTint(b.dataset.t);R._prev=b.dataset.t}};
 /*BUG3*//* only a colour you pick yourself is remembered (keep): Bedtime puts the night colours on for now */
@@ -9888,7 +10016,7 @@ $('rdBedB').onclick=()=>bed(!R.classList.contains('rd-bed'));
 function bed(on,quiet){/*BUG3*/const was=R.classList.contains('rd-bed');R.classList.toggle('rd-bed',on);
  if(on){if(!was)R._prev=R.dataset.tint;setTint('night',false);quiet||toast('सोने का समय। एम्बर ने एक छोटी रोशनी जला रखी है')}else if(was&&R._prev)setTint(R._prev,false);
  $('rdBedB').textContent=on?'सुबह':'सोने से पहले';ctl(false)}
-let rzT;addEventListener('resize',()=>{if(!R.classList.contains('rd-on'))return;clearTimeout(rzT);rzT=setTimeout(()=>{if(T)endTurn(false);const a=anchor();layout();goAnchor(a)},150)});
+let rzT;addEventListener('resize',()=>{if(!R.classList.contains('rd-on'))return;clearTimeout(rzT);rzT=setTimeout(()=>{if(T)endTurn(false);/*EGT*/again()},150)});
 
 /* Smile jar: keep a line */
 /*BUG3*/function keep(t){t=(t||'').trim();if(!t||!window.happyJar)return false;const ok=!!happyJar.add({t,src:META?META.t:'',by:META?META.a:'',k:META?META.k:'',kind:'line',at:Date.now()});
@@ -9902,6 +10030,14 @@ function flare(e){if(RM.matches)return;const f=document.createElement('div');f.c
  f.animate([{transform:'scale(1)',opacity:1},{transform:'scale(14)',opacity:0}],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>f.remove()}
 
 /* ---------- open / close ---------- */
+/*EGT*//* nothing there yet: say so, with a way back. It did not load: Try again. It also tries by itself when the connection comes back. No kind = all fine, take it away */
+let openN=0,holdOff=null;
+function hold(ti,kind){if(holdOff)holdOff(false);const ta=ti.querySelector('.rd-ta');ti.classList.toggle('egt-h',!!kind);const old=ti.querySelector('.egt-rb');if(old)old.remove();
+ if(!kind){ta.textContent=META.a||'';return}
+ ta.textContent=kind==='slow'?'एक पल। बस आ रही है।':kind==='lesson'?'इस लेसन के लिए इंटरनेट चाहिए। कार्ड और छोटी कोशिश उसके बिना भी चलते हैं।':'यह किताब नहीं खुली। तुम्हारी जगह सुरक्षित है।';
+ const b=document.createElement('div');b.className='egt-rb';b.innerHTML=(kind==='slow'?'':'<button type="button" data-a="again">फिर कोशिश करो</button>')+`<button type="button" data-a="out">${kind==='lesson'||META.ln?'वापस':'किताबों पर वापस'}</button>`;ti.append(b);
+ return new Promise(res=>{const done=v=>{if(holdOff!==done)return;holdOff=null;removeEventListener('online',on);removeEventListener('happy:reader',shut);res(v)},on=()=>setTimeout(()=>done(true),700),shut=e=>{if(e.detail&&e.detail.closed)done(false)};holdOff=done;if(kind!=='slow')addEventListener('online',on);addEventListener('happy:reader',shut);
+  b.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='out'){done(false);close()}else done(true)}})}
 async function open(k,o){o=o||{};
  if(R.classList.contains('rd-on'))return;
  const list=(window.happyBooks&&happyBooks.list)||[];META=o.book||list.find(b=>b.k===k)||(window.happyLearn&&happyLearn.book(k))||{k,t:'',a:''};R.classList.toggle('ln-les',!!META.ln);R.dataset.les=META.ln?META.k:'';$('rdBack').innerHTML='&larr; '+(META.ln?'वापस':'शेल्फ़');/*LRN*/
@@ -9916,10 +10052,10 @@ async function open(k,o){o=o||{};
   R.animate([{clipPath:ins,opacity:.6},{clipPath:'inset(0 0 0 0 round 0)',opacity:1}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'})}
  else R.animate&&R.animate([{opacity:0},{opacity:1}],{duration:240});
  const t0=performance.now();
- let got;try{got=await load(k)}catch(e){if(META.k===k)ti.querySelector('.rd-ta').textContent=META.ln?'इस लेसन के लिए इंटरनेट चाहिए। कार्ड और छोटी कोशिश उसके बिना भी चलते हैं।':'यह किताब नहीं खुली। इंटरनेट देखो और फिर कोशिश करो।';return}
+ /*EGT*/const me=openN=(openN||0)+1,here=()=>me===openN&&META.k===k&&R.classList.contains('rd-on')&&!closing;let got;hold(ti);
+ for(;;){const slow=setTimeout(()=>here()&&hold(ti,'slow'),1800);try{got=await Promise.race([load(k),new Promise((r,x)=>setTimeout(x,25e3))]);clearTimeout(slow);if(!here())return;hold(ti);break}catch(e){clearTimeout(slow);if(!here())return;const go=await hold(ti,META.ln?'lesson':'book');if(!go||!here())return;hold(ti)}}
  if(META.k!==k||!R.classList.contains('rd-on')||closing)return;BOOK=got;
- $('rdChs').innerHTML=BOOK.ch.length>1?BOOK.ch.map((c,i)=>`<button type="button" data-c="${i}"><small>${esc(c.n||i+1)}</small><span>${esc(c.t||label(c,i))}</span></button>`).join(''):'';
- $('rdChB').hidden=BOOK.ch.length<2;
+ /*EGT*/chs();
  GIFT=o.ch!=null&&o.gift?{k,c:o.ch}:null;
  let pos=o.ch!=null&&BOOK.ch[o.ch]?{c:o.ch,i:0,o:0,fresh:1}:LS.get('happy.rd.pos',{})[k];if(pos&&pos.i===-1)pos=null;/*BUG3: finished, so start again*/if(pos&&BOOK.v&&pos.v!==BOOK.v)pos={c:pos.c,i:0,o:0};/*LRN: the text was corrected, so the start of that part*/
  const c=pos&&BOOK.ch[pos.c]?pos.c:0;
@@ -9927,7 +10063,7 @@ async function open(k,o){o=o||{};
  if(META.l==='hi'&&document.fonts&&document.fonts.load){try{await Promise.race([document.fonts.load(`${fs}px BkDeva`,'\u0915'),new Promise(r=>setTimeout(r,900))])}catch(e){}}/*BKL*/
  if(document.fonts&&document.fonts.load){try{await Promise.race([META.ln?Promise.all([`${fs}px Literata`,`600 ${fs}px Literata`,'600 16px "Schibsted Grotesk"','800 30px "Schibsted Grotesk"'].map(f=>document.fonts.load(f))):document.fonts.load(`${fs}px Literata`),new Promise(r=>setTimeout(r,900))])}catch(e){}}
  if(META.k!==k||BOOK!==got||closing)return;
- layout();goAnchor(pos?{c,i:pos.i,o:pos.o||0}:{c:0,i:0},false);
+ layout();goAnchor(pos?{c,i:pos.i,o:pos.o||0,f:pos.f/*EGT*/}:{c:0,i:0},false);
  const wait=Math.max(0,700-(performance.now()-t0));
  setTimeout(()=>{ti.classList.add('rd-gone');if(pos&&pos.i>0&&!pos.fresh){const el=findEl({c,i:pos.i});el&&el.tagName==='P'&&(el.classList.remove('rd-glow'),void el.offsetWidth,el.classList.add('rd-glow'));toast('वहीं से, जहाँ छोड़ा था')}},wait);
  if(!pos)save()}
@@ -10030,7 +10166,7 @@ const LV=window.happyLeave,NAME={light:'हल्की बारिश',heavy:'
 /* how much each sound must be turned up or down so that it is as loud as the others, from Deeper to Brighter (-1, -.5, 0, .5, 1). Measured, in dB */
 const EVEN=/*EVEN*/{light:[22.9,18,14.9,10.1,4.9],heavy:[16.8,16.9,16.1,13.1,8.9],window:[14.6,16.4,17.2,15.9,12.8],tent:[19,17.2,15.6,12,7.4],stream:[18.4,16.9,15.8,12.7,8.6],fan:[16.1,18.4,18.1,14.5,9.5]}/*END*/;
 const LOW=-58,TOP=-27; /* LUFS at the two ends of Softer - Louder */
-const st=Object.assign({on:false,k:'light',v:50,t:0,last:false},LV.get('happy.rd.snd',{}));if(!NAME[st.k])st.k='light';const save=()=>LV.set('happy.rd.snd',st);
+const st=Object.assign({on:false,k:'light',v:50,t:0,last:false},LV.get('happy.rd.snd',{}));if(!NAME[st.k])st.k='light';/*EGT: not by itself the next day*/if(st.on&&Date.now()-(st.at||0)>18e5)st.on=false;const save=()=>LV.set('happy.rd.snd',st);
 let ctx=null,out,low,high,cut,voice=null,bufs={},live=false,reading=false,hush=false,tok=0,wait=false,old=false,sleepT=0;
 const db=x=>Math.pow(10,x/20),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function even(k,t){const i=clamp((t+1)*2,0,4),a=Math.min(3,Math.floor(i));return EVEN[k][a]+(EVEN[k][a+1]-EVEN[k][a])*(i-a)}
@@ -10057,18 +10193,15 @@ async function play(){const me=++tok,k=st.k;clearTimeout(sleepT);hush=false;live
 function stop(sec){tok++;wait=hush=live=false;const v=voice;voice=null;drop(v,sec);clearTimeout(sleepT);sleepT=setTimeout(()=>{if(!voice&&ctx){ctx.suspend().catch(()=>{});session('auto')}},sec*1000+400)}
 /* the phone allows sound only after a touch: when Happy came back by itself, the next touch starts it */
 for(const e of['touchend','click','keydown'])addEventListener(e,()=>{if(wait&&live&&!hush){wait=false;play()}},{capture:true,passive:true});
-document.addEventListener('visibilitychange',async()=>{if(!ctx||!live||hush)return;if(document.hidden){try{ctx.suspend().catch(()=>{})}catch(e){}return}wakeUp()});
+document.addEventListener('visibilitychange',async()=>{if(!ctx||!live||hush)return;if(document.hidden){try{ctx.suspend().catch(()=>{})}catch(e){}return}if(happyHush.long)off();else wakeUp()});/*EGT*/for(const ev of['visibilitychange','pagehide'])addEventListener(ev,()=>{if(st.on){st.at=Date.now();save()}},true);setInterval(()=>{if(live&&!document.hidden){st.at=Date.now();save()}},6e4);
 async function wakeUp(){const c=ctx,ok=await LV.wake(c);if(c!==ctx||ok===null)return;if(!ok)old=wait=true;else if(!hush&&live){out.gain.cancelScheduledValues(c.currentTime);out.gain.setTargetAtTime(level(),c.currentTime,.4)}}
 /* something else wants to be heard (on = true), or is over. The microphone needs the phone's normal sound mode, so that one is given back too */
 function aside(on){if(!live||hush===on)return;hush=on;const c=ctx;clearTimeout(sleepT);
  if(on){tok++;if(!c)return;out.gain.cancelScheduledValues(c.currentTime);out.gain.setTargetAtTime(0,c.currentTime,.12);sleepT=setTimeout(()=>{if(hush&&c===ctx){c.suspend().catch(()=>{});session('auto')}},600);return}
  if(document.hidden){hush=false;return}
  if(!c||!voice||old){play();return}session('playback');wakeUp()}
-addEventListener('happy:video',e=>aside(!!(e.detail&&e.detail.playing)));
-{const on=new Set(),heard=m=>!m.muted&&m.volume>0,see=()=>{for(const m of on)if(!m.isConnected||m.paused)on.delete(m);if(on.size)setTimeout(see,700);else aside(false)};
- document.addEventListener('play',e=>{if(live&&heard(e.target)){if(!on.size)setTimeout(see,700);on.add(e.target);aside(true)}},true)}
-{const M=navigator.mediaDevices,g=M&&M.getUserMedia;if(g)M.getUserMedia=async function(o){const was=live&&!hush;if(was){aside(true);await LV.nap(650)}let s;try{s=await g.call(M,o)}catch(e){if(was)aside(false);throw e}
- if(was){const w=setInterval(()=>{if(s.getTracks().every(t=>t.readyState==='ended')){clearInterval(w);aside(false)}},500)}return s}}
+addEventListener('happy:hush',e=>aside(e.detail));/*EGT*/
+/*EGT: voices, films and the microphone are looked after in happyHush */
 
 /* ---------- the panel ---------- */
 const V=$('rdsV'),T=$('rdsT'),HINT='आवाज़ धीमी रखो, ताकि वह पीछे कहीं घुल जाए।';let lt;
@@ -10081,7 +10214,7 @@ const show=on=>{if(on)home();W.classList.toggle('see',on);R.classList.toggle('rd
 $('rdsB').onclick=()=>show(!R.classList.contains('rds-open'));$('rdsX').onclick=()=>show(false);
 const off=()=>{st.on=false;save();stop(3);ui();line('बंद है। चालू करने के लिए किसी तस्वीर पर टैप करो।')};$('rdsO').onclick=()=>{off();$('rdsP').querySelector('[data-snd='+st.k+']').focus({preventScroll:true})};
 $('rdsP').onclick=e=>{const b=e.target.closest('[data-snd]');if(!b)return;line();if(live&&b.dataset.snd===st.k){off();return}go(b.dataset.snd)};
-function go(k){st.on=st.last=true;st.k=k;save();live=true;window.happySong&&happySong.stop();ui();play()}
+function go(k){/*EGT*/happyHush.floor();st.at=Date.now();st.on=st.last=true;st.k=k;save();live=true;window.happySong&&happySong.stop();ui();play()}
 V.oninput=()=>{st.v=+V.value;ui();if(ctx&&voice)out.gain.setTargetAtTime(level(),ctx.currentTime,.05)};T.oninput=()=>{st.t=+T.value;if(Math.abs(st.t)<4)st.t=0;ui();shape()};V.onchange=T.onchange=save;
 addEventListener('keydown',e=>{if(!R.classList.contains('rds-open'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();show(false);$('rdsB').focus()}else if(e.target.type==='range')e.stopImmediatePropagation()},true);
 /* ---------- the Sound box ("Set the vibe"): Music | Rain and fan. The pictures and sliders exist once and move to where you open them ---------- */
@@ -10091,12 +10224,15 @@ function sheet(steady){if(!S)return;if(!tabs){tabs=document.createElement('div')
   tabs.onclick=e=>{const b=e.target.closest('button');if(b)tab(b===tabs.lastChild)};tabs.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();const to=tabs.firstChild.tabIndex===0;tab(to);tabs.children[+to].focus()}};
   S.addEventListener('click',e=>{if(live&&e.target.closest('[data-off]'))off()},true);S.querySelector('.hd').after(tabs)}
  tab(steady===undefined?live||st.last:steady)}
+/*EGT: the sound line in a book knows the music too, and has its own pause */
+function row(){const mu=!live&&window.happySong&&happySong.name?happySong.name():'',n=live?NAME[st.k]:mu,b=$('rdsB'),p=$('egtRp'),f=$('rdFoot');b.querySelector('em').textContent=n||'बंद';b.querySelector('i').style.backgroundImage=`url("${mu?happySong.pic():'img/read/'+st.k+'.webp'}")`;n?f.dataset.snd=n:f.removeAttribute('data-snd');p.hidden=!n;if(n)p.setAttribute('aria-label',`${n} रोको`)}
+$('egtRp').onclick=()=>{$('sndPP').click();$('rdsB').focus({preventScroll:true})};
 /* the player: while this sound is the last one you chose, its round button and Play belong to it */
-function face(music){const m=$('sndMp'),v=document.querySelector('.hnv-vibe'),me=!music&&(live||st.last);m.classList.toggle('rds-live',me);m.classList.toggle('rds-on',live);if(v){v.classList.toggle('rds-live',live);v.style.setProperty('--rds-pic',`url(${new URL(`img/read/${st.k}.webp`,document.baseURI)})`)}
+function face(music){const m=$('sndMp'),v=document.querySelector('.hnv-vibe'),me=!music&&(live||st.last);m.classList.toggle('rds-live',me);m.classList.toggle('rds-on',live);/*EGT*/row();if(v){v.style.setProperty('--rds-pic',`url(${new URL(`img/read/${st.k}.webp`,document.baseURI)})`)}
  if(!me)return;const n=NAME[st.k],p=$('sndPP');$('sndArt').style.backgroundImage=`url(img/read/${st.k}.webp)`;$('sndName').textContent=n;$('sndMeta').textContent='आवाज़ बदलो';$('sndPPt').textContent=live?'रोको':'चलाओ';
  $('sndPPi').innerHTML=live?'<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>':'<path d="M8 5v14l11-7z"/>';p.setAttribute('aria-label',(live?'रोको ':'चलाओ ')+n);$('sndDisc').setAttribute('aria-label',`आवाज़: ${n}। आवाज़ बदलो`)}
 ui();line();
-window.happyRdSound={open(){reading=true;if(st.on){if(!live||hush||!voice&&!wait)play();ui()}},close(){reading=false;show(false)},panel:show,sheet,face,openSheet(){if(S.hidden)$('sndDisc').click();sheet(true)},
+window.happyRdSound={name:()=>live?NAME[st.k]:'',open(){reading=true;if(st.on){if(!live||hush||!voice&&!wait)play();ui()}},close(){reading=false;show(false)},panel:show,sheet,face,openSheet(){if(S.hidden)$('sndDisc').click();sheet(true)},
  /* Play or Pause in the player. true = it was for this sound */pp(music){if(live){off();return true}if(!music&&st.last){go(st.k);return true}return false},
  music(){st.last=false;if(live){st.on=false;stop(.8)}save();ui()},get state(){return Object.assign({playing:!!voice,live,hush,wait,ctx:ctx&&ctx.state},st)},_:{graph,tone,fan,start,load}};
 })();
@@ -11621,7 +11757,7 @@ const PWARM=spr(128,[[0,'rgba(255,240,200,.95)'],[.3,'rgba(255,206,130,.5)'],[.6
 let petAfter=0;
 /* her own clock: quick at first, about a third of normal when settled, still slow for a minute after you leave */
 const petRate=()=>pet&&!pet.end?pet.play?1:mix(RM?1:1.5,.3,pet.shown):performance.now()<petAfter?.55:1;
-const PP={hov:-9,on:false,x:0,y:0,px:0,py:0,v:0,t0:0,moved:0,over:false,type:''};let petOn=true,petKey=false,pout=null,petSayT=0,petTipOn=0;
+const PP={hov:-9,on:false,x:0,y:0,px:0,py:0,v:0,t0:0,moved:0,over:false,type:''};/*EGT: off stays off, also at the lake. Then your own music or rain may go on in the cabin */let petOn=LV.get('happy.em.snd',1)!==0,petKey=false,pout=null,petSayT=0,petTipOn=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),near=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-dt*k));
 function petStage(){/*CAB*/if(cabOn())return cabStage();const G=stage();G.R=Math.min(VW*.2,VH*.105);if(VW<600&&YP.some(p=>p.k==='animals')){G.R*=.92;G.sx=-side()*G.R*.3}const q=pet&&pet.lift;if(q){const dy=(q.gy-G.gy)*q.k,dx=(q.x||0)*q.k;G.gy+=dy;G.t+=dy;G.l+=dx;G.sx=(G.sx||0)+dx;G.R*=1-(1-q.r)*q.k}G.VW=VW;G.VH=VH;return G}
 /* the Home picture is the same meadow: start from where it is on the page, so night falls and the camera walks up to her */
@@ -11653,7 +11789,7 @@ const petHint=s=>{if(s)PHI.textContent=s;PHI.classList.toggle('on',!!s)};
 function petBed(){if(!petOn)return;sound(.1,1.5);try{if(!pout){pout=ac.createGain();pout.connect(ac.destination)}pout.gain.cancelScheduledValues(ac.currentTime);pout.gain.setTargetAtTime(1,ac.currentTime,.1)}catch(_){}}
 function petThump(v,w,f){if(!pout||!petOn||ac.state!=='running')return;const t=ac.currentTime+w,o=ac.createOscillator(),k=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.62,t+.13);k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(v,t+.012);k.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(k).connect(pout);o.start(t);o.stop(t+.24)}
 function petBell(f,v=.05,w=0){if(!pout||!petOn||ac.state!=='running')return;const t=ac.currentTime+w;[1,2.01].forEach((m,i)=>{const o=ac.createOscillator(),k=ac.createGain();o.frequency.value=f*m;k.gain.setValueAtTime(0,t);k.gain.linearRampToValueAtTime(v/(1+i*2.4),t+.012);k.gain.exponentialRampToValueAtTime(.0001,t+2.8);o.connect(k).connect(pout);o.start(t);o.stop(t+3)})}
-PQ('.pet-s').onclick=()=>{petOn=!petOn;PQ('.pet-s').setAttribute('aria-pressed',petOn);if(petOn)petBed();else{if(pout)pout.gain.setTargetAtTime(0,ac.currentTime,.06);sound(0,.4)}};
+const petHush=()=>happyHush.set('cabin',petOn);PQ('.pet-s').setAttribute('aria-pressed',petOn);PQ('.pet-s').onclick=()=>{petOn=!petOn;LV.set('happy.em.snd',petOn?1:0);petHush();PQ('.pet-s').setAttribute('aria-pressed',petOn);if(petOn)petBed();else{if(pout)pout.gain.setTargetAtTime(0,ac.currentTime,.06);sound(0,.4)}};
 PQ('.pet-x').onclick=()=>pet&&pet.sub?history.back():closePet();
 PQ('.pet-e button').onclick=()=>{if(pet&&!pet.end){plyFrom();PE.focus({preventScroll:true});return}Object.assign(pet,{calm:0,done:0,stay:0,said:0,touched:false,exprEnd:0,t:0,b0:null,bw:'',sa:0,hintOff:0,sung:0,act:0});PP.hov=-9;PEND.classList.remove('on');petHint('');PE.focus({preventScroll:true});petHello()};
 /* touch: the same hand works on the night meadow and, before that, on her stone at Home */
@@ -12604,8 +12740,8 @@ function cabCalm(p,now,dt){const S1=p.shown,R=E.r,dx=PP.x-PP.px,dy=PP.y-PP.py,d=
  return{...REST,j:p.hop,rot,sy:(1+p.sq)*(1+p.beatK*.02*(1-S1))*(1+bsy),th:p.spin}}
 
 /* ---------- the lake game lies on top of the room; when it closes you are back in the cabin ---------- */
-function cabLake(){const p=pet;if(!window.firstLight||!firstLight.open)return;p.awl=1;p.lk=1;if(pout&&ac)try{pout.gain.setTargetAtTime(0,ac.currentTime,.1)}catch(_){}sound(0,.6);firstLight.open()}
-function cabBack(){const p=pet;p.awl=0;petBed();dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}));if(!p.low)setTimeout(()=>{if(pet===p&&!p.end&&!p.sub)tell('cab.lake.back',2600)},500)}
+function cabLake(){const p=pet;if(!window.firstLight||!firstLight.open)return;p.awl=1;p.lk=1;if(pout&&ac)try{pout.gain.setTargetAtTime(0,ac.currentTime,.1)}catch(_){}sound(0,.6);window.happyLakeQuiet=!petOn;/*EGT*/firstLight.open()}
+function cabBack(){const p=pet;p.awl=0;petBed();/*EGT*/petHush();if(!p.low)setTimeout(()=>{if(pet===p&&!p.end&&!p.sub)tell('cab.lake.back',2600)},500)}
 /* the way to a real person, on top of the same room */
 function cabHelp(){const p=pet;if(p.hp)return true;if(p.br)cabEnd(!p.cs);const l=cabTop();if(l&&l.k!=='low'&&l.k!=='cook'&&!p.cs)cabEnd(true);const was=p.low;if(!was)cabLow(p);cabLv('help',()=>{p.hp=0;if(p.lift)p.lift.on=0;p.awake=0;p.stay=0;p.next=0;dispatchEvent(new Event('happy:petend'));if(!was)cabLit(p)},'');p.hp=1;return true}
 PTK.onclick=()=>{PTK.classList.remove('on');window.happyHelp&&happyHelp.open()};
@@ -12647,14 +12783,14 @@ function cabHere(p){if(p.G&&p.G.cab)cabRooms(p.G,1)}
 function cabRooms(G,now){if(!cabCook)return;if(now)cabFlowRoom.k=cabJigRoom.k='';cabFlowRoom(G);cabJigRoom(G)}
 function cabStart(p,how){Object.assign(p,{cab:1,lv:[],sub:0,cs:0,out:0,low:0,ck:0,cv:0,awl:0,seat:null,rn:0,fk:0});cabLoad();const q=how==='low'||how==='stay'||how==='help'||how==='breathe';p.rn=cabS.v&&Math.random()<.28?1:0;
  PE.classList.remove('cab-as','out','low','pad','brt','cabck','sub','wrt','brn');cabNoNames();cabNF.hidden=true;cabLAY.hidden=true;cabLAY.classList.remove('on');cabASK.classList.remove('on');plyStart(p,how);if(q)cabLow(p);
- cabS.v=(cabS.v||0)+1;cabSave();dispatchEvent(new CustomEvent('happy:video',{detail:{playing:true}}));
+ cabS.v=(cabS.v||0)+1;cabSave();/*EGT*/happyHush.floor();petHush();
  if(how==='breathe')setTimeout(()=>{if(pet===p&&!p.end&&p.low&&!p.sub)cabBreathe()},RM?200:1500);
  if(!q)setTimeout(()=>{if(pet===p&&!p.end)cabNames()},1100);if(!q&&cabS.v<3)setTimeout(()=>{if(pet===p&&!p.end&&!p.sub&&!p.low){cabNames();tell('cab.glow',4200)}},4200);else if(!q&&p.rn)setTimeout(()=>{if(pet===p&&!p.end&&!p.sub&&!p.low&&p.t>(p.spk||0))tell('cab.rain',2600)},7000);
  PE.classList.add('has-ck');cabWant=null;cabLoadGames().catch(()=>{});
  /* a pot that was left warm today is still warm */const c=cabS.cook,d=new Date(),y=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(c&&c.day===y&&c.P&&c.P.lv>.05)Object.assign(cabPot(),{kind:c.id==='choc'||c.id==='chai'?'pan':'pot',heat:.32,lid:false,on:true});cabPotSet()}
 function cabTick(p,now,dt){/* while something lies over the room, the Tab key does not wander through the things behind it */const over=PE.classList.contains('cabck');if(cabBX.inert!==over)cabBX.inert=over;if(p.awl)cabBack();if(!p.out){cabLight(p,dt);cabWig(p);cabThrow(p)}cabRain(p,dt);if(p.ck)cabCook.tick(dt);if(cabCook){cabFlowTick(p,dt);cabJigTick(p,dt);cabGardTick(p,dt)}if(p.fk&&!p.end)E.flare=Math.max(E.flare,.3*p.fk)}
 function cabSky(dt){if(!pet.out)cabSteam(dt)}
-function cabStop(p){if(cabCook){cabFlowStop(p);cabJigStop(p);cabGardStop(p)}cabNoNames();cabAskEnd(null);if(p.hp){p.hp=0}if(p.ck){p.ck=0;p.cv=0;cabLAY.classList.remove('on');cabCook.close()}if(cabRS&&ac)try{cabRS.v=0;cabRS.k.gain.setTargetAtTime(0,ac.currentTime,.2)}catch(_){}dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}))}
+function cabStop(p){if(cabCook){cabFlowStop(p);cabJigStop(p);cabGardStop(p)}cabNoNames();cabAskEnd(null);if(p.hp){p.hp=0}if(p.ck){p.ck=0;p.cv=0;cabLAY.classList.remove('on');cabCook.close()}if(cabRS&&ac)try{cabRS.v=0;cabRS.k.gain.setTargetAtTime(0,ac.currentTime,.2)}catch(_){}/*EGT*/happyHush.set('cabin',false)}
 /* ROOM END */
 /* FLOWERS IN THE ROOM (flow.js, the last part) */
 /* ---------- the way out of the window and back in. The room calls cabFlowGo() from the window, cabFlowTick(p,dt) from cabTick and cabFlowStop(p) from cabStop.
@@ -12848,6 +12984,23 @@ window.happyTonight={pick:current,always:AW,toggle:toggleAW};
 <!-- TNT END -->
 <!-- EGT START: "Make room" in the Smile jar, the quiet line when it is nearly full, and small looks of plan 1 and 2 (24 Dec 2026, thread "Plan Happy's eight unfinished parts"). Source: happy-web/extras/eight/ -->
 <style id="egtCss">
+/* Find: titles. A book lies as a small cover on the table */
+.egt-tb{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#FBE3B4,#E4AE5C)}
+.egt-tb i{display:flex;align-items:flex-end;box-sizing:border-box;height:84%;aspect-ratio:2/3;padding:9px;border-radius:3px 8px 8px 3px;background:var(--c);color:var(--x);font:750 clamp(9px,3.6cqw,17px)/1.1 var(--ft),system-ui,sans-serif;font-style:normal;letter-spacing:0;text-align:start;overflow:hidden;overflow-wrap:anywhere;box-shadow:inset 7px 0 8px -6px rgba(0,0,0,.45),0 12px 18px -8px rgba(60,20,0,.7)}
+.fnd-r .fhi{container-type:inline-size}.fha-o .egt-tb i{padding:5px;font-size:9px;border-radius:2px 5px 5px 2px}
+.fnd-r .fhb>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.fha-o .fnd-r .fhb>span{-webkit-line-clamp:2}
+/* Home: carry on where you were */
+.egt-co{background:rgba(255,252,246,.86);color:#23150A;padding-inline-start:12px;box-shadow:0 18px 36px -20px rgba(16,30,50,.6)}
+.egt-co b{font-size:17px}.egt-co i{display:none;color:#A03A12}.egt-co small{color:#6A5648;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}.egt-co .go{background:#2B1206;color:#FFF6EA}
+.egt-ci{flex:none;position:relative;width:62px;height:62px;display:grid;place-items:center}
+.egt-ci>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.egt-ci.bk{width:46px;height:66px}.egt-ci.bk>i{box-sizing:border-box;width:44px;height:64px;padding:6px 5px 7px 8px;display:flex;align-items:flex-end;border-radius:2px 6px 6px 2px;background:var(--c);color:var(--x);font:750 8.5px/1.32 var(--ft),system-ui,sans-serif;white-space:normal;overflow:hidden;overflow-wrap:anywhere;box-shadow:inset 5px 0 5px -4px rgba(0,0,0,.45),0 9px 12px -6px rgba(40,20,0,.65)}
+#ksfTop.c .egt-co i{display:block}#ksfTop.c .egt-co small{display:none}#ksfTop.c .egt-ci{width:46px;height:46px}#ksfTop.c .egt-ci.bk{width:36px}#ksfTop.c .egt-ci.bk>i{display:flex;width:35px;height:51px;padding:4px 3px 5px 6px;font-size:6.8px}#ksfTop.c .egt-co{padding-inline-start:10px;padding-inline-end:8px}
+@media(max-width:350px){.egt-co .go{display:none}.egt-co i{display:block}}
+/* the reader: your bookmarks, on top of the chapters */
+#rdR .rd-chs .egt-mk{align-items:flex-start}.egt-mk svg{flex:none;width:16px;height:20px;margin:1px 6px 0 5px;color:#C2451E}
+.egt-mk span{min-width:0;display:block}.rd-chs .egt-mk small{display:block;padding:0 0 1px;letter-spacing:0}.egt-mk b{font-weight:500;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#rdR .rd-chs .egt-mk+button:not(.egt-mk){margin-top:9px;position:relative}.rd-chs .egt-mk+button:not(.egt-mk)::before{content:"";position:absolute;inset:-5px 12px auto;height:1px;background:color-mix(in srgb,var(--rtx) 16%,transparent)}
 /* the jar: one quiet line, only from 50 of 60 MB on */
 .egt-rm{margin:8px auto 0;max-width:36ch;text-align:center;text-wrap:balance;color:rgba(255,255,255,.9);font:500 14.5px/1.35 var(--ft),system-ui,sans-serif}.egt-rm[hidden]{display:none}
 @media(max-height:620px){.jar-in:has(#jarRoom:not([hidden])) .jar-stage{min-height:170px!important}.jar-in:has(#jarRoom:not([hidden])) .jar-glass{width:min(112vw,36svh)!important}}
@@ -12921,6 +13074,26 @@ addEventListener('happy:room',()=>{line();const s=$('egtRm');if(s&&s.classList.c
 addEventListener('keydown',e=>{const s=$('egtRm');if(e.key==='Escape'&&s&&s.classList.contains('on')&&!document.querySelector('#fruAsk.on')){e.stopImmediatePropagation();e.preventDefault();happyFromUs.ui.close(s)}},true);
 addEventListener('happy:gone',()=>line());line();
 })();
+</script>
+<script id="egtCo">
+/* Home, "Carry on": one card with the last thing you began. Never a list, never what you missed. It goes 30 days after you last touched the thing, or after it stood here on seven days without a tap. The thing itself waits in its own place */
+window.happyCarry=(()=>{const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'&&!Array.isArray(v)?v:d}catch(e){return d}},esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let cur=null;
+const img=u=>`<span class="egt-ci" aria-hidden="true"><img src="${esc(u)}" alt="" onerror="this.parentNode.remove()"></span>`;
+function begun(){const P=get('happy.rd.pos',{}),B=(window.happyBooks&&happyBooks.list)||[],o=[];
+ for(const k in P){const p=P[k];if(!p||!p.at||p.i===-1||!(p.c>0||p.i>0||p.o>0||p.f>0))continue;const b=B.find(x=>x.k===k),g=!b&&window.happyLearn&&happyLearn.one(k);
+  if(b)o.push({k,at:p.at,rd:1,t:b.s||b.t,s:p.q&&p.c>0?`तुम अध्याय ${p.c+1} पर हो`:'तुम्हारी जगह सुरक्षित है',im:`<span class="egt-ci bk" aria-hidden="true"><i lang="${b.l}" style="--c:${b.c};--x:${b.x}">${esc(b.s||b.t)}</i></span>`});
+  else if(g)o.push({k,at:p.at,rd:1,t:g.t.replace(/<[^>]+>/g,''),s:'तुम्हारी जगह सुरक्षित है',im:img(`img/learn/${g.pic}.webp`)})}
+ const h=window.happyHabits&&happyHabits.next&&happyHabits.next();if(h)o.push({k:'habits',h:h.k,at:h.at,t:h.t,s:h.s,im:img('img/worlds/habits.webp')});
+ if(window.happyDays)for(const d of happyDays())o.push(d.k==='onestep'?{k:d.k,at:d.at,t:'एक क़दम',s:d.t,im:img('img/worlds/onestep.webp')}:{k:d.k,at:d.at,t:'फ़ीड ठीक करो',s:'आज के तुम्हारे 60 सेकंड',im:img('img/worlds/feedfix.webp')});
+ return o.filter(x=>Date.now()-x.at<30*864e5).sort((a,b)=>b.at-a.at)}
+function html(){cur=null;if(!window.happyFtu||!happyFtu.seen())return'';const L=begun();if(!L.length)return'';const M=get('happy.carry',{}),day=new Date().toDateString(),id=x=>x.k+(x.h||'')+':'+x.at,n={};
+ for(const x of L){const d=Array.isArray(M[id(x)])?M[id(x)]:[];if(d.length)n[id(x)]=d;if(!cur&&(d.length<7||d.includes(day)))cur=x}
+ if(cur){const i=id(cur),d=n[i]||[];if(!d.includes(day))n[i]=[...d,day]}
+ const v=JSON.stringify(n);if(v!==JSON.stringify(M))try{localStorage.setItem('happy.carry',v)}catch(e){}
+ return cur?`<button type="button" class="ksf-b egt-co" data-k="carry">${cur.im}<span class="tx"><i>आगे बढ़ो</i><b>${esc(cur.t)}</b><small>${esc(cur.s)}</small></span><span class="go">आगे बढ़ो</span></button>`:''}
+function go(el){const x=cur;if(!x)return;if(x.rd){happyReader.open(x.k,{from:el});return}if(x.h&&happyHabits.show)happyHabits.show(x.h);happyFind.page(x.k)}
+const again=()=>setTimeout(()=>window.happyTop&&happyTop());['happy:reader','happy:learn','happy:step','happy:habit','happy:in','happy:gone','hashchange'].forEach(t=>addEventListener(t,again));
+return{html,go}})();
 </script>
 <!-- EGT END -->
 <!-- FUT START: Notes to future you (saved on this device; open on a date or on a low day). No sign-in, no circle needed. Source: happy-web/extras/future/fut.html -->
@@ -13523,7 +13696,7 @@ function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)ret
  /*STP*/const nw=!!(window.happyStamps&&happyStamps.isNew());const k=key(p)+seen+nw;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
  el.setAttribute('aria-label',seen?'इस हफ़्ते का पोस्टकार्ड फिर से खोलो':'तुम्हारे लिए एक पोस्टकार्ड आया है। खोलो');
  el.innerHTML=`<span class="ftu-art" aria-hidden="true"><span class="ftu-bk"></span><span class="ftu-pc" style="background-image:url('${esc(p.img||'img/home/sunrise.jpg')}')"></span><span class="ftu-fr"></span><span class="ftu-fl"></span><span class="ftu-seal"></span></span>
- <span class="ftu-tx"><span class="ftu-k">संडे का पोस्टकार्ड</span><span class="ftu-t">${nw/*STP*/?'नए स्टैम्प आए':seen?'इस हफ़्ते का पोस्टकार्ड':'एक पोस्टकार्ड आया'}</span><span class="ftu-s">${esc(seen?(from)+' · और सुकून से पढ़ने को एक अध्याय':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'खोलो'}</span>`}
+ <span class="ftu-tx"><span class="ftu-k">संडे का पोस्टकार्ड</span><span class="ftu-t">${nw/*STP*/?'नए स्टैम्प आए':seen?'इस हफ़्ते का पोस्टकार्ड':'एक पोस्टकार्ड आया'}</span><span class="ftu-s">${esc(seen?(from)+' · और सुकून से पढ़ने को एक अध्याय':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'खोलो'}</span>`;/*EGT*/if(window.happyTop)setTimeout(happyTop)}
 function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!el.classList.contains('ftu-seen');
  LS.set('happy.ftu.pc',key(p));
  if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},/*MOT*/380)}else{happyPostcard.open();setTimeout(env,500)}}
@@ -13554,7 +13727,7 @@ const done=()=>st.v>5||SP.every(id=>st.seen.includes(id)||!$(id));
 if(!done())document.documentElement.classList.add('ftu-lab');
 document.addEventListener('click',e=>{const b=e.target.closest('nav.tabs>button');if(!b||!b.id||st.seen.includes(b.id))return;st.seen.push(b.id);LS.set('happy.ftu.lab',st);
  if(done())document.documentElement.classList.remove('ftu-lab')},true);
-window.happyFtu={env,order/*KSF*/};
+window.happyFtu={env,order/*KSF*/,/*EGT: true when the postcard may step down for Carry on*/seen(){const p=window.happyPostcard&&happyPostcard.current();if(!p)return false;const k=key(p);if(LS.get('happy.ftu.pc','')===k)return true;const d=new Date().toDateString(),x=LS.get('happy.ftu.day',{});if(!x||x.k!==k){LS.set('happy.ftu.day',{k,d});return false}return x.d!==d}};
 })();
 </script>
 <!-- FTU END -->
@@ -14241,7 +14414,7 @@ ribbons();
  if(!up){n++;if(n===40&&$('t-learn'))$('t-learn').click();if(n<120)return}clearInterval(t);
  try{const u=new URL(location.href);u.searchParams.delete('lesson');u.searchParams.delete('ask');history.replaceState(history.state,'',u)}catch(e){}
  if(!up||!by(k)||cur||D.classList.contains('rd-on'))return;open(k,{still:1});setTimeout(()=>{if(cur&&cur.k===k)ask?help():read(k)},140)},60)}}
-window.happyLearn={open,close,read,sit,gift,out:leave,now,did,undid,aside:k=>put(k,{s:'off',o:''}),end,book:k=>BK[k]||null,all,join,put:a=>{LV.set(KEY,clean(a));tell()},find:G.filter(g=>g.card).map(g=>[g.k,g.t,g.find,g.fnd])};
+window.happyLearn={/*EGT*/one:k=>by(k)||null,open,close,read,sit,gift,out:leave,now,did,undid,aside:k=>put(k,{s:'off',o:''}),end,book:k=>BK[k]||null,all,join,put:a=>{LV.set(KEY,clean(a));tell()},find:G.filter(g=>g.card).map(g=>[g.k,g.t,g.find,g.fnd])};
 tell();
 })();
 </script>
@@ -14545,7 +14718,7 @@ Object.entries({c2:'bubble',c3:'hourglass',c4:'tvo',c5:'robot',c6:'watch',c7:'su
 {const k=document.querySelector('#feedfix .ch.c1 .kn');if(k){const e=ob('x','wld-bed');e.style.setProperty('--oi',`url(${D}feedfix.webp)`);k.prepend(e)}}
 /* Feed topics */
 const LF={people:'people',nature:'tree',animals:'chick',ideas:'bulb',laughs:'laugh'};
-const lift=()=>document.querySelectorAll('.chips2 button[data-lift]').forEach(b=>{if(b.dataset.w)return;const t=b.textContent.toLowerCase(),k=Object.keys(LF).find(x=>t.includes(x));if(k){b.dataset.w=1;b.style.setProperty('--wm',`url(${D}o-${LF[k]}.webp)`)}});
+const lift=()=>document.querySelectorAll('.chips2 button[data-lift]').forEach(b=>{if(b.dataset.w)return;/*EGT*/const k=b.dataset.lift;if(LF[k]){b.dataset.w=1;b.style.setProperty('--wm',`url(${D}o-${LF[k]}.webp)`)}});
 /* Where next */
 const NX={'t-home':'lake-'+tod(),'t-news':'news','t-simple':'simple','t-movies':'movies','t-onestep':'habits'};
 const next=()=>document.querySelectorAll('.phn-next button[data-t]').forEach(b=>{if(!b.dataset.w&&NX[b.dataset.t]){b.dataset.w=1;b.style.setProperty('--wn',`url(${D}${NX[b.dataset.t]}.webp)`)}});
@@ -15448,7 +15621,7 @@ const api=window.happyAcc={get on(){return isOn()},
  async file(p){const sb=await cli(),r=await sb.storage.from('jar').download(p);if(r.error)throw r.error;return r.data},
  /* before sign-out everything must be in the account; nothing is cleared until it is */
  async leave(){const ok=await sync();if(!ok||list(UP).length||list(GONE).length)throw{code:'acc_pending'};if(jar().some(x=>x.nofit)&&Date.now()-warned>60000)throw{code:'acc_nofit'}/*EGT*/},
- async left(){clearTimeout(timer);room=null/*EGT*/;for(const k of['happy.jar',UP,GONE,BASE,LBASE,NAME,'happy.future','happy.jar.last','happy.jar.back','happy.rd.pos','happy.rd.marks','happy.always','happy.learn','os-last'/*LRN*/])LS.del(k);dispatchEvent(new Event('happy:learn'));putMore({pos:{},marks:{},fav:[],habit:null});await happyJar.forget();if(window.happyEmber)happyEmber.setState({fed:0,en:0,taste:{},bday:null,ate:[]});if(window.happyFuture)happyFuture.paint();paint()}};
+ async left(){clearTimeout(timer);room=null/*EGT*/;for(const k of['happy.jar',UP,GONE,BASE,LBASE,NAME,'happy.future','happy.jar.last','happy.jar.back','happy.rd.pos','happy.rd.marks','happy.always','happy.learn','os-last'/*LRN*/,'happy.carry'/*EGT*/])LS.del(k);dispatchEvent(new Event('happy:learn'));putMore({pos:{},marks:{},fav:[],habit:null});await happyJar.forget();if(window.happyEmber)happyEmber.setState({fed:0,en:0,taste:{},bday:null,ate:[]});if(window.happyFuture)happyFuture.paint();paint()}};
 addEventListener('happy:in',()=>{LS.del(CODE);LS.set('happy.acc.met',1);paint();if(!run||!syncs)sync(true)});api.landed=()=>{LS.set('happy.acc.met',1);paint();return A.land().then(()=>sync(true)).catch(()=>{})};
 addEventListener('happy:gone',paint);
 /*BUG4*/window.happyLeave.room('code',()=>{const S=$('embSh');return S&&S.classList.contains('emb-on')&&S.querySelector('.acc-code')&&sent()?1:0},()=>{if(sent()&&!isOn())api.open()});

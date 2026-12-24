@@ -694,7 +694,7 @@ $('mic').addEventListener('click',micToggle);
 if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))$('mic').hidden=true;
 document.addEventListener('visibilitychange',()=>{if(!AU.ac||AU.ac.state==='closed')return;/*BUG4*/if(document.hidden){sndOld=1;AU.ac.suspend().catch(()=>{});AU.music&&AU.music.pause()}else if(!S.shut)soundBack()});
 addEventListener('message',e=>{if(e.data&&e.data.happy==='calm-pause'&&AU.ac&&AU.ac.state!=='closed'){S.shut=1;/*BUG4*/AU.ac.suspend();AU.music&&AU.music.pause()}});
-try{if(localStorage.getItem('fl-muted')==='1')setMute(true)}catch(e){}
+try{/*EGT: from Ember's cabin with her sound off. Only for this visit */const w=localStorage.getItem('fl-muted'),q=parent!==window&&parent.happyLakeQuiet===true;if(q||w==='1')setMute(true);if(q&&w!=='1')localStorage.setItem('fl-muted','0')}catch(e){}
 
 /* ---------------- update ---------------- */
 function update(dt){
