@@ -34,7 +34,7 @@ for(const k of ['localStorage','sessionStorage'])try{window[k].length}catch(e){
      When: the document is complete, its opening picture and the letters are there, and nothing has moved for a few frames. A weak line (23 Dec, a friend in India stood here): after 8 seconds a few words say that it is coming. When nothing more arrives for 10 seconds, it is loaded once more, as soon as our address answers. After 90 seconds it opens in any case. Source: happy-web/extras/opening/, re-apply with splice.py -->
 <style id="opnCss">
 /* never 0: Safari paints nothing at all, not even the colour, while <body> has opacity 0 (WebKit waits for a page that is "visually non-empty") */
-html.opn:root body{opacity:.001!important}html.opn-in body{animation:opnIn .34s ease-out}@keyframes opnIn{from{opacity:0}}
+html.opn:root body{opacity:.001!important}/*FST*/html.opn-cv:not(.fvs-on,.lan-go) body{content-visibility:hidden;height:100vh}html.opn-in body{animation:opnIn .34s ease-out}@keyframes opnIn{from{opacity:0}}
 /* the sun of the logo and its horizon. They stand on the colour, behind the page. Not full width: Safari's bars take the colour of the page */
 html:is(.opn,.opn-in)::before,html:is(.opn,.opn-in)::after{content:"";position:fixed;z-index:-1;left:50%;top:46%;pointer-events:none;opacity:0}
 html:is(.opn,.opn-in)::before{width:60px;height:30px;margin:-30px 0 0 -30px;border-radius:60px 60px 0 0;background:linear-gradient(#FFD27A,#FF8A3D);transform-origin:50% 100%}
@@ -82,7 +82,7 @@ let dry=true,late=[];const rest=()=>{if(!dry)return;dry=false;R.classList.remove
 const settle=()=>{rest();const l=late;late=null;l&&l.forEach(f=>setTimeout(f,1500))},after=f=>late?late.push(f):f();
 /* a link to a book, a lesson or a circle: that is what you see first, not the page behind it */
 const HERE={book:()=>{const b=document.getElementById('bkOpen');return b&&!b.hidden||!(window.happyBooks&&happyBooks.list.some(x=>x.k===Q.get('read')))},lesson:()=>R.matches('.rd-on')||document.querySelector('.hlp-solo'),join:()=>document.getElementById('fruJoin')||raw(localStorage,'sb-wjkqnuhoptscpxlwirwf-auth-token')},there=async()=>{const t=performance.now();while(HERE[land]&&!HERE[land]()&&performance.now()-t<2500)await nap(40)};
-const end=()=>{if(done)return;done=true;try{sessionStorage.removeItem('happy.opn')}catch(e){}R.classList.add('opn-in');R.classList.remove('opn');setTimeout(()=>{R.classList.remove('opn-in');css.remove();box&&box.remove()},400)};
+const end=()=>{if(done)return;done=true;go();/*FST*/try{sessionStorage.removeItem('happy.opn')}catch(e){}R.classList.add('opn-in');R.classList.remove('opn');setTimeout(()=>{R.classList.remove('opn-in');css.remove();box&&box.remove()},400)};
 /* ---- the line is weak, or it broke ---- */
 let box=null,said='',seenN='',seenAt=0,tick=0,busy=false;const T0=performance.now(),coming=()=>!done&&document.readyState==='loading';
 const words=(t,btn)=>{if(said===t+!!btn)return;said=t+!!btn;if(!box){box=document.createElement('div');box.id='opnW';box.setAttribute('role','status');R.append(box)}box.textContent=t;if(btn){const b=document.createElement('button');b.type='button';b.textContent='Tentar outra vez';b.onclick=()=>location.reload();box.append(b)}};
@@ -98,13 +98,21 @@ const look=()=>{if(!coming())return;const t=performance.now(),n=far();if(n!==see
 /* the address is known now: its colour, and its opening picture comes first (Home's is asked for further down) */
 const ready=()=>{land=Q.get('join')?'join':Q.get('read')?'book':Q.get('lesson')!==null?'lesson':'';try{if(land==='book'&&location.hash!=='#read')history.replaceState(history.state,'',location.pathname+location.search+'#read')}catch(e){}
  const h=location.hash.slice(1),old=Date.now()-(+raw(localStorage,'ld-last')||0)>18e5;if(land!=='join')R.classList.toggle('opn-h',h==='home'||!h&&old),R.classList.toggle('opn-f',h==='news'||!h&&!old);tint();if(/^(simple|movies|read|onestep|habits|learn)$/.test(h)||h==='feedfix'&&innerWidth<900)pic(`img/worlds/${h}-${innerWidth<600?'p':'w'}.webp`,1)};
+/*FST: while the page is still being built nobody sees it, so nothing in it is drawn, measured or moved until it stands. Whoever asks for a frame gets it then (Ember, the lake, the sky, the watchers); what has to measure goes through built(), in the same order; busy says that it is still being built. A first visit lies above the page and uses raf, the real one */
+const raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window),fid={};let kept=null,kn=0,wait=null,sizes=[];
+if(document.readyState==='loading'){kept=new Map();wait=[];R.classList.add('opn-cv');
+ window.requestAnimationFrame=f=>{if(!kept)return raf(f);kept.set(--kn,f);return kn};window.cancelAnimationFrame=i=>{if(i<0){if(kept)kept.delete(i);else if(fid[i]){caf(fid[i]);delete fid[i]}}else caf(i)};
+ /* the size of the window does not change meanwhile, but every question for it made the phone lay out the whole half-built page again */
+ for(const k of['innerWidth','innerHeight'])try{const d=Object.getOwnPropertyDescriptor(window,k),v=window[k];if(d&&d.configurable&&d.get&&v){Object.defineProperty(window,k,{configurable:true,enumerable:true,get:()=>v,set:d.set});sizes.push([k,d])}}catch(e){}}
+const free=()=>{for(const[k,d]of sizes)Object.defineProperty(window,k,d);sizes=[]},built=f=>{if(wait)wait.push(f);else f()};if(sizes.length)addEventListener('resize',free,{once:true,capture:true});
+const go=()=>{if(!kept)return;free();R.classList.remove('opn-cv');const l=kept,w=wait;kept=wait=null;window.requestAnimationFrame=raf;for(const f of w)try{f()}catch(e){setTimeout(()=>{throw e})}for(const[i,f]of l)fid[i]=raf(t=>{delete fid[i];f(t)})};document.addEventListener('DOMContentLoaded',go,{once:true,capture:true});
 R.classList.add('opn','opn-dry');document.head.append(css);tint();setTimeout(()=>{end();settle()},9e4);setTimeout(look,500);
 document.addEventListener('DOMContentLoaded',async()=>{for(const e of['pointerdown','keydown','wheel','hashchange'])addEventListener(e,rest,{once:true,capture:true,passive:true});try{await nap(0);await there();
  const a=[letters(),...from('.wld-sky i,.wld-hh i,#fruJoin img',1)],b=from('.wld-p,.wld-o,.wk-seq'),c=from('.wld-p');all([...a,...b],6e3).then(settle);
  await Promise.all([all(a,2500),all(c,500)]);
  const t=performance.now();let last='',same=0;while(performance.now()-t<900&&same<5){await Promise.race([new Promise(requestAnimationFrame),nap(120)]);const s=lie();s===last?same++:(same=0,last=s)}
  }catch(e){settle()}end()});
-return{ready,tint,pic,all,letters,after,get on(){return !done}}})();
+return{ready,tint,pic,all,letters,after,raf,built,get busy(){return !!wait},get on(){return !done}}})();
 </script>
 <!-- OPN END -->
 <!-- LAN START: Happy in more languages (23 Dec 2026, Manu). English stands at /happy/, every other language is its own page (/happy/hi, /happy/es, /happy/pt = Portugal, /happy/br = Brazil, /happy/de, /happy/fr, /happy/ar), made from this file by happy-web/extras/languages/make.py. This block picks the right page, draws the lanterns, and keeps the choice. A new language is one more line in L. Source: happy-web/extras/languages/lantern/ -->
@@ -735,7 +743,7 @@ html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
 <script>
 (function(){
 const R=document.documentElement;
-function start(o){/*LNK*/o=o&&(o.k||o.lan)?o:{};/*LAN*/const LX=window.happyLang;
+function start(o){/*LNK*/o=o&&(o.k||o.lan)?o:{};/*LAN*/const LX=window.happyLang;/*FST: this scene moves while the page behind it is still being built*/const requestAnimationFrame=window.happyOpening&&happyOpening.raf||window.requestAnimationFrame.bind(window);
 if(document.getElementById('fvs')||!window.HTMLDialogElement)return;
 const D=document.createElement('dialog');D.id='fvs';D.tabIndex=-1;D.setAttribute('aria-label','Que bom ter-te no Happy');
 D.innerHTML=`<div id="fv-stage"><div class="fv-sky" id="fv-dawn"><div class="fv-pic"></div></div><div class="fv-sky" id="fv-night"><div class="fv-pic"></div></div><div id="fv-sun"></div><div id="fv-lights"></div><div id="fv-lan"></div><canvas id="fv-cv"></canvas><div id="fv-say" aria-live="polite"><h1></h1><p></p></div><div id="fv-taste"></div><button type="button" id="fv-skip">Saltar e entrar já</button><button type="button" id="fv-met">Já tenho uma Ember</button><div id="fv-home"><div class="fv-doors"></div><button type="button" id="fv-all">Ou vê tudo</button></div></div>`;
@@ -3214,12 +3222,17 @@ void main(){
  col*=1.-.28*dot(p,p);
  col+=(h(gl_FragCoord.xy+fract(T))-.5)*.025;
  gl_FragColor=vec4(col,1.);}`;
-function initGL(){
- if(!gl){document.body.classList.add('nogl');return}
+/*FST: the phone's graphics chip prepares the sky by itself (skyPre); the answer is only asked for when the sky is needed, so nothing waits for it */
+let skyNew=!!gl,skyPr=null;const skyUp=()=>{if(!skyNew)return;skyNew=false;initGL();size()};
+function skyPre(){
  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s};
  const pr=gl.createProgram();
  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}'));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);return skyPr=pr;
+}
+function initGL(){
+ if(!gl){document.body.classList.add('nogl');return}
+ const pr=skyPr||skyPre();skyPr=null;
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){document.body.classList.add('nogl');return}
  gl.useProgram(pr);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
@@ -3244,12 +3257,13 @@ function polarity(d){
 }
 function draw(t){
  polarity(day);
+ /*FST*/if(skyNew){if(feed.hidden||window.happyOpening&&happyOpening.busy)return;skyUp()}
  if(!U.R){flat();return}/*BUG4*/
  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.T,t);gl.uniform2f(U.M,mouse[0],mouse[1]);
  gl.uniform3fv(U.A,curPal[0]);gl.uniform1f(U.D,day);gl.uniform1f(U.V,vel);gl.uniform1f(U.CL,clr);gl.uniform1f(U.G,gold);
  gl.drawArrays(gl.TRIANGLES,0,3);
 }
-const toP=(x,y)=>[(x-innerWidth/2)/innerHeight,(innerHeight/2-y)/innerHeight];
+/*FST*/let pw=innerWidth,ph=innerHeight;addEventListener('resize',()=>{pw=innerWidth;ph=innerHeight});const toP=(x,y)=>[(x-pw/2)/ph,(ph/2-y)/ph];
 addEventListener('pointermove',e=>{mT=toP(e.clientX,e.clientY);if(e.pointerType==='mouse'||e.buttons)clrT=1});
 addEventListener('pointerdown',e=>{mT=toP(e.clientX,e.clientY);clrT=1});
 addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')clrT=0});
@@ -3274,9 +3288,9 @@ function loop(now){
 /*BUG4*//* no 3D picture (an old phone), or the phone took it back while you were away: the same sky as a plain gradient (colours measured from the picture: night, dawn, day), until the picture is back */
 let flatAt=-1;const SKY=[[[26,29,49],[103,101,141],[148,174,236]],[[34,35,55],[247,195,177],[254,251,255]],[[38,39,60],[255,201,171],[255,248,242]],[[33,36,57],[192,129,113],[178,163,163]],[[27,31,53],[60,62,87],[62,81,123]]];
 function flat(){const k=Math.round(day*40)/40;if(k===flatAt)return;flatAt=k;const[a,b,c,d,e]=SKY.map(s=>`rgb(${(k<.6?mx(s[0],s[1],k/.6):mx(s[1],s[2],Math.min(1,(k-.6)/.26))).map(Math.round)})`);cv.style.background=`linear-gradient(${a},${b} 40%,${c} 62%,${d} 62%,${e})`}
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();U={};flatAt=-1;cv.style.objectPosition='-300vw 0';draw(0)});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();U={};skyPr=null;/*FST*/flatAt=-1;cv.style.objectPosition='-300vw 0';draw(0)});
 cv.addEventListener('webglcontextrestored',()=>{initGL();if(!U.R)return;cv.style.background=cv.style.objectPosition='';size();skyKick()});
-initGL();size();addEventListener('resize',()=>{size();onScroll()});
+/*FST*/if(!gl)initGL();else window.happyOpening?happyOpening.after(()=>{if(skyNew){skyPre();setTimeout(skyUp,900)}}):skyUp();addEventListener('resize',()=>{size();onScroll()});
 document.addEventListener('visibilitychange',skyKick);
 {const mo=new MutationObserver(()=>skyKick());mo.observe(feed,{attributes:true,attributeFilter:['hidden']});
  const hook=()=>{const l=$('ld');if(l){mo.observe(l,{attributes:true,attributeFilter:['hidden','class']});return true}};if(!hook())addEventListener('DOMContentLoaded',hook)}
@@ -3297,7 +3311,7 @@ tabs.forEach(([t,p])=>$(t).addEventListener('click',()=>show(p)));
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(([,p])=>p===h))show(h)});
 addEventListener('claude:export',e=>e.detail.setRows('#news',F.filter(f=>f.h||f.q||f.lab).map(f=>({Type:f.k,Title:plain(f.h||f.q||f.lab),Detail:f.p||f.a||(f.l||[]).join(' ')||'',Link:f.u||''}))));
 
-onScroll();setActive(0);
+/*FST*/near(0);window.happyOpening?happyOpening.built(onScroll):onScroll();setActive(0);
 {const h=location.hash.slice(1);if(h&&h!=='news'&&tabs.some(([,p])=>p===h))show(h)}
 if(running){draw(0);skyKick()}else{for(let k=0;k<3;k++)curPal[k]=target[k].slice();draw(0)}
 /*DECK*/function redeal(song){ORDER=order(song);secs.slice(2).forEach(x=>x.remove());feed.insertAdjacentHTML('beforeend',ORDER.slice(2).map((f,j)=>card(f,j+2)).join(''));secs=[...feed.querySelectorAll('.r')];
@@ -4720,7 +4734,7 @@ function drawGrid(anim){
  grid.innerHTML=d.o.filter(([,id])=>id!=='calm'||window.firstLight).map(([t,id])=>{const x=D[id],p=PH[x.p];return `<button type="button" class="ld-t" data-go="${id}" style="--c1:${p[3]};--c2:${p[4]}" aria-label="${esc(d.w+' '+t)}. Abre ${esc(x.n)}"><img alt="" decoding="async" loading="lazy" src="${loc(x.p)}"><b>${esc(t)}</b><small>${esc(x.n)}</small>${arrow}</button>`}).join('');
  grid.classList.toggle('n5',grid.children.length===5);
  grid.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>i.remove(),{once:true}));
- if(anim&&!reduce){grid.classList.remove('in');void grid.offsetWidth;grid.classList.add('in')}
+ if(anim&&!reduce){grid.classList.remove('in');/*FST*/if(!(window.happyOpening&&happyOpening.busy))void grid.offsetWidth;grid.classList.add('in')}
  const who=[...new Set(d.o.filter(([,id])=>id!=='calm'||window.firstLight).map(([,id])=>PH[D[id].p][1]))].join(', ');
  $('ldCr').innerHTML=`Fotos: ${esc(who)} · Wikimedia Commons, CC BY / BY-SA`;
 }
@@ -5091,7 +5105,7 @@ const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 1;const [r,g,b]=m.map(Numb
 function hdr(){
  const el=cur(),y=el?el.scrollTop:0;
  R.classList.toggle('uix-scr',!!el&&y>8);
- hbg();clearTimeout(hT);hT=setTimeout(hbg,520);
+ /*FST*/if(window.happyOpening&&happyOpening.busy){if(!hbg.w){hbg.w=1;happyOpening.built(hbg)}}else hbg();clearTimeout(hT);hT=setTimeout(hbg,520);
 }
 let hT=0;
 /*LGT: on the bar itself, and only when it changes*/function hbg(){const tp=document.querySelector('.top'),v=lum(getComputedStyle(tp).color)>.6?'rgba(14,15,22,.9)':'rgba(252,250,245,.93)';
@@ -5216,7 +5230,7 @@ function sync(){
  lastCur=cur;
  tint();
 }
-function tint(){if(!row.hidden){const c=getComputedStyle(top).color;row.style.color=c;row.style.setProperty('--sp-tsh',getComputedStyle(top).getPropertyValue('--tsh')||'none')}}
+function tint(){/*FST*/if(window.happyOpening&&happyOpening.busy){if(!tint.w){tint.w=1;happyOpening.built(tint)}return}if(!row.hidden){const c=getComputedStyle(top).color;row.style.color=c;row.style.setProperty('--sp-tsh',getComputedStyle(top).getPropertyValue('--tsh')||'none')}}
 row.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const cur=visible(),sp=spaceOf(cur);if(!sp)return;const ids=sp.secs.map(([x])=>x);const to=b.dataset.id;if(to===cur){$(to).scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}go(to,Math.sign(ids.indexOf(to)-ids.indexOf(cur)))});
 /* a space button opens the section you used last there; tapping it again goes back to its first section */
 nav&&nav.addEventListener('click',e=>{
@@ -5835,7 +5849,7 @@ function picTop(){
  {const q=document.querySelector('.phn-act .h3-shelf');if(q&&q.offsetHeight)return q.closest('.h4-big')?'#8E4674':'#5A4A93'}/*HB4*/
  const i=document.querySelector('.phn-act .wld-hh i');if(!i||!i.offsetHeight)return'';
  const u=(getComputedStyle(i).backgroundImage.match(/url\("?([^")]+)/)||[])[1];if(!u)return'';
- if(pics[u]===undefined){pics[u]='';const m=new Image;m.onload=()=>{try{bx.clearRect(0,0,1,1);bx.drawImage(m,m.naturalWidth*.3,0,m.naturalWidth*.4,m.naturalHeight*.02,0,0,1,1);const d=bx.getImageData(0,0,1,1).data;pics[u]=`rgb(${d[0]},${d[1]},${d[2]})`;fq()}catch(e){}};m.src=u}
+ if(pics[u]===undefined){pics[u]='';const rd=(m,w,h)=>{try{bx.clearRect(0,0,1,1);bx.drawImage(m,w*.3,0,w*.4,h*.02,0,0,1,1);const d=bx.getImageData(0,0,1,1).data;pics[u]=`rgb(${d[0]},${d[1]},${d[2]})`;fq()}catch(e){}},old=()=>{const m=new Image;m.onload=()=>rd(m,m.naturalWidth,m.naturalHeight);m.src=u};/*FST: unpacked beside the page, so opening a place does not wait for one colour*/if(window.createImageBitmap)fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>createImageBitmap(b)).then(b=>{rd(b,b.width,b.height);b.close&&b.close()}).catch(old);else old()}
  return pics[u]||/*MOT: until the picture is read, its own colour*/i.closest('.wld-hh').style.getPropertyValue('--hc').trim()}
 let pageBg='',over=null;
 function topBar(t,c){const on=!!t&&mix(t)!==mix(c);if(on&&tp.__t!==t){tp.__t=t;tp.style.backgroundColor=t}tp.classList.toggle('over',!!over);tp.classList.toggle('on',on);{const h=!on||!R.classList.contains('phn-doc');if(tp.hidden!==h)tp.hidden=h}/*STD*/}
@@ -5864,7 +5878,7 @@ new MutationObserver(fq).observe(R,{attributes:true,attributeFilter:['class']});
 /*BAR*//* a pop-up opens or closes: set the colour in the same frame */
 {const lo=new MutationObserver(fq),see=n=>{if(n.nodeType===1&&n!==tp&&!/^(SCRIPT|STYLE)$/.test(n.tagName))lo.observe(n,{attributes:true,attributeFilter:['class','hidden','open']})};[...document.body.children].forEach(see);
  new MutationObserver(l=>{l.forEach(m=>m.addedNodes.forEach(see));fq()}).observe(document.body,{childList:true})}
-addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600);floor();
+addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.happyOpening&&happyOpening.busy))floor()},600);/*FST*/window.happyOpening?happyOpening.built(floor):floor();
 /* iPhone Safari: the open screen scrolls the page itself (so Safari can shrink its bar). Old code still reads
    screen.scrollTop / scrollTo / clientHeight, so those are mapped to the page scroll for the open screen. */
 {const ios=window.__phnIOS||((/iP(hone|od)/.test(navigator.userAgent))&&!navigator.standalone);
@@ -5882,7 +5896,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
   });
   const shown=e=>!e.hidden&&getComputedStyle(e).display!=='none';
   const pick=()=>{const ld=document.getElementById('ld');if(R.classList.contains('ld-open')&&ld&&shown(ld))return ld;return panels.find(e=>e.id!=='ld'&&shown(e))||null};
-  const sync=()=>{const n=pick();if(n===act)return;R.classList.remove('phn-sp-hide','phn-bar-min');const old=act;if(old){saved.set(old,lastY);old.classList.remove('phn-act')}
+  const sync=()=>{/*FST*/if(window.happyOpening&&happyOpening.busy)return;const n=pick();if(n===act)return;R.classList.remove('phn-sp-hide','phn-bar-min');const old=act;if(old){saved.set(old,lastY);old.classList.remove('phn-act')}
    act=n;R.classList.toggle('phn-feed',!!act&&act.id==='news');
    if(!act&&[...document.querySelectorAll('#sunrise,#shake')].some(shown))window.scrollTo(0,0);
    if(act){act.classList.add('phn-act');let y=saved.has(act)?saved.get(act):0;if(y<340)y=0;saved.delete(act);window.scrollTo(0,y);lastY=scrollY;setTimeout(()=>{try{nexts()}catch(e){}},50)}};
@@ -5895,7 +5909,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
     if(!mv()){let n=0;const t=setInterval(()=>{if(mv()||++n>40)clearInterval(t)},250)}}}
   /*BAR2*/{const k=document.querySelector('.lb-hero>.lb-stick');if(k){const d=document.createElement('div');d.className='phn-pin lb';k.before(d);d.appendChild(k)}}
   const glc=document.getElementById('gl'),gs=document.createElement('canvas');gs.width=gs.height=1;const gx=gs.getContext('2d',{willReadFrequently:true});
-  const sampleGL=()=>{if(/*BAR*/over||/*MOT*/held||!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;setBg(c);lastBg=c}}}catch(e){}};
+  const sampleGL=()=>{if(/*BAR*/over||/*MOT*/held||!act||act.id!=='news'||!glc||!glc.width||document.hidden||(window.happyFeed&&happyFeed.live===false))return;/*FST: only while the sky changes, else every 4 seconds*/{const F=window.happyFeed,n=performance.now(),k=F?F.day.toFixed(2)+'|'+F.active:'';if(k!==sampleGL.k){sampleGL.k=k;sampleGL.u=n+3000}else if(n>sampleGL.u&&n-sampleGL.t<4000&&glBg)return;sampleGL.t=n}try{gx.drawImage(glc,glc.width/2|0,glc.height-3,1,1,0,0,1,1);const d=gx.getImageData(0,0,1,1).data;if(d[0]+d[1]+d[2]>6){const c='rgb('+d[0]+','+d[1]+','+d[2]+')';if(c!==glBg){glBg=c;setBg(c);lastBg=c}}}catch(e){}};
   setInterval(()=>requestAnimationFrame(sampleGL),500);
   /* Where next: the other spaces at the end of the open page */
   const SP=[['t-home','Início','O que te fazia bem agora?'],['t-news','Ficar bem','Boas notícias, Primeira Luz, nascer e pôr do sol'],['t-simple','Perceber','Notícias que assustam, em palavras simples'],['t-movies','Descontrair','Algo para ver ou ler'],['t-onestep','Crescer','Um passo pequeno, hábitos']];
@@ -5911,7 +5925,7 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden)floor()},600)
   const fillIcons=d=>d.querySelectorAll('button[data-t]').forEach(b=>{const ic=b.querySelector('.phn-ic');if(ic.dataset.ok)return;const mk=icon(document.getElementById(b.dataset.t));if(!mk)return;const st=ic.style;['-webkit-mask','mask'].forEach(k=>{st.setProperty(k+'-image',mk,'important');st.setProperty(k+'-size','26px 26px','important');st.setProperty(k+'-repeat','no-repeat','important');st.setProperty(k+'-position','center','important')});ic.dataset.ok=1});
   const nexts=()=>{if(act&&act.id!=='news'&&act.id!=='ld'){nextFor(act);const d=act.querySelector(':scope>.phn-next');if(d)fillIcons(d)}};
   setInterval(nexts,1000);
-  R.classList.add('phn-doc');sync();nexts();
+  R.classList.add('phn-doc');/*FST*/{const f=()=>{sync();nexts()};window.happyOpening?happyOpening.built(f):f()}
   new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']});
   panels.forEach(P=>new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['hidden','style']}));
   addEventListener('scroll',()=>{if(act&&act.isConnected&&!act.hidden&&act===pick())lastY=scrollY;if(act)act.dispatchEvent(new Event('scroll'))},{passive:true});
@@ -6469,10 +6483,10 @@ img[src^="data:image/svg"]{filter:none!important;object-fit:cover}
  html.mb-night .hnv-vibe{background:#262A3D;color:#F4EFE6}
  .hnv-vibe svg{width:16px;height:16px;flex:none}
  .hnv-vibe .eq{display:none;gap:2px;align-items:flex-end;height:14px}
- .hnv-vibe .eq i{width:3px;background:currentColor;border-radius:2px;animation:hnvEq .9s ease-in-out infinite}
+ .hnv-vibe .eq i{width:3px;height:14px;/*FST*/clip-path:inset(10px 0 0 round 2px);background:currentColor;border-radius:2px;animation:hnvEq .9s ease-in-out infinite}
  .hnv-vibe .eq i:nth-child(2){animation-delay:.2s}.hnv-vibe .eq i:nth-child(3){animation-delay:.4s}
  .hnv-vibe.on .eq{display:inline-flex}.hnv-vibe.on svg{display:none}
- @keyframes hnvEq{0%,100%{height:4px}50%{height:14px}}
+ @keyframes hnvEq{0%,100%{clip-path:inset(10px 0 0 round 2px)}50%{clip-path:inset(0 round 2px)}}
  html.phn-sp-hide .hnv-vibe{transform:translateY(-130%);opacity:0;pointer-events:none}
  html.ld-open .hnv-vibe,html.fl-open .hnv-vibe{display:none}
  /* the sun clock gets shorter so the button fits */
@@ -6648,7 +6662,7 @@ setInterval(()=>{if(!document.hidden)topFit()},1500);
  const vw=()=>{const w=Math.round(v.getBoundingClientRect().width||124)+'px';if(vw.w!==w){vw.w=w;R.style.setProperty('--hnv-vw',w)}};/*LGT: only when it changes*/
  v.addEventListener('click',()=>disc.click());
  const sync=()=>{const on=/pause/i.test(pp.getAttribute('aria-label')||'');v.classList.toggle('on',on);v.querySelector('.t').textContent=on?'Ambiente ligado':'Dá o ambiente'};
- new MutationObserver(()=>{sync();vw()}).observe(pp,{attributes:true,attributeFilter:['aria-label']});sync();vw();addEventListener('resize',vw);
+ new MutationObserver(()=>{sync();vw()}).observe(pp,{attributes:true,attributeFilter:['aria-label']});sync();/*FST*/window.happyOpening?happyOpening.built(vw):vw();addEventListener('resize',vw);
 }}
 
 /* ---------- Phone: sticky section label + sheet ---------- */
@@ -7258,7 +7272,7 @@ let q=0;const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;look()})};
 let t=0;addEventListener('scroll',()=>{ask();clearTimeout(t);t=setTimeout(ask,450)},{passive:true,capture:true});addEventListener('resize',ask);
 new MutationObserver(ask).observe(R,{attributes:true,attributeFilter:['class','style']/*STD*/});
 document.querySelectorAll('[role=tabpanel]').forEach(p=>new MutationObserver(ask).observe(p,{attributes:true,attributeFilter:['hidden','class','style']}));
-look();setTimeout(ask,900)})();
+/*FST*/window.happyOpening?happyOpening.built(look):look();setTimeout(ask,900)})();
 </script>
 <!-- MNU END -->
 <!-- FND START: find anything (23 Dec 2026, PREVIEW). Source: happy-web/extras/find/ -->
@@ -8576,7 +8590,7 @@ window.happyBooks={open:k=>open(B.find(b=>b.k===k)),close:()=>close(),get list()
 <style id="rdCss">
 @font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(books/fonts/Literata-normal-1.woff2) format('woff2')}
 @font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(books/fonts/Literata-italic-0.woff2) format('woff2')}
-@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(books/fonts/Literata-normal-2.woff2) format('woff2')}
+@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(books/fonts/Literata-normal-1.woff2)/*FST: the same file*/ format('woff2')}
 #rdR{position:fixed;inset:0;z-index:220;visibility:hidden;background:var(--rbg);color:var(--rtx);font-family:var(--ft),system-ui,sans-serif;-webkit-font-smoothing:antialiased;
  --rbg:#F6F1E7;--rtx:#25221E;--rtx2:rgba(37,34,30,.55);--rrib:#C4623A;--rser:'Literata',Georgia,serif;--rez:cubic-bezier(.22,1,.36,1);transition:background .6s ease,color .6s ease;overflow:hidden}
 #rdR.rd-on{visibility:visible}
@@ -8797,7 +8811,7 @@ function layout(){
  pages=Math.max(1,Math.ceil(cols/perView));
  const secs=[...FL.querySelectorAll('.rd-ch')];chIdx=secs.map(s=>+s.dataset.c);chStarts=secs.map(s=>Math.floor(col(s)/perView));
  const e=FL.querySelector('.rd-end');if(e){chIdx.push(-1);chStarts.push(Math.floor(col(e)/perView))}
- mkLayers()}
+ layersLater()}
 function colOf(el){const fr=FL.getBoundingClientRect(),V=VP.clientWidth,S=V/perView,m=parseFloat(FL.style.getPropertyValue('--rm'))||0;
  return Math.floor(Math.round((el.getBoundingClientRect().left-fr.left-m)/S)/perView)}
 function show(p){page=Math.max(0,Math.min(pages-1,p));FL.style.transform=`translateX(${-page*VP.clientWidth}px)`;foot();$('rdRib').classList.toggle('rd-v',isMarked())}
@@ -8827,12 +8841,16 @@ function mkey(){const a=anchor();return a.c+':'+a.i}
 function isMarked(){if(!META)return false;return (LS.get('happy.rd.marks',{})[META.k]||[]).includes(mkey())}
 
 /* ---------- page curl ---------- */
+/*FST: each copy costs as much as the text itself, so the book opened after three times the work. They come when the page stands, one by one, or at once when you turn a page before that */
+const cl=()=>{const f=FL.cloneNode(true);f.removeAttribute('id');f.setAttribute('aria-hidden','true');f.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));f.querySelectorAll('.rd-glow').forEach(x=>x.classList.remove('rd-glow'));return f};
+let lyT=0;const lyU=()=>{if(!L.uf)L.under.prepend(L.uf=cl())},lyB=()=>{if(!L.bf)L.bw.append(L.bf=cl())};
+function layersLater(){clearTimeout(lyT);mkLayers();if(T){layersNow();return}lyT=setTimeout(()=>{if(!BOOK||RM.matches)return;lyU();lyT=setTimeout(()=>{if(BOOK)lyB()},260)},320)}
+function layersNow(){clearTimeout(lyT);lyU();lyB()}
 function mkLayers(){
- VP.querySelectorAll('.rd-cl').forEach(n=>n.remove());
+ VP.querySelectorAll('.rd-cl').forEach(n=>n.remove());L.uf=L.bf=null;
  const div=c=>{const d=document.createElement('div');d.className=c;return d};
- const cl=()=>{const f=FL.cloneNode(true);f.removeAttribute('id');f.setAttribute('aria-hidden','true');f.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return f};
- L.under=div('rd-cl rd-under');L.uf=cl();L.ush=div('rd-band rd-ush');L.under.append(L.uf,L.ush);
- L.back=div('rd-cl rd-back');L.bw=div('rd-bw');L.bf=cl();L.bw.appendChild(L.bf);L.bsh=div('rd-band rd-bsh');L.back.append(L.bw,L.bsh);
+ L.under=div('rd-cl rd-under');L.ush=div('rd-band rd-ush');L.under.append(L.ush);
+ L.back=div('rd-cl rd-back');L.bw=div('rd-bw');L.bsh=div('rd-band rd-bsh');L.back.append(L.bw,L.bsh);
  VP.append(L.under,L.back)}
 function clipHalf(ps,n,M){const f=p=>(p[0]-M.x)*n.x+(p[1]-M.y)*n.y,out=[];
  for(let i=0;i<ps.length;i++){const p=ps[i],q=ps[(i+1)%ps.length],fp=f(p),fq=f(q);if(fp>=0)out.push(p);
@@ -8843,7 +8861,7 @@ function startTurn(dir,cy){
  const V=VP.clientWidth,H=VP.clientHeight,sp=perView===2,x0=sp?V/2:0,x1=V,w=x1-x0;
  const from=page,front=dir>0?from:to,under=dir>0?to:from,backIdx=sp?(dir>0?to:from):front;
  T={dir,from,to,V,H,x0,x1,w,cy,C:{x:x1,y:cy},F:{x:2*x0-x1,y:cy}};
- T.start=dir>0?T.C:T.F;T.end=dir>0?T.F:T.C;
+ layersNow();/*FST*/T.start=dir>0?T.C:T.F;T.end=dir>0?T.F:T.C;
  if(front!==page){page=front;FL.style.transform=`translateX(${-page*V}px)`}
  L.uf.style.transform=`translateX(${-under*V}px)`;L.bf.style.transform=`translateX(${-backIdx*V}px)`;
  L.back.classList.toggle('rd-faint',!sp);
@@ -8894,10 +8912,10 @@ VP.addEventListener('pointermove',e=>{if(px===null)return;const dx=e.clientX-px,
   ctl(false);try{VP.setPointerCapture(e.pointerId)}catch(_){}
   drag=startTurn(dir,(py-top)>VP.clientHeight*.5?VP.clientHeight:0);
   drag.k=dir>0?(perView===2?1.1:1.2):2*drag.w/(VP.clientWidth*.8)}
- if(drag&&drag!=='none'){const t=drag,lift=Math.min(t.H*.1,Math.abs(dx)*.14),sg=t.cy>t.H/2?-1:1;
+ if(drag&&drag!=='none'&&drag===T/*FST*/){const t=drag,lift=Math.min(t.H*.1,Math.abs(dx)*.14),sg=t.cy>t.H/2?-1:1;
   setP({x:t.start.x+t.k*dx,y:t.cy+sg*lift+dy*.45})}});
 function release(e,cancel){if(px===null)return;const dx=e.clientX-px,x=px,W=VP.clientWidth;px=null;
- if(drag&&drag!=='none'){const t=drag;drag=null;
+ if(drag&&drag!=='none'){const t=drag;drag=null;if(t!==T)return;/*FST*/
   const [ax,at]=samp[0]||[e.clientX,0],v=(e.clientX-ax)/Math.max(1,performance.now()-at);
   const along=-t.dir*dx,vel=-t.dir*v;
   const go=!cancel&&(vel>.35||(along>W*.28&&vel>-.2));
@@ -9541,7 +9559,7 @@ html.emb-up #embCv{z-index:76}html.emb-up #embHit{z-index:77}
 .emh-pg em{display:block;font:600 11px var(--ft),system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B0651F;margin-bottom:6px;font-style:normal}
 .emh-book::before{content:"";position:absolute;right:0;bottom:0;width:30px;height:30px;z-index:2;background:linear-gradient(135deg,#E2D2B8 50%,#2A1A10 50%);border-radius:10px 0 0 0;box-shadow:-3px -3px 8px rgba(0,0,0,.12)}
 .emb-on .emh-book::before{animation:emhCurl 3.2s ease-in-out infinite}
-@keyframes emhCurl{0%,70%,100%{width:30px;height:30px}82%{width:46px;height:46px}}
+/*FST: grows without the sheet being laid out again sixty times a second*/.emh-book::before{transform-origin:100% 100%}@keyframes emhCurl{0%,70%,100%{transform:scale(1)}82%{transform:scale(1.533)}}
 .emh-book .emh-cap{color:#2A1A10}.emh-book .emh-cap small{color:#6B5640;opacity:1}
 .emh-feed{background:radial-gradient(120% 90% at 50% 20%,#3A2416,#140D09 70%)}
 .emh-feed .emh-ph{position:absolute;left:50%;top:12px;margin-left:-31px;width:62px;height:90px;border-radius:13px}
@@ -9829,7 +9847,7 @@ html.pet-on .ply-fr{display:block}
 .emb-pet.cab::before{background:radial-gradient(60% 34% at 58% 74%,#7A3512,transparent),linear-gradient(#1B241C 0 58%,#2A170D 74%)}.emb-pet.cab.out::before{background:linear-gradient(#0A2A66 40%,#07100F 64%)}
 .emb-pet.cab .pet-c,.emb-pet.cab:not(.out) .pet-b,.emb-pet.cab .ply-sh{display:none}
 .emb-pet.cab canvas,.emb-pet.cab .emb-pth,.emb-pet.cab .emb-ptf,.emb-pet.cab .pet-b{pointer-events:none}
-.emb-pet.cab:not(.out) .emb-pth{width:440px;height:550px;margin:-338px 0 0 -220px;transform-origin:50% 338px}.emb-pet.cab:not(.out) .emb-ptf{width:360px;height:96px;margin:-48px 0 0 -180px}
+.emb-pet.cab:not(.out) .emb-pth{width:440px;height:550px;margin:-338px 0 0 -220px;transform-origin:50% 338px}.emb-pet.cab:not(.out) .emb-ptf{width:360px;height:96px;margin:-48px 0 0 -180px}/*FST*/.emb-pet.cabck :is(.emb-pth,.emb-ptf){will-change:auto}
 .cab-bx,.cab-tgs{position:absolute;left:0;top:0;transform-origin:0 0}
 .cab-bx{opacity:0;transition:opacity .42s var(--cv),visibility 0s 0s}.cab-bx.rdy{opacity:1}
 .emb-pet.out .cab-bx{opacity:0;visibility:hidden;transition:opacity .42s var(--cv),visibility 0s .42s}
@@ -9886,7 +9904,7 @@ html.pet-on .ply-fr{display:block}
 .emb-pet.cab.sub .pet-hint,.emb-pet.cab.brt .pet-hint{bottom:calc(5% + env(safe-area-inset-bottom))}
 /* quiet: the buttons are at the bottom, so the hint stands under her words */.emb-pet.cab.low:not(.brt) .pet-hint{bottom:auto;top:calc(max(9%,70px) + 74px)}
 .emb-pet.cab .hlp{background:linear-gradient(rgba(30,17,11,0),#1E110B 64px)}
-html.pet-on.fl-open .emb-pet,html.pet-on.fl-open .emb-pet *,html.pet-on.fl-open .ply-fr{visibility:hidden!important}
+/*FST: a star behind a class of <html> makes every element of the page be looked at again, each time the cabin opens or closes*/html.pet-on.fl-open .emb-pet{visibility:hidden!important;clip-path:inset(100%)!important}html.pet-on.fl-open :is(.emb-pet,.pet-e,.ply-dk,.ply-ca,.ply-nt,.cab-fn,.cab-fq,.cab-ch,.cab-ask,.ck-dn,.ply-fr){visibility:hidden!important}
 .emb-pet.cab .hlp-ln:not([aria-checked=true]){background:#4A2F22}
 @media(max-width:359px){.emb-pet .cab-fq .cab-b{font-size:15.5px;padding-left:8px;padding-right:8px}}
 @media(min-width:700px) and (min-height:600px){.cab-ft>div,.cab-ch,.cab-ask{bottom:22px;gap:14px}.cab-fq{max-width:none}.cab-fq>*,.cab-fq .quiet{flex:0 0 auto}.emb-pet .cab-fq .cab-b.quiet{padding-left:20px;padding-right:20px}}
@@ -9956,7 +9974,7 @@ function seatList(){
 function seatTarget(){return seatList()[0]}
 /* Ember steps aside where it would get in the way */
 function shouldHide(){const c=D.classList;if(c.contains('fl-open')||c.contains('rd-on')||c.contains('bk-on')||c.contains('ln-on')/*LRN*/)return true;
- const n=performance.now();if(n-(shouldHide.at||0)>140){shouldHide.at=n;shouldHide.ov=!!document.querySelector('.fru-ly.on,.kep-sh.on')}
+ const n=performance.now();if(n-(shouldHide.at||0)>140){shouldHide.at=n;/*FST: lists the browser keeps itself, not a search through the whole page seven times a second*/const q=shouldHide.q||(shouldHide.q=['fru-ly on','kep-sh on'].map(c=>document.getElementsByClassName(c)));shouldHide.ov=q.some(l=>l.length>0)}
  return shouldHide.ov}
 
 /* ---------- GROW (22 Dec): what you like goes to Ember. Manu's rhythm: hearts 1-2 a small happy move, hearts 3-4 the small dance, and so on
@@ -10460,13 +10478,15 @@ function watchScreen(now){if(now-scrAt<120)return;scrAt=now;const k=screenKey();
  const tabs=[...document.querySelectorAll('nav.tabs > *')],i=k==='home'?0:tabs.findIndex(t=>t.id===k),dir=i>scrIdx?1:-1;scrIdx=i;
  if(hidden||breathing||sheetOn)return;E.tlx=dir*.9;E.tly=-.1;glanceEnd=E.t+.9;E.hop=Math.max(E.hop,5);E.lean=dir*.5}
 const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
-function frame(now){raf=requestAnimationFrame(frame);{const q=now-last;if(q<200){frame.gap=(frame.gap||16)*.95+q*.05;if(frame.gap>22)frame.slow=true;else if(frame.gap<17.6)frame.slow=false}}const dt=Math.min(.05,(now-last)/1000);last=now;
+/*FST*/const mode=()=>pet||party||peek||(breathing?1:sheetOn?2:0);
+function frame(now){raf=requestAnimationFrame(frame);{const q=now-last;if(q<200&&!frame.nap){frame.gap=(frame.gap||16)*.95+q*.05;if(frame.gap>22)frame.slow=true;else if(frame.gap<17.6)frame.slow=false}}const dt=Math.min(.05,(now-last)/1000);last=now;
  follow();/*SCR*/watchScreen(now); const hide=shouldHide();if(hide!==hidden){hidden=hide;D.classList.toggle('emb-hide',hide);if(!hide){const tg=seatTarget();TW=null;lastK=tg.k;E.x=tg.x;E.y=tg.y+14;E.r=tg.r;E.a=0;E.s=.45;E.hop=5}}
- {const it=seatTarget().k==='bar';if(it!==frame.it){frame.it=it;D.classList.toggle('emb-tab',it&&!hide)}}
- if(hidden)return;
- if(resting&&!sheetOn&&!breathing&&!pet&&!TW&&E.mode==='seat'){const tg=seatTarget(),k=Math.round(tg.x)+','+Math.round(tg.y)+','+tg.r.toFixed(1);if(frame.still===k)return;if(frame.stillAt&&now-frame.stillAt>700){frame.still=k;return}if(frame.stillAt&&now-frame.stillAt>450){E.blink=1;blinkT=-1;E.expr='open';exprEnd=0}else if(!frame.stillAt)frame.stillAt=now}else{frame.still=null;frame.stillAt=0}
+ /*FST: she is not on the screen: ten times a second is enough to see whether she may come back. The same under the Smile jar, which covers her (happyCovered)*/if(hidden||window.happyCovered&&!mode()){cancelAnimationFrame(raf);raf=0;clearTimeout(frame.zz);frame.zz=setTimeout(()=>{if(raf||document.hidden)return;last=performance.now();frame.nap=1;raf=requestAnimationFrame(frame)},90);return}
+ frame.nap=0;const s0=seatTarget(),m0=mode(),tb=homeOpen()&&!window.happyCovered?getTiles().map(t=>t.getBoundingClientRect()):null,tl=tiles;
+ {const it=s0.k==='bar';if(it!==frame.it){frame.it=it;D.classList.toggle('emb-tab',it&&!hide)}}
+ if(resting&&!sheetOn&&!breathing&&!pet&&!TW&&E.mode==='seat'){const tg=s0,k=Math.round(tg.x)+','+Math.round(tg.y)+','+tg.r.toFixed(1);if(frame.still===k)return;if(frame.stillAt&&now-frame.stillAt>700){frame.still=k;return}if(frame.stillAt&&now-frame.stillAt>450){E.blink=1;blinkT=-1;E.expr='open';exprEnd=0}else if(!frame.stillAt)frame.stillAt=now}else{frame.still=null;frame.stillAt=0}
  life(dt);
- if(E.mode==='seat'){const tg=seatTarget();
+ if(E.mode==='seat'){const tg=(!m0||m0===2)&&mode()===m0?s0:seatTarget();
   if(lastK===null)lastK=tg.k;
   if(tg.k!==lastK){lastK=tg.k;TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:RM?1:(tg.k==='pt'?820:tg.k==='br'||tg.k==='sh'?480:620)}}
   else if(!TW&&Math.abs(tg.x-E.x)>30)TW={x0:E.x,y0:E.y,r0:E.r,t0:now,d:RM?1:520};
@@ -10482,10 +10502,10 @@ function frame(now){raf=requestAnimationFrame(frame);{const q=now-last;if(q<200)
  const f=drawEmber(pet?dt*Math.min(1,petRate()):dt,P);drawBall(now,f);if(pet)petSky(now,dt,P,f);else if(on)drawSky(now,dt,P,f);else{drawSparks(dt,f);if(petTipOn&&f)petGhost(E.x,E.y,f.r,(now-petTipOn)/1000)}if(sheetOn)petArt(now);
  const hs=Math.max(52,E.r*E.s*2.6),ho=HIT.parentNode===GD,hx=E.x-hs/2-(ho?gx:0),hy=E.y-hs*.75-(ho?gy:0),hk=Math.round(hs)+','+Math.round(hx)+','+Math.round(hy);
  if(HIT.__k!==hk){HIT.__k=hk;HIT.style.width=hs+'px';HIT.style.height=hs*1.2+'px';put(HIT,hx,hy)}
- if(homeOpen()){for(const t of getTiles()){const b=t.getBoundingClientRect();if(b.bottom<-50||b.top>VH+50)continue;
+ if(tb&&homeOpen()){for(let i=0;i<tb.length;i++){const t=tl[i],b=tb[i];if(b.bottom<-50||b.top>VH+50)continue;
   const nx=Math.max(b.left,Math.min(E.x,b.right)),ny=Math.max(b.top,Math.min(E.y,b.bottom)),d=Math.hypot(E.x-nx,E.y-ny);
   const w=breathing||resting?0:Math.max(0,1-d/(lap()?260:190))*E.a*(night()?1:.75)*(1+E.flare*.6);
-  const wm=t.querySelector(':scope>.emb-wm');if(!wm)continue;const wv=w.toFixed(3);if(wm.__w!==wv){wm.__w=wv;wm.style.setProperty('--wm',wv)}if(w>0){const ek=Math.round(E.x-b.left)+','+Math.round(E.y-b.top);if(wm.__e!==ek){wm.__e=ek;wm.style.setProperty('--ex',(E.x-b.left)+'px');wm.style.setProperty('--ey',(E.y-b.top)+'px')}}}}}
+  const wm=t.__wm&&t.__wm.parentNode===t?t.__wm:t.__wm=t.querySelector(':scope>.emb-wm');if(!wm)continue;const wv=w.toFixed(3);if(wm.__w!==wv){wm.__w=wv;wm.style.setProperty('--wm',wv)}if(w>0){const ek=Math.round(E.x-b.left)+','+Math.round(E.y-b.top);if(wm.__e!==ek){wm.__e=ek;wm.style.setProperty('--ex',(E.x-b.left)+'px');wm.style.setProperty('--ey',(E.y-b.top)+'px')}}}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}});
 
 /* ---------- 1. hello: Ember rises and wakes up (once a visit) ---------- */
@@ -10496,8 +10516,8 @@ function rise(){const tg=seatTarget();E.mode='rise';E.x=tg.x;E.y=tg.y+60;E.r=tg.
 /* ---------- sound: soft fire crackle while you hold Ember ---------- */
 let ac,master;/*BUG4*//* acOld: not heard since you left. When the phone can't wake this sound any more, your next touch makes a new one */const LV=window.happyLeave;let acOld=false,acN=0;
 function audio(){if(ac&&!acOld)return;if(ac){try{ac.close().catch(()=>{})}catch(_){}pout=null}acOld=false;const me=++acN;ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
- const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
- const bed=ac.createBufferSource();bed.buffer=b;bed.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=480;bed.connect(lp);lp.connect(master);bed.start();
+ /*FST: working out two seconds of rumble held up the tap, so it swells in when she has arrived*/setTimeout(()=>{if(me!==acN)return;const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
+ const bed=ac.createBufferSource();bed.buffer=b;bed.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=480;const up=ac.createGain();up.gain.value=0;up.gain.setTargetAtTime(1,ac.currentTime,.35);bed.connect(lp);lp.connect(up);up.connect(master);bed.start()},1000);
  const pb=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),pd=pb.getChannelData(0);for(let i=0;i<pd.length;i++)pd[i]=(Math.random()*2-1)*Math.exp(-i/(pd.length*.12));
  const crk=()=>{if(me!==acN)return;/*BUG4*/if(master.gain.value>.01){const s=ac.createBufferSource();s.buffer=pb;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800+Math.random()*2600;bp.Q.value=1.2;
   const gg=ac.createGain();gg.gain.value=(.15+Math.random()*.5)*(pet?1-.7*pet.shown:1);s.connect(bp);bp.connect(gg);gg.connect(master);s.start()}setTimeout(crk,(40+Math.random()*Math.random()*700)*(pet?1+9*pet.shown:1))};crk()}
@@ -10953,7 +10973,7 @@ function helloKey(){const d=plyDays(),t=ymd(),n=Object.values(PD.n).reduce((a,b)
  if(r<.88){if(m===12&&dd>=18&&dd<=26)return'hello.xmas';if(m===12&&dd>28||m===1&&dd<4)return'hello.newyear';if(w===1)return'hello.monday';if(w===5)return'hello.friday';if(!w||w===6)return'hello.weekend';return'hello.'+(m===12||m<3?'winter':m<6?'spring':m<9?'summer':'autumn')}return'hello.any'}
 /* her purr, and the small sounds of fire on sugar and paper */
 let PS=null;function plySnd(purr,siz,roar=0){if(!pout||!ac||ac.state!=='running'||!petOn)return;const t=ac.currentTime;
- if(!PS||PS.out!==pout){const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const mk=(ty,f,q)=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;const l=ac.createBiquadFilter();l.type=ty;l.frequency.value=f;l.Q.value=q;const k=ac.createGain();k.gain.value=0;s.connect(l).connect(k);s.start();return k};
+ if((!PS||PS.out!==pout)&&!purr&&!siz&&!roar&&!(pet&&pet.t>3))return;/*FST*/if(!PS||PS.out!==pout){const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const mk=(ty,f,q)=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;const l=ac.createBiquadFilter();l.type=ty;l.frequency.value=f;l.Q.value=q;const k=ac.createGain();k.gain.value=0;s.connect(l).connect(k);s.start();return k};
   const a=mk('lowpass',190,1),am=ac.createGain();am.gain.value=.5;const o=ac.createOscillator();o.frequency.value=24;const og=ac.createGain();og.gain.value=.5;o.connect(og).connect(am.gain);o.start();a.connect(am).connect(pout);const z=mk('bandpass',5200,.7);z.connect(pout);const r=mk('lowpass',340,.8);r.connect(pout);PS={out:pout,a,z,r}}
  PS.a.gain.setTargetAtTime(purr*.55*(.75+.25*Math.sin(performance.now()/620)),t,.12);PS.z.gain.setTargetAtTime(siz*.05*(.5+Math.random()*.9),t,.04);PS.r.gain.setTargetAtTime(roar*.22*(.7+Math.random()*.6),t,.07)}
 /* small scripts for her body: a list of [seconds, pose(u 0..1), at the end, at the start]. A pose is where the middle of her body is on the screen */
@@ -10987,7 +11007,7 @@ function fetchBall(){const p=pet,B=p.ball,lv=lvl('ball'),sd=B.x>E.x?1:-1,at={x:B
 function rally(){const B=pet.ball;B.ral=(B.ral||0)+1;const n=B.ral;if(n===3)tell('ball.head',1200);else if(n===5)tell('ball.five',1700);else if(n>5&&n%5===0)say(n+'!',1200)}
 function rallyEnd(){const B=pet.ball,n=B.ral||0;B.ral=0;if(n>4&&n>(PD.hi||0)){PD.hi=n;plySave();setTimeout(()=>{if(pet&&!pet.end&&pet.play)say((n)+' seguidas! O nosso recorde!',3000)},300);return true}return false}
 function ballTick(dt){const p=pet,B=p.ball,R=E.r;if(!B.r)B.r=R*.38;B.sq=near(B.sq||0,0,9,dt);
- if(B.s==='dock'){B.r=slot('ball').r*.82;return}if(B.s==='home'){B.fn();return}if(B.s==='wait')return;const Rb=near(B.r,R*/*CAB*/(cabOn()?.52:.40),9,dt);B.r=Rb;B.on=1;
+ if(B.s==='dock'){/*FST: measured when the room gets a new size, not 60 times a second*/if(p.t<2||B.g0!==p.G){B.r=slot('ball').r*.82;B.g0=p.t<2?0:p.G}return}if(B.s==='home'){B.fn();return}if(B.s==='wait')return;const Rb=near(B.r,R*/*CAB*/(cabOn()?.52:.40),9,dt);B.r=Rb;B.on=1;
  if(B.s==='held'){const ox=B.x;B.x=near(B.x,PP.x,26,dt);B.y=near(B.y,PP.y-Rb*.5,26,dt);B.rot+=(B.x-ox)/Rb*.6;return}
  const g=R*30,fl=floorY()-Rb+R*.38;B.age+=dt;B.vy+=g*dt;B.x+=B.vx*dt;B.y+=B.vy*dt;B.rot+=B.vx/Rb*dt;
  if(B.x<Rb||B.x>VW-Rb){B.x=clamp(B.x,Rb,VW-Rb);B.vx*=-.72;thud(.12)}
@@ -11012,7 +11032,7 @@ function bumpBall(x){const B=pet.ball,R=E.r;ballTo('air');B.age=1;B.by=0;B.vy=-M
    Stages as in popsci.com/diy/how-to-make-smores. Nothing here is a mistake: she likes every one of them. ---------- */
 const MNU=36,MNV=12,MPX=220,MTH=.62,MS=()=>E.r*2.5,MF=SD.tilt>0?1:2;let MA=null,MC=null,MSK=new Image();
 const malNew=()=>({s:'dock',x:0,y:0,k:0,t:0,T:new Float32Array(MNU*MNV),B:new Float32Array(MNU*MNV),roll:0,rv:0,a:0,vx:0,wb:0,wv:0,core:0,fire:0,ft:0,sag:0,cut:0,av:0,mn:0,mx:0,sd:0,h:0,sh:[],said:{},dirty:1});
-function malLoad(){if(MA)return;MA=[];MSK.src=PIMG('stick');for(let i=0;i<4;i++){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=MPX;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,MPX,MPX);MA[i]=x.getImageData(0,0,MPX,MPX).data;if(MA.filter(Boolean).length===4)malMap()};im.src=PIMG('mal'+i)}}
+function malLoad(){if(MA)return;MA=[];MSK.src=PIMG('stick');for(let i=0;i<4;i++){const im=new Image();im.onload=()=>{/*FST: one by one, when the room stands*/const go=()=>setTimeout(()=>{const c=document.createElement('canvas');c.width=c.height=MPX;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,MPX,MPX);MA[i]=x.getImageData(0,0,MPX,MPX).data;if(MA.filter(Boolean).length===4)setTimeout(malMap,60)},700+i*60);im.decode?im.decode().then(go,go):go()};im.src=PIMG('mal'+i)}}
 function malMap(){MC=document.createElement('canvas');MC.width=MC.height=MPX;const c=Math.cos(-MTH),s=Math.sin(-MTH),px=[];for(let j=0;j<MPX;j++)for(let i=0;i<MPX;i++){const k=(j*MPX+i)*4;if(MA[0][k+3]<4)continue;const X=(i/MPX-.5)*2.6/.6,Z=-(j/MPX-.5)*2.6/.6,v=clamp(X*s+Z*c,-1,1),l=clamp((X*c-Z*s)/Math.sqrt(Math.max(.2,1-Math.pow(Math.abs(v),7)*.6)),-1,1);px.push(k,Math.asin(l)/TAU*MNU,(v+1)/2*(MNV-1),0)}
  MC.px=new Float32Array(px);MC.n=px.length/4;MC.D=new ImageData(MPX,MPX);const N=MC.N=new Float32Array(MC.n);for(let q=0;q<MC.n;q++){const k=MC.px[q*4]/4,i=k%MPX,j=k/MPX|0;let v=0;for(const[a,b,f,w]of[[.11,.07,1,1],[-.09,.16,2,.8],[.24,.19,4,.55],[-.31,.27,1,.45]])v+=Math.sin(i*a+j*b+f)*w;N[q]=v*.10+rnd(-.05,.05)}}
 /* its colour, worked out for every spot of the skin */
@@ -11474,7 +11494,7 @@ const cabM=/*@map*/{"p":{"size":[780,1688],"ember":[0.6182,0.7274,0.1005],"windo
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
-function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/cabin.js?v=e260a93e';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/cabin.js?v=df3ff6d3';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
 function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('Está quase. Um momento.')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&!p.sub&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('Agora não há ligação. Tenta daqui a pouco.')})}
 /* lines: lines.js wins, these only stand in when a key is missing there */
 if(typeof CABL==='object')Object.assign(LN,CABL);
@@ -12371,7 +12391,7 @@ const grid=document.getElementById('ldGrid');if(!grid)return;
 dress(grid);new MutationObserver(()=>dress(grid)).observe(grid,{childList:true});
 /* calm: one tile plays at a time, in turn, so the grid never moves all at once */
 let k=0,tm=0;function step(){const ts=[...grid.querySelectorAll('.ld-t.pv')];if(!ts.length)return;ts.forEach(t=>t.classList.remove('pv-play'));ts[k%ts.length].classList.add('pv-play');k++}
-function run(on){grid.classList.toggle('pv-on',on);clearInterval(tm);if(on){step();tm=setInterval(step,3600)}}
+/*FST: they rest while something covers all of Home*/let want=false,cov=false;function run(on){want=on;on=on&&!cov;grid.classList.toggle('pv-on',on);clearInterval(tm);if(on){step();tm=setInterval(step,3600)}}window.happyTiles=v=>{if(cov!==v){cov=v;run(want)}};
 const io=new IntersectionObserver(es=>es.forEach(e=>run(e.isIntersecting)));io.observe(grid);
 document.addEventListener('visibilitychange',()=>run(!document.hidden&&!!grid.offsetParent));
 })();
@@ -12667,7 +12687,7 @@ function press(p){if(p.on||p.dead)return;p.on=true;p.t=performance.now();const r
  if(!RM.matches)p.a=p.el.animate([{scale:1},{scale:p.s}],{duration:90,easing:OUT,fill:'forwards'});
  const g=document.createElement('i');g.className='fel-glow';g.setAttribute('aria-hidden','true');
  g.style.cssText=`left:${r.left+scrollX}px;top:${r.top+scrollY}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(p.el).borderRadius};--gx:${p.x-r.left}px;--gy:${p.y-r.top}px;--gr:${Math.max(56,Math.min(150,r.width*.6))}px`;
- if(!p.el.closest('dialog')){document.body.appendChild(g);p.g=g;p.ga=g.animate([{opacity:0,scale:1},{opacity:1,scale:RM.matches?1:p.s}],{duration:90,easing:OUT,fill:'forwards'});/*MOT*/const go=()=>{if(!g.isConnected)return;const q=p.el.isConnected&&p.el.checkVisibility({visibilityProperty:true,opacityProperty:true})?p.el.getBoundingClientRect():null;if(!q||Math.hypot(q.left+q.width/2-r.left-r.width/2,q.top+q.height/2-r.top-r.height/2)>14){g.animate([{opacity:getComputedStyle(g).opacity},{opacity:0}],{duration:70,fill:'forwards'}).onfinish=()=>g.remove();return}requestAnimationFrame(go)};requestAnimationFrame(go)}}
+ if(!p.el.closest('dialog')){document.body.appendChild(g);p.g=g;p.ga=g.animate([{opacity:0,scale:1},{opacity:1,scale:RM.matches?1:p.s}],{duration:90,easing:OUT,fill:'forwards'});/*MOT*/let gn=0;const go=()=>{if(!g.isConnected)return;if(++gn>3&&gn%3){requestAnimationFrame(go);return}/*FST: measured every third frame, a long drag made the page be measured sixty times a second*/const q=p.el.isConnected&&p.el.checkVisibility({visibilityProperty:true,opacityProperty:true})?p.el.getBoundingClientRect():null;if(!q||Math.hypot(q.left+q.width/2-r.left-r.width/2,q.top+q.height/2-r.top-r.height/2)>14){g.animate([{opacity:getComputedStyle(g).opacity},{opacity:0}],{duration:70,fill:'forwards'}).onfinish=()=>g.remove();return}requestAnimationFrame(go)};requestAnimationFrame(go)}}
 function release(p,cancel){if(!p||p.done)return;p.done=true;clearTimeout(p.w);if(cancel&&!p.on){p.dead=true;return}
  press(p);const left=cancel?0:Math.max(0,95-(performance.now()-p.t));                    /* a quick tap still shows a full press */
  setTimeout(()=>{if(p.a){const s=p.s;p.a.cancel();p.el.isConnected&&p.el.animate([{scale:s},{scale:1}],{duration:cancel?160:340,easing:cancel?OUT:SPR})}
@@ -12772,7 +12792,7 @@ function change(run,opt){
 function requestSync(){const s=window.happySpacesSync;if(s)try{s()}catch(e){}}
 addEventListener('click',e=>{
  if(replay||!e.isTrusted||!document.startViewTransition||RM.matches&&/*MOT*/!window.happyMove)return;
- const q=s=>e.target.closest?e.target.closest(s):null,t=q(TILE),st=t?null:q(STEP)||/*MOT*/low()&&q('#movies .tm')||q(SOFT),el=t||st||q(NAV);if(!el||el.disabled)return;/*MOT*/if(st&&st.matches(SOFT)&&window.happyMove)return;
+ const q=s=>e.target.closest?e.target.closest(s):null,t=q(TILE),st=t?null:q(STEP)||/*MOT*//*FST*/(x=>x&&low()&&x)(q('#movies .tm'))||q(SOFT),el=t||st||q(NAV);if(!el||el.disabled)return;/*MOT*/if(st&&st.matches(SOFT)&&window.happyMove)return;
  if(!t&&!st){if(el.id==='t-home'||el.classList.contains('logo')){if(R.classList.contains('ld-open'))return}
   else if(!R.classList.contains('ld-open')&&(el.getAttribute('aria-selected')==='true'||el.getAttribute('aria-current')==='true')&&/*MOT*/!(window.happyMove&&el.closest('.tabs')&&$(dest(el))&&dest(el)!==now()))return;
   if(R.classList.contains('phn-bar-min')&&el.closest('.tabs'))return;
@@ -13223,7 +13243,7 @@ html.wld-clear.wld-tt header.top .tabs button:is([aria-selected=true],.on,[aria-
 html.ld-open.wld-clear.wld-tt header.top .tabs #t-home{color:var(--ct,#fff)!important}
 html.wld-clear.wld-tt header.top .tabs button{opacity:.86!important;text-shadow:0 1px 10px rgba(0,0,0,.28)}
 html.wld-clear header.top .logo{text-shadow:0 1px 12px rgba(0,0,0,.22)}
-html.wld-clear.wld-lt{--ct:#13243A}html.wld-clear.wld-lt header.top :is(.logo,.tabs button,.fl-btn){text-shadow:none}
+html.wld-clear.wld-lt :is(header.top,#spRow){/*FST*/--ct:#13243A}html.wld-clear.wld-lt header.top :is(.logo,.tabs button,.fl-btn){text-shadow:none}
 /* section switch: one piece of glass over the picture */
 html.wld-clear #spRow.sp-row{background:rgba(255,255,255,.2)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 10px 30px -14px rgba(0,0,0,.4)!important;border-color:transparent!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
 html.wld-clear #spRow.sp-row button:not([aria-selected=true]):not(.on):not([aria-current=true]):not([aria-pressed=true]){color:#fff!important}
@@ -13425,14 +13445,14 @@ function size(){sky.style.setProperty('--pg',getComputedStyle(ld).backgroundColo
  const top=w?.34:.225,over=w?(innerWidth>1000?96:78):82;/* short on purpose: the answers must be readable on the first screen */lake.style.height=Math.max(120,Math.round(ph*(1-top)-over+8))+'px';
  sky.style.top=-ld.clientTop+'px';const a=sky.getBoundingClientRect().top,b=fl.getBoundingClientRect().bottom;
  const H=Math.round(b-a+34);sky.style.setProperty('--wh',H+'px');sky.style.setProperty('--wb',(34+fl.offsetHeight-over)+'px')}
-paint();size();
+paint();/*FST*/window.happyOpening?happyOpening.built(size):size();
 /* clear menu over a picture */
 {const R=document.documentElement;const clear=()=>{const home=R.classList.contains('ld-open'),fx=getComputedStyle(ld).position==='fixed',y=home?(fx?ld.scrollTop:scrollY):scrollY;let on=y<20,dark=0;
  if(home)dark=ld.dataset.tod==='day';else{const h=[...document.querySelectorAll('.wld-hh'+(R.classList.contains('phn-doc')?',.h3-shelf':''))]/*HB3*/.find(e=>e.offsetHeight&&e.getBoundingClientRect().bottom>150);on=on&&!!h;dark=h&&h.dataset.w==='onestep'}
  R.classList.toggle('wld-clear',!!on);{const t=document.querySelector('header.top .tabs');R.classList.toggle('wld-tt',!!t&&t.getBoundingClientRect().top<150)}/* iPad keeps its tabs at the bottom: those stay solid */R.classList.toggle('wld-lt',!!(on&&dark))};
  let k=0;const ask=()=>{if(!k)k=requestAnimationFrame(()=>{k=0;clear()})};addEventListener('scroll',ask,{passive:true,capture:true});addEventListener('resize',ask);new MutationObserver(ask).observe(R,{attributes:true,attributeFilter:['class']});window.wldClear=ask;ask();setTimeout(ask,900)}
 const ro=new ResizeObserver(()=>{paint();size()});ro.observe(ld);inn&&[...inn.children].forEach(c=>c.id!=='wldLake'&&['ftuEnv','tntCard','ldQ','flHero'].includes(c.id)&&ro.observe(c));
-new MutationObserver(()=>{['ftuEnv','ftuOwn','tntCard'].forEach(i=>{const e=$(i);if(e&&!e.dataset.wro){e.dataset.wro=1;ro.observe(e)}});size()}).observe(inn,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{['ftuEnv','ftuOwn','tntCard'].forEach(i=>{const e=$(i);if(e&&!e.dataset.wro){e.dataset.wro=1;ro.observe(e)}});/*FST*/if(!(window.happyOpening&&happyOpening.busy))size()}).observe(inn,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint();size()}});setInterval(paint,60000);
 /* Ember stands on the lit stone (the Ember script asks for the seat) */
 window.happyStone=()=>{const r=sky.firstChild.getBoundingClientRect();if(!r.width)return null;const s=wide()?STONE.w:STONE.p;
@@ -13463,7 +13483,7 @@ Object.entries(P).forEach(([id,[c,pg,ti,last,host,x]])=>{const s=$(id);if(!s)ret
  const fit=()=>{if(!h.offsetHeight)return;const w=innerWidth>=900;if(w&&host){e.style.display='none';return}e.style.display='';s.querySelectorAll(ti).forEach(t=>t.classList.contains('wld-ti')||t.classList.add('wld-ti'));
   const l=id==='onestep'?(w?$('detFin')||s.querySelector('.holdw'):$('osWhen').offsetHeight?$('osWhen'):$('osRung')):s.querySelector(last);if(!l||!l.offsetHeight){e.style.display='none';return}const W=h.clientWidth,md=!w&&W>=600,top=0,ph=w?Math.round(W*.38):md?Math.round(W*.5):Math.round(W*1.2);
   e.style.top='0';const off=Math.round(e.getBoundingClientRect().top+scrollY);e.style.top=off>0&&off<190?-off+'px':'0';
-  const lb=l.getBoundingClientRect().bottom-e.getBoundingClientRect().top;const H=Math.round(w?lb+({simple:0,habits:130}[id]??66):lb+(id==='simple'?0:44));const q=e.style;
+  let lb=l.getBoundingClientRect().bottom-e.getBoundingClientRect().top;/*FST: the title may still be rising into its place: then count where it will stand*/{const y=q=>{let t=0;for(;q;q=q.offsetParent)t+=q.offsetTop;return t},s=y(l)+l.offsetHeight-y(e);if(Math.abs(s-lb)>1.5){lb=s;clearTimeout(fit.t);fit.t=setTimeout(fit,900)}}const H=Math.round(w?lb+({simple:0,habits:130}[id]??66):lb+(id==='simple'?0:44));const q=e.style;
   if(e.dataset.h!==H+'|'+W){e.dataset.h=H+'|'+W;q.setProperty('--hh',H+'px');q.setProperty('--ht',top+'px');q.setProperty('--hp',(w||md?Math.max(ph,H-top):ph)+'px');q.setProperty('--hx',w?x+'%':md?'84%':'50%');q.setProperty('--hi',`url(${D}${id}${w||md?'-w':'-p'}.webp)`)}};
  const tint=()=>{const c=getComputedStyle(h).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)')e.style.setProperty('--pg',c)};
  const r=new ResizeObserver(()=>{fit();tint()});r.observe(s);{const o=new MutationObserver(()=>{[0,150,350,700,1100].forEach(t=>setTimeout(()=>{tint();fit();wldClear()},t))});o.observe(s,{attributes:true,attributeFilter:['class']});id==='onestep'&&[document.body,document.documentElement].forEach(x=>o.observe(x,{attributes:true,attributeFilter:['class']}))}const l=s.querySelector(last);l&&r.observe(l);done.push(fit)});
@@ -13504,15 +13524,22 @@ let tk=0;const sweep=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;lift()
 <!-- SMO START: smoothness pass (22 Dec 2026). Looping animations rest while nobody can see them; nothing visible changes. -->
 <style>
 #rdR:not(.rd-on) .rd-lamp::after,#rdR:not(.rd-bed) .rd-lamp::after,html.ld-open header .fl-btn i{animation-play-state:paused}
-.smo-p{animation-play-state:paused!important}
+.smo-p,.smo-q::before,.smo-q::after{animation-play-state:paused!important}
 </style>
 <script>/* SMO: the Feed sits under Home. Its endless loops (bob, ring, wheel, slow zoom) rest while Home covers it and go on when Home closes.
    A class does it, so the page's own pause rules keep working. */
 (function(){const R=document.documentElement,news=document.getElementById('news');if(!news||!news.getAnimations)return;const held=new Set();
 const sync=()=>{if(R.classList.contains('ld-open')){for(const a of news.getAnimations({subtree:true})){const t=a.effect&&a.effect.target;
-  if(t&&t.nodeType===1&&!a.effect.pseudoElement&&a.playState==='running'&&a.effect.getTiming().iterations===Infinity&&!held.has(t)){t.classList.add('smo-p');held.add(t)}}}
- else if(held.size){held.forEach(t=>t.classList.remove('smo-p'));held.clear()}};
+  /*FST: ::before and ::after too (the small wheel of the Feed kept Home awake 60 times a second)*/const c=a.effect.pseudoElement?/^::(before|after)$/.test(a.effect.pseudoElement)?'smo-q':'':'smo-p';if(c&&t&&t.nodeType===1&&a.playState==='running'&&a.effect.getTiming().iterations===Infinity&&!t.classList.contains(c)){t.classList.add(c);held.add(t)}}}
+ else if(held.size){held.forEach(t=>t.classList.remove('smo-p','smo-q'));held.clear()}};
 new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']});[800,1600,3200,6000].forEach(t=>setTimeout(sync,t))})();
+/*FST: the same for every page under something that covers all of it: the cabin and the help screen (.emb-pet), Find, the Smile jar, an open book, the reader, First Light. They stop a second after it stands and go on the moment it starts to leave */
+(function(){const R=document.documentElement,pages=[...document.querySelectorAll('#ld,[role=tabpanel],header.top')];if(!pages[0]||!pages[0].getAnimations)return;
+const full=()=>R.matches('.rd-on,.bk-on,.jar-open,.fl-open')||!!document.querySelector('.emb-pet.on,#fndSh.on');let on=false,t=0;const p1=new Set(),p2=new Set();
+const stop=()=>{if(!full()||document.hidden)return;on=window.happyCovered=true;window.happyTiles&&happyTiles(true);for(const p of pages)if(!p.hidden)for(const a of p.getAnimations({subtree:true})){const e=a.effect,n=e&&e.target;if(!n||a.playState!=='running'||e.getTiming().iterations!==Infinity||n.classList.contains('smo-p'))continue;if(e.pseudoElement){if(/^::(before|after)$/.test(e.pseudoElement)&&!p2.has(n)){n.classList.add('smo-q');p2.add(n)}}else{n.classList.add('smo-p');p1.add(n)}}},
+ wake=()=>{on=window.happyCovered=false;p1.forEach(n=>n.classList.remove('smo-p'));p2.forEach(n=>n.classList.remove('smo-q'));p1.clear();p2.clear();window.happyTiles&&happyTiles(false)},
+ ask=()=>{clearTimeout(t);if(full()){if(!on)t=setTimeout(stop,1000)}else if(on)wake()};
+const mo=new MutationObserver(ask),see=n=>{if(n.nodeType===1&&(n.id==='fndSh'||n.classList.contains('emb-pet')))mo.observe(n,{attributes:true,attributeFilter:['class']})};mo.observe(R,{attributes:true,attributeFilter:['class']});[...document.body.children].forEach(see);new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(see))).observe(document.body,{childList:true})})();
 </script>
 <!-- SMO END -->
 <!-- RVP START: leftover screens in the premium look (22 Dec 2026). Source: happy-web/extras/revamp/rvp.html -->
@@ -14613,8 +14640,8 @@ let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})};
 new MutationObserver(req).observe(R,{attributes:true,attributeFilter:['class','style']});
 document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>setTimeout(req,60)));
 mq.addEventListener('change',req);
-setInterval(()=>{if(!document.hidden)tick()},500);
-tick();
+setInterval(()=>{if(!document.hidden&&!(window.happyOpening&&happyOpening.busy))tick()},500);
+/*FST*/window.happyOpening?happyOpening.built(tick):tick();
 // sound sheet: swipe down to close (closes via the sheet owner's Escape handler)
 const sh=$('sndSheet');
 if(sh){let y0=null,dy=0;
@@ -14723,7 +14750,7 @@ function lay(a){const g=geom(a);if(!g)return false;const r=R[a.id];
 /* ---------- the 3D pictures, frame by frame ---------- */
 function player(a){const q=R[a.id].seq;if(!q)return;const m=SEQ[q.src],p=document.createElement('div');p.className='wk-p';const c=document.createElement('canvas');c.width=m.w;c.height=m.h;const box=e=>{e.className='wk-seq';e.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;return e};
  const still=box(new Image());still.alt='';still.src=M+q.src+'-0.webp';box(c);p.append(still,c);
- a.pl=p;const im=new Image();im.src=M+q.src+'.webp';let bm=im;/* unpacked while it sleeps, so the tap starts without a hitch */const rd=im.decode().then(()=>window.createImageBitmap?createImageBitmap(im).then(b=>{bm=b},()=>{}):0).then(()=>1,()=>0),cx=c.getContext('2d');let last=-1;a.free=()=>{bm!==im&&bm.close&&bm.close()};
+ a.pl=p;const im=new Image();im.src=M+q.src+'.webp';let bm=im;/* unpacked while it sleeps, so the tap starts without a hitch */const rd=im.decode().then(()=>window.createImageBitmap?createImageBitmap(im).then(b=>{bm=b;im.removeAttribute('src')/*FST: one copy of a very large picture is enough*/},()=>{}):0).then(()=>1,()=>0),cx=c.getContext('2d');let last=-1;a.free=()=>{bm!==im&&bm.close&&bm.close()};
  const show=f=>{if(f===last)return;last=f;cx.drawImage(bm,f%m.c*m.w,Math.floor(f/m.c)*m.h,m.w,m.h,0,0,m.w,m.h)};
  a.play=()=>new Promise(ok=>{Promise.race([rd,new Promise(r=>setTimeout(()=>r(0),1500))]).then(y=>{if(!y||RM){still.style.opacity=0;setTimeout(ok,RM?250:500);return}
   let t0=0;const tick=t=>{if(!t0)t0=t;const u=Math.min(1,(t-t0)/m.ms);show(Math.min(m.n-1,Math.floor(u*m.n)));if(still.isConnected&&last>=0)still.remove();if(u<1&&a===A)requestAnimationFrame(tick);else{c.style.opacity=0;ok()}};requestAnimationFrame(tick)})})}
