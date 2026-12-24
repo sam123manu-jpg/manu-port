@@ -3196,7 +3196,7 @@ let active=-1,tick=false,lastY=0,vel=0;
 const target=PAL.sun.map(hex),curPal=PAL.sun.map(hex);
 function setActive(i){
  if(!Number.isFinite(i)||i===active||i<0||i>=secs.length)return;
- /*AND*/if(document.documentElement.classList.contains('phn-and')){const n=performance.now();if(secs[active]&&n-setActive.t>900)secs[active].classList.add('seen');setActive.t=n}
+ /*AND*//*BCK*/if(/\bphn-(and|doc)\b/.test(document.documentElement.className)){const n=performance.now();if(secs[active]&&n-setActive.t>900)secs[active].classList.add('seen');setActive.t=n}
  secs[active]?.classList.remove('on');active=i;const s=secs[i];s.classList.add('on');/*WAY*/if(!i){const n=s.querySelector('.fresh'),t=newLine();if(n&&n.textContent!==t)n.textContent=t}
  const P=PAL[ORDER[i].pal];P.forEach((h,k)=>{target[k]=hex(h);document.documentElement.style.setProperty('--'+'abc'[k],h)});
  const rest=secs.length-1-i,secsLeft=ORDER.slice(i+1).reduce((a,f)=>a+(f.k==='clip'?20:f.k==='story'?10:7),0);
@@ -3220,6 +3220,7 @@ function onScroll(){
  secs.forEach(s=>{const p=(s.offsetTop-y)/h;if(Math.abs(p)<1.6){s.style.setProperty('--p',p.toFixed(3));s.style.setProperty('--ap',Math.min(1,Math.abs(p)).toFixed(3))}});
 }
 feed.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+/*BCK*/new MutationObserver(()=>{if(feed.hidden&&/\bphn-doc\b/.test(document.documentElement.className))secs[active]?.classList.add('seen')}).observe(feed,{attributes:true,attributeFilter:['hidden']});
 const go=i=>{i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:reduce?'auto':'smooth'})};
 $('upBtn').addEventListener('click',()=>go(active-1));
 $('downBtn').addEventListener('click',()=>go(active+1));
@@ -5877,6 +5878,7 @@ html.phn-doc body .fl-btn.m::after{content:'Breathe';font:700 14px/1 var(--ft),s
 html.phn-doc .hnv-vibe{padding:0 10px!important;width:44px;justify-content:center}
 html.phn-doc .hnv-vibe .t{display:none!important}
 html.phn-doc .snd-mp{left:113px!important}
+/*BCK*/html.phn-doc .snd-mp.mini .snd-auto{max-width:40px;opacity:1}
 html.phn-doc .sclk{position:fixed!important;left:120px!important;right:auto!important;top:calc(var(--mb-st,0px) + 5px)!important}
 html.phn-doc.phn-feed .sclk{left:166px!important}
 html.phn-doc .sclk,html.phn-doc .sclk .sl{font-size:12.5px!important}
