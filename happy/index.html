@@ -1672,8 +1672,11 @@ html.sp-row-on #movies,html.sp-row-on #read{padding-top:132px}
  .bk-ai{grid-template-columns:1fr}
  .bk-ai p{max-width:none}
  .bk-open{grid-template-columns:1fr;align-items:start;align-content:start;gap:22px;padding:64px 20px calc(40px + env(safe-area-inset-bottom))}
- .bk-stage{min-height:0;padding-top:8px}
- .bk-3d{--cw:150px;--ch:225px;--d:30px}
+ /*FLN*/.bk-open{grid-template-rows:auto auto;gap:20px;padding-top:calc(clamp(22px,(100svh - 620px)/2,64px) + env(safe-area-inset-top))}
+ .bk-stage{min-height:calc(var(--ch) + 8px);--ch:clamp(108px,var(--room,calc(100svh - 432px)),225px);padding-top:8px}
+ .bk-3d{--ch:inherit;--cw:calc(var(--ch)/1.5);--d:30px}
+ /* the words on the cover grow and shrink with the book, like a picture */
+ .bk-3d .bk-tc{padding:calc(var(--ch)*.071) calc(var(--ch)*.0533) calc(var(--ch)*.0533) calc(var(--ch)*.071);gap:calc(var(--ch)*.044)}.bk-3d .bk-tc .k{font-size:calc(var(--ch)*.04)}.bk-3d .bk-tc .n{font-size:calc(var(--ch)*.0889)}.bk-3d .bk-tc .a{font-size:calc(var(--ch)*.0533);padding-top:calc(var(--ch)*.0356)}
  .bk-info h3{font-size:34px}
  .bk-tc{padding:16px 12px 12px 16px}.bk-tc .n{font-size:20px}.bk-tc .k{font-size:9px}.bk-tc .a{font-size:12px;padding-top:8px}
  .bk-info{gap:13px}
@@ -7658,6 +7661,8 @@ document.addEventListener('click',e=>{const c=e.target.closest('#fruBox [data-ci
 .fru-wel .fru-err{color:#FFB4A8}
 .fru-wel>.kep-x{position:absolute;z-index:3;right:16px;top:calc(16px + env(safe-area-inset-top));background:rgba(0,0,0,.32);color:#fff}
 @media (max-height:700px){.fru-wel .fru-pic{height:46svh;min-height:260px}.fru-wel .fru-n1{top:16%}.fru-wel .fru-n2{top:20%}}
+/*FLN*/@media (max-width:899px){.fru-wel .fru-pic{flex:999 0 auto;height:200px;min-height:0;max-height:max(54svh,440px);container-type:size}.fru-wel .fru-txt{flex:1 0 auto}.fru-wel .fru-n1{top:15%;width:min(44vw,178px,calc(53cqh - 56px))}.fru-wel .fru-n2{top:19%;width:min(50vw,200px,calc(60cqh - 63px))}}
+@container (max-height:330px){.fru-wel .fru-n1{top:52px;width:min(44vw,calc(66cqh - 61px))}.fru-wel .fru-n2{top:50px;width:min(50vw,calc(74cqh - 69px))}.fru-wel .fru-n figcaption{display:none}}
 @media (min-width:900px){
  .fru-sh.fru-wel{display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
  .fru-wel .fru-pic{height:100vh;height:100dvh;min-height:0}
@@ -8483,7 +8488,7 @@ function fill(b){
  $('bkMeta').innerHTML=`<span>${len(b.m)}</span><span>${esc(b.kd)}</span><span>${b.y}</span>${b.l&&b.l!=='en'?`<span lang="${b.l}">${LL[b.l][1]}</span>`:b.r?'<span>Read here</span>':''}`;
  $('bkT').textContent=b.t;$('bkT').lang=b.l||'en';$('bkBy').innerHTML=(b.en&&b.en!==b.t&&b.l!==ME?`<span class="bk-en">${esc(b.en)}</span>`:'')+'by '+esc(b.a);/*BKL*/$('bkHook').textContent=b.hook;$('bkPr').textContent=b.pr;
  info.style.setProperty('--c2',b.c==='#EDE5D6'||b.c==='#F0E6D2'?'#FFB703':b.c);
- goLab(b);
+ goLab(b);/*FLN*/fit();
  info.classList.remove('rise');void info.offsetWidth;if(!reduce)info.classList.add('rise');
 }
 function goLab(b){const go=$('bkGo');
@@ -8493,6 +8498,8 @@ function goLab(b){const go=$('bkGo');
  const tip=$('bkTip');tip.hidden=!!b.r;tip.textContent=b.r?'':LEND[b.k]?'Press \u201cLog In and Borrow\u201d there. The account is free, and you never have to pay or donate.':'With a library card it is free. If your library does not have it, ask them to get it.';
  const fr=$('bkFree'),f=FREE[b.k];fr.hidden=!f;if(f){fr.href=f[0];fr.querySelector('span').textContent=f[1]?`Get it free in ${f[1]}`:'Get the free ebook'}/*BKL*/
 }
+/*FLN*/function fit(){if(ov.hidden||innerWidth>760)return;const y=e=>{let t=0;while(e&&e!==ov){t+=e.offsetTop;e=e.offsetParent}return t},g=$('bkGo'),n=ov.clientHeight-parseFloat(getComputedStyle(ov).paddingTop)-48-(y(g)+g.offsetHeight-y(info));ov.style.setProperty('--room',Math.round(n)+'px')}
+addEventListener('orientationchange',()=>setTimeout(fit,300));
 const END='rotateY(14deg) rotateX(2deg)';
 function fromSpine(el){
  const s=el.getBoundingClientRect(),t=bk.getBoundingClientRect();
@@ -8501,7 +8508,7 @@ function fromSpine(el){
 }
 function spineOf(b){return shelf.querySelector(`.bk-sp[data-k="${b.k}"]`)}
 function open(b,el){
- fill(b);[info,ov].forEach(x=>x.getAnimations&&x.getAnimations().forEach(q=>q.cancel()));/*BKL: opened again while still closing, the text stayed invisible*/ov.hidden=false;ov.classList.remove('shut');R.classList.add('bk-on');
+ fill(b);[info,ov].forEach(x=>x.getAnimations&&x.getAnimations().forEach(q=>q.cancel()));/*BKL: opened again while still closing, the text stayed invisible*/ov.hidden=false;/*FLN*/fit();ov.classList.remove('shut');R.classList.add('bk-on');
  shelf.querySelectorAll('.bk-sp.out').forEach(x=>x.classList.remove('out'));
  if(!pushed){history.pushState({hx:'bk'},'',location.href);pushed=true}
  el=el||spineOf(b);
