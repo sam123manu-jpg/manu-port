@@ -48,6 +48,11 @@ html.opn::before{animation:opnUp 1.5s .6s cubic-bezier(.22,1,.36,1) both,opnBr 2
 #opnW button{display:block;height:48px;margin:12px auto 4px;padding:0 26px;border:0;border-radius:24px;background:#fff;color:#14233F;font:650 17px/1.2 'Schibsted Grotesk',system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* these wait until the page stands, they are closed at first: the pictures of the sounds in a book (until a book is open), the letters of the books (130 KB), the letters of Ember's breathing */
 html:not(.rd-on) #rdR :is(.rds-p,.rds-b i,.rds-spin){background-image:none!important}html.opn:root #rdR{--rser:Georgia,serif}html.opn #embBr{display:none!important}
+/* what you see first comes first (23 Dec, Manu: "shouldn't the first load be based on where people land?"). Until the page is built and its first screen is here, these wait: the picture inside the closed envelope, the photo and the letters of the postcard further down, the cover of the music, the lower pictures of Home on a phone, and the pictures of Home (opn-h) and the Feed (opn-f) when somebody lands somewhere else. Then all of them come by themselves */
+html.opn-dry :is(.ftu-pc,#sndArt){background-image:none!important}
+html.opn-dry:not(.opn-f) :is(.mood .scale button[data-mood],.chips2 button[data-lift])::before,html.opn-dry .chips2 button[data-lift]::before,html.opn-dry:is(.fvs-on,:not(.opn-h)) #ldGrid .wld-p,html.opn-dry:not(.opn-h,.fvs-on) #ld .wld-sky i{background-image:none!important}
+html.opn-dry #gftCard :is(.pc-tx,.pc-by,.pc-ch b){font-family:Georgia,serif!important}
+@media(max-width:767px){html.opn-dry #ldGrid .ld-t:nth-child(n+3) .wld-p{background-image:none!important}}
 /* first visit: Ember sleeps under the sky. The meadow, the lanterns and the words come together, once all of them are here */
 #fvs .fv-pic{transition:opacity .7s ease}#fvs.fv-load .fv-pic{opacity:0}#fvs.fv-load :is(#fv-skip,#fv-met){opacity:0;visibility:hidden}#fvs.fv-load :is(#fv-dawn .fv-pic,.fv-lt i,.fv-door){background-image:none!important}
 /* the same three lines as in ACC, which comes late in the file: "Skip" jumped to the side when they arrived */
@@ -59,19 +64,25 @@ html:not(.rd-on) #rdR :is(.rds-p,.rds-b i,.rds-spin){background-image:none!impor
 window.happyOpening=(()=>{
 const R=document.documentElement,css=document.createElement('style'),nap=ms=>new Promise(r=>setTimeout(r,ms)),raw=(s,k)=>{try{return s.getItem(k)}catch(e){return null}};let done=false,goal='';
 /* the colour each page opens with: the same ones as when you go there (MOT) */
-const PAGE={news:'#1C2036',simple:'#0B3F92',feedfix:'#231F66',movies:'#0A1550',read:'#0E4A3C',onestep:'#D97F22',habits:'#5B3BA6',learn:'#A83461',slow:'#C9553A',sunrise:'#0B0E22',shake:'#C9CDD2'},NIGHT='#0A3D83';
+const Q=new URLSearchParams(location.search);let land='';const PAGE={news:'#1C2036',simple:'#0B3F92',feedfix:'#231F66',movies:'#0A1550',read:'#0E4A3C',onestep:'#D97F22',habits:'#5B3BA6',learn:'#A83461',slow:'#C9553A',sunrise:'#0B0E22',shake:'#C9CDD2'},NIGHT='#0A3D83';
 const sky=()=>{const h=new Date().getHours();return h>=5&&h<9?'#A9B0C8':h>=9&&h<17?'#86B2DA':h>=17&&h<21?'#A583B2':NIGHT};
 const first=()=>{const v=raw(localStorage,'happy.fvs');return R.classList.contains('lan-go')||/"first"/.test(raw(sessionStorage,'happy.lang.go')||'')||location.hash==='#welcome'||!location.hash&&!location.search&&!/done/.test(v||'')&&(!!v||!raw(localStorage,'ld-last'))};
 function tint(to){if(done)return;if(to)goal=to;const h=to||location.hash.slice(1),c=!to&&first()?NIGHT:h==='home'||!h&&Date.now()-(+raw(localStorage,'ld-last')||0)>18e5?sky():PAGE[h]||PAGE.news;
  css.textContent=`html:is(.opn,.opn-in):root:root,html.opn:root:root body{background:${c}!important}`}
 /* a picture, fetched and unpacked. A missing one never holds anything up */
-const pic=(u,now)=>{const i=new Image();if(now)i.fetchPriority='high';i.src=u;return i.decode?i.decode().catch(()=>{}):Promise.resolve()};
+const pic=(u,now)=>{const i=new Image();if(now===1)i.fetchPriority='high';i.src=u;return i.decode?i.decode().catch(()=>{}):Promise.resolve()};
 const all=(p,ms)=>Promise.race([Promise.all(p),nap(ms)]);
 const letters=()=>document.fonts&&document.fonts.load?document.fonts.load('700 20px "Schibsted Grotesk"').catch(()=>{}):0;
-const seen=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0},url=e=>(/url\("?([^")]+)/.exec(getComputedStyle(e).backgroundImage)||[])[1],from=q=>[...document.querySelectorAll(q)].filter(seen).map(url).filter(Boolean).map(pic);
+const seen=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0},url=e=>e.tagName==='IMG'?e.currentSrc||e.src:(/url\("?([^")]+)/.exec(getComputedStyle(e).backgroundImage)||[])[1],from=(q,now)=>[...document.querySelectorAll(q)].filter(seen).map(url).filter(Boolean).map(u=>pic(u,now));
 /* where things lie, read at 15 spots. Movements (transform) and Ember do not count, only the layout */
 const at=e=>{let x=0,y=0,p=e;while(p){x+=p.offsetLeft||0;y+=p.offsetTop||0;p=p.offsetParent}return `${e.id||e.tagName}${x},${y},${e.offsetWidth},${e.offsetHeight}`};
 const lie=()=>{let s='';for(const y of[.04,.2,.4,.62,.9])for(const x of[.2,.5,.8]){const e=document.elementsFromPoint(innerWidth*x,innerHeight*y).find(e=>!e.closest('canvas,svg,#embHit'));if(e)s+=at(e)+'|'}return s};
+/* the first screen is here: now everything else, by itself, so that the next page is ready before you tap. A tap, a key or a scroll does not wait for that */
+let dry=true,late=[];const rest=()=>{if(!dry)return;dry=false;R.classList.remove('opn-dry');document.querySelectorAll('img[data-late]').forEach(i=>{i.src=i.dataset.late;i.removeAttribute('data-late')});
+ if(!R.classList.contains('opn-h'))document.querySelectorAll('#ld .wld-sky i,#ldGrid .wld-p').forEach(e=>{const u=url(e);u&&pic(u)})};
+const settle=()=>{rest();const l=late;late=null;l&&l.forEach(f=>setTimeout(f,1500))},after=f=>late?late.push(f):f();
+/* a link to a book, a lesson or a circle: that is what you see first, not the page behind it */
+const HERE={book:()=>{const b=document.getElementById('bkOpen');return b&&!b.hidden||!(window.happyBooks&&happyBooks.list.some(x=>x.k===Q.get('read')))},lesson:()=>R.matches('.rd-on')||document.querySelector('.hlp-solo'),join:()=>document.getElementById('fruJoin')||raw(localStorage,'sb-wjkqnuhoptscpxlwirwf-auth-token')},there=async()=>{const t=performance.now();while(HERE[land]&&!HERE[land]()&&performance.now()-t<2500)await nap(40)};
 const end=()=>{if(done)return;done=true;try{sessionStorage.removeItem('happy.opn')}catch(e){}R.classList.add('opn-in');R.classList.remove('opn');setTimeout(()=>{R.classList.remove('opn-in');css.remove();box&&box.remove()},400)};
 /* ---- the line is weak, or it broke ---- */
 let box=null,said='',seenN='',seenAt=0,tick=0,busy=false;const T0=performance.now(),coming=()=>!done&&document.readyState==='loading';
@@ -86,13 +97,15 @@ const far=()=>{const S=document.scripts,C=document.getElementsByTagName('style')
 const look=()=>{if(!coming())return;const t=performance.now(),n=far();if(n!==seenN||t-tick>4e3){seenN=n;seenAt=t}tick=t;
  if(t-seenAt>1e4){words('इंटरनेट कमज़ोर है। फिर से कोशिश हो रही है।',1);heal()}else if(t-T0>8e3)words('बस आ ही गया। एक पल।',t-T0>2e4);setTimeout(look,500)};
 /* the address is known now: its colour, and its opening picture comes first (Home's is asked for further down) */
-const ready=()=>{tint();const h=location.hash.slice(1);if(/^(simple|movies|read|onestep|habits|learn)$/.test(h)||h==='feedfix'&&innerWidth<900)pic(`img/worlds/${h}-${innerWidth<600?'p':'w'}.webp`,1)};
-R.classList.add('opn');document.head.append(css);tint();setTimeout(end,9e4);setTimeout(look,500);
-document.addEventListener('DOMContentLoaded',async()=>{try{await nap(0);
- await Promise.all([all([letters(),...from('.wld-sky i,.wld-hh i')],2500),all(from('.wld-p'),500)]);
+const ready=()=>{land=Q.get('join')?'join':Q.get('read')?'book':Q.get('lesson')!==null?'lesson':'';try{if(land==='book'&&location.hash!=='#read')history.replaceState(history.state,'',location.pathname+location.search+'#read')}catch(e){}
+ const h=location.hash.slice(1),old=Date.now()-(+raw(localStorage,'ld-last')||0)>18e5;if(land!=='join')R.classList.toggle('opn-h',h==='home'||!h&&old),R.classList.toggle('opn-f',h==='news'||!h&&!old);tint();if(/^(simple|movies|read|onestep|habits|learn)$/.test(h)||h==='feedfix'&&innerWidth<900)pic(`img/worlds/${h}-${innerWidth<600?'p':'w'}.webp`,1)};
+R.classList.add('opn','opn-dry');document.head.append(css);tint();setTimeout(()=>{end();settle()},9e4);setTimeout(look,500);
+document.addEventListener('DOMContentLoaded',async()=>{for(const e of['pointerdown','keydown','wheel','hashchange'])addEventListener(e,rest,{once:true,capture:true,passive:true});try{await nap(0);await there();
+ const a=[letters(),...from('.wld-sky i,.wld-hh i,#fruJoin img',1)],b=from('.wld-p,.wld-o,.wk-seq'),c=from('.wld-p');all([...a,...b],6e3).then(settle);
+ await Promise.all([all(a,2500),all(c,500)]);
  const t=performance.now();let last='',same=0;while(performance.now()-t<900&&same<5){await Promise.race([new Promise(requestAnimationFrame),nap(120)]);const s=lie();s===last?same++:(same=0,last=s)}
- }catch(e){}end()});
-return{ready,tint,pic,all,letters,get on(){return !done}}})();
+ }catch(e){settle()}end()});
+return{ready,tint,pic,all,letters,after,get on(){return !done}}})();
 </script>
 <!-- OPN END -->
 <!-- LAN START: Happy in more languages (23 Dec 2026, Manu). English stands at /happy/, every other language is its own page (/happy/hi, /happy/es, /happy/pt = Portugal, /happy/br = Brazil, /happy/de), made from this file by happy-web/extras/languages/make.py. This block picks the right page, draws the lanterns, and keeps the choice. A new language is one more line in L. Source: happy-web/extras/languages/lantern/ -->
@@ -353,7 +366,7 @@ ask(f,at){let b=null,t=0,h=0;const look=v=>{if(W.hard(v)){if(!b){b=document.crea
 <style>@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/sg-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <script>/* SMO: start loading the Home picture for this hour right away */
-(function(){try{var h=location.hash.slice(1),f=Date.now()-(+localStorage.getItem('ld-last')||0)>18e5;if(!(h==='home'||(!h&&f)))return;var H=/*OPN*/!h&&!localStorage.getItem('ld-last')?0:new Date().getHours(),t=H>=5&&H<9?'dawn':H>=9&&H<17?'day':H>=17&&H<21?'dusk':'night',l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/worlds/lake-'+t+(innerWidth>760?'-w':'')+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}catch(e){}})();
+(function(){try{var h=location.hash.slice(1),f=Date.now()-(+localStorage.getItem('ld-last')||0)>18e5;if(!(h==='home'||(!h&&f))/*OPN*/||/[?&]join=/.test(location.search))return;var H=/*OPN*/!h&&!localStorage.getItem('ld-last')?0:new Date().getHours(),t=H>=5&&H<9?'dawn':H>=9&&H<17?'day':H>=17&&H<21?'dusk':'night',l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/worlds/lake-'+t+(innerWidth>760?'-w':'')+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l)}catch(e){}})();
 </script>
 <style>
 :root{color-scheme:dark;--fd:"Schibsted Grotesk";--ft:"Schibsted Grotesk";--dw:700;--ew:400;--tr:-.035em;--ds:100%;--fg:#f6f3ee;--fg2:rgba(246,243,238,.78);--pan:rgba(12,14,22,.42);--inv:#14161d;--tsh:0 2px 24px rgba(0,0,0,.35)}
@@ -7515,7 +7528,7 @@ const b=document.createElement('button');b.id='fndB';b.type='button';b.setAttrib
 setTimeout(()=>b.classList.add('fnd-gl'),1800);
 /* fetch the house when the phone has nothing else to do, or the moment a finger comes near */
 let got=0;const get=()=>{if(got)return;got=1;const K=lap()?'lap':'phone';[`fnd-house-${K}${F().member?'':'1'}`,lap()?'fnd-night-w':'fnd-night',...P.filter(p=>/^fnd-r/.test(p[2])).map(p=>p[2])].forEach(n=>{new Image().src=W+n+'.webp'})};
-b.addEventListener('pointerenter',get);b.addEventListener('touchstart',get,{passive:true});setTimeout(()=>(window.requestIdleCallback||setTimeout)(get),6000);
+b.addEventListener('pointerenter',get);b.addEventListener('touchstart',get,{passive:true});/*OPN*/setTimeout(()=>{const g=()=>(window.requestIdleCallback||setTimeout)(get);window.happyOpening?happyOpening.after(g):g()},6000);
 document.addEventListener('click',e=>{const c=e.target.closest('#fruBox [data-cir]');if(c){e.stopPropagation();cirGo(c.dataset.cir)()}},true);
 })();
 </script>
@@ -7976,7 +7989,7 @@ function full(id,html,cls){let s=$(id);if(!s){s=document.createElement('div');s.
  if(!s.dataset.h){s.dataset.h=1;history.pushState({fru:id},'')}return s}
 async function peek(s){try{await loadSb();const r=await sb.rpc('circle_peek',{code:JOIN});if(r.error||!r.data)return;const d=r.data,n=d.n|0,ini=(d.i||[]).slice(0,6),box=s.querySelector('.fru-ppl');if(!box)return;
  box.innerHTML=ini.map((c,k)=>`<span class="fru-av g${k%4}">${esc(c)}</span>`).join('')+'<span class="fru-av fru-e"></span>'.repeat(Math.max(0,Math.min(2,6-n)))+`<small>${n>=6?'यह घेरा भर चुका है':n?'6 में से '+(n)+' आ गए':'सबसे पहले तुम जुड़ो'}</small>`;box.hidden=false}catch(e){}}
-async function openJoin(mode,startNew){mode=mode||'up';let signed=false;try{await who();signed=!!user}catch(e){}
+async function openJoin(mode,startNew){mode=mode||'up';let signed=false;try{/*OPN*/if(localStorage.getItem(TOK))await who();signed=!!user}catch(e){}
  /*BUG3*/if(!me&&lost){toast('अभी इंटरनेट नहीं है। थोड़ी देर में फिर कोशिश करो।');paintRow();return}
  if(me){cleanUrl();if(startNew){openArchive();return}toast('तुम पहले से '+(circle&&circle.name||'इस घेरे')+' में हो।');return}
  const s=full('fruJoin',`<div class="fru-pic"><img alt="" src="img/home/sunrise.jpg"><span class="fru-logo"><i></i>happy</span>
@@ -8318,7 +8331,7 @@ async function low(){if(!me)return false;const r=await sb.rpc('unlock_low');if(r
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-mood="in"]');if(!b||+b.dataset.v>2||!me)return;
  try{const f=await low();if(f)setTimeout(()=>offer(f),700)}catch(x){}});
 /* ---------- start ---------- */
-async function start(){segKept();try{if(!localStorage.getItem(TOK)&&!JOIN){paintRow();return}await who();paintRow();/*BUG4*/if(JOIN){if(user||!LV.will('code'))openJoin(user?'in':'up');return}if(!me)return;await arrived();await fetchNotes();maybeShow()}catch(e){paintRow()}}
+async function start(){segKept();try{if(!localStorage.getItem(TOK)&&!JOIN){paintRow();return}/*OPN*/if(localStorage.getItem(TOK))await who();paintRow();/*BUG4*/if(JOIN){if(user||!LV.will('code'))openJoin(user?'in':'up');return}if(!me)return;await arrived();await fetchNotes();maybeShow()}catch(e){paintRow()}}
 new MutationObserver(()=>segKept()).observe(document.body,{childList:true});
 const ld=$('ld');if(ld)new MutationObserver(()=>{const b=$('fruBox'),d=$('ldDoors'),gr=$('ldGrid')||d;if(d&&(!b||b.parentNode!==gr.parentNode||!(gr.compareDocumentPosition(b)&4)))paintRow()}).observe(ld,{childList:true,subtree:true});
 /*BUG3*/const tokId=v=>{try{return JSON.parse(v).user.id||''}catch(e){return ''}},forget=()=>{/*JOI*/joinedHide();me=null;user=null;circle=null;members=[];notes=[];sealed=[];smiles=[];/*BRD*/if(window.happyBirds)happyBirds.home([],[]);arcAll=[];arcSent=[];noteOff()};
@@ -11602,7 +11615,7 @@ function card(){const m=manuCard();if(m)return{by:'manu',id:m.id/*STP*/,body:m.b
 const dstr=d=>d.toLocaleDateString('hi-IN-u-hc-h23',{day:'numeric',month:'short'}).toUpperCase();
 function html(p,x){const ws=weekStart();
  return `<p class="pc-k"><span>इतवार का पोस्टकार्ड</span><span class="pc-stamp" aria-hidden="true">${esc(dstr(p.t?new Date(p.t):ws))}</span></p>
- <button type="button" class="pc-main" data-a="open" aria-label="इस हफ़्ते का पोस्टकार्ड खोलो"><span class="pc-ph"><img src="${esc(p.img||'img/home/sunrise.jpg')}" alt="" decoding="async"></span>
+ <button type="button" class="pc-main" data-a="open" aria-label="इस हफ़्ते का पोस्टकार्ड खोलो"><span class="pc-ph"><img ${/*OPN*/document.readyState==="loading"?"data-late":"src"}="${esc(p.img||'img/home/sunrise.jpg')}" alt="" decoding="async"></span>
  <span><span class="pc-tx">${esc(p.body)}</span><span class="pc-by">\u2014 ${p.by==='manu'?'मनु':'Happy ने चुना'}</span></span></button>
  ${x?`<button type="button" class="pc-ch" data-a="read"><span>और तुम्हारे लिए एक शांत अध्याय<b>${esc(chTitle(x))}</b></span><i>पढ़ो</i></button>`:''}
  ${owner?`<button type="button" class="pc-own" data-a="write">${p.by==='manu'?'नया पोस्टकार्ड लिखो':'इस हफ़्ते का पोस्टकार्ड लिखो'}</button>`:''}`}
@@ -11819,7 +11832,7 @@ if(q&&qj){let n=0;(function wait(){const w=$('fruJoin'),txt=w&&w.querySelector('
   const h=txt.querySelector('h2'),from=(QS.get('from')||'').replace(/[^\p{L}\p{M} '\-]/gu,'').trim().slice(0,24);
   if(h)h.textContent=(from||'एक दोस्त')+' ने तुम्हें एक किताब भेजी है।';const lead=txt.querySelector('.fru-lead');if(lead)lead.textContent='और अपने लोगों के घेरे में तुम्हारी जगह रखी है: छोटी ख़ुश चिट्ठियाँ, सिर्फ़ आपस में, कोई लाइक नहीं। मन हो तो जुड़ो।';
   const c=document.createElement('div');c.className='frs-wel';c.innerHTML='<div class="frs-card">'+cardHtml({type:'book',k:b.k,b},'note')+'</div>';(lead||h).after(c);dropRead()})()}
-else if(q)setTimeout(()=>{openCover();dropRead()},1200);
+else if(q){/*OPN*/const go=()=>{dropRead();if(location.hash==='#read'&&!(window.happyHome&&happyHome.isOpen)&&window.happyBooks&&happyBooks.list.some(b=>b.k===q))happyBooks.open(q);else openCover()};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()}
 window.happySend={send,parse};
 })();
 </script>
@@ -12742,7 +12755,7 @@ addEventListener('storage',e=>{if(e.key===KEY)tell()});addEventListener('online'
 LV.room('lesson',()=>cur&&!closing&&!D.classList.contains('rd-on')&&!document.querySelector('.hlp-solo')?{k:cur.k}:0,d=>open(d.k,{still:1}));
 ribbons();
 /* ?lesson=<k>#learn, from the page somebody was sent (happy/s/learn-<k>/): the lesson opens at once, with its card under it. &ask=1 opens Talk to someone */
-{const q=new URLSearchParams(location.search),k=q.get('lesson'),ask=q.get('ask');if(k!==null){let n=0;const t=setInterval(()=>{const up=!sec.hidden&&!(window.happyHome&&happyHome.isOpen)&&!D.classList.contains('mem-wait')&&document.readyState==='complete';
+{const q=new URLSearchParams(location.search),k=q.get('lesson'),ask=q.get('ask');if(k!==null){let n=0;const t=setInterval(()=>{const up=!sec.hidden&&!(window.happyHome&&happyHome.isOpen)&&!D.classList.contains('mem-wait')&&document.readyState!=='loading'/*OPN*/;
  if(!up){n++;if(n===40&&$('t-learn'))$('t-learn').click();if(n<120)return}clearInterval(t);
  try{const u=new URL(location.href);u.searchParams.delete('lesson');u.searchParams.delete('ask');history.replaceState(history.state,'',u)}catch(e){}
  if(!up||!by(k)||cur||D.classList.contains('rd-on'))return;open(k,{still:1});setTimeout(()=>{if(cur&&cur.k===k)ask?help():read(k)},140)},60)}}
@@ -13544,7 +13557,7 @@ addEventListener('keydown',e=>{if(solo&&e.key==='Escape'){e.stopPropagation();cl
 for(const ev of['online','offline'])addEventListener(ev,()=>{if(!root)return;if(ev==='online'){pinged=0;ping()}if(['list','msg','none','dead'].includes(step))show(step,1)});
 addEventListener('resize',()=>root&&place());
 /* the two small pictures (they must be here before the internet goes away) */
-setTimeout(()=>['bubble','people'].forEach(n=>new Image().src=`img/worlds/o-${n}.webp`),9000);
+/*OPN*/setTimeout(()=>{const g=()=>['bubble','people'].forEach(n=>new Image().src=`img/worlds/o-${n}.webp`);window.happyOpening?happyOpening.after(g):g()},9000);
 window.happyHelp={open,close,get step(){return step},get country(){return cc}};
 }
 </script>
