@@ -15,7 +15,9 @@ const fm = f => (f >= NSAT ? f + INS : f);   // a frame of the normal film -> th
 window.__piFilm = { for: FOR, word: NSV && NSV.word, at: NSAT, ins: INS };      // read by sky.js and rock-walk.js (filmExtras loads them)
 const VBASE = BASE + (FOR ? 'for/' + FOR + '/' : '');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Caveat (SIL Open Font License) from this site; the page itself brings Inter
 const css = `
+@font-face{font-family:Caveat;font-style:normal;font-weight:600;font-display:swap;src:url(${BASE}caveat-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html.pi-calm #app>:not(#scene){opacity:0!important;pointer-events:none!important;transition:opacity .35s}
 html.pi-calm #scene{pointer-events:none}
 .lw-wait{position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));z-index:9;translate:-50% 0;margin:0;padding:12px 24px 16px;white-space:nowrap;font:600 26px/1.15 Caveat,cursive;color:#28233c;background:#fffdf6;border:2px solid #28233c;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;opacity:0;animation:lw-in .35s .5s forwards}@keyframes lw-in{to{opacity:1}}
@@ -191,7 +193,6 @@ html.rw-bar .pi-prog{display:none}
 @media (prefers-reduced-motion:reduce){.pi-ov .pi-chips .rw-btn,.pi-ov .pi-chips .rw-btn[aria-pressed=true]{animation:none}}
 `;
 const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600&display=swap'; document.head.appendChild(font);
 document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pi-wet"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></svg>
 <button class="pi-btn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8l-3-3z"/><path d="M9 11.8c-2.4 0-4.2 1.7-4.6 4.1-.3 1.9-1.4 3-2.9 3.5 1.6.9 3.6 1.3 5.4 1 3-.5 5-2.7 5-5.6"/></svg><span>Click here for something cool</span></button>
 <div class="pi-ov" aria-hidden="true">

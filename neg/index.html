@@ -720,7 +720,7 @@ function lineEl(w,text,think){
  if(think&&S.uva)box.append(el('div','think','Underneath: '+think));
  L.append(a,box);return L}
 // ---------- audio: pre-recorded voices, ambient pad, small sounds ----------
-const AU={on:true,urls:{},el:null,tok:0,ctx:null,pad:null};
+const AU={on:true,urls:{},late:new Set(),el:null,tok:0,ctx:null,pad:null};
 const SYN={b:{p:1.15,r:1.05},m:{p:0.85,r:1},u:{p:1,r:0.92},v:{p:1,r:0.92},c:{p:0.95,r:1},n:{p:0.8,r:0.95},j:{p:0.75,r:0.95}};
 function hk(w,t){let h=0x811c9dc5;const x=w+'|'+t;for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
 function pickVoice(w){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return null;const fem=/female|samantha|victoria|karen|serena|moira|tessa|zira|susan|kate|emma/i,mal=/male|daniel|alex|fred|david|george|arthur|oliver|guy/i;const want='buv'.includes(w)?fem:mal;return vs.find(v=>want.test(v.name)&&!(want===fem&&/\bmale/i.test(v.name)))||vs[0]}catch(e){return null}}
@@ -735,10 +735,12 @@ function playLines(lines,onStart,onDone){
   const[w,t]=lines[i],idx=i++;if(onStart)onStart(idx);S.speaker=w;
   const fin=d=>{if(tok!==AU.tok)return;S.talking=null;setTimeout(next,d)};
   if(!AU.on||!AU.ctx){fin(idx===lines.length-1?0:380);return}
-  const u=AU.urls[hk(w==='v'?'u':w,t)];S.talking=w;duck(true);
-  if(u&&AU.el){AU.el.onended=()=>fin(260);AU.el.onerror=()=>fin(100);AU.el.src=u;AU.el.play().catch(()=>fin(500))}
-  else if('speechSynthesis' in window){const ut=new SpeechSynthesisUtterance(t),F=SYN[w]||{};ut.rate=F.r||1;ut.pitch=F.p||1;const v=pickVoice(w);if(v)ut.voice=v;ut.onend=()=>fin(200);ut.onerror=()=>fin(100);speechSynthesis.speak(ut)}
+  // a line whose recording is still on its way (AU.late) is played straight from its file
+  const k=hk(w==='v'?'u':w,t),late=!AU.urls[k]&&AU.late.has(k),u=AU.urls[k]||(late?'audio/'+k+'.mp3':'');S.talking=w;duck(true);
+  const say=()=>{if('speechSynthesis' in window){const ut=new SpeechSynthesisUtterance(t),F=SYN[w]||{};ut.rate=F.r||1;ut.pitch=F.p||1;const v=pickVoice(w);if(v)ut.voice=v;ut.onend=()=>fin(200);ut.onerror=()=>fin(100);speechSynthesis.speak(ut)}
   else fin(500)};
+  if(u&&AU.el){AU.el.onended=()=>fin(260);AU.el.onerror=()=>{if(late&&tok===AU.tok){AU.late.delete(k);AU.el.onerror=null;say()}else fin(100)};AU.el.src=u;AU.el.play().catch(()=>{if(AU.el.error)return;fin(500)})}
+  else say()};
  next();
 }
 function ambient(){
@@ -1254,15 +1256,19 @@ function loadJS(u){return new Promise(res=>{const sc=document.createElement('scr
 async function loadThree(){if(!window.THREE&&!await loadJS('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'))return false;await Promise.all([loadJS('vendor/GLTFLoader.js'),loadJS('vendor/OutlineEffect.js')]);return true}
 async function pool(arr,n,fn){let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<arr.length)await fn(arr[i++])}))}
 async function boot(){
- const keys=[...new Set(ALL_LINES().map(([w,t])=>hk(w,t)))],total=keys.length+8;let done=0,got=0;
+ const keys=[...new Set(ALL_LINES().map(([w,t])=>hk(w,t)))],FIRST=24,total=FIRST+8;let done=0,got=0;
  const prog=m=>{$('lfill').style.width=Math.round(done/total*100)+'%';$('lmsg').textContent=m};
  prog('Setting up the shared screen…');
  const ok=await loadThree();done++;if(ok)init3D();renderMeters();renderBoard();go('title');done++;
  prog('Casting Bruna, Manu and João…');
  if(R)await R.loadCast(()=>{done++;prog('Casting Bruna, Manu and João…')});done=8;
- prog(`Recording the voices · 0 of ${keys.length}`);
- await pool(keys,6,async k=>{try{const r=await fetch('audio/'+k+'.mp3');if(r.ok){AU.urls[k]=URL.createObjectURL(await r.blob());got++}}catch(e){}done++;prog(`Recording the voices · ${done-8} of ${keys.length}`)});
- prog(got?`Ready · ${got} voice lines loaded`:'Ready · voices use your browser here');
+ // the first lines people can meet are fetched before the start, the rest while they read and play
+ const get=async k=>{try{const r=await fetch('audio/'+k+'.mp3');if(r.ok){AU.urls[k]=URL.createObjectURL(await r.blob());got++}}catch(e){}AU.late.delete(k)};
+ keys.forEach(k=>AU.late.add(k));
+ prog(`Recording the voices · 0 of ${FIRST}`);
+ await pool(keys.slice(0,FIRST),6,async k=>{await get(k);done++;prog(`Recording the voices · ${done-8} of ${FIRST}`)});
+ pool(keys.slice(FIRST),4,get);
+ prog(got?'Ready':'Ready · voices use your browser here');
  const b=$('enter');b.disabled=false;b.textContent='Enter the vineyard';b.focus();
 }
 $('enter').onclick=()=>{
