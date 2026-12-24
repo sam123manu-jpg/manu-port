@@ -9943,7 +9943,13 @@ const lap=()=>(typeof VW==='number'?VW:innerWidth)>=1000;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let DPR=Math.min(2,devicePixelRatio||1),VW=innerWidth,VH=innerHeight,CW=0,CH=0,AX=0,AY=0;
 function sizeCv(r,P){const bg=P&&pet&&pet.big,w=P?r*(bg?9:4.8):Math.max(170,r*7.4),h=P?r*(bg?9:7):Math.max(250,r*9.6),q=v=>Math.ceil(v/24)*24,W=q(w),H=q(h),d=Math.min(DPR,r>60?1.5:frame.slow?1.25:2);if(W===CW&&H===CH&&d===CD&&CB===!!bg)return;CB=!!bg;CW=W;CH=H;CD=d;AX=W/2;AY=Math.round(H*(bg?.5:P?.8:.7));cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px'}
-let CD=1,CB=false;sizeCv(16);addEventListener('resize',()=>{VW=innerWidth;VH=innerHeight;DPR=Math.min(2,devicePixelRatio||1);CW=0});
+/*SIZ*//* the real size of the window. innerWidth is frozen while the page is built, and on an iPhone with page zoom its first answer is wrong. The layer behind her sheet (SC) is as big as the window really is.
+   A difference under 24 px is only the scroll bar of a laptop. */
+function winSize(){const w=SC.offsetWidth,h=SC.offsetHeight,x=w&&Math.abs(w-innerWidth)>=24?w:innerWidth,y=h&&Math.abs(h-innerHeight)>=24?h:innerHeight;if(x!==VW||y!==VH){VW=x;VH=y;CW=0}}
+let CD=1,CB=false;sizeCv(16);addEventListener('resize',()=>{winSize();DPR=Math.min(2,devicePixelRatio||1);CW=0});new ResizeObserver(winSize).observe(SC);
+/* others kept the first answer too (the first visit, the light in the sky): tell them once if it was wrong */
+{let w=innerWidth,h=innerHeight;const tell=()=>{if(innerWidth===w&&innerHeight===h)return;w=innerWidth;h=innerHeight;dispatchEvent(new Event('resize'))};addEventListener('resize',()=>{w=innerWidth;h=innerHeight});
+ if(window.happyOpening&&happyOpening.built)happyOpening.built(()=>setTimeout(tell,0));addEventListener('load',()=>{tell();setTimeout(tell,1200)})}
 
 /* ---------- state ---------- */
 const E={x:VW-60,y:VH-80,s:.2,ts:1,r:16,a:0,ta:1,lookX:0,lookY:0,tlx:0,tly:0,blink:1,expr:'open',flare:0,hop:0,lean:0,mode:'seat',t:0,breath:0};
