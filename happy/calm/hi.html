@@ -453,8 +453,8 @@ function choose(list,cb,layout){
 function ownGo(){const v=$('ownIn').value.trim();if(!v)return;$('own').classList.remove('on');$('ownIn').blur();$('ownIn').value='';$('ownGo').disabled=true;$('words').innerHTML='';pickWord(v.slice(0,24))/*BUG3*/}
 function ownBack(){$('own').classList.remove('on');$('ownIn').blur();$('ownIn').value='';$('ownGo').disabled=true;$('words').classList.remove('pick')}
 $('ownIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')ownGo();if(e.key==='Escape')ownBack()});
-$('ownIn').addEventListener('input',()=>{$('ownGo').disabled=!$('ownIn').value.trim();/*SFW*/try{const w=parent.happyWords;$('ownAsk').classList.toggle('on',!!(w&&w.hard($('ownIn').value)))}catch(e){}});
-$('ownAsk').addEventListener('click',()=>{try{parent.happyHelp.open({solo:1})}catch(e){}});
+let wL=0;/* opened on its own address: the list of words comes along */$('ownIn').addEventListener('input',()=>{$('ownGo').disabled=!$('ownIn').value.trim();/*SFW*//*LHB*/if(parent===window&&!window.happyWords&&!wL){wL=1;const s=document.createElement('script');s.src='words.js?v=7ff9baa4';s.onload=()=>$('ownIn').dispatchEvent(new Event('input'));document.head.append(s)}try{const w=parent.happyWords;$('ownAsk').classList.toggle('on',!!(w&&w.hard($('ownIn').value)))}catch(e){}});
+$('ownAsk').addEventListener('click',()=>{/*LHB*/if(parent===window){const l=document.documentElement.lang,k={'pt-PT':'pt','pt-BR':'br'}[l]||l.slice(0,2);location.href='../'+(k==='en'||!k?'':k)+'#help';return}try{parent.happyHelp.open({solo:1})}catch(e){}});
 $('ownGo').addEventListener('click',e=>{e.stopPropagation();ownGo()});$('ownBack').addEventListener('click',e=>{e.stopPropagation();ownBack()});
 function sleepLilies(xs){xs.forEach((dx,i)=>blooms.push({wx:ISL+dx,y:WL-.035-hash(i*3.3+xs.length)*.11,sc:.75+hash(i*7.7)*.5,o:0,on:false}))}
 function pickWord(w){

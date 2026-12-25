@@ -912,7 +912,7 @@ html.fvs-on body>*:not(#fvs){visibility:hidden}/* the page behind rests */
 .fv-door small{display:block;margin-top:4px;font-size:13px;font-weight:600;letter-spacing:-.005em;color:#FFE3BC}
 .fv-door:active{transform:scale(.96)}
 #fvs #fv-all{display:block;margin:8px auto 0;font-weight:600;color:#5E5348;text-decoration:underline;text-underline-offset:4px;padding:0 16px}
-#fvs #fv-nx{position:absolute;inset:auto;right:14px;bottom:calc(clamp(14px,3.4vh,34px) + env(safe-area-inset-bottom,0px)*.5);z-index:9;height:48px;padding:0 24px;border-radius:24px;background:linear-gradient(#FFD98C,#FFBE4F);color:#3A2208;font-weight:720;opacity:0;pointer-events:none}#fvs #fv-nx:focus-visible,#fvs.fv-rm.fv-hm #fv-nx{opacity:1;pointer-events:auto}
+#fvs #fv-nx{position:absolute;inset:auto;right:14px;bottom:calc(clamp(14px,3.4vh,34px) + env(safe-area-inset-bottom,0px)*.5);z-index:9;height:48px;padding:0 24px;border-radius:24px;background:linear-gradient(#FFD98C,#FFBE4F);color:#3A2208;font-weight:720;opacity:0;pointer-events:none}/*LHB*/#fvs:not(.fv-hm) #fv-nx{visibility:hidden}#fvs.fv-hm #fv-nx:focus-visible,#fvs.fv-rm.fv-hm #fv-nx{opacity:1;pointer-events:auto}
 @media(min-width:800px){#fvs .fv-door{height:clamp(120px,20vh,176px)}.fv-door span{font-size:20px;padding:34px 14px 14px 16px}.fv-door small{font-size:15px}#fv-home{padding:26px 24px 20px}.fv-pc b{font-size:24px}.fv-pc span{font-size:18px;padding:13px 16px 18px}#fv-brand{font-size:30px}#fv-brand i{width:36px;height:18px}}
 @media(min-width:800px) and (min-height:521px){.fv-win{width:440px;padding:11px 11px 22px}.fv-win b{font-size:38px;margin-top:18px}.fv-win p{font-size:20px}}
 @media(max-height:600px) and (max-width:799px){.fv-win i{max-height:34vh}.fv-win b{font-size:26px;margin-top:12px}.fv-win p{font-size:17px}.fv-win>div{margin-top:14px}#fvs .fv-win button{height:50px}#fv-look{padding:44px 16px 66px}.fv-pc span{font-size:15px;padding:9px 10px 11px}.fv-pc b{font-size:18px}#fv-brand{font-size:21px;gap:7px}#fv-brand i{width:24px;height:12px}}
@@ -1000,9 +1000,9 @@ const jump=v=>{if(!RM){E.vh=v;E.hop=1}};
 const guard=()=>{if(G||gone)return;try{history.pushState({hx:'fvs'},'',location.href);G=1}catch(e){}};
 /* do this once our entry is out of the history */
 const past=fn=>{if(!G||!history.state||history.state.hx!=='fvs'){G=0;fn();return}let d=0;const go=()=>{if(d)return;d=1;off=null;G=0;fn()};off=go;history.back();setTimeout(go,400)};
-const stepBack=()=>{if(gone)return;if($('ask').classList.contains('on')){askOff();guard();return}if(lk){lookOff();guard();return}if(mode==='home'){leave('');return}if(mode==='away'||mode==='load'){guard();return}const i=ORDER.indexOf(cur);
+const stepBack=()=>{if(gone)return;if($('ask').classList.contains('on')){askOff();guard();return}if(lk){lookOff();guard();return}if(mode==='home'){leave('');return}if(mode==='away'||mode==='load'){guard();return}/*LHB*/if(!first&&mode==='lan'){leave('');return}const i=ORDER.indexOf(cur);
  if(i>0){if(cur==='house'&&hb>0&&!HS.fix){guard();beat(hb-1);return}step(ORDER[i-1]);return}
- const had=!!LX;gen++;clean();E.tx=null;cur='';if(!had||o.k){guard();step('pile');return}$('lan').classList.remove('away');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();lbShow()};
+ const had=!!LX;gen++;clean();E.tx=null;cur='';if(!had||o.k){guard();step('pile');return}$('lan').classList.remove('away');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();lbShow();/*LHB*/if(!first)guard()};
 fvPop=()=>{if(!G)return false;G=0;if(off)off();else stepBack();return true};
 /* the wrong lantern? The language of the phone waits in the corner until this first visit is over. Does Happy not speak it: back to all of them */
 const lbShow=()=>{const b=$('lb'),q=LX&&LX.phone(),p=LX&&q===LX.here?'':q,on=first&&LX&&LX.chosen&&mode!=='lan';b.hidden=!on;if(!on||b.dataset.l===p)return;b.dataset.l=p;b.lang=LX.tag(p||'en');
@@ -1032,7 +1032,7 @@ const awake=()=>{E.expr='happy';E.ts=1;E.tg=.75;noChips();$('skip').textContent=
 async function tapLamp(b){const l=b.dataset.l,same=l===LX.here,m=gen;mode=same?'busy':'away';const ready=same?1:LX.load(l);if(same)LX.set(l);else $('skip').style.visibility=$('met').style.visibility='hidden';lanSeat(b);$('lan').classList.add('away');D.classList.add('lan-off');$('say').classList.add('off');await wait(RM?60:880);if(m!==gen)return;
  awake();jump(330);burst(E.x,E.y-20,26);say(LX.L[l][3],LX.L[l][4],LX.tag(l));await wait(2300);if(m!==gen)return;if(same){lanUp(b);step('pile');return}
  if(await Promise.race([ready,wait(15e3)])){LX.go(l,{first:1,k:o.k||''});return}
- $('skip').style.visibility=$('met').style.visibility='';$('lan').classList.remove('away');D.classList.remove('lan-off');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();await wait(900);say(LX.L[LX.here][2],'That one is out of reach right now. Try again in a moment.')}
+ $('skip').style.visibility=$('met').style.visibility='';$('lan').classList.remove('away');D.classList.remove('lan-off');E.expr='sleep';E.ts=.62;E.tg=.35;lamps();/*LHB*/clearInterval(lanT);await wait(900);say(LX.L[LX.here][2],'That one is out of reach right now. Try again in a moment.')}
 /* the same evening, on the page of the new language */
 async function lanCame(){const l=LX.here,m=gen;D.classList.remove('fv-nb');mode='busy';D.classList.add('lan-on','lan-off');awake();E.s=1;E.glow=.75;const s=$('say');s.lang=LX.tag(l);s.children[0].textContent=LX.L[l][3];s.children[1].textContent=LX.L[l][4];$('lan').innerHTML=LX.lamp(l);const b=$('lan').firstChild;b.style.cssText=`left:${W/2}px;top:${H/2}px;--lanw:${Math.min(W*.43,216)}px;transition:none;animation:none`;lanSeat(b);b.offsetWidth;b.style.transition='';/*EGT*/guard();lbShow();await wait(1300);if(m!==gen)return;lanUp(b);if(o.h){skip();return}step('pile')}
 /* morning spreads out from Ember */
@@ -1049,7 +1049,8 @@ const fgTick=dt=>{if($('ask').classList.contains('on')){fgOff();return}fgI+=dt;l
  if(!e){fgOff();return}if(fgI<w||fgK)return;fgK=k;const q=e.getBoundingClientRect(),f=$('fg');f.style.left=q.left+q.width*(k==='swipe'?.42:.55)+'px';f.style.top=q.top+q.height*(k==='swipe'?.6:mode==='lan'?.7:.6)+'px';f.className='on '+k;if(k==='swipe'&&!RM)e.classList.add('nudge')};
 /* ---- Skip asks first: one tap by mistake must not cost the first visit ---- */
 const askOff=()=>{const a=$('ask');if(a.classList.contains('on')){a.classList.remove('on');D.classList.remove('fv-as');touchT=performance.now()-2200;idle=0;$('skip').focus({preventScroll:true,focusVisible:false})}};
-const askSkip=()=>{if(mode==='home'||mode==='away')return;const a=$('ask');if(a.classList.contains('on'))return;cam=null;a.classList.add('on');D.classList.add('fv-as');setTimeout(()=>a.classList.contains('on')&&a.querySelector('.fv-go').focus({preventScroll:true,focusVisible:false}),60)};
+/*LHB*/let askT=0,homeT=0;/* a second quick tap must not answer a question nobody has read */const askSoon=f=>()=>{if(performance.now()-askT>650)f()};
+const askSkip=()=>{if(mode==='home'||mode==='away')return;const a=$('ask');if(a.classList.contains('on'))return;/*LHB*/askT=performance.now();cam=null;a.classList.add('on');D.classList.add('fv-as');setTimeout(()=>a.classList.contains('on')&&a.querySelector('.fv-go').focus({preventScroll:true,focusVisible:false}),60)};
 const clean=()=>{fgOff();lookOff(1);D.classList.remove('fv-wy','fv-ld','fv-nt','fv-mo');hearts=[];sp=[];shut();$('act').classList.remove('on');$('pile').innerHTML='';papers=[];$('cv2').style.display='none';houseOff();$('lights').classList.add('fv-hide')};
 const step=n=>{gen++;clean();cur=n;D.classList.toggle('fv-ld',n==='pile'||n==='see'||n==='why');mode='busy';guard();lbShow();({pile,see,why,house,home})[n](gen)};
 const fv2=(a,b)=>{D.classList.toggle('fv-nb',!a);D.classList.toggle('fv-hm',!!b)};
@@ -1141,7 +1142,7 @@ function beat(i,quiet){if(i===hb||!HS)return;hb=i;const b=BEAT[i],m=gen;HS.h.que
  say(b.h,b.p).then(()=>{if(m===gen&&hb===i&&!HS.wide)$('house').style.setProperty('--hd',Math.max(HS.top+24,($('say').getBoundingClientRect().bottom+8)/.8)+'px')});if(!quiet)camTo(i);let k=0;const light=()=>{if(m!==gen||hb!==i)return;const e=b.e[k++];if(!e){hEm=b.e.length?{e:b.e[b.e.length-1],rest:1}:null;return}e.classList.add('fh-lit');hEm={e};setTimeout(light,RM?0:b.e.length>5?120:190)};
  if(b.pair)houseTwo();hEm=b.e.length?{e:b.e[0]}:null;setTimeout(light,RM||quiet?60:430)}
 function houseTwo(){const p=$('pair');p.innerHTML=[['calm','calm','First Light','A quiet breathing game at the lake, 3\u00a0minutes.'],['sit','fnd-r-cab','Ember\u2019s cabin','Her home. Cook, play, or sit by the fire with her.']].map(([k,i,a,b])=>`<button type="button" class="fv-pc" data-p="${k}"><i style="background-image:url(img/worlds/${i}.webp)"></i><span><b>${a}</b>${b}</span></button>`).join('');
- if(HS.wide){const r=HS.h.getBoundingClientRect();p.style.cssText=`left:${r.left}px;right:auto;width:${r.width}px;top:${H*.5}px;transform:translateY(-50%)`}else p.style.cssText=`top:${HS.top+(H<620?0:18)}px`}
+ if(HS.wide){const r=HS.h.getBoundingClientRect(),/*LHB*/w=Math.max(r.width,H<520?Math.min(340,W*.5):0),l=document.documentElement.dir==='rtl'?r.left:r.right-w;p.style.cssText=`left:${l}px;right:auto;width:${w}px;top:${H*.5}px;transform:translateY(-50%)`}else p.style.cssText=`top:${HS.top+(H<620?0:18)}px`}
 function house(m){fv2(0,1);told=true;E.expr='open';E.ts=.62;E.tg=.7;if(!(window.happyFind&&happyFind.put)){/* the page is still loading, or it is broken: go on without the house */if(!house.w){house.w=1;$('say').classList.add('off');let n=0;const t=setInterval(()=>{if(m!==gen){clearInterval(t);return}if(window.happyFind&&happyFind.put||n++>24){clearInterval(t);window.happyFind&&happyFind.put?house(m):step('home')}},250);return}step('home');return}
  mode='house';hb=-1;$('hs').scrollTop=0;houseLay();$('house').classList.add('on');cam=null;$('hs').scrollTop=0;
  if(at0>=0){/* back from a room: the same place in the house, the windows from before still lit, and after a moment it goes on */const i=at0;at0=-1;BEAT.slice(0,i).forEach(b=>b.e.forEach(e=>e.classList.add('fv-sn')));(o.sn||[]).forEach(id=>{const e=HS.h.querySelector(`[data-go="${id}"]`);e&&e.classList.add('fv-sn')});beat(i,1);camTo(i,1);soon();return}
@@ -1195,7 +1196,7 @@ function houseTick(dt){const s=$('hs');if(cam){cam.t+=dt/cam.d;const q=Math.min(
 /* ---- 5. one question, six real places ---- */
 const DOORS=[['news','news','Make me smile','Feed'],['calm','calm','Calm me down','First Light'],['sit','fnd-r-cab','Keep me company','Ember\u2019s cabin'],['simple','simple','Explain a worry','Make it simple'],['movies','movies','Help me switch off','Watch'],['heavy','fnd-r-heavy','Be gentle with me','A heavy day']];
 D.querySelector('.fv-doors').innerHTML=DOORS.map(([k,i,a,b])=>`<button class="fv-door" data-p="${k}" style="background-image:url(img/worlds/${i}.webp)"><span>${a}<small>${b}</small></span></button>`).join('');
-function home(){askOff();mode='home';cur='home';fv2(0);guard();lbShow();LSET('happy.fvs','done');if(first&&!localStorage.getItem('happy.onb'))LSET('happy.onb','1');$('lights').classList.add('fv-hide');shut();/* who skipped reads here what Happy is: on the dark sky, where the words are easy to read */D.classList.toggle('fv-nt',!told);if(!told)D.classList.add('fv-wy');else{D.classList.add('fv-mo');if(!RM)sunrise();else $('night').style.opacity=0;nightA=0}$('skip').style.opacity=0;$('skip').style.visibility='hidden';const said=say('What would help right now?',told?'':WHAT);keepRaven();
+function home(){askOff();/*LHB*/homeT=performance.now();mode='home';cur='home';fv2(0);guard();lbShow();LSET('happy.fvs','done');if(first&&!localStorage.getItem('happy.onb'))LSET('happy.onb','1');$('lights').classList.add('fv-hide');shut();/* who skipped reads here what Happy is: on the dark sky, where the words are easy to read */D.classList.toggle('fv-nt',!told);if(!told)D.classList.add('fv-wy');else{D.classList.add('fv-mo');if(!RM)sunrise();else $('night').style.opacity=0;nightA=0}$('skip').style.opacity=0;$('skip').style.visibility='hidden';const said=say('What would help right now?',told?'':WHAT);keepRaven();
  const h=$('home');/*LNK*/const nb=o.k==='in'&&document.querySelector('#ksfTop [data-k=note] b')/*KSF*/;if(nb){o.note=1;const a=$('all');a.className='fv-note';a.innerHTML='<svg viewBox="0 0 26 19" aria-hidden="true"><rect x="1" y="1" width="24" height="17" rx="2.500" fill="#FFFDF8"/><path d="M1.500 2.500 13 11 24.500 2.500" fill="none" stroke="#23150A" stroke-width="1.800" stroke-linejoin="round"/></svg>';a.append('Open '+nb.textContent.replace(/^A /,'the '))}h.classList.add('on');const y=H-h.offsetHeight-R0*.92-8;E.tx=H<520?W*.9:W*.5;E.ty=Math.min(y,seat.y);E.expr='happy';setTimeout(()=>{if(mode==='home')E.expr='open'},1800);const seatH=()=>{if(mode!=='home')return;const a=E.ty-$('say').getBoundingClientRect().bottom;if(a<R0*(told?1.7:.95)){/* no room under the words: she stands at the side */E.tx=W-R0*1.15;E.ts=told?.62:.5}else{E.tx=H<520?W*.9:W*.5;E.ts=Math.min(.9,a/(R0*(told?2.7:1.9)))}};seatH();said.then(seatH);E.tg=.6;
  if(!RM)D.querySelectorAll('.fv-door').forEach((d,i)=>d.animate([{opacity:0,transform:'translateY(40px) scale(.86)'},{opacity:1,transform:'none'}],{duration:520,delay:300+i*70,easing:'cubic-bezier(.2,1.25,.4,1)',fill:'backwards'}));
  setTimeout(()=>{const f=D.querySelector('.fv-door');f&&f.focus({preventScroll:true,focusVisible:false})},1500)}
@@ -1204,10 +1205,12 @@ function skip(){if(mode==='home'||mode==='away')return;askOff();/*LAN*/if(mode==
 /* leave: to one place, or to the whole Home */
 let gone=false;
 const PAGE=['news','slow','sunrise','shake','simple','feedfix','onestep','habits','learn','movies','read'];
-function leave(to,keep){if(gone)return;gone=true;LSET('happy.fvs','done');/*OPN*/const go=()=>{const H0=window.happyHome;
+/*LHB*//* a heavy day is a line of Ember on Home: Back puts the line away and stays in Happy */
+function heavyBack(){const mine=()=>history.state&&history.state.hx==='vis',up=()=>document.querySelector('.emb-bg.on');try{history.pushState({hx:'vis'},'',location.href)}catch(e){return}let seen=0,n=0;const off=()=>{clearInterval(t);removeEventListener('popstate',pop)},pop=()=>{if(mine())return;if(history.state&&history.state.hx)return;off();if(window.happyEmber)happyEmber.bringEnd()},t=setInterval(()=>{if(up()){seen=1;return}if(seen&&mine()){off();history.back()}else if(!seen&&++n>40)off()},250);addEventListener('popstate',pop)}
+function leave(to,keep){if(gone)return;gone=true;keepRaven();LSET('happy.fvs','done');/*OPN*/const go=()=>{const H0=window.happyHome;
  if(to){if(H0&&H0.isOpen)H0.close();if(to==='calm'&&window.firstLight)firstLight.open();else if(!PAGE.includes(to)){/* not a page: opened the way Find opens it */if(H0&&!H0.isOpen)H0.open();setTimeout(()=>window.happyFind&&happyFind.go(to),RM?0:420)}else{if(to==='news'&&window.happyFeed)happyFeed.feed.scrollTop=0;if(location.hash!=='#'+to)location.hash=to}}
  else if(H0&&!H0.isOpen)H0.open()};/* Happy is still coming in: its colour and the sun stand there, and it goes on once it is built */if(document.readyState==='loading'){window.happyOpening&&happyOpening.tint(to&&to!=='calm'?to:'home');document.addEventListener('DOMContentLoaded',()=>past(go))}else past(go)/*EGT*/;$('lb').hidden=true;
-/*EDG: the page goes back up, and this window with it, so nothing jumps. It is not pinned now either: Safari would keep its colour */if(ET){R.classList.remove('fv-ed');D.style.top='-72px';scrollTo(0,0)} R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{keep>=0?visit(to,keep):window.happyOnb&&happyOnb.start();run=false;D.close();D.remove();/*EGT*/if(!G)fvPop=null},RM?0:740)}
+/*EDG: the page goes back up, and this window with it, so nothing jumps. It is not pinned now either: Safari would keep its colour */if(ET){R.classList.remove('fv-ed');D.style.top='-72px';scrollTo(0,0)} R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{keep>=0?visit(to,keep):window.happyOnb&&happyOnb.start();/*LHB*/if(to==='heavy'&&!(keep>=0))heavyBack();run=false;D.close();D.remove();/*EGT*/if(!G)fvPop=null},RM?0:740)}
 /* somebody went into a room from the walk. When they come back to Home, the walk goes on where it was. Not when they went on to another part of Happy, not after ten minutes, and never while a sign-in code is on its way: then the house only flies into the magnifier */
 function visit(to,i){const t0=Date.now(),here=()=>location.hash.slice(1).split(/[/?&]/)[0];let up=false,no=0,base=null;if(first)LSET('happy.onb','1');
  /* a heavy day is a small line of Ember on Home and Tonight is a card on Home, no pages: the Back button leads here, it must not leave Happy */const tn=to==='ton'&&!!document.getElementById('tntCard'),hv=to==='heavy'||tn;let bk=false;const mine=()=>history.state&&history.state.hx==='vis';if(hv){try{history.pushState({hx:'vis'},'',location.href)}catch(e){}addEventListener('popstate',()=>{if(mine())return;bk=true;const b=document.querySelector('.emb-bg.on');if(b&&window.happyEmber)happyEmber.bringEnd()})}
@@ -1219,7 +1222,7 @@ function visit(to,i){const t0=Date.now(),here=()=>location.hash.slice(1).split(/
   clearInterval(T);if(first){LSET('happy.fvs','on');try{localStorage.removeItem('happy.onb')}catch(e){}}const on=()=>start({...o,k:o.k||'home',lan:0,h:0,at:i,sn:[...seenW]});if(mine()){history.back();setTimeout(on,120)}else on()},150)}
 $('skip').onclick=askSkip;/*LNK*/const skT=t=>{if(o.k==='read'&&!D.classList.contains('acc-met'))$('skip').textContent=t};/*ACC*/if(window.happyKeep&&happyKeep.auth&&!happyKeep.auth.on()||!window.happyKeep&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token')){D.classList.add('acc-met');$('skip').textContent='Skip'}if(RM)D.classList.add('fv-rm');$('met').onclick=()=>{leave('');/*OPN*/let n=0;const w=()=>window.happyAcc&&!(window.happyOpening&&happyOpening.on)?(happyAcc.open('in'),back()):n++<200&&setTimeout(w,150);setTimeout(w,RM?200:900);
  const back=()=>{if(!first)return;let up=0,no=0;const t=setInterval(()=>{const K=window.happyKeep;if(K&&K.auth&&K.auth.on()||no>4&&!up){clearInterval(t);return}if(window.happyOver&&happyOver()){up=1;no=0;return}if(++no<4)return;if(!up)return;clearInterval(t);let c=null;try{c=JSON.parse(localStorage.getItem('happy.acc.code'))}catch(e){}if(c&&Date.now()-c.t<9e5||!window.happyHome||!happyHome.isOpen)return;LSET('happy.fvs','on');try{localStorage.removeItem('happy.onb')}catch(e){}start(o)},300)}};
-D.querySelector('.fv-doors').onclick=e=>{const b=e.target.closest('.fv-door');if(b)leave(b.dataset.p)};$('nx').onclick=nextB;$('ask').querySelector('.fv-go').onclick=askOff;$('ask').querySelector('.fv-no').onclick=skip;$('shd').onclick=askOff;D.addEventListener('pointerdown',fgOff,true);
+D.querySelector('.fv-doors').onclick=e=>{const b=e.target.closest('.fv-door');if(b&&/*LHB*/performance.now()-homeT>900)leave(b.dataset.p)};$('nx').onclick=nextB;$('ask').querySelector('.fv-go').onclick=/*LHB*/askSoon(askOff);$('ask').querySelector('.fv-no').onclick=askSoon(skip);$('shd').onclick=askSoon(askOff);D.addEventListener('pointerdown',fgOff,true);
 /* a window comes forward, lit or not. Anywhere else goes on to the next step */
 $('pair').onclick=e=>{const b=e.target.closest('.fv-pc');if(b&&mode==='house')look(b.dataset.p,b.firstChild)||leave(b.dataset.p,hb)};$('hs').onclick=e=>{if(mode!=='house')return;const b=e.target.closest('.fhr[data-go],.fhd[data-go]');if(!b||!look(b.dataset.go))nextB()};$('look').onclick=e=>{if(e.target===$('look'))lookOff()};
 for(const t of['pointerdown','wheel','touchmove'])$('hs').addEventListener(t,()=>{if(t!=='pointerdown'){touchT=performance.now()}cam=null},{passive:true});let sT=0;$('hs').addEventListener('scroll',()=>{if(cam||mode!=='house'||!HS||HS.fix||performance.now()-touchT>1200)return;touchT=performance.now();clearTimeout(sT);sT=setTimeout(()=>{if(mode!=='house')return;const mid=$('hs').scrollTop+(HS.top+H-76)/2;let i=0,d=1e9;BEAT.forEach((b,k)=>{const q=Math.abs((k?b.c:HS.top+HS.u*140)-mid);if(q<d){d=q;i=k}});beat(i,1)},90)},{passive:true});
@@ -1237,7 +1240,7 @@ addEventListener('resize',()=>{if(!run)return;if(EDG&&!gone){edge();eRest()}cons
 show();D.focus();size();if(EDG){/*before our own step in the history: the way back out would put the old 72 px back on Home*/const own=()=>{if(!gone)try{history.scrollRestoration='manual'}catch(e){}};own();addEventListener('pagehide',own);edge();eUp.addEventListener('change',()=>run&&!gone&&edge());
  addEventListener('scroll',()=>{if(run)eRest()},{passive:true});D.addEventListener('touchstart',()=>{eHeld=true},{passive:true,capture:true});for(const k of['touchend','touchcancel'])D.addEventListener(k,e=>{eHeld=e.touches.length>0;clearTimeout(eT);eT=setTimeout(()=>run&&eRest(),160)},{passive:true,capture:true});
  D.addEventListener('keydown',e=>{if(e.key==='Escape')D.dispatchEvent(new Event('cancel',{cancelable:true}))})}
-E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');const begin=()=>{/*LAN*/R.classList.remove('lan-go');if(at0>=0){mode='busy';awake();nightA=1;$('night').style.opacity=1;houseLoad();step('house');return}if(LX&&o.lan)lanCame();else if(LX&&!LX.chosen)lamps();else /*LNK*/{mode='busy';awake();E.expr='happy';const m=gen,l=LX&&LX.here;o.k==='in'?say('You are in.','Ember will show you around.'):l&&say(LX.L[l][3],LX.L[l][4]);jump(300);guard();lbShow();wait(l||o.k?1700:200).then(()=>m===gen&&step('pile'))}};/*OPN*/const O=window.happyOpening,ln=LX&&!LX.chosen;if(!O||LX&&o.lan||at0>=0)begin();else{const m=gen;mode='load';D.classList.add('fv-load');O.all([O.letters(),O.pic(`img/welcome/hill-eve${W>800?'-w':''}.webp`),ln&&O.pic('img/welcome/lantern1.webp'),ln&&O.pic('img/welcome/lantern2.webp'),ln&&O.pic('img/welcome/lantern3.webp'),ln&&document.fonts&&document.fonts.load('500 18px "Lan Deva"','\u0928').catch(()=>{})],7000).then(()=>{D.classList.remove('fv-load');if(m===gen&&mode==='load'&&!gone){mode='busy';begin()}})}requestAnimationFrame(loop);
+E.x=seat.x;E.y=seat.y;$('lights').classList.add('fv-hide');const begin=()=>{/*LAN*/R.classList.remove('lan-go');/*LHB*/if(!first&&at0<0)guard();/* opened from inside Happy: Back stays in Happy */if(at0>=0){mode='busy';awake();nightA=1;$('night').style.opacity=1;houseLoad();step('house');return}if(LX&&o.lan)lanCame();else if(LX&&!LX.chosen)lamps();else /*LNK*/{mode='busy';awake();E.expr='happy';const m=gen,l=LX&&LX.here;o.k==='in'?say('You are in.','Ember will show you around.'):l&&say(LX.L[l][3],LX.L[l][4]);jump(300);guard();lbShow();wait(l||o.k?1700:200).then(()=>m===gen&&step('pile'))}};/*OPN*/const O=window.happyOpening,ln=LX&&!LX.chosen;if(!O||LX&&o.lan||at0>=0)begin();else{const m=gen;mode='load';D.classList.add('fv-load');O.all([O.letters(),O.pic(`img/welcome/hill-eve${W>800?'-w':''}.webp`),ln&&O.pic('img/welcome/lantern1.webp'),ln&&O.pic('img/welcome/lantern2.webp'),ln&&O.pic('img/welcome/lantern3.webp'),ln&&document.fonts&&document.fonts.load('500 18px "Lan Deva"','\u0928').catch(()=>{})],7000).then(()=>{D.classList.remove('fv-load');if(m===gen&&mode==='load'&&!gone){mode='busy';begin()}})}requestAnimationFrame(loop);
 window.happyFirst={go:leave,E,get mode(){return mode}};
 }
 /*LNK START: people who come by a link (invite, book, a shared section) see what they came for first. Then Ember offers the game, once, with Skip.
@@ -2979,7 +2982,7 @@ function wShow(anim){
 const wTop=()=>$('movies').scrollTo({top:0,behavior:reduce||/*MOT*/document.documentElement.classList.contains('fel-vt')?'auto':'smooth'});
 function wMinis(){const day=Math.floor(Date.now()/864e5);const used=new Set();document.querySelectorAll('.tmini').forEach(el=>{const t=+el.dataset.t;const L=W.filter(w=>FIT[t](w)&&!used.has(w.yt)).sort((a,b)=>(b.r||0)-(a.r||0)).slice(0,9);if(!L.length)return;const P=[0,1,2].map(i=>L[(day*3+i)%L.length]);P.forEach(w=>used.add(w.yt));el.innerHTML=P.map(w=>`<button type="button" class="wmini" data-yt="${esc(w.yt)}" aria-label="Play trailer: ${esc(w.t)}"><span class="mt"><img alt="" loading="lazy" src="${thumb(w.yt)}"></span><span class="mn">${esc(w.t)}</span></button>`).join('')})}
 wMinis();
-$('wLuck').addEventListener('click',async()=>{wt=0;wm='';save();wShow(true);wTop();await deal(true);setTimeout(()=>{pickOne();setTimeout(()=>{const l=document.querySelector('#wDeal .card.lit');if(l)l.scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:820px)').matches?'start':'center'})},reduce?50:1900)},reduce?0:350)});
+$('wLuck').addEventListener('click',async()=>{wt=0;wm='';save();wShow(true);wTop();await deal(true);setTimeout(()=>{pickOne();setTimeout(()=>{const l=document.querySelector('#wDeal .card.lit');if(l)l.scrollIntoView({behavior:reduce?'auto':'smooth',block:matchMedia('(max-width:600px)').matches?'start':/*LHB*/'nearest'})},reduce?50:1900)},reduce?0:350)});
 
 const save=()=>{store.set('w-t',wt);store.set('w-m',wm);store.set('w-l',wl)};
 $('wTime').addEventListener('click',e=>{const mi=e.target.closest('.wmini');if(mi){const w=W.find(x=>x.yt===mi.dataset.yt);play(mi.dataset.yt,w&&w.t);return}const b=e.target.closest('.tm');if(!b)return;wt=+b.dataset.t;if(wm===null)wm='';/*EGT: the mood stays with every time*/if(wt!==20&&wm==='curious')wm=null;save();wShow(true);wTop();if(stage()===3)deal(true)});
@@ -3005,8 +3008,8 @@ wShow(false);if(stage()===3)deal(false);
 const ff=$('feedfix'),chs=[...ff.querySelectorAll('.ch')];
 ff.classList.add('anim');
 $('ffNav').innerHTML=chs.map((c,i)=>`<button type="button" data-c="${i}" aria-label="${esc(c.getAttribute('aria-label'))}"><i></i></button>`).join('');
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');const i=chs.indexOf(en.target);$('ffNav').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i));$('ffNav').style.color=getComputedStyle(en.target).color;ffDark=/\bc[12]\b/.test(en.target.className);ff.style.setProperty('--band',getComputedStyle(en.target).backgroundColor);if(typeof hdr==='function')hdr();if(en.target.classList.contains('c2'))setTimeout(()=>$('ffBars').classList.add('seen'),250)}}),{root:ff,threshold:.35});
-chs.forEach(c=>io.observe(c));
+let /*LHB*/io=null,ioP=null;const ioF=es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');const i=chs.indexOf(en.target);$('ffNav').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i));$('ffNav').style.color=getComputedStyle(en.target).color;ffDark=/\bc[12]\b/.test(en.target.className);ff.style.setProperty('--band',getComputedStyle(en.target).backgroundColor);if(typeof hdr==='function')hdr();if(en.target.classList.contains('c2'))setTimeout(()=>$('ffBars').classList.add('seen'),250)}});
+/*LHB*//* on a phone the page scrolls, not this box */const ioS=()=>{const p=document.documentElement.classList.contains('phn-doc');if(p===ioP)return;ioP=p;io&&io.disconnect();io=new IntersectionObserver(ioF,p?{rootMargin:'-50% 0px -50% 0px'}:{root:ff,threshold:.35});chs.forEach(c=>io.observe(c))};ioS();new MutationObserver(ioS).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 $('ffNav').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)chs[+b.dataset.c].scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 // c1 simulator
@@ -3519,7 +3522,7 @@ feed.addEventListener('click',e=>{
  const gcb=e.target.closest('.gc');if(gcb&&!gcb.classList.contains('open')){gcb.classList.add('open');gcb.setAttribute('aria-label','Golden card, opened');tap(gcb,e);return}
  const fl=e.target.closest('.flip');if(fl){fl.classList.toggle('flipped');return}
  if(e.target.closest('[data-top]'))go(0);
- if(e.target.closest('[data-more]')){redeal();go(2);return}
+ if(e.target.closest('[data-more]')){/*LHB*/{const S=seenAll(),m=Math.floor(Date.now()/6e4);for(const f of ORDER)if(/story|clip|joke|smart|simple|num|gold/.test(f.k)&&!S[idOf(f)])S[idOf(f)]=m;store.set('feed.seen',S)}redeal();go(2);return}
  if(e.target.closest('[data-simple]'))show('simple');
  if(e.target.closest('[data-curious]')){show('movies');document.querySelector('#wxSeg [data-w=c]')?.click()}
  const yt=e.target.closest('[data-yt]');if(yt&&!window.claude){e.preventDefault();if(!yt.querySelector('iframe')){const fr=document.createElement('iframe');fr.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt.dataset.yt)}?autoplay=1&playsinline=1&rel=0`;fr.title=yt.getAttribute('aria-label');fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;yt.appendChild(fr)}return}
@@ -4403,12 +4406,13 @@ const back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const W=320,H=190;
 const L=(d,cls,dl)=>`<path class="${cls} dl" pathLength="1" style="--d:${dl}" d="${d}"/>`;
 const T=(x,y,s,o={})=>`<text x="${x}" y="${y}" class="${o.c||''} df" style="--d:${o.d||0}" text-anchor="${o.a||'middle'}" font-size="${o.fs||12}" font-weight="${o.fw||500}">${esc(s)}</text>`;
-const svg=(b,vb)=>`<svg viewBox="${vb||`0 0 ${W} ${H}`}" role="img" aria-hidden="true">${b}</svg>`;
+const svg=(b,vb)=>`<svg style="direction:ltr" viewBox="${vb||`0 0 ${W} ${H}`}" role="img" aria-hidden="true">${b}</svg>`;
 const DRAW={
  timeline(d){const xs=[50,160,270];let b=L('M20 120H300','sk',0);
   if(d.mode==='calm'){b+=L('M40 120 L50 66 L60 120','sk',.5)+L('M150 120 L160 52 L170 120','sk',.8)+L('M175 116 C215 112 255 110 300 108','sa',1.2)}
   else b+=L('M24 112 C110 108 180 92 300 40','sa',1);
-  xs.forEach((x,i)=>{const p=d.pts[i];if(!p)return;b+=`<circle class="sk dl dot" pathLength="1" style="--d:${.3+i*.35}" cx="${x}" cy="120" r="6"/>`+T(x,146,p[0],{fw:700,fs:13,d:.4+i*.35})+T(x,164,p[1],{c:'mu',d:.5+i*.35})});
+  /*LHB*//* two long names side by side: the middle one stands a line lower */const lw=i=>d.pts[i]?String(d.pts[i][1]).length*6.2:0,lo=lw(0)+lw(1)>190||lw(1)+lw(2)>210;
+  xs.forEach((x,i)=>{const p=d.pts[i];if(!p)return;b+=`<circle class="sk dl dot" pathLength="1" style="--d:${.3+i*.35}" cx="${x}" cy="120" r="6"/>`+T(x,146,p[0],{fw:700,fs:13,d:.4+i*.35})+T(x,lo&&i===1?179:164,p[1],{c:'mu',d:.5+i*.35})});
   if(d.note)b+=T(300,26,d.note,{a:'end',c:'ac',fw:700,fs:12.5,d:1.8});
   return svg(b)},
  bars(d){const n=d.bars.length;
@@ -4480,9 +4484,9 @@ sh.addEventListener('pointerout',e=>{const c=pnl(e);if(c&&e.pointerType==='mouse
 sh.addEventListener('focusin',e=>{const c=pnl(e);if(c)act(c,true)});
 sh.addEventListener('focusout',e=>{const c=pnl(e);if(c)act(c,false)});
 function norm(t){return t.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>1)}
-/*BUG3*/const/*LTP*/ LITTLE=new Set('love loves loved an and are at be can cant do dont for from get going has have how if in is it its me my no not of on or our so that the there this to too us want was we what when why will with you your'.split(' '));
-function find(s){const all=norm(s),big=all.filter(w=>!LITTLE.has(w)),qs=big.length?big:all;/* little words only count when there is nothing else */if(!qs.length)return[];
- return SIMPLE.map(x=>{const keys=norm(x.k+' '+x.t+' '+x.f+' '+x.g);let sc=0;qs.forEach(w=>{if(keys.includes(w))sc+=3;else if(w.length>3&&keys.some(k=>k.startsWith(w)||(w.startsWith(k)&&k.length>3)))sc+=1});return[sc,x]}).filter(r=>r[0]>0).sort((a,b)=>b[0]-a[0]).map(r=>r[1])}
+/*BUG3*/const/*LTP*/ LITTLE=new Set('love loves loved an and are at be can cant do dont for from get going has have how if in is it its me my no not of on or our so that the there this to too us want was we what when why will with you your'.split(' '));/*LHB*//* words about yourself, not about a topic of the news */const SELF=new Set('feel feeling feels felt down sad lonely alone broke broken nobody likes like hate hates school stressed stress im ive about up stop always never boyfriend girlfriend friend friends'.split(' ')),LOST=/^(lost|lose|losing|fired|quit|perdi|perdido|perder|perdu|perdre|verloren|verliere|verlieren|entlassen|gekuendigt)$/;let sure=false;/* is the first answer clearly the one? */
+function find(s){sure=false;const all=norm(s),/*LHB*/own=all.filter(w=>!LITTLE.has(w)),big=all.length>1?own.filter(w=>!SELF.has(w)):own,qs=big.length?big:own.length?[]:all,lost=qs.some(w=>LOST.test(w));/* little words only count when there is nothing else */if(!qs.length)return[];
+ return SIMPLE.map(x=>{const keys=norm(x.k+' '+x.t+' '+x.f+' '+x.g);let sc=0;qs.forEach(w=>{if(keys.includes(w))sc+=3;else if(w.length>3&&keys.some(k=>k.startsWith(w)||(w.startsWith(k)&&k.length>3)))sc+=1});/*LHB*/if(lost&&x.id==='layoffs'&&sc)sc+=4;return[sc,x]}).filter(r=>r[0]>0).sort((a,b)=>b[0]-a[0]).map((r,i,R)=>{if(!i)sure=R.length<2||r[0]>=3&&r[0]>R[1][0];return r[1]})}
 /*LTP*//* a sentence about dying or being hurt is not a topic: the list stays as it is, with one small question over it */const dark=s=>!!(window.happyWords&&happyWords.hard(s));
 let sample=null;window.claude?.use?.('sample').then(s=>{sample=s}).catch(()=>{});
 function filterAll(s){const hits=s.length<2||/*LTP*/dark(s)?null:new Set(find(s).map(x=>x.id));let n=0;
@@ -4490,7 +4494,7 @@ function filterAll(s){const hits=s.length<2||/*LTP*/dark(s)?null:new Set(find(s)
  emptyEl.hidden=!!n;if(!n)emptyEl.innerHTML=`<p>Not in our list yet. Try another word.</p>${sample?'<button type="button" data-ai>Ask AI instead</button>':''}`}
 function showAll(on){allv.hidden=!on;sh.hidden=on;bar.hidden=on;sec.scrollTop=0;if(on){q.value='';filterAll('');if(matchMedia('(hover: hover)').matches)setTimeout(()=>q.focus({preventScroll:true}),60)}}
 q.addEventListener('input',()=>filterAll(q.value.trim()));/*LTP*/if(window.happyWords)happyWords.ask(q,q.closest('.m4-top'));
-window.happySimple={open:id=>open(byId(id))};/*LRN*/$('m3Form').addEventListener('submit',e=>{e.preventDefault();/*LTP*/if(dark(q.value))return;const r=find(q.value);if(r.length)open(r[0])});
+window.happySimple={open:id=>open(byId(id))};/*LRN*/$('m3Form').addEventListener('submit',e=>{e.preventDefault();/*LTP*/if(dark(q.value))return;const r=find(q.value);if(r.length&&/*LHB*/sure)open(r[0]);else q.blur()});
 function grow(el,x){if(!x)return;if(reduce){open(x);return}/*MOT*/if(window.happyFeel&&(document.startViewTransition||document.documentElement.classList.contains('phn-doc'))){happyFeel.change(()=>open(x),{tile:el,step:1});return}
  const r=el.getBoundingClientRect(),o=document.createElement('div');o.className='m4-grow';o.setAttribute('aria-hidden','true');
  o.style.cssText=`--c:${col(x)};left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(o);
@@ -4509,11 +4513,12 @@ let io=null,vidOn=false,scrs=[];
 /*EGT*/addEventListener('happy:floor',()=>{if(vidOn){ansEl.querySelectorAll('.m2-vid iframe').forEach(f=>f.remove());vidOff()}});
 const vidOff=()=>{if(vidOn){vidOn=false;window.dispatchEvent(new CustomEvent('happy:video',{detail:{playing:false}}))}};
 const ticks=document.createElement('nav');ticks.className='m3-ticks';ticks.setAttribute('aria-label','Answer screens');ticks.hidden=true;$('m2').appendChild(ticks);
-function countUp(el){const raw=el.dataset.n||'',m=raw.match(/\d[\d,.]*/);if(!m||reduce){el.textContent=raw;return}
+function countUp(el){const raw=el.dataset.n||'',m=raw.match(/\d[\d,.]*/);if(!m||reduce||/*LHB*//^(19|20)\d\d$/.test(raw.trim())){el.textContent=raw;return}
  const tgt=parseFloat(m[0].replace(/,/g,'')),dec=(m[0].split('.')[1]||'').length,pre=raw.slice(0,m.index),post=raw.slice(m.index+m[0].length),t0=performance.now(),D=1300;
  const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3),v=tgt*e;el.textContent=pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'))+post;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/*LHB*/let allY=0;
 function open(x){
- if(!x)return;vidOff();
+ if(!x)return;vidOff();if(!pick.hidden)allY=allv.hidden?0:sec.scrollTop;
  const i=SIMPLE.indexOf(x),nx=SIMPLE.filter(y=>y.g===x.g&&y.id!==x.id)[0]||SIMPLE[(i+1)%SIMPLE.length];
  const nxt=SIMPLE[(i+1)%SIMPLE.length].g===x.g?SIMPLE[(i+1)%SIMPLE.length]:nx;
  const v1=(x.v||[])[0],v2=(x.v||[])[1];
@@ -4534,10 +4539,10 @@ function open(x){
  io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const s=en.target,k=scrs.indexOf(s);
    sec.style.setProperty('--hb',s.dataset.hb);sec.style.setProperty('--tk',s.dataset.dk==='1'?'#FAF3E6':'#261815');document.documentElement.classList.toggle('hd-sd',s.dataset.dk==='1');s.classList.add('on');ticks.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===k));
    const f=s.querySelector('.m2-draw');if(f&&!f.classList.contains('go'))f.classList.add('go');
-   const n=s.querySelector('.m3-big');if(n&&!n.dataset.done){n.dataset.done=1;countUp(n)}}),{root:sec,threshold:.55});
+   const n=s.querySelector('.m3-big');if(n&&!n.dataset.done){n.dataset.done=1;countUp(n)}}),/*LHB*/document.documentElement.classList.contains('phn-doc')?{rootMargin:'-50% 0px -50% 0px'}:{root:sec,threshold:.55});
  scrs.forEach(s=>io.observe(s));
 }
-function close(){vidOff();ansEl.hidden=true;ansEl.innerHTML='';ticks.hidden=true;sec.classList.remove('story');pick.hidden=false;sec.style.setProperty('--hb','#FAF3E6');sec.style.setProperty('--tk','#261815');document.documentElement.classList.remove('hd-sd');sec.scrollTop=0}
+function close(){vidOff();ansEl.hidden=true;ansEl.innerHTML='';ticks.hidden=true;sec.classList.remove('story');pick.hidden=false;sec.style.setProperty('--hb','#FAF3E6');sec.style.setProperty('--tk','#261815');document.documentElement.classList.remove('hd-sd');sec.scrollTop=/*LHB*/allY}
 ticks.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)scrs[+b.dataset.t]?.scrollIntoView({behavior:reduce?'auto':'smooth'})});
 ansEl.addEventListener('click',e=>{
  if(e.target.closest('[data-back]')){close();return}
@@ -4564,7 +4569,7 @@ if(logo){
  const btn=document.createElement('button');btn.type='button';btn.className='sclk';btn.hidden=true;
  btn.innerHTML=`<svg viewBox="0 0 66 18" aria-hidden="true"><defs><radialGradient id="sclkG" cx="40%" cy="35%"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".6" stop-color="#FFB54D"/><stop offset="1" stop-color="#FF8A3D"/></radialGradient></defs><line class="hz" x1="0" x2="66" y1="15" y2="15"/><circle class="sn" cx="33" cy="6" r="3.4"/></svg><span class="sh"><span class="sv">New stories are in</span></span>`;
  logo.appendChild(btn);
- btn.addEventListener('click',e=>{e.stopPropagation();const n=document.getElementById('t-news');if(n)n.click()});
+ btn.addEventListener('click',e=>{e.stopPropagation();/*LHB*/if(window.happySec)happySec('news');if(window.happyHome&&happyHome.isOpen)happyHome.close()});
  const tick=()=>{const a=Date.now()-ED;btn.hidden=!(a>=0&&a<54*36e5)};
  tick();setInterval(tick,6e4);
 }
@@ -4943,7 +4948,7 @@ addEventListener('hashchange',wakeLoop);
 function loop(now){
  /*BUG4*/{const g=now-ranAt;ranAt=now;if(g>1500){cardT0+=g;if(covT)covT+=g}}
  const d=Math.max(0,Math.min(1,H.day)),dk=Math.max(0,Math.min(1,(d-.55)/.35)).toFixed(3);
- const lyrH=mode!=='rap'||H.feed.hidden;
+ const lyrH=mode!=='rap'||H.feed.hidden||/*LHB*/!(H.active>0)||innerWidth>820&&innerHeight<700;
  if((H.feed.hidden||homeOn())&&!(ctx&&mode!=='off'&&ctx.state==='running')&&!FX.length&&!auto&&sheet.hidden){
   if(!rested){rested=true;g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,innerWidth,innerHeight);bass=0;flare=0;sv(mp,'--b','0.000');sunEl.__op='0';sunEl.style.opacity=0}
   sv(mp,'--dk',dk);sv(lyr,'--dk',dk);if(lyr.hidden!==lyrH)lyr.hidden=lyrH;
@@ -4951,7 +4956,7 @@ function loop(now){
   setTimeout(()=>{if(rested)requestAnimationFrame(loop)},250);return}
  rested=false;
  requestAnimationFrame(loop);
- sv(mp,'--dk',dk);sv(lyr,'--dk',dk);if(!lyr.hidden){const tb=document.querySelector('.top');sv(lyr,'--lt',((tb?tb.getBoundingClientRect().bottom:50)+8)+'px')}
+ sv(mp,'--dk',dk);sv(lyr,'--dk',dk);if(!lyr.hidden){const /*LHB*/sr=$('spRow'),tb=sr&&!sr.hidden&&sr.offsetHeight?sr:document.querySelector('.top');sv(lyr,'--lt',((tb?tb.getBoundingClientRect().bottom:50)+8)+'px')}
  {const want=(now-scrollT<900)||(innerWidth>820&&(H.feed.hidden||innerWidth<1240||H.active>0&&innerWidth<1520));mp.classList.toggle('mini',want&&sheet.hidden&&!mp.matches(':hover,:focus-within'))}
  // audio analysis: smoothed bass drives the sun and the disc
  let v=0;
@@ -5223,7 +5228,7 @@ $('ldSkip').addEventListener('click',()=>go('news'));
 $('ldSur').addEventListener('click',()=>{const ids=Object.keys(D).filter(k=>k!=='learn'&&(k!=='calm'||window.firstLight));go(ids[Math.floor(Math.random()*ids.length)])});
 /*BUG3*//* Escape closes one thing at a time: look first (before any panel closes itself), then leave Home only if nothing was open on top of it */
 let escOver=false;addEventListener('keydown',e=>{if(e.key==='Escape')escOver=(window.happyOver&&happyOver())||!!document.querySelector('.emb-bg.on')},true);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!escOver&&!document.documentElement.classList.contains('jar-open')&&!ld.hidden&&!ld.classList.contains('ld-out'))go(location.hash&&location.hash!=='#home'?location.hash.slice(1):'news')});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!escOver&&!document.documentElement.classList.contains('jar-open')&&!ld.hidden&&!ld.classList.contains('ld-out')/*LHB*/&&location.hash&&location.hash!=='#home')go(location.hash.slice(1))});
 /* logo opens the landing again */
 document.querySelectorAll('.top .logo').forEach(l=>{l.style.cursor='pointer';l.setAttribute('role','button');l.tabIndex=0;l.setAttribute('aria-label','Happy home: what would help right now?');
  l.addEventListener('click',open);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
@@ -5379,8 +5384,8 @@ sec.addEventListener('click',e=>{
 /* hero: running track turns into a real path as you scroll */
 const hero=$('lbHero'),pimg=$('lbPathImg');let pLoaded=false;
 function loadPath(){if(pLoaded)return;pLoaded=true;pimg.src=loc('path');pimg.onerror=()=>pimg.remove()}
-let raf=0,hh=0,hx=0,pw='';/*BFX: scroll share, then the colour at the top of the scene*/const LBT=[[0,214,96,64],[.22,205,96,66],[.39,192,100,76],[.78,166,126,113],[1,156,144,137]],lbt=p=>{let i=1;while(i<4&&p>LBT[i][0])i++;const a=LBT[i-1],b=LBT[i],k=(p-a[0])/(b[0]-a[0]);return`rgb(${[1,2,3].map(n=>Math.round(a[n]+(b[n]-a[n])*k))})`};const stick=hero.querySelector('.lb-stick');addEventListener('resize',()=>{hh=0});
-function tick(){raf=0;const y=sec.scrollTop;if(!hh){/*BFX*/hx=parseFloat(getComputedStyle(hero).getPropertyValue('--lbx'))||0;hh=hero.offsetHeight-sec.clientHeight-hx}const h=hh,p=Math.max(0,Math.min(1,y/(h||1)));if(pw!==(pw=p.toFixed(3))){stick.style.setProperty('--p',pw);if(hx)stick.parentNode.style.setProperty('--lbt',lbt(p))}
+let raf=0,hh=0,hx=0,hd=null,pw='';/*BFX: scroll share, then the colour at the top of the scene*/const LBT=[[0,214,96,64],[.22,205,96,66],[.39,192,100,76],[.78,166,126,113],[1,156,144,137]],lbt=p=>{let i=1;while(i<4&&p>LBT[i][0])i++;const a=LBT[i-1],b=LBT[i],k=(p-a[0])/(b[0]-a[0]);return`rgb(${[1,2,3].map(n=>Math.round(a[n]+(b[n]-a[n])*k))})`};const stick=hero.querySelector('.lb-stick');addEventListener('resize',()=>{hh=0});
+function tick(){raf=0;const y=sec.scrollTop;const d=R.classList.contains('phn-doc');if(!hh||d!==hd){/*BFX*/hd=d;pw='';hx=parseFloat(getComputedStyle(hero).getPropertyValue('--lbx'))||0;hh=hero.offsetHeight-sec.clientHeight-hx}const h=hh,p=Math.max(0,Math.min(1,y/(h||1)));if(pw!==(pw=p.toFixed(3))){stick.style.setProperty('--p',pw);if(hx)stick.parentNode.style.setProperty('--lbt',lbt(p))}
  R.classList.toggle('hd-slow',!sec.hidden&&y>h+40);
  R.classList.toggle('hd-slowhero',!sec.hidden&&y<=h+40);
  const end=y>h&&sec.querySelector('.lb-end');if(end&&!end.classList.contains('in')&&end.getBoundingClientRect().top<innerHeight*.85)end.classList.add('in')}
@@ -5675,6 +5680,7 @@ function go(id,dir){
  routing=true;$(TAB[id]).click();routing=false;
  if(dir&&!reduce){const el=$(id);el.classList.remove('sp-in-r','sp-in-l');void el.offsetWidth;el.classList.add(dir>0?'sp-in-r':'sp-in-l');setTimeout(()=>el.classList.remove('sp-in-r','sp-in-l'),400)}
 }
+/*LHB*/window.happySec=id=>go(id);/* code that wants one section asks here: a click on a menu button by code opens the one you used last, or nothing */
 function buildRow(sp,cur){
  const key=sp.k+':'+cur;if(row.dataset.k===key)return;row.dataset.k=key;
  row.textContent='';
@@ -6423,7 +6429,8 @@ addEventListener('resize',fq);setInterval(()=>{if(!document.hidden&&!(window.hap
   new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']});
   panels.forEach(P=>new MutationObserver(sync).observe(P,{attributes:true,attributeFilter:['hidden','style']}));
   /*AND: turned on its side (wider than 600) the screens scroll in their own box again, turned back the page scrolls. The place is kept */
-  const turn=()=>{const on=mq.matches,F=window.happyFeed;if(on===R.classList.contains('phn-doc'))return;const card=P=>P.id==='news'&&F?(P.querySelectorAll('.r')[F.active]||P).offsetTop:null;
+  /*LHB*//* when the phone tells us that it was turned, the Feed already stands at the top: so the card is noted while nothing turns */let kW=innerWidth,kC=0,kT=0;const kN=()=>{const F=window.happyFeed;if(F&&!F.hidden&&innerWidth===kW)kC=F.active};setInterval(kN,300);addEventListener('resize',()=>{clearTimeout(kT);kT=setTimeout(()=>{kW=innerWidth},900)});
+  const turn=()=>{const on=mq.matches,F=window.happyFeed;if(on===R.classList.contains('phn-doc'))return;const /*LHB*/kc=kC,card=P=>P.id==='news'&&F?(P.querySelectorAll('.r')[kc]||P).offsetTop:null;if(kc>0&&F&&!F.hidden)for(const w of[260,700])setTimeout(()=>{const r=document.querySelectorAll('#news .r')[kc];if(r&&mq.matches===on&&!F.hidden&&Math.abs(r.getBoundingClientRect().top)>innerHeight*.35)r.scrollIntoView({block:'start'})},w);
    if(!on){const o=act,y=lastY;act=null;saved.clear();if(o)o.classList.remove('phn-act');R.classList.remove('phn-doc','phn-feed','phn-sp-hide','phn-bar-min');if(o)ST.set.call(o,card(o)??y)}
    else{const n=pick(1),y=n?ST.get.call(n):0;R.classList.add('phn-doc');sync();if(n&&n===act)window.scrollTo(0,card(n)??y)}};
   mq.addEventListener('change',turn);
@@ -7001,7 +7008,7 @@ const api={e:()=>0,onpick:null,onwash:null,force:false,pick,size,draw,view,snap,
  penUp(){lp=null},wash(){if(!wave)wave=performance.now()},waving:()=>!!wave,busy:()=>!!(wave||parts.length||star||wobP||wet>0),
  sandTop:()=>{const v=view();return(((SAND[asp][1]-.004)-v.ay)/v.cy+.5)*H},pxDeg:()=>{const c=CAM[scene+asp],v=view();return c.vf*v.cy/H},
  look(x,y){PX.tx=x;PX.ty=y},scene:()=>scene,asp:()=>asp,
- speed(ms){ /* a slow phone gets fewer pixels, not a slower picture */avg=avg?avg*.92+ms*.08:ms;if(++frames>50&&avg>41&&q>.55){q=Math.max(.55,q-.15);frames=0;avg=0;size()}},
+ speed(ms){ /* a slow phone gets fewer pixels, not a slower picture */avg=avg?avg*.92+ms*.08:ms;if(++frames>50&&avg>41&&q>.55){q=Math.max(.55,q-.15);frames=0;avg=0;size();/*LHB*//* a new size empties the picture */draw(performance.now())}},
  drop(){tok++;if(gl){free(set);if(mask)gl.deleteTexture(mask)}set=null;mask=null;geo='';ready=false;shown=false;sec.classList.remove('sky-on');parts=[];wave=null;star=null;clearD()},
  dbg:()=>({q,avg,frames,W,H,cw:cv.width,ch:cv.height,have:set?[0,1,2,3,4].filter(i=>set.c[i]):[],id:set&&set.id,flashV,wave:!!wave,star:!!star,parts:parts.length})};
 T0=performance.now()-Math.random()*6e5;
@@ -7148,7 +7155,7 @@ function reset(){if(run)halt();sk.classList.remove('run','done');acc=0;flare=0;$
 $('skGo').addEventListener('click',begin);
 $('skAgain').addEventListener('click',begin);
 $('skStop').addEventListener('click',()=>{reset()});addEventListener('happy:floor',()=>{if(run)reset()});/*EGT*/
-$('skFeed').addEventListener('click',()=>{reset();const b=$('t-news');b&&b.click()});
+$('skFeed').addEventListener('click',()=>{reset();/*LHB*/window.happySec&&happySec('news')});
 sk.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;tap()});
 document.addEventListener('keydown',e=>{if(sk.hidden||!run)return;if(e.code==='Space'||e.key===' '){e.preventDefault();tap()}else if(e.key==='Escape')reset()});
 addEventListener('resize',()=>{if(!sk.hidden){skSize();if(lastW){const w=lastW;lastW='';setWord(w)}kick()}});
@@ -7652,7 +7659,7 @@ var isApple=/iPhone|iPad|Macintosh/.test(navigator.userAgent),hasFace=/iPhone/.t
 function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}/*BUG3*/
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function safeImg(u){u=String(u||'');return /^(https:\/\/(upload\.wikimedia\.org|i\.ytimg\.com|happember\.com|manupratap\.com)\/|s\/img\/)/.test(u)?u:''}
+function safeImg(u){u=String(u||'');return /^(https:\/\/(commons\.wikimedia\.org|upload\.wikimedia\.org|i\.ytimg\.com|happember\.com|manupratap\.com)\/|s\/img\/)/.test(u)?u:''}
 function cssUrl(u){return u?'url("'+u.replace(/["\\\n]/g,'')+'")':'none'}
 var items=rd(LS,[]);if(!Array.isArray(items))items=[];
 function has(slug){for(var i=0;i<items.length;i++)if(items[i].slug===slug)return true;return false}
@@ -7713,7 +7720,7 @@ function unkeep(slug,withUndo){var it=null;fresh();/*BUG3*/pend(slug,0);items=it
 var feed=document.getElementById('news');
 function cardInfo(btn){var r=btn.closest('.r');if(!r||!window.happySlugOf)return null;var f=window.happySlugOf(+r.dataset.i);if(!f||!f.slug)return null;
  var im=r.querySelector('.vis img,.stage img,.ph img,img');var src=im&&im.currentSrc||im&&im.src||'';
- if(!/^https:\/\/(upload\.wikimedia\.org|i\.ytimg\.com)\//.test(src))src='s/img/'+f.slug+'.jpg';
+ if(!/^https:\/\/((upload|commons)\.wikimedia\.org|i\.ytimg\.com)\//.test(src))src='s/img/'+f.slug+'.jpg';/*LHB*/else src=src.replace(/(Special:FilePath\/[^?]+)\?width=\d+$/,'$1?width=500');
  return{slug:f.slug,kind:f.kind,title:f.title,img:src}}
 function paintHearts(){if(!feed||!window.happySlugOf)return;var bs=feed.querySelectorAll('[data-keep]');for(var i=0;i<bs.length;i++){var r=bs[i].closest('.r'),f=r&&window.happySlugOf(+r.dataset.i);var on=!!(f&&has(f.slug));bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on);bs[i].setAttribute('aria-label',on?'Saved. Tap to remove':'Save this')}}
 window.happyKeep={tap:function(btn){keep(cardInfo(btn),btn)},has:has,open:open,client:loadSb,show:function(slug){renderList();var a=document.querySelector('#kepList .kep-it[data-slug="'+String(slug).replace(/["\\]/g,'')+'"] a');if(a)a.click();else open()}};
@@ -7753,7 +7760,10 @@ function wk(t){return Date.now()-t<7*864e5}
 function wordCss(u,k){return /^s\/img\//.test(u)?';background-size:100% auto;background-color:'+({joke:'#FE9EBA',smart:'#BFE2FE'}[k]||'#FFE169'):''}
 function itemHtml(it){var img=safeImg(it.img)||('s/img/'+it.slug+'.jpg');
  return '<div class="kep-it" data-slug="'+esc(it.slug)+'"><a href="s/'+encodeURIComponent(it.slug)+'/?kept=1"><span class="th" style="background-image:'+esc(cssUrl(img))+wordCss(img,it.kind)+'"></span><span class="tx"><small>'+esc(KIND[it.kind]||'Saved')+'</small><b>'+esc(it.title)+'</b></span></a><button type="button" class="keep on" aria-pressed="true" aria-label="Remove from Saved">'+HEART+'</button></div>'}
-function renderList(){var L=document.getElementById('kepList'),n=items.length;
+/*LHB*//* stories saved before: their photo was never written down, only a small picture that does not exist */
+var PH=null;function fixPics(){if(!window.happyStories||!items.length)return;var ch=0;items.forEach(function(x){if(x.kind!=='story'||x.img&&!/^s\/img\//.test(x.img))return;if(!PH){PH={};window.happyStories().forEach(function(s){if(s.ph)PH[s.slug]='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(s.ph.replace(/ /g,'_'))+'?width=500'})}if(PH[x.slug]){x.img=PH[x.slug];ch=1}});if(ch){wr(LS,items);paintRow()}}
+setTimeout(fixPics,4000);
+function renderList(){fixPics();var L=document.getElementById('kepList'),n=items.length;
  document.getElementById('kepSub').textContent=n?(n===1?'1 thing that made you smile.':n+' things that made you smile.'):'';
  if(!n){L.innerHTML='<p class="kep-empty">Tap the heart on anything worth coming back to. It\u2019ll wait here.</p>';return}
  var a=items.filter(function(x){return wk(x.at||0)}),b=items.filter(function(x){return!wk(x.at||0)}),h='';
@@ -7762,7 +7772,7 @@ function renderList(){var L=document.getElementById('kepList'),n=items.length;
  L.innerHTML=h}
 function feedRow(slug){if(!feed||!window.happySlugOf)return null;var rs=feed.querySelectorAll('.r[data-i]');for(var i=0;i<rs.length;i++){var f=window.happySlugOf(+rs[i].dataset.i);if(f&&f.slug===slug)return rs[i]}return null}
 document.getElementById('kepList').addEventListener('click',function(e){var a=e.target.closest('.kep-it a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;var row=feedRow(a.closest('.kep-it').dataset.slug);if(!row)return;
- e.preventDefault();close();var go=function(){if(window.happyHome&&window.happyHome.isOpen)window.happyHome.close();var t=document.getElementById('t-news');if(t&&feed.hidden)t.click();setTimeout(function(){row.scrollIntoView({block:'start'})},350)};setTimeout(go,250)});
+ e.preventDefault();close();var go=function(){if(window.happyHome&&window.happyHome.isOpen)window.happyHome.close();/*LHB*/if(feed.hidden&&window.happySec)happySec('news');setTimeout(function(){row.scrollIntoView({block:'start'})},350)};setTimeout(go,250)});
 document.getElementById('kepList').addEventListener('click',function(e){var b=e.target.closest('.keep');if(!b)return;var it=b.closest('.kep-it');it.classList.add('gone');setTimeout(function(){unkeep(it.dataset.slug,true)},260)});
 
 /* ---------- Account ---------- */
@@ -7775,7 +7785,7 @@ function paintAcc(){var A=document.getElementById('kepAcc');if(!A)return;
  if(user){var pk=window.PublicKeyCredential&&!rd(PKF,0);
   A.innerHTML='<div class="ln"><span>Synced on every device as <b>'+esc(maskEmail(user.email))+'</b></span><button type="button" class="kep-lk" data-a="out">Sign out</button></div>'+(pk?'<div class="kep-pk"><span>'+(hasFace?'Sign in next time with Face ID.':'Sign in next time with a passkey.')+'</span><button type="button" class="kep-sec" data-a="pk">Turn on</button></div>':'')+(pwOpen?'<form id="kepPw" novalidate><input type="email" name="email" autocomplete="username" value="'+esc(user.email||'')+'" hidden><label>New password<input type="password" name="password" autocomplete="new-password" minlength="6" required></label><div class="row2"><button class="kep-pri" type="submit">Save password</button><button type="button" class="kep-lk" data-a="pwx">Cancel</button></div></form>':'<div class="ln kep-pwl"><span></span><button type="button" class="kep-lk" data-a="pw">Change password</button></div>')+'<p class="kep-msg" id="kepMsg"></p>';return}
  if(!formOpen){var sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  A.innerHTML='<div class="ln"><span>'+(items.length&&isApple&&!/Chrome\/|Firefox\//.test(navigator.userAgent)&&!sa?'Only on this phone. Safari may clear it after a week away.':'Saved on this phone only.')+'</span><button type="button" class="kep-lk" data-a="form">Save on all your devices</button></div>';return}
+  A.innerHTML='<div class="ln"><span>'+(items.length&&isApple&&!/Chrome\/|Firefox\//.test(navigator.userAgent)&&!sa?'Only on this phone. Safari may clear it after a week away.':/*LHB*/matchMedia('(min-width:601px)').matches?'Saved on this device only.':'Saved on this phone only.')+'</span><button type="button" class="kep-lk" data-a="form">Save on all your devices</button></div>';return}
  if(mode==='fp'){A.innerHTML='<form id="kepF" novalidate data-fp="1"><p class="kep-fp">'+(EMAIL_RESET?'Type your email. We\u2019ll send a link to set a new password.':'No problem.')+'</p>'+(EMAIL_RESET?'<label>Email<input type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>':'')+'<p class="kep-msg" id="kepMsg"></p><div class="row2">'+(EMAIL_RESET?'<button class="kep-pri" type="submit">Send reset link</button>':'')+'<button type="button" class="kep-lk" data-a="back">Back to sign in</button></div>'+(window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(hasFace?'Face ID':'a passkey')+' before? Sign in with it, then change your password.</span><button type="button" class="kep-sec" data-a="pkin">'+(hasFace?'Use Face ID':'Use a passkey')+'</button></div>':'')+'<p class="kep-fp kep-fp2">'+(EMAIL_RESET?'No email after a minute? Check your spam folder.':'Ask Manu to reset it for you.')+'</p></form>';return}
  var neu=mode==='up';
  A.innerHTML='<form id="kepF" novalidate><label>Email<input type="email" name="email" autocomplete="username webauthn" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>Password<input type="password" name="password" autocomplete="'+(neu?'new-password':'current-password')+'" minlength="6" required></label><p class="kep-msg" id="kepMsg"></p><div class="row2"><button class="kep-pri" type="submit">'+(neu?'Create account':'Sign in')+'</button><button type="button" class="kep-lk" data-a="mode">'+(neu?'Have an account? Sign in':'New here? Create account')+'</button></div>'+(!neu?'<button type="button" class="kep-lk kep-fgt" data-a="forgot">Forgot password?</button>':'')+(!neu&&window.PublicKeyCredential?'<div class="kep-pk"><span>Turned on '+(hasFace?'Face ID':'a passkey')+' before?</span><button type="button" class="kep-sec" data-a="pkin">'+(hasFace?'Use Face ID':'Use a passkey')+'</button></div>':'')+'</form>'}
@@ -8263,7 +8273,7 @@ const P=[
  ['onestep','One step','onestep','','grow','One tiny thing today','today task small thing motivation start',page('onestep')],
  ['habits','Habits','habits','','grow','Small habits, slowly','habit walk exercise sleep reading routine tracker',page('habits')],
  ['learn','Learn','fnd-r-learn','','grow','One useful thing','learn lesson lessons skill skills self help grow useful study better',page('learn')],
- ['movies','Watch','movies','','rest','A film for your time','film films movie movies show series tv netflix cinema',page('movies')],
+ ['movies','Watch','movies','','rest','A film for your time','film films movie movies show series tv netflix cinema comedy funny',page('movies')],
  ['read','Read','read','','rest','Books and short stories','book books story stories novel bedtime chapter sleep hindi spanish german french portuguese'/*BKL*/,page('read')],
  ['ton','Tonight','fnd-r-ton','','rest','One pick for this evening','tonight evening pick film choose',()=>$('tntCard')?home(()=>{const t=$('tntCard');t.scrollIntoView({block:'center'});t.click()})():page('movies')()],
  ['card','Sunday postcard','fnd-r-card','','rest','This week\u2019s postcard','postcard sunday card week manu',()=>happyPostcard.open()],
@@ -8278,11 +8288,11 @@ const A=[
  ['add','Add someone to your circle',()=>'They get a link from you','add invite people person friend mum mom dad sister brother girlfriend boyfriend partner family member circle join link','+',()=>F().member?F().invite():F().start()],
  ['write','Write a note to your circle',()=>'A line, photo, voice or video','write send note message photo voice video circle people friend birthday','fnd-r-cir',()=>F().compose(),()=>F().member],
  /*LOK*/['look','Ember\u2019s look',()=>'Pick one, or just her','look looks change dress outfit style shape wave fox leaves curl headphones flame ember back','fnd-ember',()=>E().openSheet(E().lookView)],
- /*ONB*/['tour','Show me around',()=>'What Happy is, room by room','tour tutorial guide intro introduction onboarding welcome around about app','fnd-ember',()=>setTimeout(()=>window.happyWelcome&&happyWelcome(),260)],
+ /*ONB*/['tour','Show me around',()=>'What Happy is, room by room','tour tutorial guide intro introduction onboarding welcome around about app what this','fnd-ember',()=>setTimeout(()=>window.happyWelcome&&happyWelcome(),260)],
  /*LAN*/['lang','Change the language',()=>'Happy in your own words','language languages translate translation english hindi spanish portuguese german french arabic bhasha espa\u00f1ol idioma lengua ingl\u00e9s lingua portugues brasil deutsch sprache fran\u00e7ais langue \u0639\u0631\u0628\u064a \u092d\u093e\u0937\u093e \u0939\u093f\u0928\u094d\u0926\u0940 \u0939\u093f\u0902\u0926\u0940 \u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940','fnd-r-lang',()=>E().openSheet(E().langView)],
  ['music','Change the music',()=>'Sound for the whole app','music sound song mute volume quiet vibe off','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Rain, fan or stream',()=>'A steady sound, also while you read','rain noise fan stream steady white background sound concentrate focus quiet window tent water','fnd-r-music',()=>happyRdSound.openSheet()],
- ['me','Your account',()=>'Sign in, sign out, another phone','account sign in login log out password email phone new delete profile name','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}],
+ ['me','Your account',()=>'Sign in, sign out, another phone','account sign in login log logout signout out settings password email phone new delete profile name','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}],
  /*LDY*/['priv','Privacy and contact',()=>'What Happy keeps, and how to write to us','privacy private data contact email mail write us feedback bug fault problem who made about legal imprint impressum terms gdpr cookies delete','fnd-r-me',()=>{location.href=happyPrivacy()}]
 ];
 const ok=p=>!p[8]||p[8]();
@@ -9324,7 +9334,7 @@ function mini(n,i,mine){const rot=['-2deg','1.6deg','1deg','-1.4deg'][i%4];
  let sub='',brd=0/*BRD*/;if(mine){const rs=arcRs.filter(r=>r.moment_id===n.id);if(n.lock_kind==='date'&&new Date(n.open_at)>new Date())sub='Opens '+new Date(n.open_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'});else if(rs.length)sub=n.to.length===1?'A bird from '+nameOf(n.to[0]):'A bird came back'/*BRD*/,brd=1;else if(n.lock_kind==='low')sub='Waits for a low day'}
  const pic=n.media_path&&(n.kind==='photo'||n.kind==='video');const media=pic?`<i class="fru-mi" data-mp="${i}"></i>`:n.kind==='voice'&&n.media_path?`<span class="fru-mv">${ICO.voice}Voice note</span>`:'';
  const occ=n.occasion?`<span class="fru-mc" style="color:#C2410C;font-weight:700">${esc(n.occasion)}</span>`:'';
- return `<div class="fru-mini${pic?'':' fru-mt'}" style="--r:${rot};cursor:pointer"${mine?` data-own="${i}" role="button" tabindex="0" aria-label="Open the note you sent"`:` data-open="${i}" role="button" tabindex="0" aria-label="Open note from ${esc(nameOf(n.author_id))}"`}>${/*PPL*/!mine&&n.solo&&members.length>2?'<em class="cw-only">Only for you</em>':''}${media}${n.body?`<p>${esc(n.body)}</p>`:n.link_url?'<p>A link</p>':''}${occ}<span class="fru-mc">${esc(cap)}</span>${sub?`<span class="fru-ms">${brd&&window.happyBirds?happyBirds.img:ICO.sun/*BRD*/}${esc(sub)}</span>`:''}</div>`}
+ return `<div class="fru-mini${pic?'':' fru-mt'}" style="--r:${rot};cursor:pointer"${mine?` data-own="${i}" role="button" tabindex="0" aria-label="Open the note you sent"`:` data-open="${i}" role="button" tabindex="0" aria-label="Open note from ${esc(nameOf(n.author_id))}"`}>${/*PPL*/!mine&&n.solo&&members.length>2?'<em class="cw-only">Only for you</em>':''}${media}${n.body?`<p dir="auto">${esc(n.body)}</p>`:n.link_url?'<p>A link</p>':''}${occ}<span class="fru-mc">${esc(cap)}</span>${sub?`<span class="fru-ms">${brd&&window.happyBirds?happyBirds.img:ICO.sun/*BRD*/}${esc(sub)}</span>`:''}</div>`}
 /*BUG3*//* whole days between today and a day: 0 today, 1 tomorrow */
 const inDays=d=>{const m=x=>new Date(x).setHours(0,0,0,0);return Math.round((m(d)-m(Date.now()))/864e5)},inTxt=d=>{const n=inDays(d);return n<1?'today':n===1?'tomorrow':'in '+n+' days'};
 function paintArc(s,bad){const B=s.querySelector('#fruArcB');if(!B)return;/*JOI*/if(me&&!bad&&joinedNew().length)s.jnw=1;B.className='';
@@ -10164,6 +10174,7 @@ function layout(){
  const st=FL.style;st.setProperty('--rV',V+'px');st.setProperty('--rm',m+'px');st.setProperty('--rG',G+'px');st.setProperty('--rc',(S-G)+'px');st.setProperty('--rfs',fs+'px');st.setProperty('--rH',H+'px');
  R.style.setProperty('--rm',m+'px');
  const last=FL.lastElementChild;if(!last)return;
+ /*LHB*/FL.querySelectorAll('.rd-pad').forEach(x=>x.remove());if(spread&&!(win[0]===0&&win[1]===BOOK.ch.length-1)){const x0=FL.getBoundingClientRect().left+m,at=e=>Math.round((e.getBoundingClientRect().left-x0)/S),K=[...FL.children];for(let i=1;i<K.length;i++)if(at(K[i])%2&&K[i-1].matches('.rd-ch')){const d=document.createElement('div');d.className='rd-pad';d.setAttribute('aria-hidden','true');d.style.cssText='break-before:column;height:1px';K[i-1].append(d)}}
  const fr=FL.getBoundingClientRect(),col=el=>Math.round((el.getBoundingClientRect().left-fr.left-m)/S);
  /* last column = right edge of the last fragment of the last block */
  let rmax=0;for(const r of last.getClientRects())rmax=Math.max(rmax,r.right);
@@ -10201,7 +10212,7 @@ function findEl(a){if(a.i===-1)return FL.querySelector('.rd-end');const sec=FL.q
 function goAnchor(a,glow){const el=findEl(a);if(!el){show(0);return}show(pageAt(a,el));
  if(glow&&a.i>0&&el.tagName==='P'){el.classList.remove('rd-glow');void el.offsetWidth;el.classList.add('rd-glow')}}
 /* keep a 3-chapter window around the reader */
-function rewin(c,a){const n=BOOK.ch.length,lo=Math.max(0,c-1),hi=Math.min(n-1,c+1);if(lo===win[0]&&hi===win[1])return false;
+function rewin(c,a){const n=BOOK.ch.length,/*LHB*/al=META&&META.ln||n<4/* a short text stands there whole */,lo=al?0:Math.max(0,c-1),hi=al?n-1:Math.min(n-1,c+1);if(lo===win[0]&&hi===win[1])return false;
  render(lo,hi);layout();goAnchor(a||{c,i:0});return true}
 function edge(){const c=curCh();if((c===win[0]&&c>0)||(c===win[1]&&c<BOOK.ch.length-1)){rewin(c,anchor())}}
 /* saving */
@@ -10367,7 +10378,7 @@ async function open(k,o){o=o||{};
  GIFT=o.ch!=null&&o.gift?{k,c:o.ch}:null;
  let pos=o.ch!=null&&BOOK.ch[o.ch]?{c:o.ch,i:0,o:0,fresh:1}:LS.get('happy.rd.pos',{})[k];if(pos&&pos.i===-1)pos=null;/*BUG3: finished, so start again*/if(pos&&BOOK.v&&pos.v!==BOOK.v)pos={c:pos.c,i:0,o:0};/*LRN: the text was corrected, so the start of that part*/
  const c=pos&&BOOK.ch[pos.c]?pos.c:0;
- render(Math.max(0,c-1),Math.min(BOOK.ch.length-1,c+1));
+ if(/*LHB*/META.ln||BOOK.ch.length<4)render(0,BOOK.ch.length-1);else render(Math.max(0,c-1),Math.min(BOOK.ch.length-1,c+1));
  if(META.l==='hi'&&document.fonts&&document.fonts.load){try{await Promise.race([document.fonts.load(`${fs}px BkDeva`,'\u0915'),new Promise(r=>setTimeout(r,900))])}catch(e){}}/*BKL*/
  if(document.fonts&&document.fonts.load){try{await Promise.race([META.ln?Promise.all([`${fs}px Literata`,`600 ${fs}px Literata`,'600 16px "Schibsted Grotesk"','800 30px "Schibsted Grotesk"'].map(f=>document.fonts.load(f))):document.fonts.load(`${fs}px Literata`),new Promise(r=>setTimeout(r,900))])}catch(e){}}
  if(META.k!==k||BOOK!==got||closing)return;
@@ -12028,7 +12039,7 @@ function emhLanded(){setTimeout(emhDot,60);if(LS.get('happy.emh.hint',0)||sheetO
 function openSheet(view){
  if(BG)bringEnd();
  S.classList.add('emh');/*ACC*/if(typeof view==='function')view(S);else askView();
- S.classList.add('emb-on');SC.classList.add('emb-on');sheetOn=true;D.classList.add('emb-up');E.tlx=0;E.tly=.4;glanceEnd=E.t+1.5;
+ if(!S.classList.contains('emb-on'))S.scrollTop=0;/*LHB*/S.classList.add('emb-on');SC.classList.add('emb-on');sheetOn=true;D.classList.add('emb-up');E.tlx=0;E.tly=.4;glanceEnd=E.t+1.5;
  if(E.expr==='sleep'||E.expr==='sleepy')E.expr='open';
  if(!history.state||history.state.hx!=='emb')history.pushState({hx:'emb'},'',location.href);
  touched();lineT=performance.now();S.onpointerdown=touched;S.onkeydown=touched;stayTick();emhOpen()}
@@ -12153,7 +12164,7 @@ function breathAir(x,y,r,a){const f=pet.bf,c=pet.bc;if(!f||a<.02)return;g.save()
  g.restore();g.globalAlpha=1}
 function petTick(now,dt){const p=pet,S1=p.shown,R=E.r;
  if(p.end){petCam(1-ease(clamp((now-p.t0)/p.d,0,1)));p.beatK=0;return REST}
- if(p.G.VW!==VW||p.G.VH!==VH){p.G=p.ply?playStage():petStage();p.from=null;petScene();if(p.ply)meadow()}
+ if(p.G.VW!==VW||p.G.VH!==VH){p.G=p.ply?playStage():petStage();p.from=null;petScene();if(p.ply)meadow();/*LHB*/if(p.cab&&p.toy==='dance')cabHearth();else if(p.cab&&p.line&&p.line.go){p.act=null;p.line=null;cabSeat(null)}}
  if(p.lift){const q=p.lift;q.k=near(q.k,q.on?1:0,4,dt);q.gy=near(q.gy,q.y,6,dt);q.r=near(q.r,q.r1,6,dt);p.G=petStage();if(!q.on&&q.k<.004){p.lift=null;p.G=petStage()}}
  petCam(ease(clamp((now-p.t0)/p.d,0,1)));p.t+=dt;/*CAB*/cabTick(p,now,dt);return p.play?playTick(p,now,dt):cabCalm(p,now,dt)}
 /* warm light inside her, where your finger is */
@@ -12518,7 +12529,7 @@ function rideLine(){const p=pet,L=p.line;if(!L||p.act){p.line=null;return}if(L.p
    ...(form==='circle'?[[1.5,(u,t)=>({...home(),x:E.x+Math.sin(t*5)*E.r*.10*(1-u),rot:Math.sin(t*5-.6)*.20*(1-u),ex:'lively',sy:1})]]:[]),...(form==='heart'?[[1.4,(u,t)=>({...home(),sy:1+.05*Math.sin(t*8),ex:'joy',arm:.9})]]:[])])};
  p.act=dt=>{if(!fly){const q=ride(dt);if(end){fly=back();if(form==='heart'){p.hrt={P:Q,t:p.t};L.off=p.t-9;petBell(659,.05);petBell(831,.045,.1);petBell(988,.045,.2)}else L.off=p.t;return fly(0)}return q}return fly(dt)}}
 /* the example line, drawn by the ghost finger, for a tap on Draw */
-function demoLine(){const p=pet,P=[],x0=VW*.5-Math.min(VW*.4,280),x1=VW*.5+Math.min(VW*.4,280),y0=p.G.gy-E.r*3.5,A=Math.min(E.r*1.1,y0*.22);for(let i=0;i<=60;i++){const u=i/60;P.push([mix(x0,x1,u),y0-A*.5+Math.sin(u*9.6)*A*(1-.35*u)-A*.5*u])}p.demo={P,t:p.t};p.line=null;hush()}
+function demoLine(){const p=pet,P=[],x0=VW*.5-Math.min(VW*.4,280),x1=VW*.5+Math.min(VW*.4,280),y0=p.G.gy-E.r*3.5,A=Math.min(E.r*1.1,y0*.22);for(let i=0;i<=60;i++){const u=i/60;P.push([mix(x0,x1,u),y0-A*.5+Math.sin(u*9.6)*A*(1-.35*u)-A*.5*u])}p.demo={P,t:p.t};p.line=null;hush();/*LHB*/petHint('Draw a line for me');setTimeout(()=>{if(pet===p&&PHI.textContent&&!p.low&&!p.sub&&!p.toy)petHint('')},9000)}
 /* ---------- dance: you move her, she copies you, and keeps it. It becomes her hello ---------- */
 const DN=84;function danceOpen(){const p=pet;/*LTP*/cabToys(p);sub(1);/*CAB*/cabHearth();p.toy='dance';p.rec=null;stomp.y=0;tell('dance.open',4200);petHint('Hold me and move me')}
 const dPose=(x,y,vx)=>({x:E.x+x*E.r,y:E.y-y*E.r,rot:clamp(vx*.05,-.3,.3)+x*.10,sy:1+Math.min(.12,y*.06),arm:Math.min(1.1,.35+Math.abs(vx)*.12+y*.35),sw:Math.sign(vx),ex:'joy'});
@@ -12679,8 +12690,9 @@ const GIG=[784,880,988,880];let gi=0;function giggle(){const p=pet;if(p.t<(p.gg|
 function plyTap(x,y){const p=pet;if(p.act)return;const s=spotAt(x,y);p.taps=(p.taps||[]).filter(t=>p.t-t<1.3).concat(p.t);if(p.taps.length>3&&!RM){p.taps=[];tell('pet.flip',1200);p.act=seq([[.75,u=>({...home(),y:E.y-E.r*1.9*4*u*(1-u),rot:TAU*soft(u),ex:'joy',arm:1}),()=>{land();p.big=0},()=>{p.big=1;petBell(1047,.05)}]]);return}
  if(s==='tip')return sneeze();if(Math.random()<.16&&p.t>(p.spk||0)+2)tell('tap',1100);if(s==='tummy'){for(let i=0;i<4;i++)setTimeout(giggle,i*140);return}burst(9);const k=p.tr++%3;petFace('joy',1.3);petBell([523,587,659][k],.035);if(k===0){p.vh=4.4;p.sq=-.16}else if(k===1){p.wig=1;p.vh=1.4}else{if(!RM)p.spin=.001;p.vh=3}}
 /* ---------- hand ---------- */
-function plyDown(e){const p=pet;if(!p||!p.play||p.end)return false;const b=e.target.closest('[data-y]');p.idle=p.t;p.demo=null;
+function plyDown(e){const p=pet;if(!p||!p.play||p.end)return false;const b=e.target.closest('[data-y]');p.idle=p.t;/*LHB*/const dm=p.demo&&!p.act;p.demo=null;if(dm)p.line=null;
  if(e.target.closest('/*LTP*/.ck-rd,.ply-nt,.ply-tk,.pet-x,.pet-s,.cab-ft,.cab-ch,.cab-ask,.cab-lay,.hlp'))return false;/*CAB*/if(cabPadOff())return true;PP.item=null;PP.free=false;PP.air=false;
+ /*LHB*//* she is showing how to draw: your line takes the place of hers, wherever it starts */if(dm&&!p.sub&&!p.toy){petBed();petDown(e);PP.free=true;PP.btn=null;petHint('');p.line={pts:[[e.clientX,e.clientY]],t:p.t,b};hush();p.touched=true;cap(e);return true}
  if(p.toy==='burn'){if(p.pap&&papHit(e.clientX,e.clientY)){petBed();papGrab(e.clientX,e.clientY);petDown(e);PP.item='pap';PP.free=true;cap(e);return true}petBed();petDown(e);PP.free=true;return true}
  if(p.toy==='dance'){petBed();petDown(e);PP.free=true;cap(e);return true}
  const k=b&&b.dataset.y;petBed();
@@ -12695,7 +12707,7 @@ function plyUp(cancel){const p=pet,it=PP.item,tap=PP.moved<12&&p.t-PP.t0<.35;PP.
  if(it==='ball'){const B=p.ball;if(tap){if(PP.air)bumpBall(PP.x);else plyDo('ball');return}const h=PP.h.filter(q=>performance.now()-q[2]<110),a=h[0],z=h[h.length-1],d=a&&z?Math.max(16,z[2]-a[2])/1000:1;let vx=a?(z[0]-a[0])/d:0,vy=a?(z[1]-a[1])/d:0;const m=E.r*26,l=Math.hypot(vx,vy);if(l>m){vx*=m/l;vy*=m/l}throwBall(vx*.9,vy*.9,1);return}
  if(it==='mal'){const M=p.mal;if(tap){if(M.fire)malOut(M);M.s='auto';if(M.nw){M.nw=0;tell('mal.take',2600)}return}M.nw=0;if(M.s==='held'){if(M.h>.12||M.mx>.3)M.s='auto';else M.s='back'}return}
  if(btn){if((tap||/*CAB: a slow press counts too*/PP.moved<12)&&!cancel)plyDo(btn.dataset.y);return}
- if(p.line&&!p.line.go){const L=p.line;if(tap||cancel){p.line=null;if(!cancel&&!flowerAt(PP.x,PP.y)){for(let i=0;i<7;i++)sparks.push({x:PP.x,y:PP.y,vx:rnd(-40,40),vy:rnd(-60,10),life:0,max:1,s:rnd(1,2)});p.tx=clamp((PP.x-E.x)/E.r/2,-1,1);p.ty=clamp((PP.y-E.y)/E.r/2,-1,1)}}else rideLine();return}
+ if(p.line&&!p.line.go){const L=p.line;if(tap||cancel){p.line=null;/*LHB*/if(tap&&!cancel&&L.b){plyDo(L.b.dataset.y);return}if(!cancel&&!flowerAt(PP.x,PP.y)){for(let i=0;i<7;i++)sparks.push({x:PP.x,y:PP.y,vx:rnd(-40,40),vy:rnd(-60,10),life:0,max:1,s:rnd(1,2)});p.tx=clamp((PP.x-E.x)/E.r/2,-1,1);p.ty=clamp((PP.y-E.y)/E.r/2,-1,1)}}else rideLine();return}
  if(PP.free||cancel)return;if(tap){if(PP.over&&PP.moved<E.r*.3)plyTap(PP.x,PP.y);else flowerAt(PP.x,PP.y)}}
 function malTake(){const M=pet.mal,s=slot('mal');Object.assign(M,malNew());M.x=s.x;M.y=s.y;M.k=.55;M.nw=1;malHeat(M,0,9e3,9e3);nz(420,{d:.06,v:.12,ty:'lowpass'})}
 /* a tap (or Enter) does the whole thing by itself */
@@ -12898,7 +12910,7 @@ const cabM=/*@map*/{"p":{"size":[780,1688],"ember":[0.6182,0.7274,0.1005],"windo
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,cabGard=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
-function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/cabin.js?v=cbe4190b';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,gard:cabGard}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/cabin.js?v=30cd933d';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,gard:cabGard}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
 function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('Almost here. One moment.')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&(!p.sub||/*LTP*/p.cs)&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('No connection right now. Try again in a moment.')})}
 /* lines: lines.js wins, these only stand in when a key is missing there */
 if(typeof CABL==='object')Object.assign(LN,CABL);
@@ -13053,7 +13065,7 @@ function cabCalm(p,now,dt){const S1=p.shown,R=E.r,dx=PP.x-PP.px,dy=PP.y-PP.py,d=
 function cabLake(){const p=pet;if(!window.firstLight||!firstLight.open)return;p.awl=1;p.lk=1;if(pout&&ac)try{pout.gain.setTargetAtTime(0,ac.currentTime,.1)}catch(_){}sound(0,.6);window.happyLakeQuiet=!petOn;/*EGT*/firstLight.open()}
 function cabBack(){const p=pet;p.awl=0;petBed();/*EGT*/petHush();if(!p.low)setTimeout(()=>{if(pet===p&&!p.end&&!p.sub)tell('cab.lake.back',2600)},500)}
 /* the way to a real person, on top of the same room */
-function cabHelp(){const p=pet;if(p.hp)return true;if(p.br)cabEnd(!p.cs);const l=cabTop();if(l&&l.k!=='low'&&l.k!=='cook'&&!p.cs)cabEnd(true);const was=p.low;if(!was)cabLow(p);cabLv('help',()=>{p.hp=0;if(p.lift)p.lift.on=0;p.awake=0;p.stay=0;p.next=0;dispatchEvent(new Event('happy:petend'));if(!was)cabLit(p)},'');p.hp=1;return true}
+function cabHelp(){const p=pet;if(p.hp)return true;if(p.br)cabEnd(!p.cs);const l=cabTop();if(l&&l.k!=='low'&&l.k!=='cook'&&!p.cs)cabEnd(true);const was=p.low/*LHB*/,h0=p.how;if(!was)cabLow(p);cabLv('help',()=>{p.hp=0;if(p.lift)p.lift.on=0;p.awake=0;p.stay=0;p.next=0;dispatchEvent(new Event('happy:petend'));if(!was){cabLit(p);/*LHB*/if(h0==='low')p.how='low'/* she stays quiet with you */}},'');p.hp=1;return true}
 PTK.onclick=()=>{PTK.classList.remove('on');window.happyHelp&&happyHelp.open()};
 /* said when the page opens, and when the help list is put away with "Just sit with me" */
 function cabHello(){const p=pet;if(p.hp){const l=cabTop();if(l&&l.k==='help'){l.off=null;p.hp=0;cabEnd()}else p.hp=0;p.lt0=p.t;p.touched=false}else if(p.how==='help')return;tell('cab.quiet',6500);if(p.how==='low')setTimeout(()=>{if(pet===p&&!p.end&&!p.touched&&!p.br&&!p.hp)petHint('Pet me slowly')},2400)}
@@ -15304,10 +15316,14 @@ document.querySelectorAll('#ffBars i').forEach(i=>i.style.setProperty('--bw',(i.
 {const w=$('hbWhen'),M={coffee:'coffee',lunch:'lunch',home:'keys',bed:'night'};const run=()=>w.querySelectorAll('[data-w]').forEach(b=>{if(!b.querySelector('.rv-t')&&M[b.dataset.w])b.prepend(th(M[b.dataset.w]))});if(w){run();new MutationObserver(run).observe(w,{childList:true})}}
 /* one worry */
 const ans=$('m2Ans');
+/*LHB*//* the picture takes the room that the words leave, so no word lies on it */
+const fit=()=>{if(!ans)return;for(const q of['.m3-s2','.m3-s3']){const s=ans.querySelector(q),h=s&&s.querySelector(':scope>.rv-hero');if(!h)continue;h.style.cssText='';if(innerWidth>=1100||!s.offsetHeight)continue;const S=s.offsetHeight,c=getComputedStyle(h),H=h.offsetHeight,W=h.offsetWidth,bo=parseFloat(c.bottom)||0;let b=0;for(const e of s.children)if(e!==h)b=Math.max(b,e.offsetTop+e.offsetHeight);
+  if(!H||S-bo-H>=b-H*.05)continue;const p=bo<0?-bo/H:0,room=S-b-(bo>0?bo:0),n=room/(1-p-.05);if(n<90){h.style.visibility='hidden';continue}const cx=h.offsetLeft+W/2;h.style.width=n+'px';h.style.bottom=(bo<0?-p*n:bo)+'px';if(q==='.m3-s3'){h.style.left=cx-n/2+'px';h.style.right='auto'}}};
+if(ans){ans.addEventListener('click',e=>{if(e.target.closest('[data-more]'))setTimeout(fit,0)});let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,160)});document.fonts&&document.fonts.ready.then(()=>setTimeout(fit,0))}
 if(ans){const dress=()=>{const s1=ans.querySelector('.m3-s1');if(!s1||s1.dataset.rv)return;s1.dataset.rv=1;
   const f=s1.querySelector('.m3-top b')?.textContent,b=[...document.querySelectorAll('#m4All li button')].find(x=>x.querySelector('.q').textContent===f),id=b&&b.dataset.id;if(!id)return;
   s1.querySelector('.m3-top').after(pic(id,1,'rv-hero'));
-  ans.querySelector('.m3-s2')?.append(pic(id,1,'rv-hero'));ans.querySelector('.m3-s3')?.append(pic(id,1,'rv-hero'));
+  ans.querySelector('.m3-s2')?.append(pic(id,1,'rv-hero'));ans.querySelector('.m3-s3')?.append(pic(id,1,'rv-hero'));/*LHB*/fit();
   const n=ans.querySelector('.m3-next');if(n)n.append(pic(n.dataset.id,0,'rv-hero'))};
  new MutationObserver(dress).observe(ans,{childList:true});dress()}
 /* Smile jar: the lid lifts, a note comes out (or drops in), the lid goes back on */
@@ -15532,6 +15548,7 @@ for(const ev of['online','offline'])addEventListener(ev,()=>{if(!root)return;if(
 addEventListener('resize',()=>root&&place());
 /* the two small pictures (they must be here before the internet goes away) */
 /*OPN*/setTimeout(()=>{const g=()=>['bubble','people'].forEach(n=>new Image().src=`img/worlds/o-${n}.webp`);window.happyOpening?happyOpening.after(g):g()},9000);
+/*LHB*//* a link from First Light on its own address */if(location.hash==='#help'){const f=()=>{history.replaceState(null,'',location.pathname+location.search+'#home');open({solo:1})};window.happyOpening?happyOpening.built(()=>setTimeout(f,400)):setTimeout(f,900)}
 window.happyHelp={open,close,get step(){return step},get country(){return cc}};
 }
 </script>
@@ -15876,7 +15893,7 @@ async function welcome(S,neu){const my=++turn;drop();drop=()=>{};const open=S.cl
  await Promise.race([all,nap(6000)]);if(my!==turn&&S.classList.contains('emb-on'))return;
  if(!S.classList.contains('emb-on')||!open){tell(neu?'Done. I\u2019m with you on any phone or browser.':'There you are!');return}
  if(!nm()&&window.happyFromUs&&happyFromUs.myName)LS.set(NAME,happyFromUs.myName);const n=nm(),j=jar().length,k=list('happy-kept').length,off=failed;
- S.innerHTML=`<h2>${neu?'I\u2019ll remember you':'It\u2019s you'}${n?',<br>'+esc(n):''}!</h2><p class="acc-s">${off?'You\u2019re signed in. The rest will follow when the connection is better.':neu?'Sign in on any phone or browser and I\u2019ll be there with these.':j||k?'Look what I kept for you.':'I missed nothing. Let\u2019s find something happy.'}</p>
+ S.innerHTML=`<h2>${neu?'I\u2019ll remember you':'It\u2019s you'}${n?',<br>'+esc(n):''}!</h2><p class="acc-s">${off?'You\u2019re signed in. The rest will follow when the connection is better.':neu/*LHB*/&&(j||k)?'Sign in on any phone or browser and I\u2019ll be there with these.':neu?'Sign in on any phone or browser and I\u2019ll be there.':j||k?'Look what I kept for you.':'I missed nothing. Let\u2019s find something happy.'}</p>
  ${!off&&(j||k)?`<div class="acc-got">${j?`<span><img src="img/worlds/jar2-s.webp" alt="">${j===1?'1 happy memory':j+' happy memories'}</span>`:''}${k?`<span><img src="img/worlds/o-heart.webp" alt="">${k===1?'1 thing you liked':k+' things you liked'}</span>`:''}</div>`:''}
  <p class="acc-m" role="alert"></p>${n?'':`<form class="acc-f acc-nf" novalidate><label><span>What should I call you?</span><input type="text" name="nick" autocomplete="given-name" maxlength="24"></label></form>`}<button type="button" class="acc-go" data-x="ok">${neu?'Lovely':'Hi, Ember'}</button>${own&&!A.hasPasskey()?`<button type="button" class="acc-go2" data-x="face">${TID?'Next time, use Touch ID':FACE?'Next time, just look at me':'Next time, use my screen lock'}</button>`:''}`;
  S.scrollTop=0;if(!early)happyEmber.cheer();const nf=S.querySelector('.acc-nf'),ok=()=>{const v=nf&&nf.nick.value.trim().slice(0,24);if(v){LS.set(NAME,v);hello();soon()}happyEmber.closeSheet();if(v)tell('Hi, '+v+'!')};if(nf){drop=lift(S);nf.onsubmit=e=>{e.preventDefault();ok()}}S.querySelector('[data-x=ok]').onclick=ok;S.querySelector('[data-x=ok]').focus({preventScroll:true});
@@ -17164,6 +17181,41 @@ window.happyMove={hold,land,drop,swap,over,page,layer,ember,get on(){return !!he
 })();
 </script>
 <!-- MOT END -->
+<!-- LHB START: last repairs before the launch (25 Dec 2026). Source: happy-web/extras/last-hunt/ -->
+<style id="lhbCss">
+/* Feed on a low laptop window or a small tablet on its side: the title starts under the row of sections */
+@media(min-width:821px) and (max-height:760px){html.sp-row-on #news>.r.intro{padding-top:124px!important;padding-bottom:84px!important}html.sp-row-on #news>.r.intro h1{font-size:clamp(44px,12.4vh,84px)!important}html.sp-row-on #news>.r.intro .stack{gap:min(20px,2.2vh)}}
+/* Arabic: digits run from left to right */
+.big{direction:ltr;text-shadow:none}
+/* an answer in Make it simple fills the page up to the top */
+@media(min-width:601px) and (max-width:820px){html.sp-row-on #simple.story .m2{margin-top:0!important}html.sp-row-on #simple.story .m3-s1 .m3-top{translate:0 26px}}
+/* Fix your feed: between phone and wide screen the dots lay on the ticks */
+@media(min-width:821px) and (max-width:1279px){.ffnav{display:none!important}}
+/* the play button leaves the first letters free on tablets and low windows */
+@media(min-width:821px) and (max-width:1279px),(min-width:821px) and (max-height:700px){.snd-mp:not(.x){left:auto;right:max(16px,3vw)}.snd-tip:not(.x){left:auto;right:max(16px,3vw)}.snd-sheet:not(.x){left:auto;right:max(16px,3vw)}}
+@media(min-width:601px) and (max-width:820px){.snd-sheet{margin-inline:auto}}
+#news .r.guide>.col{align-content:center!important;grid-template-rows:auto!important}
+@media(min-width:821px) and (max-height:700px){#news .breathe .fl-hero{height:min(390px,46svh)!important}}
+/* long words in other languages on small phones */
+.kep-acc .ln{flex-wrap:wrap}.kep-acc .ln>span{flex:1 1 13ch}.kep-pk .kep-sec{flex:0 0 auto}
+#movies #wTime .tm b{flex:none}#movies #wTime .tm span{min-width:0}
+.fru-seg button::before{flex:none}
+.fru-bi .fru-lab{max-width:62%}
+/* phones of 360: Breathe lay over half of the play button */
+@media(min-width:360px) and (max-width:379px){html.phn-doc .fl-btn.m{padding-inline:11px!important;gap:0!important}html.phn-doc .fl-btn.m i{display:none!important}}
+/* the question about music comes above the card, not over "Skip for now" */
+@media(max-width:600px){html.phn-doc .snd-tip{bottom:auto!important;top:calc(var(--mb-top,58px) + 64px)!important}html.phn-doc.phn-sp-hide .snd-tip{top:calc(var(--mb-st,0px) + 58px)!important}}
+/* a note of any length ends on a whole line */
+#fruTx{field-sizing:content;max-height:7.2em}
+/* Arabic: the words of the cabin card moved to the right, so its picture turns too */
+html[dir=rtl] .onb-wm .emh-d>i,html[dir=rtl] .onb-wm .emh-d>canvas{transform:scaleX(-1)}
+</style>
+<script id="lhbJs">
+/* the second tap of a double tap must not go through a sheet that is just closing */
+(()=>{let shut=-1e4;document.addEventListener('transitionrun',e=>{const t=e.target;if(e.propertyName==='visibility'&&t.classList&&t.classList.contains('kep-sh')&&!t.classList.contains('on'))shut=performance.now()});
+document.addEventListener('click',e=>{if(e.isTrusted&&e.detail&&performance.now()-shut<450&&!e.target.closest('.kep-sh.on,.emb-toast,.kep-undo,.fru-toast,dialog')){e.preventDefault();e.stopImmediatePropagation()}},true)})();
+</script>
+<!-- LHB END -->
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
 <script id="lgtJs">
 (()=>{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);
