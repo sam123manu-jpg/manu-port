@@ -11,7 +11,7 @@ const run=async(dev,l)=>{const c=await b.newContext(DEV[dev]);const p=await c.ne
  tap=async s=>{await p.locator('#embSh '+s).first().click();await p.waitForTimeout(500)},ok=(w,g,x)=>{n++;if(g!==x){bad++;console.log('WRONG',dev,l,w,g,'should be',x)}};
  await p.evaluate(()=>happyEmber.openSheet());await p.waitForTimeout(900);
  await tap('[data-d=set]');ok('gear',await at(),'about');
- for(const d of['lang','look','bday','fresh']){if(!await p.locator(`#embSh [data-d=${d}]`).count()){bad++;console.log('no',d);continue}
+ /* Start fresh stands on the page What I know about you since 25 Dec 2026 */const KN=await p.locator('#embSh [data-d=know]').count()?'know':'fresh';for(const d of['lang','look','bday',KN]){if(!await p.locator(`#embSh [data-d=${d}]`).count()){bad++;console.log('no',d);continue}
   await tap(`[data-d=${d}]`);ok(d+' open',await at(),'sub');if(d==='look'&&dev!=='laptop'&&l==='en')await p.screenshot({path:`/tmp/s/${dev}-look.png`});
   await tap('[data-back]');ok(d+' back',await at(),'about');if(d==='look'&&l==='en')await p.screenshot({path:`/tmp/s/${dev}-back.png`})}
  await tap('[data-back]');ok('about back',await at(),'ember');
