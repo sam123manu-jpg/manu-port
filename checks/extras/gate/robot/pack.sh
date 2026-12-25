@@ -16,6 +16,8 @@ c launch-qa/testkit/{setup.sh,qa,postgrest.tar.xz}
 c auth/schema.sql auth/migrate-2.sql auth/migrate-3.sql fromus/schema.sql h2/postcards.sql memories/migrate-4.sql bugs3/sql/migrate-5.sql detail/migrate-6.sql birds/migrate-7.sql count/counts.sql circle2/migrate-8.sql keepsafe/db/migrate-9.sql eight/db/migrate-10.sql
 # what other threads added: the folder of each test in gate/more.txt, and the database changes in gate/kitfix.sh
 for p in $(grep -v '^#' gate/more.txt | grep -oE '\{X\}/[A-Za-z0-9_./-]+' | cut -c5- | xargs -rn1 dirname | sort -u) $(grep -oE '[A-Za-z0-9_/-]+/migrate-[0-9]+\.sql' gate/kitfix.sh | sort -u); do [ -e "$p" ] && { [ -e "$W/extras/$p" ] || c "$p"; } || { echo "BAD  gate/more.txt or kitfix.sh names $p, which is not there"; exit 1; }; done
+# a test of a database change also needs its way back (undo-*.sql in the same folder)
+for d in $(grep -oE '[A-Za-z0-9_/-]+/migrate-[0-9]+\.sql' gate/kitfix.sh | xargs -rn1 dirname | grep -vE "^(keepsafe|eight)/" | sort -u); do for u in $d/undo-*.sql; do [ -e "$u" ] && c "$u"; done; done
 # the test kit: only the parts that the checks start, as readable files
 mkdir -p $W/k $W/extras/launch-qa/testkit/kit/t; tar -xzf launch-qa/testkit/kit.tgz -C $W/k
 (cd $W/k; cp -r up.sh pg $W/extras/launch-qa/testkit/kit/; cp t/{backend,kit,lib,rep}.js t/package*.json $W/extras/launch-qa/testkit/kit/t/)

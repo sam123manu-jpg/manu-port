@@ -105,6 +105,8 @@ def whose(c,o,rc):
     same={x for x in set(found(ol))&set(found(o)) if not re.match(r'\d+ BAD',x)}
     if same and all('Timeout' in x and 'on top' not in x for x in same):return 'TEST','the live version runs out of time in the same place: this computer is too slow for the test, or the test does too much at once. Tell the thread "Set the checks before every update"'
     if same:return 'NOT THE UPDATE','the live version has the same fault: '+sorted(same)[0][:200]+'. Real? Then it needs its own repair and a line in known.txt. Not real? Then the check is wrong: tell the thread "Set the checks before every update"'
+    if re.search('ENOENT|Cannot find module',o):return 'TEST','a file that the test needs is not there (see the line above), the app was not looked at. Send its folder along: --with "folder"'
+    if c[0] in NEW:return '?','this check is new and the live version does not have this part yet, or the test is not right yet. Read the lines above: they are about the update or about the test, not about old parts'
     return 'TEST','the live version fails here too, in another way: the test or this computer is broken, not the app. Tell the thread "Set the checks before every update"'
 def tell(c,ok,o,s,note=''):
     print(('PASS ' if ok else 'LOOK ' if soft(c[0]) else 'FAIL ')+f'{c[0]}  ({s:.0f} s){note}',flush=True)
