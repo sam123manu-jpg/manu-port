@@ -18,6 +18,7 @@ echo "ready after $(( $(date +%s)-s0 )) s"
 # what goes away on purpose, and a new outside service, stand in the message of the update:  Less: KSF: reason   Hosts: a.com: reason
 M=$(git -C $R log -1 --format=%B); less=$(echo "$M" | sed -n 's/^Less: *//p' | paste -sd';'); hosts=$(echo "$M" | sed -n 's/^Hosts: *//p' | paste -sd';')
 cp -r $R/happy /tmp/new-happy; mkdir -p /tmp/n; rm -rf /tmp/n/happy; mv /tmp/new-happy /tmp/n/happy
+[ $g != saved-things ] || git -C $R fetch -q --depth=1 origin $(grep -o "^OLD=.[0-9a-f]*" $G/gate.py | cut -c6-) || echo "::warning::the version of 23 December could not be fetched"
 export R G g n only less hosts
 unshare -n bash -c '
 ip link set lo up; ip link add d0 type dummy; ip addr add 10.9.9.2/24 dev d0; ip link set d0 up

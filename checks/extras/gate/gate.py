@@ -31,6 +31,7 @@ L=os.path.realpath(live) if live else f'{T}/livecopy/happy'
 if not live:subprocess.run(f'rm -rf {T}/livecopy && mkdir -p {T}/livecopy && git -C "{clone}" archive origin/main happy | tar -x -C {T}/livecopy',shell=True,check=True)
 print(f'     new version {ID}, compared with live {C}',flush=True)
 kit=f'[ -x /home/user/qa/up.sh ] && [ -f /tmp/hpg/d/postmaster.pid ] || bash {X}/launch-qa/testkit/setup.sh {clone} >{T}/log/kit.log 2>&1; bash {G}/kitfix.sh >>{T}/log/kit.log 2>&1 || exit 1; mkdir -p {T}/site; ln -sfn {N} {T}/site/happy; echo {L} >{T}/live; echo {N} >{T}/new; SITE={T}/site bash /home/user/qa/up.sh gate 9 >>{T}/log/kit.log 2>&1; '
+OLD='4cfdbe8012b8d9f9449429d71c366de2709da786'  # live on 23 December 22:20, the first version in seven languages
 ppl=lambda f:f'r=$(qa gate < {G}/checks/people/{f}.js); echo "$r"; echo "$r" | grep -q "^ok" && ! echo "$r" | grep -qE "^(BAD|STOPPED)"'
 saf=lambda d,l:f"timeout 260 xvfb-run -a -s '-screen 0 1400x900x24' /usr/bin/python3.12 -I {G}/checks/safari.py {N} {d} {l} 2>/dev/null"
 nd=lambda f,*w:' '.join(['timeout 280 node',f'{X}/{f}',N,*w])
@@ -47,7 +48,8 @@ FIRST=[('Built on the newest live version',f"python3 -I {G}/checks/fresh.py {N} 
 MAIN=[('Every page opens: phones, English to Portuguese',f'node {G}/checks/open.js {N} "" en,hi,es,pt',2),
  ('Every page opens: phones, Brazil to Arabic',f'node {G}/checks/open.js {N} "" br,de,fr,ar',2),
  ("Safari's engine, phone",saf('phone','en,ar,hi,es'),1),("Safari's engine, phone, other languages",saf('phone','pt,br,de,fr'),1),("Safari's engine, laptop",saf('laptop','en,ar'),1),
- ('Saved things live through the update, and back',f'({kit}); '+ppl('1-update')+' && '+ppl('2-account')+' && '+ppl('3-friends'),1),
+ ('Saved things live through the update, and back',f'({kit}); '+ppl('1-update')+' && '+ppl('2-account')+' && '+ppl('3-friends')+f' && mkdir -p {T}/old && {{ [ -d {T}/old/happy ] || git -C "{clone}" archive {OLD} happy | tar -x -C {T}/old; }} && echo {T}/old/happy >{T}/live && echo "from 23 December:" && '+ppl('1-update')+f'; r=$?; echo {L} >{T}/live; exit $r',1),
+ # somebody who last opened the app on 23 December, with things saved by that version (Gemini's point, 25 Dec). It uses the same test person as the check above, so both stand in one line there and one after the other in time
  ('Calm at rest, phone',nd('steady/tests/steady.js','phone'),1),('Calm at rest, laptop',nd('steady/tests/steady.js','lap'),1),
  ('First opening and links',nd('opening/tests/opening.js'),1),('Find, eight languages',nd('find/tests/search.js'),1),
 
