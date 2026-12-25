@@ -1,4 +1,6 @@
 # The gate: one command before every push of Happember (25 Dec 2026)
+
+**Going live since 25 Dec 21:00 UTC: robot/send.sh try <clone>, Manu's OK, robot/send.sh live <clone>, after.sh.** GitHub refuses everything on main without a pass. The commands below are for a quick look on your own computer (gate.sh <happy folder> --only "^Find").
 ```
 bash gate.sh <happy folder> --mine "FVS EMB REST"        # PASS or FAIL. 25 checks, about 16 minutes. Start it in the background, or run it again when it says NOT FINISHED: it goes on where it stopped
 bash gate.sh <happy folder> --slip                       # 1 second, right before git push: are these the tested files, and has nobody pushed in between?
