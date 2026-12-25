@@ -899,7 +899,7 @@ const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 /* a new picture on the same card is not a new card */
 {const k=raw('happy.ftu.pc');if(raw(KEY)&&k&&k.includes('img/xmas/card.webp'))try{localStorage.setItem('happy.ftu.pc',k.replace('img/xmas/card.webp',PIC))}catch(e){}}
 /* the little card in the envelope on Home, if you can see it now */
-const nest=()=>{/*GD3*/if(window.happyGood){const g=happyGood.nest();return g&&g.in?g:null}const e=document.getElementById('ftuEnv'),c=e&&e.querySelector('.ftu-pc');if(!c||!window.happyHome||!happyHome.isOpen)return null;const q=e.getBoundingClientRect(),b=e.querySelector('.ftu-art').getBoundingClientRect();return q.width&&q.top>=0&&q.bottom<=innerHeight?{e,x:b.left+b.width/2,y:b.top+b.height*.4,w:c.offsetWidth}:null};
+const nest=()=>{const e=document.getElementById('ftuEnv'),c=e&&e.querySelector('.ftu-pc');if(!c||!window.happyHome||!happyHome.isOpen)return null;const q=e.getBoundingClientRect(),b=e.querySelector('.ftu-art').getBoundingClientRect();return q.width&&q.top>=0&&q.bottom<=innerHeight?{e,x:b.left+b.width/2,y:b.top+b.height*.4,w:c.offsetWidth}:null};
 const clock=s=>'0:'+String(Math.max(0,Math.round(s))).padStart(2,'0');
 function voice(box){const a=new Audio(VOICE),b=document.createElement('button');a.preload='none';b.type='button';b.className='xpc-v';
  const P='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z"/></svg>',S='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.6v12H4zM10.4 3H14v12h-3.6z"/></svg>';
@@ -916,9 +916,8 @@ function open(){if(V)return;const v=V=document.createElement('div');v.className=
  const x=window.happySunday&&happySunday.current&&happySunday.current();let next=null;
  if(x&&window.happyReader){const b=document.createElement('button');b.type='button';b.className='xpc-ch';b.textContent='Und ein Kapitel zum Lesen';b.onclick=()=>{next=()=>happyReader.open(x.k,{book:x.b,ch:x.c==null?null:x.c,gift:1});close()};v.querySelector('.xpc-in').append(b)}
  let live=true;const mine=()=>history.state&&history.state.hx==='xpc',pop=()=>{if(!mine())close(true)},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='Tab'){const f=[...v.querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}};
- function fold(){was=performance.now();const n=!RM&&nest(),c=v.querySelector('.xpc-c'),end=()=>{v.remove();V=null;was=performance.now();/*GD3*/document.querySelectorAll('.gdt-c').forEach(e=>e.classList.remove('xpc-wait'))};
+ function fold(){was=performance.now();const n=!RM&&nest(),c=v.querySelector('.xpc-c'),end=()=>{v.remove();V=null;was=performance.now()};
   if(!n||!c.animate){v.classList.add('bye');setTimeout(end,460);return}
-  /*GD3*/if(n.up){v.scrollTop=0;const w=c.offsetWidth,h=c.offsetHeight,b=c.parentNode.getBoundingClientRect();n.e.classList.add('xpc-wait');v.classList.add('bye');c.style.transition='none';c.style.transformOrigin='50% 50%';const m=c.animate([{transform:'rotate(-1.2deg)',opacity:1},{opacity:1,offset:.82},{transform:`translate(${n.x-b.left-w/2}px,${n.y-b.top-h/2}px) ${n.h<90?`scale(${n.w/w*.8})`:`rotate(2.2deg) scale(${n.w/w},${n.h/h})`}`,opacity:n.h<90?0:.9}],{duration:560,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});let d=0;const land=()=>{if(d++)return;end();n.e.classList.add('gdt-hop');setTimeout(()=>n.e.classList.remove('gdt-hop'),500)};m.onfinish=land;setTimeout(land,document.hidden?0:1000);return}
   v.scrollTop=0;const w=c.offsetWidth,h=c.offsetHeight,b=c.parentNode.getBoundingClientRect(),f=document.createElement('div');f.className='xpc-fo';f.style.height=h+'px';f.setAttribute('aria-hidden','true');const lo=c.cloneNode(true);f.append(c.cloneNode(true),lo);f.querySelectorAll('audio').forEach(a=>a.remove());c.parentNode.append(f);c.style.visibility='hidden';v.classList.add('bye');n.e.classList.add('xpc-wait');
   lo.animate([{transform:'rotateX(0deg)',opacity:1},{transform:'rotateX(-90deg)',opacity:1,offset:.5},{transform:'rotateX(-90deg)',opacity:0,offset:.5},{transform:'rotateX(-179deg)',opacity:0}]/* on its edge it goes out: some engines drew it over the picture, upside down */,{duration:540,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
   const m=f.animate([{transform:'rotate(-1.2deg)'},{transform:`translate(${n.x-b.left-w/2}px,${n.y-b.top-h/4}px) rotate(4deg) scale(${n.w/w})`}],{duration:680,delay:330,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
@@ -927,12 +926,12 @@ function open(){if(V)return;const v=V=document.createElement('div');v.className=
   if(back!==true&&mine()){const go=next;next=null;if(go){let n=0;const f=()=>{if(!n++)go()};addEventListener('popstate',f,{once:true});setTimeout(f,350)}history.back()}}
  v.querySelector('.xpc-go').onclick=()=>close();addEventListener('keydown',key,true);history.pushState({hx:'xpc'},'',location.href);addEventListener('popstate',pop)
  R.append(v);try{localStorage.setItem(KEY,'1')}catch(e){}
- const N=!RM&&nest(),C=v.querySelector('.xpc-c');if(N&&C.animate){/*GD3*/if(N.up)N.e.classList.add('xpc-wait');const q=C.getBoundingClientRect(),w=C.offsetWidth,h=C.offsetHeight,i=C.parentNode.getBoundingClientRect();C.style.animation='none';const F=getComputedStyle(C).getPropertyValue('--fly').trim();C.animate([{transform:`translate(${N.x-i.left-w/2}px,${N.y-i.top-h/2}px) rotate(4deg) scale(${N.w/w})`,opacity:0},{opacity:1,offset:.12},{transform:'rotate(-1.2deg)',opacity:1}],{duration:620,easing:CSS.supports('transition-timing-function',F)?F:'cubic-bezier(.2,.9,.25,1)'})}
+ const N=!RM&&nest(),C=v.querySelector('.xpc-c');if(N&&C.animate){const q=C.getBoundingClientRect(),w=C.offsetWidth,h=C.offsetHeight,i=C.parentNode.getBoundingClientRect();C.style.animation='none';const F=getComputedStyle(C).getPropertyValue('--fly').trim();C.animate([{transform:`translate(${N.x-i.left-w/2}px,${N.y-i.top-h/2}px) rotate(4deg) scale(${N.w/w})`,opacity:0},{opacity:1,offset:.12},{transform:'rotate(-1.2deg)',opacity:1}],{duration:620,easing:CSS.supports('transition-timing-function',F)?F:'cubic-bezier(.2,.9,.25,1)'})}
  v.querySelector('.xpc-go').focus({preventScroll:true,focusVisible:false})}
 /* the first time somebody stands on Home and nothing else is going on: the envelope opens by itself, once. A friend's note that waits there comes first */
 let T=0,calm=0,tap=0;const look=()=>{if(raw(KEY)||!on()){clearInterval(T);return}
- const D=document.documentElement,n=nest(),ok=n&&!document.hidden&&/*GD3: a friend first*/!document.querySelector('#ksfTop:not(.carry)')&&!document.getElementById('fvs')&&!(window.happyTour&&happyTour.on)&&!(window.happyOver&&happyOver())&&!(window.happyOpening&&happyOpening.on)&&window.happyPostcard&&happyPostcard.current().x&&performance.now()-tap>900&&!document.querySelector('.pet-tip,.emh-tip,.fru-offer,.emb-bg.on')&&!D.matches('.rd-on,.fl-open,.jar-open,.fru-open');
- if(!ok){calm=0;return}if(++calm<3)return;clearInterval(T);n.e.click()/*GD3*/};
+ const D=document.documentElement,n=nest(),ok=n&&!document.hidden&&!document.getElementById('fvs')&&!(window.happyTour&&happyTour.on)&&!(window.happyOver&&happyOver())&&!(window.happyOpening&&happyOpening.on)&&window.happyPostcard&&happyPostcard.current().x&&performance.now()-tap>900&&!document.querySelector('.pet-tip,.emh-tip,.fru-offer,.emb-bg.on')&&!D.matches('.rd-on,.fl-open,.jar-open,.fru-open');
+ if(!ok){calm=0;return}if(++calm<3)return;clearInterval(T);n.e.click()};
 addEventListener('pointerdown',()=>{tap=performance.now()},{capture:true,passive:true});addEventListener('scroll',()=>{tap=performance.now()},{capture:true,passive:true});
 addEventListener('load',()=>{if(on()&&!raw(KEY))T=setInterval(look,300)});
 return{open,on,/* the line about the house waits for the card */get busy(){return !!V||on()&&!raw(KEY)&&!!nest()||performance.now()-was<6e3},from:FROM,card:()=>({by:'manu',x:1,body:TEXT,img:PIC,t:new Date(FROM)})}})();
@@ -13935,11 +13934,11 @@ function meta(x){if(x.type==='book'){const b=x.b;return `${len(b.m)} · ${esc(b.
 function paint(x,swap){const el=$('tntCard');if(!el||!x)return;
  const go=x.type==='book'?`<button type="button" class="tnt-go" data-a="read">${x.cont?'Weiterlesen':'Hier lesen'}</button>`:(x.f?`<a class="tnt-go" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.f.yt)}" target="_blank" rel="noopener">Trailer ansehen ↗</a>`:'');
  const A=AW();
- el.innerHTML=`<div class="tnt-in">${pv(x)}<div><p class="tnt-k">${/*GD3*/evening()?'Heute Abend':'Heute'}</p><h3 class="tnt-t">${esc(x.t)}</h3><p class="tnt-w">${esc(x.why||'')}</p><p class="tnt-m">${meta(x)}</p></div>
+ el.innerHTML=`<div class="tnt-in">${pv(x)}<div><p class="tnt-k">Heute Abend</p><h3 class="tnt-t">${esc(x.t)}</h3><p class="tnt-w">${esc(x.why||'')}</p><p class="tnt-m">${meta(x)}</p></div>
  <div class="tnt-acts">${go}<button type="button" class="tnt-again" data-a="again">Etwas anderes</button><button type="button" class="tnt-aw" data-a="aw" aria-pressed="${isAW(x)}">${STAR}Favorit</button>${x.type==='book'||x.f?'<button type="button" class="tnt-aw" data-a="send"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-linecap:round;stroke-linejoin:round"><path d="M4 12l16-8-6 16-2-6z"/><path d="M12 14l8-10"/></svg>Teilen</button>':''}</div></div>
  <div class="tnt-list">${A.length?'<span>Deine Favoriten</span>'+A.map((a,i)=>`<button type="button" class="tnt-it" data-i="${i}">${esc(a.t)}</button>`).join(''):''}${A.length<5?`<button type="button" class="tnt-plus" data-a="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${A.length?'Noch einen dazu':'Favorit hinzufügen'}</button><div class="tnt-add" hidden><input id="tntIn" aria-label="Ein Lieblingsfilm oder Lieblingsbuch" maxlength="80" placeholder="Name des Films oder Buchs" enterkeyhint="done" autocomplete="off"><button type="button" data-a="add">Rein</button></div>`:''}</div>
- <button type="button" class="tnt-x" data-a="hide" aria-label="${/*GD3*/evening()?'Für heute Abend ausblenden':'Für heute ausblenden'}">\u00d7</button>`;
- el._x=x;/*GD3*/{const v=evening();el.dataset.eve=+v;if(window.happyGood)happyGood.ton(x,v)}
+ <button type="button" class="tnt-x" data-a="hide" aria-label="Für heute Abend ausblenden">\u00d7</button>`;
+ el._x=x;
  if(swap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const p=$('tntPv');p.classList.add('tnt-swap');requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.remove('tnt-swap')))}}
 function onClick(e){const b=e.target.closest('[data-a],.tnt-it');if(!b)return;const el=$('tntCard'),x=el._x,a=b.dataset.a;
  if(a==='read'){window.happyReader&&happyReader.open(x.k,{from:$('tntPv'),book:x.b})}
@@ -13948,17 +13947,17 @@ function onClick(e){const b=e.target.closest('[data-a],.tnt-it');if(!b)return;co
  else if(a==='more'){b.hidden=true;b.style.display='none';el.querySelector('.tnt-add').hidden=false;$('tntIn').focus()}/*TDY*/
  else if(a==='add'){const i=$('tntIn'),v=i.value.trim();if(!v){i.focus();return}const f=films().find(w=>w.t.toLowerCase()===v.toLowerCase());const bk=books().find(w=>w.t.toLowerCase()===v.toLowerCase());
   toggleAW(bk?{type:'book',k:bk.k,t:bk.t}:{type:'film',t:f?f.t:v});paint(x)}
- else if(a==='hide'){LS.set('happy.tonight.hide',today());el.remove();/*GD3*/if(window.happyGood)happyGood.ton(null)}
+ else if(a==='hide'){LS.set('happy.tonight.hide',today());el.remove()}
  else if(b.classList.contains('tnt-it')){const it=AW()[+b.dataset.i];if(!it)return;const L=pool(),m=L.find(y=>keyOf(y)===keyOf(it));if(m){LS.set('happy.tonight',{d:today(),id:keyOf(m)});paint(m,true)}}}
 function mount(){const ld=$('ld');if(!ld||$('tntCard'))return;const force=/[?&]tonight/.test(location.search);
- if(!force&&LS.get('happy.tonight.hide','')===today()/*GD3: all day*/)return;
+ if(!force&&(!evening()||LS.get('happy.tonight.hide','')===today()))return;
  const x=current();if(!x)return;const anchor=$('ldDoors');if(!anchor)return;
  const el=document.createElement('section');el.className='tnt';el.id='tntCard';el.setAttribute('aria-label','Heute Abend');el.addEventListener('click',onClick);
  el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='tntIn'){e.preventDefault();el.querySelector('[data-a="add"]').click()}});
  const jb=$('jarBack');(jb||anchor).after(el);paint(x)}
 mount();setTimeout(mount,900);
 /*BUG3*//* the card comes when the evening starts and goes in the morning, also when Happy stays open */
-const turn=()=>{const c=$('tntCard');if(!c)mount();/*GD3*/else if(+c.dataset.eve!==+evening()&&c.classList.contains('ftu-mini'))paint(current())};
+const turn=()=>{const c=$('tntCard');if(!c)mount();else if(!evening()&&!/[?&]tonight/.test(location.search))c.remove()};
 setInterval(turn,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)turn()});
 /* "Always works" on the open book cover */
 function bkBtn(){const act=document.querySelector('#bkOpen .bk-act');if(!act||$('tntBk'))return;const b=document.createElement('button');b.type='button';b.id='tntBk';b.className='tnt-bk';b.innerHTML=(STAR)+'Favorit';act.appendChild(b);
@@ -14681,7 +14680,7 @@ function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)ret
  const own=$('gftCard')&&$('gftCard').querySelector('.pc-own');let ob=$('ftuOwn');
  if(own){if(!ob){ob=document.createElement('button');ob.type='button';ob.id='ftuOwn';ob.className='ftu-own';ob.addEventListener('click',()=>{const o=$('gftCard')&&$('gftCard').querySelector('.pc-own');if(o)o.click()})}if(ob.getAttribute('aria-label')!==own.textContent){ob.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Schreiben</span>';ob.title=own.textContent;ob.setAttribute('aria-label',own.textContent)}}/*TDY*/else if(ob){ob.remove();ob=null}
  if(!el.isConnected)q.before(el);if(ob&&!ob.isConnected)el.after(ob);order();
- /*STP*/const nw=!!(window.happyStamps&&happyStamps.isNew());const k=key(p)+seen+nw;/*GD3*/if(window.happyGood)happyGood.card(p,seen,nw);if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
+ /*STP*/const nw=!!(window.happyStamps&&happyStamps.isNew());const k=key(p)+seen+nw;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
  el.setAttribute('aria-label',seen?'Die Postkarte dieser Woche noch einmal öffnen':'Eine Postkarte ist für dich gekommen. Öffne sie');
  el.innerHTML=`<span class="ftu-art" aria-hidden="true"><span class="ftu-bk"></span><span class="ftu-pc" style="background-image:url('${esc(p.img||'img/home/sunrise.jpg')}')"></span><span class="ftu-fr"></span><span class="ftu-fl"></span><span class="ftu-seal"></span></span>
  <span class="ftu-tx"><span class="ftu-k">${/*XPC*/p.x?'Weihnachtspostkarte':'Sonntagspost'}</span><span class="ftu-t">${nw/*STP*/?'Neue Briefmarken':/*XPC*/p.x&&seen?'Frohe Weihnachten':seen?'Die Postkarte dieser Woche':'Eine Postkarte ist da'}</span><span class="ftu-s">${esc(seen?(from)+' · und ein Kapitel zum Lesen':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'Öffnen'}</span>`;/*EGT*/if(window.happyTop)setTimeout(happyTop)}
@@ -14695,7 +14694,7 @@ function order(){const q=$('ldQ');if(!q)return;/*KSF*/const top=$('ksfTop'),pc=[
  if(!ok)want.forEach(x=>q.before(x))}
 function tnt(){const t=$('tntCard'),q=$('ldQ');if(!t||!q)return;
  if(!t.dataset.ftu){t.dataset.ftu='1';t.classList.add('ftu-mini');t.tabIndex=0;t.setAttribute('aria-expanded','false');
-  const grow=e=>{if(!t.classList.contains('ftu-mini'))return;e.preventDefault();e.stopPropagation();t.classList.remove('ftu-mini');t.classList.add('ftu-grow');/*GD3*/if(window.happyGood)happyGood.grew(t);t.setAttribute('aria-expanded','true');t.removeAttribute('tabindex')};
+  const grow=e=>{if(!t.classList.contains('ftu-mini'))return;e.preventDefault();e.stopPropagation();t.classList.remove('ftu-mini');t.classList.add('ftu-grow');t.setAttribute('aria-expanded','true');t.removeAttribute('tabindex')};
   t.addEventListener('click',grow,true);t.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===t)grow(e)})}
  order()}
 function boot(){env();tnt();const ld=$('ld');if(ld)new MutationObserver(()=>{const o=!!($('gftCard')&&$('gftCard').querySelector('.pc-own'));if(!$('ftuEnv')||!$('ftuEnv').isConnected||o!==!!$('ftuOwn'))env();tnt()}).observe(ld,{childList:true,subtree:true})}
@@ -14715,7 +14714,7 @@ const done=()=>st.v>5||SP.every(id=>st.seen.includes(id)||!$(id));
 if(!done())document.documentElement.classList.add('ftu-lab');
 document.addEventListener('click',e=>{const b=e.target.closest('nav.tabs>button');if(!b||!b.id||st.seen.includes(b.id))return;st.seen.push(b.id);LS.set('happy.ftu.lab',st);
  if(done())document.documentElement.classList.remove('ftu-lab')},true);
-window.happyFtu={env,/*GD3*/open(){const p=happyPostcard.current();LS.set('happy.ftu.pc',key(p));happyPostcard.open();setTimeout(env,500)},order/*KSF*/,/*EGT: true when the postcard may step down for Carry on*/seen(){const p=window.happyPostcard&&happyPostcard.current();if(!p)return false;const k=key(p);if(LS.get('happy.ftu.pc','')===k)return true;const d=new Date().toDateString(),x=LS.get('happy.ftu.day',{});if(!x||x.k!==k){LS.set('happy.ftu.day',{k,d});return false}return x.d!==d}};
+window.happyFtu={env,order/*KSF*/,/*EGT: true when the postcard may step down for Carry on*/seen(){const p=window.happyPostcard&&happyPostcard.current();if(!p)return false;const k=key(p);if(LS.get('happy.ftu.pc','')===k)return true;const d=new Date().toDateString(),x=LS.get('happy.ftu.day',{});if(!x||x.k!==k){LS.set('happy.ftu.day',{k,d});return false}return x.d!==d}};
 })();
 </script>
 <!-- FTU END -->
@@ -17371,7 +17370,6 @@ async function one(sl){if(st||!A.can(sl))return;try{await load()}catch(e){}if(sh
 const KEY='happy.birds',get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
 let box=null,here=[],sig='',io=null,run=0;
 function place(){if(!box||!here.length||!window.happyStone)return;const s=happyStone(),sk=document.querySelector('.wld-sky');if(!s||!sk)return;const h=sk.offsetHeight+'px';if(box.style.height!==h)box.style.height=h;const b=box.getBoundingClientRect(),big=innerWidth>760,w=big?86:66;
- /*GD3*/const Z=window.happyGood&&happyGood.nest(),N=Z&&Z.bird;if(N){const k=big?.86:.7,n=here.length,st=Math.min(w*k+8,(N.w-w*k)/Math.max(1,n-1));here.forEach((o,i)=>{const x=N.left-b.left+N.w-w*k-i*st-2,y=N.top-b.top-w*k*H/W+(big?10:7)+i*-1.5;o.w=w*k;o.x=x;o.y=y;o.b.hidden=false;o.b.style.left=x+'px';o.b.style.top=y+'px';o.b.style.width=w*k+'px'});return}
  const g=big?26:14,x1=s.x-b.left-w-(big?74:52),y1=s.y-b.top-w*H/W-(big?6:24);
  here.forEach((o,i)=>{const k=i===2&&!big?.8:1,x=i===2&&!big?x1-w*.5:x1-i*(w+g),y=y1+(big?[8,-6,12]:[0,-14,-66])[i];o.w=w*k;o.x=x;o.y=y;o.b.hidden=x<4;o.b.style.left=x+'px';o.b.style.top=y+'px';o.b.style.width=w*k+'px'})}
 async function home(list,seen){const m=get(),now=Date.now(),by=new Map();for(const o of list){if(m[o.key]?now-m[o.key]>864e5:seen.includes(o.key))continue;const p=by.get(o.uid);if(!p||o.at>p.at)by.set(o.uid,o)}
@@ -18279,7 +18277,7 @@ function view(S,A){const L=all(A);S.innerHTML='<button type="button" class="emb-
 return{of,about,favs,line:k=>LINE[k]||'',light,lit,view,get list(){return all}}})();
 </script>
 <!-- KNW END -->
-<!-- GDT START: One good thing, third version (25 Dec 2026, 22:32 Manu: the Christmas postcard "should be up", the pile of three pictures "doesn't look that good", he missed the book or film). Three different things stand in Ember's meadow, none behind another: the print she found (a clip, good news or a joke), the postcard of the week, and beside her a book or a film with a yellow band. On narrow screens that last one is the first row under the meadow. Block KNW says what you like. "Something else" or a swipe brings the next print, "It's a heavy day" is her usual help. A friend's note stays above. Source: happy-web/extras/good-thing/three/ -->
+<!-- GDT START: One good thing, second version: Ember starts with what you like (block KNW). First version (25 Dec 2026, Manu picked it from "Biggest gap"): Home opens with one good thing that Ember found, before any question. One print stands in the grass of her meadow: a clip, a piece of good news or a joke. "Something else" brings the next one, "It's a heavy day" is her usual help. On the phone everything behind it is quiet (Manu: "a person might get overwhelmed"). The question and its tiles come right below; the postcard, Tonight and Carry on below those. A friend's note stays first. Source: happy-web/extras/good-thing/build/ -->
 <style id="gdtCss">
 #ld.gdt #flHero,#ld.gdt #wldLake,#ld.gdt #ldQ #ldHi{display:none!important}
 #ld.gdt #ldQ{position:relative;z-index:2;margin:16px 0 0!important;color:#fff!important;font-size:min(34px,8.9vw)!important;letter-spacing:-.035em;max-width:none!important;pointer-events:none;text-shadow:0 1px 14px var(--gt)}
@@ -18287,10 +18285,10 @@ return{of,about,favs,line:k=>LINE[k]||'',light,lit,view,get list(){return all}}}
 #gdt{position:relative;flex:none;height:var(--gh,372px);--gt:rgba(50,15,50,.5);--gl:linear-gradient(200deg,#ffe9d2,#f7d3b4);--gk:#1f1206;margin:0 calc(50% - 50vw)}
 #ld{--gt:rgba(50,15,50,.5)}#ld[data-tod=day]{--gt:rgba(10,40,70,.55)}#ld[data-tod=night]{--gt:rgba(0,5,30,.6)}
 #ld[data-tod=dawn] #gdt{--gl:linear-gradient(200deg,#fff,#ffeedd);--gk:#3a2418}#ld[data-tod=day] #gdt{--gl:linear-gradient(200deg,#fff,#fffaf0);--gk:#1c3212}#ld[data-tod=night] #gdt{--gl:linear-gradient(205deg,#a9b4d6,#d9cdbb 78%);--gk:#030a10}
-.gdt-w{position:absolute;inset:0;direction:ltr;clip-path:inset(-400px 0 -200px 0)}
-.gdt-p{position:absolute;box-sizing:border-box;margin:0;border:0;border-radius:4px;background:#FFFDF8;transform-origin:50% 100%;box-shadow:0 1px 0 #fff inset,0 -1px 0 rgba(60,40,20,.14) inset,0 26px 44px -18px var(--gk),0 3px 9px -3px var(--gk)}
-.gdt-p{padding:11px 11px 0;color:#241D2C;font-family:"Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;text-align:start;cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;transform:rotate(-1.4deg);display:flex;flex-direction:column}
-.gdt-p::after{content:"";position:absolute;inset:0;border-radius:4px;mix-blend-mode:multiply;background:var(--gl);pointer-events:none}
+.gdt-w{position:absolute;inset:0;direction:ltr;clip-path:inset(-400px 0 0 0)}
+.gdt-p,.gdt-b{position:absolute;box-sizing:border-box;margin:0;border:0;border-radius:4px;background:#FFFDF8;transform-origin:50% 100%;box-shadow:0 1px 0 #fff inset,0 -1px 0 rgba(60,40,20,.14) inset,0 26px 44px -18px var(--gk),0 3px 9px -3px var(--gk)}
+.gdt-p{padding:11px 11px 0;color:#241D2C;font-family:"Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;text-align:start;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:rotate(-1.4deg);display:flex;flex-direction:column}
+.gdt-p::after,.gdt-b::after{content:"";position:absolute;inset:0;border-radius:4px;mix-blend-mode:multiply;background:var(--gl);pointer-events:none}
 .gdt-i{position:relative;display:block;flex:none;overflow:hidden;border-radius:2px;background:#2b2331}
 .gdt-i img{position:absolute;max-width:none;height:auto;border-radius:0}
 .gdt-i svg{position:absolute;right:9px;bottom:9px;width:42px;height:42px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
@@ -18300,32 +18298,7 @@ return{of,about,favs,line:k=>LINE[k]||'',light,lit,view,get list(){return all}}}
 .gdt-p.tx small{position:absolute;inset-inline-start:16px;bottom:42px;font-size:15.5px;font-weight:660}
 .gdt-p:focus-visible,.gdt-r button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .gdt-p:active{filter:brightness(.97)}
-/* the postcard of the week: lies wide, white edge, the hand that sent it */
-.gdt-c,.gdt-t{position:absolute;box-sizing:border-box;margin:0;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%;color:#241D2C;font-family:"Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;text-align:start}
-.gdt-c[hidden],.gdt-t[hidden],.gdt-sh[hidden]{display:none!important}
-.gdt-c{background:#FFFDF8;border-radius:3px;padding:var(--b,8px) var(--b,8px) 0;box-shadow:0 1px 0 #fff inset,0 -1px 0 rgba(60,40,20,.14) inset,0 22px 34px -18px var(--gk),0 3px 8px -3px var(--gk);transform:rotate(2.2deg);display:flex;flex-direction:column}
-.gdt-c::after,.gdt-t::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:multiply;background:var(--gl);opacity:.85;pointer-events:none}
-.gdt-c .pp{position:relative;display:block;flex:1;min-height:0;overflow:hidden;border-radius:2px;background:#B58AA6 50% 30%/cover;container-type:inline-size}
-.gdt-c .pp.x::before{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(74,44,92,.72))}
-.gdt-c .pp b{position:absolute;inset:auto 0 3.5cqw;text-align:center;color:#fff;font-weight:800;font-size:11.6cqw;letter-spacing:-.04em;line-height:1;white-space:nowrap;text-shadow:0 .4cqw 1.6cqw rgba(58,34,80,.7),0 0 7cqw rgba(58,34,80,.6)}
-.gdt-c .ln{display:flex;align-items:center;justify-content:space-between;gap:6px;height:var(--lh,30px);box-sizing:border-box;padding:0 4px calc(var(--lh,30px)*.2) 3px;font-weight:680;font-size:var(--ls,14px);line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
-.gdt-c .fp,.gdt-c .se,.gdt-t .cv{display:none}@media(max-width:760px){.gdt-c .fp,.gdt-c .se,.gdt-t .cv{display:block}}
-.gdt-c .ln svg{flex:none;height:66%;width:auto;fill:#2B3F8C;overflow:visible}
-.gdt-c.new .ln{margin:0 calc(var(--b,8px)*-1);padding:0 calc(var(--b,8px) + 3px) calc(var(--lh,30px)*.2);background:#FFC93C;border-radius:0 0 3px 3px}
-.gdt-c.xpc-wait{visibility:hidden}.gdt-c.gdt-hop{animation:gdtHop .45s cubic-bezier(.3,1.4,.5,1)}@keyframes gdtHop{35%{transform:rotate(2.2deg) scale(1.035)}}
-/* the book or the film beside her, with a paper band around it as in a book shop */
-.gdt-t{border-radius:3px 6px 6px 3px;transform:rotate(-3deg);box-shadow:0 22px 30px -16px var(--gk),0 3px 8px -3px var(--gk);background:var(--tc,#2B2F55);color:var(--tx,#F4EBDA);overflow:hidden}
-.gdt-t .bt{position:absolute;inset:9% 9% auto 13%;font-weight:720;letter-spacing:-.03em;line-height:1.08;text-wrap:balance;overflow-wrap:break-word}
-.gdt-t .sp{position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.14) 60%,rgba(0,0,0,.2))}
-[dir=rtl] .gdt-t:not(.fl){border-radius:6px 3px 3px 6px}[dir=rtl] .gdt-t .bt{inset:9% 13% auto 9%}[dir=rtl] .gdt-t .sp{inset:0 0 0 auto;transform:scaleX(-1)}
-.gdt-t .bd{position:absolute;left:0;right:0;bottom:17%;padding:7px 4px 8px;background:#FFC93C;color:#241D2C;text-align:center;font-weight:760;letter-spacing:-.02em;line-height:1.05;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.gdt-t .bd small{display:block;font-weight:620;font-size:.74em;letter-spacing:-.01em;margin-top:1px}
-.gdt-t.fl,#ld.gdt #tntCard.ftu-mini .tnt-film{border-radius:3px}.gdt-t.fl .bt{inset:9% 15% auto 15%}
-.gdt-t .fm,#ld.gdt #tntCard.ftu-mini .tnt-film::before{content:"";display:block;position:absolute;inset:0;height:auto;opacity:1;background:repeating-linear-gradient(#FFF1DC 0 var(--fh,6px),transparent var(--fh,6px) calc(var(--fh,6px)*2)) 2.7% 0/4.6% 100% no-repeat,repeating-linear-gradient(#FFF1DC 0 var(--fh,6px),transparent var(--fh,6px) calc(var(--fh,6px)*2)) 97.3% 0/4.6% 100% no-repeat,linear-gradient(90deg,#120c14 10%,transparent 10% 90%,#120c14 90%)}
-.gdt-c:focus-visible,.gdt-t:focus-visible{outline:3px solid #fff;outline-offset:3px}.gdt-c:active,.gdt-t:active{filter:brightness(.97)}
-@media(hover:hover){.gdt-c,.gdt-t{transition:translate .25s cubic-bezier(.2,.9,.25,1)}.gdt-c:hover,.gdt-t:hover{translate:0 -5px}}
-@media(prefers-reduced-motion:reduce){.gdt-c,.gdt-t{transition:none}}
-#gdt:lang(hi) b,#gdt:lang(ar) b,#gdt:lang(hi) .bt,#gdt:lang(ar) .bt{letter-spacing:0;line-height:1.3}
+#gdt:lang(hi) b,#gdt:lang(ar) b{letter-spacing:0;line-height:1.3}
 .gdt-w canvas{position:absolute;pointer-events:none}
 .gdt-sh{position:absolute;filter:blur(13px);background:var(--gk);opacity:.6;border-radius:50%;pointer-events:none}
 .gdt-r{position:absolute;display:flex;gap:10px;left:max(18px,calc((100vw - 460px)/2));right:max(18px,calc((100vw - 460px)/2));bottom:0}
@@ -18345,42 +18318,12 @@ html #ld.gdt #ldDoors{margin-top:14px!important}
 #ld.gdt[data-tod=night] .wld-sky i{--sp:71% 10%}
 #ld.gdt:is([data-tod=dusk],[data-tod=dawn],[data-tod=night]) .wld-sky{background:radial-gradient(88px at var(--hx,0) var(--hy,0),var(--hc) 68%,transparent) 0 0/100% 100% no-repeat,linear-gradient(var(--ws),var(--ws)) 0 0/100% calc(100% - 3px) no-repeat}#ld[data-tod=dusk]{--hc:#BE7580}#ld[data-tod=dawn]{--hc:#C2A3A2}#ld[data-tod=night]{--hc:#234F98}
 #ld.gdt .wld-sky u{display:block;position:absolute;background:var(--wi) center/100% 100% no-repeat;filter:saturate(.86);-webkit-mask-image:radial-gradient(250px 46px at var(--mx) var(--my),#000 45%,transparent);mask-image:radial-gradient(250px 46px at var(--mx) var(--my),#000 45%,transparent)}}
-/* the phone: one main thing, the print. Above her line two small things of the same size stand side by side (Manu, 25 Dec 22:59): the postcard as a closed envelope, and the book or film. The heavy day is a quiet line */
-@media(max-width:760px){#ld.gdt.gdt-up #ldQ{margin-top:126px!important}#ld.gdt #ldQ{text-align:center!important;align-self:center!important}
-.gdt-c,.gdt-t,.gdt-t.fl{border-radius:7px;transform:none;background:#FFFDF8;color:#241D2C;overflow:hidden;box-shadow:0 1px 0 #fff inset,0 16px 26px -16px var(--gk),0 2px 6px -3px var(--gk)}
-.gdt-c{display:block;padding:0;background:linear-gradient(#F3E5CB,#FBF1DF)}
-.gdt-c .pp{display:none}
-.gdt-c .fp{position:absolute;inset:0 0 auto;height:49px;background:#D9C3A0;clip-path:polygon(0 0,100% 0,50% 100%)}.gdt-c .fp::after{content:"";position:absolute;inset:0;background:linear-gradient(#FFFDF8,#F8ECD8);clip-path:polygon(0 0,100% 0,50% calc(100% - 1.700px))}
-.gdt-c .se{position:absolute;left:50%;top:30px;width:27px;height:27px;margin-left:-13.5px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#EE6A55,#C9382B 58%,#A82A20);box-shadow:0 2px 4px -1px rgba(80,20,10,.55),0 0 0 2.5px rgba(201,56,43,.28) inset}.gdt-c .se::after{content:"";position:absolute;inset:7.500px 7px 6px;background:#FFE3D2;clip-path:path("M6.500 12C2 8.700 0 6.500 0 3.900 0 1.700 1.600.2 3.500.2c1.200 0 2.300.6 3 1.600.7-1 1.800-1.600 3-1.600 1.900 0 3.500 1.500 3.500 3.700 0 2.600-2 4.800-6.500 8.100z")}
-.gdt-c .ln{position:absolute;inset:auto 4px 8px;height:auto;padding:0!important;margin:0!important;justify-content:center;font-size:15px;font-weight:720;letter-spacing:-.02em;background:none!important}.gdt-c .ln svg{display:none}
-.gdt-c.new .se{animation:gdtSe 2.4s 1s 2 ease-in-out}@keyframes gdtSe{12%,36%{transform:scale(1.18)}24%,48%{transform:none}}
-.gdt-t .cv{position:absolute;inset-inline-start:11px;top:12px;width:42px;height:60px;border-radius:2px 4px 4px 2px;background:var(--tc);color:var(--tx);box-shadow:0 8px 11px -6px rgba(20,14,30,.65);overflow:hidden;transform:rotate(-2.5deg)}
-.gdt-t .cv::after{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.12))}
-.gdt-t .cv::before{content:"";position:absolute;left:50%;top:15px;width:20px;height:10px;margin-left:-9px;border-radius:10px 10px 0 0;background:currentColor;box-shadow:0 14px 0 -4px transparent;opacity:.85}
-.gdt-t.fl .cv{border-radius:2px;--fh:3.500px}.gdt-t.fl .cv::after{display:none}.gdt-t.fl .cv::before{inset:0;width:auto;height:auto;margin:0;border-radius:0;opacity:1;background:repeating-linear-gradient(#FFF1DC 0 var(--fh),transparent var(--fh) calc(var(--fh)*2)) 3% 0/7% 100% no-repeat,repeating-linear-gradient(#FFF1DC 0 var(--fh),transparent var(--fh) calc(var(--fh)*2)) 97% 0/7% 100% no-repeat,linear-gradient(90deg,#120c14 14%,transparent 14% 86%,#120c14 86%)}
-.gdt-t .sp,.gdt-t .fm{display:none}.gdt-t .bt,.gdt-t.fl .bt,[dir=rtl] .gdt-t .bt{inset:auto;inset-inline:65px 9px;top:36px;font-size:14.500px;font-weight:720;line-height:1.12;letter-spacing:-.02em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:wrap}
-.gdt-t .bd{inset:auto;inset-inline-start:65px;top:11px;padding:4px 7px 5px;border-radius:3px;font-size:12.500px;font-weight:720;line-height:1;box-shadow:none}.gdt-t .bd small{display:none}
-.gdt-p.im{padding-bottom:11px}.gdt-p.im b{display:none}
-.gdt-r{flex-direction:column;align-items:center;gap:2px}.gdt-r button{flex:none}.gdt-n{padding:6px 34px!important}.gdt-h{background:none!important;min-height:44px!important;font-weight:620!important;text-shadow:0 1px 10px var(--gk)}}
-/* the envelope of old is the standing card now. Carry on stays below the tiles */
-#ld.gdt #ftuEnv{display:none!important}
-#ld.gdt #ksfTop.carry{order:5!important;width:100%!important;max-width:560px!important;margin:16px auto 0!important;box-sizing:border-box}
-#ld.gdt .ld-in>#ftuOwn.ftu-own{order:5!important;display:inline-flex!important;position:static;translate:none;width:auto;height:44px;padding:0 18px 0 14px;margin:18px auto 0;box-shadow:none;font-size:15px;color:#2B1B10}#ld.gdt #ftuOwn.ftu-own span{display:none}#ld.gdt #ftuOwn.ftu-own::after{content:attr(aria-label);position:static;inset:auto}
-/* the book or film, small: a row on the paper, first thing under the meadow */
-#ld.gdt .ld-in>#tntCard{order:3!important}
-#ld.gdt #tntCard.ftu-mini{width:100%!important;max-width:none!important;margin:34px 0 -20px!important;padding:0;border-radius:12px;overflow:visible;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#17141A;box-sizing:border-box}
-#ld.gdt #tntCard.ftu-mini::before{display:none}
-#ld.gdt #tntCard.ftu-mini .tnt-in{grid-template-columns:52px minmax(0,1fr) auto!important;gap:0 15px!important;padding:0 2px!important;align-items:center}
-#ld.gdt #tntCard.ftu-mini .tnt-pv{width:52px!important;height:74px!important;aspect-ratio:auto;transform:rotate(-3deg);box-shadow:0 12px 16px -9px rgba(20,14,30,.6)}
-#ld.gdt #tntCard.ftu-mini .tnt-film{--fh:4px;background:var(--fc,#8E2F3C)}#ld.gdt #tntCard.ftu-mini .tnt-film img{display:none}
-#ld.gdt #tntCard.ftu-mini .tnt-k{display:inline-block!important;margin:0!important;padding:5px 9px 6px;border-radius:3px;background:#FFC93C;color:#241D2C!important;font-size:13px!important;line-height:1;font-weight:700;letter-spacing:0!important;text-transform:none}
-#ld.gdt #tntCard.ftu-mini .tnt-t{margin-top:7px;color:#17141A!important;font-size:20px!important;font-weight:730;letter-spacing:-.028em!important;line-height:1.15}
-#ld.gdt #tntCard.ftu-mini .tnt-m{color:#5d5663!important;opacity:1;font-size:14px!important;margin-top:2px}
-#ld.gdt #tntCard.ftu-mini .tnt-in::after{content:"\203a"!important;background:none!important;color:#5d5663!important;font-size:24px!important;padding:0 4px!important}[dir=rtl] #ld.gdt #tntCard.ftu-mini .tnt-in::after{transform:scaleX(-1)}
-#ld.gdt #tntCard:not(.ftu-mini){width:100%;max-width:760px;margin:34px auto -14px!important}
-@media(min-width:1101px),(max-width:760px){#ld.gdt #tntCard.ftu-mini{display:none!important}}
+/* what moved down stands on paper now */
+#ld.gdt :is(#ftuEnv.ksf-lo,#tntCard,#ksfTop.carry){order:5!important;width:100%!important;max-width:560px!important;margin:16px auto 0!important;box-sizing:border-box}
+#ld.gdt #tntCard.ftu-mini{background:#2B2036!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#ld.gdt #ftuEnv:not(.ksf-lo){margin-bottom:0!important}
 @media(min-width:761px){
-#ld.gdt #ldQ{font-size:clamp(42px,4vw,56px)!important;line-height:1.02!important;max-width:min(430px,30vw)!important;margin:84px 0 0!important;text-align:start!important}
+#ld.gdt #ldQ{font-size:clamp(44px,4.5vw,62px)!important;line-height:1.02!important;max-width:min(430px,34vw)!important;margin:84px 0 0!important;text-align:start!important}
 #gdt{height:var(--gh,520px)}
 .gdt-r{right:auto;bottom:auto;left:max(clamp(18px,4vw,64px),calc((100vw - 1280px)/2))}.gdt-r button{flex:none;min-height:54px;padding:6px 26px;border-radius:27px;font-size:18px}
 .gdt-p.im b{font-size:21px;margin-top:13px}.gdt-p.tx{padding:24px 24px 0}.gdt-p.tx small{inset-inline-start:24px;bottom:54px;font-size:18px}.gdt-i svg{width:54px;height:54px;right:13px;bottom:13px}
@@ -18408,9 +18351,9 @@ function pick(no){const v=get(),S=v.s;let n=(v.n||0)%4;for(let i=0;i<4;i++,n=(n+
 /* what stands there when Home opens: First Light again, or her line about what you like, once a day. After "Something else" she only says "Look what I found." */
 const LIGHT={id:'fl',k:'fl',t:'Letztes Mal bist du bis zum Ende geblieben'};
 function first(){const K=window.happyKnow;if(K&&K.light()){K.lit();return{x:LIGHT,n:get().n||0}}const o=next||pick();if(o&&K&&get().ld!==new Date().toDateString()){const F=K.favs(),t=K.of(o.x).find(t=>F.includes(t)&&K.line(t));if(t)o.l=t}return o}
-let RC=[],dn=false,cur=null,line='',next=null,busy=0,flip=0,L=null;
-const G=document.createElement('div');G.id='gdt';G.innerHTML='<div class="gdt-w"><div class="gdt-sh"></div><div class="gdt-sh"></div><button type="button" class="gdt-c" hidden></button><button type="button" class="gdt-t" hidden></button><button type="button" class="gdt-p"></button><canvas aria-hidden="true"></canvas></div><div class="gdt-r"><button type="button" class="gdt-n">Etwas anderes</button><button type="button" class="gdt-h">Schwerer Tag</button></div>';
-const W=G.firstChild,P=W.querySelector('.gdt-p'),C=W.querySelector('canvas'),SH=W.querySelectorAll('.gdt-sh'),PC=W.querySelector('.gdt-c'),TN=W.querySelector('.gdt-t');P.dir=PC.dir=TN.dir=document.documentElement.dir||'ltr';
+let cur=null,line='',next=null,busy=0,flip=0,L=null;
+const G=document.createElement('div');G.id='gdt';G.innerHTML='<div class="gdt-w"><div class="gdt-sh"></div><div class="gdt-b" hidden></div><div class="gdt-b" hidden></div><button type="button" class="gdt-p"></button><canvas aria-hidden="true"></canvas></div><div class="gdt-r"><button type="button" class="gdt-n">Etwas anderes</button><button type="button" class="gdt-h">Schwerer Tag</button></div>';
+const W=G.firstChild,P=W.querySelector('.gdt-p'),C=W.querySelector('canvas'),SH=W.querySelector('.gdt-sh'),B=[...W.querySelectorAll('.gdt-b')];P.dir=document.documentElement.dir||'ltr';
 /* the question of Home moves down as it is, with its translation */
 const say=document.createElement('span');say.className='gdt-s';say.style.cssText='display:block;font:inherit;letter-spacing:inherit;color:inherit;margin:0;opacity:1';const Q=document.createElement('h2');Q.className='gdt-q';[...q.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim())Q.append(n.textContent.trim()),n.remove()});
 q.append(say);q.after(G);doors.before(Q);ld.classList.add('gdt');const near=document.createElement('u');sky.firstChild.after(near);
@@ -18422,41 +18365,32 @@ function draw(){if(!cur||!L)return;const x=cur,w=L.pw,pad=wide()?14:11,iw=w-2*11
  if(ph){const ih=L.ph-22-L.foot,z=iw*1.12;P.innerHTML=`<span class="gdt-i" style="width:${iw}px;height:${ih}px"><img alt="" ${x.k==='fl'?`src="img/worlds/calm.webp" style="width:${z}px;left:${(iw-z)/2}px;top:${(ih-z)*.45}px"`:`src="${src(x)}" style="${cut(x.p,iw,ih)}"`}>${PLAY}</span><b></b>`;P.lastChild.textContent=x.t}
  else{P.innerHTML='<b></b><small></small>';P.firstChild.textContent=flip?x.a:x.t;P.lastChild.textContent=x.k==='joke'?flip?'':'Tippe für den Rest':'Mehr lesen'}
  /* the words always fit on the paper */
- const b=P.querySelector('b'),room=ph?L.foot-(wide()?34:22):L.ph-(wide()?24:16)-(P.lastChild.textContent?wide()?88:70:40);let s=ph?wide()?21:17:wide()?46:33;const min=13;do{b.style.fontSize=s+'px'}while((b.offsetHeight>room||b.scrollWidth>b.clientWidth+1)&&--s>min);}
+ const b=P.querySelector('b'),room=ph?L.foot-(wide()?34:22):L.ph-(wide()?24:16)-(P.lastChild.textContent?wide()?88:70:40);let s=ph?wide()?21:17:wide()?46:33;const min=13;do{b.style.fontSize=s+'px'}while((b.offsetHeight>room||b.scrollWidth>b.clientWidth+1)&&--s>min);
+ const two=wide()?ALL.pic.filter(y=>y!==x).slice(0,2):[];B.forEach((e,i)=>{const y=two[i];e.hidden=!y;if(y){const w1=L.pw-22;e.innerHTML=`<span class="gdt-i" style="margin:11px;width:${w1}px;height:${L.ph-22-L.foot}px"><img alt="" src="${src(y)}" style="${cut(y.p,w1,L.ph-22-L.foot)}"></span>`}})}
 /* ---------- where everything stands ---------- */
 const lakeImg={};let done='',drawn='';
 function size(){if(!ld.offsetParent&&getComputedStyle(ld).position!=='fixed'||!ld.clientWidth)return;const w=ld.clientWidth,wd=wide(),V=innerHeight,s=sky.style;s.setProperty('--pg',getComputedStyle(ld).backgroundColor);
  const top0=sky.offsetParent?ld.getBoundingClientRect().top:0;let gap;
- if(wd){G.style.marginBottom='';const qh=q.offsetHeight;G.style.marginTop=-(qh+64)+'px';const H=Math.max(440,Math.min(560,V-250));gap=H;G.style.setProperty('--gh',H+'px')}
- else{G.style.marginTop='';/* a friend's card on top: the postcard goes one step down, first on the paper */const kt=document.querySelector('#ksfTop:not(.carry)');any=!PC.hidden||!TN.dataset.no;dn=any&&!!kt;ld.classList.toggle('gdt-up',any&&!dn);G.style.marginBottom=dn?'92px':'';const at=G.getBoundingClientRect().top-q.parentNode.getBoundingClientRect().top;gap=Math.max(236,Math.min(340,V-at-96-90));G.style.setProperty('--gh',gap+96+'px')}
- const pc=!PC.hidden,tn=!TN.dataset.no&&(w>1100||!wd),lm=wd?Math.max(Math.min(64,Math.max(18,w*.04)),(w-1280)/2):18,foot=wd?84:22,ph=Math.round(wd?Math.min(350,gap-130,w*.33):Math.min(gap-52,w*.52)),pw=wd?Math.round(ph*.79):Math.round(ph*.92),bottom=wd?gap-34:gap-30;
- /* from left to right: the print, the postcard a little further back, Ember on her stone, the book or film. Wide enough for all, however wide the window is */
- const W1=Math.min(w,1500),x0=(w-W1)/2,px=Math.round(wd?Math.max(lm+W1*.315,x0+W1*.36):(w-pw)/2-14),tw=tn&&wd?Math.round(Math.min(132,w*.092)):0,th=Math.round(tw*1.5),end=x0+W1-(wd?Math.min(lm,60):lm),tx=end-tw-4,cx=px+pw+(wd?Math.round(W1*.026):16);
- const cw=Math.round(wd?Math.min(292,(tn?tx:end-20)-cx-Math.max(88,W1*.088)):w-lm-cx+4),ch=Math.round(cw*(wd?.8:.83)),cb=bottom-(wd?58:Math.round(ph*.47));
- const sx=wd?Math.round(tn?((pc?cx+cw:cx)+tx)/2+4:(pc?cx+cw:cx)+58):px+pw+Math.min(30,(w-px-pw)*.5),sy=bottom-(wd?50:10);
- L={pw,ph,foot,px,bottom};P.style.cssText=`left:${px}px;top:${bottom-ph}px;width:${pw}px;height:${ph}px`;
- PC.style.cssText=wd?`left:${cx}px;top:${cb-ch}px;width:${cw}px;height:${ch}px;--b:8px;--lh:42px;--ls:16px`:'';
- TN.hidden=!tn;if(wd){TN.style.left=tx+'px';TN.style.top=bottom-14-th+'px';TN.style.width=tw+'px';TN.style.height=th+'px';TN.style.fontSize=(tw*.125).toFixed(1)+'px'}
- /* the phone: two of the same size next to each other; one alone stands in the middle */
- else{const u=dn?gap+98+32:q.offsetTop-G.offsetTop-111,W2=Math.min(w,520),bw=(W2-36-10)/2,one=!(pc&&tn),l=(w-W2)/2+18;[PC,TN].forEach((e,i)=>{const o=e.style;o.left=(one?(w-bw)/2:l+(i?bw+10:0))+'px';o.top=u+'px';o.width=bw+'px';o.height='84px';o.fontSize=''})}
- SH[0].style.cssText=`left:${px-12}px;top:${bottom-22}px;width:${pw+28}px;height:36px`;SH[1].hidden=!pc||!wd;SH[1].style.cssText=`left:${cx-6}px;top:${cb-14}px;width:${cw+12}px;height:26px`;
- RC=[[px,pw,bottom,1]];if(pc&&wd)RC.push([cx,cw,cb,wd?.8:.6]);if(tn&&wd)RC.push([tx,tw,bottom-14,.9]);
- if(wd){const r=W.nextSibling;r.style.top=q.offsetHeight+64+34+'px'}else W.nextSibling.style.top='';
+ if(wd){const qh=q.offsetHeight;G.style.marginTop=-(qh+64)+'px';const H=Math.max(440,Math.min(560,V-250));gap=H;G.style.setProperty('--gh',H+'px')}
+ else{G.style.marginTop='';const at=G.getBoundingClientRect().top-q.parentNode.getBoundingClientRect().top;gap=Math.max(226,Math.min(300,V-at-50-46));G.style.setProperty('--gh',gap+50+'px')}
+ const foot=wd?92:64,ph=wd?Math.min(400,gap-110):gap-50,pw=wd?Math.round(ph*.79):Math.round(Math.min(ph*.8,w*.56)),bottom=wd?gap-34:gap-26;
+ const px=wd?Math.round(Math.max(w*.385,Math.min(w-pw-190,w*.41))):Math.round((w-pw-64)/2);const sx=wd?Math.min(px+pw+Math.max(110,w*.12),w-70):px+pw+34,sy=bottom-(wd?74:16);
+ L={pw,ph,foot,px,bottom};P.style.cssText=`left:${px}px;top:${bottom-ph}px;width:${pw}px;height:${ph}px`;B.forEach((e,i)=>e.style.cssText=`left:${px}px;top:${bottom-ph-8}px;width:${pw}px;height:${ph}px;transform:${i?'rotate(3.5deg) translate(14px,-6px)':'rotate(8deg) translate(24px,-16px)'}`);
+ SH.style.cssText=`left:${px-12}px;top:${bottom-22}px;width:${pw+28}px;height:36px`;if(wd){const r=W.nextSibling;r.style.top=q.offsetHeight+64+34+'px'}else W.nextSibling.style.top='';
  /* the picture of the meadow: her stone stands beside the print, and the picture reaches every edge */
- const S0=sky.getBoundingClientRect(),g=G.getBoundingClientRect(),Y=g.top-(ld.getBoundingClientRect().top-ld.scrollTop*(getComputedStyle(ld).position==='fixed'?1:0)),st=wd?[.7328,.7345,637/1800]:[.683,.757,1100/1200];s.top=-ld.clientTop+'px';const y0=g.top-sky.getBoundingClientRect().top,gy=y0+sy,H=Math.round(y0+(wd?gap:gap+98)+(wd?28:40));s.setProperty('--wh',H+'px');s.setProperty('--wb','0px');
+ const S0=sky.getBoundingClientRect(),g=G.getBoundingClientRect(),Y=g.top-(ld.getBoundingClientRect().top-ld.scrollTop*(getComputedStyle(ld).position==='fixed'?1:0)),st=wd?[.7328,.7345,637/1800]:[.683,.757,1100/1200];s.top=-ld.clientTop+'px';const y0=g.top-sky.getBoundingClientRect().top,gy=y0+sy,H=Math.round(y0+(wd?gap:gap+50)+(wd?28:40));s.setProperty('--wh',H+'px');s.setProperty('--wb','0px');
  const iw=Math.ceil(Math.max(w*(wd?1.2:2),(H-gy)/(1-st[1])/st[2],(w-sx)/(1-st[0]),sx/st[0])),ih=iw*st[2],ix=sx-iw*st[0],iy=gy-ih*st[1];
  for(const e of[sky.firstChild,near])e.style.cssText=`right:auto;left:${ix.toFixed(1)}px;top:${iy.toFixed(1)}px;width:${iw}px;height:${ih.toFixed(1)}px`;{const n=ld.dataset.tod==='night';s.setProperty('--hx',ix+iw*(n?.71:.437)+'px');s.setProperty('--hy',iy+ih*(n?.1:.266)+'px')}near.style.setProperty('--mx',iw*st[0]-(wd?0:90)+'px');near.style.setProperty('--my',ih*st[1]+14+'px');
- /* draw only when the size is new: Home watches its own children and would never come to rest */const d=[w,pw,ph,wd].join();if(d!==drawn){drawn=d;draw()}fits();const k=[ld.dataset.tod,w,iw,RC].join();if(k!==done){done=k;grass(ix,iy-y0,iw,ih,k)}}
+ /* draw only when the size is new: Home watches its own children and would never come to rest */const d=[w,pw,ph,wd].join();if(d!==drawn){drawn=d;draw()}const k=[ld.dataset.tod,w,px,bottom,pw,iw].join();if(k!==done){done=k;grass(ix,iy-y0,iw,ih,k)}}
 /* ---------- grass in front: blades cut out of the same meadow, so light and colour always fit ---------- */
 function grass(ix,iy,iw,ih,k){const t=ld.dataset.tod,u=`img/worlds/lake-${t}${wide()?'-w':''}.webp`,im=lakeImg[u]||(lakeImg[u]=new Image());const go=()=>{if(k!==done)return;let a=7;const R=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const D=Math.min(2,devicePixelRatio||1),wd=wide(),x0=Math.floor(RC[0][0]-RC[0][1]*.14),cw=G.clientWidth-x0,yb=RC.map(r=>r[2]),y0=Math.min(...yb)-74,ch=Math.max(...yb)-y0+38;C.width=cw*D;C.height=ch*D;C.style.cssText=`left:${x0}px;top:${y0}px;width:${cw}px;height:${ch}px`;const x=C.getContext('2d');x.setTransform(D,0,0,D,-x0*D,-y0*D);
+ const D=Math.min(3,devicePixelRatio||1),wd=wide(),{px,pw,bottom}=L,x0=px-pw*.12,cw=pw*(wd?1.5:1.24),y0=bottom-74,ch=112;C.width=cw*D;C.height=ch*D;C.style.cssText=`left:${x0}px;top:${y0}px;width:${cw}px;height:${ch}px`;const x=C.getContext('2d');x.setTransform(D,0,0,D,-x0*D,-y0*D);
  const blade=(bx,by,h,w,l)=>{const tx=bx+l*h,ty=by-h,mx=bx+l*h*.25,my=by-h*.6;x.beginPath();x.moveTo(bx-w/2,by);x.quadraticCurveTo(mx-w*.45,my,tx,ty);x.quadraticCurveTo(mx+w*.45,my,bx+w/2,by);x.closePath()};
- /* q = how near: 1 stands in front, less is further back and has finer, shorter grass */
- const b=[];for(const[px,pw,bt,q]of RC){const n=pw*(wd?1.9:1.4)/Math.sqrt(q),gh=(wd?24:16)*q,gv=(wd?44:26)*q;for(let i=0;i<n;i++){const u=R(),e=Math.min(1,Math.min(u,1-u)*9);b.push([px-pw*.09+u*pw*1.18,bt+20*q+R()*18*q,(gh+Math.pow(R(),2.2)*gv)*(.55+.45*e),(1.5+R()*1.7)*(.4+.6*q),.1+R()*.42-(R()<.25?.35:0)])}}
+ const base=bottom+12,b=[],n=pw*(wd?1.9:1.4),gh=wd?24:16,gv=wd?44:26;for(let i=0;i<n;i++){const u=R(),bx=px-pw*.09+u*pw*(wd?1.38:1.18),e=Math.min(1,Math.min(u,1-u)*9);b.push([bx,base+8+R()*18-(bx>px+pw?0:(bx-px-pw/2)*.022),(gh+Math.pow(R(),2.2)*gv)*(.55+.45*e),1.5+R()*1.7,.1+R()*.42-(R()<.25?.35:0)])}
  b.sort((p,q)=>p[1]-q[1]);for(const l of b){x.fillStyle='#000';blade(...l);x.fill()}
  x.globalCompositeOperation='source-in';x.drawImage(im,ix,iy,iw,ih);x.globalCompositeOperation='source-atop';
  for(const l of b){blade(...l);const g=x.createLinearGradient(0,l[1]-l[2],0,l[1]),r=R();g.addColorStop(0,r>.5?`rgba(255,240,170,${(.1+.22*r)*(t==='night'?.35:1)})`:`rgba(10,30,0,${.26-.2*r})`);g.addColorStop(.75,'rgba(8,16,0,.1)');g.addColorStop(1,'rgba(8,16,0,0)');x.fillStyle=g;x.fill()}
- x.globalCompositeOperation='destination-out';for(const[px,pw,bt,q]of RC){const base=bt+12*q,g=x.createLinearGradient(0,base-6*q,0,base+13*q);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(px-pw*.12,base-6*q,pw*1.24,70)}x.globalCompositeOperation='source-over'};
+ x.globalCompositeOperation='destination-out';const g=x.createLinearGradient(0,base-6,0,base+13);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(x0,base-6,cw,70);x.globalCompositeOperation='source-over'};
  im.src||(im.src=u);im.complete&&im.naturalWidth?go():im.addEventListener('load',go,{once:true})}
 /* ---------- the next one ---------- */
 const keep=o=>{const v=get();v.s[o.x.id]=Math.floor(Date.now()/6e4);v.n=o.n;v.m=((v.m||0)+1)%3;v.c=o.x.id;v.t=Date.now();if(o.l){v.l=o.l;v.ld=new Date().toDateString()}else delete v.l;put(v)};
@@ -18466,26 +18400,6 @@ async function more(){if(busy)return;busy=1;let o=next||pick();if(!o){busy=0;ret
  const E=window.happyEmber;if(E&&E.E)E.E.hop=6;
  if(RM||!P.animate){show(o);busy=0;return}
  const a=P.animate([{transform:'rotate(-1.4deg)',opacity:1},{transform:'translate(-46px,18px) rotate(-9deg)',opacity:0}],{duration:210,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});let n=0;const f=()=>{if(n++)return;show(o);a.cancel();P.animate([{transform:'translateY(34px) rotate(3deg)',opacity:0},{transform:'rotate(-1.4deg)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1)'});if(E&&E.express)E.express('joy',1.4);busy=0};a.onfinish=f;setTimeout(f,document.hidden?0:420)}
-/* a swipe to the side is "Something else" too */
-{let x=0,y=0,on=0;P.addEventListener('touchstart',e=>{const t=e.touches;on=t.length===1;x=t[0].clientX;y=t[0].clientY},{passive:true});P.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(on&&Math.abs(t.clientX-x)>42&&Math.abs(t.clientY-y)<46){e.preventDefault();more()}on=0})}
-/* words that are too long for their place get smaller, never cut */
-function fits(){const f=(e,box,max,min)=>{if(!e||!box.clientWidth)return;let s=max;e.style.fontSize='';while(s>min&&e.scrollWidth>box.clientWidth+.5)e.style.fontSize=(s-=.5)+'px'};
- const l=PC.querySelector('.ln'),m=PC.querySelector('.pp b');if(l&&l.clientWidth){const c=getComputedStyle(l),room=l.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),v=wide()&&l.querySelector('svg'),x=v?v.getBoundingClientRect().height*3.3+8:0;let z=wide()?16:15;l.style.fontSize=z+'px';while(z>8&&l.firstChild.offsetWidth+x>room)l.style.fontSize=(z-=.5)+'px'}if(m){m.style.left='4%';m.style.right='4%';f(m,m,PC.clientWidth*.108,9)}
- const t=TN.querySelector('.bt'),bd=TN.querySelector('.bd');if(t&&!wide()){let z=14.5;bd.style.fontSize='';t.style.fontSize=z+'px';while(z>12&&(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1))t.style.fontSize=(z-=.5)+'px'}else if(t&&!TN.hidden){const room=bd.offsetTop-t.offsetTop-6;let s=TN.clientWidth*.125;t.style.fontSize='';while(s>9&&(t.offsetHeight>room||t.scrollWidth>t.clientWidth+1))t.style.fontSize=(s-=.5)+'px';let z=s=TN.clientWidth*.125;bd.style.fontSize='';while(z>8&&bd.scrollWidth>bd.clientWidth)bd.style.fontSize=(z-=.5)+'px'}}
-/* the postcard of the week. FTU calls this each time it paints its envelope */
-const HAND=(document.getElementById('xpcJs')||{textContent:''}).textContent.match(/<svg class="xpc-s"[^]*?<\/svg>/);let pk='';
-function card(p,seen,news){const k=p&&p.body?[p.img,p.by,p.x,seen,news].join('|'):'';if(k===pk)return;pk=k;PC.hidden=!k;if(k){PC.className='gdt-c'+(seen&&!news?'':' new');PC.setAttribute('aria-label',seen?'Die Postkarte dieser Woche noch einmal öffnen':'Eine Postkarte ist für dich gekommen. Öffne sie');PC.innerHTML='<span class="fp"></span><span class="se"></span><span class="pp"></span><span class="ln"><span></span></span>';
-  const a=PC.querySelector('.pp'),l=PC.lastChild;a.style.backgroundImage=`url("${String(p.img||'img/home/sunrise.jpg').replace(/["\\\n]/g,encodeURIComponent)}")`;if(p.x){a.classList.add('x');const b=document.createElement('b');b.textContent='Frohe Weihnachten';a.append(b)}
-  const mine=seen&&!news&&p.by==='manu'&&HAND;l.firstChild.textContent=news?'Neue Briefmarken':!seen?'Eine Postkarte ist da':mine?p.x&&!wide()?'Frohe Weihnachten':'Karte von':'Die Postkarte dieser Woche';if(mine){l.insertAdjacentHTML('beforeend',HAND[0]);l.lastChild.removeAttribute('class')}}
- done='';drawn='';size()}
-PC.onclick=()=>window.happyFtu&&happyFtu.open();
-/* the book or the film of the day. TNT calls this each time it paints its card */
-const SPOOL=['#8E2F3C','#2C4A78','#2F5D50','#6A3E78','#8F4F1D'];
-function ton(x,eve){const T=document.getElementById('tntCard');if(!x||!T){TN.dataset.no=1;done='';return size()}delete TN.dataset.no;const bk=x.type==='book'&&x.b,c=SPOOL[[...x.t].reduce((a,c)=>a+c.charCodeAt(0),0)%5];T.style.setProperty('--fc',c);TN.className='gdt-t'+(bk?'':' fl');TN.style.setProperty('--tc',bk?x.b.c:c);TN.style.setProperty('--tx',bk?x.b.x:'#FFF1DC');
- TN.innerHTML='<span class="cv"></span>'+(bk?'<span class="sp"></span>':'<span class="fm"></span>')+'<span class="bt"></span><span class="bd"><span></span><small></small></span>';TN.querySelector('.bt').textContent=x.t;const d=TN.querySelector('.bd');d.firstChild.textContent=eve?'Heute Abend':'Heute';d.lastChild.textContent=bk?'Buch':'Film';done='';size()}
-TN.onclick=()=>{const T=document.getElementById('tntCard');if(!T)return;if(T.classList.contains('ftu-mini'))T.click();else grew(T)};
-/* its big card stands on the paper: go there when it is not all in view */
-function grew(T){requestAnimationFrame(()=>{const r=T.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-12)T.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})})}
 /* a joke turns over, a clip or a story opens in the Feed and the Feed goes on from there */
 P.onclick=()=>{if(busy||!cur)return;if(cur.k==='joke'){const t=()=>{flip=!flip;draw()};if(RM||!P.animate)return t();busy=1;const a=P.animate([{transform:'rotate(-1.4deg) scaleX(1)'},{transform:'rotate(-1.4deg) scaleX(0)'}],{duration:130,easing:'ease-in',fill:'forwards'});let n=0;const f=()=>{if(n++)return;t();a.cancel();P.animate([{transform:'rotate(-1.4deg) scaleX(0)'},{transform:'rotate(-1.4deg) scaleX(1)'}],{duration:190,easing:'ease-out'});busy=0;if(flip&&window.happyEmber&&happyEmber.express)happyEmber.express('joy',2)};a.onfinish=f;setTimeout(f,document.hidden?0:320);return}
  if(cur.k==='fl')return firstLight.open();happyFeed.top(cur.id)};
@@ -18493,13 +18407,12 @@ W.nextSibling.firstChild.onclick=more;
 W.nextSibling.lastChild.onclick=e=>{const b=e.currentTarget;if(b.dataset.w)return;b.dataset.w=1;setTimeout(()=>delete b.dataset.w,1600);window.happyEmber&&happyEmber.heavyDay()};
 /* first one: the same for half an hour, so Home does not change under your eyes. After that a new one */
 {const v=get(),old=v.c&&Date.now()-v.t<18e5&&Object.values(ALL).flat().concat(LIGHT).find(x=>x.id===v.c);cur=null;const o=old?{x:old,n:v.n||0,l:v.l}:first();if(o){cur=o.x;line=o.l||'';if(!old)keep(o);load(cur).then(()=>setTimeout(ahead,1500),()=>{const p=pick(1);if(p){show(p)}})}}
-/* where the standing postcard is now: the big one flies out of it and back into it (XPC), and paper birds sit on it (BRD) */
-const nest=()=>{if(PC.hidden||!G.isConnected||!window.happyHome||!happyHome.isOpen)return null;const g=G.getBoundingClientRect(),wd=wide(),w=PC.offsetWidth,h=PC.offsetHeight,l=g.left+PC.offsetLeft-0,t=g.top+PC.offsetTop,b=wd?PC:P;return{e:PC,up:1,bird:{left:g.left+b.offsetLeft,top:g.top+b.offsetTop,w:b.offsetWidth},x:l+w/2,y:t+h/2,w,h,top:t,left:l,in:t>=0&&t+h<=innerHeight}};
-const api={size,more,card,ton,grew,nest,get on(){return true},get now(){return cur},low(){return true}};
-let was=0;const again=()=>{const o=!!(window.happyHome&&happyHome.isOpen);if(o&&!was){const v=get();if(cur&&v.t&&Date.now()-v.t>18e5){const p=first();if(p)load(p.x).then(()=>show(p),()=>{})}size()}was=o};new MutationObserver(again).observe(ld,{attributes:true,attributeFilter:['class','hidden']});
+/* the postcard: on the day it is new it stands on top as before, later it goes below. Decided when Home opens, never under your eyes */
+let low=null;const api={size,more,get on(){return true},get now(){return cur},low(){if(low===null)low=!!(window.happyFtu&&happyFtu.seen());return low}};
+let was=0;const again=()=>{const o=!!(window.happyHome&&happyHome.isOpen);if(o&&!was){low=null;const v=get();if(cur&&v.t&&Date.now()-v.t>18e5){const p=first();if(p)load(p.x).then(()=>show(p),()=>{})}size()}was=o};new MutationObserver(again).observe(ld,{attributes:true,attributeFilter:['class','hidden']});
 new ResizeObserver(()=>size()).observe(q);const T=()=>size();addEventListener('resize',T);document.fonts&&document.fonts.ready.then(T);new MutationObserver(T).observe(ld,{attributes:true,attributeFilter:['data-tod']});
 {const k=document.getElementById('ksfTop');if(k)k.classList.toggle('carry',k.children.length===1&&!!k.querySelector('[data-k=carry]'))}
-window.happyGood=api;{const T=document.getElementById('tntCard');ton(T&&T._x,T&&T.dataset.eve==='1')}window.happyFtu&&happyFtu.env();return api})();
+window.happyGood=api;size();return api})();
 </script>
 <!-- GDT END -->
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
