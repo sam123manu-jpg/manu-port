@@ -594,7 +594,7 @@ function beat4(){
  if(S.beat===4)return;clearLines();S.beat=4;S.b4t=0;sol.mode='rise';sol.r0y=sol.y;hint('');$('skip').classList.remove('on');
  AU.birdsOn=true;ducks.forEach(d=>d.fol=true);after(3,()=>visit(3));after(2,()=>rareStart('rainbow'));
 }
-function showEnd(){$('end').classList.add('on')}
+function showEnd(){$('end').classList.add('on');/*KNW: Ember may ask "First Light again?" another day*/try{localStorage.setItem('happy.ember.fl',JSON.stringify({t:Date.now(),v:+localStorage.getItem('fl-visits')||0}))}catch(e){}}
 function stay(){
  if(R3.ok){sol.tx=sol.wx;sol.ty=sol.y}
  $('end').classList.remove('on');S.beat=5;sol.mode='free';hint('سحب إمبر إلى أي مكان');after(3.5,()=>hint(''));$('again2').classList.add('on');

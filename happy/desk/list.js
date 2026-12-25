@@ -34,7 +34,7 @@ groups:[
  ['Everywhere',[
   ['tour','The first visit: bad news burns, then the house.',['Less than a minute','“Show me around” brings it back'],'Shows people around.'],
   ['tell','Letters to you, by email.',['Under “Help Ember glow”'],'Asks what could be better.'],
-  ['me','Account and settings.',['A code by email, or your face. No password','Language, Ember’s look, birthday, what you may see'],''],
+  ['me','Account and settings.',['A code by email, or your face. No password','Language, Ember’s look, birthday, what you may see','“What I know about you”: they see and remove everything Ember knows'],''],
   ['~good','One good thing|On Home, Ember hands you one good thing before she asks anything.',['A photo, a piece of good news or a joke','“Something else” and “It’s a heavy day” beside it'],'Holds it out to you.'],
   ['~find','Find|One house with every room. Type a word and it opens.',['Finds films, books and stories by name too'],''],
   ['~lang','Eight languages|English, Hindi, Spanish, German, French, Arabic, and Portuguese for Brazil and Portugal.',[],'Speaks all eight.'],
@@ -50,6 +50,7 @@ likes:[['The sea','sea'],['Animals','animals'],['Nature','nature'],['Music','mus
 learns:[
  ['What they played with her','The last game, the dance they taught her, the days they came','Her hello fits'],
  ['Small answers in the cabin','Seven of her questions, like how sweet they take their tea, if they said yes to “Can I remember that?”','She says it again next time'],
+ ['First Light, when they stayed to the end','A visit to First Light that went to its end. Only on that phone','She offers it once more, on another day'],
  ['Their birthday','Only if they tell her','She wears her hat'],
  ['A look they picked for her','Ember’s look, in Settings','She stays that way'],
  ['What she already brought them','Things they saved or wrote in the Smile jar','She brings something else']],
@@ -60,7 +61,7 @@ never:[
  ['Letters, notes and memories','She carries them. She learns nothing from the words.'],
  ['Time away','She keeps the days they came, and never says that she missed them.']],
 does:[
- ['On Home','Says hello by the time of day. Dances when they give hearts. At the twelfth she fills the screen.'],
+ ['On Home','Starts with what they like, about two times out of three. Says hello by the time of day. Dances when they give hearts. At the twelfth she fills the screen.'],
  ['In the cabin','Cooks, plays, picks flowers and does puzzles with them.'],
  ['On a heavy day','Brings their own letter, a friend’s note or something they saved.'],
  ['When it gets too much','Breathes with them.'],
