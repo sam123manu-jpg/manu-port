@@ -29,6 +29,7 @@ case $g in saved-things|more) export HTTPS_PROXY=http://127.0.0.1:9;; esac
 case $g in saved-things|over-days|more) bash /home/user/qa/pg/pg-up.sh && bash $G/kitfix.sh || { echo "::error title=$g::the test database does not start"; exit 1; };; esac
 bad=0; for i in $(seq $n); do rm -rf /tmp/gate/done; python3 -I $G/gate.py /tmp/n/happy --clone $R --only "$only" --less "$less" --hosts "$hosts" >/tmp/out.txt 2>&1; r=$?; [ $n = 1 ] && cat /tmp/out.txt || { echo "== round $i"; grep -vE "^PASS .* s\)$" /tmp/out.txt; }; grep -E "^(PASS|FAIL|LOOK) " /tmp/out.txt | grep -E " s\)" >>/tmp/all.txt; [ $n = 1 ] && exit $r; [ $r = 0 ] || bad=1; grep -qE "^(FAIL|LOOK) " /tmp/out.txt && { bad=1; cat /tmp/out.txt | grep -E "BAD|NO |Error|FAIL" | head -8 >>/tmp/bad.txt; }; done; exit $bad'
 r=$?
+[ -s /tmp/out.txt ] || exit 1 # the checks did not even start, the reason is said above
 if [ $n = 1 ]; then
   grep -h '^LOOK ' /tmp/out.txt | grep -E ' s\)' | cut -c1-240 | while read l; do echo "::warning title=$g, does not stop the update::$l"; done
   [ $r = 0 ] && echo "::notice title=$g::$(grep -c ^PASS /tmp/all.txt) checks pass, $(( $(date +%s)-s0 )) s" || echo "::error title=$g::$( { grep -hE '^FAIL.* s\)|BAD  |NO  |STOP |FAILED ' /tmp/out.txt | head -5; grep -hE '^ +(WHY IT MATTERS|WHOSE FAULT|THE TEST STOPPED)' /tmp/out.txt | head -6; grep -qE '^FAIL ' /tmp/out.txt || { echo "the checks broke off, this is not about the app:"; tail -4 /tmp/out.txt; }; } | sed 's/^ *//' | cut -c1-330 | paste -sd'~' | sed 's/~/%0A/g')"

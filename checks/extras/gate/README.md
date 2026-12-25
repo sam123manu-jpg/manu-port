@@ -17,6 +17,15 @@ Order: fresh live, your work, faster/splice.py, rename.py, languages/make.py, th
 - After changing the gate: `python3 -I proof/break.py [numbers]` puts 18 faults into copies. All must be caught.
 - A live database change: add its file to the list in `kitfix.sh`, or the made-up people test old rules. Every database change needs an undo file, and the page that is live must work with the old AND the new database.
 - Files: `checks/lost.py` `fresh.py` `files.js` `langs.sh` `open.js` `safari.py` `live.js`, `checks/people/` (1 update and way back, 2 account on two phones, 3 friends and a stranger), `passes/` (one slip for each tested version).
+
+## Once per update (Manu, 25 Dec 22:37)
+Between 21:00 and 22:24 the robot ran the full check 10 times for 4 updates. So:
+- While you build: only the tests of your own part (your own test script, or `gate.sh <happy folder> --only "^Name"`).
+- The full robot run: once, on the finished version, when nothing more will change. `send.sh live` uses that pass, it checks nothing again.
+- A count, a word, a small repair: no update of its own. It waits and travels with the next bigger one.
+- `send.sh who <clone>` shows other updates that wait. Two that are ready go as one: the second thread stands its work on the first one's branch (origin/try/N), builds the languages, one try. pack.sh keeps the first one's tests.
+- An urgent repair may go alone.
+
 ## What it can not see
 A real iPhone (touch, Face ID, bars, memory), real emails, the real Supabase, YouTube, if a picture looks good, if words are right for a native reader. So look at pictures of what you changed, on a phone and a laptop.
 ## Learned while building it

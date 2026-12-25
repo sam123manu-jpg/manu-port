@@ -5,7 +5,7 @@ const a=s.indexOf('/* every place: name, picture'),b=s.indexOf('\n];',a),rooms=[
 if(a<0||rooms.length<20)bad.push('the list of rooms in Find was not found: '+rooms.length);
 const why=k=>`Add a line for it in desk/list.js (source: happy-web/extras/desk/), then Manu sees it on the Features page. Room: ${k}`;
 for(const[k,n]of rooms){if(!K.includes(k))bad.push(`"${n}" is in Find, but not in the list of features. ${why(k)}`);else if(!desk.includes(`['${k}','${n}']`)&&!desk.includes(`${k}:'${n}'`))bad.push(`"${n}" has another name on the desk (${k})`)}
-const known=[...rooms.map(r=>r[0]),'tour','tell','me',...(s.includes("/*TWO*/['two','Play with a friend'")?['two']:[])];for(const k of K)if(k[0]!=='~'&&!known.includes(k))bad.push(`${k} is in the list of features, but not in the app any more`);
+const known=[...rooms.map(r=>r[0]),'tour','tell','me',...(s.includes("/*TWO*/['two','Play with a friend'")?['two']:[]),...(s.includes('<!-- DRAW START')?['draw']:[])];for(const k of K)if(k[0]!=='~'&&!known.includes(k))bad.push(`${k} is in the list of features, but not in the app any more`);
 if(new Set(K).size!==K.length)bad.push('a name stands twice');for(const k of K)if(!/^~?[a-z]{2,20}$/.test(k))bad.push('the database takes no mark for '+k);
 for(const p of L.likes)if(!fs.existsSync(`${F}/desk/look-${p[1]}.webp`))bad.push('no picture for '+p[0]);
 /* what Ember can learn stands in the app under TOP and in topics() */
