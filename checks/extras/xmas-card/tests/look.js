@@ -1,0 +1,25 @@
+/* node look.js <happy folder> [folder for pictures] [names] : the card opens by itself once on Home, folds back into the envelope, never comes twice, never over the first visit or the Feed, and is gone on 2 January. About a minute */
+const {chromium}=require('/opt/node22/lib/node_modules/playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const ROOT=path.resolve(process.argv[2]),OUT=process.argv[3];
+const M={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};
+http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';else if(!path.extname(p))p+='.html';fs.readFile(path.join(ROOT,p),(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':M[path.extname(p)]||'application/octet-stream'});r.end(d)})}).listen(0,'127.0.0.1',async function(){
+ const u=`http://127.0.0.1:${this.address().port}/`,b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--mute-audio','--no-sandbox']});let bad=0;
+ const old={'ld-last':'1','happy.fvs':'done','happy.wake':'{"old":1}','happy.pet.tip':'3','happy.pet.did':'1','happy.emh.hint':'1'};
+const now={...old,'ld-last':String(Date.parse('2026-12-25T13:59:00Z'))};
+ const J=[['new','index.html',402,760,1,{}],['tour-done','index.html',402,760,1,{'happy.fvs':'done','happy.onb':'1','happy.wake':'{"old":1}'}],['phone','index.html',402,760,1,old],['feed-first','index.html',402,760,1,now],['small','index.html',320,568,1,old],['mac','index.html',1440,800,0,old],['land','index.html',760,360,1,old],['jan1','index.html',402,760,1,old,'2027-01-01T22:00:00Z'],['jan2','index.html',402,760,1,old,'2027-01-02T09:00:00Z'],...['hi','es','pt','br','de','fr','ar'].map(l=>[l,l+'.html',402,760,1,old])].filter(j=>!process.argv[4]||process.argv[4].split(',').includes(j[0]));
+ await Promise.all([0,1,2,3].map(async()=>{for(let j;j=J.shift();){const[n,f,w,h,ph,ls,date]=j,c=await b.newContext({viewport:{width:w,height:h},isMobile:!!ph,hasTouch:!!ph,deviceScaleFactor:2,timezoneId:'Europe/Lisbon'}),er=[],st={},no=t=>{bad++;st.BAD=(st.BAD||'')+t+'; '};
+  await c.addInitScript(l=>{if(top===window&&!sessionStorage.t){sessionStorage.t=1;for(const k in l)localStorage.setItem(k,l[k])}},ls);await c.addInitScript(d=>{const D=Date,o=d-D.now();window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}},Date.parse(date||'2026-12-25T14:00:00Z'));await c.route(x=>x.hostname!=='127.0.0.1'&&!/^(blob|data)/.test(x.protocol),r=>r.abort());
+  const p=await c.newPage();p.on('pageerror',e=>er.push(String(e).slice(0,160)));await p.goto(u+f,{waitUntil:'load',timeout:60000});const T=Date.now();
+  const card=()=>p.evaluate(()=>!!document.querySelector('.xpc')),env=()=>p.evaluate(()=>(document.getElementById('ftuEnv')||{innerText:''}).innerText.replace(/\n/g,' | ')),come=ms=>p.waitForSelector('.xpc',{timeout:ms}).then(()=>1,()=>0),pic=k=>OUT&&p.screenshot({path:`${OUT}/${n}-${k}.png`});
+  try{if(n==='new'||n==='jan2'){if(await come(9000))no('opened by itself')}
+  else{if(n==='feed-first'){if(await come(6000))no('opened over the Feed');await p.evaluate(()=>{location.hash='#home'})}
+   if(!await come(15000))no('did not open');st.ms=Date.now()-T;await p.waitForTimeout(1500);await pic('card');
+   st.over=await p.evaluate(()=>{const v=document.querySelector('.xpc');return[v.scrollHeight-v.clientHeight,v.scrollWidth-v.clientWidth]}).then(String);
+   if(n==='mac')await p.keyboard.press('Escape');else if(n==='small')await p.goBack();else{await p.click('.xpc-go');if((n==='phone'||n==='ar')&&OUT){await p.evaluate(()=>{window.__a=document.getAnimations().filter(a=>a.effect.target&&a.effect.target.closest('.xpc-fo')||a.transitionProperty);__a.forEach(a=>a.pause())});for(const t of[150,760]){await p.evaluate(t=>__a.forEach(a=>a.currentTime=t),t);await pic('fold-'+t)}await p.evaluate(()=>__a.forEach(a=>a.play()))}}
+   await p.waitForTimeout(1600);if(await card())no('did not close');st.env=await env();await pic('home');
+   if(n==='tour-done'){st.house=await p.waitForSelector('.onh-b',{timeout:15000}).then(()=>1,()=>0);if(!st.house)no('the house never came')}
+   await p.evaluate(()=>happyPostcard&&document.getElementById('ftuEnv').click());if(!await come(4000))no('did not open again');await p.waitForTimeout(1000);
+   if(n==='phone'){await p.click('.xpc-ch');await p.waitForTimeout(3000);st.chapter=await p.evaluate(()=>document.documentElement.classList.contains('rd-on'));if(!st.chapter)no('no chapter')}else{await p.click('.xpc-go');await p.waitForTimeout(2000);if(await card())no('did not close again')}
+   await p.goto(u+f,{waitUntil:'load'});if(await come(5000))no('came a second time')}}catch(e){no(String(e).slice(0,150))}
+  if(er.length)no(er.join(' | '));console.log(n,JSON.stringify(st));await c.close()}}));
+ console.log(bad?bad+' faults':'the postcard is right');await b.close();process.exit(bad?1:0)});
