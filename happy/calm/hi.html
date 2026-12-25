@@ -471,7 +471,7 @@ function pickHeavy(h){clearLines();
  if(LG.round>0)sleepLilies([-.34+LG.round*.05,.05+LG.round*.06,.31-LG.round*.04]);
  for(let i=0;i<n;i++)after(.3+i*.38,addStone);
  after(.5+n*.38,()=>{S.sub='throw';
-  say(n>=9?'यह तो बहुत सारा बोझ है।':'मन भारी है। ऐसा महसूस होना ठीक है।',3400);
+  say(n>=9?'यह तो बहुत सारा बोझ है।':'यह सच में भारी है। अच्छा हुआ कि आपने कह दिया।',3400);
   after(2.2,()=>{if(S.sub==='throw'&&LG.thrown===LG.total-LG.stones.length)hint(S.mic?'एक-एक पत्थर फेंकें, या माइक पर फूँकें':'एक पत्थर उठाएँ। झील में फेंक दें।')});
  });
 }
@@ -616,7 +616,7 @@ function skip(){
 /* ---------------- FIVE: just breathe with Ember for 5 minutes, on the sunrise lake ----------------
    32 breaths of 9.5 s (4 in, 4 out, a short rest). A bell for each turn, so the eyes can stay closed. One light per minute, no numbers. */
 const FIVE={on:false,done:false,lamps:false,t:0,m:0,p:-1,len:300},/*LDY: a link can come from anybody, so it only brings words from this list. Opened from inside Happy, it is the word you typed yourself. Source: happy-web/extras/launch-day/splice.py */LINKW=/^(?:mondays|exams|homework|deadlines|meetings|emails|traffic|laundry|alarm clocks|to-do lists|small talk|bad news|overthinking|doomscrolling|christmas stress|2026|worry|stress|anger|sadness|loneliness|fear|pressure|tiredness|guilt|regret|self-doubt|comparison|heartbreak|scrolling|सोमवार|एग्ज़ाम|होमवर्क|डेडलाइन|मीटिंग|ईमेल|ट्रैफ़िक|कपड़े धोना|अलार्म|टू-डू लिस्ट|बुरी ख़बरें|ज़्यादा सोचना|चिंता|तनाव|ग़ुस्सा|उदासी|अकेलापन|डर|दबाव|थकान|lunes|exámenes|deberes|plazos|reuniones|correos|tráfico|colada|despertadores|listas de tareas|malas noticias|darle vueltas|preocupación|estrés|enojo|tristeza|soledad|miedo|presión|cansancio|culpa|segundas-feiras|exames|provas|trabalhos de casa|lição de casa|prazos|reuniões|e-mails|trânsito|roupa para lavar|roupa suja|despertadores|listas de tarefas|más notícias|notícias ruins|pensar de mais|pensar demais|preocupação|estresse|raiva|solidão|medo|pressão|cansaço|montage|prüfungen|hausaufgaben|stau|wäsche|wecker|to-do-listen|smalltalk|schlechte nachrichten|grübeln|sorge|wut|traurigkeit|einsamkeit|angst|druck|müdigkeit|liebeskummer|lundis|examens|devoirs|réunions|embouteillages|lessive|réveils|bavardages|mauvaises nouvelles|pensées en boucle|inquiétude|colère|tristesse|solitude|peur|pression|fatigue|الامتحانات|الواجبات|الاجتماعات|الإيميلات|الزحمة|الغسيل|المنبه|الأخبار السيئة|أخبار سيئة|تفكير زائد|قلق|توتر|غضب|حزن|وحدة|خوف|ضغط|تعب)$/iu,INSIDE=(()=>{try{return parent!==window&&!!parent.firstLight}catch(e){return false}})(),WORRY=(QS0=>{const w=(QS0.get('worry')||'').trim().slice(0,24)/*BUG3*/;return INSIDE||LINKW.test(w.normalize('NFC'))?w:''})(new URLSearchParams(location.search));
-const FLINE=['','एक मिनट, सिर्फ़ आपके लिए।','मन भटके, तो घंटी की आवाज़ पर लौट आइए।','कंधों को ढीला छोड़ दें।','हल्की और धीमी। और कुछ नहीं करना।'];
+const FLINE=['','एक मिनट हो गया।','मन भटके, तो घंटी की आवाज़ पर लौट आइए।','कंधों को ढीला छोड़ दें।','हल्की और धीमी। और कुछ नहीं करना।'];
 let wakeL=null;function keepAwake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{FIVE.on?wakeL=l:l.release()}).catch(()=>{});else if(wakeL){wakeL.release().catch(()=>{});wakeL=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FIVE.on)keepAwake(true)});
 function lakeAtSunrise(){ // the same place the game ends in, ready at once
@@ -1095,15 +1095,15 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 // kind lines (self-compassion + reassurance), a different mix every visit
 const LINES={
  b1:['बस ऐसे ही। आराम से, धीरे-धीरे।','बढ़िया। बिल्कुल ऐसे ही।','धीमा ही सबसे अच्छा है।'],
- b2:['अभी कुछ सुधारने की ज़रूरत नहीं।','अभी कुछ भी सुलझाना नहीं है।','इस पल में, आप ठीक हैं।'],
+ b2:['सब कुछ एक मिनट रुक सकता है।','अभी जवाब ढूँढने की ज़रूरत नहीं।','इस पल में, आप ठीक हैं।'],
  b3:['बस यह एक साँस।','बस यह एक पल।','एक बार में एक साँस।'],
  r1:['थोड़ा हल्का।','लें। थोड़ा हल्का।','गया।'],
- r2:['सब कुछ उठाना ज़रूरी नहीं।','इसे नीचे रख देने की पूरी छूट है।','ज़रूरी नहीं कि सारा बोझ आपका ही हो।'],
- ot:['ऐसा औरों को भी लगता है। और लोग भी आपके साथ हैं।','इतने सारे लोगों को ऐसा लगता है। और लोग भी आपके साथ हैं।','ऐसा सिर्फ़ आपके साथ नहीं है। बिल्कुल नहीं।'],
+ r2:['इसे झील के पास रहने दें।','इसे यहीं छोड़ दें।','सब कुछ ठीक करना आपका काम नहीं।'],
+ ot:['ऐसा औरों को भी लगता है। और लोग भी आपके साथ हैं।','इस पल कोई और भी यही महसूस कर रहा है।','ऐसा सिर्फ़ आपके साथ नहीं है। बिल्कुल नहीं।'],
  c1:['सब ठीक है।','यह भी गुज़र जाएगा।','जितना हो पा रहा है, उतना काफ़ी है।'],
- c2:['रास्ता निकल आएगा।','धीरे-धीरे सब साफ़ होने लगता है।','एक छोटा क़दम काफ़ी है।'],
- s1:['ख़ुद से प्यार से पेश आइए।','आज अपने साथ वैसे रहें जैसे किसी अच्छे दोस्त के साथ।','आपने आज अपने लिए कुछ अच्छा किया।'],
- s2:['सूरज हमेशा लौटता है।','मुश्किल पल गुज़र जाते हैं।','एक नया दिन। थोड़ा और हल्का।']};
+ c2:['सुबह हमेशा आती है।','धीरे-धीरे सब साफ़ होने लगता है।','एक बार में एक ही काम।'],
+ s1:['ख़ुद पर सख़्ती न करें।','आज अपने साथ वैसे रहें जैसे किसी अच्छे दोस्त के साथ।','आपने कुछ मिनट अपने लिए निकाले।'],
+ s2:['सूरज हमेशा लौटता है।','भारी दिन भी ख़त्म होते हैं।','देखिए, सूरज निकल आया।']};
 const L1={};for(const k in LINES)L1[k]=pick(LINES[k]);
 
 /* ---- rare moments: about 1 in 8 visits, sure by the 5th visit without one ---- */

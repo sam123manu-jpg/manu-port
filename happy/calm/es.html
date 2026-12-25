@@ -470,7 +470,7 @@ function pickHeavy(h){clearLines();
  if(LG.round>0)sleepLilies([-.34+LG.round*.05,.05+LG.round*.06,.31-LG.round*.04]);
  for(let i=0;i<n;i++)after(.3+i*.38,addStone);
  after(.5+n*.38,()=>{S.sub='throw';
-  say(n>=9?'Es mucho para cargar.':'Pesa. Está bien sentirlo.',3400);
+  say(n>=9?'Es mucho para cargar.':'Eso pesa. Qué bueno que lo dijiste.',3400);
   after(2.2,()=>{if(S.sub==='throw'&&LG.thrown===LG.total-LG.stones.length)hint(S.mic?'Lanza cada piedra, o sopla en el micrófono':'Toma una piedra. Lánzala al lago.')});
  });
 }
@@ -615,7 +615,7 @@ function skip(){
 /* ---------------- FIVE: just breathe with Ember for 5 minutes, on the sunrise lake ----------------
    32 breaths of 9.5 s (4 in, 4 out, a short rest). A bell for each turn, so the eyes can stay closed. One light per minute, no numbers. */
 const FIVE={on:false,done:false,lamps:false,t:0,m:0,p:-1,len:300},/*LDY: a link can come from anybody, so it only brings words from this list. Opened from inside Happy, it is the word you typed yourself. Source: happy-web/extras/launch-day/splice.py */LINKW=/^(?:mondays|exams|homework|deadlines|meetings|emails|traffic|laundry|alarm clocks|to-do lists|small talk|bad news|overthinking|doomscrolling|christmas stress|2026|worry|stress|anger|sadness|loneliness|fear|pressure|tiredness|guilt|regret|self-doubt|comparison|heartbreak|scrolling|सोमवार|एग्ज़ाम|होमवर्क|डेडलाइन|मीटिंग|ईमेल|ट्रैफ़िक|कपड़े धोना|अलार्म|टू-डू लिस्ट|बुरी ख़बरें|ज़्यादा सोचना|चिंता|तनाव|ग़ुस्सा|उदासी|अकेलापन|डर|दबाव|थकान|lunes|exámenes|deberes|plazos|reuniones|correos|tráfico|colada|despertadores|listas de tareas|malas noticias|darle vueltas|preocupación|estrés|enojo|tristeza|soledad|miedo|presión|cansancio|culpa|segundas-feiras|exames|provas|trabalhos de casa|lição de casa|prazos|reuniões|e-mails|trânsito|roupa para lavar|roupa suja|despertadores|listas de tarefas|más notícias|notícias ruins|pensar de mais|pensar demais|preocupação|estresse|raiva|solidão|medo|pressão|cansaço|montage|prüfungen|hausaufgaben|stau|wäsche|wecker|to-do-listen|smalltalk|schlechte nachrichten|grübeln|sorge|wut|traurigkeit|einsamkeit|angst|druck|müdigkeit|liebeskummer|lundis|examens|devoirs|réunions|embouteillages|lessive|réveils|bavardages|mauvaises nouvelles|pensées en boucle|inquiétude|colère|tristesse|solitude|peur|pression|fatigue|الامتحانات|الواجبات|الاجتماعات|الإيميلات|الزحمة|الغسيل|المنبه|الأخبار السيئة|أخبار سيئة|تفكير زائد|قلق|توتر|غضب|حزن|وحدة|خوف|ضغط|تعب)$/iu,INSIDE=(()=>{try{return parent!==window&&!!parent.firstLight}catch(e){return false}})(),WORRY=(QS0=>{const w=(QS0.get('worry')||'').trim().slice(0,24)/*BUG3*/;return INSIDE||LINKW.test(w.normalize('NFC'))?w:''})(new URLSearchParams(location.search));
-const FLINE=['','Un minuto, solo para ti.','Si tu mente se va, vuelve a la campana.','Deja caer los hombros.','Suave y lento. No hay nada más que hacer.'];
+const FLINE=['','Eso fue un minuto.','Si tu mente se va, vuelve a la campana.','Deja caer los hombros.','Suave y lento. No hay nada más que hacer.'];
 let wakeL=null;function keepAwake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{FIVE.on?wakeL=l:l.release()}).catch(()=>{});else if(wakeL){wakeL.release().catch(()=>{});wakeL=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FIVE.on)keepAwake(true)});
 function lakeAtSunrise(){ // the same place the game ends in, ready at once
@@ -1094,15 +1094,15 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 // kind lines (self-compassion + reassurance), a different mix every visit
 const LINES={
  b1:['Eso es. Despacito.','Bien. Así, tal cual.','Lento es perfecto.'],
- b2:['Ahora mismo no hay nada que arreglar.','Todavía no tienes que resolver nada.','En este momento, estás bien.'],
+ b2:['Todo puede esperar un minuto.','Aún no necesitas respuestas.','En este momento, estás bien.'],
  b3:['Solo esta respiración.','Solo este momento.','Una respiración a la vez.'],
  r1:['Pesa menos.','Ya está. Pesa menos.','Se fue.'],
- r2:['No tienes que cargar con todo.','Puedes soltarlo. Tienes permiso.','No todo tiene que ser tuyo.'],
- ot:['Otras personas también sienten esto. No es solo a ti.','Muchísima gente siente esto. No es solo a ti.','No te pasa solo a ti. Ni de lejos.'],
+ r2:['El lago puede quedarse con eso.','Puedes dejarlo aquí.','No todo te toca arreglarlo a ti.'],
+ ot:['Otras personas también sienten esto. No es solo a ti.','Alguien más siente esto ahora mismo.','No te pasa solo a ti. Ni de lejos.'],
  c1:['Está bien.','Esto va a pasar.','Vas bien.'],
- c2:['Las cosas se irán arreglando.','Poco a poco se va aclarando.','Con un pasito basta.'],
- s1:['Trátate con cariño.','Hoy trátate como tratarías a alguien que quieres.','Hiciste algo bueno por ti.'],
- s2:['El sol siempre vuelve.','Los momentos difíciles pasan.','Un nuevo día. Un poco más ligero.']};
+ c2:['La mañana siempre llega.','Poco a poco se va aclarando.','Una cosa a la vez.'],
+ s1:['No te exijas tanto.','Hoy trátate como tratarías a alguien que quieres.','Te tomaste unos minutos para ti.'],
+ s2:['El sol siempre vuelve.','Los días pesados también terminan.','Mira, salió el sol.']};
 const L1={};for(const k in LINES)L1[k]=pick(LINES[k]);
 
 /* ---- rare moments: about 1 in 8 visits, sure by the 5th visit without one ---- */
