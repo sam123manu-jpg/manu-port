@@ -3881,7 +3881,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#news',F.filter(f=>f.h||f.
 /*FST*/near(0);window.happyOpening?happyOpening.built(onScroll):onScroll();setActive(0);
 {const h=location.hash.slice(1);if(h&&h!=='news'&&tabs.some(([,p])=>p===h))show(h)}
 if(running){draw(0);skyKick()}else{for(let k=0;k<3;k++)curPal[k]=target[k].slice();draw(0)}
-/*DECK*/function redeal(song){ORDER=order(song);secs.slice(2).forEach(x=>x.remove());feed.insertAdjacentHTML('beforeend',ORDER.slice(2).map((f,j)=>card(f,j+2)).join(''));secs=[...feed.querySelectorAll('.r')];
+/*DECK*/function redeal(song,top/*GDT*/){ORDER=order(song);if(top)ORDER=[...ORDER.slice(0,2),top,...ORDER.slice(2).filter(f=>f!==top)];secs.slice(2).forEach(x=>x.remove());feed.insertAdjacentHTML('beforeend',ORDER.slice(2).map((f,j)=>card(f,j+2)).join(''));secs=[...feed.querySelectorAll('.r')];
  const n=feed.querySelector('.intro .fresh');if(n)n.textContent=newLine();secs.slice(0,2).forEach(x=>x.classList.remove('on'));active=-1;feed.scrollTop=0;setActive(0);onScroll()}
 let lookAt=null,looks=0,lookedAt=Date.now();
 function look(){const H=window.happyHome;if(document.hidden||feed.hidden||H&&H.isOpen)return;
@@ -3894,7 +3894,7 @@ setInterval(look,1000);
 /*CNT*/window.happyFeedShare=()=>{const S=seenAll(),a=F.filter(f=>f.k==='story');return a.length?a.filter(f=>S[idOf(f)]).length/a.length:null};
 function keepHand(){const H=window.happyHome,on=!feed.hidden&&active>0&&!(H&&H.isOpen);store.set('feed.hand',on?{t:Date.now(),c:ORDER.slice(2,-2).map(idOf)}:null);store.set('feed.sync',seenAll())}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)keepHand();else{store.set('feed.hand',null);look()}});addEventListener('pagehide',keepHand);
-window.happyFeed={song:keys=>{if(keys.some(k=>F.some(f=>f.w===k)&&!ORDER.some(f=>f.w===k)))redeal(keys)},get rest(){return rest},get fresh(){return fresh},get active(){return active},get secs(){return secs},get order(){return ORDER},go,get day(){return day},get hidden(){return feed.hidden},get live(){return !!skyRaf},feed,tap};
+window.happyFeed={/*GDT*/things:()=>F.filter(f=>/^(clip|joke|story)$/.test(f.k)).map(f=>({id:idOf(f),k:f.k,w:f.w,v:f.id,t:plain(f.h||f.q),a:f.a,p:f.t})),top(id){const f=F.find(f=>idOf(f)===id);if(!f)return;const H=window.happyHome;if(H&&H.isOpen)H.close();if(location.hash!=='#news')location.hash='news';let n=0;const t=()=>{if((feed.hidden||H&&H.isOpen)&&n++<40){setTimeout(t,50);return}redeal(0,f);requestAnimationFrame(()=>{secs[2].scrollIntoView({behavior:'auto'});/* you tapped play: it plays */if(f.k==='clip'&&!window.claude){let m=0;const v=()=>{if(active===2){const y=secs[2].querySelector('[data-yt]');y&&y.click()}else if(m++<30)setTimeout(v,60)};setTimeout(v,120)}})};setTimeout(t,60)},song:keys=>{if(keys.some(k=>F.some(f=>f.w===k)&&!ORDER.some(f=>f.w===k)))redeal(keys)},get rest(){return rest},get fresh(){return fresh},get active(){return active},get secs(){return secs},get order(){return ORDER},go,get day(){return day},get hidden(){return feed.hidden},get live(){return !!skyRaf},feed,tap};
 
 }
 </script>
@@ -7706,7 +7706,7 @@ const letter=x=>`<button type="button" class="ksf-b ksf-l" data-k="letter"><span
 function paint(){const q=$('ldQ');if(!q)return;const U=window.happyFromUs,F=window.happyFuture,f=U&&U.fresh?U.fresh():[],d=F&&F.due?F.due()[0]:null;let el=$('ksfTop');
  const w=/*EGT: an invite you put off waits here, below a note and a letter*/!(f.length&&d)&&U&&U.waits&&U.waits(),h=(f.length?note(f):'')+(d?letter(d):'')+(w?invite(w):'')||(window.happyCarry?happyCarry.html():'');if(h===was&&!!el===!!h)return;
  /* it has just been opened: the change waits until the letter covers Home */if(held&&Date.now()<held){setTimeout(paint,held-Date.now()+20);return}
- was=h;const again=!!el;if(!h){el.remove()}else{if(!el){el=document.createElement('div');el.id='ksfTop';el.addEventListener('click',tap);q.before(el)}el.innerHTML=h;const n=el.children.length;el.classList.toggle('two',n>1);setTimeout(()=>el.querySelectorAll('.cw-w').forEach((w,i)=>setTimeout(()=>w.classList.add('on'),i*160)),again?0:350)}
+ was=h;const again=!!el;if(!h){el.remove()}else{if(!el){el=document.createElement('div');el.id='ksfTop';el.addEventListener('click',tap);q.before(el)}el.innerHTML=h;const n=el.children.length;/*GDT*/el.classList.toggle('carry',!!window.happyGood&&n===1&&!!el.querySelector('[data-k=carry]'));el.classList.toggle('two',n>1);setTimeout(()=>el.querySelectorAll('.cw-w').forEach((w,i)=>setTimeout(()=>w.classList.add('on'),i*160)),again?0:350)}
  fit()}
 /* small cards when two stand in one row: two of these on a phone, or one beside the film of the evening */
 const fit=()=>{if(window.happyFtu)happyFtu.order();if(window.happyLake)happyLake();const el=$('ksfTop'),ld=$('ld');if(el)el.classList.toggle('c',el.children.length>1||ld.classList.contains('wld-two'))};
@@ -12448,7 +12448,7 @@ function petTip(){if(LS.get('happy.pet.did',0)||LS.get('happy.pet.tip',0)>=3)ret
  const no=/*ONB*/(window.happyOnb&&happyOnb.busy)||!homeOpen()||hidden||sheetOn||resting||pet||party||breathing||meal||dance||peek||TW||lastK!=='home'||E.a<.9||document.hidden||document.elementFromPoint(E.x,E.y)!==HIT||document.querySelector('.emh-tip,.emb-toast[style*="opacity: 1"]');
  if(no){petTipT=setTimeout(petTip,1500);return}
  LS.set('happy.pet.tip',LS.get('happy.pet.tip',0)+1);const b=document.createElement('button');b.type='button';b.className='pet-tip';/*ONB*/b.textContent='هيا إلى كوخي';b.onclick=()=>openPet('home');document.body.appendChild(b);
- b.style.transform=`translate(${Math.round(E.x-E.r*1.5-b.offsetWidth)}px,${Math.round(E.y-E.r*1.1-22)}px)`;void b.offsetWidth;b.classList.add('on');petTipOn=performance.now();petTipT=setTimeout(petTipEnd,7600)}
+ b.style.transform=/*GDT*/window.happyGood&&innerWidth<=760?`translate(${Math.round(VW-12-b.offsetWidth)}px,${Math.round(E.y-E.r*2.9-46)}px)`:`translate(${Math.round(E.x-E.r*1.5-b.offsetWidth)}px,${Math.round(E.y-E.r*1.1-22)}px)`;void b.offsetWidth;b.classList.add('on');petTipOn=performance.now();petTipT=setTimeout(petTipEnd,7600)}
 addEventListener('scroll',petTipEnd,{passive:true,capture:true});addEventListener('resize',petTipEnd);document.addEventListener('pointerdown',e=>{if(!(e.target.closest&&e.target.closest('.pet-tip')))petTipEnd()},true);
 setTimeout(petTip,5200);
 /* PLY START (23 Dec, Manu: "she shouldn't be anxious when I come to pet her", "more cool stuff to do", "fun to stay there").
@@ -14277,7 +14277,7 @@ function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!e
  if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},/*MOT*/380)}else{happyPostcard.open();setTimeout(env,500)}}
 /* the evening Tonight card also goes above the question (Manu 21 Dec), so the tabs stay on their tiles */
 /* keep: envelope, owner link, Tonight strip, then the question. Move nodes only when out of order (no observer loop). */
-function order(){const q=$('ldQ');if(!q)return;/*KSF*/const top=$('ksfTop'),pc=[$('ftuEnv'),$('ftuOwn')].filter(Boolean),lo=$('fruBox')||$('ldGrid');pc.forEach(x=>x.classList.toggle('ksf-lo',!!top));if(top&&lo&&pc[0]&&lo.nextElementSibling!==pc[0])lo.after(...pc);const want=[top,...(top?[]:pc),$('tntCard')].filter(Boolean);
+function order(){const q=$('ldQ');if(!q)return;/*KSF*/const top=$('ksfTop'),pc=[$('ftuEnv'),$('ftuOwn')].filter(Boolean),lo=$('fruBox')||$('ldGrid');/*GDT*/const down=!!top||!!window.happyGood&&happyGood.low();pc.forEach(x=>x.classList.toggle('ksf-lo',down));if(down&&lo&&pc[0]&&lo.nextElementSibling!==pc[0])lo.after(...pc);const want=[top,...(down?[]:pc),$('tntCard')].filter(Boolean);
  let ok=true,n=q;for(let i=want.length-1;i>=0;i--){if(n.previousElementSibling!==want[i]){ok=false;break}n=want[i]}
  if(!ok)want.forEach(x=>q.before(x))}
 function tnt(){const t=$('tntCard'),q=$('ldQ');if(!t||!q)return;
@@ -15233,7 +15233,7 @@ const lake=document.createElement('div');lake.id='wldLake';lake.setAttribute('ar
 ld.classList.add('wld');let last='';
 function paint(){const t=tod(),w=wide(),k=t+w;if(k===last)return;last=k;ld.dataset.tod=t;const c=TOD[t],s=sky.style;
  s.setProperty('--ws',c[0]);s.setProperty('--ww',c[1]);s.setProperty('--wa',w?'1800/637':'1200/1100');s.setProperty('--wi',`url(${D}lake-${t}${w?'-w':''}.webp)`)}
-function size(){sky.style.setProperty('--pg',getComputedStyle(ld).backgroundColor);const fl=$('flHero');{const t=$('tntCard'),k=$('ksfTop'),e=k?k.children.length<2&&k:$('ftuEnv')/*KSF*/;ld.classList.toggle('wld-two',!!(t&&e&&t.classList.contains('ftu-mini')&&t.offsetHeight&&e.offsetHeight&&(innerWidth>1000||innerWidth<=760)))}if(!fl||!ld.offsetParent&&getComputedStyle(ld).position!=='fixed')return;
+function size(){/*GDT*/if(window.happyGood){if(ld.classList.contains('wld-two'))ld.classList.remove('wld-two');happyGood.size();return}sky.style.setProperty('--pg',getComputedStyle(ld).backgroundColor);const fl=$('flHero');{const t=$('tntCard'),k=$('ksfTop'),e=k?k.children.length<2&&k:$('ftuEnv')/*KSF*/;ld.classList.toggle('wld-two',!!(t&&e&&t.classList.contains('ftu-mini')&&t.offsetHeight&&e.offsetHeight&&(innerWidth>1000||innerWidth<=760)))}if(!fl||!ld.offsetParent&&getComputedStyle(ld).position!=='fixed')return;
  const W=ld.clientWidth,w=wide(),ph=W*(w?.354:.9167);
  /* the hills start right under the question */
  const top=w?.34:.225,over=w?(innerWidth>1000?96:78):82;/* short on purpose: the answers must be readable on the first screen */lake.style.height=Math.max(120,Math.round(ph*(1-top)-over+8))+'px';
@@ -17812,6 +17812,141 @@ addEventListener('hashchange',hash);if(D.readyState==='complete')hash();else add
 })();
 </script>
 <!-- DSK END -->
+<!-- GDT START: One good thing (25 Dec 2026, Manu picked it from "Biggest gap"): Home opens with one good thing that Ember found, before any question. One print stands in the grass of her meadow: a clip, a piece of good news or a joke. "Something else" brings the next one, "It's a heavy day" is her usual help. On the phone everything behind it is quiet (Manu: "a person might get overwhelmed"). The question and its tiles come right below; the postcard, Tonight and Carry on below those. A friend's note stays first. Source: happy-web/extras/good-thing/build/ -->
+<style id="gdtCss">
+#ld.gdt #flHero,#ld.gdt #wldLake,#ld.gdt #ldQ #ldHi{display:none!important}
+#ld.gdt #ldQ{position:relative;z-index:2;margin:16px 0 0!important;color:#fff!important;font-size:min(34px,8.9vw)!important;letter-spacing:0;max-width:none!important;pointer-events:none;text-shadow:0 1px 14px var(--gt)}
+#ld.gdt #gdt{order:1}
+#gdt{position:relative;flex:none;height:var(--gh,372px);--gt:rgba(50,15,50,.5);--gl:linear-gradient(200deg,#ffe9d2,#f7d3b4);--gk:#1f1206;margin:0 calc(50% - 50vw)}
+#ld{--gt:rgba(50,15,50,.5)}#ld[data-tod=day]{--gt:rgba(10,40,70,.55)}#ld[data-tod=night]{--gt:rgba(0,5,30,.6)}
+#ld[data-tod=dawn] #gdt{--gl:linear-gradient(200deg,#fff,#ffeedd);--gk:#3a2418}#ld[data-tod=day] #gdt{--gl:linear-gradient(200deg,#fff,#fffaf0);--gk:#1c3212}#ld[data-tod=night] #gdt{--gl:linear-gradient(205deg,#a9b4d6,#d9cdbb 78%);--gk:#030a10}
+.gdt-w{position:absolute;inset:0;direction:ltr;clip-path:inset(-400px 0 0 0)}
+.gdt-p,.gdt-b{position:absolute;box-sizing:border-box;margin:0;border:0;border-radius:4px;background:#FFFDF8;transform-origin:50% 100%;box-shadow:0 1px 0 #fff inset,0 -1px 0 rgba(60,40,20,.14) inset,0 26px 44px -18px var(--gk),0 3px 9px -3px var(--gk)}
+.gdt-p{padding:11px 11px 0;color:#241D2C;font-family:"Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;text-align:start;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:rotate(-1.4deg);display:flex;flex-direction:column}
+.gdt-p::after,.gdt-b::after{content:"";position:absolute;inset:0;border-radius:4px;mix-blend-mode:multiply;background:var(--gl);pointer-events:none}
+.gdt-i{position:relative;display:block;flex:none;overflow:hidden;border-radius:2px;background:#2b2331}
+.gdt-i img{position:absolute;max-width:none;height:auto;border-radius:0}
+.gdt-i svg{position:absolute;right:9px;bottom:9px;width:42px;height:42px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.gdt-p b{display:block;font-weight:720;letter-spacing:0;line-height:1.28;text-wrap:balance;overflow-wrap:break-word}
+.gdt-p.im b{margin-top:10px;font-size:17px}
+.gdt-p.tx{padding:16px 16px 0;background:var(--gc,#FFDF6B)}.gdt-p.tx b{letter-spacing:0;line-height:1.28;font-weight:760}
+.gdt-p.tx small{position:absolute;inset-inline-start:16px;bottom:42px;font-size:15.5px;font-weight:660}
+.gdt-p:focus-visible,.gdt-r button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gdt-p:active{filter:brightness(.97)}
+#gdt:lang(hi) b,#gdt:lang(ar) b{letter-spacing:0;line-height:1.28}
+.gdt-w canvas{position:absolute;pointer-events:none}
+.gdt-sh{position:absolute;filter:blur(13px);background:var(--gk);opacity:.6;border-radius:50%;pointer-events:none}
+.gdt-r{position:absolute;display:flex;gap:10px;left:max(18px,calc((100vw - 460px)/2));right:max(18px,calc((100vw - 460px)/2));bottom:0}
+.gdt-r button{flex:1 1 auto;min-width:0;min-height:50px;margin:0;padding:6px 14px;border:0;border-radius:25px;font:680 16.5px/1.28 "Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gdt-n{background:#FFFDF8;color:#241D2C;box-shadow:0 12px 26px -12px rgba(0,0,0,.6)}.gdt-h{background:rgba(28,20,32,.72);color:#fff}
+.gdt-r button:active{transform:scale(.98)}
+#ld.gdt .ld-in>.gdt-q{order:3;margin:46px 0 0;font:740 25px/1.28 "Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:0;color:#17141A}
+html #ld.gdt #ldDoors{margin-top:14px!important}
+/* the meadow lies in its own layer: far away it is out of focus on the phone, near her stone it is sharp */
+#ld.gdt .wld-sky i{left:auto;bottom:auto;aspect-ratio:auto}
+#ld.gdt .wld-sky b{height:150px}@media(min-width:761px){#ld.gdt .wld-sky b{height:84px}}
+#ld.gdt .wld-sky::before{content:"";position:absolute;inset:0 0 auto 0;height:300px;z-index:1;background:linear-gradient(var(--gt),transparent);opacity:.55}
+.wld-sky u{display:none}
+@media(max-width:760px){#ld.gdt .wld-sky i{filter:blur(3px) saturate(.84)}
+/* the sun and the moon would shine right behind the menu words */
+#ld.gdt:is([data-tod=dusk],[data-tod=dawn],[data-tod=night]) .wld-sky i{--sp:43.7% 26.6%;-webkit-mask:linear-gradient(180deg,transparent 0,#000 22%),radial-gradient(circle at var(--sp),transparent 20px,#000 58px);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,transparent 0,#000 22%),radial-gradient(circle at var(--sp),transparent 20px,#000 58px);mask-composite:intersect}
+#ld.gdt[data-tod=night] .wld-sky i{--sp:71% 10%}
+#ld.gdt:is([data-tod=dusk],[data-tod=dawn],[data-tod=night]) .wld-sky{background:radial-gradient(88px at var(--hx,0) var(--hy,0),var(--hc) 68%,transparent) 0 0/100% 100% no-repeat,linear-gradient(var(--ws),var(--ws)) 0 0/100% calc(100% - 3px) no-repeat}#ld[data-tod=dusk]{--hc:#BE7580}#ld[data-tod=dawn]{--hc:#C2A3A2}#ld[data-tod=night]{--hc:#234F98}
+#ld.gdt .wld-sky u{display:block;position:absolute;background:var(--wi) center/100% 100% no-repeat;filter:saturate(.86);-webkit-mask-image:radial-gradient(250px 46px at var(--mx) var(--my),#000 45%,transparent);mask-image:radial-gradient(250px 46px at var(--mx) var(--my),#000 45%,transparent)}}
+/* what moved down stands on paper now */
+#ld.gdt :is(#ftuEnv.ksf-lo,#tntCard,#ksfTop.carry){order:5!important;width:100%!important;max-width:560px!important;margin:16px auto 0!important;box-sizing:border-box}
+#ld.gdt #tntCard.ftu-mini{background:#2B2036!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#ld.gdt #ftuEnv:not(.ksf-lo){margin-bottom:0!important}
+@media(min-width:761px){
+#ld.gdt #ldQ{font-size:clamp(44px,4.5vw,62px)!important;line-height:1.28!important;max-width:min(430px,34vw)!important;margin:84px 0 0!important;text-align:start!important}
+#gdt{height:var(--gh,520px)}
+.gdt-r{right:auto;bottom:auto;left:max(clamp(18px,4vw,64px),calc((100vw - 1280px)/2))}.gdt-r button{flex:none;min-height:54px;padding:6px 26px;border-radius:27px;font-size:18px}
+.gdt-p.im b{font-size:21px;margin-top:13px}.gdt-p.tx{padding:24px 24px 0}.gdt-p.tx small{inset-inline-start:24px;bottom:54px;font-size:18px}.gdt-i svg{width:54px;height:54px;right:13px;bottom:13px}
+.gdt-r button:hover{filter:brightness(1.06)}
+#ld.gdt .ld-in>.gdt-q{margin-top:66px;font-size:34px;text-align:center}}
+/* Arabic: her stone is on the right of the picture, so the words stay on the left there too */@media(min-width:761px){[dir=rtl] #ld.gdt #ldQ{align-self:flex-end!important;margin-inline:auto 0!important;width:fit-content;text-align:end!important}}
+@media(min-width:761px) and (max-width:1180px){.gdt-r{flex-direction:column;align-items:flex-start}}@media(min-width:761px) and (max-width:1000px){#ld.gdt .ld-in>.gdt-q{text-align:start}}
+@media(max-width:350px){.gdt-r button{font-size:15px;padding:6px 8px}}
+</style>
+<script id="gdtJs">
+window.happyGood=(()=>{
+const ld=document.getElementById('ld'),q=document.getElementById('ldQ'),doors=document.getElementById('ldDoors'),sky=ld&&ld.querySelector('.wld-sky');if(!sky||!q||!doors||!window.happyFeed||!happyFeed.things)return null;
+const KEY='happy.good',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=()=>innerWidth>760;
+/* pictures looked at one by one (hq720 must exist, or there is no sharp one): no logo, no words in the part that shows. x, y = middle of the square, z = its size as a share of the height */
+const PICS=[['6DrqK0etDPk','كلب على لوح تزلج',.51,.5,1],['aC20PnN_0p0','شمبانزي صغير وجرو',.6,.5,1],['mrAkHgJzQq4','غوريلا صغيرة تتناول غداءها',.42,.5,1],['rEHCEgFtlIU','حصانان، أحرار أخيرًا',.645,.5,1],['5HGCGnT1DS0','بطريق قبل أول سباحة',.42,.4,.78],['V4m_eR3n4Lk','وقت الحليب للفيلة الصغيرة',.57,.5,.98],['GBaHPND2QJg','أوركسترا كاملة في الساحة',.5,.5,1],['NeaAZ1On-w8','عصر مع الغوريلات',.5,.5,1]];
+/* good news that needs no more than its headline comes first */
+const FIRST='Squirrel Otters Koalas Cans Salmon Truck Tigers Coins McGee Steps Whales Garden'.split(' ');
+const PAPER={people:'#FFC9B4',nature:'#BFE6B8',animals:'#FFD98A',ideas:'#BBDDF7'};
+const PLAY='<svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="27" fill="#FFFDF8"/><path d="M21 16.500v21c0 .9 1 1.500 1.800 1l16-10.500c.7-.5.7-1.500 0-2l-16-10.500c-.8-.5-1.800.1-1.800 1z" fill="#241D2C"/></svg>';
+const get=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&typeof v==='object'&&v.s?v:{s:{}}}catch(e){return{s:{}}}},put=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+/* one of each in turn: picture, news, picture, joke. What you have not had yet comes first, then what is longest ago */
+const ALL=(()=>{const T=happyFeed.things(),by=Object.fromEntries(T.map(x=>[x.v||x.w||x.id,x])),pic=PICS.map(p=>by[p[0]]&&{...by[p[0]],k:'pic',t:p[1],p}).filter(Boolean),rank=x=>{const i=FIRST.indexOf(x.w);return i<0?99:i},news=T.filter(x=>x.k==='story').sort((a,b)=>rank(a)-rank(b)),joke=T.filter(x=>x.k==='joke'&&x.t.length<46);return{pic,news,joke}})();
+const TURN=['pic','news','pic','joke'];
+function pick(no){const v=get(),S=v.s;let n=(v.n||0)%4;for(let i=0;i<4;i++,n=(n+1)%4){let k=TURN[n];if(k==='pic'&&(!navigator.onLine||no))k='news';const L=ALL[k].filter(x=>x!==cur);if(!L.length)continue;const x=L.slice().sort((a,b)=>(S[a.id]||0)-(S[b.id]||0))[0];return{x,n:n+1}}return null}
+let cur=null,next=null,busy=0,flip=0,L=null;
+const G=document.createElement('div');G.id='gdt';G.innerHTML='<div class="gdt-w"><div class="gdt-sh"></div><div class="gdt-b" hidden></div><div class="gdt-b" hidden></div><button type="button" class="gdt-p"></button><canvas aria-hidden="true"></canvas></div><div class="gdt-r"><button type="button" class="gdt-n">شيء آخر</button><button type="button" class="gdt-h">يوم ثقيل</button></div>';
+const W=G.firstChild,P=W.querySelector('.gdt-p'),C=W.querySelector('canvas'),SH=W.querySelector('.gdt-sh'),B=[...W.querySelectorAll('.gdt-b')];P.dir=document.documentElement.dir||'ltr';
+/* the question of Home moves down as it is, with its translation */
+const say=document.createElement('span');say.className='gdt-s';say.style.cssText='display:block;font:inherit;letter-spacing:inherit;color:inherit;margin:0;opacity:1';const Q=document.createElement('h2');Q.className='gdt-q';[...q.childNodes].forEach(n=>{if(n.nodeType===3&&n.textContent.trim())Q.append(n.textContent.trim()),n.remove()});
+q.append(say);q.after(G);doors.before(Q);ld.classList.add('gdt');const near=document.createElement('u');sky.firstChild.after(near);
+const src=x=>`https://i.ytimg.com/vi/${x.v}/hq720.jpg`;
+const load=x=>new Promise((ok,no)=>{if(x.k!=='pic')return ok();const i=new Image(),t=setTimeout(no,6000);i.onload=()=>{clearTimeout(t);i.naturalWidth>400?(i.decode?i.decode().then(ok,ok):ok()):no()};i.onerror=()=>{clearTimeout(t);no()};i.src=src(x)});
+/* the square of the photo, cut out of the 16:9 picture */
+const cut=(p,w,h)=>{const[, ,cx,cy,z]=p,H=Math.max(h,w)/z,WW=H*16/9,x=Math.min(0,Math.max(w-WW,w/2-cx*WW)),y=Math.min(0,Math.max(h-H,h/2-cy*H));return`width:${WW.toFixed(1)}px;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px`};
+function draw(){if(!cur||!L)return;const x=cur,w=L.pw,pad=wide()?14:11,iw=w-2*11;P.className='gdt-p '+(x.k==='pic'?'im':'tx');P.style.setProperty('--gc',x.k==='joke'?'#FFDF6B':PAPER[x.p]||'#FFDF6B');say.textContent=x.k==='joke'?'هذا أضحكني.':'انظر ماذا وجدت.';
+ if(x.k==='pic'){const ih=L.ph-22-L.foot;P.innerHTML=`<span class="gdt-i" style="width:${iw}px;height:${ih}px"><img alt="" src="${src(x)}" style="${cut(x.p,iw,ih)}">${PLAY}</span><b></b>`;P.lastChild.textContent=x.t}
+ else{P.innerHTML='<b></b><small></small>';P.firstChild.textContent=flip?x.a:x.t;P.lastChild.textContent=x.k==='joke'?flip?'':'المس لترى البقية':'اقرأ المزيد'}
+ /* the words always fit on the paper */
+ const b=P.querySelector('b'),room=x.k==='pic'?L.foot-(wide()?34:22):L.ph-(wide()?24:16)-(P.lastChild.textContent?wide()?88:70:40);let s=x.k==='pic'?wide()?21:17:wide()?46:33;const min=13;do{b.style.fontSize=s+'px'}while((b.offsetHeight>room||b.scrollWidth>b.clientWidth+1)&&--s>min);
+ const two=wide()?ALL.pic.filter(y=>y!==x).slice(0,2):[];B.forEach((e,i)=>{const y=two[i];e.hidden=!y;if(y){const w1=L.pw-22;e.innerHTML=`<span class="gdt-i" style="margin:11px;width:${w1}px;height:${L.ph-22-L.foot}px"><img alt="" src="${src(y)}" style="${cut(y.p,w1,L.ph-22-L.foot)}"></span>`}})}
+/* ---------- where everything stands ---------- */
+const lakeImg={};let done='',drawn='';
+function size(){if(!ld.offsetParent&&getComputedStyle(ld).position!=='fixed'||!ld.clientWidth)return;const w=ld.clientWidth,wd=wide(),V=innerHeight,s=sky.style;s.setProperty('--pg',getComputedStyle(ld).backgroundColor);
+ const top0=sky.offsetParent?ld.getBoundingClientRect().top:0;let gap;
+ if(wd){const qh=q.offsetHeight;G.style.marginTop=-(qh+64)+'px';const H=Math.max(440,Math.min(560,V-250));gap=H;G.style.setProperty('--gh',H+'px')}
+ else{G.style.marginTop='';const at=G.getBoundingClientRect().top-q.parentNode.getBoundingClientRect().top;gap=Math.max(226,Math.min(300,V-at-50-46));G.style.setProperty('--gh',gap+50+'px')}
+ const foot=wd?92:64,ph=wd?Math.min(400,gap-110):gap-50,pw=wd?Math.round(ph*.79):Math.round(Math.min(ph*.8,w*.56)),bottom=wd?gap-34:gap-26;
+ const px=wd?Math.round(Math.max(w*.385,Math.min(w-pw-190,w*.41))):Math.round((w-pw-64)/2);const sx=wd?Math.min(px+pw+Math.max(110,w*.12),w-70):px+pw+34,sy=bottom-(wd?74:16);
+ L={pw,ph,foot,px,bottom};P.style.cssText=`left:${px}px;top:${bottom-ph}px;width:${pw}px;height:${ph}px`;B.forEach((e,i)=>e.style.cssText=`left:${px}px;top:${bottom-ph-8}px;width:${pw}px;height:${ph}px;transform:${i?'rotate(3.5deg) translate(14px,-6px)':'rotate(8deg) translate(24px,-16px)'}`);
+ SH.style.cssText=`left:${px-12}px;top:${bottom-22}px;width:${pw+28}px;height:36px`;if(wd){const r=W.nextSibling;r.style.top=q.offsetHeight+64+34+'px'}else W.nextSibling.style.top='';
+ /* the picture of the meadow: her stone stands beside the print, and the picture reaches every edge */
+ const S0=sky.getBoundingClientRect(),g=G.getBoundingClientRect(),Y=g.top-(ld.getBoundingClientRect().top-ld.scrollTop*(getComputedStyle(ld).position==='fixed'?1:0)),st=wd?[.7328,.7345,637/1800]:[.683,.757,1100/1200];s.top=-ld.clientTop+'px';const y0=g.top-sky.getBoundingClientRect().top,gy=y0+sy,H=Math.round(y0+(wd?gap:gap+50)+(wd?28:40));s.setProperty('--wh',H+'px');s.setProperty('--wb','0px');
+ const iw=Math.ceil(Math.max(w*(wd?1.2:2),(H-gy)/(1-st[1])/st[2],(w-sx)/(1-st[0]),sx/st[0])),ih=iw*st[2],ix=sx-iw*st[0],iy=gy-ih*st[1];
+ for(const e of[sky.firstChild,near])e.style.cssText=`right:auto;left:${ix.toFixed(1)}px;top:${iy.toFixed(1)}px;width:${iw}px;height:${ih.toFixed(1)}px`;{const n=ld.dataset.tod==='night';s.setProperty('--hx',ix+iw*(n?.71:.437)+'px');s.setProperty('--hy',iy+ih*(n?.1:.266)+'px')}near.style.setProperty('--mx',iw*st[0]-(wd?0:90)+'px');near.style.setProperty('--my',ih*st[1]+14+'px');
+ /* draw only when the size is new: Home watches its own children and would never come to rest */const d=[w,pw,ph,wd].join();if(d!==drawn){drawn=d;draw()}const k=[ld.dataset.tod,w,px,bottom,pw,iw].join();if(k!==done){done=k;grass(ix,iy-y0,iw,ih,k)}}
+/* ---------- grass in front: blades cut out of the same meadow, so light and colour always fit ---------- */
+function grass(ix,iy,iw,ih,k){const t=ld.dataset.tod,u=`img/worlds/lake-${t}${wide()?'-w':''}.webp`,im=lakeImg[u]||(lakeImg[u]=new Image());const go=()=>{if(k!==done)return;let a=7;const R=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const D=Math.min(3,devicePixelRatio||1),wd=wide(),{px,pw,bottom}=L,x0=px-pw*.12,cw=pw*(wd?1.5:1.24),y0=bottom-74,ch=112;C.width=cw*D;C.height=ch*D;C.style.cssText=`left:${x0}px;top:${y0}px;width:${cw}px;height:${ch}px`;const x=C.getContext('2d');x.setTransform(D,0,0,D,-x0*D,-y0*D);
+ const blade=(bx,by,h,w,l)=>{const tx=bx+l*h,ty=by-h,mx=bx+l*h*.25,my=by-h*.6;x.beginPath();x.moveTo(bx-w/2,by);x.quadraticCurveTo(mx-w*.45,my,tx,ty);x.quadraticCurveTo(mx+w*.45,my,bx+w/2,by);x.closePath()};
+ const base=bottom+12,b=[],n=pw*(wd?1.9:1.4),gh=wd?24:16,gv=wd?44:26;for(let i=0;i<n;i++){const u=R(),bx=px-pw*.09+u*pw*(wd?1.38:1.18),e=Math.min(1,Math.min(u,1-u)*9);b.push([bx,base+8+R()*18-(bx>px+pw?0:(bx-px-pw/2)*.022),(gh+Math.pow(R(),2.2)*gv)*(.55+.45*e),1.5+R()*1.7,.1+R()*.42-(R()<.25?.35:0)])}
+ b.sort((p,q)=>p[1]-q[1]);for(const l of b){x.fillStyle='#000';blade(...l);x.fill()}
+ x.globalCompositeOperation='source-in';x.drawImage(im,ix,iy,iw,ih);x.globalCompositeOperation='source-atop';
+ for(const l of b){blade(...l);const g=x.createLinearGradient(0,l[1]-l[2],0,l[1]),r=R();g.addColorStop(0,r>.5?`rgba(255,240,170,${(.1+.22*r)*(t==='night'?.35:1)})`:`rgba(10,30,0,${.26-.2*r})`);g.addColorStop(.75,'rgba(8,16,0,.1)');g.addColorStop(1,'rgba(8,16,0,0)');x.fillStyle=g;x.fill()}
+ x.globalCompositeOperation='destination-out';const g=x.createLinearGradient(0,base-6,0,base+13);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(x0,base-6,cw,70);x.globalCompositeOperation='source-over'};
+ im.src||(im.src=u);im.complete&&im.naturalWidth?go():im.addEventListener('load',go,{once:true})}
+/* ---------- the next one ---------- */
+const keep=o=>{const v=get();v.s[o.x.id]=Math.floor(Date.now()/6e4);v.n=o.n;v.c=o.x.id;v.t=Date.now();put(v)};
+const ahead=()=>{next=pick();next&&load(next.x).catch(()=>{next=pick(1)})};
+function show(o){cur=o.x;flip=0;keep(o);draw();setTimeout(ahead,400)}
+async function more(){if(busy)return;busy=1;let o=next||pick();if(!o){busy=0;return}try{await Promise.race([load(o.x),new Promise((a,b)=>setTimeout(b,2500))])}catch(e){o=pick(1)}
+ const E=window.happyEmber;if(E&&E.E)E.E.hop=6;
+ if(RM||!P.animate){show(o);busy=0;return}
+ const a=P.animate([{transform:'rotate(-1.4deg)',opacity:1},{transform:'translate(-46px,18px) rotate(-9deg)',opacity:0}],{duration:210,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});let n=0;const f=()=>{if(n++)return;show(o);a.cancel();P.animate([{transform:'translateY(34px) rotate(3deg)',opacity:0},{transform:'rotate(-1.4deg)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1)'});if(E&&E.express)E.express('joy',1.4);busy=0};a.onfinish=f;setTimeout(f,document.hidden?0:420)}
+/* a joke turns over, a clip or a story opens in the Feed and the Feed goes on from there */
+P.onclick=()=>{if(busy||!cur)return;if(cur.k==='joke'){const t=()=>{flip=!flip;draw()};if(RM||!P.animate)return t();busy=1;const a=P.animate([{transform:'rotate(-1.4deg) scaleX(1)'},{transform:'rotate(-1.4deg) scaleX(0)'}],{duration:130,easing:'ease-in',fill:'forwards'});let n=0;const f=()=>{if(n++)return;t();a.cancel();P.animate([{transform:'rotate(-1.4deg) scaleX(0)'},{transform:'rotate(-1.4deg) scaleX(1)'}],{duration:190,easing:'ease-out'});busy=0;if(flip&&window.happyEmber&&happyEmber.express)happyEmber.express('joy',2)};a.onfinish=f;setTimeout(f,document.hidden?0:320);return}
+ happyFeed.top(cur.id)};
+W.nextSibling.firstChild.onclick=more;
+W.nextSibling.lastChild.onclick=e=>{const b=e.currentTarget;if(b.dataset.w)return;b.dataset.w=1;setTimeout(()=>delete b.dataset.w,1600);window.happyEmber&&happyEmber.heavyDay()};
+/* first one: the same for half an hour, so Home does not change under your eyes. After that a new one */
+{const v=get(),old=v.c&&Date.now()-v.t<18e5&&Object.values(ALL).flat().find(x=>x.id===v.c);cur=null;const o=old?{x:old,n:v.n||0}:pick();if(o){cur=o.x;if(!old)keep(o);load(cur).then(()=>setTimeout(ahead,1500),()=>{const p=pick(1);if(p){show(p)}})}}
+/* the postcard: on the day it is new it stands on top as before, later it goes below. Decided when Home opens, never under your eyes */
+let low=null;const api={size,more,get on(){return true},get now(){return cur},low(){if(low===null)low=!!(window.happyFtu&&happyFtu.seen());return low}};
+let was=0;const again=()=>{const o=!!(window.happyHome&&happyHome.isOpen);if(o&&!was){low=null;const v=get();if(cur&&v.t&&Date.now()-v.t>18e5){const p=next||pick();if(p)load(p.x).then(()=>show(p),()=>{})}size()}was=o};new MutationObserver(again).observe(ld,{attributes:true,attributeFilter:['class','hidden']});
+new ResizeObserver(()=>size()).observe(q);const T=()=>size();addEventListener('resize',T);document.fonts&&document.fonts.ready.then(T);new MutationObserver(T).observe(ld,{attributes:true,attributeFilter:['data-tod']});
+{const k=document.getElementById('ksfTop');if(k)k.classList.toggle('carry',k.children.length===1&&!!k.querySelector('[data-k=carry]'))}
+window.happyGood=api;size();return api})();
+</script>
+<!-- GDT END -->
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
 <script id="lgtJs">
 (()=>{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);
