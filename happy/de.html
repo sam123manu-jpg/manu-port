@@ -8439,7 +8439,8 @@ const A=[
  ['music','Musik ändern',()=>'Ton für die ganze App','music sound song mute volume quiet vibe off musik ton lied stumm lautstarke ruhig aus','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Regen, Ventilator oder Bach',()=>'Ein gleichmäßiger Klang, auch beim Lesen','rain noise fan stream steady white background sound concentrate focus quiet window tent water regen rauschen ventilator bach weisses hintergrund ton konzentrieren konzentration ruhig fenster zelt wasser','fnd-r-music',()=>happyRdSound.openSheet()],
  ['me','Dein Konto',()=>'Anmelden, abmelden, anderes Gerät','account sign in login log logout signout out settings password email phone new delete profile name konto anmelden einloggen abmelden ausloggen passwort email handy neu loschen profil name','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}],
- /*LDY*/['priv','Datenschutz und Kontakt',()=>'Was Happember speichert und wie du uns schreibst','privacy private data contact email mail write us feedback bug fault problem who made about legal imprint impressum terms gdpr cookies delete','fnd-r-me',()=>{location.href=happyPrivacy()}]
+ /*TOM*/['tell','Bring Ember zum Leuchten',()=>'Was kann besser werden? Sag es mir.','feedback better glow improve contact write message tell manu ember email mail us bug fault error broken problem idea suggestion wish support complaint review rate who made maker feedback kontakt schreiben nachricht manu email mail fehler problem idee vorschlag wunsch beschwerde meinung','fnd-r-tell',()=>happyTell.open()],
+ /*LDY*/['priv','Datenschutz und Kontakt',()=>'Was Happember speichert und wie du uns schreibst','privacy private data contact email mail who made about legal imprint impressum terms gdpr cookies delete','fnd-r-me',()=>{location.href=happyPrivacy()}]
 ];
 const ok=p=>!p[8]||p[8]();
 const POS={habits:'100% 50%','fnd-r-card':'70% 50%','fnd-r-min':'50% 47%'};
@@ -12185,7 +12186,7 @@ function askView(){/*ABK*/upFrom=null;/*ACC*/S.classList.remove('acc-big');const
   <button type="button" class="emh-d gr-br" data-d="breath"><u></u><u></u><span class="emh-cap"><b>Atme mit mir</b><small>Eine ruhige Minute</small></span></button>
  </div>
  <div class="tdy-hard"><button type="button" data-d="heavy"><img src="img/worlds/o-heal.webp" alt="">Es ist ein schwerer Tag</button><button type="button" data-d="help"><img src="img/worlds/o-people.webp" alt="">Mit jemandem reden</button></div>
- <div class="onb-ft"><button type="button" class="emb-lnk" data-d="tour">Zeig mir alles</button><button type="button" class="emb-lnk" data-d="set2">Einstellungen</button></div>
+ ${/*TOM*/window.happyTell?happyTell.door():''}<div class="onb-ft"><button type="button" class="emb-lnk" data-d="tour">Zeig mir alles</button><button type="button" class="emb-lnk" data-d="set2">Einstellungen</button></div>
  <button type="button" class="emb-cx" aria-label="Schließen">×</button><button type="button" class="tdy-gear" data-d="set" aria-label="Embers Einstellungen" title="Embers Einstellungen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg></button>`;/*TDY*/
  const on=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=f};
  on('lot',()=>{E.hop=8;express('happy',1.4);/*MOT*/via(()=>{if(window.firstLight&&firstLight.open)firstLight.open();else startBreath()},380)});
@@ -12199,7 +12200,7 @@ function askView(){/*ABK*/upFrom=null;/*ACC*/S.classList.remove('acc-big');const
  on('heavy',e=>{/*WAI*/const free=happyBusy(e.currentTarget,'Ich bin da…');/*MOT*/via(()=>{heavyStep();heavyDay().finally(free)},420)/*BUG3*/});on('bday',()=>{E.hop=5;bdayView()});on('fresh',()=>{E.hop=5;freshView()});
  on('breath',()=>{/*MOT*/via(startBreath,450)});
  on('set',()=>{E.hop=5;setView()});/*ONB*/on('set2',()=>{E.hop=5;setView()});on('tour',()=>{via(()=>window.happyWelcome&&happyWelcome(),350)});/*TDY*/
- on('look',()=>{E.hop=5;lookView()});on('sit',()=>{E.hop=9;openPet('sheet')});
+ /*TOM*/window.happyTell&&happyTell.paint(S);on('tell',()=>{E.hop=6;happyTell.view(S);bindCommon()});on('look',()=>{E.hop=5;lookView()});on('sit',()=>{E.hop=9;openPet('sheet')});
  on('help',()=>{/*MOT*/via(()=>window.happyHelp&&happyHelp.open(),420)});
  bindCommon()}
 function emhOpen(){LS.set('happy.emh.seen',Date.now());emhDot();if(RM||!S.animate)return;
@@ -17432,6 +17433,122 @@ html .snd-tip{z-index:16!important}
  html.ld-open.wld-clear:not(.wld-lt) header.top.lgt-pan.lgt-pan{background:color-mix(in srgb,var(--hmh) 45%,#1D1A35)!important}
 }
 </style>
+<!-- TOM START: a letter to Manu (25 Dec 2026). Anybody writes, Ember brings it, it arrives in Manu's inbox through the Cloudflare worker in worker/. Nothing is kept in Happember. The words stay on this phone until they are sent. window.happyTell={view,open}. Source: happy-web/extras/to-manu/ -->
+<style id="tomCss">
+/* the door in Ember's sheet: a letter with his name on it, not an envelope (that is Your circle) */
+.tom-d{position:relative;display:block;width:100%;min-height:92px;margin:10px 0 0;padding:14px 156px 14px 18px;border:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:start;background:radial-gradient(90% 160% at 88% 60%,#54290F,#2A190F 62%,#21150D);color:#FBEEDD;font-family:var(--ft),system-ui,sans-serif;transition:transform .2s}
+.tom-d:active{transform:scale(.97)}
+.tom-d b{display:block;font-size:19px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.tom-d small{display:block;margin-top:4px;font-size:14px;line-height:1.25;color:#D3B99F;text-wrap:balance}
+.tom-pg{position:absolute;right:20px;top:16px;width:118px;height:120px;box-sizing:border-box;padding:12px 12px 0;border-radius:3px;background:repeating-linear-gradient(transparent 0 15px,rgba(43,63,140,.2) 15px 16px) 0 38px no-repeat,linear-gradient(#FFFAF0,#F4E8D4);transform:rotate(-5deg);box-shadow:0 14px 24px -8px rgba(0,0,0,.75);transition:transform .35s cubic-bezier(.22,1.2,.36,1)}
+.tom-pg svg{display:block;width:64px;height:auto;fill:#2B3F8C}
+@media(hover:hover){.tom-d:hover .tom-pg{transform:rotate(-3deg) translateY(-7px)}}
+.tom-pg{right:14px;width:104px;transform:rotate(7deg)}.tom-pg svg{margin-left:22px;width:58px}
+.tom-em{position:absolute;right:68px;top:-6px;width:104px;height:104px;filter:drop-shadow(0 0 16px rgba(255,150,50,.75))}
+@media(hover:hover){.tom-d:hover .tom-pg{transform:rotate(9deg) translateY(-6px)}}
+@media(max-width:374px){.tom-d{padding-inline-end:112px}.tom-pg{right:-22px}.tom-em{right:22px}}
+/* a letter came: her light fills the room, and stays until the sheet closes */
+.tom-lt{position:fixed;left:50%;width:900px;height:900px;margin:-450px 0 0 -450px;z-index:72;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,96,.95),rgba(255,132,40,.6) 30%,rgba(255,110,30,.2) 62%,transparent);mix-blend-mode:screen;opacity:0}
+/* the letter */
+.emb-sh.emh .tom-h{margin:0;padding:0 42px;font-size:clamp(26px,7.6vw,34px);text-wrap:balance}
+.tom-s{margin:8px auto 18px;max-width:30ch;text-align:center;color:#D3B99F;font:500 16px/1.4 var(--ft),system-ui,sans-serif;text-wrap:balance}
+.tom-fm{display:block;width:100%;max-width:none;margin:0;padding:0}
+.tom-p{position:relative;box-sizing:border-box;width:100%;padding:20px 20px 6px;border-radius:6px;background:linear-gradient(#FFFAF0,#F6EBD8);color:#2A1A10;box-shadow:0 22px 40px -16px rgba(0,0,0,.8)}
+.tom-hd{display:flex;justify-content:space-between;align-items:flex-start;min-height:56px}
+.tom-hd svg{width:104px;height:auto;margin-top:8px;fill:#2B3F8C}
+.tom-st{flex:none;width:46px;height:54px;padding:4px;box-sizing:border-box;background:radial-gradient(circle at 50% 50%,transparent 1.6px,#fff 1.9px) -3.25px -3.25px/6.5px 6.5px;filter:drop-shadow(0 1px 2px rgba(60,30,10,.35));transform:rotate(3deg)}
+.tom-st i{display:block;width:100%;height:100%;background:url(img/worlds/fnd-ember.webp) 50% 58%/185% auto #3A4A2A}
+.tom-p textarea{display:block;width:100%;box-sizing:border-box;height:168px;max-height:46dvh;margin:6px 0 0;padding:0;border:0;border-radius:0;outline:none;resize:none;background:repeating-linear-gradient(transparent 0 27px,rgba(43,63,140,.17) 27px 28px) local;color:#2A1A10;caret-color:#E0641A;font:500 18px/28px var(--ft),system-ui,sans-serif;letter-spacing:-.005em}
+.tom-p ::placeholder{color:#7C6653;opacity:1}
+.tom-e{display:block;margin:8px 0 0;font:600 14px/1.3 var(--ft),system-ui,sans-serif;color:#5C4635}
+.tom-e input{display:block;width:100%;box-sizing:border-box;height:46px;margin:0;padding:0;border:0;border-radius:0;outline:none;background:none;color:#2A1A10;caret-color:#E0641A;font:500 17px/1.2 var(--ft),system-ui,sans-serif}
+.tom-p:focus-within{box-shadow:0 22px 40px -16px rgba(0,0,0,.8),0 0 0 2px #FF9A3A}
+.tom-er{margin:12px 4px 0;text-align:center;color:#FFC79A;font:600 15.5px/1.35 var(--ft),system-ui,sans-serif;text-wrap:balance}.tom-er[hidden]{display:none}
+.tom-er a{color:#FFF4E6;text-underline-offset:4px}
+.emb-sh .tom-go{display:block;width:100%;min-height:54px;margin:14px 0 0;font-size:17px}
+.tom-f{margin:14px auto 0;max-width:38ch;text-align:center;color:#C4AB93;font:500 14px/1.45 var(--ft),system-ui,sans-serif;text-wrap:pretty}
+.tom-f button{border:0;background:none;padding:6px 2px;margin:-6px 0;color:#FFE3C4;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.tom-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* it folds, and lies there with his name on it */
+.tom-w{position:relative;height:214px;margin:4px 0 6px;perspective:1100px}
+.tom-o{position:absolute;inset:0;perspective:1100px}
+.tom-v{position:absolute;left:50%;top:14px;width:270px;height:172px;margin-left:-135px;transform:rotate(-2.5deg);transform-style:preserve-3d}
+.tom-v>div{position:absolute;inset:0;border-radius:5px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.tom-fr{background:linear-gradient(160deg,#FBF1DF,#EBD9BC);box-shadow:0 26px 40px -18px rgba(0,0,0,.85)}
+.tom-fr svg{position:absolute;left:50%;top:50%;width:122px;height:auto;transform:translate(-50%,-34%);fill:#2B3F8C}
+.tom-fr .tom-st{position:absolute;right:14px;top:12px}
+.tom-bk{background:linear-gradient(#EAD8BA,#F6EAD3);transform:rotateY(180deg)}
+.tom-bk::before{content:"";position:absolute;inset:0;border-radius:5px;background:linear-gradient(#DCC6A2,#EBD9BC);clip-path:polygon(0 0,100% 0,50% 62%)}
+.tom-bk::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-13px 0 0 -19px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFB15E,#E0641A 70%);box-shadow:0 2px 5px rgba(80,30,0,.5)}
+.tom-l{position:absolute;left:50%;top:6px;width:250px;height:198px;margin-left:-125px;transform-style:preserve-3d}
+.tom-l i{position:absolute;left:0;right:0;height:66px;top:66px;overflow:hidden;background:linear-gradient(#FFFAF0,#F8EEDD);font:500 11px/17px var(--ft),system-ui,sans-serif;color:#2A1A10;padding:0 16px;box-sizing:border-box}
+.tom-l i.a{top:0;transform-origin:50% 100%}.tom-l i.c{top:132px;transform-origin:50% 0}
+.tom-l span{position:absolute;left:16px;right:16px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.tom-t{text-align:center}
+</style>
+<script id="tomJs">
+(()=>{
+const TO='/to-manu',MAIL='hello@happember.com',KEY='happy.tell',MAX=4000;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=(s,q)=>s.querySelector(q);
+const SIGN='<svg viewBox="23 -787 2825 877" aria-hidden="true"><path d="M756 67Q755 66 755 62Q755 57 756 55Q757 53 760 43Q763 33 767 22Q771 11 774 1Q777 -9 778 -12Q807 -105 829 -178Q851 -252 871 -322Q891 -392 910 -466Q930 -541 954 -636V-658Q925 -668 892 -656Q858 -644 823 -617Q788 -590 752 -552Q716 -515 682 -474Q648 -432 616 -392Q584 -351 557 -318Q530 -284 508 -262Q487 -241 474 -238Q465 -236 452 -240Q439 -245 439 -250V-318Q442 -329 448 -353Q453 -377 460 -407Q466 -437 474 -470Q481 -503 488 -533Q494 -563 499 -586Q504 -610 507 -622Q512 -645 516 -667Q521 -689 518 -713Q488 -723 454 -698Q420 -672 384 -623Q349 -574 313 -509Q277 -444 243 -375Q209 -306 178 -239Q146 -172 120 -120Q94 -69 74 -38Q55 -8 44 -12Q30 -16 34 -45Q37 -74 53 -118Q69 -163 94 -220Q119 -276 148 -336Q178 -396 209 -456Q240 -516 268 -567Q296 -618 318 -656Q339 -695 349 -713Q370 -705 386 -708Q402 -710 416 -718Q430 -726 444 -737Q457 -748 474 -758Q510 -780 531 -777Q552 -774 562 -755Q571 -736 571 -704Q571 -671 566 -633Q561 -595 552 -556Q544 -516 536 -482Q528 -449 522 -426Q517 -402 518 -396Q526 -392 532 -397Q537 -402 541 -407Q544 -412 556 -426Q567 -440 582 -458Q597 -477 614 -498Q631 -519 646 -538Q662 -556 673 -570Q684 -584 688 -589Q775 -658 836 -692Q896 -725 934 -729Q971 -733 988 -711Q1005 -689 1006 -648Q1007 -608 994 -552Q981 -495 959 -430Q956 -421 948 -392Q939 -364 927 -326Q915 -287 902 -244Q890 -201 878 -162Q866 -124 858 -96Q849 -67 846 -58Q846 -57 844 -45Q842 -33 838 -16Q833 0 827 18Q821 37 812 52Q803 67 792 75Q780 83 766 78Q765 78 761 74Q757 69 756 67ZM1071 -23Q1047 -43 1044 -82Q1042 -121 1056 -170Q1069 -219 1096 -272Q1122 -326 1157 -374Q1192 -423 1233 -462Q1274 -500 1315 -518Q1356 -537 1395 -532Q1434 -526 1466 -486Q1486 -461 1490 -436Q1494 -410 1489 -384Q1484 -357 1473 -330Q1462 -302 1452 -274Q1441 -246 1434 -217Q1428 -188 1432 -158Q1437 -120 1466 -113Q1495 -106 1536 -117Q1576 -128 1621 -152Q1666 -176 1704 -200Q1743 -224 1768 -242Q1794 -260 1794 -260Q1822 -266 1826 -256Q1829 -247 1814 -228Q1800 -210 1771 -186Q1742 -163 1705 -141Q1668 -119 1626 -101Q1584 -83 1544 -76Q1504 -70 1468 -78Q1433 -85 1410 -113Q1399 -125 1394 -137Q1388 -149 1376 -158Q1361 -144 1340 -122Q1319 -99 1294 -76Q1270 -54 1242 -34Q1215 -14 1186 -4Q1157 6 1128 3Q1098 0 1071 -23ZM1082 -57Q1091 -25 1122 -28Q1153 -30 1194 -58Q1235 -86 1279 -134Q1323 -183 1358 -242Q1393 -302 1412 -368Q1430 -434 1421 -498Q1397 -517 1361 -500Q1325 -482 1284 -442Q1244 -403 1204 -348Q1165 -294 1135 -238Q1105 -183 1090 -134Q1074 -85 1082 -57ZM2106 -11Q2103 -44 2112 -76Q2120 -109 2134 -140Q2149 -172 2166 -204Q2182 -235 2194 -266Q2206 -296 2211 -326Q2216 -355 2207 -384Q2182 -393 2150 -380Q2117 -367 2081 -340Q2045 -314 2006 -278Q1968 -243 1932 -206Q1895 -170 1862 -137Q1829 -104 1802 -82Q1776 -61 1758 -56Q1740 -50 1734 -68Q1733 -69 1746 -94Q1758 -118 1776 -155Q1795 -192 1818 -235Q1840 -278 1860 -316Q1880 -353 1895 -379Q1910 -405 1914 -407Q1935 -393 1936 -376Q1936 -360 1930 -342Q1924 -325 1916 -307Q1909 -289 1914 -271Q1930 -282 1958 -302Q1987 -321 2020 -342Q2054 -363 2090 -383Q2127 -403 2159 -414Q2191 -426 2216 -427Q2242 -428 2254 -412Q2266 -396 2262 -360Q2257 -323 2230 -260Q2227 -253 2216 -226Q2204 -200 2190 -170Q2177 -139 2166 -112Q2154 -86 2151 -79Q2150 -75 2148 -64Q2147 -54 2145 -42Q2143 -29 2139 -18Q2135 -6 2129 0Q2123 6 2115 -2Q2107 -9 2106 -11ZM2722 -11Q2695 -22 2679 -40Q2663 -58 2654 -81Q2645 -104 2640 -130Q2635 -155 2631 -181Q2622 -187 2599 -170Q2576 -152 2546 -126Q2516 -100 2482 -72Q2447 -45 2415 -32Q2383 -19 2356 -27Q2330 -35 2315 -79Q2310 -94 2318 -122Q2327 -151 2344 -185Q2361 -219 2384 -256Q2406 -292 2428 -324Q2449 -355 2468 -378Q2486 -400 2496 -407Q2519 -396 2516 -374Q2514 -351 2498 -322Q2483 -293 2458 -260Q2434 -227 2412 -194Q2391 -162 2378 -132Q2365 -102 2371 -79Q2393 -70 2426 -88Q2458 -107 2496 -140Q2533 -173 2572 -216Q2612 -258 2646 -298Q2680 -337 2706 -367Q2732 -397 2744 -407Q2765 -397 2765 -374Q2765 -352 2754 -323Q2742 -294 2726 -260Q2709 -227 2697 -194Q2685 -161 2683 -131Q2681 -101 2699 -79L2733 -39H2834Q2841 -39 2837 -33Q2833 -27 2826 -20Q2818 -13 2810 -6Q2802 0 2801 0Q2775 5 2759 2Q2743 -2 2722 -11Z"/></svg>',STAMP='<span class="tom-st" aria-hidden="true"><i></i></span>';
+const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},put=o=>{try{o.t||o.e?localStorage.setItem(KEY,JSON.stringify(o)):localStorage.removeItem(KEY)}catch(e){}};
+const mailOk=v=>/^[^\s@<>(),;:"\\]+@[^\s@<>(),;:"\\]+\.[^\s@<>(),;:"\\.]{2,}$/.test(v);
+let off=()=>{},busy=false;
+/* phone keyboard: the sheet stays above it */
+function lift(S){const v=window.visualViewport;if(!v)return()=>{};const f=()=>{if(!S.querySelector('.tom-p')){stop();return}const k=Math.max(0,innerHeight-v.height-v.offsetTop);S.style.bottom=k>80?k+8+'px':'';S.style.maxHeight=k>80?Math.max(260,v.height-86)+'px':'';const a=document.activeElement;if(k>80&&S.contains(a))a.scrollIntoView({block:'nearest'})},stop=()=>{v.removeEventListener('resize',f);v.removeEventListener('scroll',f)};v.addEventListener('resize',f);v.addEventListener('scroll',f);return()=>{stop();S.style.bottom='';S.style.maxHeight=''}}
+const back=S=>{const b=$(S,'[data-back]');if(b)b.onclick=()=>happyEmber.openSheet()};
+function view(S){off();off=lift(S);busy=false;const d=get(),t0=Date.now();S.classList.add('acc-big');
+ S.innerHTML=`<button type="button" class="emb-cx" aria-label="Schließen">×</button><h2 class="tom-h">Bring mich zum Leuchten</h2><p class="tom-s">Sag mir, was besser werden kann. Ich bringe deinen Brief zu Manu. Von dort kommt Happember.</p>
+ <form class="tom-fm" novalidate><div class="tom-p"><div class="tom-hd">${SIGN}${STAMP}</div><textarea name="letter" maxlength="${MAX}" aria-label="Dein Brief an Manu" placeholder="Was gefällt dir? Was geht nicht? Was fehlt?"></textarea><label class="tom-e">Deine E-Mail, nur für eine Antwort<input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="name@example.com"></label></div>
+ <label class="tom-hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+ <p class="tom-er" role="alert" hidden></p><button type="submit" class="emb-bs tom-go">An Manu senden</button></form>
+ <p class="tom-f">Manu liest jeden Brief, darum kann eine Antwort ein paar Tage dauern. Brauchst du jetzt jemanden? <button type="button" data-help>Mit jemandem reden</button></p>
+ <p class="tom-f">Deine Sprache und dein Handytyp gehen mit. Das hilft, Fehler zu finden.</p>
+ <button type="button" class="emb-lnk" data-back="1" style="margin:10px auto 0">Zurück</button>`;
+ S.scrollTop=0;back(S);
+ const f=$(S,'form'),a=f.letter,m=f.email,er=$(S,'.tom-er'),go=$(S,'.tom-go');a.value=d.t||'';m.value=d.e||'';
+ const grow=()=>{a.style.height='168px';if(a.scrollHeight>170)a.style.height=Math.ceil(a.scrollHeight/28)*28+'px'},keep=()=>{put({t:a.value,e:m.value.trim()});er.hidden=true};
+ a.oninput=()=>{keep();grow()};m.oninput=keep;requestAnimationFrame(grow);
+ if(window.happyWords)happyWords.ask(a,$(S,'.tom-p'));
+ $(S,'[data-help]').onclick=()=>window.happyHelp&&happyHelp.open({solo:1});
+ const say=(t,mail)=>{er.textContent=t;if(mail){er.append(' ');const l=document.createElement('a');l.textContent=MAIL;l.href='mailto:'+MAIL+'?subject=Happember&body='+encodeURIComponent(a.value.slice(0,1500));er.append(l)}er.hidden=false;er.scrollIntoView({block:'nearest'})};
+ f.onsubmit=async e=>{e.preventDefault();if(busy)return;const t=a.value.trim(),em=m.value.trim();
+  if(!t){a.focus();return}if(em&&!mailOk(em)){say('Die E-Mail sieht nicht richtig aus. Schaust du noch mal?');m.focus();return}
+  if(navigator.onLine===false){say('Du bist offline. Ich hebe deinen Brief hier auf, bis du wieder Netz hast.');return}
+  busy=true;er.hidden=true;const free=window.happyBusy?happyBusy(go,'Wird gesendet…'):()=>{},stop=new AbortController(),tm=setTimeout(()=>stop.abort(),15000);let r=0;
+  try{const q=await fetch(TO,{method:'POST',signal:stop.signal,headers:{'content-type':'application/json'},body:JSON.stringify({text:t,email:em,lang:document.documentElement.lang,website:f.website.value,ms:Date.now()-t0})});r=q.status}catch(x){}
+  clearTimeout(tm);free();busy=false;
+  if(r===200){put({});if(f.isConnected)sent(S,t,em);return}
+  if(!f.isConnected)return;
+  if(r===429)say('Das waren viele Briefe auf einmal. Warte eine Minute und schick ihn noch mal.');else say('Er ging nicht raus. Dein Text ist noch da. Du kannst auch schreiben an',1)}}
+function glow(){const H=window.happyEmber;if(!H)return;H.cheer&&H.cheer();const l=document.createElement('div');l.className='tom-lt';l.style.top=H.E.y-H.E.r+'px';document.body.append(l);
+ if(l.animate)l.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.08)',offset:.45},{opacity:.85,transform:'scale(1)'}],{duration:RM?1:1900,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});else l.style.opacity=.85;
+ const t=setInterval(()=>{const s=document.getElementById('embSh');if(s&&s.classList.contains('emb-on')&&s.querySelector('.tom-v')){l.style.top=H.E.y-H.E.r+'px';return}clearInterval(t);if(l.animate)l.animate([{opacity:.85},{opacity:0}],{duration:350,fill:'forwards'}).onfinish=()=>l.remove();else l.remove()},120)}
+/* she herself on the door, in the look she wears */
+const paint=S=>requestAnimationFrame(()=>{const c=$(S,'.tom-em'),H=window.happyEmber;if(c&&H&&H.art)try{H.art(c,(H.parts||[]).filter(p=>p[1]>.5).map(p=>p[0]),{expr:'happy'})}catch(e){}});
+function sent(S,t,em){off();off=()=>{};if(document.activeElement)document.activeElement.blur();S.style.minHeight=S.offsetHeight+'px';
+ S.innerHTML=`<button type="button" class="emb-cx" aria-label="Schließen">×</button><div class="tom-w" aria-hidden="true"><div class="tom-l"><i class="b"><span style="top:-54px"></span></i><i class="a"><span style="top:12px"></span></i><i class="c"><span style="top:-120px"></span></i></div><div class="tom-o"><div class="tom-v"><div class="tom-bk"></div><div class="tom-fr">${SIGN}${STAMP}</div></div></div></div>
+ <div class="tom-t"><h2 class="tom-h" tabindex="-1" style="outline:none">Schau, wie ich leuchte</h2><p class="tom-s"></p><button type="button" class="emb-bs tom-go" data-done>Fertig</button><button type="button" class="emb-lnk" data-more style="margin:12px auto 0">Noch einen schreiben</button></div>`;
+ S.scrollTop=0;const L=$(S,'.tom-l'),V=$(S,'.tom-v'),T=$(S,'.tom-t'),p=$(S,'.tom-s');L.querySelectorAll('span').forEach(x=>x.textContent=t.slice(0,600));
+ p.textContent=em?'Dein Brief ist unterwegs. Jetzt kann Manu dir antworten.':'Dein Brief ist unterwegs zu Manu. Danke.';
+ $(S,'[data-more]').onclick=()=>view(S);$(S,'[data-done]').onclick=()=>happyEmber.closeSheet();
+ $(S,'h2').focus({preventScroll:true});const calm=()=>{if(!S.isConnected)return;const h=S.offsetHeight;S.style.minHeight='';const n=S.offsetHeight;if(!RM&&S.animate&&h-n>8&&V.isConnected)S.animate([{minHeight:h+'px'},{minHeight:n+'px'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)'})};
+ if(RM||!V.animate){L.remove();calm();glow();return}
+ const E='cubic-bezier(.4,0,.2,1)',o=(d,w,x)=>({duration:d,delay:w,easing:E,fill:'both',...x});
+ $(L,'.c').animate([{transform:'rotateX(0)',filter:'brightness(1)'},{transform:'rotateX(179deg)',filter:'brightness(.9)'}],o(420,260));
+ $(L,'.a').animate([{transform:'rotateX(0)',filter:'brightness(1)'},{transform:'rotateX(-179deg)',filter:'brightness(.95)'}],o(420,600));
+ L.animate([{transform:'none',opacity:1},{transform:'scale(.9)',opacity:1,offset:.7},{transform:'scale(.86)',opacity:0}],o(380,1000));
+ V.animate([{transform:'translateY(70px) rotate(0) rotateY(180deg) scale(.86)'},{transform:'translateY(0) rotate(0) rotateY(180deg) scale(1)',offset:.32},{transform:'translateY(0) rotate(0) rotateY(180deg) scale(1)',offset:.52},{transform:'translateY(0) rotate(-2.5deg) rotateY(0deg) scale(1)'}],o(1350,960));
+ $(S,'.tom-o').animate([{opacity:0},{opacity:1}],o(260,960));
+ T.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],o(450,1900));
+ setTimeout(()=>{if(L.isConnected)glow()},2150);setTimeout(calm,2400)}
+window.happyTell={view,paint,open(){happyEmber.openSheet(view)},door:()=>`<button type="button" class="tom-d" data-d="tell"><b>Bring Ember zum Leuchten</b><small>Was kann besser werden? Sag es mir.</small><span class="tom-pg" aria-hidden="true">${SIGN}</span><canvas class="tom-em" width="264" height="264" aria-hidden="true"></canvas></button>`};
+/* the privacy page leads here with #write */
+const hash=()=>{if(location.hash!=='#write')return;history.replaceState(history.state,'',location.pathname+location.search);let n=0;const t=setInterval(()=>{if(window.happyEmber&&!document.querySelector('.xpc')&&!document.documentElement.classList.contains('emb-hide')||n++>40){clearInterval(t);if(window.happyEmber)happyTell.open()}},150)};
+addEventListener('hashchange',hash);if(document.readyState==='complete')hash();else addEventListener('load',hash);
+})();
+</script>
+<!-- TOM END -->
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
 <script id="lgtJs">
 (()=>{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);
