@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       groups: ${{ steps.p.outputs.groups }}
+      looks: ${{ steps.p.outputs.looks }}
       app: ${{ steps.p.outputs.app }}
       rounds: ${{ steps.p.outputs.rounds }}
       copies: ${{ steps.p.outputs.copies }}
@@ -33,7 +34,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 18
       matrix:
         group: ${{ fromJSON(needs.plan.outputs.groups) }}
         copy: ${{ fromJSON(needs.plan.outputs.copies) }}
@@ -45,6 +46,24 @@ jobs:
         env:
           GROUP: ${{ matrix.group }}
           ROUNDS: ${{ needs.plan.outputs.rounds }}
+  # these only warn, and nobody waits for them (warn.txt)
+  look:
+    needs: plan
+    if: needs.plan.outputs.app == 'yes' && needs.plan.outputs.looks != '[]'
+    name: look at ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.looks) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 80 }
+      - run: git fetch -q --depth=80 origin main:refs/remotes/origin/main
+      - run: sudo -E bash checks/extras/gate/robot/run.sh "$GROUP" 1
+        env:
+          GROUP: ${{ matrix.group }}
   gate:
     needs: [plan, check]
     if: always()

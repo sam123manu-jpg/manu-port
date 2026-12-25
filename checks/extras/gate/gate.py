@@ -33,7 +33,7 @@ print(f'     new version {ID}, compared with live {C}',flush=True)
 kit=f'[ -x /home/user/qa/up.sh ] && [ -f /tmp/hpg/d/postmaster.pid ] || bash {X}/launch-qa/testkit/setup.sh {clone} >{T}/log/kit.log 2>&1; bash {G}/kitfix.sh >>{T}/log/kit.log 2>&1 || exit 1; mkdir -p {T}/site; ln -sfn {N} {T}/site/happy; echo {L} >{T}/live; echo {N} >{T}/new; SITE={T}/site bash /home/user/qa/up.sh gate 9 >>{T}/log/kit.log 2>&1; '
 OLD='4cfdbe8012b8d9f9449429d71c366de2709da786'  # live on 23 December 22:20, the first version in seven languages
 ppl=lambda f:f'r=$(qa gate < {G}/checks/people/{f}.js); echo "$r"; echo "$r" | grep -q "^ok" && ! echo "$r" | grep -qE "^(BAD|STOPPED)"'
-saf=lambda d,l:f"timeout 260 xvfb-run -a -s '-screen 0 1400x900x24' /usr/bin/python3.12 -I {G}/checks/safari.py {N} {d} {l} 2>/dev/null"
+saf=lambda d,l:f"timeout 260 xvfb-run -n {dict(en=91,pt=92).get(l[:2],93) if d=='phone' else 94} -s '-screen 0 1400x900x24' /usr/bin/python3.12 -I {G}/checks/safari.py {N} {d} {l} 2>/dev/null"
 nd=lambda f,*w:' '.join(['timeout 280 node',f'{X}/{f}',N,*w])
 xmas=datetime.date.today()<datetime.date(2027,1,2)
 os.makedirs(T+'/n',exist_ok=True);subprocess.run(['ln','-sfn',N,T+'/n/happy'])

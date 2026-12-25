@@ -8,5 +8,5 @@ const IPH='Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/60
 exports.DEV={small:{viewport:{width:320,height:568},isMobile:true,hasTouch:true,userAgent:IPH},phone:{viewport:{width:393,height:659},isMobile:true,hasTouch:true,userAgent:IPH},android:{viewport:{width:412,height:780},isMobile:true,hasTouch:true,userAgent:AND},tablet:{viewport:{width:820,height:1100},isMobile:true,hasTouch:true,userAgent:IPH.replace('iPhone;','iPad;')},laptop:{viewport:{width:1440,height:800}}};
 exports.OLD={'ld-last':'1','happy.fvs':'"done"','happy.wake':'{"old":1}','happy.pet.tip':'3','happy.pet.did':'1','happy.emh.hint':'1','happy.xmas.card':'"seen"'};
 exports.LANGS=['en','hi','es','pt','br','de','fr','ar'];
-exports.launch=()=>chromium.launch({args:['--mute-audio','--no-sandbox','--disable-gpu','--disable-3d-apis']});
+exports.launch=()=>chromium.launch({args:['--mute-audio','--disable-dev-shm-usage','--no-sandbox','--disable-gpu','--disable-3d-apis']});
 exports.pool=async(jobs,n,f)=>{const q=[...jobs];await Promise.all([...Array(n)].map(async()=>{for(let j;(j=q.shift())!==undefined;)await f(j)}))};

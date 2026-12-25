@@ -1,12 +1,11 @@
 /* Sign-in and notices over time. A pretend clock, made-up people, the database rules of the live app on a private copy.
-   node over.js <happy folder>        exit code 0 = all right, 1 = something changed. About 2 to 3 minutes, six lanes at once (they mostly wait).
+   node over.js <happy folder>        exit code 0 = all right, 1 = something changed. About 2 to 3 minutes, eight parts, four at once (they mostly wait).
    node over.js <happy folder> N1,S5  only these. First time on a machine: ../../launch-qa/testkit/setup.sh, see ../README.md */
 const path=require('path'),{spawn,execFileSync}=require('child_process');
 const F=path.resolve(process.argv[2]||''),ONLY=process.argv[3]&&process.argv[3]!=='all'?process.argv[3].split(','):null,LANE=process.argv[4];
 if(path.basename(F)!=='happy'){console.log('Give the folder of the app, it must be called happy');process.exit(1)}
 const QA=process.env.QA||'/home/user/qa';
-if(LANE===undefined){let bad=0,done=0;const N=6;
- for(let i=0;i<N;i++){const c=spawn(process.execPath,[__filename,F,ONLY?ONLY.join(','):'all',String(i)],{stdio:'inherit',env:{...process.env,SITE:path.dirname(F),DB:'over_'+i,PR:String(5560+i)}});c.on('exit',k=>{if(k)bad++;if(++done===N){console.log(bad?'SOMETHING CHANGED, see NO above':'sign-in and notices over time are right');process.exit(bad?1:0)}})}return}
+if(LANE===undefined){let bad=0,done=0,i=0;const N=8,go=()=>{if(i===N)return;const c=spawn(process.execPath,[__filename,F,ONLY?ONLY.join(','):'all',String(i)],{stdio:'inherit',env:{...process.env,SITE:path.dirname(F),DB:'over_'+i,PR:String(5560+i)}});i++;c.on('exit',k=>{if(k)bad++;if(++done===N){console.log(bad?'SOMETHING CHANGED, see NO above':'sign-in and notices over time are right');process.exit(bad?1:0)}go()})};for(let k=0;k<4;k++)go();return}
 const LN=+LANE;if(process.env.PGFRESH!=='0')execFileSync('bash',[QA+'/pg/db.sh',process.env.DB,process.env.PR],{stdio:'ignore'});
 const {start,stop,Phone,K,DAY}=require('./phone');const {Server,E}=require('./server');
 /* a busy computer: the page is there when it is built, not after so many seconds */
@@ -61,5 +60,5 @@ t('A6','a memory from the Smile jar',async n=>{const p=new Phone(null,{ls:{...X,
 t('A8','first tips',async n=>{const p=new Phone(null,{ls:{...X,'happy.pet.tip':'0','happy.pet.did':'0','happy.wake':'{}','happy.onb':'1'}});let h=0,c=0;for(const d of[0,1,2,3,4]){await p.visit(T0+d*DAY,{hash:'#home',wait:7500});if(await p.see('.onh-b'))h++;if(await p.see('.pet-tip'))c++}ok(n+': the line about the house once',h===1,h);ok(n+': "Visit my cabin" three times at most',c>0&&c<4,c)});
 t('A9','no push messages to the phone',async n=>{const fs=require('fs');let hit='';for(const f of['index.html','calm/index.html','ember/cabin.js'])if(/Notification\s*\(|requestPermission\(\)\s*[^}]*notif|PushManager|serviceWorker\.register|setAppBadge/.test(fs.readFileSync(F+'/'+f,'utf8')))hit+=f+' ';ok(n,!hit,hit)});
 
-const L=[['N1','S9','A1'],['A8','A9','A3'],['A5','S1','A2','S5'],['N2','S4','S7'],['N5','S6','S3','N4','S8'],['A4','S2','A6','N7','N3']];
+/* always eight parts: gate/checks/over.sh asks for them by number */const L=[['N1'],['A8','A9','S9'],['A5','S1','A2'],['N2','S4','A1'],['N5','S6','S3'],['A3','S7'],['A4','N4','S2','S8'],['A6','N7','N3','S5']];
 (async()=>{await start();for(const id of L[LN])for(const [i,n,f]of T){if(i!==id||ONLY&&!ONLY.includes(i))continue;try{await f(i+' '+n)}catch(e){ok(i+' '+n+': the test could not finish',false,String(e.message))}}await stop();process.exit(bad?1:0)})();
