@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+raise SystemError("broken on purpose")
 """Runs all checks, several at a time, and says PASS or FAIL. Started by gate.sh. The list of checks is CHECKS below: to add one, add a line. A check is any command that ends with exit code 0 when all is well."""
 import hashlib,os,re,subprocess,sys,threading,time,datetime
 G=os.path.dirname(os.path.abspath(__file__));X=os.path.dirname(G) if os.path.isdir(os.path.dirname(G)+'/steady') else '/mnt/project-files/happy-web/extras';T=os.environ.get('GATE_T','/tmp/gate');os.makedirs(T+'/log',exist_ok=True)
