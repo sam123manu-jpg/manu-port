@@ -18,7 +18,9 @@ const ok=(n,v,more)=>{if(!v)bad++;console.log((v?'ok  ':'NO  ')+n+(v||more===und
 const top=p=>p.see('#ksfTop'),env=p=>p.see('#ftuEnv'),fire=p=>p.p.evaluate(()=>happyFromUs.names);
 /* waits for the thing itself, up to 12 seconds: a busy computer is slow, that is no fault. gone: until nothing is there */
 const till=async(f,gone)=>{let v;for(let i=0;i<30;i++){v=await f();if(!!v!==!!gone)return v;await new Promise(r=>setTimeout(r,400))}return v},no=f=>till(f,1);
-const mk=async()=>{const be=new Server(),A=await K.mk(be,'Ana'),M=await K.mk(be,'Mum');const c=(await K.inv(be,A)).code;await K.join(be,c,M);await be.q("update public.circle_people set created_at=now()-interval '9 days',known=true");return{be,A,M,c}};
+const mk=async()=>{const be=new Server(),A=await K.mk(be,'Ana'),M=await K.mk(be,'Mum');const c=(await K.inv(be,A)).code;await K.join(be,c,M);await be.q("update public.circle_people set created_at=now()-interval '9 days',known=true");
+ /* Manu's own postcard ("Would you like to help me out?") comes on a quiet Home after about ten seconds. On a slow computer it came before the friend's note and lay on it (25 Dec, two stops for nothing, the live version did the same). These people answered it long ago */
+ await be.q("insert into public.may(user_id,see,write) select id,false,false from auth.users on conflict do nothing");return{be,A,M,c}};
 const T=[];const t=(id,n,f)=>T.push([id,n,f]);
 
 /* ---- how long a sign-in lasts ---- */
