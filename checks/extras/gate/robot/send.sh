@@ -1,0 +1,29 @@
+#!/bin/bash
+# send.sh   the only way to the live app since 25 Dec: GitHub takes nothing on main that the robot has not passed.
+#   bash send.sh try <clone> [--with "over-time letters"]   (--with: folders in extras/ with tests that your update changes or adds)
+#                                        your commit(s) stand in <clone> on top of origin/main. Adds the checks of today, sends it to a side branch, waits for the robot (about 5 minutes). Needs no OK: nothing is live.
+#   bash send.sh wait <clone> [minutes]  looks again
+#   bash send.sh live <clone>            after Manu's OK: the same commit goes live, only if it has passed and nobody else was faster. Then run after.sh
+# In the message of your commit, when needed:   Less: KSF: reason        (goes away on purpose; "Less: OLD: way back of 1234abc" for a way back)
+#                                               Hosts: a.com: reason     (a new outside service, after Manu's yes)
+with=; [ "$3" = --with ] && with=$4; H=$(cd "$(dirname "$0")"; pwd); W=$1; C=$2; R=sam123manu-jpg/manu-port
+[ -d "$C/.git" ] || { sed -n 2,9p "$0"; exit 1; }; cd "$C" || exit 1
+git fetch -q origin main || { echo "BAD  GitHub does not answer"; exit 1; }
+base(){ git merge-base --is-ancestor origin/main HEAD || { echo "FAIL  somebody else went live in between ($(git log -1 --format='%h %s' origin/main | cut -c1-90)). Take fresh live, put your work in again, build the languages, then: send.sh try"; exit 1; }; }
+gate(){ gh api "repos/$R/commits/$(git rev-parse HEAD)/check-runs?check_name=gate&filter=latest" --jq '[.check_runs[]|select(.app.slug=="github-actions")][0]|(.status//"none")+" "+(.conclusion//"-")' 2>/dev/null; }
+case $W in
+try) base; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && { echo "nothing new in $C: commit your work first"; exit 1; }
+  [ -z "$(git status --porcelain -- happy .github)" ] || { echo "BAD  $C has work that is not in a commit"; git status --short | head -5; exit 1; }
+  bash $H/pack.sh "$C" "$with" || exit 1; { [[ " $with " = *" gate "* ]] || ! git cat-file -e origin/main:.github/workflows/checks.yml 2>/dev/null; } && cp $H/checks.yml .github/workflows/checks.yml; git add checks .github
+  git diff --cached --quiet || git commit -qm "The checks of today
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+  # six side branches, used again and again: the first one that is free
+  for i in 1 2 3 4 5 6; do s=$(gh api "repos/$R/actions/runs?branch=try/$i&per_page=1" --jq '.workflow_runs[0].status//"completed"' 2>/dev/null); [ "$s" = completed ] && break; done
+  git push -q -f origin HEAD:refs/heads/try/$i 2>&1 | grep -iE "error|fatal|reject"; echo "sent as try/$i: $(git log -1 --format=%h)  https://github.com/$R/actions"; sleep 40; exec bash "$0" wait "$C" 8;;
+wait) bash $H/show.sh $(git rev-parse HEAD) $(( ${3:-9} * 60 )); g=$(gate)
+  case $g in "completed success") echo; echo "PASS  Now ask Manu, then: send.sh live $C";; completed*) echo; echo "FAIL  Read the lines above. Repair it, commit, send.sh try again. A fault that is not yours or not real: message the thread \"Set the checks before every update\", never work around it"; exit 1;; *) echo; echo "NOT READY  ($g) once more: send.sh wait $C"; exit 3;; esac;;
+live) base; g=$(gate); [ "$g" = "completed success" ] || { echo "FAIL  this commit has no pass ($g). First: send.sh try $C"; exit 1; }
+  git push origin HEAD:refs/heads/${BR:-main} 2>&1 | tail -4; git fetch -q origin ${BR:-main}; [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] && echo "LIVE in 1 to 2 minutes: $(git log -1 --format=%h). Now: bash $(dirname $H)/after.sh $C" || { echo "FAIL  GitHub did not take it"; exit 1; };;
+*) sed -n 2,9p "$0"; exit 1;;
+esac
