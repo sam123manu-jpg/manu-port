@@ -29,7 +29,7 @@ groups:[
   ['kept','Everything you gave a heart to.',[],'Brings one back on a heavy day.'],
   ['jar','Happy moments you write down.',['Photos too','One comes back a week later'],'Brings one back on a heavy day.'],
   ['cir','Notes between friends, by the fire.',['Words, photo, voice or video','Open on a day you choose, or on a heavy day','Birds and stamps as an answer'],''],
-  ['~two','Play with a friend|One big puzzle for 2 to 6 people. Everyone lays a part, each in their own time.',['A secret picture to guess','Choose friends by name, group or link','Alone? Ember plays with you','A card on Home when somebody played'],'Plays along when no friend is there. Tells you who was here.'],
+  ['two','Play with a friend|One big puzzle for 2 to 6 people. Everyone lays a part, each in their own time.',['A secret picture to guess','Choose friends by name, group or link','Alone? Ember plays with you','A card on Home when somebody played'],'Plays along when no friend is there. Tells you who was here.'],
   ['fut','Write to yourself now, open it later.',[],''],
   ['help','Real people who listen, free.',['Emergency numbers of 13 countries'],'']]],
  ['Everywhere',[

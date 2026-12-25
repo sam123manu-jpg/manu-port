@@ -16,7 +16,7 @@ const X1=[[116,269],[280,434],[445,599],[609,764],[796,952],[961,1116],[1126,127
 const ROOM={};[['news','Feed'],['slow','Not behind'],['sunrise','Sky'],['shake','Shake it off'],['calm','First Light'],['min','One slow minute'],['sit','Ember’s cabin'],['heavy','A heavy day']].forEach(([k,n],i)=>ROOM[k]=[n,...X1[i],345,500]);
 [['simple','Make it simple'],['feedfix','Fix your feed'],['onestep','One step'],['habits','Habits'],['learn','Learn'],['movies','Watch'],['read','Read'],['ton','Tonight'],['card','Sunday postcard']].forEach(([k,n],i)=>ROOM[k]=[n,...X2[i],623,778]);
 [['kept','Saved'],['jar','Smile jar'],['cir','Friends'],['fut','Note to future you']].forEach(([k,n],i)=>ROOM[k]=[n,...X3[i],902,1056]);
-const OTHER={home:'Home',tour:'First visit',tell:'Help Ember glow',me:'Settings',help:'Talk to someone'},name=k=>ROOM[k]?ROOM[k][0]:OTHER[k]||k;
+const OTHER={home:'Home',tour:'First visit',tell:'Help Ember glow',me:'Settings',help:'Talk to someone',two:'Play with a friend'},name=k=>ROOM[k]?ROOM[k][0]:OTHER[k]||k;
 const CALM=['calm','min','heavy','help'];
 const FAULT={code:'Sign-in code was never typed in',server:'Saving did not work',script:'Something stopped working',picture:'Picture did not load',sound:'Sound or film did not load'};
 const STEP=[['lan','Language'],['pile','Bad news burns'],['see','First heart'],['why','What it is'],['house','The house'],['in','Opens a room']];
@@ -56,7 +56,7 @@ function todo(){const L=[],w=back?'last week':'this week',F=faults(),by=c=>F.fil
  return L.slice(0,3)}
 
 /* ---------- pictures ---------- */
-const PIC={help:'fnd-r-help',tell:'fnd-r-tell',me:'fnd-r-me',tour:'fnd-r-start'};
+const PIC={help:'fnd-r-help',tell:'fnd-r-tell',me:'fnd-r-me',tour:'fnd-r-start',two:'fnd-r-two'};
 const th=(k,z,x='')=>{const r=ROOM[k];if(!r)return PIC[k]?`<i class="th p" style="width:${z}px;height:${z}px;background-image:url(../img/worlds/${PIC[k]}.webp)" title="${esc(name(k))}">${x}</i>`:'';const w=r[2]-r[1],h=r[4]-r[3],m=Math.min(w,h);
  /* in percent, so the same picture works in any size */return`<i class="th" style="width:${z}px;height:${z}px;background-size:${(158000/m).toFixed(2)}% auto;background-position:${((r[1]+(w-m)/2)/(1580-m)*100).toFixed(2)}% ${((r[3]+(h-m)/2)/(1165-m)*100).toFixed(2)}%" title="${esc(r[0])}">${x}</i>`};
 
