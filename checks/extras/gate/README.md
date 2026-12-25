@@ -32,6 +32,8 @@ A real iPhone (touch, Face ID, bars, memory), real emails, the real Supabase, Yo
 
 ## The robot (robot/)
 checks.yml = the workflow. plan.sh = what has to run. run.sh = one group on one computer, without internet. groups.txt = the groups. pack.sh + scan.py = what goes into the public repository, and a look for private things. send.sh = try / wait / live. Limits from here: no tags, no deleting of branches, no change of GitHub settings (Manu's Chrome, he types the email code).
+- after.sh said "live" on 25 Dec 21:39 while Cloudflare had not built the update: it only looked at index.html, which was the same. Now it looks at the files of the last six commits that touched the app. "NOT LIVE YET" (exit code 3) = Cloudflare is late or hangs; the app has no fault and nothing must be taken back.
+- Cloudflare builds one version at a time. One build that hangs holds up all later ones: happember > Deployments, cancel it there (ask Manu first).
 - Cloudflare hides email addresses on the pages it sends out (privacy/). live.js called that a fault on 25 Dec (0ca42d7); it now reads the address back and compares it.
 
 A line in extras/languages/ stays until a version WITHOUT it is live: a line taken out too early stops the build for every thread (25 Dec, desk.txt). New lines can stand beside old ones.
