@@ -839,13 +839,14 @@ input{flex:1 1 160px;font:inherit;font-size:16px;padding:14px 20px;border-radius
 <!-- XPC START: Christmas postcard from Manu (25 Dec 2026). Until the end of 1 January 2027 (phone's own clock) it is the postcard in the envelope on Home. It opens by itself once, the first time somebody stands on Home, out of the envelope, and folds back into it. Source: happy-web/extras/xmas-card/ -->
 <style id="xpcCss">
 .xpc{--bar:#4A4E95;--bar-t:#4A4E95;position:fixed;inset:0;z-index:2147483000;display:flex;overflow:auto;overscroll-behavior:contain;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));font-family:"Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;color:#2A1A10;-webkit-tap-highlight-color:transparent}
+.xpc-c{--fly:linear(0,0.1116,0.2199,0.3229,0.4182,0.5041,0.5794,0.6441,0.699,0.7452,0.784,0.8165,0.8439,0.867,0.8866,0.9032,0.9174,0.9296,0.94,0.949,0.9567,0.9634,0.9692,0.9741,0.9784,0.9821,0.9853,0.988,0.9903,0.9923,0.994,0.9953,0.9965,0.9975,0.9982,0.9988,0.9993,0.9996,0.9998,1,1)}/* the card's flight out of the envelope. Points, not a curve: Safari then moves the card itself, step by step. With a curve it hands the flight to the graphics chip, and at the end it showed the card smaller for one picture (Manu's recording, 25 Dec) */
 .xpc-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#4A4E95 radial-gradient(120% 62% at 50% 46%,#C98BA6 0%,#8A6CA6 46%,rgba(74,78,149,0) 100%) no-repeat;animation:xpcBg .32s cubic-bezier(.32,.72,0,1) both;transition:opacity .42s .16s cubic-bezier(.32,.72,0,1)}
 @keyframes xpcBg{from{opacity:0}}
 .xpc-in{position:relative;margin:auto;width:min(100%,500px,calc((100dvh - 330px)*1.5));min-width:min(100%,290px);display:grid;gap:20px;justify-items:center;perspective:1400px}
 .xpc-c{position:relative;width:100%;box-sizing:border-box;padding:10px;border-radius:6px;background:linear-gradient(168deg,#FFFDF8,#F7EEDF);box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(38,20,50,.2),0 34px 60px -22px rgba(38,20,50,.62);transform:rotate(-1.2deg);animation:xpcIn .95s cubic-bezier(.2,1.05,.3,1) both}
 @keyframes xpcIn{from{opacity:0;transform:translateY(-46vh) rotate(9deg) rotateX(38deg)}45%{opacity:1}to{opacity:1;transform:rotate(-1.2deg)}}
 .xpc-p{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/2;background:#B58AA6;container-type:inline-size}
-.xpc-p img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:52% 24%;animation:xpcNear 7s cubic-bezier(.2,.6,.3,1) both}
+.xpc-p img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:52% 24%;animation:xpcNear 7s cubic-bezier(.2,.6,.3,1) both;animation-timing-function:linear(0,0.1508,0.2968,0.4288,0.5413,0.6338,0.7087,0.7691,0.818,0.8577,0.89,0.9162,0.9375,0.9547,0.9684,0.9791,0.9872,0.9931,0.9971,0.9993,1)}
 @keyframes xpcNear{from{transform:scale(1.14)}}
 .xpc-p b{position:absolute;left:0;right:0;bottom:2.2cqw;text-align:center;font-size:8.8cqw;line-height:1.05;font-weight:800;letter-spacing:-.035em;color:#fff;text-shadow:0 .3cqw 1cqw rgba(58,34,80,.55),0 0 6cqw rgba(58,34,80,.5)}
 .xpc-t{margin:0;padding:20px 12px 0;font-size:clamp(19px,5.2vw,23px);line-height:1.32;font-weight:500;letter-spacing:-.012em;text-wrap:balance;white-space:pre-line}
@@ -861,7 +862,7 @@ input{flex:1 1 160px;font:inherit;font-size:16px;padding:14px 20px;border-radius
 .xpc-go{min-height:54px;padding:0 34px;border-radius:27px;background:#FFF8EC;color:#2A1A10;font-size:18px;font-weight:700;letter-spacing:-.01em;box-shadow:0 14px 30px -12px rgba(30,14,50,.6);animation:xpcUp .5s .75s cubic-bezier(.32,.72,0,1) both;transition:transform .14s}
 .xpc-go:active{transform:scale(.97)}
 @keyframes xpcUp{from{opacity:0;transform:translateY(12px)}}
-.xpc-ch{min-height:44px;margin-top:-10px;padding:0 12px;background:none;color:#fff;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.xpc-ch{min-height:44px;margin-top:-10px;padding:0 12px;background:none;color:#fff;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;animation:xpcUp .5s .85s cubic-bezier(.32,.72,0,1) both}
 /* Manu's voice: only plays when somebody taps it */
 .xpc-v{display:flex;align-items:center;gap:12px;width:calc(100% - 16px);margin:16px 8px 2px;min-height:56px;padding:6px 16px 6px 6px;border-radius:28px;background:#F3E3CB;color:#2A1A10;font-size:16px;font-weight:700;text-align:start}
 .xpc-v>span:first-child{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#C8372D}
@@ -881,18 +882,20 @@ input{flex:1 1 160px;font:inherit;font-size:16px;padding:14px 20px;border-radius
 #ftuEnv.xpc-wait .ftu-pc{opacity:0;transition:none}#ftuEnv.xpc-hop{animation:xpcHop .5s cubic-bezier(.3,1.4,.5,1)}@keyframes xpcHop{35%{transform:scale(1.035)}}
 @media(min-width:900px) and (min-height:560px){.xpc-in{width:min(560px,calc((100dvh - 330px)*1.5))}}
 @media(max-width:359px){.xpc-s{height:36px}.xpc-m svg path{display:none}}
-@media(prefers-reduced-motion:reduce){.xpc-c,.xpc-p img,.xpc-go{animation:none}.xpc-n i{display:none}}
+@media(prefers-reduced-motion:reduce){.xpc-c,.xpc-p img,.xpc-go,.xpc-ch{animation:none}.xpc-n i{display:none}}
 </style>
 <script id="xpcJs">
 window.happyCard=(()=>{
 const KEY='happy.xmas.card',R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* his recording: put the file in audio/ and its name here, and the button appears */
 const VOICE='',SECS=10;
-const TITLE='Feliz Natal',TEXT='Fiz este lugar para os dias em que tudo parece barulhento demais.\nEntre, aqui está quentinho.',PIC='img/xmas/card.webp';
+const TITLE='Feliz Natal',TEXT='Fiz este lugar para os dias em que tudo parece barulhento demais.\nEntre, aqui está quentinho.',PIC='img/xmas/card2.webp';
 const FROM=Date.UTC(2026,11,25,12);/* a postcard that Manu writes after this moment is newer, and takes its place on Home */
 const on=()=>{const n=Date.now();return n>=+new Date(2026,11,24)&&n<+new Date(2027,0,2)};
 let V=null,was=-1e9;
 const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+/* a new picture on the same card is not a new card */
+{const k=raw('happy.ftu.pc');if(raw(KEY)&&k&&k.includes('img/xmas/card.webp'))try{localStorage.setItem('happy.ftu.pc',k.replace('img/xmas/card.webp',PIC))}catch(e){}}
 /* the little card in the envelope on Home, if you can see it now */
 const nest=()=>{const e=document.getElementById('ftuEnv'),c=e&&e.querySelector('.ftu-pc');if(!c||!window.happyHome||!happyHome.isOpen)return null;const q=e.getBoundingClientRect(),b=e.querySelector('.ftu-art').getBoundingClientRect();return q.width&&q.top>=0&&q.bottom<=innerHeight?{e,x:b.left+b.width/2,y:b.top+b.height*.4,w:c.offsetWidth}:null};
 const clock=s=>'0:'+String(Math.max(0,Math.round(s))).padStart(2,'0');
@@ -914,14 +917,14 @@ function open(){if(V)return;const v=V=document.createElement('div');v.className=
  function fold(){was=performance.now();const n=!RM&&nest(),c=v.querySelector('.xpc-c'),end=()=>{v.remove();V=null;was=performance.now()};
   if(!n||!c.animate){v.classList.add('bye');setTimeout(end,460);return}
   v.scrollTop=0;const w=c.offsetWidth,h=c.offsetHeight,b=c.parentNode.getBoundingClientRect(),f=document.createElement('div');f.className='xpc-fo';f.style.height=h+'px';f.setAttribute('aria-hidden','true');const lo=c.cloneNode(true);f.append(c.cloneNode(true),lo);f.querySelectorAll('audio').forEach(a=>a.remove());c.parentNode.append(f);c.style.visibility='hidden';v.classList.add('bye');n.e.classList.add('xpc-wait');
-  lo.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)',offset:.5},{transform:'rotateX(-179deg)'}],{duration:540,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
-  const m=f.animate([{transform:'rotate(-1.2deg)'},{transform:`translate(${n.x-b.left-w/2}px,${n.y-b.top-h/4}px) rotate(4deg) scale(${n.w/w})`}],{duration:680,delay:430,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
+  lo.animate([{transform:'rotateX(0deg)',opacity:1},{transform:'rotateX(-90deg)',opacity:1,offset:.5},{transform:'rotateX(-90deg)',opacity:0,offset:.5},{transform:'rotateX(-179deg)',opacity:0}]/* on its edge it goes out: some engines drew it over the picture, upside down */,{duration:540,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
+  const m=f.animate([{transform:'rotate(-1.2deg)'},{transform:`translate(${n.x-b.left-w/2}px,${n.y-b.top-h/4}px) rotate(4deg) scale(${n.w/w})`}],{duration:680,delay:330,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
   let d=0;const land=()=>{if(d++)return;end();document.querySelectorAll('#ftuEnv').forEach(e=>{e.classList.remove('xpc-wait');e.classList.add('xpc-hop');setTimeout(()=>e.classList.remove('xpc-hop'),600)})};m.onfinish=land;setTimeout(land,document.hidden?0:1600)}
  function close(back){if(!live)return;live=false;if(a)a.pause();removeEventListener('keydown',key,true);removeEventListener('popstate',pop);fold();
   if(back!==true&&mine()){const go=next;next=null;if(go){let n=0;const f=()=>{if(!n++)go()};addEventListener('popstate',f,{once:true});setTimeout(f,350)}history.back()}}
  v.querySelector('.xpc-go').onclick=()=>close();addEventListener('keydown',key,true);history.pushState({hx:'xpc'},'',location.href);addEventListener('popstate',pop)
  R.append(v);try{localStorage.setItem(KEY,'1')}catch(e){}
- const N=!RM&&nest(),C=v.querySelector('.xpc-c');if(N&&C.animate){const q=C.getBoundingClientRect(),w=C.offsetWidth,h=C.offsetHeight,i=C.parentNode.getBoundingClientRect();C.style.animation='none';C.animate([{transform:`translate(${N.x-i.left-w/2}px,${N.y-i.top-h/2}px) rotate(4deg) scale(${N.w/w})`,opacity:0},{opacity:1,offset:.12},{transform:'rotate(-1.2deg)',opacity:1}],{duration:620,easing:'cubic-bezier(.2,.9,.25,1)'})}
+ const N=!RM&&nest(),C=v.querySelector('.xpc-c');if(N&&C.animate){const q=C.getBoundingClientRect(),w=C.offsetWidth,h=C.offsetHeight,i=C.parentNode.getBoundingClientRect();C.style.animation='none';const F=getComputedStyle(C).getPropertyValue('--fly').trim();C.animate([{transform:`translate(${N.x-i.left-w/2}px,${N.y-i.top-h/2}px) rotate(4deg) scale(${N.w/w})`,opacity:0},{opacity:1,offset:.12},{transform:'rotate(-1.2deg)',opacity:1}],{duration:620,easing:CSS.supports('transition-timing-function',F)?F:'cubic-bezier(.2,.9,.25,1)'})}
  v.querySelector('.xpc-go').focus({preventScroll:true,focusVisible:false})}
 /* the first time somebody stands on Home and nothing else is going on: the envelope opens by itself, once. A friend's note that waits there comes first */
 let T=0,calm=0,tap=0;const look=()=>{if(raw(KEY)||!on()){clearInterval(T);return}
@@ -17209,7 +17212,7 @@ const later=(c,ms)=>{clearTimeout(c.t);c.t=setTimeout(()=>cov===c&&bare(),ms)};
 /* the next one is a page (or nothing came): the old screen dissolves over it */
 function uncover(c){const s=window.happySpacesSync;if(s)try{s()}catch(e){}/*FLY*/if(c.fly){c.up=1;later(c,4200);c.fly.page(c,where(),()=>cov===c&&bare());return}const ms=RM()?140:240;c.els.forEach(e=>c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'})));later(c,ms)}
 /* the next one is a screen: it grows out of what was tapped, over the old one */
-function stand(c,n){c.up=1;const p=pan(n),z=+getComputedStyle(n).zIndex||0;if(c.el)home.set(n,c.el);
+function stand(c,n){c.up=1;/*XPC*/if(n.classList.contains('xpc')){later(c,0);return}const p=pan(n),z=+getComputedStyle(n).zIndex||0;if(c.el)home.set(n,c.el);
  /*FLY: the house stays in front until the picture is there*/if(!c.fly)c.els.forEach(e=>{const y=+getComputedStyle(e).zIndex||0;if(y>=z){const o=e.style.zIndex;e.style.zIndex=z-1;c.X.push(()=>{e.style.zIndex=o})}});
  /*FLY*/if(c.fly){later(c,4800);c.fly.screen(c,n,p,()=>cov===c&&bare());return}
  const e0=c.els.find(e=>e.matches('.emh'));
