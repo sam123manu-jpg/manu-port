@@ -10665,9 +10665,9 @@ window.happyRdSound={name:()=>live?NAME[st.k]:'',open(){reading=true;if(st.on){i
 .jar-alh{position:sticky;top:0;z-index:2;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:10px;max-width:900px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px 14px;background:linear-gradient(#352A93 72%,rgba(53,42,147,0))}
 .jar-alh h3{margin:0;font:750 24px/1.1 var(--ft),system-ui,sans-serif;letter-spacing:-.025em;color:#fff}
 .jar-alh button{width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}.jar-alh svg{width:20px;height:20px}
-.jar-gr{columns:2;column-gap:14px;max-width:900px;margin:0 auto;padding:8px 18px 60px}
-@media(min-width:700px){.jar-gr{columns:3;column-gap:22px}}
-.jar-n{display:block;width:100%;box-sizing:border-box;break-inside:avoid;margin:0 0 16px;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:#2A2170;transform:rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.22,1,.36,1);font-family:var(--ft),system-ui,sans-serif}
+/*JCO*/.jar-gr{display:flex;align-items:flex-start;gap:14px;max-width:900px;margin:0 auto;padding:8px 18px 60px}
+/*JCO*/.jar-co{flex:1;min-width:0}@media(min-width:700px){.jar-gr{gap:22px}}
+.jar-n{display:block;width:100%;box-sizing:border-box;/*JCO*/margin:0 0 16px;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:#2A2170;transform:rotate(var(--r,0deg));transition:transform .3s cubic-bezier(.22,1,.36,1);font-family:var(--ft),system-ui,sans-serif}
 .jar-n:active{transform:rotate(var(--r,0deg)) scale(.97)}
 @media(hover:hover){.jar-n:hover{transform:rotate(0) translateY(-3px)}}
 .jar-n .jar-pr{padding-bottom:12px}
@@ -10839,10 +10839,17 @@ const PAP=['#FFF3D6','#FFE1DC','#E4F0FF','#E6F6E4'];
 function all(){const L=mine().slice().sort((a,b)=>when(b)-when(a)),G=$('jarGr');$('jarAlT').textContent=L.length===1?'1 happy memory':L.length+' happy memories';
  G.innerHTML=L.map((x,i)=>{const cap=(x.from?'From '+x.from+', ':'')+fmt(when(x)),r=[-1.3,1,.6,-.8,1.4][i%5],w=x.t?`<p>${esc(x.t.length>120?x.t.slice(0,117)+'\u2026':x.t)}</p>`:'';
   return `<button type="button" class="jar-n" data-id="${esc(x.id)}" style="--r:${r}deg;--p:${PAP[i%4]}">`+(x.kind==='photo'||x.kind==='video'?`<span class="jar-pr"><i></i>${w}<small>${x.kind==='video'?'Film. ':''}${esc(cap)}</small>${/*EGT*/x.nofit?HERE():''}</span>`:`<span class="jar-pp">${x.kind==='voice'?`<span class="jar-wv" role="img" aria-label="Voice note">${[9,17,26,14,30,22,12,24,16,8].map(h=>`<u style="height:${h}px"></u>`).join('')}</span>`:''}${w}<small>${esc(cap)}</small>${x.nofit?HERE():''}</span>`)+'</button>'}).join('');
+ cols();/*JCO*/
  const by=id=>J.find(y=>y.id===id);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const x=by(e.target.dataset.id);if(x&&x.kind==='photo')src(x).then(u=>{const i=e.target.querySelector('.jar-pr i');if(i&&u)i.style.backgroundImage=`url("${u}")`})}),{root:$('jarAll'),rootMargin:'300px'});
  G.querySelectorAll('.jar-n').forEach(b=>{io.observe(b);b.onclick=()=>{const x=by(b.dataset.id);if(x)card(x,false)}})}
-function allOn(){stopRec(true);all();const A=$('jarAll');A.hidden=false;A.scrollTop=0;history.pushState({hx:'jar',all:1},'',location.href);$('jarAlX').focus({preventScroll:true})}
+/*JCO*//* real columns, newest first from the left; each card goes under the shortest one. No CSS columns here: Safari cuts the corner of a tilted card and shows it at the top of the next column */
+const wide=matchMedia('(min-width:700px)');
+function cols(){const G=$('jarGr'),N=[...G.querySelectorAll('.jar-n')].sort((a,b)=>a.dataset.o-b.dataset.o),C=Array.from({length:wide.matches?3:2},()=>{const c=document.createElement('div');c.className='jar-co';return c});
+ N.forEach((b,i)=>b.dataset.o=i);C[0].append(...N);G.replaceChildren(...C);
+ const H=N.map(b=>b.offsetHeight+16),T=C.map(()=>0);N.forEach((b,i)=>{const k=T.indexOf(Math.min(...T));T[k]+=H[i];C[k].append(b)})}
+wide.addEventListener&&wide.addEventListener('change',()=>{if(!$('jarAll').hidden)cols()});
+function allOn(){stopRec(true);const A=$('jarAll');A.hidden=false;/*JCO: open first, the cards are measured*/all();A.scrollTop=0;history.pushState({hx:'jar',all:1},'',location.href);$('jarAlX').focus({preventScroll:true})}
 function allOff(fromPop){const A=$('jarAll');if(A.hidden)return;A.hidden=true;hideCard();if(!fromPop&&history.state&&history.state.all)history.back()}
 $('jarAllB').onclick=allOn;$('jarAlX').onclick=()=>allOff();
 
@@ -11597,7 +11604,7 @@ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#
 /* what she says she knows, and the birthday question (only asked if you open it) */
 const LIKE={animals:'animals',sea:'the sea',nature:'nature',people:'kind people',ideas:'clever ideas',laughs:'a good laugh',music:'music'};
 function knows(){const f=favs().slice(0,2).map(k=>LIKE[k]);return f.length?`You like ${f.join(' and ')}. ${YP.length&&look===null?'It shows on me':'I remember'}.`:''}
-/*TDY*/function setView(){S.innerHTML=`<h2>About me</h2><div class="gr-sm tdy-set">${/*LAN*/window.happyLang?`<button type="button" class="lan-r" data-d="lang" data-s="${happyLang.name}">Language<span class="lan-m" aria-hidden="true">A\u0905</span></button>`:''}${/*ACC*/window.happyAcc?happyAcc.rows():''}<button type="button" data-d="look" data-s="Pick one, or let me change with you">Ember\u2019s look</button><button type="button" data-d="bday" data-s="So I can wear my hat">Your birthday</button><button type="button" id="embRest" data-s="I stay in my corner, very still">Make Ember small</button><button type="button" data-d="fresh" data-s="I learn what you like again">Start fresh</button>${/*LDY*/window.happyPrivacy?`<button type="button" onclick="location.href=happyPrivacy()" data-s="What Happy keeps, and how to write to us">Privacy and contact</button>`:''}</div><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Back</button>`;bindCommon();S.scrollTop=0;{const m=S.querySelector('[data-d="me"]');if(m)m.onclick=()=>{E.hop=5;happyAcc.on?happyAcc.me(S):happyAcc.open(0,S)};const w=S.querySelector('[data-d="who"]');if(w)w.onclick=()=>{E.hop=5;happyAcc.who(S)}}S.querySelector('[data-d="bday"]').onclick=()=>{E.hop=5;bdayView()};S.querySelector('[data-d="fresh"]').onclick=()=>{E.hop=5;freshView()};S.querySelector('[data-d="look"]').onclick=()=>{E.hop=5;lookView()};/*LAN*/const lg=S.querySelector('[data-d="lang"]');if(lg)lg.onclick=()=>{E.hop=5;langView()}}
+/*TDY*/function setView(){/*ABK*/upFrom=null;S.classList.remove('acc-big');S.innerHTML=`<h2>About me</h2><div class="gr-sm tdy-set">${/*LAN*/window.happyLang?`<button type="button" class="lan-r" data-d="lang" data-s="${happyLang.name}">Language<span class="lan-m" aria-hidden="true">A\u0905</span></button>`:''}${/*ACC*/window.happyAcc?happyAcc.rows():''}<button type="button" data-d="look" data-s="Pick one, or let me change with you">Ember\u2019s look</button><button type="button" data-d="bday" data-s="So I can wear my hat">Your birthday</button><button type="button" id="embRest" data-s="I stay in my corner, very still">Make Ember small</button><button type="button" data-d="fresh" data-s="I learn what you like again">Start fresh</button>${/*LDY*/window.happyPrivacy?`<button type="button" onclick="location.href=happyPrivacy()" data-s="What Happy keeps, and how to write to us">Privacy and contact</button>`:''}</div><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Back</button>`;bindCommon();S.scrollTop=0;{const m=S.querySelector('[data-d="me"]');if(m)m.onclick=()=>{E.hop=5;happyAcc.on?happyAcc.me(S):happyAcc.open(0,S)};const w=S.querySelector('[data-d="who"]');if(w)w.onclick=()=>{E.hop=5;happyAcc.who(S)}}/*ABK*/const sub=(d,f)=>{const b=S.querySelector(`[data-d="${d}"]`);if(b)b.onclick=()=>{E.hop=5;upFrom=setView;f()}};sub('bday',bdayView);sub('fresh',freshView);sub('look',lookView);/*LAN*/sub('lang',langView)}
 function langView(){S.classList.add('acc-big');happyLang.view(S);bindCommon();S.scrollTop=0}
 function bdayView(){const b=LS.get(BK,null)||[0,0],M=['January','February','March','April','May','June','July','August','September','October','November','December'];
  S.innerHTML=`<h2>When is your<br>birthday?</h2><p class="gr-sub">Only so I can wear my hat.${/*ACC*/window.happyAcc&&happyAcc.on?'':' It stays on this device.'}</p><div class="emb-bd"><select aria-label="Day" id="embBd"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option${b[1]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Month" id="embBm"><option value="">Month</option>${M.map((m,i)=>`<option value="${i+1}"${b[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><button type="button" class="emb-bs" id="embBo">Remember it</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">${b[0]?'Back':'Not now'}</button>`;bindCommon();
@@ -11970,7 +11977,7 @@ function stayTick(){clearTimeout(stayT);if(!sheetOn)return;const idle=performanc
  if(stayOn&&performance.now()-lineT>17000){lineT=performance.now();lineI=(lineI+1)%KIND.length;const t=KIND[lineI];setLine(t);if(/spark/.test(t)){E.flare=.9;burst(8)}else if(Math.random()<.4)express('happy',1.2)}
  stayT=setTimeout(stayTick,1000)}
 function touched(){lastTouch=performance.now();if(stayOn){stayOn=false;S.classList.remove('emb-stay')}}
-function bindCommon(){S.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{E.hop=4;askView()});
+/*ABK*/let upFrom=null;function bindCommon(){S.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{E.hop=4;(upFrom||askView)()});
  const r=S.querySelector('#embRest');if(r)r.onclick=()=>{resting=true;LS.set('happy.ember.rest',true);closeSheet();toast('Still here, just small.')}}
 /* EMH (21 Dec): Ember's sheet = "Where shall we go?" (game, story, feed, or just sit) + your happy things (Kept, Smile jar, a note from you). */
 const emhEsc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -11979,7 +11986,7 @@ function emhJar(){return (LS.get('happy.jar',[])||[]).filter(x=>!x.happy&&!(x.tu
 function emhNew(){const s=LS.get('happy.emh.seen',0);return emhKept().filter(x=>(x.at||0)>s).length+emhJar().filter(x=>(x.at||0)>s).length}
 function emhDot(){let d=HIT.querySelector('.emh-dot');if(!d){d=document.createElement('span');d.className='emh-dot';HIT.appendChild(d)}HIT.classList.toggle('emh-has',!sheetOn&&emhNew()>0)}
 function goFeed(){/*MOT*/via(()=>{if(window.happyHome&&happyHome.isOpen)happyHome.close();const go=()=>{const H=window.happyFeed;if(H&&H.hidden){const t=document.getElementById('t-news');if(t)t.click()}if(H&&H.feed)H.feed.scrollTop=0};window.happyMove&&happyMove.page?happyMove.page('news',go):go()},350)}
-function askView(){/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),J=emhJar();
+function askView(){/*ABK*/upFrom=null;/*ACC*/S.classList.remove('acc-big');const nt=night(),seen=LS.get('happy.emh.seen',0),K=emhKept(),J=emhJar();
  const kn=K.filter(x=>(x.at||0)>seen).length,jn=J.filter(x=>(x.at||0)>seen).length;
  const IMG=['img/home/park.jpg','img/home/poppy.jpg','img/home/sunset.jpg'];
  const ki=K.slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(x=>x.img).filter(Boolean).slice(0,3);
@@ -12038,7 +12045,7 @@ function emhLanded(){setTimeout(emhDot,60);if(LS.get('happy.emh.hint',0)||sheetO
   requestAnimationFrame(()=>t.classList.add('on'));const kill=()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400);removeEventListener('pointerdown',kill)};setTimeout(kill,5200);setTimeout(()=>addEventListener('pointerdown',kill),400)},900)}
 function openSheet(view){
  if(BG)bringEnd();
- S.classList.add('emh');/*ACC*/if(typeof view==='function')view(S);else askView();
+ /*ABK*/upFrom=null;S.classList.add('emh');/*ACC*/if(typeof view==='function')view(S);else askView();
  if(!S.classList.contains('emb-on'))S.scrollTop=0;/*LHB*/S.classList.add('emb-on');SC.classList.add('emb-on');sheetOn=true;D.classList.add('emb-up');E.tlx=0;E.tly=.4;glanceEnd=E.t+1.5;
  if(E.expr==='sleep'||E.expr==='sleepy')E.expr='open';
  if(!history.state||history.state.hx!=='emb')history.pushState({hx:'emb'},'',location.href);
