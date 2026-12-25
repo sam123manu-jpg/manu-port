@@ -11,6 +11,8 @@ mkdir -p /mnt/project-files/happy-web /tmp/s /tmp/w/friends /tmp/comeback /tmp/g
 s0=$(date +%s)
 setup(){ set -e
   if [ $g != quick ]; then mkdir -p /opt/node-tools /opt/node22/lib; cd /opt/node-tools; npm i --silent --no-audit --no-fund playwright@1.63.0; rm -rf /opt/node22/lib/node_modules; ln -sfn /opt/node-tools/node_modules /opt/node22/lib/node_modules; npx playwright install --with-deps chromium; apt-get install -y -q fonts-noto-color-emoji fonts-liberation; fi
+  # letters keep their exact width, as on a phone. GitHub's computer rounds each letter up to a whole pixel otherwise, and words get up to 10% too wide (25 Dec)
+  mkdir -p /etc/fonts; echo '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><match target="pattern"><edit name="hinting" mode="assign" binding="strong"><bool>false</bool></edit><edit name="hintstyle" mode="assign" binding="strong"><const>hintnone</const></edit></match><match target="font"><edit name="hinting" mode="assign"><bool>false</bool></edit><edit name="hintstyle" mode="assign"><const>hintnone</const></edit></match></fontconfig>' >/etc/fonts/local.conf
   # what the language tool asks from npm at its first start (languages/make.py)
   if [ $g = quick ]; then mkdir -p /tmp/happy-lang; cd /tmp/happy-lang; npm init -y >/dev/null; npm i --silent --no-audit --no-fund --ignore-scripts acorn@8 acorn-walk@8 parse5@7; fi
   case $g in safari) apt-get install -y -q libwebkit2gtk-4.1-0 gir1.2-webkit2-4.1 xvfb python3-gi;; esac
@@ -29,6 +31,7 @@ case $g in saved-things|more) export HTTPS_PROXY=http://127.0.0.1:9;; esac
 case $g in saved-things|over-days|more) bash /home/user/qa/pg/pg-up.sh && bash $G/kitfix.sh || { echo "::error title=$g::the test database does not start"; exit 1; };; esac
 bad=0; for i in $(seq $n); do rm -rf /tmp/gate/done; python3 -I $G/gate.py /tmp/n/happy --clone $R --only "$only" --less "$less" --hosts "$hosts" >/tmp/out.txt 2>&1; r=$?; [ $n = 1 ] && cat /tmp/out.txt || { echo "== round $i"; grep -vE "^PASS .* s\)$" /tmp/out.txt; }; grep -E "^(PASS|FAIL|LOOK) " /tmp/out.txt | grep -E " s\)" >>/tmp/all.txt; [ $n = 1 ] && exit $r; [ $r = 0 ] || bad=1; grep -qE "^(FAIL|LOOK) " /tmp/out.txt && { bad=1; cat /tmp/out.txt | grep -E "BAD|NO |Error|FAIL" | head -8 >>/tmp/bad.txt; }; done; exit $bad'
 r=$?
+[ -s /tmp/out.txt ] || exit 1 # the checks did not even start, the reason is said above
 if [ $n = 1 ]; then
   grep -h '^LOOK ' /tmp/out.txt | grep -E ' s\)' | cut -c1-240 | while read l; do echo "::warning title=$g, does not stop the update::$l"; done
   [ $r = 0 ] && echo "::notice title=$g::$(grep -c ^PASS /tmp/all.txt) checks pass, $(( $(date +%s)-s0 )) s" || echo "::error title=$g::$( { grep -hE '^FAIL.* s\)|BAD  |NO  |STOP |FAILED ' /tmp/out.txt | head -5; grep -hE '^ +(WHY IT MATTERS|WHOSE FAULT|THE TEST STOPPED)' /tmp/out.txt | head -6; grep -qE '^FAIL ' /tmp/out.txt || { echo "the checks broke off, this is not about the app:"; tail -4 /tmp/out.txt; }; } | sed 's/^ *//' | cut -c1-330 | paste -sd'~' | sed 's/~/%0A/g')"
