@@ -29,6 +29,7 @@ Between 21:00 and 22:24 the robot ran the full check 10 times for 4 updates. So:
 ## What it can not see
 A real iPhone (touch, Face ID, bars, memory), real emails, the real Supabase, YouTube, if a picture looks good, if words are right for a native reader. So look at pictures of what you changed, on a phone and a laptop.
 ## Learned while building it
+- over-time N1 stopped a good update twice (25 Dec 23:10, the drawing games): on a slow computer Manu's own postcard came on Home before the friend's note and lay on it. The live version does the same when the test waits 6 seconds longer. Repaired in mk() of over.js: its people have answered the postcard.
 - innerWidth grows with a page that is too wide on a phone. A check that compares with it is blind: compare with the width of the phone.
 - The test kit had no storage list and stood two database changes behind live: sign-in never finished syncing, and no test said so.
 - comeback.js, hover.js, friends/test.js and over.js (through checks/over.sh, three browsers at a time) fail when many tests run beside them: they have their own turn at the end. Eight browsers at once on 4 cores made a letter come 1 second late and the check failed for nothing (25 Dec).
