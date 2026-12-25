@@ -97,17 +97,17 @@ window.happyHat=(g,r,t,a,lean,still)=>{const f=happyHat,i=f.i||(f.i=Object.assig
 
 <div class="ui" id="tl"><button id="back" aria-label="Retour à Happember"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Retour</span></button></div>
 <div class="ui" id="tr">
- <button id="mic" aria-pressed="false" aria-label="Souffle dans le micro pour faire avancer Ember" title="Souffle dans le micro"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></button>
+ <button id="mic" aria-pressed="false" aria-label="Soufflez dans le micro pour faire avancer Ember" title="Soufflez dans le micro"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/></svg></button>
  <button id="snd" aria-pressed="true" aria-label="Son activé"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path id="sndWave" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button>
 </div>
 
-<nav class="track" id="track" aria-label="Progression"><span>Respirer</span><i><b></b></i><span>Relâche</span><i><b></b></i><span>Dissiper</span><i><b></b></i><span>Lever du soleil</span></nav>
+<nav class="track" id="track" aria-label="Progression"><span>Respirer</span><i><b></b></i><span>Relâchez</span><i><b></b></i><span>Dissiper</span><i><b></b></i><span>Lever du soleil</span></nav>
 <div class="title" id="title"><h1>Premières lueurs</h1><p>Quelques minutes tranquilles avec Ember.</p><p class="today" id="today"></p></div>
 <div id="veil"></div><button type="button" id="five">Juste respirer pendant 5 minutes</button><div id="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="line" id="line" aria-live="polite"></div>
 <div class="hint" id="hint"></div>
 <div class="words" id="words"></div>
-<div class="own" id="own"><input id="ownIn" maxlength="24" placeholder="Dis-⁠le en un mot ou deux" autocomplete="off" enterkeyhint="done"><div class="own-b"><button type="button" id="ownBack">Choisis un mot</button><button type="button" id="ownGo" disabled>Terminé</button></div><small>Ça reste sur cet appareil.</small><button type="button" id="ownAsk">Tu veux parler à quelqu’un ?</button><!--SFW--></div>
+<div class="own" id="own"><input id="ownIn" maxlength="24" placeholder="Dites-⁠le en un mot ou deux" autocomplete="off" enterkeyhint="done"><div class="own-b"><button type="button" id="ownBack">Choisissez un mot</button><button type="button" id="ownGo" disabled>Terminé</button></div><small>Ça reste sur cet appareil.</small><button type="button" id="ownAsk">Vous voulez parler à quelqu’un ?</button><!--SFW--></div>
 <button id="skip">Passer</button><button id="again2">Rejouer</button>
 <div class="end" id="end"><button id="stay">Rester un peu</button><button id="five2">Respirer 5 minutes</button><button id="home">Retour</button><button id="again">Rejouer</button></div>
 
@@ -343,13 +343,13 @@ async function micToggle(){
   hint('Pas un bruit pendant une seconde…');
  }catch(e){if(S.mic||micAsk&&micAsk!==my)return;micAsk=0;hint('Pas de micro. Appuyer et relâcher marche aussi.');setTimeout(()=>hint(''),3500)}
 }
-/*BUG4*/document.addEventListener('visibilitychange',()=>{if(document.hidden){micAsk=0;if(S.mic){micToggle();MIC.was=1}}else if(MIC.was){MIC.was=0;hint('J’ai coupé le micro pendant ton absence. Touche-⁠le pour l’utiliser à nouveau.');setTimeout(()=>{if(!S.mic&&!micAsk)hint('')},5000)}});
+/*BUG4*/document.addEventListener('visibilitychange',()=>{if(document.hidden){micAsk=0;if(S.mic){micToggle();MIC.was=1}}else if(MIC.was){MIC.was=0;hint('J’ai coupé le micro pendant votre absence. Touchez-⁠le pour l’utiliser à nouveau.');setTimeout(()=>{if(!S.mic&&!micAsk)hint('')},5000)}});
 function micUpdate(dt){
  if(!S.mic||!MIC.an)return;
  MIC.an.getByteFrequencyData(MIC.buf);
  const hz=AU.ac.sampleRate/MIC.an.fftSize;let e=0,n=0;
  for(let i=1;i*hz<900;i++){e+=MIC.buf[i];n++}e/=n||1;
- if(MIC.cal>0){MIC.cal-=dt;MIC.floor+=e;MIC.calN++;if(MIC.cal<=0){MIC.floor=MIC.floor/MIC.calN;hint('Maintenant, souffle vers le micro.');setTimeout(()=>{if(S.mic)hint('')},3000)}return}
+ if(MIC.cal>0){MIC.cal-=dt;MIC.floor+=e;MIC.calN++;if(MIC.cal<=0){MIC.floor=MIC.floor/MIC.calN;hint('Maintenant, soufflez vers le micro.');setTimeout(()=>{if(S.mic)hint('')},3000)}return}
  const on=e>Math.max(MIC.floor*1.9,MIC.floor+28);
  if(on){MIC.above+=dt;MIC.below=0}else{MIC.below+=dt;if(MIC.below>.25)MIC.above=0}
  if(!MIC.ex&&MIC.above>.4){MIC.ex=true;MIC.exT=0;onExhaleStart()}
@@ -375,7 +375,7 @@ function stayGuide(sx,cy,rr){ // fills for 4 s (in), empties for 4 s (out), rest
  const a=S.ga||0;if(a<=0)return;const c=S.br<0?9:S.br%9.5,q=c<4?c/4:c<8?1-(c-4)/4:0,lw=Math.max(3,.0058*V),A0=-Math.PI/2;g.save();g.globalCompositeOperation='source-over';g.lineCap='round';
  g.globalAlpha=a;g.lineWidth=lw;g.strokeStyle='rgba(66,34,24,.24)';g.beginPath();g.arc(sx,cy,rr,0,7);g.stroke();
  if(q>.004){const e=A0+q*Math.PI*2;g.lineWidth=lw*1.9;g.strokeStyle='rgba(120,56,24,.28)';g.beginPath();g.arc(sx,cy,rr,A0,e);g.stroke();g.lineWidth=lw;g.strokeStyle='#FFF6E2';g.beginPath();g.arc(sx,cy,rr,A0,e);g.stroke();g.fillStyle='#FFF6E2';g.beginPath();g.arc(sx+Math.cos(e)*rr,cy+Math.sin(e)*rr,lw*1.25,0,7);g.fill()}
- const lab=c<4?'Inspire':c<8?'Expire':'';if(lab){const k=c%4,L=stayLabel(lab);g.globalAlpha=a*clamp(Math.min(k/.35,(4-k)/.25),0,1);const m=L.width*.42;g.drawImage(L,clamp(sx,m,fx.width-m)-L.width/2,cy-rr-.03*V-L.height/2)}
+ const lab=c<4?'Inspirez':c<8?'Expirez':'';if(lab){const k=c%4,L=stayLabel(lab);g.globalAlpha=a*clamp(Math.min(k/.35,(4-k)/.25),0,1);const m=L.width*.42;g.drawImage(L,clamp(sx,m,fx.width-m)-L.width/2,cy-rr-.03*V-L.height/2)}
  g.restore()}
 let hintT=0;function hint(s){const h=$('hint');if(!s){h.classList.remove('on');return}h.textContent=s;h.classList.add('on')}
 
@@ -388,7 +388,7 @@ function start(){
  if(QS.get('breathe')){fiveOpen();return}
  if(WORRY){worryOpen();return}
  after(.6,()=>say('Voici Ember.',2600));
- after(4.6,()=>say('Ember a le cœur lourd aujourd’hui. Toi aussi, peut-être.',3800));
+ after(4.6,()=>say('Ember a le cœur lourd aujourd’hui. Vous aussi, peut-être.',3800));
  after(10.4,toBeat1);
 }
 function toBeat1(){if(S.beat!==0)return;{S.beat=1;sol.mode='idle';hint('');$('skip').classList.add('on')}}
@@ -470,8 +470,8 @@ function pickHeavy(h){clearLines();
  if(LG.round>0)sleepLilies([-.34+LG.round*.05,.05+LG.round*.06,.31-LG.round*.04]);
  for(let i=0;i<n;i++)after(.3+i*.38,addStone);
  after(.5+n*.38,()=>{S.sub='throw';
-  say(n>=9?'Ça fait beaucoup à porter.':'C’est lourd. Tu as bien fait de le dire.',3400);
-  after(2.2,()=>{if(S.sub==='throw'&&LG.thrown===LG.total-LG.stones.length)hint(S.mic?'Lance chaque pierre, ou souffle dans le micro':'Prends une pierre. Lance-⁠la dans le lac.')});
+  say(n>=9?'Ça fait beaucoup à porter.':'C’est lourd. Vous avez bien fait de le dire.',3400);
+  after(2.2,()=>{if(S.sub==='throw'&&LG.thrown===LG.total-LG.stones.length)hint(S.mic?'Lancez chaque pierre, ou soufflez dans le micro':'Prenez une pierre. Lancez-⁠la dans le lac.')});
  });
 }
 function addStone(){
@@ -521,7 +521,7 @@ function release(){
  blooms.filter(b=>!b.on).sort((a,b)=>Math.abs(a.wx-ISL)-Math.abs(b.wx-ISL)).forEach((b,i)=>after(.7+i*.28,()=>{b.on=true;addRipple(b.wx,b.y,.6);bell(note(5+i,5),.05,3,clamp((b.wx-ISL)*3,-.8,.8))}));
  after(1.2,()=>say(L1.r1,2600));after(2.2,()=>visit(0));rareStart('meteors');
  after(4.4,()=>say(L1.r2,3600));
- after(9,()=>{if(LG.round>=2){others();return}say('Autre chose qui te pèse ?',1e6);after(2.2,()=>choose(['oui, autre chose','non, ça va mieux'],a=>{if(!/^(no|não|nein|नहीं|لا)/.test(a)){LG.round++;S.sub='ask';say('Quoi d’autre ?',1e6);after(1.4,()=>feelings())}else others()},'row'))});
+ after(9,()=>{if(LG.round>=2){others();return}say('Autre chose qui vous pèse ?',1e6);after(2.2,()=>choose(['oui, autre chose','non, ça va mieux'],a=>{if(!/^(no|não|nein|नहीं|لا)/.test(a)){LG.round++;S.sub='ask';say('Quoi d’autre ?',1e6);after(1.4,()=>feelings())}else others()},'row'))});
 }
 function others(){
  S.sub='done';
@@ -596,7 +596,7 @@ function beat4(){
 function showEnd(){$('end').classList.add('on')}
 function stay(){
  if(R3.ok){sol.tx=sol.wx;sol.ty=sol.y}
- $('end').classList.remove('on');S.beat=5;sol.mode='free';hint('Fais glisser Ember où tu veux');after(3.5,()=>hint(''));$('again2').classList.add('on');
+ $('end').classList.remove('on');S.beat=5;sol.mode='free';hint('Faites glisser Ember où vous voulez');after(3.5,()=>hint(''));$('again2').classList.add('on');
 }
 function closeGame(){
  try{if(AU.music)AU.music.pause();if(AU.ac)AU.ac.close()}catch(e){}
@@ -615,7 +615,7 @@ function skip(){
 /* ---------------- FIVE: just breathe with Ember for 5 minutes, on the sunrise lake ----------------
    32 breaths of 9.5 s (4 in, 4 out, a short rest). A bell for each turn, so the eyes can stay closed. One light per minute, no numbers. */
 const FIVE={on:false,done:false,lamps:false,t:0,m:0,p:-1,len:300},/*LDY: a link can come from anybody, so it only brings words from this list. Opened from inside Happy, it is the word you typed yourself. Source: happy-web/extras/launch-day/splice.py */LINKW=/^(?:mondays|exams|homework|deadlines|meetings|emails|traffic|laundry|alarm clocks|to-do lists|small talk|bad news|overthinking|doomscrolling|christmas stress|2026|worry|stress|anger|sadness|loneliness|fear|pressure|tiredness|guilt|regret|self-doubt|comparison|heartbreak|scrolling|सोमवार|एग्ज़ाम|होमवर्क|डेडलाइन|मीटिंग|ईमेल|ट्रैफ़िक|कपड़े धोना|अलार्म|टू-डू लिस्ट|बुरी ख़बरें|ज़्यादा सोचना|चिंता|तनाव|ग़ुस्सा|उदासी|अकेलापन|डर|दबाव|थकान|lunes|exámenes|deberes|plazos|reuniones|correos|tráfico|colada|despertadores|listas de tareas|malas noticias|darle vueltas|preocupación|estrés|enojo|tristeza|soledad|miedo|presión|cansancio|culpa|segundas-feiras|exames|provas|trabalhos de casa|lição de casa|prazos|reuniões|e-mails|trânsito|roupa para lavar|roupa suja|despertadores|listas de tarefas|más notícias|notícias ruins|pensar de mais|pensar demais|preocupação|estresse|raiva|solidão|medo|pressão|cansaço|montage|prüfungen|hausaufgaben|stau|wäsche|wecker|to-do-listen|smalltalk|schlechte nachrichten|grübeln|sorge|wut|traurigkeit|einsamkeit|angst|druck|müdigkeit|liebeskummer|lundis|examens|devoirs|réunions|embouteillages|lessive|réveils|bavardages|mauvaises nouvelles|pensées en boucle|inquiétude|colère|tristesse|solitude|peur|pression|fatigue|الامتحانات|الواجبات|الاجتماعات|الإيميلات|الزحمة|الغسيل|المنبه|الأخبار السيئة|أخبار سيئة|تفكير زائد|قلق|توتر|غضب|حزن|وحدة|خوف|ضغط|تعب)$/iu,INSIDE=(()=>{try{return parent!==window&&!!parent.firstLight}catch(e){return false}})(),WORRY=(QS0=>{const w=(QS0.get('worry')||'').trim().slice(0,24)/*BUG3*/;return INSIDE||LINKW.test(w.normalize('NFC'))?w:''})(new URLSearchParams(location.search));
-const FLINE=['','C’était une minute.','Si ton esprit s’échappe, reviens à la cloche.','Laisse tomber tes épaules.','Tout doux, tout lent. Rien d’autre à faire.'];
+const FLINE=['','C’était une minute.','Si votre esprit s’échappe, revenez à la cloche.','Laissez tomber vos épaules.','Tout doux, tout lent. Rien d’autre à faire.'];
 let wakeL=null;function keepAwake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{FIVE.on?wakeL=l:l.release()}).catch(()=>{});else if(wakeL){wakeL.release().catch(()=>{});wakeL=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FIVE.on)keepAwake(true)});
 function lakeAtSunrise(){ // the same place the game ends in, ready at once
@@ -629,7 +629,7 @@ function fiveOpen(){$('veil').classList.add('on');after(1.5,()=>{lakeAtSunrise()
 function fiveBegin(){
  Object.assign(FIVE,{on:true,done:false,lamps:true,t:0,m:0,p:-1});S.brS=1;S.br=-9.6;hint('');$('again2').classList.remove('on');$('end').classList.remove('on');$('skip').classList.remove('on');
  [...$('lamps').children].forEach(l=>l.classList.remove('on'));$('lamps').classList.add('on');keepAwake(true);
- TQ.length=0;after(1,()=>$('veil').classList.remove('on'));after(1.4,()=>say('Cinq minutes tranquilles.',2200));after(5,()=>say('Ferme les yeux si tu veux. La cloche garde le rythme.',4200));
+ TQ.length=0;after(1,()=>$('veil').classList.remove('on'));after(1.4,()=>say('Cinq minutes tranquilles.',2200));after(5,()=>say('Fermez les yeux si vous voulez. La cloche garde le rythme.',4200));
 }
 function lampOn(i){const l=$('lamps').children[i];if(l)l.classList.add('on');bell(note(7+i,5),.045,4.5,(i-2)*.2)}
 function fiveTick(dt){
@@ -641,7 +641,7 @@ function fiveTick(dt){
  const m=Math.min(4,Math.floor(FIVE.t/60));if(m>FIVE.m&&p===2){FIVE.m=m;lampOn(m-1);say(FLINE[m],4600)}
 }
 function fiveEnd(){
- FIVE.on=false;FIVE.done=true;keepAwake(false);lampOn(4);shimmer();breatheOut();say('Ces cinq minutes étaient pour toi.',5200);
+ FIVE.on=false;FIVE.done=true;keepAwake(false);lampOn(4);shimmer();breatheOut();say('Ces cinq minutes étaient pour vous.',5200);
  $('five2').hidden=true;$('again').textContent='Jouer à Premières lueurs';after(7.4,()=>{$('lamps').classList.remove('on');showEnd()});
 }
 /* a worry carried in from "Make it simple": straight to the stones, with that word on them */
@@ -763,14 +763,14 @@ function update(dt){
   if(S.beat===5&&A<1){S.idle=P.down?0:(S.idle||0)+dt;if(S.idle>4){S.wt=(S.wt||0)+dt*.11;sol.tx=lerp(sol.tx,S.cam+.1*Math.cos(S.wt*.5),1-Math.exp(-dt*.4));sol.ty=lerp(sol.ty,(R3.ok?.40:.64)+.03*Math.sin(S.wt*.7),1-Math.exp(-dt*.4))}}
   const lim=.5-.05/A,cc=S.beat===3?C3:S.cam;sol.tx=clamp(sol.tx,cc-lim,cc+lim); // clamp to where the camera is going, so Ember isn't left at the edge
   sol.wx=lerp(sol.wx,sol.tx,1-Math.exp(-dt*4.5));sol.y=lerp(sol.y,sol.ty,1-Math.exp(-dt*4.5))+Math.sin(t*2)*.0006;
-  if(S.beat===5){if(P.down)S.brH=1;else if(S.brH){S.brH=0;if(S.br>=0)S.br=-1.6}const b0=S.br===undefined?-4.6:S.br;S.br=b0+dt;if(b0<0&&S.br>=0&&!S.brS){S.brS=1;hint('Respire avec Ember, si tu veux');after(9,()=>hint(''))}const c=S.br<0?9:S.br%9.5;sol.swell=lerp(sol.swell,c<8?.5-.5*Math.cos(c*Math.PI/4):0,1-Math.exp(-dt*(S.br<0?2.5:8)))}
+  if(S.beat===5){if(P.down)S.brH=1;else if(S.brH){S.brH=0;if(S.br>=0)S.br=-1.6}const b0=S.br===undefined?-4.6:S.br;S.br=b0+dt;if(b0<0&&S.br>=0&&!S.brS){S.brS=1;hint('Respirez avec Ember, si vous voulez');after(9,()=>hint(''))}const c=S.br<0?9:S.br%9.5;sol.swell=lerp(sol.swell,c<8?.5-.5*Math.cos(c*Math.PI/4):0,1-Math.exp(-dt*(S.br<0?2.5:8)))}
   else sol.swell=lerp(sol.swell,0,dt);
   if(FIVE.on)fiveTick(dt);
   moteT-=dt;const nM=S.beat===3?Math.max(4,Math.round(6*DEN())):Math.round(3*DEN()+.4);if(moteT<=0&&motes.length<nM){spawnMote(S.beat!==3);moteT=1.4+Math.random()*1.4}
   if(S.beat===3&&S.b3t<.1&&motes.length<4)for(let i=0;i<4;i++)spawnMote(false);
   // ducks: wake when Ember comes close, then follow in a line
   ducks.forEach((d,i)=>{d.ph+=dt*2.2;
-   if(!d.fol&&(S.beat===3?S.b3t>5.5&&MIST.clear>.05:Math.hypot((sol.wx-d.wx)*A,(sol.y-d.y))<.2)){ducks.forEach(q=>q.fol=true);if(!S.peep){S.peep=1;peep();setTimeout(peep,380);setTimeout(peep,900);if(S.beat===3)after(1,()=>say('Ces petites lumières viennent avec toi.',3000))}}
+   if(!d.fol&&(S.beat===3?S.b3t>5.5&&MIST.clear>.05:Math.hypot((sol.wx-d.wx)*A,(sol.y-d.y))<.2)){ducks.forEach(q=>q.fol=true);if(!S.peep){S.peep=1;peep();setTimeout(peep,380);setTimeout(peep,900);if(S.beat===3)after(1,()=>say('Ces petites lumières viennent avec vous.',3000))}}
   });
   // wildlife
   fish.forEach(f=>{if(!f.done&&Math.abs(sol.wx-f.wx)<.07){f.done=true;leap(f.wx+.03)}});
@@ -789,7 +789,7 @@ function update(dt){
    if(q>.45&&!S.v2){S.v2=1;visit(2)}
    if(q>.6&&MIST.said<2){MIST.said=2;say(L1.c2,3600)}
    if((q>=1||S.b3t>100)&&MIST.said<3){MIST.said=3;hint('');after(1.4,beat4)}
-   if(S.b3t>4.8&&S.b3t<5.8&&q<.05)hint('Fais glisser Ember pour dissiper la brume');
+   if(S.b3t>4.8&&S.b3t<5.8&&q<.05)hint('Faites glisser Ember pour dissiper la brume');
    if(q>.08)hint('');
   }
  }
@@ -1047,9 +1047,9 @@ function render(){
  if(S.beat===5)stayGuide(sx,sy,sr*2.2);
  if(S.beat===1){
   let p=null,lab='',full=false;
-  if(sol.mode==='in'){p=Math.min(1,sol.inT/4);full=sol.inT>=4;lab=full?'Relâche':'Inspire'}
-  else if(sol.mode==='hop'){p=1-sol.h;lab='Expire'}
-  else if(sol.ready){lab=S.mic?'Inspire… puis souffle vers le micro':'Garde le doigt pour inspirer'}
+  if(sol.mode==='in'){p=Math.min(1,sol.inT/4);full=sol.inT>=4;lab=full?'Relâchez':'Inspirez'}
+  else if(sol.mode==='hop'){p=1-sol.h;lab='Expirez'}
+  else if(sol.ready){lab=S.mic?'Inspirez… puis soufflez vers le micro':'Gardez le doigt pour inspirer'}
   const rr=sr*3.1;
   if(p!==null){
    g.lineCap='round';g.lineWidth=Math.max(2,.0042*V);
@@ -1094,15 +1094,15 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 // kind lines (self-compassion + reassurance), a different mix every visit
 const LINES={
  b1:['Voilà. Tout doucement.','Bien. Exactement comme ça.','Lentement, c’est parfait.'],
- b2:['Tout ça peut attendre une minute.','Tu n’as pas encore besoin de réponses.','Là, maintenant, tout va bien pour toi.'],
+ b2:['Tout ça peut attendre une minute.','Vous n’avez pas encore besoin de réponses.','Là, maintenant, tout va bien pour vous.'],
  b3:['Juste ce souffle.','Seulement ce moment.','Un souffle à la fois.'],
  r1:['Plus léger.','Voilà. Plus léger.','Disparu.'],
- r2:['Le lac peut garder ça.','Tu peux le laisser ici.','Tout n’est pas à toi de réparer.'],
- ot:['D’autres le ressentent aussi. On est nombreux.','Quelqu’un d’autre ressent ça en ce moment aussi.','Ça n’arrive pas qu’à toi. Loin de là.'],
- c1:['Tout va bien.','Ça va passer.','Tu t’en sors bien.'],
+ r2:['Le lac peut garder ça.','Vous pouvez le laisser ici.','Tout n’est pas à vous de réparer.'],
+ ot:['D’autres le ressentent aussi. On est nombreux.','Quelqu’un d’autre ressent ça en ce moment aussi.','Ça n’arrive pas qu’à vous. Loin de là.'],
+ c1:['Tout va bien.','Ça va passer.','Vous vous en sortez bien.'],
  c2:['Le matin finit toujours par arriver.','Ça s’éclaircit, petit à petit.','Une chose à la fois.'],
- s1:['Vas-⁠y doucement avec toi.','Traite-⁠toi aujourd’hui comme quelqu’un que tu aimes.','Tu as pris quelques minutes pour toi.'],
- s2:['Le soleil revient toujours.','Les jours lourds ont une fin aussi.','Regarde, le soleil est levé.']};
+ s1:['Allez-⁠y doucement avec vous.','Traitez-⁠vous aujourd’hui comme quelqu’un que vous aimez.','Vous avez pris quelques minutes pour vous.'],
+ s2:['Le soleil revient toujours.','Les jours lourds ont une fin aussi.','Regardez, le soleil est levé.']};
 const L1={};for(const k in LINES)L1[k]=pick(LINES[k]);
 
 /* ---- rare moments: about 1 in 8 visits, sure by the 5th visit without one ---- */
@@ -1296,8 +1296,8 @@ function paradeDraw(){
 
 /* ---- rare moment visuals ---- */
 function rareStart(k){if(RARE!==k||S['rare_'+k])return;S['rare_'+k]=1;rareSeen();
- if(k==='aurora'){aur=.001;after(2,()=>say('Lève les yeux.',2600))}
- if(k==='meteors'){for(let i=0;i<12;i++)after(.4+i*.7+Math.random()*.5,()=>MET.push({t:0,x:.15+Math.random()*.8,y:.95-Math.random()*.2,l:.6+Math.random()*.6}));after(.6,()=>say('Lève les yeux.',2600))}
+ if(k==='aurora'){aur=.001;after(2,()=>say('Levez les yeux.',2600))}
+ if(k==='meteors'){for(let i=0;i<12;i++)after(.4+i*.7+Math.random()*.5,()=>MET.push({t:0,x:.15+Math.random()*.8,y:.95-Math.random()*.2,l:.6+Math.random()*.6}));after(.6,()=>say('Levez les yeux.',2600))}
  if(k==='rainbow'){rbow=.001}
 }
 function rareUpdate(dt){
@@ -1865,7 +1865,7 @@ function overlay(){
  const p=R3.project(R3.ember),sx=p[0],sy=p[1],sr=R3.r*R3.foc/Math.max(1,p[2])*V;
  if(S.beat===5)stayGuide(sx,sy-sr*.35,Math.max(sr*2.9,.075*V));
  if(S.beat===1&&S.ga>0){g.save();g.globalAlpha=S.ga;
-  let q=null,lab='',full=false;if(sol.mode==='in'){q=Math.min(1,sol.inT/4);full=sol.inT>=4;lab=full?'Relâche':'Inspire'}else if(sol.mode==='hop'){q=1-sol.h;lab='Expire'}else if(sol.ready)lab=S.mic?'Inspire… puis souffle vers le micro':S.shy?'Continue d’appuyer pour inspirer':'Appuie et inspire';
+  let q=null,lab='',full=false;if(sol.mode==='in'){q=Math.min(1,sol.inT/4);full=sol.inT>=4;lab=full?'Relâchez':'Inspirez'}else if(sol.mode==='hop'){q=1-sol.h;lab='Expirez'}else if(sol.ready)lab=S.mic?'Inspirez… puis soufflez vers le micro':S.shy?'Continuez d’appuyer pour inspirer':'Appuyez et inspirez';
   const rr=sr*3.5,cy=sy-sr*.35;
   if(q!==null){g.lineCap='round';g.lineWidth=Math.max(2,.0042*V);g.strokeStyle=rgb([255,244,230],.16);g.beginPath();g.arc(sx,cy,rr,0,7);g.stroke();g.globalCompositeOperation='lighter';g.strokeStyle=rgb([255,212,150],full?.8+.2*Math.sin(S.t*6):.92);g.beginPath();g.arc(sx,cy,rr,-Math.PI/2,-Math.PI/2+q*Math.PI*2);g.stroke();const a=-Math.PI/2+q*Math.PI*2;glow(sx+Math.cos(a)*rr,cy+Math.sin(a)*rr,.018*V,[255,214,150],.8);g.globalCompositeOperation='source-over'}
   if(lab){const L=ringLabel(lab);g.globalAlpha=S.ga*(sol.mode==='idle'?.80+.18*Math.sin(S.t*2):.98);g.drawImage(L,sx-L.width/2,cy-rr-.022*V-L.height*.62)}
@@ -1902,7 +1902,7 @@ function frame(nw){
 }
 if(R3.init())document.body.classList.add('r3');else{bg=$('bg');initGL()}size();addEventListener('resize',size);
 sol.si=0;sol.wx=0;sol.y=WL+.012+R0;S.cam=.06;S.camT=.06;
-const HI=()=>hint(S.muted?'Touche pour commencer.':'Touche pour commencer. Avec le son.');/*BUG3*/
+const HI=()=>hint(S.muted?'Touchez pour commencer.':'Touchez pour commencer. Avec le son.');/*BUG3*/
 HI();$('today').textContent='Aujourd’hui au lac : '+((WD[DAYS[DAY].n]||DAYS[DAY].n));
 setTimeout(HI,50);
 (document.fonts&&document.fonts.load?document.fonts.load('600 20px "Schibsted Grotesk"'):Promise.resolve()).finally(()=>{});

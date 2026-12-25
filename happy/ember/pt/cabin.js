@@ -76,18 +76,18 @@ storm:['Aconteceu muita coisa nesta panela.','Da próxima: uma coisa de cada vez
 
 const CABCL={
 /* the moment it happens */
-'cook.oh.over':['Tssss! Molhei-me!','Fugiu! Viste como corria?','Fuuush! Mesmo na minha cabeça!','Trepou cá para fora. Que atrevimento.','Estou a deitar vapor. A sério.','Esta panela tem pernas!'],
+'cook.oh.over':['Tssss! Molhei-me!','Fugiu! Viu como corria?','Fuuush! Mesmo na minha cabeça!','Trepou cá para fora. Que atrevimento.','Estou a deitar vapor. A sério.','Esta panela tem pernas!'],
 'cook.oh.burnt':['Snif. Isto é fumo? Não sou eu.','Ai, ai. O fundo ficou preto.','Ups. Entusiasmei-me um bocadinho.','Agora cheira a fogueira.','Esta foi culpa minha. Sou fogo.','Há qualquer coisa colada lá em baixo.'],
 'cook.oh.onion':['Ai, ai. Cebola preta.','A cebola parece-se comigo à noite.','Snif. Já passou do dourado.','Ups. Ficou estaladiça. E depois mais.','Talvez eu tenha rugido um pouco.'],
 'cook.oh.salty':['Isso foi meio mar!','Ena. Um peixe podia viver aí.','Caiu a tampa?','Que salgado! Enrolou-se-me a ponta.','Isso é muita coragem.'],
 'cook.oh.soyy':['Ficou escuro como a noite.','Glu! Foi muito glu.','Um mar inteiro de soja.','Agora até os noodles têm sede.'],
-'cook.oh.cinny':['Cof! Tempo de canela!','Tempestade castanha! Fecha a janela!','Não vejo a panela.','Isso é a árvore inteira.','Ah... entrou-me nos olhos!'],
+'cook.oh.cinny':['Cof! Tempo de canela!','Tempestade castanha! Feche a janela!','Não vejo a panela.','Isso é a árvore inteira.','Ah... entrou-me nos olhos!'],
 'cook.oh.peppery':['Ah... ah... ATCHIM! ATCHIM!','Espirrei e quase apaguei a minha chama.','Tanta pimenta. Santinha para mim.','A minha ponta ainda está a espirrar.'],
 'cook.oh.sweet':['As abelhas vão querer isso de volta.','Devagaaar. E depois muito.','A colher ficou presa. Adoro.','Doce, doce, mais doce, uau.'],
 'cook.oh.rosy':['Há um jardim na panela?','Vejo pétalas. Só pétalas.','Parece um casamento, aí dentro.'],
 'cook.oh.minty':['Brrr! A minha chama ficou azul.','Isto é muito, muito fresco.','Agora sinto o meu próprio hálito.'],
 'cook.oh.zesty':['Foi a laranjeira inteira.','Zing, zing, zing, zing!','Agora cheira a frutaria.'],
-'cook.oh.cloud':['Já não vejo o chocolate!','Agora é tudo almofada.','Mais! Não, espera. Sim, mais.','Caiu cá dentro uma nuvem. Das grandes.'],
+'cook.oh.cloud':['Já não vejo o chocolate!','Agora é tudo almofada.','Mais! Não, espere. Sim, mais.','Caiu cá dentro uma nuvem. Das grandes.'],
 'cook.oh.creamy':['Ficou branco. Tudo.','Suuush. A sopa está escondida.','Isto é um campo de neve.','Hoje ganham as natas.'],
 'cook.oh.cheesy':['Agora é um fio enorme!','A colher não consegue sair. Ah!','Queijo! E algures, uma sopa.'],
 'cook.oh.bready':['O pão bebeu tudo.','Isto não é um barco. É um porto.','Oiço estalar. Só estalar.'],
@@ -95,14 +95,14 @@ const CABCL={
 'cook.oh.seedy':['Agora parece uma praia.','Sementes por todo o lado! Até em mim.','Um, dois, três... um milhão.'],
 'cook.oh.leafy':['Ainda há sopa aí debaixo?','Parece um relvado.','Um coelho ia adorar isto.'],
 'cook.oh.yogy':['Plop. Plop. PLOP.','Agora é quase só lua.','A sopa ficou muito pálida.'],
-'cook.oh.spicy':['FUUUSH! Estou com o dobro do tamanho!','Pica! Pica! E olha que eu sou fogo!','Um dragão chorava um bocadinho.','O meu primo trouxe os amigos todos!','Ufa! Até a minha ponta está a suar.'],
-'cook.oh.sour':['Iiiii! Dobrou-se-me a cara toda!','Que azedo! Virei-me do avesso!','Aquele limão estava zangado.','Não consigo abrir os olhos. Espera lá.'],
+'cook.oh.spicy':['FUUUSH! Estou com o dobro do tamanho!','Pica! Pica! E olhe que eu sou fogo!','Um dragão chorava um bocadinho.','O meu primo trouxe os amigos todos!','Ufa! Até a minha ponta está a suar.'],
+'cook.oh.sour':['Iiiii! Dobrou-se-me a cara toda!','Que azedo! Virei-me do avesso!','Aquele limão estava zangado.','Não consigo abrir os olhos. Espere lá.'],
 'cook.oh.oily':['Uiii! Aí dentro é uma pista de gelo.','A cebola agora está a nadar.','Isto escorrega. Escorrega muito.'],
 'cook.oh.milky':['Ficou muito pálido.','Leite, com uma lembrança de chá.','A vaca ia ter orgulho.'],
 'cook.oh.thin':['Isto não é uma panela. É um lago.','Rema, rema, rema o barquinho.','Anda alguém a nadar aí?','Muito molhado. Até para uma sopa.'],
 'cook.oh.spill':['Por cima da borda! Tsss!','Ping, ping. Na minha cabeça!','A panela está cheia. Cheiíssima.','Ei! Esse caiu-me em cima!'],
 'cook.oh.boiled':['Plonk! De casaco e tudo!','Está a tomar banho com casca e tudo.','Aquele ovo não queria sair.','Plonk. Gosto desse som.'],
-'cook.oh.poached':['Entrou como um solzinho!','Oh! Ficou inteiro. Olha!','Um olho amarelo está a olhar para mim.'],
+'cook.oh.poached':['Entrou como um solzinho!','Oh! Ficou inteiro. Olhe!','Um olho amarelo está a olhar para mim.'],
 'cook.oh.cloudy':['Ficou tudo enevoado aí dentro.','Hm. O ovo perdeu-se no nevoeiro.','Eu ainda não estava quente. O ovo foi rápido.'],
 'cook.oh.cake':['Agora é uma panqueca!','Uma grande ilha de ovo!','Sentou-se ali, e pronto.'],
 'cook.oh.shell':['Crac! Caiu um bocado de casca.','Ena, que mãos tão fortes!','Ups. Aquele ovo não teve hipótese.','Um pouco de casca. Extra estaladiço.'],
@@ -141,7 +141,7 @@ const CABCL={
 'cook.eh.raw':['Crunch! Que barulho.','Crunch. Ainda não está pronto.','Au. Este deu luta.'],
 'cook.eh.mush':['Slurp. Nem é preciso mastigar.','Onde é que acaba o noodle?'],
 'cook.eh.bitter':['Blhec! A minha língua fez as malas.','Tão amargo. Acordou a minha avó.','Forte. Aguentava com uma mesa.'],
-'cook.eh.weak':['Está lá? Chá? Estás aí?','Sabe a água quente com um segredo.'],
+'cook.eh.weak':['Está lá? Chá? Está aí?','Sabe a água quente com um segredo.'],
 'cook.eh.whole':['Está a olhar para mim. Tudo inteiro.','Preciso de uma boca maior.','De uma dentada? Como?'],
 'cook.eh.dusty':['Hm. Um pouco arenosa.','Range como uma praia.'],
 'cook.eh.shell':['Cric. Crac. É casca.','Extra estaladiço. Oferta da casa.'],
@@ -156,20 +156,20 @@ const CABCL={
 /* you keep it */
 'cook.keepit':['Então fazemos uma coisa nova!','Agora andamos a inventar.','Sim! Uma receita novinha em folha.','Nunca ninguém cozinhou isto.','Foi assim que nasceu a pizza. Provavelmente.','Gosto do rumo que isto leva.','Arrojado. Vamos ver no que dá.','As melhores sopas são acidentes.'],
 /* it was rescued */
-'cook.saved':['Salvo! Bela jogada, chef.','Oh, isso ajudou muito.','Resolveste! Como?','Ufa. Equilibrado outra vez.'],
+'cook.saved':['Salvo! Bela jogada, chef.','Oh, isso ajudou muito.','Resolveu! Como?','Ufa. Equilibrado outra vez.'],
 /* everything as it should be */
-'cook.right':['Oh! No ponto. Mesmo no ponto.','Perfeito! Não mexas em nada.','É isso! É mesmo isso!','Chef! Está mesmo no ponto!','Não tenho piadas. Está perfeito.','Uau. Sabes mesmo cozinhar.','Em cheio. A minha ponta está a dançar.'],
+'cook.right':['Oh! No ponto. Mesmo no ponto.','Perfeito! Não mexa em nada.','É isso! É mesmo isso!','Chef! Está mesmo no ponto!','Não tenho piadas. Está perfeito.','Uau. Sabe mesmo cozinhar.','Em cheio. A minha ponta está a dançar.'],
 /* it needs a stir */
-'cook.stick':['Psst. Está a pegar lá em baixo.','Há qualquer coisa a agarrar-se. Mexemos?','Sinto que está a pegar.','Depressa, mexe! Está a agarrar.'],
+'cook.stick':['Psst. Está a pegar lá em baixo.','Há qualquer coisa a agarrar-se. Mexemos?','Sinto que está a pegar.','Depressa, mexa! Está a agarrar.'],
 'cook.stick.off':['Solto outra vez. Bem mexido.','Ufa. Largou.','Isso salvou-o.'],
 /* the tea and the noodles have had enough */
 'cook.late.tea':['O chá está a ficar forte.','Já está muito castanho. Provamos?'],
 'cook.late.nood':['Os noodles estão a ficar muito moles.','Já estão. Estão mesmo.'],
 /* cut and cut again */
-'cook.fine':['Mais pequeno? Sim, chef!','Pequeno, pequenino, pequenininho.','Tchac, tchac, tchac, tchac!','Que rapidez, a tua.','Isto é quase pó. Adoro.','Confetes de sopa!','Não pares. Soa tão bem.'],
+'cook.fine':['Mais pequeno? Sim, chef!','Pequeno, pequenino, pequenininho.','Tchac, tchac, tchac, tchac!','Que rapidez, a sua.','Isto é quase pó. Adoro.','Confetes de sopa!','Não pare. Soa tão bem.'],
 'cook.crumb':['Gravilha de chocolate!','Migalhas! Uma para mim?','Agora derrete no dobro da velocidade.','Pequeno, mais pequeno, quase nada.'],
 /* only after "Cook it more" */
-'cook.on':['Mais calor? Sou a tua chama.','De volta ao trabalho, panela!','Mais um bocadinho. Sem pressa.']};
+'cook.on':['Mais calor? Sou a sua chama.','De volta ao trabalho, panela!','Mais um bocadinho. Sem pressa.']};
 /* COOK START (23 Dec 2026): cook something with Ember. Five real recipes; she is the fire under the pot.
    24 Dec: everything a recipe needs lies on the table. You pick it up and put it in yourself (block "the table" and "the hand").
    24 Dec, later: you can do it wrong, and then it becomes another dish (block "what it turned into"); one step back at any time; no step ends by itself.
@@ -190,33 +190,33 @@ const RC={
 choc:{n:'Chocolate quente',t:'15 min',pot:'pan',cup:1,tex:'choc',
  pr:['choc'],pl:[['fill','milk'],['heat',{s:60,f:25,soft:1}],['add',['choc']],['stir',{n:3}],['add',['cinn']]],
  ex:['marsh','orange','salt','cream'],
- q:[['melt','Como gostas do marshmallow?',['Mole e derretido','Ainda firme','Os dois, um a seguir ao outro'],a=>a[0]==='S'&&a[1]==='o'?'Mole e derretido, certo?':a[0]==='S'?'Ainda firme, certo?':'Então são dois marshmallows.'],['snow','O que fica melhor lá fora, à janela?',['Chuva','Neve','Sol']],['film','O que combina com chocolate quente?',['Um filme','Um livro','Uma manta','Mais nada']]],
- real:{f:'4 canecas pequenas',t:'Cerca de 15 minutos',need:['700 ml de leite','85 g de chocolate negro, picado',['25 g de cacau em pó','Do simples, sem açúcar.'],'50 g de açúcar','1 colher de chá de baunilha',['Uma pitada de canela','Uma especiaria doce e castanha, em pó.']],al:['Leite'],no:'O chocolate negro tem muitas vezes leite e soja, e às vezes frutos secos. Vê a embalagem. Com bebida de aveia também resulta.',
-  st:['Põe o leite, o cacau e o açúcar num tacho. Mexe com a vara de arames até não haver grumos.','Aquece em lume médio 3 a 4 minutos. Deve deitar vapor, sem ferver.','Põe o lume no mínimo. Junta o chocolate e mexe até ficar liso.','Junta a baunilha e a canela e mexe.','Deita nas canecas. Está muito quente, por isso espera um minuto.']}},
+ q:[['melt','Como gosta do marshmallow?',['Mole e derretido','Ainda firme','Os dois, um a seguir ao outro'],a=>a[0]==='S'&&a[1]==='o'?'Mole e derretido, certo?':a[0]==='S'?'Ainda firme, certo?':'Então são dois marshmallows.'],['snow','O que fica melhor lá fora, à janela?',['Chuva','Neve','Sol']],['film','O que combina com chocolate quente?',['Um filme','Um livro','Uma manta','Mais nada']]],
+ real:{f:'4 canecas pequenas',t:'Cerca de 15 minutos',need:['700 ml de leite','85 g de chocolate negro, picado',['25 g de cacau em pó','Do simples, sem açúcar.'],'50 g de açúcar','1 colher de chá de baunilha',['Uma pitada de canela','Uma especiaria doce e castanha, em pó.']],al:['Leite'],no:'O chocolate negro tem muitas vezes leite e soja, e às vezes frutos secos. Veja a embalagem. Com bebida de aveia também resulta.',
+  st:['Ponha o leite, o cacau e o açúcar num tacho. Mexa com a vara de arames até não haver grumos.','Aqueça em lume médio 3 a 4 minutos. Deve deitar vapor, sem ferver.','Ponha o lume no mínimo. Junte o chocolate e mexa até ficar liso.','Junte a baunilha e a canela e mexa.','Deite nas canecas. Está muito quente, por isso espere um minuto.']}},
 chai:{n:'Masala chai',t:'10 min',pot:'pan',cup:1,tex:'chai',
  pr:['spice'],pl:[['fill','water'],['heat',{s:75,f:20}],['add',['spice']],['add',['tea','milk2']],['foam'],['stir',{n:2}]],
  ex:['cinn','honey','pepper','rose'],
- q:[['early','Quando tens mais energia?',['De manhã','À tarde','À noite']],['sweet','O teu chá é muito doce?',['Muito doce','Um pouco','Sem açúcar'],a=>a[0]==='V'?'Muito doce, como tu gostas.':a[0]==='A'?'Um pouco doce, como tu gostas.':'Sem açúcar, como tu gostas.'],['cup','Tens uma caneca preferida?',['Sim, só uma','Qualquer uma serve','A maior']]],
+ q:[['early','Quando tem mais energia?',['De manhã','À tarde','À noite']],['sweet','O seu chá é muito doce?',['Muito doce','Um pouco','Sem açúcar'],a=>a[0]==='V'?'Muito doce, como gosta.':a[0]==='A'?'Um pouco doce, como gosta.':'Sem açúcar, como gosta.'],['cup','Tem uma caneca preferida?',['Sim, só uma','Qualquer uma serve','A maior']]],
  real:{f:'2 chávenas',t:'Cerca de 10 minutos',need:['500 ml de água','60 ml de leite','2 colheres de chá de chá preto',['Um pedaço de gengibre fresco do tamanho de um polegar','Uma raiz castanho-clara.'],['2 ou 3 vagens de cardamomo verde','Vagens verdes pequeninas. Cheiro doce.'],['Um pedacinho de pau de canela','Uma especiaria doce. Parece casca de árvore.'],['2 cravinhos','Uma especiaria forte, parecem preguinhos.'],'4 colheres de chá de açúcar, ou menos'],al:['Leite'],no:'Com bebida de aveia também resulta. O chá preto tem cafeína.',
-  st:['Esmaga o gengibre, o cardamomo, a canela e os cravinhos. Podem ficar grossos.','Ferve a água num tacho pequeno. Junta as especiarias e deixa ferver 2 a 3 minutos.','Junta o açúcar e o chá. Deixa ferver 1 minuto.','Deita o leite. Deixa ferver mais 2 a 3 minutos. Fica por perto, porque a espuma sobe depressa.','Passa-o por um coador para duas chávenas.']}},
+  st:['Esmague o gengibre, o cardamomo, a canela e os cravinhos. Podem ficar grossos.','Ferva a água num tacho pequeno. Junte as especiarias e deixe ferver 2 a 3 minutos.','Junte o açúcar e o chá. Deixe ferver 1 minuto.','Deite o leite. Deixe ferver mais 2 a 3 minutos. Fique por perto, porque a espuma sobe depressa.','Passe-o por um coador para duas chávenas.']}},
 tom:{n:'Sopa de tomate',t:'10 min',pot:'pot',tex:'tomd',
  pr:['onion','basil'],pl:[['fill','oil'],['add',['onion']],['stir',{n:1.5,sizz:1}],['add',['tom']],['heat',{s:60,f:20,blop:1}],['stir',{n:3}],['add',['basil']]],
  ex:['cream','chilli','crou','cheese'],
- q:[['bread','O que combina com sopa de tomate?',['Pão','Uma tosta de queijo','Só uma colher'],a=>a==='Just a spoon'?'Para ti, só uma colher. Eu lembro-me.':a==='Bread'?'Isto ia bem com pão. Foste tu que disseste.':'Isto ia bem com uma tosta de queijo. Foste tu que disseste.'],['home','Que comida te sabe a casa?',['Sopa','Arroz','Massa','Uma coisa doce']],['rain','O que fazes quando chove?',['Fico em casa','Saio na mesma','Fico a ouvi-la']]],
+ q:[['bread','O que combina com sopa de tomate?',['Pão','Uma tosta de queijo','Só uma colher'],a=>a==='Just a spoon'?'Para si, só uma colher. Eu lembro-me.':a==='Bread'?'Isto ia bem com pão. A ideia foi sua.':'Isto ia bem com uma tosta de queijo. A ideia foi sua.'],['home','Que comida lhe sabe a casa?',['Sopa','Arroz','Massa','Uma coisa doce']],['rain','O que faz quando chove?',['Fico em casa','Saio na mesma','Fico a ouvi-la']]],
  real:{f:'2 pessoas',t:'Cerca de 10 minutos',need:['1 cebola pequena','1 lata de tomate em pedaços (400 g)','1 colher de chá de óleo','Uma pitada de ervas secas','Um punhado de manjericão fresco','Pimenta preta e sal'],al:[],no:'O pão tem trigo. As natas e o queijo têm leite.',
-  st:['Pica a cebola miudinha.','Aquece o azeite num tacho. Cozinha a cebola em lume brando até ficar mole.','Junta o tomate. Mexe em lume brando durante 5 minutos.','Junta a pimenta, o sal, as ervas secas e metade do manjericão.','Deita em taças e põe o resto do manjericão por cima.']}},
+  st:['Pique a cebola miudinha.','Aqueça o azeite num tacho. Cozinhe a cebola em lume brando até ficar mole.','Junte o tomate. Mexa em lume brando durante 5 minutos.','Junte a pimenta, o sal, as ervas secas e metade do manjericão.','Deite em taças e ponha o resto do manjericão por cima.']}},
 nood:{n:'Sopa de noodles com ovo',t:'20 min',pot:'pot',tex:'nood',
  pr:['spring','egg'],pl:[['fill','broth'],['lid'],['heat',{s:75,f:20,hard:1}],['add',['nood']],['stir',{n:2}],['add',['egg']],['add',['spring']]],
  ex:['corn','sesame','chilli','soy'],
- q:[['slurp','Como comes os noodles?',['Com um slurp','Com muita elegância','Com um garfo'],a=>a==='With a slurp'?'Aqui pode-se fazer slurp. Tu sabes.':a==='Very neatly'?'Com muita elegância. Eu também vou tentar.':'Para ti, um garfo. Eu lembro-me.'],['egg','Como gostas dos ovos?',['Estrelados','Cozidos','Mexidos','Sem ovos']],['late','Isto é o almoço ou um petisco da meia-noite?',['Almoço','Jantar','Um petisco da meia-noite']]],
- real:{f:'2 pessoas',t:'Cerca de 20 minutos',need:['250 g de noodles de ovo finos','2 ovos',['2 cebolas novas','Cebolas compridas e finas, verdes em cima.'],'2 ou 3 tomates',['1,25 litros de caldo de legumes','Água quente com cubos de caldo.'],['2 dentes de alho e um pouco de gengibre','Um dente é um gomo da cabeça de alho.'],'2 colheres de sopa de molho de soja claro','Meia colher de chá de óleo de sésamo','1 colher de chá de açúcar','3 colheres de sopa de óleo, sal e pimenta branca'],al:['Ovo','Trigo','Soja','Sésamo'],no:'Os cubos de caldo têm muitas vezes aipo. Vê a embalagem.',
-  st:['Coze os noodles como diz a embalagem. Escorre-os e divide-os por duas taças.','Corta as cebolas novas às rodelas. Separa a parte branca da verde. Pica os tomates, o alho e o gengibre.','Refoga o alho, o gengibre e a parte branca no óleo durante 1 minuto. Junta os tomates e cozinha 5 a 10 minutos, até ficarem moles.','Junta o caldo, o molho de soja, o óleo de sésamo e o açúcar. Tempera com sal e pimenta. Deixa borbulhar devagar 5 minutos.','Bate os ovos. Mexe a sopa em círculos e deita o ovo devagar, para que se formem fios.','Deita a sopa sobre os noodles. Põe a parte verde por cima.']}},
+ q:[['slurp','Como come os noodles?',['Com um slurp','Com muita elegância','Com um garfo'],a=>a==='With a slurp'?'Aqui pode-se fazer slurp. Sabe.':a==='Very neatly'?'Com muita elegância. Eu também vou tentar.':'Para si, um garfo. Eu lembro-me.'],['egg','Como gosta dos ovos?',['Estrelados','Cozidos','Mexidos','Sem ovos']],['late','Isto é o almoço ou um petisco da meia-noite?',['Almoço','Jantar','Um petisco da meia-noite']]],
+ real:{f:'2 pessoas',t:'Cerca de 20 minutos',need:['250 g de noodles de ovo finos','2 ovos',['2 cebolas novas','Cebolas compridas e finas, verdes em cima.'],'2 ou 3 tomates',['1,25 litros de caldo de legumes','Água quente com cubos de caldo.'],['2 dentes de alho e um pouco de gengibre','Um dente é um gomo da cabeça de alho.'],'2 colheres de sopa de molho de soja claro','Meia colher de chá de óleo de sésamo','1 colher de chá de açúcar','3 colheres de sopa de óleo, sal e pimenta branca'],al:['Ovo','Trigo','Soja','Sésamo'],no:'Os cubos de caldo têm muitas vezes aipo. Veja a embalagem.',
+  st:['Coza os noodles como diz a embalagem. Escorra-os e divida-os por duas taças.','Corte as cebolas novas às rodelas. Separe a parte branca da verde. Pique os tomates, o alho e o gengibre.','Refogue o alho, o gengibre e a parte branca no óleo durante 1 minuto. Junte os tomates e cozinhe 5 a 10 minutos, até ficarem moles.','Junte o caldo, o molho de soja, o óleo de sésamo e o açúcar. Tempere com sal e pimenta. Deixe borbulhar devagar 5 minutos.','Bata os ovos. Mexa a sopa em círculos e deite o ovo devagar, para que se formem fios.','Deite a sopa sobre os noodles. Ponha a parte verde por cima.']}},
 lent:{n:'Sopa de lentilhas e cenoura',t:'45 min',pot:'pot',tex:'lent2',
  pr:['carrot','lent'],pl:[['fill','water'],['add',['lent','carrot','cumin']],['lid'],['heat',{s:75,f:20,thick:1}],['stir',{n:4,thick:1}]],
  ex:['lemon','yog','cori','chilli'],
- q:[['veg','Que legume merecia mais fama?',['A cenoura','A couve-flor','As ervilhas','Todos']],['who','Quem fez a melhor sopa da tua vida?',['Alguém da minha família','Uma pessoa amiga','Um restaurante','Eu']],['lemon','Limão na sopa?',['Sim, muito','Um pouco','Não, prefiro sem'],a=>a[0]==='N'?'Para ti, sem limão. Eu lembro-me.':a[0]==='Y'?'Gostas de muito limão. Eu lembro-me.':'Um pouco de limão, como tu gostas.']],
- real:{f:'6 pessoas',t:'Cerca de 45 minutos',need:[['150 g de lentilhas vermelhas','Pequenas, chatas e cor de laranja. Vendem-se secas.'],'4 cenouras','2 cebolas','1 litro de água',['1 cubo de caldo de legumes','Legumes secos, sal e ervas.'],'1 colher de sopa de óleo',['1 colher de chá de cominhos em pó','Uma especiaria castanha e quente, em pó.'],'Uma pitada de malagueta em flocos','100 ml de leite, se quiseres'],al:['Leite, se o usares'],no:'Os cubos de caldo têm muitas vezes aipo. As lentilhas podem ter vestígios de trigo. Vê as embalagens.',
-  st:['Lava as lentilhas em água fria. Descasca as cenouras e as cebolas e pica-as.','Dissolve o cubo de caldo em 1 litro de água a ferver.','Refoga as cenouras e as cebolas no azeite 3 a 4 minutos, até a cebola ficar mole.','Junta as lentilhas, os cominhos e a malagueta. Mexe durante 1 minuto.','Deita o caldo, e o leite se o usares. Leva a ferver, tapa e deixa cozer em lume brando 30 minutos.','Tritura-a, se gostas dela cremosa. Deixa-a arrefecer um pouco antes e enche o copo só até meio.','Serve com iogurte e coentros frescos, se tiveres.']}}
+ q:[['veg','Que legume merecia mais fama?',['A cenoura','A couve-flor','As ervilhas','Todos']],['who','Quem fez a melhor sopa da sua vida?',['Alguém da minha família','Uma pessoa amiga','Um restaurante','Eu']],['lemon','Limão na sopa?',['Sim, muito','Um pouco','Não, prefiro sem'],a=>a[0]==='N'?'Para si, sem limão. Eu lembro-me.':a[0]==='Y'?'Gosta de muito limão. Eu lembro-me.':'Um pouco de limão, como gosta.']],
+ real:{f:'6 pessoas',t:'Cerca de 45 minutos',need:[['150 g de lentilhas vermelhas','Pequenas, chatas e cor de laranja. Vendem-se secas.'],'4 cenouras','2 cebolas','1 litro de água',['1 cubo de caldo de legumes','Legumes secos, sal e ervas.'],'1 colher de sopa de óleo',['1 colher de chá de cominhos em pó','Uma especiaria castanha e quente, em pó.'],'Uma pitada de malagueta em flocos','100 ml de leite, se quiser'],al:['Leite, se o usar'],no:'Os cubos de caldo têm muitas vezes aipo. As lentilhas podem ter vestígios de trigo. Veja as embalagens.',
+  st:['Lave as lentilhas em água fria. Descasque as cenouras e as cebolas e pique-as.','Dissolva o cubo de caldo em 1 litro de água a ferver.','Refogue as cenouras e as cebolas no azeite 3 a 4 minutos, até a cebola ficar mole.','Junte as lentilhas, os cominhos e a malagueta. Mexa durante 1 minuto.','Deite o caldo, e o leite se o usar. Leve a ferver, tape e deixe cozer em lume brando 30 minutos.','Triture-a, se gosta dela cremosa. Deixe-a arrefecer um pouco antes e encha o copo só até meio.','Sirva com iogurte e coentros frescos, se tiver.']}}
 };
 for(const id in RC)RC[id].st=[['prep',RC[id].pr],['cook'],['serve'],['sit'],['keep']];
 const ORD=['choc','chai','tom','nood','lent'];
@@ -615,7 +615,7 @@ let NB='';
 function oops(k){NB=k;SND.oops();H.face(MOOD[k]||'oops',2);if(k==='spicy'){H.flame(1);setTimeout(()=>{if(open_&&S)H.flame(.4)},1100)}H.tell('cook.oh.'+k,3600);ui_();sync()}
 const keepIt=()=>{NB='';SND.wood();H.face('joy',1.4);H.tell('cook.keepit',2800);if(dn){dn.classList.remove('ck-pop');void dn.offsetWidth;dn.classList.add('ck-pop')}ui_();sync()};
 /* what stands at the bottom now: a choice after a mistake, or what the step says */
-const ui_=()=>{if(!cur||!S||page||inRoom)return;if(NB){hint(fact(NB),1);/*LHB*//* beating the egg is many steps back: one step back can not repair it */const ag=HIS.length&&NB!=='poached';btns(ag?['Fica assim',keepIt,'quiet']:['Fica assim',keepIt],ag?['Refazer',redo]:null)}else if(cur.ui)cur.ui();else{hint(cur.hint||'');btns(cur.quiet,cur.main)}unUp()};
+const ui_=()=>{if(!cur||!S||page||inRoom)return;if(NB){hint(fact(NB),1);/*LHB*//* beating the egg is many steps back: one step back can not repair it */const ag=HIS.length&&NB!=='poached';btns(ag?['Fique assim',keepIt,'quiet']:['Fique assim',keepIt],ag?['Refazer',redo]:null)}else if(cur.ui)cur.ui();else{hint(cur.hint||'');btns(cur.quiet,cur.main)}unUp()};
 /* ---------- one step back: a picture of the pot and the board before each thing you did ---------- */
 const HIS=[];let mkT=-9;
 function mark(){NB='';mkT=T;if(!S)return;const j=JSON.stringify(ser());if(HIS[HIS.length-1]!==j){HIS.push(j);if(HIS.length>18)HIS.shift()}unUp()}
@@ -634,7 +634,7 @@ const SHD=(()=>{let c;return()=>{if(c)return c;c=mk(128);const q=c.getContext('2
 const shadow=(x,y,rx,ry,a=.3)=>{g.save();g.globalAlpha*=Math.min(1,a*1.5);g.drawImage(SHD(),x-rx*1.22,y-ry*1.3,rx*2.44,ry*2.6);g.restore()};
 const ST={
 /* chocolate: press beside a groove, it bends, it gives. A single square crumbles, as small as you like */
-snap(){const c={view:'board',hint:'Parte o chocolate.'};let b=null,au=0;S.d.snap=S.d.snap||[{c:[0,1,2,3,4,5],x:0,y:0,r:0}];const A=S.d.snap.map(p=>({...p}));
+snap(){const c={view:'board',hint:'Parta o chocolate.'};let b=null,au=0;S.d.snap=S.d.snap||[{c:[0,1,2,3,4,5],x:0,y:0,r:0}];const A=S.d.snap.map(p=>({...p}));
  const cw=()=>Math.min(U_()*.25,G.V*.40),lay=()=>({w:cw(),h:cw()*1.04,x:G.cx-cw()*1.5,y:G.cy-cw()*1.0});
  const at=(x,y)=>{const L=lay();for(let i=S.d.snap.length;i--;){const p=S.d.snap[i],m=midOf(p.c,L.w,L.h),X=x-(L.x+m[0]+p.x*L.w),Y=y-(L.y+m[1]+p.y*L.w),cs=Math.cos(-p.r),sn=Math.sin(-p.r),u=X*cs-Y*sn+m[0],v=X*sn+Y*cs+m[1];for(const q of p.c)if(u>=(q%3)*L.w&&u<=(q%3+1)*L.w&&v>=(q>2?1:0)*L.h&&v<=(q>2?2:1)*L.h)return{i,u:u/L.w,v:v/L.h}}return null};
  const lines=p=>{const o=[],cs=[...new Set(p.c.map(q=>q%3))].sort(),rs=[...new Set(p.c.map(q=>q>2?1:0))];for(let i=1;i<cs.length;i++)o.push(['v',cs[i]]);if(rs.length>1)o.push(['h',1]);return o};
@@ -644,12 +644,12 @@ snap(){const c={view:'board',hint:'Parte o chocolate.'};let b=null,au=0;S.d.snap
   S.d.snap.splice(b.i,1,{c:a,x:p.x-fx+rn(-.01,.01),y:p.y-fy+rn(-.01,.02),r:p.r+r},{c:z,x:p.x+fx+rn(-.01,.01),y:p.y+fy+rn(-.01,.02),r:p.r-r*.8});const q=A[b.i];A.splice(b.i,1,{...q,c:a},{...q,c:z});
   SND.snap();for(let i=0;i<4;i++)setTimeout(SND.crumb,60+i*45);bits(X,Y+L.h*.2,o==='v'?16:20,['#5A2D15','#3A1A0B','#7A4526'],{w:o==='v'?L.w*.1:L.w*1.2,h:o==='v'?L.h*.7:6,v:150,r:2.8,floor:G.cy+cw()*1.35,stay:1,up:1});b=null;au=0;H.face('joy',.5);
   if(S.d.snap.length===2)H.tell('cook.snap',2400);save();ui_()};
- c.ui=()=>{const n=S.d.snap.length;hint(n<6?'Parte o chocolate.':'Parte-o tão pequeno quanto quiseres.');btns(n<2?['Deixar inteiro',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet']:['Feito',next])};
+ c.ui=()=>{const n=S.d.snap.length;hint(n<6?'Parta o chocolate.':'Parta-o tão pequeno quanto quiser.');btns(n<2?['Deixar inteiro',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet']:['Feito',next])};
  Object.assign(c,{down(x,y){const h=at(x,y);if(h){b=pick(h);b.x=x;b.y=y;nz(1500,{d:.02,v:.03})}},move(x,y,on){if(b&&on&&!au){b.k=cl(Math.hypot(x-b.x,y-b.y)/(cw()*.55));dirty=true;if(b.k>=1)brk()}},up(){if(b&&!au){au=.001}},key(){if(b)return;const Q=S.d.snap,i=Q.reduce((m,p,i)=>p.c.length>Q[m].c.length||p.c.length===Q[m].c.length&&(p.f||0)<(Q[m].f||0)?i:m,0),l=lines(Q[i]);b={i,l:l[l.length>2?1:0]||null,k:0};au=.001},
  draw(dt){boardFb();const L=lay();if(au&&b){au+=dt;b.k=Math.min(1,b.k+dt*7);if(b.k>=1)brk()}let mv=!!b;S.d.snap.forEach((p,i)=>{const a=A[i],k=H.rm?1:1-Math.exp(-dt*16);for(const z of['x','y','r']){const d=p[z]-a[z];if(Math.abs(d)>.0008)mv=1;a[z]+=d*k}const dr=(set,ox,oy,r)=>{const m=midOf(set,L.w,L.h);g.save();g.translate(L.x+m[0]+(a.x+ox)*L.w,L.y+m[1]+(a.y+oy)*L.w);g.rotate(a.r+r);if(p.f){const s=barPic(i),w=L.w/60*s.width;shadow(0,L.h*.14,L.w*.56,L.h*.42,.34);g.drawImage(s,-w/2,-w*s.height/s.width/2,w,w*s.height/s.width);g.restore();return}g.translate(-m[0],-m[1]);g.save();g.shadowColor='rgba(24,8,0,.55)';g.shadowBlur=L.w*.16*D;g.shadowOffsetX=L.w*.03*D;g.shadowOffsetY=L.w*.09*D;for(const c of set){cellPath(g,c,set,L.w,L.h);g.fillStyle='#2C1409';g.fill()}g.restore();drawCells(g,set,L.w,L.h);g.restore()};
   if(b&&b.i===i&&b.l){const[o,n]=b.l,f=q=>o==='v'?q%3<n:q<3,k=b.k*b.k,e=.03*k,r=.05*k;dr(p.c.filter(f),o==='v'?-e:0,o==='h'?-e:0,o==='v'?-r:0);dr(p.c.filter(q=>!f(q)),o==='v'?e:0,o==='h'?e:0,o==='v'?r:0)}else dr(p.c,0,0,b&&b.i===i?Math.sin(T*60)*.03*b.k:0)});return mv}});return c},
 /* chop: the knife comes down where you swipe, with your slant. When it is all in slices you can go on: smaller and smaller, for as long as you like */
-chop(k){const L=shape(k),HN={carrot:'Corta as cenouras.',spring:'Corta a cebola nova.',onion:'Corta a cebola.'}[k],c={view:'board',hint:HN},CU=S.d.cut=S.d.cut||{},FI=S.d.fine=S.d.fine||{};CU[k]=CU[k]||[];FI[k]=FI[k]||{};let kn={x:.78,y:-1,a:0,t:9,go:0},s0=null,lie={},nf=0;const thMin=k==='spring'?.045:.07,born=T,at=(k,x)=>{const z=CU[k].find(z=>Math.abs(z[0]-x)<1e-4);return z?z[1]:0},thin=p=>p.th<.17&&CU[k].length>0;
+chop(k){const L=shape(k),HN={carrot:'Corte as cenouras.',spring:'Corte a cebola nova.',onion:'Corte a cebola.'}[k],c={view:'board',hint:HN},CU=S.d.cut=S.d.cut||{},FI=S.d.fine=S.d.fine||{};CU[k]=CU[k]||[];FI[k]=FI[k]||{};let kn={x:.78,y:-1,a:0,t:9,go:0},s0=null,lie={},nf=0;const thMin=k==='spring'?.045:.07,born=T,at=(k,x)=>{const z=CU[k].find(z=>Math.abs(z[0]-x)<1e-4);return z?z[1]:0},thin=p=>p.th<.17&&CU[k].length>0;
  const lay=()=>{const w=Math.min(U_()*(k==='onion'?.44:L.p?.94:.74),G.V*(k==='onion'?1.05:3)),h=w/L.as;return{w,h,x:G.cx-w*.5-(k==='onion'||L.p?0:U_()*.04),y:G.cy-(k==='onion'?h*.42:h*.5+G.V*.10)}};
  const spot=(p,i,l)=>{const q=p.sd,z=l.w*(k==='onion'?.2:.13);return{x:l.x+l.w*mx(p.a,p.b,.5)+l.w*.05+Math.sin(q*3.1)*z*.35,y:Math.min(l.y+l.h+Math.max(l.h*.45,18)+(Math.sin(q*7.7)*.5+.5)*Math.min(G.V*.30,l.w*.2),G.cy+G.V*(k==='onion'?.44:.42)+(q%3)*4),r:Math.sin(q)*.7}};
  const eaten=p=>!p.a&&L.g>0;/* the green top of the carrot is not for eating */
@@ -659,7 +659,7 @@ chop(k){const L=shape(k),HN={carrot:'Corta as cenouras.',spring:'Corta a cebola 
  const finer=u=>{const l=lay(),P=pieces(k),X=l.x+u*l.w,T_=P.map((p,i)=>({p,s:spot(p,i,l)})).filter(o=>thin(o.p)&&!eaten(o.p));if(!T_.length){SND.wood();return}mark();T_.sort((a,b)=>(FI[k][a.p.sd]||0)*l.w*.22+Math.abs(a.s.x-X)-(FI[k][b.p.sd]||0)*l.w*.22-Math.abs(b.s.x-X));for(const o of T_.slice(0,3)){FI[k][o.p.sd]=Math.min(4,(FI[k][o.p.sd]||0)+1);const e=lie[o.p.a+'_'+o.p.b];if(e)e.j=1}SND.chop(k);SND.chop(k);spray(X,{...l,y:T_[0].s.y-l.h*.7},6);H.face(nf%3?'happy':'joy',.4);if(nf++%9===0)H.tell('cook.fine',2200);save();ui_()};
  const cut=(u,a)=>{u=cl(u,Math.max(.02,L.g+.01),.98);const q=pieces(k).find(p=>u>=p.a&&u<=p.b),n0=CU[k].length,low=!q||q.th<thMin*2,by=CU[k].some(z=>Math.abs(z[0]-u)<.022);if(n0&&(low||by||n0>=16)){if(n0>1&&(low||biggest().p.th<.17))return finer(u);if(low||by){SND.wood();return}}mark();const l=lay();CU[k].push([+u.toFixed(3),+cl(a,-.55,.55).toFixed(2)]);SND.chop(k);spray(l.x+u*l.w,l,k==='onion'?7:9);const n=CU[k].length;H.face(n%3?'happy':'joy',.4);if(n===1)H.tell('cook.chop.'+k,2600);else if(k==='onion'&&n===4)H.tell('cook.tears',2600);else if(n===6)H.tell('cook.chop.many',2200);save();ui_()};
  const chopAt=(u,a)=>{kn={x:u,y:0,a,t:0,go:1}},any_=()=>{const b=biggest();chopAt(b.p.th<.17&&CU[k].length>1?rn(.15,.85):b.u,rn(-.09,.09))};
- c.ui=()=>{const n=CU[k].length;hint(n&&biggest().p.th<.17?'Corta tão pequeno quanto quiseres.':HN);btns(n?['Feito',next]:['Deixar inteiro',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet'])};
+ c.ui=()=>{const n=CU[k].length;hint(n&&biggest().p.th<.17?'Corte tão pequeno quanto quiser.':HN);btns(n?['Feito',next]:['Deixar inteiro',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet'])};
  Object.assign(c,{down(x,y){const l=lay();s0={x,y,l,cut:0};kn.x=cl((x-l.x)/l.w,-.05,1.05);kn.y=-.5;kn.go=0;dirty=true},
  move(x,y,on){const l=lay();if(on&&s0){if(s0.cut)return;const dy=y-s0.y,dx=x-s0.x;kn.x=cl((s0.x+dx*.5-l.x)/l.w,-.05,1.05);kn.a=cl(-dx/Math.max(24,Math.abs(dy)),-.55,.55);kn.y=-.5+cl(dy/(l.h+40))*.5;if(dy>Math.max(26,l.h*.45)){s0.cut=1;chopAt(kn.x,kn.a)}dirty=true}else if(!kn.go){kn.x=cl((x-l.x)/l.w,-.05,1.05);kn.y=-.5;dirty=true}},
  up(x,y){if(s0&&!s0.cut&&Math.hypot(x-s0.x,y-s0.y)<14){const l=lay(),u=(x-l.x)/l.w;u<-.05||u>1.05?any_():chopAt(u,rn(-.09,.09))}s0=null},
@@ -672,14 +672,14 @@ chop(k){const L=shape(k),HN={carrot:'Corta as cenouras.',spring:'Corta a cebola 
   if(kn.y>-1){const X=l.x+kn.x*l.w,kb=MP('board','knife'),kw=pic('knife')&&kb?kb[3]*G.h*.92:Math.min(U_()*.62,G.V*1.25,l.w*.9),kp=MP('board','knifeAt')||[.5,.12];const Y=l.y+l.h*.5+kn.y*Math.max(l.h,40);put('knife',X,Y,kw*(pic('knife')?pic('knife').width/pic('knife').height:.16),{ax:kp[0],ay:kp[1],rot:kn.a*.9})}
   return mv}});return c},
 /* basil: you pull a leaf apart, and the halves again */
-tear(){const c={view:'board',hint:'Rasga o manjericão.'},A=S.d.tear=S.d.tear||[[0,1],[0,2],[0,3]];let b=null;const pull=A.map(a=>a[0]?1:0),lay=i=>{const w=Math.min(U_()*.36,G.V*.62);return{x:G.cx+(i-1)*U_()*.29,y:G.cy+(i%2?-.10:.10)*G.V,w,r:[-.35,.12,.42][i]}};
+tear(){const c={view:'board',hint:'Rasgue o manjericão.'},A=S.d.tear=S.d.tear||[[0,1],[0,2],[0,3]];let b=null;const pull=A.map(a=>a[0]?1:0),lay=i=>{const w=Math.min(U_()*.36,G.V*.62);return{x:G.cx+(i-1)*U_()*.29,y:G.cy+(i%2?-.10:.10)*G.V,w,r:[-.35,.12,.42][i]}};
  const rip=(i,u)=>{mark();const l=lay(i),a=A[i];if(a[0])A[i]=[a[0],a[1],Math.min(3,(a[2]||0)+1)];else A[i]=[+cl(u,.28,.72).toFixed(2),Math.round(rn(1,90)),0];SND.tear();bits(l.x,l.y,9,['#5DA63C','#3C7E2A'],{v:90,r:2,floor:l.y+l.w*.3,stay:1,up:1});puff(l.x,l.y-10,l.w*.34,.10);if(A.filter(a=>a[0]).length===1&&!c.s1){c.s1=1;H.tell('cook.tear',2600)}H.face('happy',.8);save();ui_()};
  const hit=(x,y)=>{for(let i=0;i<3;i++){const l=lay(i);if(Math.hypot(x-l.x,(y-l.y)*1.3)<l.w*.62)return i}return-1};
- c.ui=()=>{const n=A.filter(a=>a[0]).length;hint(n>2?'Rasga tão pequeno quanto quiseres.':'Rasga o manjericão.');btns(n?['Feito',next]:['Deixar inteiro',()=>{SND.wood();next()},'quiet'])};
+ c.ui=()=>{const n=A.filter(a=>a[0]).length;hint(n>2?'Rasgue tão pequeno quanto quiser.':'Rasgue o manjericão.');btns(n?['Feito',next]:['Deixar inteiro',()=>{SND.wood();next()},'quiet'])};
  Object.assign(c,{down(x,y){const i=hit(x,y);if(i>=0){const l=lay(i);b={i,x,y,u:.5+((x-l.x)*Math.cos(l.r)+(y-l.y)*Math.sin(l.r))/l.w}}},move(x,y,on){if(b&&on){const k=cl(Math.hypot(x-b.x,y-b.y)/(lay(b.i).w*.45))*.6;if(!A[b.i][0])pull[b.i]=k;dirty=true;if(k>=.6){rip(b.i,b.u);b=null}}},up(){if(b){rip(b.i,b.u)}b=null},key(){const i=A.reduce((m,a,i)=>{const q=a=>a[0]?1+(a[2]||0):0;return q(a)<q(A[m])?i:m},0);rip(i,rn(.35,.65))},
  draw(dt){boardFb();let mv=0;A.forEach((a,i)=>{const l=lay(i);if(a[0]){if(pull[i]<1){pull[i]=Math.min(1,pull[i]+dt*5);mv=1}const u=ez(pull[i])*l.w*.17;for(const s of[0,1]){const d=s?1:-1,x=l.x+Math.cos(l.r)*u*d,y=l.y+Math.sin(l.r)*u*d+u*.25,p=tornPic(i*2+s);shadow(x,y+l.w*.10,l.w*.30,l.w*.14,.22);put(p,x,y,l.w*(p.z||1),{rot:l.r+d*u/l.w*.7})}}else{const s=1+pull[i]*.10;shadow(l.x,l.y+l.w*.12,l.w*.46,l.w*.18,.24);put(leafPic(),l.x,l.y,l.w*s,{rot:l.r,sy:1-pull[i]*.15})}});return mv}});return c},
 /* mortar: each push makes it finer, and you smell it */
-crush(){const c={view:'board',side:1,hint:'Esmaga o gengibre e o cardamomo.'};c.ui=()=>{const q=S.d.crush;hint(q>=1?'Está fino como pó.':'Esmaga o gengibre e o cardamomo.');btns(q<.12?['Deixar inteiro',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet']:['Feito',next])};S.d.crush=S.d.crush||0;let py=-.5,vy=0,px=0,last=0,au=0,dir=0,hitT=-1,jig=0;const lay=()=>{const w=Math.min(U_()*.54,G.V*.92);return{w,x:G.cx,y:G.cy+w*.02,rx:w*.40,ry:w*.17}};
+crush(){const c={view:'board',side:1,hint:'Esmague o gengibre e o cardamomo.'};c.ui=()=>{const q=S.d.crush;hint(q>=1?'Está fino como pó.':'Esmague o gengibre e o cardamomo.');btns(q<.12?['Deixar inteiro',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet']:['Feito',next])};S.d.crush=S.d.crush||0;let py=-.5,vy=0,px=0,last=0,au=0,dir=0,hitT=-1,jig=0;const lay=()=>{const w=Math.min(U_()*.54,G.V*.92);return{w,x:G.cx,y:G.cy+w*.02,rx:w*.40,ry:w*.17}};
  const hit=(k=1)=>{if(T-hitT<.13)return;markC();hitT=T;const l=lay();S.d.crush=Math.min(1,S.d.crush+.085*k);SND.stone(1-S.d.crush);jig=1;bits(l.x+px*l.rx,l.y-l.ry*.2,H.rm?2:5,['#E9CC7A','#8FAF5A','#F4E2A6'],{up:1,v:150*k,r:2.6,w:l.rx*.5,l:.6,floor:l.y+l.w*.36});if(S.d.crush>.25)puff(l.x+rn(-.3,.3)*l.rx,l.y-l.ry*.6,l.w*.2,.10);H.face('happy',.4);if(S.d.crush>.3&&!c.t1){c.t1=1;H.tell('cook.crush',2600)}save();ui_()};
  Object.assign(c,{down(x,y){const l=lay();c.on=1;px=cl((x-l.x)/l.rx,-.6,.6);au=0;last=y;py=.1;hit()},move(x,y,on){const l=lay();if(!on)return;px=cl((x-l.x)/l.rx,-.6,.6);const d=y-last;last=y;const o=py;py=cl(py+d/(l.w*.32),-.75,.12);if(py>=.11&&o<.08)hit(cl(.7+Math.abs(d)/18,.7,1.5));dirty=true},up(){c.on=0},key(){if(!au||c.ah){c.ah=0;au=.001}},
  draw(dt){boardFb();const l=lay();let mv=c.on||jig>.01||py>-.49;if(au){au+=dt;const u=au/.26;py=u<.45?mx(-.5,.12,u/.45):mx(.12,-.5,(u-.45)/.55);if(u>=.45&&!c.ah){c.ah=1;hit(1.1)}if(u>=1){au=0;c.ah=0}mv=1}else if(!c.on)py=near(py,-.5,9,dt);jig=Math.max(0,jig-dt*5);
@@ -688,8 +688,8 @@ crush(){const c={view:'board',side:1,hint:'Esmaga o gengibre e o cardamomo.'};c.
   g.save();g.beginPath();g.ellipse(ix,iy,rx,ry,0,0,TAU);g.clip();const n=Math.round(mx(11,H.rm?60:92,q)),sz=mx(rx*.62,rx*.17,Math.pow(q,.7));g.fillStyle='rgba(214,186,110,'+(q*.75).toFixed(2)+')';g.beginPath();g.ellipse(ix,iy+ry*.32,rx*.84,ry*.66,0,0,TAU);g.fill();for(let i=0;i<n;i++){const a=i*2.4,r=Math.sqrt((i+.5)/n)*.80,k=i%3===1;put(dotPic(k?'card':'ging',i%4),ix+Math.cos(a)*r*rx+Math.sin(i*9+T*40)*jig*2.5,iy+ry*.28+Math.sin(a)*r*ry*.72-Math.abs(Math.sin(i*5))*jig*5,sz*(k?.62:1)*(.8+.4*Math.abs(Math.sin(i*7))),{rot:i})}g.restore();
   const X=ix+px*rx*.7,Y=iy+ry*.55+(py-.12)*l.w*.55,pw=l.w*.24;g.save();g.beginPath();g.rect(0,0,W,iy+ry*.55);g.ellipse(ix,iy+ry*.05,rx*.95,ry*.98,0,0,Math.PI);g.clip();const p=pic('pestle');if(p)put(p,X,Y,pw*1.05,{ay:1,rot:px*.22+.08});else{g.translate(X,Y);g.rotate(px*.22+.12);const f=g.createLinearGradient(-pw*.3,0,pw*.3,0);f.addColorStop(0,'#8D9396');f.addColorStop(.4,'#C5CACC');f.addColorStop(1,'#767B7E');g.fillStyle=f;g.beginPath();g.moveTo(-pw*.17,-l.w*.62);g.quadraticCurveTo(0,-l.w*.68,pw*.17,-l.w*.62);g.lineTo(pw*.34,-pw*.3);g.quadraticCurveTo(pw*.36,pw*.02,0,pw*.02);g.quadraticCurveTo(-pw*.36,pw*.02,-pw*.34,-pw*.3);g.fill()}g.restore();return mv}});return c},
 /* egg: tap it on the bowl, it cracks more each time, then it opens. Then you beat it, or you do not */
-crack(){const c={view:'board',hint:'Parte o ovo na borda da taça.'};S.d.egg=S.d.egg||0;S.d.beat=S.d.beat||0;let ex=0,ey=0,tx=0,ty=0,on=0,au=0,op=S.d.egg>2?1:0,yo=op?1:0,wob=0,fa=0,la=null,fx=0,fy=0,turn=0,ab=0,hitAt=-1;let lx_=0,vx_=0,lt=0;
- c.ui=()=>{if(S.d.egg>2)hint('Bate o ovo. Desenha círculos.'),btns(['Feito',next]);else hint('Parte o ovo na borda da taça.'),btns(['Sem ovo',()=>{mark();S.d.no=[...(S.d.no||[]),'egg'];SND.wood();next()},'quiet'],S.d.egg?null:['Deixar inteiro',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet'])};
+crack(){const c={view:'board',hint:'Parta o ovo na borda da taça.'};S.d.egg=S.d.egg||0;S.d.beat=S.d.beat||0;let ex=0,ey=0,tx=0,ty=0,on=0,au=0,op=S.d.egg>2?1:0,yo=op?1:0,wob=0,fa=0,la=null,fx=0,fy=0,turn=0,ab=0,hitAt=-1;let lx_=0,vx_=0,lt=0;
+ c.ui=()=>{if(S.d.egg>2)hint('Bata o ovo. Desenhe círculos.'),btns(['Feito',next]);else hint('Parta o ovo na borda da taça.'),btns(['Sem ovo',()=>{mark();S.d.no=[...(S.d.no||[]),'egg'];SND.wood();next()},'quiet'],S.d.egg?null:['Deixar inteiro',()=>{SND.wood();H.tell('cook.whole',3000);next()},'quiet'])};
  const lay=()=>{const w=Math.min(U_()*.56,G.V*.95);return{w,x:G.cx+U_()*.08,y:G.cy+w*.02,rx:w*.46,ry:w*.27}},rest=l=>({x:l.x-l.rx*1.22,y:l.y-l.ry*.55});
  /* a gentle tap cracks it a little, a wild blow breaks it at once, and then some shell falls in */
  const hit=v=>{if(T-hitAt<.22||S.d.egg>2)return;mark();hitAt=T;const wild=v>9;if(wild){S.d.shell=1;S.d.egg=2;thump(.2,0,120)}S.d.egg++;SND.crack(S.d.egg);wob=1;H.face('joy',.4);const l=lay();bits(l.x-l.rx*.96,l.y-l.ry*.4,S.d.egg*3,['#F0D9BC','#E4C4A0'],{v:90,r:2,floor:l.y+l.ry*1.3,stay:1,up:1});if(S.d.egg===3){on=0;au=0;if(!wild)H.tell('cook.crack',2600);later(H.rm?200:1300,()=>{if(wild)check();ui_()})}save()};
@@ -713,7 +713,7 @@ crack(){const c={view:'board',hint:'Parte o ovo na borda da taça.'};S.d.egg=S.d
  function whisk(d){markC();turn+=Math.abs(d);S.d.beat=cl(S.d.beat+Math.abs(d)/(TAU*4.2));if(Math.abs(d)>.01&&T-(c.wt||0)>.16){c.wt=T;nz(1900,{d:.05,v:.05,q:3});nz(700,{to:900,d:.08,v:.04,ty:'lowpass'})}if(S.d.beat>=1&&!c.dn){c.dn=1;H.face('joy',1);save()}}
  return c},
 /* rinse: shake the sieve under the water until it runs clear */
-rinse(){const c={view:'board',side:1,hint:'Lava as lentilhas. Abana-as.'};c.ui=()=>{const q=S.d.rinse;hint(q>=1?'A água já sai limpa.':'Lava as lentilhas. Abana-as.');btns(q<.12?['Saltar isto',next,'quiet']:['Feito',next])};S.d.rinse=S.d.rinse||0;let x=0,vx=0,tx=0,on=0,lx=0,au=0,jig=0,wt=0;const lay=()=>{const w=Math.min(U_()*.62,G.V*1.05);return{w,x:G.cx,y:G.cy+w*.0,rx:w*.44,ry:w*.24}};
+rinse(){const c={view:'board',side:1,hint:'Lave as lentilhas. Abane-as.'};c.ui=()=>{const q=S.d.rinse;hint(q>=1?'A água já sai limpa.':'Lave as lentilhas. Abane-as.');btns(q<.12?['Saltar isto',next,'quiet']:['Feito',next])};S.d.rinse=S.d.rinse||0;let x=0,vx=0,tx=0,on=0,lx=0,au=0,jig=0,wt=0;const lay=()=>{const w=Math.min(U_()*.62,G.V*1.05);return{w,x:G.cx,y:G.cy+w*.0,rx:w*.44,ry:w*.24}};
  const prog=d=>{markC();const o=S.d.rinse;S.d.rinse=cl(o+d);if(o<.45&&S.d.rinse>=.45)H.tell('cook.rinse',2600);if(o<.12&&S.d.rinse>=.12)ui_();if(S.d.rinse>=1&&!c.dn){c.dn=1;H.face('happy',1);save();ui_()}};
  Object.assign(c,{down(X){on=1;lx=X;au=0;c.mv=0},move(X,Y,o){if(!o)return;const d=X-lx;lx=X;c.mv+=Math.abs(d);tx=cl(tx+d,-U_()*.16,U_()*.16);if(Math.abs(d)>1){prog(Math.abs(d)/(U_()*4.4));jig=Math.min(1,jig+Math.abs(d)*.03)}dirty=true},up(){if(on&&c.mv<8)au=1.1;on=0;tx=0},key(){au=1.1},
  draw(dt){boardFb();const l=lay();if(au>0){au-=dt;tx=Math.sin(au*17)*l.w*.13;jig=1;prog(dt*.24);if(au<=0)tx=0}const o=x;x=near(x,tx,16,dt);vx=(x-o)/Math.max(dt,.004);jig*=Math.exp(-dt*4);if(jig>.2&&T-wt>.075){wt=T;nz(rn(1700,2900),{d:.035,v:.06*jig})}if(Math.random()<dt*5)nz(rn(2600,4200),{d:.18,v:.028,ty:'highpass',at:.05});
@@ -727,7 +727,7 @@ rinse(){const c={view:'board',side:1,hint:'Lava as lentilhas. Abana-as.'};c.ui=(
   g.save();g.beginPath();g.ellipse(X,Y+1,l.rx*.92,l.ry*.90,0,0,TAU);g.clip();const n=H.rm?90:170;for(let i=0;i<n;i++){const a=i*2.4,r=Math.sqrt((i+.5)/n)*.9,j=jig*3;put(dotPic('lent',i%2),X+Math.cos(a)*r*l.rx*.92+Math.sin(i*9+T*46)*j-vx*.004*(1-r)*10,Y+l.ry*.14+Math.sin(a)*r*l.ry*.80+Math.cos(i*7+T*51)*j,l.w*.062,{rot:i})}g.fillStyle=`rgba(244,228,196,${(mk_*.30).toFixed(2)})`;g.fillRect(X-l.rx,Y-l.ry,l.rx*2,l.ry*2);g.restore();
   if(jp)put(jp,jx,jy,jw,{rot:ja});g.fillStyle=sg;g.beginPath();g.moveTo(l.x-sw*.8,top2);g.lineTo(l.x+sw*.8,top2);g.quadraticCurveTo(l.x+sw*(.5+.12*Math.sin(T*9)),Y-l.ry*2,l.x+sw*.62,Y);g.lineTo(l.x-sw*.62,Y);g.quadraticCurveTo(l.x-sw*(.5+.10*Math.sin(T*8)),Y-l.ry*2,l.x-sw*.8,top2);g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(l.x,Y+2,sw*1.3+Math.sin(T*14)*2,sw*.5,0,0,TAU);g.fill();return 1}});return c},
 /* everything lies on the table. Pick a thing up and put it on the board, in any order. What is cut can go under the knife again */
-prep(L){const MS=()=>L.includes('spice'),left=()=>L.filter(k=>!(S.d.pr||{})[k]&&!(S.d.no||[]).includes(k)),PUT={choc:'Põe o chocolate na tábua.',spice:'Põe as especiarias no almofariz.',onion:'Põe a cebola na tábua.',basil:'Põe o manjericão na tábua.',spring:'Põe a cebola nova na tábua.',egg:'Agora o ovo. Pega nele.',carrot:'Põe a cenoura na tábua.',lent:'Lava as lentilhas. Pega nelas.'};
+prep(L){const MS=()=>L.includes('spice'),left=()=>L.filter(k=>!(S.d.pr||{})[k]&&!(S.d.no||[]).includes(k)),PUT={choc:'Ponha o chocolate na tábua.',spice:'Ponha as especiarias no almofariz.',onion:'Ponha a cebola na tábua.',basil:'Ponha o manjericão na tábua.',spring:'Ponha a cebola nova na tábua.',egg:'Agora o ovo. Pegue nele.',carrot:'Ponha a cenoura na tábua.',lent:'Lave as lentilhas. Pegue nelas.'};
  const c={view:'board',side:MS()?1:0,need:()=>left().slice(0,1)};
  c.ui=()=>{const l=left(),go_=()=>{mark();SND.wood();next()};hint(l.length?PUT[l[0]]:'Tudo pronto.');btns(['Para o fogão',go_,l.length?'quiet':'main'])};
  c.down=()=>{};c.up=(x,y)=>{if(onBoard([x,y])&&left().length)doIt(left()[0])};c.key=()=>{if(left().length)doIt(left()[0])};
@@ -752,24 +752,24 @@ cook(){const R=RC[S.id],d=S.d,P=S.P,o=opt('heat'),c={view:'stove'};for(const k o
  const pat=()=>{const f=P.foam>.12;pT=f&&tea()&&(d.fm||0)<1?2.6:1.2;if(f){d.fm=(d.fm||0)+1;nz(2400,{to:600,d:.4,v:.05,ty:'lowpass'});H.tell(!tea()?'cook.foam.self':d.fm<2?'cook.foam.down':'cook.foam.done',2600);if(tea()&&d.fm<2)later(2600,()=>{if(S.fk<.3)flame(.3)})}H.face('happy',1.2);bell(d.fm||1,.035);flame(.05);save()};
  c.need=()=>{if(d.lid||NB)return[];const m=d.had&&c.vd?missing().slice(0,1):[];if(m.length)return m;const G_=goal();if(!G_)return spn||c.vd==='ok'?[]:['spoon'];if(d.stk>.6||G_.t==='stir')return spn?[]:['spoon'];return G_.k?[G_.k]:G_.t==='lid'?['lid']:G_.t==='heat'&&!o.soft&&S.fk<.5?['log']:[]};
  const play=()=>{inRoom=true;handOff();S.fk=Math.min(S.fk,.6);par('ck-on',false);H.room(true);el.classList.add('ck-away');dnUp();rdUi();save()},serve=()=>{if(hd&&hd.m!=='home')return;mark();next()},small=['Menos chama',()=>flame(.15),'quiet'];
- const FILL={milk:'Deita o leite.',water:'Deita a água.',broth:'Deita o caldo.',oil:'Deita um pouco de azeite.'},PUTIN={choc:'Junta o chocolate.',spice:'Junta o gengibre e o cardamomo.',tea:'Junta o chá.',milk2:'Deita o leite.',onion:'Junta a cebola.',tom:'Junta os tomates.',basil:'Junta o manjericão.',nood:'Junta os noodles.',egg:'Deita o ovo. Em círculos.',spring:'Junta a cebola nova.',lent:'Junta as lentilhas.',carrot:'Junta as cenouras.',cumin:'Junta os cominhos.',cinn:'Polvilha com um pouco de canela.'};
+ const FILL={milk:'Deite o leite.',water:'Deite a água.',broth:'Deite o caldo.',oil:'Deite um pouco de azeite.'},PUTIN={choc:'Junte o chocolate.',spice:'Junte o gengibre e o cardamomo.',tea:'Junte o chá.',milk2:'Deite o leite.',onion:'Junte a cebola.',tom:'Junte os tomates.',basil:'Junte o manjericão.',nood:'Junte os noodles.',egg:'Deite o ovo. Em círculos.',spring:'Junte a cebola nova.',lent:'Junte as lentilhas.',carrot:'Junte as cenouras.',cumin:'Junte os cominhos.',cinn:'Polvilhe com um pouco de canela.'};
  const skip=k=>['Não pôr',()=>{if(hd&&hd.m!=='home')return;mark();d.no=[...d.no,k];SND.wood();H.tell('cook.skip',2400);save();ui_();sync()},'quiet'];
  /* one sentence and at most two buttons: danger first, then what the recipe wants */
  c.ui=()=>{const G_=goal(),big=S.fk>.55;c.ex=!!d.had||!G_&&!d.lid;
-  if(P.foam>.12&&!pT){hint('A espuma está a subir! Faz festinhas à Ember.',1);btns(['Acalmar a Ember',pat]);return}
-  if(d.stk>.6){hint('Está a pegar no fundo. Mexe.',1);btns(big?small:null,['Mexer',()=>stirSelf()]);return}
-  if(d.lid&&(d.hot||!G_||G_.t!=='heat')){hint(d.hot?'Está pronto. Tira a tampa.':'Ainda tem a tampa.');btns(['Tirar a tampa',lidOff]);return}
+  if(P.foam>.12&&!pT){hint('A espuma está a subir! Faça festinhas à Ember.',1);btns(['Acalmar a Ember',pat]);return}
+  if(d.stk>.6){hint('Está a pegar no fundo. Mexa.',1);btns(big?small:null,['Mexer',()=>stirSelf()]);return}
+  if(d.lid&&(d.hot||!G_||G_.t!=='heat')){hint(d.hot?'Está pronto. Tire a tampa.':'Ainda tem a tampa.');btns(['Tirar a tampa',lidOff]);return}
   if(c.vd){if(c.vd==='ok'){hint('Está pronto.',1);btns(['Servir',serve])}else{hint(fact(c.vd),1);btns(['Servir',serve,MORE.test(c.vd)?'quiet':'main'],MORE.test(c.vd)?['Cozinhar mais',more]:null)}return}
-  if(wm){hint('Espera um pouco.');btns(['Servir',serve,'quiet'],['Provar',taste]);return}
+  if(wm){hint('Espere um pouco.');btns(['Servir',serve,'quiet'],['Provar',taste]);return}
   /* hints off: she says nothing about what comes next, you only get what you can do */
   if(!tips()){const wait=!d.hot&&P.lv>.25,go_=['Brincar um pouco',play,'quiet'];hint('');btns(d.lid?['Tirar a tampa',lidOff,'quiet']:big?small:['Mais chama',()=>flame(1,1),'quiet'],d.lid||wait&&!d.had&&S.h<.5?wait?go_:null:some()?['Provar',taste]:null);return}
-  if(!G_&&!some()){hint('A panela está vazia. Põe lá alguma coisa.');btns();return}
-  if(!G_){hint(d.had?'Prova outra vez, ou junta mais.':S.ex.length?'Junta mais, ou prova.':'Junta uma coisa de que gostes, ou prova.');btns(big?small:d.had?['Servir',serve,'quiet']:null,['Provar',taste]);return}
+  if(!G_&&!some()){hint('A panela está vazia. Ponha lá alguma coisa.');btns();return}
+  if(!G_){hint(d.had?'Prove outra vez, ou junte mais.':S.ex.length?'Junte mais, ou prove.':'Junte uma coisa de que goste, ou prove.');btns(big?small:d.had?['Servir',serve,'quiet']:null,['Provar',taste]);return}
   const t=G_.t,sv_=d.had?['Servir',serve]:null;
   if(t==='fill'){hint(FILL[G_.k]);btns((d.q[G_.k]||0)>.15?['Já chega',skip(G_.k)[1],'quiet']:skip(G_.k),sv_)}
   else if(t==='add'){hint(PUTIN[G_.k]);btns(skip(G_.k),big?small:sv_)}
-  else if(t==='lid'){hint('Põe a tampa.');btns(['Sem tampa',()=>{SND.wood();d.nolid=1;save();ui_();sync()},'quiet'])}
-  else if(t==='heat'){hint(o.soft?big?'Cuidado. Com a chama alta, o leite sobe.':'Espera até o leite estar quente.':S.fk<.5?'Dá lenha à Ember.':'Espera até borbulhar.');btns(big?small:o.soft?['Mais chama',()=>flame(1,1),'quiet']:null,['Brincar um pouco',play,o.soft||big?'main':'quiet'])}
+  else if(t==='lid'){hint('Ponha a tampa.');btns(['Sem tampa',()=>{SND.wood();d.nolid=1;save();ui_();sync()},'quiet'])}
+  else if(t==='heat'){hint(o.soft?big?'Cuidado. Com a chama alta, o leite sobe.':'Espere até o leite estar quente.':S.fk<.5?'Dê lenha à Ember.':'Espere até borbulhar.');btns(big?small:o.soft?['Mais chama',()=>flame(1,1),'quiet']:null,['Brincar um pouco',play,o.soft||big?'main':'quiet'])}
   else if(t==='foam'){hint(pT?'Vai subir mais uma vez.':'Atenção à espuma.');btns()}
   else{hint(until(G_)[1]);btns(['Saltar isto',()=>{d.sd.push(G_.j);SND.wood();save();ui_();sync()},'quiet'],big?small:null)}};
  /* the lid: with it the water boils sooner */
@@ -783,7 +783,7 @@ cook(){const R=RC[S.id],d=S.d,P=S.P,o=opt('heat'),c={view:'stove'};for(const k o
   stirred()};
  /* stirred enough? the onion must be soft too, that is what the hint says */
  /* what you stir for: [until it is so, how the hint says it] */
- const until=G_=>G_.sizz?[(d.ck.onion||0)>=4.4,'Mexe até a cebola ficar mole.']:isIn('nood')?[(d.ck.nood||0)>=8.2,'Mexe até os noodles ficarem moles.']:isIn('lent')?[(d.ck.lent||0)>=12.2,'Mexe até as lentilhas ficarem moles.']:isIn('choc')?[!P.it.some(o=>o.k==='bar'&&o.m>.42),'Mexe até o chocolate derreter.']:[true,'Mexe. Desenha círculos.'];
+ const until=G_=>G_.sizz?[(d.ck.onion||0)>=4.4,'Mexa até a cebola ficar mole.']:isIn('nood')?[(d.ck.nood||0)>=8.2,'Mexa até os noodles ficarem moles.']:isIn('lent')?[(d.ck.lent||0)>=12.2,'Mexa até as lentilhas ficarem moles.']:isIn('choc')?[!P.it.some(o=>o.k==='bar'&&o.m>.42),'Mexa até o chocolate derreter.']:[true,'Mexa. Desenhe círculos.'];
  const stirred=()=>{const G_=goal();if(!G_||G_.t!=='stir')return;if(d.tn>.8&&!c['s'+G_.j]){c['s'+G_.j]=1;H.tell('cook.stir',2400)}if((d.tn||0)>=G_.n&&until(G_)[0]){d.sd.push(G_.j);H.face('joy',1);if(P.to)for(const b of P.bl)b.r=2.4;if(G_.sizz)H.tell('cook.soft',2600);save();ui_();sync()}};
  c.turn=(x,y)=>{const a=ang(x,y);if(a0!=null){let z=a-a0;if(z>Math.PI)z-=TAU;if(z<-Math.PI)z+=TAU;add(z)}a0=a;sp=a;sr=near(sr,cl(Math.hypot((x-G.lx)/G.rx,(y-lvY())/G.ry),.25,.74),14,.016)};
  const stirSelf=n=>{if(d.lid||!some())return;spIn();au=Math.max(au,TAU*(n||1.6));idle=T},spOut=()=>{if(!spn)return;spn=0;a0=null;const s=OB.spoon;if(s&&!hd&&!inRoom&&open_&&view==='stove'){take(s,[G.lx+spx*G.rx,G.ly-G.ry*1.4]);hd.x=hd.p[0];hd.y=hd.p[1];hd.w=s.w*1.4;goHome();showHand()}sync()};
@@ -833,7 +833,7 @@ cook(){const R=RC[S.id],d=S.d,P=S.P,o=opt('heat'),c={view:'stove'};for(const k o
 serve(){const cup=RC[S.id].cup,sv=S.id==='chai',c={view:'stove',calm:1};S.d.sv=S.d.sv||[0,0];S.d.lv0=S.d.lv0||S.P.lv;S.d.sl=wrong(1);dnUp();const V=S.d.sv,FILL=[0,.62,1],lv=[FILL[V[0]],FILL[V[1]]],lv0=S.P.lv;let in_=0,dr=-1,dt_=0;const full=()=>V[0]>1&&V[1]>1,tgt=()=>V[0]<=V[1]&&V[0]<2?0:V[1]<2?1:0;
  const at=i=>{const R=G.R,n=(cup?'mug-':'bowl-')+(i+1),p=pic(n),w=R.wide?(R.low?(cup?62:92):(cup?112:176)):Math.min(W*(cup?.25:.36),R.big?190:cup?104:146),h=p?w*p.height/p.width:w*(cup?1:.62),x=W/2+(i?1:-1)*(R.wide?w*.5+(R.low?64:112):Math.max(w*.5+OB.spoon.w*.52,W*.5-w*.5-W*.035)*(R.big?.8:1)),u=ez(cl(in_*1.15-i*.15));return{x:x+(1-u)*(i?1:-1)*W*.6,y:R.a.y-h*.36+(R.wide?4:0),w,h}};
  const one=(h,i)=>{if(!h||!h.fu||V[i]>1)return false;mark();h.fu=0;handArt();V[i]++;dr=i;dt_=0;S.P.up=0;S.P.lv=Math.max(.14,S.P.lv-Math.min(.13,lv0*.18));const a=at(i);nz(620,{to:980,d:.32,v:.07,q:2});SND.plop(.5);if(V[0]+V[1]===1)H.tell('cook.serve',2600);H.face('happy',.7);puff(a.x,a.y-a.h*.5,a.w*.3,.16);save();sync();if(full()&&!c.dn){c.dn=1;H.face('joy',1.4);H.tell('cook.serve.done',2800);bell(4,.03);bell(6,.03,.12)}ui_();return true};
- c.ui=()=>{hint(full()?'Uma para ti, uma para a Ember.':cup?'Enche as duas canecas.':'Enche as duas taças.');btns(V[0]&&V[1]?['Sentar',next]:null)};
+ c.ui=()=>{hint(full()?'Uma para si, uma para a Ember.':cup?'Encha as duas canecas.':'Encha as duas taças.');btns(V[0]&&V[1]?['Sentar',next]:null)};
  const pt=i=>{const a=at(i),p=[a.x+a.w*.10,a.y-a.h*.62];p.f=()=>{if(!one(hd,i)&&hd)hd.fu=0};return p};
  c.need=()=>full()?[]:['spoon'];c.spoon=(h,go)=>{if(full())return[];const i=go&&h?[0,1].filter(i=>V[i]<2).sort((a,b)=>Math.abs(at(a).x-h.p[0])-Math.abs(at(b).x-h.p[0]))[0]:c.w==null?tgt():c.w;c.w=null;return go?[pt(i)]:[[G.lx+G.rx*(i?.2:-.1),G.ly],pt(i)]};
  c.near=h=>{if(h.m!=='drag')return;for(const i of[0,1]){const a=at(i);if(Math.abs(h.p[0]-a.x)<a.w*.52&&h.p[1]>a.y-a.h*1.1)one(h,i)}};
@@ -842,7 +842,7 @@ serve(){const cup=RC[S.id].cup,sv=S.id==='chai',c={view:'stove',calm:1};S.d.sv=S
   if(sv&&dr>=0&&(dt_+=dt)<1.1){const a=at(dr),p=pic('sieve'),b=MP('board','sieveIn')||[.40,.38,.36,.28],w=a.w*1.25,u=dt_<.18?dt_/.18:cl((1.1-dt_)/.25);if(p){g.save();g.globalAlpha=u;const h=w*p.height/p.width;g.drawImage(p,a.x-w*b[0]-a.w*.08,a.y-a.h*.66-h*b[1]-(1-u)*10,w,h);g.restore()}}};return c},
 
 /* sit down together: you take a spoon, she takes a spoon */
-sit(){const cup=RC[S.id].cup,c={view:'sit',hint:cup?'Esta é a tua. Bebe um gole.':'Esta é a tua. Come uma colherada.',calm:1};S.sip=S.sip||0;let y1=S.sip,y2=S.sip,hu=0,mu=-1,hs=-1,busy=0,q=0;const N=cup?5:6;H.flame(.35);
+sit(){const cup=RC[S.id].cup,c={view:'sit',hint:cup?'Esta é a sua. Beba um gole.':'Esta é a sua. Coma uma colherada.',calm:1};S.sip=S.sip||0;let y1=S.sip,y2=S.sip,hu=0,mu=-1,hs=-1,busy=0,q=0;const N=cup?5:6;H.flame(.35);
  const eat=()=>{if(busy||S.sip>=N)return;busy=1;mu=0;S.sip++;later(H.rm?120:430,()=>{SND.sip();save()});later(1100,()=>{hs=0;SND.sip();H.face('joy',.9)});later(1500,()=>{busy=0;if(S.sip===1){const k=top_(S.d.sl||[]);if(k){H.face(MOOD[k]||'oops',1.6);H.tell('cook.eh.'+(/^no/.test(k)?'missing':k),3000)}else H.tell(cup?'cook.sip':'cook.eat',2800)}if(S.sip>=N){fin()}});if(S.sip===2&&!S.asked&&!H.low)later(2200,qu)},
  fin=()=>{hint(cup?'Que quentinho.':'Acabou-se tudo.');H.tell('cook.done',3000);btns(['Guardar no livro',next])},
  qu=async()=>{if(S.asked||page)return;const M=(H.get()||{}).mem||{},L=RC[S.id].q.filter(z=>!M[z[0]]&&!(M.no||[]).includes(z[0]));if(!L.length)return;const z=any(L);S.asked=1;save();q=1;let a=null;a=await ASK({q:z[1],a:z[2]});if(!open_||!S)return;const m={...((H.get()||{}).mem||{})};if(a){H.face('joy',1.2);H.tell('cook.ans',2800);if(z[3]&&m.ok==null){await new Promise(r=>setTimeout(r,2600));let k=null;if(open_&&S)k=await ASK({q:'Posso lembrar-me disso?',a:['Sim','Não']});if(k)m.ok=k===['Sim'][0]}if(z[3]&&m.ok)m[z[0]]={melt:['Soft and melted~Still firm~Both, one after the other'.split('~')],sweet:['Very sweet~A little~No sugar'.split('~')],bread:['Bread~A cheese toastie~Just a spoon'.split('~')],slurp:['With a slurp~Very neatly~With a fork'.split('~')],lemon:['Yes, lots~A little~No thank you'.split('~')]}[z[0]][0][z[2].indexOf(a)];else m.no=[...(m.no||[]),z[0]].slice(-20)}else m.no=[...(m.no||[]),z[0]].slice(-20);H.set({mem:m});q=0};
@@ -912,30 +912,30 @@ function paper(name,fill){page=name;SEAT(...seatPage(),H.rm?0:500);pg.className=
 const seatPage=()=>W>=900&&Hh>=480?page==='pick'?[W*.5,Hh*.22,Math.min(58,Hh*.065)]:[W*.135,Hh*.40,Math.min(74,Hh*.082)]:Hh<480?[W*.13,Hh*.70,34]:[W>520?W/2-170:Math.max(48,W*.155),Hh<620?112:128,Hh<620?26:32];
 const par=(c,on,l,t)=>{const p=el.parentNode&&el.parentNode.parentNode;if(!p)return;if(c)p.classList.toggle(c,!!on);else{p.style.setProperty('--ck-l',l+'px');p.style.setProperty('--ck-t',t+'px')}};
 function unpaper(){page='';hint.s=null;bt.dataset.k='';pg.classList.remove('ck-on');pg.hidden=true;ft.hidden=false;el.classList.remove('ck-paged');par('ck-paper',false);delete el.dataset.page;cv.style.opacity=1;if(G)geo()}
-function showPick(){setView('sit');wake(false);paper('pick',p=>{p.append(E_('h2','','O que vamos cozinhar?'));const L=E_('div','ck-ls');if(S&&!S.kept&&cur){const b=E_('button','ck-rc ck-now'),t=E_('span','ck-tx');t.append(E_('b','',dishName(S.id,top_(S.d.sl||[]))),E_('small','','Ainda está ao lume. Continua.'));b.append(cardImg(S.id),t);b.onclick=resume;p.append(b)}for(const id of ORD){const r=RC[id],b=E_('button','ck-rc');b.dataset.id=id;const t=E_('span','ck-tx');t.append(E_('b','',r.n),E_('small','',(r.t)+' na vida real'));b.append(cardImg(id),t);b.onclick=()=>start(id);L.append(b)}p.append(L);const f=E_('div','ck-bs'),h=B_('',()=>{const M={...((H.get()||{}).mem||{})};if(tips())M.tips='off';else delete M.tips;H.set({mem:M});SND.wood();hintB(h)},'quiet');hintB(h);if(book().length)f.append(B_('Livro de receitas',()=>showBook('pick'),'quiet'));f.append(h);p.append(f)})}
+function showPick(){setView('sit');wake(false);paper('pick',p=>{p.append(E_('h2','','O que vamos cozinhar?'));const L=E_('div','ck-ls');if(S&&!S.kept&&cur){const b=E_('button','ck-rc ck-now'),t=E_('span','ck-tx');t.append(E_('b','',dishName(S.id,top_(S.d.sl||[]))),E_('small','','Ainda está ao lume. Continue.'));b.append(cardImg(S.id),t);b.onclick=resume;p.append(b)}for(const id of ORD){const r=RC[id],b=E_('button','ck-rc');b.dataset.id=id;const t=E_('span','ck-tx');t.append(E_('b','',r.n),E_('small','',(r.t)+' na vida real'));b.append(cardImg(id),t);b.onclick=()=>start(id);L.append(b)}p.append(L);const f=E_('div','ck-bs'),h=B_('',()=>{const M={...((H.get()||{}).mem||{})};if(tips())M.tips='off';else delete M.tips;H.set({mem:M});SND.wood();hintB(h)},'quiet');hintB(h);if(book().length)f.append(B_('Livro de receitas',()=>showBook('pick'),'quiet'));f.append(h);p.append(f)})}
 const hintB=h=>{h.textContent=tips()?'Dicas: sim':'Dicas: não';h.setAttribute('aria-pressed',tips())};
 function resume(){SND.paper();unpaper();view='';layTable();go(S.i,true);sync(true)}
 let stT=0;async function start(id){if(stT)return;stT=1;SND.paper();const b=pg.querySelector(`.ck-rc[data-id=${id}]`);if(b)b.classList.add('ck-go');await LD(needs(id),1800);stT=0;if(!open_||!page)return;unpaper();S={id,i:0,d:{},h:0,fk:0,in:[],ex:[],P:pot0(),day:ymd()};cur=null;HIS.length=0;potInit();view='';layTable();go(0);H.tell('cook.start.'+id,3000)}
 function showKeep(b,fresh){const[d,id,ex]=b,r=RC[id];setView('sit');paper('keep',p=>{const c=E_('div','ck-page');c.append(cardImg(id,b[3]),E_('h2','',nameB(b)),E_('p','ck-wi',line_(b)));if(noteB(b))c.append(E_('p','ck-nt',noteB(b)));p.append(c);const f=E_('div','ck-bs');if(fresh)f.append(B_('Voltar à sala',()=>H.back()));else f.append(B_('Cozinhar com a Ember',()=>start(id)));f.append(B_('Cozinhar a sério',()=>showReal(id,()=>showKeep(b,fresh)),'quiet'));if(circ().length)f.append(B_(r.cup?'Enviar uma caneca':'Enviar uma taça',()=>showSend(b,()=>showKeep(b,fresh)),'quiet'));if(fresh)f.append(B_('Livro de receitas',()=>showBook('keep',b),'quiet'));p.append(f);page_back=fresh?null:()=>showBook(bookFrom)});if(fresh)H.tell('cook.keep',3200)}
 let page_back=null,bookFrom='room';const circ=()=>{try{return(H.circle&&H.circle()||[]).filter(Boolean)}catch(e){return[]}};
-function showBook(from,b){bookFrom=from;SND.paper();setView('sit');paper('book',p=>{p.append(E_('h2','','O nosso livro de receitas'));const L=E_('div','ck-ls'),A=book().map((x,i)=>[x,i]).reverse();if(!A.length)L.append(E_('p','ck-em','Ainda está vazio. A primeira página é para o que cozinhares a seguir.'));for(const[x,i]of A){const w=E_('div','ck-row'),o=E_('button','ck-rc'),t=E_('span','ck-tx');t.append(E_('b','',nameB(x)),E_('small','',line_(x)));o.append(cardImg(x[1],x[3]),t);o.onclick=()=>showKeep(x,false);const d=E_('button','ck-out','Tirar');d.setAttribute('aria-label','Tirar: '+(nameB(x))+', '+(dayT(x[0])));d.onclick=()=>{const all=book(),j=all.findIndex(q=>q===x||JSON.stringify(q)===JSON.stringify(x));if(w.classList.contains('ck-gone')){all.splice(Math.min(i,all.length),0,x);H.set({book:all});w.classList.remove('ck-gone');d.textContent='Tirar';o.disabled=false}else if(j>=0){all.splice(j,1);H.set({book:all});w.classList.add('ck-gone');d.textContent='Voltar a pôr';o.disabled=true}SND.paper()};w.append(o,d);L.append(w)}p.append(L);const f=E_('div','ck-bs');f.append(B_('Cozinhar alguma coisa',()=>showPick()));p.append(f)});page_back=from==='pick'?showPick:from==='keep'?()=>showKeep(b,true):null}
+function showBook(from,b){bookFrom=from;SND.paper();setView('sit');paper('book',p=>{p.append(E_('h2','','O nosso livro de receitas'));const L=E_('div','ck-ls'),A=book().map((x,i)=>[x,i]).reverse();if(!A.length)L.append(E_('p','ck-em','Ainda está vazio. A primeira página é para o que cozinhar a seguir.'));for(const[x,i]of A){const w=E_('div','ck-row'),o=E_('button','ck-rc'),t=E_('span','ck-tx');t.append(E_('b','',nameB(x)),E_('small','',line_(x)));o.append(cardImg(x[1],x[3]),t);o.onclick=()=>showKeep(x,false);const d=E_('button','ck-out','Tirar');d.setAttribute('aria-label','Tirar: '+(nameB(x))+', '+(dayT(x[0])));d.onclick=()=>{const all=book(),j=all.findIndex(q=>q===x||JSON.stringify(q)===JSON.stringify(x));if(w.classList.contains('ck-gone')){all.splice(Math.min(i,all.length),0,x);H.set({book:all});w.classList.remove('ck-gone');d.textContent='Tirar';o.disabled=false}else if(j>=0){all.splice(j,1);H.set({book:all});w.classList.add('ck-gone');d.textContent='Voltar a pôr';o.disabled=true}SND.paper()};w.append(o,d);L.append(w)}p.append(L);const f=E_('div','ck-bs');f.append(B_('Cozinhar alguma coisa',()=>showPick()));p.append(f)});page_back=from==='pick'?showPick:from==='keep'?()=>showKeep(b,true):null}
 /* cook it for real: what you need, then one big step at a time. The screen stays awake */
 let WLK=null,wkOn=false;async function wake(on){wkOn=on;try{if(on&&!WLK&&navigator.wakeLock&&document.visibilityState==='visible'){const w=await navigator.wakeLock.request('screen');if(!wkOn){w.release();return}WLK=w;w.addEventListener('release',()=>{if(WLK===w)WLK=null})}else if(!on&&WLK){const w=WLK;WLK=null;await w.release()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(open_&&wkOn&&document.visibilityState==='visible')wake(true)});
 function showReal(id,bk){const r=RC[id],R=r.real;let n=-1;const need=()=>{n=-1;wake(true);paper('real',p=>{const c=E_('div','ck-page');c.append(E_('h2','',r.n),E_('p','ck-wi',(R.t)+', para '+(R.f)));const u=E_('ul');R.need.forEach(x=>{const l=E_('li');const w=Array.isArray(x);l.append(w?x[0]:x);if(w)l.append(E_('small','',x[1]));u.append(l)});c.append(u);if(R.al.length){const a=E_('p','ck-al');a.append(E_('b','','Contém: '),R.al.map(x=>x.toLowerCase()).join(', '));c.append(a)}c.append(E_('p','ck-no',R.no));p.append(c);const f=E_('div','ck-bs');f.append(B_('Começar a cozinhar',()=>step(0)));p.append(f)});page_back=()=>{wake(false);bk()}},
- step=i=>{if(i<0)return need();if(i>=R.st.length)return end();n=i;paper('real big',p=>{const b=E_('button','ck-st');b.append(E_('span','ck-n',((i+1))+' de '+(R.st.length)),E_('span','ck-bt_',R.st[i]),E_('span','ck-nx',i===R.st.length-1?'Toca quando estiver feito':'Toca para o passo seguinte'));b.onclick=()=>{SND.wood();step(i+1)};p.append(b);setTimeout(()=>b.isConnected&&b.focus({preventScroll:true}),30)});page_back=()=>step(i-1)},
- end=()=>{wake(false);paper('end',p=>{const c=E_('div','ck-page');c.append(cardImg(id),E_('h2','','Bom proveito.'),E_('p','ck-wi',r.cup?'Está quente, por isso espera um minuto.':'Desliga o fogão. Está quente, por isso espera um minuto.'));p.append(c);const f=E_('div','ck-bs');f.append(B_('Feito',bk));p.append(f)});H.face('joy',1.5);H.tell('cook.real.done',3000);page_back=()=>step(R.st.length-1)};need()}
+ step=i=>{if(i<0)return need();if(i>=R.st.length)return end();n=i;paper('real big',p=>{const b=E_('button','ck-st');b.append(E_('span','ck-n',((i+1))+' de '+(R.st.length)),E_('span','ck-bt_',R.st[i]),E_('span','ck-nx',i===R.st.length-1?'Toque quando estiver feito':'Toque para o passo seguinte'));b.onclick=()=>{SND.wood();step(i+1)};p.append(b);setTimeout(()=>b.isConnected&&b.focus({preventScroll:true}),30)});page_back=()=>step(i-1)},
+ end=()=>{wake(false);paper('end',p=>{const c=E_('div','ck-page');c.append(cardImg(id),E_('h2','','Bom proveito.'),E_('p','ck-wi',r.cup?'Está quente, por isso espera um minuto.':'Desligue o fogão. Está quente, por isso espere um minuto.'));p.append(c);const f=E_('div','ck-bs');f.append(B_('Feito',bk));p.append(f)});H.face('joy',1.5);H.tell('cook.real.done',3000);page_back=()=>step(R.st.length-1)};need()}
 /* the room may send it itself (H.direct: send() gives 'sent'), or open the writing sheet of the circle (then nothing is sent yet, so nothing is said) */
-function sendTx(b){return(RC[b[1]].cup?'Uma caneca para ti: ':'Uma taça para ti: ')+nameB(b)}
+function sendTx(b){return(RC[b[1]].cup?'Uma caneca para si: ':'Uma taça para si: ')+nameB(b)}
 const sendIt=async(b,to)=>{try{return await H.send({to,id:b[1],name:nameB(b),ex:b[2]||[],text:sendTx(b),card:'card-'+b[1],pic:picB()})}catch(e){return false}};
 /* a dish that came out differently is sent with its own picture */
 function picB(){const c=pg.querySelector('.ck-page .ck-cd canvas');try{return c?c.toDataURL('image/png'):''}catch(e){return''}}
-function showSend(b,bk){const fail=c=>{c.querySelector('h2').textContent='Não foi enviado.';c.querySelector('.ck-wi').textContent='Vê a tua internet e tenta outra vez.'};
+function showSend(b,bk){const fail=c=>{c.querySelector('h2').textContent='Não foi enviado.';c.querySelector('.ck-wi').textContent='Veja a sua internet e tente outra vez.'};
  if(!H.direct){sendIt(b).then(ok=>{if(ok===false&&open_&&page==='keep'){const c=pg.querySelector('.ck-page');if(c)fail(c)}});return}
  paper('send',p=>{const c=E_('div','ck-page');c.append(cardImg(b[1],b[3]),E_('h2','','Para quem é?'),E_('p','ck-wi',sendTx(b)));p.append(c);const f=E_('div','ck-bs');for(const n of circ()){const nm=typeof n==='string'?n:n.name||n.n,q=B_(nm,async()=>{f.querySelectorAll('button').forEach(z=>z.disabled=true);const ok=await sendIt(b,n);if(page!=='send'||!q.isConnected)return;if(ok==='sent'){c.querySelector('h2').textContent='Enviado a '+(nm)+'.';c.querySelector('.ck-wi').textContent=sendTx(b);H.face('joy',1.4);H.tell('cook.sent',3000);bell(3,.04);bell(5,.04,.12);f.textContent='';f.append(B_('Feito',bk))}else{fail(c);f.querySelectorAll('button').forEach(z=>z.disabled=false)}},'quiet');f.append(q)}p.append(f)});page_back=bk}
 
 /* ---------- while the pot heats and you play in the room ---------- */
-let rdT='',/*LTP*/rdQ=-1;function rdUi(){const on=inRoom&&S&&S.i===1;par('ck-jb',!!(on&&document.querySelector('.emb-pet .cab-lay.on .jg-ch:not([hidden])')));par('ck-rdo',!!on);par('ck-gp',!!(on&&document.querySelector('.emb-pet .cab-lay.on .gd-all')));rd.hidden=!on;if(!on)return;const p=(H.map||{})[W>Hh?'l':'p'],r=S.h>=1,t=r?'Pronto! Anda cozinhar':S.h<.4?'A aquecer':S.h<.75?'Está a ficar quente':'Quase pronto';if(t!==rdT){rdT=t;rd.lastChild.textContent=rd.title=t;/*LTP*/rd.classList.toggle('rdy',r);rd.firstChild.style.backgroundImage=`url(${H.img(RC[S.id].pot+(W>Hh?'-l':'-p'))})`;rd.classList.toggle('pan',RC[S.id].pot==='pan')}const q=Math.round(Math.min(1,S.h)*100);if(q!==rdQ)rd.style.setProperty('--q',(rdQ=q)+'%')}
+let rdT='',/*LTP*/rdQ=-1;function rdUi(){const on=inRoom&&S&&S.i===1;par('ck-jb',!!(on&&document.querySelector('.emb-pet .cab-lay.on .jg-ch:not([hidden])')));par('ck-rdo',!!on);par('ck-gp',!!(on&&document.querySelector('.emb-pet .cab-lay.on .gd-all')));rd.hidden=!on;if(!on)return;const p=(H.map||{})[W>Hh?'l':'p'],r=S.h>=1,t=r?'Pronto! Venha cozinhar':S.h<.4?'A aquecer':S.h<.75?'Está a ficar quente':'Quase pronto';if(t!==rdT){rdT=t;rd.lastChild.textContent=rd.title=t;/*LTP*/rd.classList.toggle('rdy',r);rd.firstChild.style.backgroundImage=`url(${H.img(RC[S.id].pot+(W>Hh?'-l':'-p'))})`;rd.classList.toggle('pan',RC[S.id].pot==='pan')}const q=Math.round(Math.min(1,S.h)*100);if(q!==rdQ)rd.style.setProperty('--q',(rdQ=q)+'%')}
 let prT=0;const potRoom=()=>{if(T-prT<.25)return;prT=T;H.pot({kind:RC[S.id].pot,heat:S.h,lid:true,on:true,ready:S.h>=1})};
 function toPot(){if(!inRoom)return;inRoom=false;par('ck-on',true);/*LTP*/par('ck-jb',false);par('ck-rdo',false);par('ck-gp',false);H.room(false);el.classList.remove('ck-away');rd.hidden=true;if(!S)return;if(RC[S.id].ex.some(k=>!OB[k])){LD(needs(S.id),1800).then(()=>{if(open_&&tb)sync()});layTable()}size();bt.dataset.k='';go(S.i,true)}
 
@@ -982,74 +982,74 @@ return{open,close,tick,back(){if(!open_)return false;if(inRoom)return false;if(p
    Never: guilt, "I missed you", advice, how many flowers you should pick, anything about a body. Test: tests/flow-heard.js */
 const CABFL={
 /* you step out of the window */
-'flow.out.dawn':['Bom dia! A relva ainda está molhada.','As flores estão mesmo agora a acordar.','Olha, há orvalho nas flores.','Hoje chegámos antes de toda a gente.','O sol está mesmo agora a nascer.','Aqui cheira a manhã.'],
-'flow.out.day':['Olha para estas flores todas!','Qual queres primeiro?','Cheira tão bem aqui fora.','Tu apanhas e eu seguro no ramo.','As abelhas também cá estão.','Apanha a flor que quiseres.','Que belo dia para flores.','Vamos fazer um ramo para a sala.'],
+'flow.out.dawn':['Bom dia! A relva ainda está molhada.','As flores estão mesmo agora a acordar.','Olhe, há orvalho nas flores.','Hoje chegámos antes de toda a gente.','O sol está mesmo agora a nascer.','Aqui cheira a manhã.'],
+'flow.out.day':['Olhe para estas flores todas!','Qual quer primeiro?','Cheira tão bem aqui fora.','Apanhe, que eu seguro no ramo.','As abelhas também cá estão.','Apanhe a flor que quiser.','Que belo dia para flores.','Vamos fazer um ramo para a sala.'],
 'flow.out.dusk':['Agora o céu tem a minha cor.','O sol está a pôr-se. Que bonito.','Adoro o prado ao fim da tarde.','Agora parece tudo dourado.','Está-se tão bem aqui, neste sossego.','Vamos apanhar umas flores do entardecer.'],
-'flow.out.night':['Eu sou a tua lanterna.','Está escuro, mas eu brilho.','Há flores que só abrem à noite.','Fica perto, eu ilumino o caminho.','Ouves os grilos?','Olha, pirilampos!'],
+'flow.out.night':['Eu sou a sua lanterna.','Está escuro, mas eu brilho.','Há flores que só abrem à noite.','Fique perto, eu ilumino o caminho.','Ouve os grilos?','Olhe, pirilampos!'],
 'flow.out.rain':['A chuva parou agora mesmo.','Cuidado, as flores ainda estão a pingar.','Tudo cheira a fresco depois da chuva.','Eu fico por cima da relva molhada.'],
-'flow.out.bow':['Olha para cima! Um arco-íris!','A chuva deixou-nos um arco-íris.','Um arco-íris só para nós!'],
-'flow.back':['Aqui está o teu ramo. Ainda fresco!','Guardei-te o ramo.','O teu ramo ainda cá está.','Apanhamos mais algumas?','Segurei nas tuas flores este tempo todo.'],
-'flow.days':['Cada flor que brilha é um dia que passámos juntos.|Toca numa.'],
-'flow.tulip':['As tulipas da nossa jarra cresceram!','Viste? As tulipas cresceram durante a noite.'],
-'flow.gate':['Vamos ao jardim!','Anda, eu mostro-te o jardim.','O jardim é mesmo atrás deste portão.'],
+'flow.out.bow':['Olhe para cima! Um arco-íris!','A chuva deixou-nos um arco-íris.','Um arco-íris só para nós!'],
+'flow.back':['Aqui está o seu ramo. Ainda fresco!','Guardei-lhe o ramo.','O seu ramo ainda cá está.','Apanhamos mais algumas?','Segurei nas suas flores este tempo todo.'],
+'flow.days':['Cada flor que brilha é um dia que passámos juntos.|Toque numa.'],
+'flow.tulip':['As tulipas da nossa jarra cresceram!','Viu? As tulipas cresceram durante a noite.'],
+'flow.gate':['Vamos ao jardim!','Venha, eu mostro-lhe o jardim.','O jardim é mesmo atrás deste portão.'],
 /* you come to another part of the meadow */
 'flow.at.field':['Trigo e papoilas! Adoro esta parte.','Um campo inteiro de trigo e papoilas.'],
 'flow.at.brook':['Aqui o chão está húmido. As campainhas gostam disso.','Tantas florzinhas azuis aqui.'],
-'flow.at.hedge':['Rosas-bravas! Sentes o cheiro?','As rosas-bravas crescem aqui.'],
-'flow.at.sun':['Girassóis! São mais altos do que eu.','Olha, os girassóis estão todos aqui.'],
+'flow.at.hedge':['Rosas-bravas! Sente o cheiro?','As rosas-bravas crescem aqui.'],
+'flow.at.sun':['Girassóis! São mais altos do que eu.','Olhe, os girassóis estão todos aqui.'],
 'flow.at.tulip':['Alguém plantou tulipas aqui, em tempos.','Tulipas! De todas as cores.'],
-'flow.at.lupin':['Olha que altos são os lupinos!','Os lupinos parecem torrezinhas.'],
+'flow.at.lupin':['Olhe que altos são os lupinos!','Os lupinos parecem torrezinhas.'],
 'flow.at.herb':['Aqui cheira a alfazema e hortelã.','Esta é a parte que cheira melhor.'],
 'flow.at.soft':['As flores mais macias crescem aqui.','Peónias! Têm tantas pétalas.'],
 /* the pull: each flower has its own strength, 1 to 4 */
-'flow.tough':['Esta está bem agarrada.','Puxa mais um bocadinho!','Está a vir! Continua a puxar.','Esta tem raízes fortes.','Quase! Mexeu-se um bocadinho.','Esta flor não quer largar.'],
-'flow.pull4':['Já está! Esta era forte.','Já saiu!','Belo puxão!','Ufa, esta estava mesmo presa.','Conseguiste! Esta flor estava bem agarrada.'],
+'flow.tough':['Esta está bem agarrada.','Puxe mais um bocadinho!','Está a vir! Continue a puxar.','Esta tem raízes fortes.','Quase! Mexeu-se um bocadinho.','Esta flor não quer largar.'],
+'flow.pull4':['Já está! Esta era forte.','Já saiu!','Belo puxão!','Ufa, esta estava mesmo presa.','Conseguiu! Esta flor estava bem agarrada.'],
 'flow.pull1':['Oh! Foi fácil.','Esta saiu logo.','Esta estava pronta para vir.'],
 'flow.let':['Então esta pode ficar.','Está bem, deixamos esta aqui.','Esta flor pode continuar a crescer.'],
-'flow.root':['Oh, vieram também as raízes!','Olha tanta terra!','Abana a planta, que a terra cai.','Arrancaste a planta toda!'],
+'flow.root':['Oh, vieram também as raízes!','Olhe tanta terra!','Abane a planta, que a terra cai.','Arrancou a planta toda!'],
 'flow.petal':['Oh, caiu uma pétala.','Lá vai uma pétala.','As pétalas soltam-se com tanta facilidade.'],
 /* small things that happen */
-'flow.bud':['O botão abriu!','Olha, o botão estava pronto para abrir.','Ajudaste a flor a abrir.','Olá, florzinha!'],
+'flow.bud':['O botão abriu!','Olhe, o botão estava pronto para abrir.','Ajudou a flor a abrir.','Olá, florzinha!'],
 'flow.closed':['A flor pensa que eu sou o sol.','A minha luz está a acordar a flor.','A flor estava a dormir. Agora está a abrir.','Esta flor abre quando eu me aproximo.'],
-'flow.wake':['Olha, a flor está a abrir na tua mão.','A flor acordou no ramo.','A flor abriu à minha luz.'],
-'flow.ring':['Ouviste? Sininhos!','As campainhas tocam quando lhes mexes.','Campainhas! Toca-as outra vez.'],
+'flow.wake':['Olhe, a flor está a abrir na sua mão.','A flor acordou no ramo.','A flor abriu à minha luz.'],
+'flow.ring':['Ouviu? Sininhos!','As campainhas tocam quando lhes mexe.','Campainhas! Toque-as outra vez.'],
 'flow.hive':['As abelhas vivem nesta colmeia de palha.','É daqui que vem o mel.','Olá, abelhas! Viemos só de visita.'],
 'flow.turn':['Aquele girassol está a olhar para mim!','O girassol pensa que eu sou o sol.','Olá, girassol! Eu não sou o sol.'],
-'flow.bee':['Desculpa, abelha!','Cuidado, há uma abelha nessa.','A abelha vai para outra flor.','As abelhas adoram este prado.','Adeus, abelha!'],
-'flow.lady':['Veio uma joaninha com ela!','Olha, uma joaninha no nosso ramo.','A joaninha está a subir até ao topo.'],
-'flow.fly':['Chiu, uma borboleta no nosso ramo.','Uma borboleta! Vamos ficar bem quietos.','A borboleta gosta das nossas flores.','Olha quem pousou nas nossas flores.'],
-'flow.hop':['Um gafanhoto! Viste-o?','Saltou qualquer coisa! Era um gafanhoto.','Aquele gafanhoto salta tão longe!'],
-'flow.snail':['O caracol está a esconder-se na concha.','Desculpa, caracol. Vimos em paz.','O caracol já volta a sair.','Olá, caracol. Não tenhas pressa.'],
-'flow.gust':['Ena, que vento!','Olha como a relva se mexe com o vento.','O vento faz-me abanar.'],
-'flow.walk':['Este prado nunca mais acaba.','Gosto de passear aqui contigo.','Vamos ver o que cresce ali.','Podemos andar até onde quiseres.'],
-'flow.clover':['Um trevo de quatro folhas! Dá sorte!','Encontraste um trevo de quatro folhas!','Quatro folhas! São mesmo raros.'],
-'flow.clock':['Um dente-de-leão! Sopra-o.','Pede um desejo e depois sopra.','Sopra tu. Se eu soprar, ainda me apago.','Sopra, que as sementes voam.'],
-'flow.wish':['Lá vão elas! Pediste um desejo?','Olha como as sementes voam longe.','Destas sementes vão nascer novos dentes-de-leão.','Eu também pedi um desejo. É segredo.'],
+'flow.bee':['Desculpe, abelha!','Cuidado, há uma abelha nessa.','A abelha vai para outra flor.','As abelhas adoram este prado.','Adeus, abelha!'],
+'flow.lady':['Veio uma joaninha com ela!','Olhe, uma joaninha no nosso ramo.','A joaninha está a subir até ao topo.'],
+'flow.fly':['Chiu, uma borboleta no nosso ramo.','Uma borboleta! Vamos ficar bem quietos.','A borboleta gosta das nossas flores.','Olhe quem pousou nas nossas flores.'],
+'flow.hop':['Um gafanhoto! Viu-o?','Saltou qualquer coisa! Era um gafanhoto.','Aquele gafanhoto salta tão longe!'],
+'flow.snail':['O caracol está a esconder-se na concha.','Desculpe, caracol. Vimos em paz.','O caracol já volta a sair.','Olá, caracol. Não tenhas pressa.'],
+'flow.gust':['Ena, que vento!','Olhe como a relva se mexe com o vento.','O vento faz-me abanar.'],
+'flow.walk':['Este prado nunca mais acaba.','Gosto de passear aqui consigo.','Vamos ver o que cresce ali.','Podemos andar até onde quiser.'],
+'flow.clover':['Um trevo de quatro folhas! Dá sorte!','Encontrou um trevo de quatro folhas!','Quatro folhas! São mesmo raros.'],
+'flow.clock':['Um dente-de-leão! Sopre-o.','Peça um desejo e depois sopre.','Sopre, por favor. Se eu soprar, ainda me apago.','Sopre, que as sementes voam.'],
+'flow.wish':['Lá vão elas! Pediu um desejo?','Olhe como as sementes voam longe.','Destas sementes vão nascer novos dentes-de-leão.','Eu também pedi um desejo. É segredo.'],
 /* she and the flowers */
-'flow.wear':['Uma flor para mim? Obrigada!','Olha, estou a usar uma flor!','Como é que me fica?','Acho que me fica bem.','Vou ficar com esta flor posta.','Gostas da minha flor?'],
-'flow.chin':['O meu queixo está amarelo?','Olha, o meu queixo está todo amarelo!','Queixo amarelo! Quer dizer que gosto de manteiga.'],
-'flow.bring':['Encontrei esta para ti.','Toma, esta era a mais bonita.','Eu também apanhei uma flor!','Olha o que eu encontrei!','Esta é da minha parte.','Aqui vai mais uma para o nosso ramo.','Juntamos esta?'],
-'flow.fav':['A tua preferida! Lembrei-me.','Encontrei daquelas de que mais gostas.'],
-'flow.bring.stone':['Encontrei uma pedra bonita.|É para ti.','Fui procurar uma flor e encontrei uma pedra.','Olha, uma pedra tão redondinha!'],
-'flow.bring.clock':['Encontrei um dente-de-leão! Sopra tu.','Olha, um dente-de-leão. Pede um desejo!','Cuidado, as sementes voam facilmente.'],
+'flow.wear':['Uma flor para mim? Obrigada!','Olhe, estou a usar uma flor!','Como é que me fica?','Acho que me fica bem.','Vou ficar com esta flor posta.','Gosta da minha flor?'],
+'flow.chin':['O meu queixo está amarelo?','Olhe, o meu queixo está todo amarelo!','Queixo amarelo! Quer dizer que gosto de manteiga.'],
+'flow.bring':['Encontrei esta para si.','Tome, esta era a mais bonita.','Eu também apanhei uma flor!','Olhe o que eu encontrei!','Esta é da minha parte.','Aqui vai mais uma para o nosso ramo.','Juntamos esta?'],
+'flow.fav':['A sua preferida! Lembrei-me.','Encontrei daquelas de que mais gosta.'],
+'flow.bring.stone':['Encontrei uma pedra bonita.|É para si.','Fui procurar uma flor e encontrei uma pedra.','Olhe, uma pedra tão redondinha!'],
+'flow.bring.clock':['Encontrei um dente-de-leão! É a sua vez de soprar.','Olhe, um dente-de-leão. Peça um desejo!','Cuidado, as sementes voam facilmente.'],
 'flow.off':['Está bem, essa não.','Podemos deixar essa aqui.','Essa não ficava bem? Não faz mal.'],
 /* the bunch grows */
-'flow.first':['A nossa primeira flor! Boa escolha.','Oh, essa é linda.','É um bom começo.','A primeira do nosso ramo!','Boa! Eu seguro-a por ti.'],
+'flow.first':['A nossa primeira flor! Boa escolha.','Oh, essa é linda.','É um bom começo.','A primeira do nosso ramo!','Boa! Eu seguro-a por si.'],
 'flow.n3':['Três flores. Já é um raminho.','Ficam bem juntas.','Agora parece um ramo a sério.'],
 'flow.n9':['O nosso ramo está a ficar grande!','Que ramo tão bonito.','Estas cores ficam bem juntas.','O nosso ramo cheira maravilhosamente.'],
 'flow.n20':['É mesmo um ramo grande!','Tantas flores numa só mão!','Este ramo é maior do que eu.'],
 'flow.n30':['Olá! Estou a espreitar por cima das flores.','Só vejo flores!','Nunca vi um ramo tão grande.'],
-'flow.n40':['Tens a mão cheia. Trouxe um cesto.','Vamos pôr o resto num cesto.'],
+'flow.n40':['Tem a mão cheia. Trouxe um cesto.','Vamos pôr o resto num cesto.'],
 /* the first of its kind today */
 'flow.k.p':['Uma papoila! Que vermelho tão vivo.','As pétalas da papoila são finas como papel.','Uma papoila. Adoro-as.'],
 'flow.k.P':['Uma papoila cor de laranja! Quase a minha cor.','Esta papoila parece uma chamazinha.'],
 'flow.k.d':['Uma margarida! Tão simples e tão bonita.','As margaridas fecham quando escurece.','A margarida parece um solzinho.'],
 'flow.k.c':['Uma centáurea! Que azul.','As centáureas crescem no meio do trigo.','Uma centáurea, azul como o céu.'],
 'flow.k.C':['Uma centáurea vermelho-escura! Que especial.','Não sabia que havia centáureas vermelhas.'],
-'flow.k.b':['Um botão-de-ouro! Põe-no debaixo do meu queixo.','Os botões-de-ouro brilham como manteiga.','Um botão-de-ouro. Tão amarelo!'],
+'flow.k.b':['Um botão-de-ouro! Ponha-o debaixo do meu queixo.','Os botões-de-ouro brilham como manteiga.','Um botão-de-ouro. Tão amarelo!'],
 'flow.k.o':['Um cosmos cor-de-rosa! Tão leve.','Os cosmos dançam ao vento.','Um cosmos cor-de-rosa. Que cor tão bonita.'],
 'flow.k.O':['Um cosmos branco! Tão luminoso.','O branco fica bem com todas as cores.'],
-'flow.k.l':['Alfazema! Cheira tão bem.','Agora os teus dedos cheiram a alfazema.','O cheiro da alfazema dá-me sono.'],
+'flow.k.l':['Alfazema! Cheira tão bem.','Agora os seus dedos cheiram a alfazema.','O cheiro da alfazema dá-me sono.'],
 'flow.k.n':['Uma flor da noite! Abrem no escuro.','Esta brilha à noite, como eu.'],
 'flow.k.m':['Hortelã! Dá-nos jeito para cozinhar.','Hortelã! Cheira isto.','A hortelã fresca fica bem no chá.'],
 'flow.k.x':['Um trevo da sorte para o nosso ramo!','Vamos guardar bem o da sorte.'],
@@ -1059,16 +1059,16 @@ const CABFL={
 'flow.k.i':['Um lupino cor-de-rosa! Tantas florzinhas.','Os lupinos parecem torrezinhas.'],
 'flow.k.I':['Um lupino amarelo! Parece uma vela.','Este lupino é tão luminoso como eu.'],
 'flow.k.e':['Campainhas! Cada uma é um sininho.','As campainhas gostam de chão húmido.'],
-'flow.k.h':['Um cardo! Cuidado, pica.','Os cardos picam, mas são tão bonitos.','Se pegares no cardo por baixo, não pica.'],
+'flow.k.h':['Um cardo! Cuidado, pica.','Os cardos picam, mas são tão bonitos.','Se pegar no cardo por baixo, não pica.'],
 'flow.k.g':['Uma calêndula! Cor de laranja, como eu.','As calêndulas parecem foguinhos.'],
-'flow.k.f':['Não-me-esqueças! São tão pequeninas.','São não-me-esqueças. Gosto deste nome.'],
-'flow.k.q':['Esta flor branca parece renda.','Olha, esta flor branca tem um pontinho escuro.'],
+'flow.k.f':['Não-me-esqueça! São tão pequeninas.','São não-me-esqueça. Gosto deste nome.'],
+'flow.k.q':['Esta flor branca parece renda.','Olhe, esta flor branca tem um pontinho escuro.'],
 'flow.k.r':['Uma rosa-brava! Cheira tão bem.','Uma rosa-brava. Cuidado com os espinhos!'],
 'flow.k.y':['Uma peónia! Tem tantas pétalas.','As peónias são tão grandes e macias.'],
 'flow.k.a':['Trigo! Fica bem num ramo.','Trigo dourado. Boa ideia!'],
-'flow.many':['Gostas mesmo destas, não gostas?','Mais uma! Acho que é a tua flor.','Eu também gosto destas.'],
+'flow.many':['Gosta mesmo destas, não gosta?','Mais uma! Acho que é a sua flor.','Eu também gosto destas.'],
 /* on her stone */
-'flow.tie':['Vamos atá-las em cima da minha pedra.','Põe as flores aqui.','Agora pomos o ramo bonito.','Eu ajudo-te a atar o ramo.','A minha pedra é uma boa mesa.'],
+'flow.tie':['Vamos atá-las em cima da minha pedra.','Ponha as flores aqui.','Agora pomos o ramo bonito.','Eu ajudo a atar o ramo.','A minha pedra é uma boa mesa.'],
 'flow.one':['Só uma flor. Mas das boas.','Uma flor chega.','Uma só flor também fica bonita.'],
 'flow.leaves':['Sem folhas na água. Ótimo.','Agora os caules bebem melhor.','Está muito mais arrumadinho.'],
 'flow.rib.red':['Vermelho! Fica ótimo.','Uma fita vermelha. Boa escolha.'],
@@ -1076,17 +1076,17 @@ const CABFL={
 'flow.rib.sky':['Azul! Fica tão calmo.','Uma fita azul. Gosto.'],
 'flow.rib.cream':['Creme! Suave e bonito.','A fita creme fica bem com todas as flores.'],
 'flow.rib.rose':['Cor-de-rosa! Que amoroso.','Uma fita cor-de-rosa. Linda.'],
-'flow.bow':['Fizemos um laço!','Eu puxei a outra ponta. Viste?','Que laço tão bonito.'],
+'flow.bow':['Fizemos um laço!','Eu puxei a outra ponta. Viu?','Que laço tão bonito.'],
 'flow.snip':['Tchac! Ficou direitinho.','Agora as flores cabem na jarra.','Agora os caules têm todos o mesmo tamanho.'],
 'flow.short':['Oh, os caules ficaram mesmo curtinhos!','Caules curtos. Vão ficar baixinhas na jarra.'],
-'flow.done':['Olha o que fizemos!','É um ramo lindo.','Não há outro ramo como este.','Adoro como ficou.','Fizemos isto juntos.','Dava-lhe um abraço, mas queimava-se.'],
+'flow.done':['Olhe o que fizemos!','É um ramo lindo.','Não há outro ramo como este.','Adoro como ficou.','Fizemos isto juntos.','Dava-lhe um abraço, mas queimava-se.'],
 'flow.done1':['Uma flor, na medida certa.','Esta flor vai ter um copinho só para ela.','Uma flor pode encher uma sala.'],
 'flow.same':['Todas do mesmo tipo. Fica ótimo.','Só um tipo de flor. Muito elegante.'],
 'flow.mix':['Tantas flores diferentes!','Tantos tipos num só ramo. Adoro.'],
 'flow.loose':['Sem fita. Fica bonito e selvagem.','Sem fita, as flores podem espalhar-se.'],
-'flow.ans':['Oh, gosto disso.','É uma boa resposta.','Obrigada por me contares.'],
+'flow.ans':['Oh, gosto disso.','É uma boa resposta.','Obrigada por me contar.'],
 'flow.send':['Isto vai fazer alguém sorrir.','Que coisa tão bonita para enviar.'],
-'flow.vase':['Agora a sala cheira a flores.','As flores ficam tão bem aqui.','Eu cuido das flores por ti.','Agora a sala parece mais feliz.','Bem-vindas a casa, flores!'],
+'flow.vase':['Agora a sala cheira a flores.','As flores ficam tão bem aqui.','Eu cuido das flores por si.','Agora a sala parece mais feliz.','Bem-vindas a casa, flores!'],
 'flow.dry':['Pendurei o ramo antigo a secar.','As flores antigas estão a secar na parede.','Flores novas! As antigas já podem secar.']
 };
 /* FLOW LINES END */
@@ -1322,7 +1322,7 @@ function add(f){const n0=BQ.length;if(n0<MAX){const old=LP;BQ.push({k:f.k,h:f.h}
  else{BQ.push({k:f.k,h:f.h});if(n0===MAX)tl('n40',{now:1})}
  bell(BQ.length-1,.032);nz(2600,{d:.08,v:.03});if(!ES&&Math.abs(peek()-(G.pk==null?G.ey:G.pk))>G.er*.12)home(900);if(f.from){save();ui();return}const M=(st().mint!==ymd()&&f.k==='m');save(M?{mint:ymd()}:{});vis.n=(vis.n||0)+1;vis[f.k]=(vis[f.k]||0)+1;cur.k=f.k;ui();const n=BQ.length;
  if(n===1)tl('first',{now:1});else if(n===3||n===9||n===20||n===30)tl('n'+n,{now:1});else if(vis[f.k]===1)tl('k.'+f.k,{p:.62});else if(vis[f.k]===5)tl('many',{p:.6});
- if(n===6&&!((st().tip||0)&4)){hint('Podes voltar a tirar uma flor');aft(8,()=>{if(view==='mead'&&!BLW)tipDone(4)})}
+ if(n===6&&!((st().tip||0)&4)){hint('Pode voltar a tirar uma flor');aft(8,()=>{if(view==='mead'&&!BLW)tipDone(4)})}
  H.face(n%5?'happy':'joy',1.1);if(!ES&&n>2&&vis.n>=(vis.nx||4)){vis.nx=vis.n+4+Math.floor(rn(0,4));aft(rn(1.6,3),fetch_)}}
 const cur={k:''};
 /* a ladybird rode along: it walks up to the highest flower and flies off */
@@ -1336,7 +1336,7 @@ function fetch_(){if(!open_||view!=='mead'||ES||HD_||P||BLW||FLY.length||BQ.leng
  aft(2.85,()=>{const c=CARRY;CARRY=null;ES=null;if(!c||!open_||view!=='mead')return;const e=EM();if(c.k==='stone'){fx({k:'c',x:e.x,y:e.y+e.r,vy:-60,vx:-40,g:500,s:U*.09,l:1.4,c:'#8B8F92'});th(.08,.5,130);tl('bring.stone',{now:1});return}if(c.k==='w'){tl('bring.clock',{now:1});startBlow({x:e.x,y:e.y+e.r*.6,s:.8,len:U*1.3});return}tl(c.fav&&!said.fav?(said.fav=1,'fav'):'bring',{now:1});fly({k:c.k,x:e.x,y:e.y+e.r*.5,s:.8,w:c.w,fl:c.fl,rot:0},null)})}
 
 /* ---------- a dandelion clock: blow, and the seeds go where you send them ---------- */
-let BLW=null;function startBlow(h){BLW={x:h.x,y:h.y,s:h.s||1,L:new Uint8Array(64).fill(1),n:64,t:0,px:0,py:0,sw:0,len:h.len||U*1.3,tx:W*(G.wide?.46:.42),ty:Hh*(G.low?.50:.46)};hint('Desliza ou toca para soprar');if(!said['bring.clock'])tl('clock',{gap:1})}
+let BLW=null;function startBlow(h){BLW={x:h.x,y:h.y,s:h.s||1,L:new Uint8Array(64).fill(1),n:64,t:0,px:0,py:0,sw:0,len:h.len||U*1.3,tx:W*(G.wide?.46:.42),ty:Hh*(G.low?.50:.46)};hint('Deslize ou toque para soprar');if(!said['bring.clock'])tl('clock',{gap:1})}
 function blow(a,m){const b=BLW;if(!b||b.n<=0||b.t<.15)return;SN.blow();let k=0;for(let i=64;i--&&k<m;){if(!b.L[i]||Math.random()<.35)continue;b.L[i]=0;b.n--;k++;const d=SD[i],r=U*.5;fx({k:'s',x:b.x+d[0]*r,y:b.y+d[1]*r,vx:Math.cos(a)*rn(50,150)+rn(-20,20),vy:Math.sin(a)*rn(30,80)-rn(14,50),g:-3,s:U*.27,l:rn(2.4,4.2),r:rn(-.4,.4),vr:rn(-.3,.3),w:rn(0,6)})}if(b.n<=8)endBlow()}
 function endBlow(){const b=BLW;if(!b||b.end)return;b.end=1;for(let i=0;i<64;i++)if(b.L[i]){b.L[i]=0;const d=SD[i];fx({k:'s',x:b.x+d[0]*U*.4,y:b.y+d[1]*U*.4,vx:rn(-40,40),vy:-rn(16,50),g:-3,s:U*.27,l:rn(2.2,3.6),w:rn(0,6)})}hint('');H.face('joy',1.6);tl('wish',{now:1,ms:3400});aft(.9,()=>{BLW=null;vis.nx=(vis.n||0)+4})}
 
@@ -1396,7 +1396,7 @@ function goTie(from){for(const f of FLY.splice(0))add({...f,from:1});if(!BQ.leng
  fadeIn();step(TI.lv.length?'strip':'wrap');home(700);tl(n===1?'one':'tie',{now:1})}
 let fadeT=1;const fadeIn=()=>{fadeT=H.rm?1:0};
 /* every step waits for you: more turns of the ribbon, another colour, a second cut, and one step back at any time (Manu, 24 Dec: do not jump on by itself) */
-const TH={strip:'Desliza para baixo para tirar as folhas',wrap:'Enrola uma fita à volta dos caules',bow:'Puxa a fita',snip:'Corta os caules'},TB={strip:8,wrap:16,bow:32,snip:64},tipDone=b=>{const t=st().tip||0;if(!(t&b))setS({tip:t|b});hint('')};
+const TH={strip:'Deslize para baixo para tirar as folhas',wrap:'Enrole uma fita à volta dos caules',bow:'Puxe a fita',snip:'Corte os caules'},TB={strip:8,wrap:16,bow:32,snip:64},tipDone=b=>{const t=st().tip||0;if(!(t&b))setS({tip:t|b});hint('')};
 function undo(){if(!TI)return;const s=TI.st;later=[];P=null;TI.au='';TI.k=0;SN.silk();if(s==='wrap'){TI.wr=0;TI.rib='';TI.keep=0;for(const f of TI.lv){f.a=1;f.go=0}step('strip')}else if(s==='bow'){TI.bow=0;step('wrap')}else if(s==='snip'){TI.cut=null;TI.bow=0;step(TI.wr?'bow':'wrap')}else if(s==='done'){TI.cut=null;step('snip')}}
 function step(s){TI.st=s;TI.t=0;TI.idle=0;TI.c=null;TI.k=0;ui();hint((st().tip||0)&(TB[s]||0)?'':TH[s]||'');if(s==='bow'||s==='snip')home(800);if(s==='done'){home(800);SN.chime();H.face('joy',2.4);for(let i=0;i<(H.rm?0:12);i++)petalFx(TI.x+rn(-2,2)*TI.u,TI.y-rn(1.5,4)*TI.u,PC[any(BQ).k]);const ks=new Set(BQ.map(f=>f.k));aft(.5,()=>{const s=tl(BQ.length===1?'done1':ks.size===1&&BQ.length>4?'same':!TI.wr&&Math.random()<.5?'loose':ks.size>5&&Math.random()<.5?'mix':'done',{now:1,ms:3200});aft(3.6,askOne)})}lab()}
 function stripAt(x,y){let k=0;for(const f of TI.lv){if(f.a<=0||f.go)continue;const X=TI.x+f.x*TI.u,Y=TI.y+f.y*TI.u;if(Math.abs(x-X)<TI.u*.9&&Math.abs(y-Y)<TI.u*.42){f.go=1;f.a=0;k++;SN.rip();buzz(6);fx({k:'l',n:f.n,x:X,y:Y,vx:Math.cos(f.r)*rn(60,130),vy:rn(20,70),g:120,s:TI.u*.8,r:f.r,vr:rn(-3,3)*f.s,l:rn(.9,1.4),fy:f.s})}}if(k){TI.c=null;if(TI.lv.every(f=>f.a<=0)){tipDone(8);tl('leaves',{p:.8,gap:1});aft(1.0,()=>TI&&TI.st==='strip'&&step('wrap'))}}}
@@ -1445,7 +1445,7 @@ function tieDraw(dt){const i=img('flow-stone');TI.t+=dt;TI.idle+=dt;g.setTransfo
 const shadow=(x,y,r)=>{g.globalAlpha=.28;g.fillStyle='#1C1408';g.beginPath();g.ellipse(x+r*.2,y+r*.35,r*1.05,r*.8,0,0,TAU);g.fill();g.globalAlpha=1};
 
 /* ---------- her one small question ---------- */
-const QS=[['flo','De que flor gostas mais?',()=>{const s=[...new Set(BQ.map(f=>f.k))].filter(k=>k!=='x').sort(()=>Math.random()-.5).slice(0,3);return s.length>1?s.map(k=>cap(KD[k][2])):null},a=>{const k=Object.keys(KD).find(k=>cap(KD[k][2])===a);return k?KD[k][0]:null}],['fsm','Em que reparas primeiro?',()=>['O cheiro','As cores','Os bichinhos']],['fwh','Quem sorriria com este ramo?',()=>['Alguém da minha família','Uma pessoa amiga','Eu']],['fga','Tinhas um jardim em criança?',()=>['Sim','Uma varanda','Não, mas encontrava flores']]];
+const QS=[['flo','De que flor gosta mais?',()=>{const s=[...new Set(BQ.map(f=>f.k))].filter(k=>k!=='x').sort(()=>Math.random()-.5).slice(0,3);return s.length>1?s.map(k=>cap(KD[k][2])):null},a=>{const k=Object.keys(KD).find(k=>cap(KD[k][2])===a);return k?KD[k][0]:null}],['fsm','Em que repara primeiro?',()=>['O cheiro','As cores','Os bichinhos']],['fwh','Quem sorriria com este ramo?',()=>['Alguém da minha família','Uma pessoa amiga','Eu']],['fga','Tinha um jardim em criança?',()=>['Sim','Uma varanda','Não, mas encontrava flores']]];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 async function askOne(){if(!open_||!TI||TI.st!=='done'||vis.ask||H.low||!H.ask)return;vis.ask=1;const M=(H.get()||{}).mem||{},L=QS.filter(z=>!M[z[0]]&&!(M.no||[]).includes(z[0])).map(z=>[z,z[2]()]).filter(z=>z[1]);if(!L.length)return;const[z,a]=any(L);el.classList.add('fw-ask');let r=null;try{const w=H.ask({q:z[1],a});/* her buttons are higher than she sits on small screens: she moves up a bit */const b=[...document.querySelectorAll('.emb-pet .cab-ask button')].map(b=>b.getBoundingClientRect()).filter(b=>b.width),t=Math.min(...b.map(b=>b.top))-el.getBoundingClientRect().top,s=tieSeat();if(isFinite(t)&&s[1]+s[2]*1.1>t-10)SEAT(s[0],t-14-s[2]*1.1,s[2],H.rm?1:420);r=await w}catch(_){}if(open_&&TI)home(420);
  const m={...((H.get()||{}).mem||{})};if(open_&&r){H.face('joy',1.3);H.tell('flow.ans',2800);const v=z[3]&&z[3](r);if(v){if(m.ok==null){await new Promise(f=>setTimeout(f,2700));let k=null;if(open_&&TI)try{k=await H.ask({q:'Posso lembrar-me disso?',a:['Sim','Não']})}catch(_){}if(k)m.ok=k===['Sim'][0]}if(m.ok)m[z[0]]=v}}if(!m[z[0]])m.no=[...(m.no||[]),z[0]].slice(-20);H.set({mem:m});if(el)el.classList.remove('fw-ask')}
@@ -1459,7 +1459,7 @@ function toVase(){const b={d:ymd(),k:enc(BQ),r:TI&&TI.wr?TI.rib:'',c:!TI||TI.cut
 const words=L=>{const c={};for(const f of L)c[f.k]=(c[f.k]||0)+1;const e=Object.entries(c).sort((a,b)=>b[1]-a[1]),p=e.slice(0,e.length>4?3:4).map(([k,n])=>'lma'.includes(k)?KD[k][1]:n+'\u00a0'+KD[k][n===1?1:2]);if(e.length>4)p.push('mais');return p.length>1?(p.slice(0,-1).join(', '))+' e '+(p[p.length-1]):p[0]||''};
 /* the bunch as a picture, for a note to someone */
 function pic(b){const L=lay(dec(b.k)),n=L.length,c=mk(640),x=c.getContext('2d'),R=rad(n),S={a:img('flow-a'),b:img('flow-b')};if(!S.a||!n)return'';const h=R.cy+R.ry*1.25+2.35,u=Math.min(600/h,600/((R.rx+1)*2),150),ty=(640-h*u)/2+(R.cy+R.ry*1.25+.4)*u;drawBunch(x,L,320,ty,u,{S,M:FA,tn:{c:'#FFFFFF'},low:2.0,cut:1.8,glow:0});if(b.r){const t=tod;tod='day';band(x,320,ty,u,n,3,b.r,'#FFFFFF');bowAt(x,320,ty,u,b.r,1);tod=t}return c.toDataURL('image/png')}
-function sendIt(){const b={k:enc(BQ),r:TI.wr?TI.rib:''};const ok=H.send({text:`Apanhei estas para ti: ${words(BQ)}.`,pic:pic(b),flow:1});if(ok!==false)tl('send',{now:1})}
+function sendIt(){const b={k:enc(BQ),r:TI.wr?TI.rib:''};const ok=H.send({text:`Apanhei estas para si: ${words(BQ)}.`,pic:pic(b),flow:1});if(ok!==false)tl('send',{now:1})}
 
 /* ---------- buttons and the line at the bottom ---------- */
 function ui(){if(!bt)return;const L=[];if(view==='mead'){if(BQ.length)L.push([BQ.length===1?'Levar para casa':'Atar o ramo','main',()=>goTie()])}else if(TI){const s=TI.st;const bk=['Desfazer','quiet',undo];if(s==='strip')L.push(['Deixar as folhas','quiet',()=>{TI.keep=1;step('wrap')}]);if(s==='wrap'){if(TI.wr)L.push(['Fazer o laço','main',()=>step('bow')]);else L.push(['Sem fita','quiet',()=>{TI.rib='';TI.wr=0;TI.c=null;TI.au='';step('snip')}]);if(TI.lv.length)L.push(bk)}if(s==='bow')L.push(bk);if(s==='snip')L.push(TI.cut==null?['Deixar compridos','quiet',()=>step('done')]:['Feito','main',()=>step('done')],bk);if(s==='done'){L.push(['Pôr na jarra','main',toVase]);if(H.circle&&H.circle().length)L.push(['Enviar','',sendIt]);L.push(bk)}}
@@ -1467,8 +1467,8 @@ function ui(){if(!bt)return;const L=[];if(view==='mead'){if(BQ.length)L.push([BQ
 let arr,gb;function hint(t){if(hn.textContent===t)return;hn.classList.add('fw-ch');const k=hint.k=(hint.k||0)+1;setTimeout(()=>{if(hint.k!==k)return;hn.textContent=t;hn.classList.toggle('fw-ch',!t)},hn.textContent?150:0)}
 const hintPulse=()=>{hn.classList.remove('fw-pu');void hn.offsetWidth;hn.classList.add('fw-pu')};
 /* two hints, each until you have done it once */
-function gone_hint(k){const t=st().tip||0,b=k==='pull'?1:2;if(!(t&b))setS({tip:t|b});if(view!=='mead'||BLW)return;const n=st().tip||0;hint(!(n&1)?'Puxa uma flor para cima':!(n&2)?'Desliza para andar':'')}
-const lab=()=>{if(!cv)return;const s=view==='mead'?`Prado. Esquerda e direita para andar, cima e baixo para escolher uma flor, Enter para a apanhar. ${BQ.length} no teu ramo.`:TI?{strip:'Tira as folhas de baixo. Carrega em Enter.',wrap:'Escolhe uma fita com esquerda e direita, Enter para a enrolar, Enter outra vez para o laço.',bow:'Puxa o laço. Carrega em Enter.',snip:'Corta os caules com Enter. Enter outra vez quando acabares.',done:'O ramo está pronto.'}[TI.st]||'':'';cv.setAttribute('aria-label',s)};
+function gone_hint(k){const t=st().tip||0,b=k==='pull'?1:2;if(!(t&b))setS({tip:t|b});if(view!=='mead'||BLW)return;const n=st().tip||0;hint(!(n&1)?'Puxe uma flor para cima':!(n&2)?'Deslize para andar':'')}
+const lab=()=>{if(!cv)return;const s=view==='mead'?`Prado. Esquerda e direita para andar, cima e baixo para escolher uma flor, Enter para a apanhar. ${BQ.length} no seu ramo.`:TI?{strip:'Tire as folhas de baixo. Carregue em Enter.',wrap:'Escolha uma fita com esquerda e direita, Enter para a enrolar, Enter outra vez para o laço.',bow:'Puxe o laço. Carregue em Enter.',snip:'Corte os caules com Enter. Enter outra vez quando acabar.',done:'O ramo está pronto.'}[TI.st]||'':'';cv.setAttribute('aria-label',s)};
 
 /* ---------- hand and keys ---------- */
 let pid=null;const pos=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -1490,7 +1490,7 @@ function lightUp(){const c=LIT[tod];for(const n of['a','b']){const i=img('flow-g
 const mulH=(a,b)=>{const m=mul(a,b).match(/\d+/g);return'#'+m.map(v=>(+v).toString(16).padStart(2,'0')).join('')};
 function open(h,o={}){H=h;if(!el)build();h.el.appendChild(el);el.hidden=false;document.body.appendChild(up);up.classList.remove('on');if(h.el.parentNode)h.el.parentNode.classList.add('fw-on');open_=true;view='mead';TI=null;el.classList.remove('fw-tie','fw-ask');tod=o.tod||todNow();const d=new Date();seed=d.getFullYear()*372+d.getMonth()*31+d.getDate()+d.getHours()*7;wet=!!(o.wet||tod==='dawn');bow_=!!o.wet&&(tod==='day'||tod==='dusk');T=0;cam=0;vel=0;mead.c=null;CE=new Map();gone=new Set();P=A=HD_=BLW=CARRY=ES=null;FLY=[];PT=[];ACT=[];later=[];said={};vis={};worn='';spk=-9;gust={t:rn(6,14),x:-9,on:0};nxB=2;nxF=rn(8,15);kbd=false;sel=null;pid=null;ui.k='';GR={};stepA=0;
  let s=st();if(s.now&&s.now.k&&s.now.d!==ymd()){H.set({flow:settle(s,{...s.now,r:''})});s=st()}BQ=dec(s.now&&s.now.k);LP=lay(BQ);bqA=1;days();fadeIn();size_();SEAT(G.ex,G.pk=peek(),G.er,H.rm?1:620);ui();hint('');lab();
- hb=!!img('flow-b');wait(['flow-a','flow-b','flow-ga','flow-gb','lake-'+tod+'-w'],6000).then(()=>{if(!open_)return;if(!hb&&img('flow-b')){hb=true;if(!P&&!A&&!HD_)CE=new Map()}gb.hidden=!hb||!H.garden;lightUp();el.classList.add('fw-ok');up.classList.add('on');const t=s.tip||0;if(!(t&1))hint('Puxa uma flor para cima');else if(!(t&2))hint('Desliza para andar')});
+ hb=!!img('flow-b');wait(['flow-a','flow-b','flow-ga','flow-gb','lake-'+tod+'-w'],6000).then(()=>{if(!open_)return;if(!hb&&img('flow-b')){hb=true;if(!P&&!A&&!HD_)CE=new Map()}gb.hidden=!hb||!H.garden;lightUp();el.classList.add('fw-ok');up.classList.add('on');const t=s.tip||0;if(!(t&1))hint('Puxe uma flor para cima');else if(!(t&2))hint('Deslize para andar')});
  aft(1.0,()=>tl(BQ.length?'back':o.wet?'out.rain':'out.'+tod,{now:1,ms:3000}));/* tulips go on growing in the vase */if(s.vase&&/^(..)*[tT]/.test(s.vase.k||'')&&s.vase.d<ymd()&&!s.vase.g){setS({vase:{...s.vase,g:1}});aft(7,()=>tl('tulip',{gap:1}))}
  aft(14,()=>{if(DY.length&&!vis.n)return;if(DY.length&&!st().dt){setS({dt:1});tl('days',{gap:2,ms:3400})}});setTimeout(()=>{if(open_&&cv&&kbd)cv.focus({preventScroll:true})},60)}
 function close(){if(!open_)return;/* closed with a flower in your fingers or on its way: it is yours, it goes into the bunch */const L=[HD_,...FLY].filter(f=>f&&KD[f.k]);if(L.length){for(const f of L)BQ.push({k:f.k,h:f.h==null||f===HD_?0:f.h});save()}open_=false;P=A=HD_=BLW=CARRY=ES=TI=null;FLY=[];PT=[];ACT=[];later=[];view='';if(el){el.hidden=true;el.classList.remove('fw-tie','fw-ask','fw-ok');if(el.parentNode&&el.parentNode.parentNode)el.parentNode.parentNode.classList.remove('fw-on')}/* give the memory back */cv.width=cv.height=up.width=up.height=1;up.remove();bqC=null;GR={};CE=new Map();freeT();for(const k in BW)delete BW[k];/*FST: all but the sheets the vase needs*/for(const k in IM)if(IM[k].b&&!/^flow-[vw]$/.test(k))imgFree(k)}
@@ -1523,62 +1523,62 @@ return{open,close,fade:()=>up&&up.classList.remove('on'),tick,back,resize:size_,
    Read every new line aloud: it must make sense to somebody who hears it once, without knowing the joke. The headings say when they are heard. Test: tests/jig-heard.js */
 const CABJL={
 /* the boxes are on the table */
-'jig.pick':['Que imagem fazemos?','Hora do puzzle! Qual das caixas?','Escolhe uma caixa. Qualquer uma.','Limpei o pó às tampas. Qual delas?','Estas são todas felizes.','Qual te apetece hoje?','Não me consigo decidir.|Decide tu.','Sentei-me em cima desta. Está quentinha.','Caixas! Adoro como chocalham.','Alguma com animais? Ou uma paisagem?','Uma destas quer ser escolhida.','Gosto de todas. Escolhe tu.'],
-'jig.jar':['As tuas. Escolhe tu.','O teu frasco! Escolhe qualquer uma.','Estas são tuas. Sem pressa.','Os teus dias felizes, em peças.','Qualquer uma destas. Ou nenhuma.'],
-'jig.boxes':['Está tudo como deixámos.','Nada se mexeu. Eu verifiquei.','Meio feito também está bem.','Podem esperar o tempo que quiseres.'],
-'jig.size':['Peças grandes ou pequenas?','Um curto ou um demorado?','Em quantas peças cortamos?','Poucas ou muitas? As duas servem.','Peças grandes também são acolhedoras.','Eu corto. Tu dizes o tamanho.','Peças pequenas, mais tempo à mesa.','Cortamos em grande ou em pequeno?'],
-'jig.change':['Outra coisa? Claro.','Outra imagem? Ou outras peças?','Escolhe tu. Por mim, tudo bem.','Podemos trocar quando quisermos.','Mudar pode-se. Sempre.','O que preferes, então?'],
+'jig.pick':['Que imagem fazemos?','Hora do puzzle! Qual das caixas?','Escolha uma caixa. Qualquer uma.','Limpei o pó às tampas. Qual delas?','Estas são todas felizes.','Qual lhe apetece hoje?','Não me consigo decidir.|Decida por mim.','Sentei-me em cima desta. Está quentinha.','Caixas! Adoro como chocalham.','Alguma com animais? Ou uma paisagem?','Uma destas quer ser escolhida.','Gosto de todas. A escolha é sua.'],
+'jig.jar':['As suas. A escolha é sua.','O seu frasco! Escolha qualquer uma.','Estas são suas. Sem pressa.','Os seus dias felizes, em peças.','Qualquer uma destas. Ou nenhuma.'],
+'jig.boxes':['Está tudo como deixámos.','Nada se mexeu. Eu verifiquei.','Meio feito também está bem.','Podem esperar o tempo que quiser.'],
+'jig.size':['Peças grandes ou pequenas?','Um curto ou um demorado?','Em quantas peças cortamos?','Poucas ou muitas? As duas servem.','Peças grandes também são acolhedoras.','Eu corto. Diga o tamanho.','Peças pequenas, mais tempo à mesa.','Cortamos em grande ou em pequeno?'],
+'jig.change':['Outra coisa? Claro.','Outra imagem? Ou outras peças?','A escolha é sua. Por mim, tudo bem.','Podemos trocar quando quisermos.','Mudar pode-se. Sempre.','O que prefere, então?'],
 'jig.kept':['O outro espera na caixa.','Guardei o outro para depois.','O primeiro está a salvo na caixa.','Boa troca. O outro pode esperar.'],
 /* the closed box, open, shaking */
-'jig.start':['Levanta a tampa!','Vá, abre.','A melhor parte: abri-la.','Fora a tampa! Fora a tampa!','Só está colada com esperança.','Tu levantas, eu espreito.','Uh. Esta é pesada.','Cheira a cartão novo.','Truz-truz. Quem está aí?','Ouvi qualquer coisa a mexer lá dentro.','Rufem os tambores. A tampa!'],
-'jig.open':['Olha que bela confusão!','Tantos amigos cheios de altinhos!','Olá, peças!','Isto já foi uma imagem.','Dá-lhe uma boa sacudidela.','Adoro este cheiro.','Estão todas aí. Provavelmente.','Que belo monte!','Qual de vocês é um canto?'],
-'jig.shake':['Abana, abana!','Que belo chocalhar.','Parece chuva!','Elas gostam disso.','Outra vez! Não, já chega. Outra vez!','As peças estão a dançar.'],
-'jig.first':['Começa por um canto. Encaixa no tabuleiro.','Primeiro os cantos. Encaixam bem.'],
-'jig.pour':['Cá vêm elas!','Por onde começamos?','Qualquer peça é um bom começo.','Vejo um canto. Acho eu.','Olha para elas, todas espalhadas.','Não temos plano. Gosto disso.','Aquela caiu virada para baixo. É tímida.','Com calma. Eu moro aqui.','Agora é uma mesa de puzzle a sério.'],
-'jig.pair':['Olha! Duas ainda estão de mãos dadas.','Estas duas nunca se largaram.','Duas de graça! Que sorte.','A máquina esqueceu-se destas duas.','Melhores amigas, estas duas.','Já vamos à frente! Não contes nada.','Estas duas vieram em par.'],
-'jig.how':['Queres separá-las? Abana-as.','Uma sacudidela separa-as.','Abana-as, que uma larga a outra.'],
-'jig.apart':['Pop! Separadas outra vez.','Largaram-se. Sem ressentimentos.','E agora são duas.','Esta saiu bem.','Solta outra vez. Tenta noutro sítio.','Só queria apanhar ar.'],
+'jig.start':['Levante a tampa!','Vá, abra.','A melhor parte: abri-la.','Fora a tampa! Fora a tampa!','Só está colada com esperança.','Levante, que eu espreito.','Uh. Esta é pesada.','Cheira a cartão novo.','Truz-truz. Quem está aí?','Ouvi qualquer coisa a mexer lá dentro.','Rufem os tambores. A tampa!'],
+'jig.open':['Olhe que bela confusão!','Tantos amigos cheios de altinhos!','Olá, peças!','Isto já foi uma imagem.','Dê-lhe uma boa sacudidela.','Adoro este cheiro.','Estão todas aí. Provavelmente.','Que belo monte!','Qual de vocês é um canto?'],
+'jig.shake':['Abane, abane!','Que belo chocalhar.','Parece chuva!','Elas gostam disso.','Outra vez! Não, já chega. Outra vez!','As peças estão a dançar.'],
+'jig.first':['Comece por um canto. Encaixa no tabuleiro.','Primeiro os cantos. Encaixam bem.'],
+'jig.pour':['Cá vêm elas!','Por onde começamos?','Qualquer peça é um bom começo.','Vejo um canto. Acho eu.','Olhe para elas, todas espalhadas.','Não temos plano. Gosto disso.','Aquela caiu virada para baixo. É tímida.','Com calma. Eu moro aqui.','Agora é uma mesa de puzzle a sério.'],
+'jig.pair':['Olhe! Duas ainda estão de mãos dadas.','Estas duas nunca se largaram.','Duas de graça! Que sorte.','A máquina esqueceu-se destas duas.','Melhores amigas, estas duas.','Já vamos à frente! Não conte nada.','Estas duas vieram em par.'],
+'jig.how':['Quer separá-las? Abane-as.','Uma sacudidela separa-as.','Abane-as, que uma larga a outra.'],
+'jig.apart':['Pop! Separadas outra vez.','Largaram-se. Sem ressentimentos.','E agora são duas.','Esta saiu bem.','Solte outra vez. Tente noutro sítio.','Só queria apanhar ar.'],
 /* she sorts */
-'jig.sort':['Eu procuro as da borda.','As bordas para aqui, por favor.','Primeiro as da borda. Eu vou buscar.','Sou boa com as bordas.','Eu separo. Tu começas.','Lados direitos, venham cá!','Patrulha das bordas! Não ligues.','Vou alinhá-las um bocadinho.','As direitas para a frente!','Eu trato de separar.'],
-'jig.flip':['Eu viro estas.','Caras para cima, todas!','Tímidas, virem-se.','Deixem-me ver as vossas caras.','Vira lá.'],
+'jig.sort':['Eu procuro as da borda.','As bordas para aqui, por favor.','Primeiro as da borda. Eu vou buscar.','Sou boa com as bordas.','Eu separo. O começo é seu.','Lados direitos, venham cá!','Patrulha das bordas! Não ligue.','Vou alinhá-las um bocadinho.','As direitas para a frente!','Eu trato de separar.'],
+'jig.flip':['Eu viro estas.','Caras para cima, todas!','Tímidas, virem-se.','Deixem-me ver as vossas caras.','Vire lá.'],
 /* it fits */
-'jig.fit':['Clique!','Oh, essa é boa.','Bem aconchegada.','Estava à espera disto.','Encontraste a amiga dela.','Mmm. Este som.','Foram feitas uma para a outra.','Olha, estão de mãos dadas.','Que bom olho!','Já está.','Como se nunca tivesse saído dali.','Em casa.','Essa senti até aos pés.|Eu não tenho pés.','Certinho!','Essa estava a esconder-se de mim.','Claro! Ali!','Mais um bocadinho de imagem.','Eu tinha-a tentado ao contrário.','Que bonito.','Aterragem suave.','A imagem está a aparecer.','Ah! Apanhei-te, pecinha.','As tuas mãos têm jeito para isto.','Que satisfação.','A mesa gosta deste som.','Agora essa peça parece feliz.','Encaixe perfeito.','Ia mesmo dizer que era aí.','Vês como segura?','Essa não teve pressa.','Ficou impecável.','Tinham saudades. Vê-se logo.','E fica mesmo!','Era essa!','Ouvi-a dizer obrigada.','Tens bom olho.','Como duas colherinhas.','Menos um buraco.'],
+'jig.fit':['Clique!','Oh, essa é boa.','Bem aconchegada.','Estava à espera disto.','Encontrou a amiga dela.','Mmm. Este som.','Foram feitas uma para a outra.','Olhe, estão de mãos dadas.','Que bom olho!','Já está.','Como se nunca tivesse saído dali.','Em casa.','Essa senti até aos pés.|Eu não tenho pés.','Certinho!','Essa estava a esconder-se de mim.','Claro! Ali!','Mais um bocadinho de imagem.','Eu tinha-a tentado ao contrário.','Que bonito.','Aterragem suave.','A imagem está a aparecer.','Ah! Apanhei-te, pecinha.','As suas mãos têm jeito para isto.','Que satisfação.','A mesa gosta deste som.','Agora essa peça parece feliz.','Encaixe perfeito.','Ia mesmo dizer que era aí.','Vê como segura?','Essa não teve pressa.','Ficou impecável.','Tinham saudades. Vê-se logo.','E fica mesmo!','Era essa!','Ouvi-a dizer obrigada.','Tem bom olho.','Como duas colherinhas.','Menos um buraco.'],
 'jig.two':['Duas de uma vez!','Clique duplo!','Uh, essa juntou tudo.','Uma peça, duas amigas!','Essa era uma ponte.','Agora estão todas agarradas!','Que pecinha esperta.','Isto sim, é um abraço.','Clique, clique!','Estavam à espera dos dois lados.'],
-'jig.part':['Uma ilhazinha!','Podem esperar aqui juntas.','Uma ilhazinha. Vou dar-lhe um nome.','Agora podes levá-las juntas.','Duas já são uma equipa.'],
+'jig.part':['Uma ilhazinha!','Podem esperar aqui juntas.','Uma ilhazinha. Vou dar-lhe um nome.','Agora pode levá-las juntas.','Duas já são uma equipa.'],
 /* it does not */
-'jig.no':['Quase. Mas não é essa.','Talvez seja a do lado.','Boa tentativa. Esta é esquisitinha.','Hmm. A pontinha não encaixa.','Aí não. Faz-lhe cócegas.','A mim também me pareceu bem!','Havemos de encontrar o lugar dela.','Ela só gosta de andar ao colo.','Esse espaço quer uma mais redonda.','Deixa-a descansar um bocadinho.','Eu também teria apostado nessa.','Tenta outra. Esta dorme a sesta.'],
+'jig.no':['Quase. Mas não é essa.','Talvez seja a do lado.','Boa tentativa. Esta é esquisitinha.','Hmm. A pontinha não encaixa.','Aí não. Faz-lhe cócegas.','A mim também me pareceu bem!','Havemos de encontrar o lugar dela.','Ela só gosta de andar ao colo.','Esse espaço quer uma mais redonda.','Deixe-a descansar um bocadinho.','Eu também teria apostado nessa.','Tente outra. Esta dorme a sesta.'],
 /* her turn */
-'jig.me':['Uh, posso? Estou a ver uma.','É a minha vez! Só uma.','Eu sei onde esta fica!','Deixa-me pôr uma pequenina.','Esta não para de me piscar o olho.','Espera, já sei!','Esta levo eu até lá.','Psst. Encontrei uma.','Posso pôr esta?','Já andava de olho nesta.','Só uma da minha parte!','Esta saltou-me à vista.','É a minha vez, se não te importares.','Com licença, chama a passar.','Uma para ti, uma para mim.','Deixa-me tentar.','Sonhei com esta peça.','A pequena ajudante vai a caminho!'],
+'jig.me':['Uh, posso? Estou a ver uma.','É a minha vez! Só uma.','Eu sei onde esta fica!','Deixe-me pôr uma pequenina.','Esta não para de me piscar o olho.','Espere, já sei!','Esta levo eu até lá.','Psst. Encontrei uma.','Posso pôr esta?','Já andava de olho nesta.','Só uma da minha parte!','Esta saltou-me à vista.','É a minha vez, se não se importar.','Com licença, chama a passar.','Uma para si, uma para mim.','Deixe-me tentar.','Sonhei com esta peça.','A pequena ajudante vai a caminho!'],
 'jig.oops':['Hum. Não.','Não é esta.','Parecia tão certa.','Eu queria dizer no outro sítio.','Ups. Eu tinha tanta certeza.','Não! Ninguém viu nada.','Ela não me quer aí.','Eu empurrei. Ela empurrou de volta.'],
-'jig.mine':['Pronto! Ouviste?','Eu ajudei!','Fui eu!','Clique! Essa é minha.','Só a chamusquei um bocadinho.','Tcharam. É a tua vez.','Vês? O fogo pode ser útil.','Viste isto? E sem mãos!','Uma da minha parte, com carinho.','No fundo, sou uma profissional.','Só demorei cem anos.','Orgulhosa. Muito orgulhosa.'],
-'jig.yours':['Oh! Fica tu com ela.','É tua! Estava só a aquecê-la.','Tu levas. Eu bato palmas.','Pronto, pronto, é tua!','Ainda bem. Era pesada.'],
+'jig.mine':['Pronto! Ouviu?','Eu ajudei!','Fui eu!','Clique! Essa é minha.','Só a chamusquei um bocadinho.','Tcharam. É a sua vez.','Vê? O fogo pode ser útil.','Viu isto? E sem mãos!','Uma da minha parte, com carinho.','No fundo, sou uma profissional.','Só demorei cem anos.','Orgulhosa. Muito orgulhosa.'],
+'jig.yours':['Oh! Fique com ela.','É sua! Estava só a aquecê-la.','Leve-a. Eu bato palmas.','Pronto, pronto, é sua!','Ainda bem. Era pesada.'],
 /* you ask her, or you have been still for a while */
-'jig.nudge':['Olha para esta.','Tenta esta!','Eu escolhia esta.','Esta é fácil. Eu espreitei.','E esta aqui?','Acho que a seguir é esta.','Esta está quase em casa.'],
-'jig.near':['Fica onde brilha.','Vês o sítio quentinho?','Mesmo ali, onde brilha.','Vou iluminar o lugar dela.'],
-'jig.lay':['Eu acompanho-a a casa.','Anda, pequenina.','Esta ponho eu.','Deixa-me levá-la.','Olha para mim.'],
-'jig.odd':['Todas postas! Mas algo está estranho.|Toca-me, se quiseres.','Cheio! Hmm, olha bem.|Eu posso ajudar. Toca-me.','Os lugares estão todos ocupados.|Acho que uma está esquisita.'],
+'jig.nudge':['Olhe para esta.','Tente esta!','Eu escolhia esta.','Esta é fácil. Eu espreitei.','E esta aqui?','Acho que a seguir é esta.','Esta está quase em casa.'],
+'jig.near':['Fica onde brilha.','Vê o sítio quentinho?','Mesmo ali, onde brilha.','Vou iluminar o lugar dela.'],
+'jig.lay':['Eu acompanho-a a casa.','Anda, pequenina.','Esta ponho eu.','Deixe-me levá-la.','Olhe para mim.'],
+'jig.odd':['Todas postas! Mas algo está estranho.|Toque-me, se quiser.','Cheio! Hmm, olhe bem.|Eu posso ajudar. Toque-me.','Os lugares estão todos ocupados.|Acho que uma está esquisita.'],
 'jig.odd.one':['Esta parece-me um bocado estranha.','Será que esta está feliz aqui?','Eu olhava outra vez para esta.','Hum. Esta aqui, talvez.'],
-'jig.stuck':['Toca-me, que eu encontro uma.','Queres uma pista? Toca-me.','Eu também posso procurar. Toca-me.','Tenho uma ideia. Toca-me.','Sem pressa. Toca-me, se quiseres.'],
-'jig.chat':['Este é o meu tipo de silêncio preferido.','Gosto de te ver a procurar.','Agora caía bem uma chávena de chá.','Também ouves a lareira?','Podíamos ficar aqui a noite toda.','Contei-as todas. Depois esqueci-me.','As peças de céu parecem-me todas iguais.','Uma vez comi um canto. Desculpa.','Olhar para a tampa não é batota.','Cheira a domingo de chuva.','Procurar faz parte.','Podes parar quando quiseres.|Fica tudo assim.','Aqui guardo as faíscas para mim.','Uma delas parece um pato.','Esta mesa já viu muitos puzzles.','Nunca ninguém apressou um puzzle.','Também gosto das simples.'],
-'jig.back':['Está tudo onde deixaste.','Não mexi em nada. Quase.','Olha, ainda está tudo aqui.','Onde íamos? Ah, aqui.','Guardei as peças.','A nossa mesa, tal e qual. Que bom.','Mantive-o quentinho.'],
+'jig.stuck':['Toque-me, que eu encontro uma.','Quer uma pista? Toque-me.','Eu também posso procurar. Toque-me.','Tenho uma ideia. Toque-me.','Sem pressa. Toque-me, se quiser.'],
+'jig.chat':['Este é o meu tipo de silêncio preferido.','Gosto de ver como procura.','Agora caía bem uma chávena de chá.','Também ouve a lareira?','Podíamos ficar aqui a noite toda.','Contei-as todas. Depois esqueci-me.','As peças de céu parecem-me todas iguais.','Uma vez comi um canto. Desculpe.','Olhar para a tampa não é batota.','Cheira a domingo de chuva.','Procurar faz parte.','Pode parar quando quiser.|Fica tudo assim.','Aqui guardo as faíscas para mim.','Uma delas parece um pato.','Esta mesa já viu muitos puzzles.','Nunca ninguém apressou um puzzle.','Também gosto das simples.'],
+'jig.back':['Está tudo onde deixou.','Não mexi em nada. Quase.','Olhe, ainda está tudo aqui.','Onde íamos? Ah, aqui.','Guardei as peças.','A nossa mesa, tal e qual. Que bom.','Mantive-o quentinho.'],
 /* stages */
 'jig.edge':['A borda toda! Agora temos uma moldura.','Uma cerca! Agora ninguém foge.','A volta toda!','A parte de fora está feita.','Borda feita. Agora o meio, que é divertido.','Paredes prontas. Agora, a sala.','Uma moldura cheia de nada. Por agora.','Quatro cantos, todos agarrados.'],
-'jig.half':['Já consigo ver o que é!','Agora há mais imagem do que mesa.','Uh. Agora já a vejo.','Já é metade de uma coisa feliz.','Olha como cresce.','Agora há mais imagem do que buracos.','Eu sei o que é aquilo!','Oh, vai ficar linda.'],
-'jig.last':['A última é tua.','Falta uma. Põe-na tu.','Vá. O melhor clique de todos.','Chiu. Última peça.','Não estou a olhar. Estou a olhar!','Põe-na tu. Eu sustenho a respiração.','A última! Tremem-me os joelhos!|Eu não tenho joelhos.','Guardei a última para ti.','Rufem os tambores, por favor.|Não tenho aqui nenhum tambor.','Um buraco, uma peça e tu.'],
-'jig.missing':['Falta uma!|Estará debaixo de mim? Toca-me.','Onde está a última?|Eu não a comi.','Falta uma! Procura por baixo.','Hmm. Um buraco.|Vê debaixo da tampa. Ou de mim.','Falta-nos uma.|Sinto aqui um altinho.','Alguém está escondido!|Vê debaixo de mim, ou da tampa.'],
-'jig.found.her':['Oh. Estava sentada em cima dela.','Estava debaixo de mim! Tão quentinha.','Então era isto que me fazia cócegas.','Encontrei-a! Não perguntes onde.','Estava a chocá-la.'],
+'jig.half':['Já consigo ver o que é!','Agora há mais imagem do que mesa.','Uh. Agora já a vejo.','Já é metade de uma coisa feliz.','Olhe como cresce.','Agora há mais imagem do que buracos.','Eu sei o que é aquilo!','Oh, vai ficar linda.'],
+'jig.last':['A última é sua.','Falta uma. É para si.','Vá. O melhor clique de todos.','Chiu. Última peça.','Não estou a olhar. Estou a olhar!','Ponha-a lá. Eu sustenho a respiração.','A última! Tremem-me os joelhos!|Eu não tenho joelhos.','Guardei a última para si.','Rufem os tambores, por favor.|Não tenho aqui nenhum tambor.','Um buraco, uma peça e as suas mãos.'],
+'jig.missing':['Falta uma!|Estará debaixo de mim? Toque-me.','Onde está a última?|Eu não a comi.','Falta uma! Procure por baixo.','Hmm. Um buraco.|Veja debaixo da tampa. Ou de mim.','Falta-nos uma.|Sinto aqui um altinho.','Alguém está escondido!|Veja debaixo de mim, ou da tampa.'],
+'jig.found.her':['Oh. Estava sentada em cima dela.','Estava debaixo de mim! Tão quentinha.','Então era isto que me fazia cócegas.','Encontrei-a! Não pergunte onde.','Estava a chocá-la.'],
 'jig.found.lid':['Debaixo da tampa! Que marota.','Aí estás tu, escondidinha!','Era a tampa que a tinha.','Cucu, última peça!','Queria ser a última a ser encontrada.'],
 /* the end */
-'jig.done':['Conseguimos! Olha!','Está toda! Até ao último bocadinho!','Olha a imagem toda!','Está inteira outra vez!','Não sobrou uma única peça!','Olha o que as tuas mãos fizeram.','Transformámos aquela confusão nisto!','E já estão todas em casa.','Já não há buracos!','De um monte a isto!'],
-'jig.hand':['Passa-lhe a mão por cima.','Com jeitinho. Soltam-se sozinhas.','Uma festinha. Ouves os estalinhos?','Lá saem elas, uma a uma.','Solta-as. Começamos outra vez.','Esta é a parte que estala!','Prontas para voltarem a ser peças?'],
+'jig.done':['Conseguimos! Olhe!','Está toda! Até ao último bocadinho!','Olhe a imagem toda!','Está inteira outra vez!','Não sobrou uma única peça!','Olhe o que as suas mãos fizeram.','Transformámos aquela confusão nisto!','E já estão todas em casa.','Já não há buracos!','De um monte a isto!'],
+'jig.hand':['Passe-lhe a mão por cima.','Com jeitinho. Soltam-se sozinhas.','Uma festinha. Ouve os estalinhos?','Lá saem elas, uma a uma.','Solte-as. Começamos outra vez.','Esta é a parte que estala!','Prontas para voltarem a ser peças?'],
 'jig.crumbs':['Tudo de volta à caixa!','E agora, do princípio.','Peças outra vez! Tinham saudades.','Adoro este estalar.','A mesma imagem, uma nova noite.','Nada partido. Só solto.','Segunda volta!'],
 'jig.rest':['Ainda cá está. Ainda bonita.','Não parei de olhar para ela.','A nossa imagem! Está intacta.','Na parede, ou fica mais aqui?','Dormiu aqui. Eu também.','Vai para a parede?','Andei à volta dela o dia todo.'],
 'jig.leave':['Pode ficar aqui. Eu guardo-a.','Ainda bem. Quero olhar mais tempo.','Fica mesmo onde está.','Sem pressa. A parede pode esperar.','Eu mantenho-a quentinha. Não demasiado.','Arte de mesa. Muito moderno.'],
-'jig.awake':['Mexeu-se! Viste?','E aconteceu mesmo.','É uma história verdadeira, sabes?','Bom dia, imagem!','Olha para esta luz toda.','Algures, esse foi um bom dia.','Era mesmo assim.','E foi assim naquele dia.','Melhor do que a tampa!'],
-'jig.awake.mine':['Aqui está. É tua.','Olha para aquela luz.','Esta é do teu frasco.','Fica bem ao pé do fogo.','É tua, e está inteirinha.'],
+'jig.awake':['Mexeu-se! Viu?','E aconteceu mesmo.','É uma história verdadeira, sabe?','Bom dia, imagem!','Olhe para esta luz toda.','Algures, esse foi um bom dia.','Era mesmo assim.','E foi assim naquele dia.','Melhor do que a tampa!'],
+'jig.awake.mine':['Aqui está. É sua.','Olhe para aquela luz.','Esta é do seu frasco.','Fica bem ao pé do fogo.','É sua, e está inteirinha.'],
 'jig.ans':['É bom saber!','Uh. Eu também, acho eu.','Gosto dessa resposta.','Vou pensar nisso esta noite.','Sim! Quer dizer, claro.','Isso diz muito. Coisas boas.','Ah! Eu sabia. Mais ou menos.'],
-'jig.hang':['Está direito? Um bocadinho à esquerda. Aí.','Aquela parede precisava de qualquer coisa.','E lá vai ela!','Agora a cabana está mais acolhedora.','Vou olhar para ela todas as noites.','A melhor parede da floresta.','Espera. Espera. Perfeito.','Um prego, uma imagem, e já está.'],
-'jig.one':['Lembro-me deste!','Foi uma boa noite.','Fomos nós que fizemos. Tu e eu.','Ainda está bonito, olha.','Cada peça, à mão.']
+'jig.hang':['Está direito? Um bocadinho à esquerda. Aí.','Aquela parede precisava de qualquer coisa.','E lá vai ela!','Agora a cabana está mais acolhedora.','Vou olhar para ela todas as noites.','A melhor parede da floresta.','Espere. Espere. Perfeito.','Um prego, uma imagem, e já está.'],
+'jig.one':['Lembro-me deste!','Foi uma boa noite.','Fomos nós que fizemos. Que dupla!','Ainda está bonito, olhe.','Cada peça, à mão.']
 };
 /* PUZZLE START (23 Dec 2026): do a jigsaw with Ember. The picture is one of your own happy things or a story from the Feed.
    Room gives `host` (CONTRACT.md, "Room gives Cook this host"). Everything is drawn on one canvas; only choosing and the end are normal page parts.
@@ -1626,7 +1626,7 @@ steps:[['p','mist',7,0,.15,1,.75],['p','bird',6],['s',.0,.75,1,1,.008]],roman:[[
 calf:[['n',.42,.62,.13,.34,6,.42,.36,2.8],['n',.17,.42,.15,.22,4,.27,.40,2.1],['n',.69,.80,.13,.40,-3,.62,.40,3.6]],roam:[['s',0,.62,1,.95,.008],['n',.675,.42,.075,.15,6,.67,.58,2.4],['n',.555,.27,.08,.17,-5,.54,.44,3.1]],beak:[['s',.12,0,.62,.50,.012],['s',.72,.25,1,.9,.012],['n',.73,.20,.22,.24,-5,.65,.42,2.8]],paper:[['s',.62,0,1,.75,.012],['s',0,0,.32,.35,.012],['n',.59,.42,.13,.22,3,.52,.55,3],['p','fly',2]],garden:[['s',0,.12,.62,.62,.012],['s',.3,.42,1,.95,.006],['p','fly',4]],walrus:[['b',.45,.52,.44,.28,.018],['n',.33,.34,.14,.28,4,.36,.62,3.4],['p','snow',46]],bears:[['s',.5,0,1,.5,.010],['n',.555,.50,.15,.19,4,.47,.55,3],['p','leaf',6]],
 dark:[['w',0,.17,1,.37,.004],['s',.3,.80,1,1,.010],['p','bird',7,0,.05,1,.3],['p','mist',4,0,0,1,.16]],iguana:[['s',.62,0,1,.6,.012],['n',.23,.37,.16,.20,5,.38,.50,2.6]],jaguar:[['s',0,0,1,.42,.012],['n',.90,.52,.12,.20,11,.84,.62,2.2],['n',.40,.46,.10,.17,4,.48,.50,3]],tigers:[['s',0,0,1,.52,.016],['n',.655,.605,.06,.07,10,.62,.60,2],['p','seed',16]],tower:[['w',0,.90,1,1,.006],['p','bird',7],['p','lamp',16,.08,.34,.97,.8]],trees:[['s',.18,.12,.80,.66,.010],['p','seed',14]],lyon:[['p','bird',6],['p','mist',3,.55,0,1,.4],['g',.75,.45,.2,.3]]};
 /* one small question while the box is open. The first one changes what she does next time */
-const QS=[['edge','Primeiro as bordas, ou o meio?',['Primeiro as bordas','O meio'],a=>a[0]==='E'?'Primeiro as bordas, como tu gostas.':'Primeiro o meio, como tu gostas.'],['alone','Cantarolas enquanto fazes puzzles?',['Sim','Nunca','Estou a cantarolar agora']],['sea','Onde preferias estar?',['À beira-mar','Na montanha','Mesmo aqui']],['paw','Quem seria o melhor ajudante de puzzles?',['Um gato','Um cão','Um polvo']],['wall','Que divisão precisa de um quadro novo?',['A cozinha','O quarto','O corredor','Todos']],['hard','O que é mais difícil de montar?',['O céu','A relva','Água']],['box','Olhas para a tampa?',['A toda a hora','De vez em quando','Nunca']]];
+const QS=[['edge','Primeiro as bordas, ou o meio?',['Primeiro as bordas','O meio'],a=>a[0]==='E'?'Primeiro as bordas, como gosta.':'Primeiro o meio, como gosta.'],['alone','Cantarola enquanto faz puzzles?',['Sim','Nunca','Estou a cantarolar agora']],['sea','Onde preferia estar?',['À beira-mar','Na montanha','Mesmo aqui']],['paw','Quem seria o melhor ajudante de puzzles?',['Um gato','Um cão','Um polvo']],['wall','Que divisão precisa de um quadro novo?',['A cozinha','O quarto','O corredor','Todos']],['hard','O que é mais difícil de montar?',['O céu','A relva','Água']],['box','Olha para a tampa?',['A toda a hora','De vez em quando','Nunca']]];
 
 let H=null,el,bg,cv,g,pg,ft,hn,bt,lv,bE,bL,bC,bP,W=0,Hh=0,D=1,SA=[0,0,0,0],open_=false,page='',T=0,dirty=true,wideM=false,low=false,B=null,TR=null,HD=null,LD=null,cw=0,ch=0,kbd=false;
 let J=null,N=null,PZ=null,GS=[],tray=[],held=null,sel=null,pd=null,sx=0,sv=0,IM=null,pmat=null,FX=null,RV=null,asking=0,BT=[],SM=[],FLS=[],em=null,jobs=[],tm=[],help=null,lastOk=0,tries=0,asked=0,mine=0,vw=null,kf=null,bx=null,seq=0;
@@ -1745,7 +1745,7 @@ function make(p,n){const o=p.o,[c,r]=DIM(n,o);kept=tidy();N={p:{s:p.s,k:p.k},o,c
 let kept=false;function restore(n){N={...n,hid:null};mine=+n.m||0;build();GS=[];tray=[];for(const[x,y,f,ps]of n.g){const q={ps:[...ps],x:+x||0,y:+y||0,tr:!!(f&1),fl:f&2?-1:1,fix:!!(f&4),on:!!(f&8),r0:rn(-.07,.07),sc:1};GS.push(q);if(q.tr)tray.push(q);hc(q)}if(Array.isArray(n.h)&&n.h[0]>=0){const q=GS.find(q=>q.ps.includes(n.h[0])&&!q.fix);if(q){N.hid={g:q,w:n.h[1]==='lid'?'lid':'her'};tray=tray.filter(t=>t!==q);q.tr=false}}}
 async function start(){const s=++seq;IM=null;clearT();pg0();hint('');size();const[i]=await Promise.all([picOf(N.p),load('jig-board'),load('jig-tray'),load('jig-lid'+N.o.toLowerCase())]);if(s!==seq||!open_)return;
  if(!i){N=null;GS=[];say('Esta imagem não abre agora. Escolhemos outra?',4200);showPick();return}
- IM=i;const st=N.st;if(st<2){size();for(const q of GS){q.tr=false}bx={o:st,x:0,y:0,vx:0,t:0,lt:st?1:0};pile();hint(st?'Abana a caixa e larga':'Levanta a tampa');if(!st)tell(kept?'kept':'start',3200);kept=false;save();cv.focus({preventScroll:true})}
+ IM=i;const st=N.st;if(st<2){size();for(const q of GS){q.tr=false}bx={o:st,x:0,y:0,vx:0,t:0,lt:st?1:0};pile();hint(st?'Abane a caixa e largue':'Levante a tampa');if(!st)tell(kept?'kept':'start',3200);kept=false;save();cv.focus({preventScroll:true})}
  else{bx=null;size();if(st===3){ready();return}if(done()){finish(PZ[0]);return}conform();tell('back',3000);lastOk=T;later(900,idle)}
  dirty=true}
 const vis=()=>GS.filter(q=>!(N.hid&&N.hid.g===q));
@@ -1753,7 +1753,7 @@ const vis=()=>GS.filter(q=>!(N.hid&&N.hid.g===q));
 /* ---------- the box: lift the lid, shake it, tip it out ---------- */
 const boxR=()=>{const k=low?.80:.86,w=Math.min(B.w*k,wideM?430:320),h=w/(N.o==='P'?.785:1.275),W_=Math.min(1,(Hh-(low?40:HD.hd+110))/h);const a=w*W_,b=h*W_;return{x:B.x+B.w/2-a/2+bx.x,y:B.y+B.h/2-b/2+bx.y-(low?0:10),w:a,h:b}};
 function pile(){const b=boxR();for(const q of GS){q.bu=rn(.17,.83);q.bv=rn(.15,.85);q.rot=rn(-.7,.7);q.sc=Math.min(.8,b.w/(cw*4.2))}}
-function lidOff(){if(!bx||bx.o)return;btns([]);bx.o=1;bx.lt=0;N.st=1;SND.lid();H.face('joy',1.4);hint('Abana a caixa e larga');tell('open',2600);save();dirty=true;if(J.c>1&&!H.low&&Math.random()<.6)later(2300,askOne)}
+function lidOff(){if(!bx||bx.o)return;btns([]);bx.o=1;bx.lt=0;N.st=1;SND.lid();H.face('joy',1.4);hint('Abane a caixa e largue');tell('open',2600);save();dirty=true;if(J.c>1&&!H.low&&Math.random()<.6)later(2300,askOne)}
 function shake(dx,dy){const v=Math.hypot(dx,dy);bx.sh=(bx.sh||0)+v;if(v>2)for(const q of GS){const k=rn(.2,1)*.0035;q.bu=cl(q.bu-dx*k,.12,.88);q.bv=cl(q.bv-dy*k,.12,.88);q.rot+=dx*rn(-.006,.006);if(v>9&&Math.random()<.018&&q.ps.length<2)q.fl*=-1}if(bx.sh>26){bx.sh=0;SND.rat(cl(v/14,.4,1.3));bx.n=(bx.n||0)+1;if(bx.n===14)tell('shake',2000)}dirty=true}
 /* on a phone the box itself becomes the tray you take the pieces from. On a big screen the pieces fall out on the table */
 async function askOne(){if(asked||!bx||bx.o!==1||pd)return;const m0=(H.get()||{}).mem||{},L=QS.filter(z=>!m0[z[0]]&&!(m0.no||[]).includes(z[0]));if(!L.length)return;asked=1;const z=L[0][0]==='edge'?L[0]:any(L),s=seq,q=async o=>{asking=1;el.classList.add('jg-ask');let a=null;try{a=await H.ask(o)}catch(e){}asking=0;if(el)el.classList.remove('jg-ask');return open_&&s===seq?a:null};
@@ -1933,7 +1933,7 @@ function again_(){if(!RV||RV.ap||RV.fr||H.rm)return;if(RV.u<UL){if(RV.u>U0)RV.u=
 function center(now,low_){const a=N.o==='P'?.75:4/3,tp=low?18:HD.hd+(wideM?22:16),bo=low_||(low?22:(wideM?150:172)+SA[2]),lf=low?Math.max(178,W*.23)+SA[3]+16:24,rt=low?200:24,aw=W-lf-rt,ah=Hh-tp-bo,w=Math.min(aw,ah*a,wideM?760:1e4),h=w/a,v={x:lf+(aw-w)/2,y:tp+(ah-h)/2,w,h};if(now)vw={...v};vw.to=v}
 
 /* ---------- take it apart: run your hand over it, the pieces come loose one by one and fall into the box. Nothing breaks ---------- */
-function apart(d,from){const go=()=>{pg0();bx=null;RV.ap={L:PZ.map(()=>null),n:0,all:0};RV.u=U1;vw.to={x:B.x,y:B.y,w:B.w,h:B.h};el.classList.add('jg-wk');hint('Passa a mão por cima');tell('hand',3600);cv.focus({preventScroll:true});dirty=true};
+function apart(d,from){const go=()=>{pg0();bx=null;RV.ap={L:PZ.map(()=>null),n:0,all:0};RV.u=U1;vw.to={x:B.x,y:B.y,w:B.w,h:B.h};el.classList.add('jg-wk');hint('Passe a mão por cima');tell('hand',3600);cv.focus({preventScroll:true});dirty=true};
  if(!d){go();back_=()=>{RV.ap=null;center();el.classList.add('jg-wk');endPage(true)};return}
  const s=++seq,old=J.now;clearT();const e=ofD(d);restore({p:{...d.p},o:d.o||'P',...e,st:3,g:[[0,0,4,Array.from({length:e.c*e.r},(_,i)=>i)]],h:0,m:0});N.hg=1;IM=null;Promise.all([picOf(N.p),load('jig-board'),load('jig-tray'),load('jig-frame'),load('jig-lid'+N.o.toLowerCase())]).then(([i])=>{if(s!==seq||!open_)return;if(!i){N=null;GS=[];say('Esta imagem não abre agora.',3600);showWall(from);return}IM=i;RV={u:U1,x:0,y:0,r:1,fr:hung(d)?1:0,fo:1};size();center(true);go();RV.d=d;RV.old=old;back_=()=>{N=null;GS=[];RV=null;IM=null;seq++;clearT();showWall(from)}})}
 function pop(i,x){const a=RV.ap;if(a.L[i])return;a.L[i]={r:rn(-.24,.24),x:rn(-.10,.10)*cw,y:rn(-.08,.12)*ch,t:0};a.n++;if(x)return;nz(rn(1300,2300),{d:.03,v:.15});thump(.07,.004,rn(150,230));if(a.n%3===0)buzz(5);if(!H.rm){const p=PZ[i];for(let k=0;k<2;k++)BT.push({x:vw.x+(p.x+rn(0,1))/N.c*vw.w,y:vw.y+(p.y+rn(0,1))/N.r*vw.h,vx:rn(-40,40),vy:rn(-60,-10),r:rn(.7,1.6),c:any(['#D9C8A6','#BCAB8E','#EFE3C8']),t:0,l:rn(.35,.7)})}}
@@ -2012,7 +2012,7 @@ function drawWake(dt){if(RV.gone)return;const v=vw,t=v.to,bi=pic('jig-board');if
 
 /* ---------- every frame. Nothing is drawn when nothing moves ---------- */
 function tick(dt){if(!open_)return;dt=Math.min(dt||0,.05);T+=dt;if(page&&page!=='lid'&&page!=='end'){runJobs(dt);if(dirty){draw(0);dirty=false}return}if(!N||!IM)return;runJobs(dt);
- if(bx&&bx.in<1){const a=bx.in;bx.in=Math.min(1,bx.in+dt/(H.rm?.1:1.05));dirty=true;if(Math.random()<dt*16&&bx.in>.3)SND.rat();if(a<1&&bx.in>=1){bx.ok=T;SND.rat(1.2);hint('Abana a caixa e larga')}}if(bx){if(bx.o&&bx.lt<1){bx.lt=Math.min(1,bx.lt+dt*(H.rm?8:1.5));dirty=true}if(bx.o<2&&!pd&&(Math.abs(bx.x)>.5||Math.abs(bx.y)>.5)&&bx.o<1){bx.x=near(bx.x,0,8,dt);bx.y=near(bx.y,0,8,dt);dirty=true}if(bx.o===2){bx.t=Math.min(1,bx.t+dt*(H.rm?9:2.4));dirty=true;if(bx.t>=1)bx=null}}
+ if(bx&&bx.in<1){const a=bx.in;bx.in=Math.min(1,bx.in+dt/(H.rm?.1:1.05));dirty=true;if(Math.random()<dt*16&&bx.in>.3)SND.rat();if(a<1&&bx.in>=1){bx.ok=T;SND.rat(1.2);hint('Abane a caixa e largue')}}if(bx){if(bx.o&&bx.lt<1){bx.lt=Math.min(1,bx.lt+dt*(H.rm?8:1.5));dirty=true}if(bx.o<2&&!pd&&(Math.abs(bx.x)>.5||Math.abs(bx.y)>.5)&&bx.o<1){bx.x=near(bx.x,0,8,dt);bx.y=near(bx.y,0,8,dt);dirty=true}if(bx.o===2){bx.t=Math.min(1,bx.t+dt*(H.rm?9:2.4));dirty=true;if(bx.t>=1)bx=null}}
  if(pd&&pd.k==='tray'&&pd.q&&!pd.sc&&pd.tc&&T-pd.t>.24&&pd.m<9){lift(pd.q,pd.x,pd.y,pd.tc);pd.k='hold'}
  if(pd&&pd.m<7&&!pd.hw&&T-pd.t>.32&&(pd.k==='pc'&&pd.q.ps.length>1&&pd.q.fl>0||pd.k==='mat'&&pd.fi!=null&&owner(pd.fi).ps.length>1)){pd.hw=1;buzz(3);SND.press();FLS.push({i:pd.k==='pc'?under(pd.q,pd.x,pd.y):pd.fi,t:.12,a:.8})}
  if(pd&&pd.m<7&&T-pd.t>.68&&(pd.k==='pc'&&pd.q.ps.length>1&&!pd.q.fix&&!pd.q.tr||pd.k==='mat'&&pd.fi!=null))hold();
@@ -2046,7 +2046,7 @@ function showPick(more){N=null;GS=[];tray=[];IM=null;RV=null;bx=null;help=null;h
  const G=document.createElement('div');G.className='jg-gr';const add=(p,t)=>G.appendChild(lidBtn({s:'f',k:p[0]},p[1],t,()=>showSize({s:'f',k:p[0],o:p[1]})));
  /* the one that still lies on the table comes first */if(now)G.appendChild(halfBtn(now,goOn,'Continuar'));if(s1)add(s1,'You saved this');for(const p of ps)add(p,'');
  /* your own photos stay under a plain lid until you open it: she never brings one up by herself */
- if(jar.length)G.appendChild(lidBtn(null,'L','O teu frasco de sorrisos',showJar,(q,x,y,w,h)=>{q.fillStyle='#F2C14E';q.fillRect(x,y,w,h);q.save();q.translate(x+w/2,y+h/2);const k=h*.0105;q.scale(k,k);q.strokeStyle='#3A1A0D';q.lineWidth=3.4;q.lineJoin='round';q.fillStyle='rgba(255,250,236,.72)';q.beginPath();q.roundRect(-22,-20,44,52,11);q.fill();q.stroke();q.fillStyle='#C8432C';q.beginPath();q.roundRect(-18,-33,36,12,4);q.fill();q.stroke();q.beginPath();q.arc(0,4,10,.35,Math.PI-.35);q.stroke();q.fillStyle='#3A1A0D';for(const s of[-1,1]){q.beginPath();q.arc(s*7,-1,2.4,0,TAU);q.fill()}q.restore()}));
+ if(jar.length)G.appendChild(lidBtn(null,'L','O seu frasco de sorrisos',showJar,(q,x,y,w,h)=>{q.fillStyle='#F2C14E';q.fillRect(x,y,w,h);q.save();q.translate(x+w/2,y+h/2);const k=h*.0105;q.scale(k,k);q.strokeStyle='#3A1A0D';q.lineWidth=3.4;q.lineJoin='round';q.fillStyle='rgba(255,250,236,.72)';q.beginPath();q.roundRect(-22,-20,44,52,11);q.fill();q.stroke();q.fillStyle='#C8432C';q.beginPath();q.roundRect(-18,-33,36,12,4);q.fill();q.stroke();q.beginPath();q.arc(0,4,10,.35,Math.PI-.35);q.stroke();q.fillStyle='#3A1A0D';for(const s of[-1,1]){q.beginPath();q.arc(s*7,-1,2.4,0,TAU);q.fill()}q.restore()}));
  if(half)G.appendChild(halfBtn(J.box[0],J.box.length>1?showBoxes:null));
  pg.appendChild(G);btns([['Outras imagens',()=>showPick(true),'']].concat(J.done.length?[['Acabados',()=>showWall('pick'),'quiet']]:[]));if(more)SND.rat(1);else tell('pick',3400);focusFirst()}
 /* Back while you lay: one step back, to the pictures. The puzzle stays on the table until you choose another one. Before the pieces are out it goes back to "how many pieces" */
@@ -2059,7 +2059,7 @@ function halfBtn(n,f,t){const o=n.o||'P';return lidBtn(n.p,o,t||(n.st<2?'Na caix
 function takeBox(n){J.box=J.box.filter(b=>b!==n);tidy();restore(n);start()}
 function showBoxes(){pageOn('boxes',showPick);const G=document.createElement('div');G.className='jg-gr';for(const n of J.box)G.appendChild(halfBtn(n));pg.appendChild(G);tell('boxes',2600);focusFirst()}
 async function showJar(){pageOn('jar',showPick);const s=seq,G=document.createElement('div');G.className='jg-gr';pg.appendChild(G);tell('jar',2800);let out=0,n=0;const L=jarL().sort((a,b)=>(b.at||0)-(a.at||0));
- for(const x of L.slice(0,40)){const i=await jarImg(x.id);if(s!==seq||page!=='jar')return;if(!i){out++;continue}if(judge(i)){out++;continue}n++;const o=i.naturalWidth/i.naturalHeight>1.02?'L':'P';G.appendChild(lidBtn({s:'j',k:x.id},o,(x.t||'A tua foto').slice(0,42),()=>showSize({s:'j',k:x.id,o})))}
+ for(const x of L.slice(0,40)){const i=await jarImg(x.id);if(s!==seq||page!=='jar')return;if(!i){out++;continue}if(judge(i)){out++;continue}n++;const o=i.naturalWidth/i.naturalHeight>1.02?'L':'P';G.appendChild(lidBtn({s:'j',k:x.id},o,(x.t||'A sua foto').slice(0,42),()=>showSize({s:'j',k:x.id,o})))}
  if(out||!n){const p=document.createElement('p');p.className='jg-no';p.textContent=!n?'Nenhuma destas fotos dá ainda um bom puzzle. São muito escuras, muito lisas ou não estão neste telemóvel.':'As fotos muito escuras ou lisas ficam de fora. Não têm graça nenhuma de montar.';pg.appendChild(p)}focusFirst()}
 function showSize(p,now){pageOn(now?'change':'size',now?hideLid:p.s==='j'?showJar:showPick,null);const s=seq,k=page,cn=now?N.c*N.r:0;(async()=>{const i=now?IM:await thumb(p);if(s!==seq||page!==k)return;pg.innerHTML='';const G=document.createElement('div');G.className='jg-gr jg-sz';const S=W>=700&&Hh>=600?[12,24,48]:[12,24];if(cn&&!S.includes(cn))S.push(cn);G.style.setProperty('--jg-n',S.length);for(const n of S)G.appendChild(sizeBtn(p,n,i,cn));pg.appendChild(G);
   const O=document.createElement('div');O.className='jg-op';O.append(sw('fit','Mostrar quando uma peça encaixa'),sw('her','A Ember também põe peças'));pg.appendChild(O);if(now){const b=begun(J.now);btns([['Continuar',hideLid,'main'],['Outra imagem',()=>{SND.wood();showPick()},''],...(N.st===2?[['Recomeçar',()=>{SND.wood();again(b)},'quiet']]:[])])}
@@ -2071,7 +2071,7 @@ function showChange(){if(!N||!IM||page||N.st>2||pd)return;if(held)putBack();if(s
 function again(b){const n=J.now,c=N.c*N.r,p={...N.p,o:N.o};J.now=null;make(p,c);start();if(b)btns([['Voltar a pôr',()=>{if(asking)H.ask(null);btns([]);J.now=n;J.c=Math.max(0,J.c-1);restore(n);start()},'quiet']])}
 /* the same picture with its cut lines: big pieces or small ones */
 function sizeBtn(p,n,i,cn){const o=p.o,b=document.createElement('button');b.type='button';b.className='jg-bx jg-'+o+' rdy'+(n===cn?' cur':'');if(cn)b.setAttribute('aria-pressed',n===cn?'true':'false');b.innerHTML='<i><canvas></canvas></i><span></span>';b.lastChild.textContent=(n)+' peças';b.onclick=()=>{SND.wood();if(n===cn){hideLid();return}make(p,n);start()};const c=b.querySelector('canvas'),w=o==='P'?300:400,h=w/(o==='P'?.75:4/3);c.width=w;c.height=h;const q=c.getContext('2d'),kN=N,kB=B,a=cw,d=ch,kP=PZ,kG=GS,kF=FX,L={12:[3,4],24:[4,6],48:[6,8]}[n],[C,R]=o==='P'?L:[L[1],L[0]];N={c:C,r:R,sd:n*7+3};cw=w/C;ch=h/R;GS=[];build();if(i)q.drawImage(i,...cut(i,o),0,0,w,h);for(const[lw,s,t]of[[3.4,'rgba(255,248,230,.75)',1],[2.2,'rgba(36,18,6,.85)',0]]){q.lineWidth=lw;q.strokeStyle=s;for(const z of PZ){q.save();q.translate((z.x+.5)*cw+t,(z.y+.5)*ch+t);q.beginPath();outline(q,z);q.stroke();q.restore()}}N=kN;B=kB;cw=a;ch=d;PZ=kP;GS=kG;FX=kF;return b}
-function showLid(){if(!N)return;pageOn('lid',hideLid,null);const c=document.createElement('button');c.type='button';c.className='jg-big jg-'+N.o;c.setAttribute('aria-label','A imagem da tampa. Toca para continuar');const i=IM.cloneNode();i.alt='';c.appendChild(i);c.onclick=hideLid;pg.appendChild(c);btns([['Continuar',hideLid,'main']]);SND.slide();if(kbd)bt.firstChild.focus()}
+function showLid(){if(!N)return;pageOn('lid',hideLid,null);const c=document.createElement('button');c.type='button';c.className='jg-big jg-'+N.o;c.setAttribute('aria-label','A imagem da tampa. Toque para continuar');const i=IM.cloneNode();i.alt='';c.appendChild(i);c.onclick=hideLid;pg.appendChild(c);btns([['Continuar',hideLid,'main']]);SND.slide();if(kbd)bt.firstChild.focus()}
 function hideLid(){pg0();conform();lastOk=T;cv.focus({preventScroll:true})}
 /* the finished puzzle lies on the table with its words under it. You decide when it goes on the wall. again = it was there already when you came */
 function words(p){const t=line(p),x=p.s==='f'?PK[p.k]:null;if(t){const h=document.createElement('h2');h.textContent=t;pg.appendChild(h)}if(x){const s=document.createElement('small');s.textContent=`Foto: ${x[3]}, ${x[4]}, recortada`;pg.appendChild(s)}return x?[['Ler a história',null,'quiet',x[5]]]:[]}
@@ -2094,7 +2094,7 @@ function showOne(d,from){N=null;GS=[];RV=null;pageOn('one',()=>showWall(from));c
  const set=w=>{d.w=w;if(w&&J.now&&J.now.st===3&&same(J.now,d))J.now=null;FR={};keep();SND.wood();paint();main();if(PGF)PGF()},main=()=>btns([...(hung(d)?[]:[['Pendurar',()=>set(Date.now()),'main']]),['Desmanchar',()=>{if(J.now&&J.now.st===3&&same(J.now,d))J.now=null;apart(d,from)},''],...(hung(d)?[['Tirar da parede',()=>set(0),'quiet']]:[]),...story]);
  /* the picture gets all the room that its words and buttons leave */const fit=()=>{const sd=wideM&&W>Hh,k=c.width/c.height,X=[...pg.children].filter(e=>e!==c);el.classList.toggle('jg-sd',sd);pg.style.paddingBottom='';c.style.cssText='';if(low)return;if(sd){const cw_=Math.min(400,W*.32),top=HD.hd+14,h=Math.min(Hh-top-34,(W-cw_-140)/k);el.style.setProperty('--jg-c',cw_+'px');c.style.cssText=`height:${h}px;width:${h*k}px;max-width:none;max-height:none;left:${(W-h*k-52-cw_)/2}px;top:${top+(Hh-top-34-h)/2}px`;const C=c.getBoundingClientRect(),o=el.getBoundingClientRect(),t=X.reduce((a,e)=>a+e.offsetHeight+5,0),b=bt.offsetHeight,y=C.top-o.top+(C.height-t-24-b)/2;let z=y;for(const e of X){e.style.cssText=`position:absolute;left:${C.right-o.left+52}px;width:${cw_}px;top:${z}px`;z+=e.offsetHeight+5}el.style.setProperty('--jg-x',C.right-o.left+52+'px');el.style.setProperty('--jg-b',Hh-z-19-b+'px');return}
   for(const e of X)e.style.cssText='';const f=bt.offsetHeight+SA[2]+18+14;pg.style.paddingBottom=f+'px';const t=X.reduce((a,e)=>a+e.offsetHeight+12,0),h=Math.max(120,Hh-HD.hd-4-f-t-8),w=Math.min(h*k,W-24,720);c.style.cssText=`width:${w}px;height:${w/k}px;max-width:none;max-height:none`};PGF=fit;main();fit();tell('one',2600)}
-function frameBtn(d,f){const o=d.o||'P',b=document.createElement('button');b.type='button';b.className='jg-bx jg-fr jg-'+o;b.innerHTML='<i><canvas></canvas></i>';b.setAttribute('aria-label',(line(d.p)||'A tua foto')+(hung(d)?', numa moldura':', acabado'));b.onclick=()=>{SND.wood();f()};const c=b.querySelector('canvas');c.width=o==='P'?300:400;c.height=o==='P'?384:316;Promise.all([load('jig-frame'),thumb(d.p)]).then(([fr,i])=>{paintFr(c.getContext('2d'),c.width,c.height,i,hung(d)?fr:null,o,d);b.classList.add('rdy')});return b}
+function frameBtn(d,f){const o=d.o||'P',b=document.createElement('button');b.type='button';b.className='jg-bx jg-fr jg-'+o;b.innerHTML='<i><canvas></canvas></i>';b.setAttribute('aria-label',(line(d.p)||'A sua foto')+(hung(d)?', numa moldura':', acabado'));b.onclick=()=>{SND.wood();f()};const c=b.querySelector('canvas');c.width=o==='P'?300:400;c.height=o==='P'?384:316;Promise.all([load('jig-frame'),thumb(d.p)]).then(([fr,i])=>{paintFr(c.getContext('2d'),c.width,c.height,i,hung(d)?fr:null,o,d);b.classList.add('rdy')});return b}
 /* with fr = in its frame, without = the puzzle as it lies there */
 function paintFr(q,w,h,i,fr,o,d){const a=o==='P'?.75:4/3,m=Math.min(w,h)*(fr?.085:.03);let iw=w-m*2,ih=h-m*2;if(iw/ih>a)iw=ih*a;else ih=iw/a;const x=(w-iw)/2,y=(h-ih)/2;q.clearRect(0,0,w,h);q.fillStyle='#2A160A';q.fillRect(x,y,iw,ih);if(i){q.drawImage(i,...cut(i,o),x,y,iw,ih);if(d)cuts(q,x,y,iw,ih,ofD(d),Math.max(.45,iw/420))}const k=g;g=q;if(fr)nine(fr,fr.width*.100,x-m,y-m,iw+m*2,ih+m*2,m*1.06,false);g=k}
 const keep=()=>H.set({jig:{now:J.now,box:J.box,done:J.done,c:J.c}});
@@ -2108,7 +2108,7 @@ function onKey(e){if(page&&page!=='end'||!N||!IM||e.target!==cv)return;const k=e
  if(held){const q=held;if(ar){const c=Math.round(q.cx+q.x-q.gw/2),r=Math.round(q.cy+q.y-q.gh/2),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k],nc=cl(c+d[0],0,N.c-q.gw),nr=cl(r+d[1],0,N.r-q.gh);q.x=nc+q.gw/2-q.cx;q.y=nr+q.gh/2-q.cy;const[x,y]=at(q);q.tx=x;q.ty=y;SND.press();spk(`Coluna ${nc+1}, linha ${nr+1}`);return}
   if(k==='Escape'){escT=performance.now();putBack();spk('De volta ao lugar');return}held=null;q.hi=0;const n=GS.length;settle(q,0,.2);spk(opt('fit')?GS.length<n||q.fix?'Encaixa':'Fica ali':q.on?'No tabuleiro':'Fica ali');kf=null;nextK(1);return}
  if(ar){nextK(/Left|Up/.test(k)?-1:1);return}
- if(!kf||kf.fix||!GS.includes(kf)){nextK(1);return}const q=kf;if(q.fl<0){flip(q);return}lift(q,q.px,q.py,false);q.from.k=1;q.o=[0,0];q.x=Math.round(N.c/2-.5)+q.gw/2-q.cx;q.y=Math.round(N.r/2-.5)+q.gh/2-q.cy;const[x,y]=at(q);q.tx=x;q.ty=y;spk('Na tua mão. Move-a com as setas, Enter para a pousar')}
+ if(!kf||kf.fix||!GS.includes(kf)){nextK(1);return}const q=kf;if(q.fl<0){flip(q);return}lift(q,q.px,q.py,false);q.from.k=1;q.o=[0,0];q.x=Math.round(N.c/2-.5)+q.gw/2-q.cx;q.y=Math.round(N.r/2-.5)+q.gh/2-q.cy;const[x,y]=at(q);q.tx=x;q.ty=y;spk('Na sua mão. Mova-a com as setas, Enter para a pousar')}
 function nextK(d){const L=vis().filter(q=>!q.fix),O=TR?[...tray,...L.filter(q=>!q.tr)]:L.sort((a,b)=>a.py-b.py>ch||a.px-b.px);if(!O.length)return;const i=O.indexOf(kf);kf=O[((i<0?d>0?-1:0:i)+d+O.length)%O.length];if(kf.tr){const c=Math.floor(tray.indexOf(kf)/TR.rows)*TR.st;sx=cl(c-TR.in/2+TR.st/2,0,maxS())}const p=PZ[kf.ps[0]];plate(kf.ps.length>1&&kf.fl>0&&!kf.tr?kf:null);spk((kf.fl<0?'Virada para baixo. ':'')+(kf.ps.length>1?`${kf.ps.length} peças juntas. `:'')+(kf.on?'No tabuleiro. ':'')+(p.ed?'Uma peça da borda':'Uma peça do meio'))}
 
 /* ---------- the button that is always there while you lay ---------- */
@@ -2135,95 +2135,95 @@ return{open,close,tick,frame,frameBox,/* "Take down" in the room: the one on the
    Never: guilt, how many weeds are left as a number, hurry, advice, "I missed you". A weed is never bad, it only stands in the wrong place. Test: tests/gard-heard.js */
 const CABGL={
 /* you come into a patch */
-'gard.first':['Vamos arrancar as ervas daninhas juntos.','Agarra uma erva e puxa-a para fora.','Este é o nosso jardim. Está cheio de ervas daninhas!'],
+'gard.first':['Vamos arrancar as ervas daninhas juntos.','Agarre uma erva e puxe-a para fora.','Este é o nosso jardim. Está cheio de ervas daninhas!'],
 'gard.at.straw':['Os nossos morangos estão debaixo destas ervas todas.','As ervas daninhas escondem os morangos.','Vejo morangos ali debaixo!','O canteiro dos morangos precisa de ajuda.','Vamos libertar os morangos.','Os morangos gostam de sol. Vamos abrir espaço.'],
 'gard.at.veg':['Os legumes precisam de luz.','Há cenouras algures por aqui.','A corriola está a trepar pelos tomateiros.','Vamos dar espaço aos legumes.','Há uma abóbora debaixo dessas ervas.','É aqui que crescem os nossos legumes.'],
 'gard.at.flow':['O canteiro das flores está cheio de ervas daninhas.','Há tulipas debaixo disto tudo.','Vamos procurar as nossas flores.','Os girassóis estão todos enredados.','Vamos dar espaço às flores.','Estas flores precisam de luz.'],
-'gard.at.pond':['O lago está coberto de lentilhas-d’água.','Há água debaixo deste verde todo.','Vamos limpar o lago.','Podes afastar as lentilhas-d’água com a mão.','Temos aqui um pequeno lago.','Está-se tão sossegado ao pé do lago.'],
+'gard.at.pond':['O lago está coberto de lentilhas-d’água.','Há água debaixo deste verde todo.','Vamos limpar o lago.','Pode afastar as lentilhas-d’água com a mão.','Temos aqui um pequeno lago.','Está-se tão sossegado ao pé do lago.'],
 'gard.again':['Cá está o nosso jardim. Vamos continuar.','O canteiro está tal como o deixámos.','Já arrancámos aqui muitas ervas.','Foi aqui que parámos.','Arrancamos mais umas ervas?','É bom voltar ao jardim.'],
-'gard.nice':['Este canteiro continua lindo.','Aqui não há ervas daninhas. Está tão bonito.','Aqui cresce tudo bem.','Podes regar as plantas, se quiseres.','Gosto de me sentar neste jardim.','Está tudo tão arrumadinho agora.'],
+'gard.nice':['Este canteiro continua lindo.','Aqui não há ervas daninhas. Está tão bonito.','Aqui cresce tudo bem.','Pode regar as plantas, se quiser.','Gosto de me sentar neste jardim.','Está tudo tão arrumadinho agora.'],
 'gard.wild':['As ervas voltaram. Vamos recomeçar.','Cá estão as ervas outra vez!','Isto está uma selva outra vez. Por onde começamos?','Tantas ervas! Gosto de as arrancar.'],
 'gard.dawn':['Bom dia! O jardim está mesmo a acordar.','As folhas ainda estão molhadas da noite.','O jardim está tão sossegado a esta hora.','Os pássaros já estão acordados.'],
 'gard.dusk':['O jardim é lindo ao fim da tarde.','O céu está tão laranja como eu.','É um bom fim de tarde para arrancar ervas.','O sol está a pôr-se atrás do jardim.'],
-'gard.night':['Está escuro, mas eu posso ser a tua lanterna.','Eu ilumino as ervas para ti.','O jardim é tão sossegado à noite.','Fica perto, eu ilumino o jardim.'],
+'gard.night':['Está escuro, mas eu posso ser a sua lanterna.','Eu ilumino as ervas para si.','O jardim é tão sossegado à noite.','Fique perto, eu ilumino o jardim.'],
 'gard.rain':['A chuva deixou a terra macia.','Depois da chuva, as ervas saem bem.','Cheira tão bem depois da chuva.','Agora a terra está bem macia.'],
 /* the whole garden */
-'gard.plan':['Este é o jardim todo.','Que canteiro fazemos?','Escolhe um canteiro, e vamos até lá.','O nosso jardim tem quatro canteiros.','Onde trabalhamos a seguir?','Podes escolher qualquer canteiro.'],
-'gard.plan.nice':['Olha para o nosso jardim! Os canteiros estão todos limpos.','Agora o jardim todo está lindo.','Podia ficar o dia todo a olhar para este jardim.','Não há uma única erva daninha no nosso jardim.'],
-'gard.gate':['Vamos ao prado!','Anda, vamos apanhar flores.','O prado é mesmo atrás deste portão.'],
+'gard.plan':['Este é o jardim todo.','Que canteiro fazemos?','Escolha um canteiro, e vamos até lá.','O nosso jardim tem quatro canteiros.','Onde trabalhamos a seguir?','Pode escolher qualquer canteiro.'],
+'gard.plan.nice':['Olhe para o nosso jardim! Os canteiros estão todos limpos.','Agora o jardim todo está lindo.','Podia ficar o dia todo a olhar para este jardim.','Não há uma única erva daninha no nosso jardim.'],
+'gard.gate':['Vamos ao prado!','Venha, vamos apanhar flores.','O prado é mesmo atrás deste portão.'],
 /* pulling */
-'gard.tough':['Esta erva está bem agarrada.','Esta raiz é funda. Continua a puxar.','Está a mexer! Puxa mais um bocadinho.','Esta erva não quer sair.','A raiz está a vir, devagarinho.','Que erva tão teimosa.','Continua, a raiz está a mexer!'],
+'gard.tough':['Esta erva está bem agarrada.','Esta raiz é funda. Continue a puxar.','Está a mexer! Puxe mais um bocadinho.','Esta erva não quer sair.','A raiz está a vir, devagarinho.','Que erva tão teimosa.','Continue, a raiz está a mexer!'],
 'gard.let':['Essa erva pode esperar.','Podemos voltar a essa erva mais tarde.','Essa erva pode ficar por agora.','Não há pressa com essa erva.'],
-'gard.pop':['Já saiu!','Conseguiste, e com a raiz.','Essa erva já está cá fora.','Bem puxado!','Saiu a raiz toda.','Esse sítio já está limpo.','Lá vai mais uma erva.','Essa erva saiu bem.','Boa, a raiz também saiu.','Tens mesmo jeito para arrancar ervas.','Foi um puxão bem limpo.'],
-'gard.pop.strong':['Ufa, que raiz tão funda!','Conseguiste! Essa erva estava mesmo presa.','Essa erva era forte.','Essa erva agarrava-se bem.','Que puxão! Já saiu.','Essa erva deu luta, mas saiu.'],
-'gard.pop.dan':['Olha o comprimento desta raiz!','As raízes do dente-de-leão são tão fundas.','O dente-de-leão saiu todo, com raiz e tudo.','Que raiz tão comprida tinha este dente-de-leão.','O dente-de-leão saiu, com a raiz inteira.','Esta raiz de dente-de-leão parece uma cenoura.'],
-'gard.pop.thi':['O cardo saiu, com picos e tudo.','Apanhaste o cardo!','Essa erva picava.','Muito bem! Os cardos não são fáceis.','O cardo saiu e ninguém se magoou.'],
-'gard.tear':['As folhas rasgaram-se. A raiz ainda lá está.','Foi um bocadinho depressa. A raiz ficou lá.','A raiz ainda lá está. Puxa devagar.','Oh, as folhas saíram sem a raiz.','O dente-de-leão parte-se quando puxas depressa.'],
-'gard.stub':['Cá está o resto da raiz.','Agora a raiz também saiu.','Afinal, apanhaste a raiz.','O resto desse dente-de-leão já saiu.'],
+'gard.pop':['Já saiu!','Conseguiu, e com a raiz.','Essa erva já está cá fora.','Bem puxado!','Saiu a raiz toda.','Esse sítio já está limpo.','Lá vai mais uma erva.','Essa erva saiu bem.','Boa, a raiz também saiu.','Tem mesmo jeito para arrancar ervas.','Foi um puxão bem limpo.'],
+'gard.pop.strong':['Ufa, que raiz tão funda!','Conseguiu! Essa erva estava mesmo presa.','Essa erva era forte.','Essa erva agarrava-se bem.','Que puxão! Já saiu.','Essa erva deu luta, mas saiu.'],
+'gard.pop.dan':['Olhe o comprimento desta raiz!','As raízes do dente-de-leão são tão fundas.','O dente-de-leão saiu todo, com raiz e tudo.','Que raiz tão comprida tinha este dente-de-leão.','O dente-de-leão saiu, com a raiz inteira.','Esta raiz de dente-de-leão parece uma cenoura.'],
+'gard.pop.thi':['O cardo saiu, com picos e tudo.','Apanhou o cardo!','Essa erva picava.','Muito bem! Os cardos não são fáceis.','O cardo saiu e ninguém se magoou.'],
+'gard.tear':['As folhas rasgaram-se. A raiz ainda lá está.','Foi um bocadinho depressa. A raiz ficou lá.','A raiz ainda lá está. Puxe devagar.','Oh, as folhas saíram sem a raiz.','O dente-de-leão parte-se quando puxa depressa.'],
+'gard.stub':['Cá está o resto da raiz.','Agora a raiz também saiu.','Afinal, apanhou a raiz.','O resto desse dente-de-leão já saiu.'],
 'gard.gra':['A erva tem tantas raizinhas.','Esta erva agarra-se à terra.','É um grande tufo de erva.','A erva está a levar meio canteiro atrás.'],
-'gard.gra.out':['Essa erva trouxe muita terra.','Abana a erva, que a terra cai.','Que tufo de erva tão grande!','Olha a terra toda nestas raízes.','Podes sacudir a terra.'],
+'gard.gra.out':['Essa erva trouxe muita terra.','Abane a erva, que a terra cai.','Que tufo de erva tão grande!','Olhe a terra toda nestas raízes.','Pode sacudir a terra.'],
 'gard.gra.bare':['A terra voltou para o canteiro.','A terra caiu toda. Bem abanado!','As raízes da erva já estão limpas.'],
-'gard.thi.ouch':['Ai! Os cardos picam.','Cuidado, o cardo tem picos.','Primeiro segura o cardo quieto, depois puxa.','Esse cardo pica. Primeiro segura-o com força.'],
-'gard.thi.singe':['Toca no cardo, que eu queimo os picos.','Eu posso queimar os picos. Toca no cardo.'],
-'gard.thi.wait':['Deixa-me queimar os picos.','Espera, eu trato dos picos.','Eu livro-te desses picos.'],
-'gard.thi.soft':['O cardo já está macio. Podes puxar.','Os picos já se foram. Força.','Pronto, acabaram-se os picos.','Agora o cardo já não te pica.'],
-'gard.thi.hold':['Isso, segura o cardo assim com força.','Agora os picos estão deitados. Puxa!','Se o segurares com força, não pica.'],
+'gard.thi.ouch':['Ai! Os cardos picam.','Cuidado, o cardo tem picos.','Primeiro segure o cardo quieto, depois puxe.','Esse cardo pica. Primeiro segure-o com força.'],
+'gard.thi.singe':['Toque no cardo, que eu queimo os picos.','Eu posso queimar os picos. Toque no cardo.'],
+'gard.thi.wait':['Deixe-me queimar os picos.','Espere, eu trato dos picos.','Eu trato desses picos.'],
+'gard.thi.soft':['O cardo já está macio. Pode puxar.','Os picos já se foram. Força.','Pronto, acabaram-se os picos.','Agora o cardo já não pica.'],
+'gard.thi.hold':['Isso, segure o cardo assim com força.','Agora os picos estão deitados. Puxe!','Se o segurar com força, não pica.'],
 /* rolled up, lifted, unwound, wiped */
-'gard.chick':['A morugem sai como um tapete.','Enrolaste a morugem toda!','A morugem cresce tão depressa.','Era um grande tapete de morugem.','A morugem tem umas florzinhas brancas minúsculas.','Há boa terra debaixo desta morugem.','Podes enrolar a morugem como um tapete.'],
+'gard.chick':['A morugem sai como um tapete.','Enrolou a morugem toda!','A morugem cresce tão depressa.','Era um grande tapete de morugem.','A morugem tem umas florzinhas brancas minúsculas.','Há boa terra debaixo desta morugem.','Pode enrolar a morugem como um tapete.'],
 'gard.run':['Saiu o botão-de-ouro inteiro!','Era um botão-de-ouro bem comprido.','Os botões-de-ouro rastejam assim pelo chão.','O botão-de-ouro saiu, até ao último bocadinho.'],
-'gard.run.all':['Olha, os botões-de-ouro estão todos ligados!','É uma única planta comprida!','Saiu a fila toda de uma vez!','Todos estes botões-de-ouro eram uma só planta.'],
+'gard.run.all':['Olhe, os botões-de-ouro estão todos ligados!','É uma única planta comprida!','Saiu a fila toda de uma vez!','Todos estes botões-de-ouro eram uma só planta.'],
 'gard.run.part':['Ainda lá está um bocado dessa erva.','Uma parte dessa erva ainda está agarrada.','Ainda ficou um bocado na terra.'],
 'gard.goo':['A erva-pegajosa cola-se a tudo.','A erva-pegajosa cobria o canteiro todo.','Cuidado, a erva-pegajosa cola-se à roupa.','O canteiro já não tem erva-pegajosa.','A erva-pegajosa agarra-se com ganchinhos.'],
 'gard.goo.me':['Ei, a erva-pegajosa está a colar-se a mim!','Oh não, agora tenho erva-pegajosa em cima de mim!','A erva-pegajosa apanhou-me!'],
 'gard.goo.off':['Pronto, queimei a erva-pegajosa.','Muito melhor. Já não tenho nada colado.','Fez-me cócegas!'],
-'gard.bin':['Desenrola a corriola, volta após volta.','A corriola trepa por tudo o que encontra.','Anda à volta do caule para soltar a corriola.'],
-'gard.bin.way':['Assim aperta mais. Tenta para o outro lado.','A corriola enrola-se para o outro lado.','Está a apertar. Vai para o outro lado.','Tenta rodar para o outro lado.'],
-'gard.bin.free':['O caule está livre outra vez!','A corriola saiu, finalmente.','A corriola estava tão apertada.','Agora a planta pode voltar a crescer.','Desenrolaste a corriola toda!'],
-'gard.duck':['Olha, há água ali debaixo!','Agora o lago está limpo.','Agora o lago parece um espelho.','Já não há lentilhas-d’água no lago.','Agora já se vê o nenúfar.'],
-'gard.water':['Eu fico longe da água.','Olha para os círculos na água.','O lago está tão límpido agora.','A água parece fresquinha.'],
-'gard.cre':['A cardamina dispara sementes por todo o lado!','A cardamina atira sementes quando lhe tocas.','Viste as sementes a voar?','Essa cardamina disparou sementes contra nós!','Pop, pop, pop! Eram as sementes.','As sementes da cardamina saltam mesmo longe.'],
-'gard.cre.up':['Olha, algumas sementes já estão a crescer.','Está a nascer cardamina nova.','Estas sementes cresceram depressa!'],
+'gard.bin':['Desenrole a corriola, volta após volta.','A corriola trepa por tudo o que encontra.','Ande à volta do caule para soltar a corriola.'],
+'gard.bin.way':['Assim aperta mais. Tente para o outro lado.','A corriola enrola-se para o outro lado.','Está a apertar. Vá para o outro lado.','Tente rodar para o outro lado.'],
+'gard.bin.free':['O caule está livre outra vez!','A corriola saiu, finalmente.','A corriola estava tão apertada.','Agora a planta pode voltar a crescer.','Desenrolou a corriola toda!'],
+'gard.duck':['Olhe, há água ali debaixo!','Agora o lago está limpo.','Agora o lago parece um espelho.','Já não há lentilhas-d’água no lago.','Agora já se vê o nenúfar.'],
+'gard.water':['Eu fico longe da água.','Olhe para os círculos na água.','O lago está tão límpido agora.','A água parece fresquinha.'],
+'gard.cre':['A cardamina dispara sementes por todo o lado!','A cardamina atira sementes quando lhe toca.','Viu as sementes a voar?','Essa cardamina disparou sementes contra nós!','Pop, pop, pop! Eram as sementes.','As sementes da cardamina saltam mesmo longe.'],
+'gard.cre.up':['Olhe, algumas sementes já estão a crescer.','Está a nascer cardamina nova.','Estas sementes cresceram depressa!'],
 /* what the garden does */
-'gard.open':['Olha, essa planta está de pé outra vez!','Essa planta tem luz outra vez.','Essa planta está muito melhor agora.','Vês como essa planta se espreguiça?','Essa planta esteve ali debaixo este tempo todo.','Agora essa planta já sente o sol.'],
+'gard.open':['Olhe, essa planta está de pé outra vez!','Essa planta tem luz outra vez.','Essa planta está muito melhor agora.','Vê como essa planta se espreguiça?','Essa planta esteve ali debaixo este tempo todo.','Agora essa planta já sente o sol.'],
 'gard.few':['Já só faltam umas poucas ervas.','Estamos quase a acabar este canteiro.','Só mais umas ervas.','Este canteiro está quase limpo.'],
-'gard.worm':['Uma minhoca! É sinal de que a terra é boa.','Olá, minhoca! Estamos só a tirar as ervas.','Olha, apareceu uma minhoca.','As minhocas mantêm a terra fofa.','Essa minhoca vive aqui.'],
-'gard.robin':['Um pisco! Os piscos vêm quando alguém cava.','Olha, um pisco está a observar-nos.','O pisco anda à procura de minhocas.','Há um pisco no nosso jardim!'],
-'gard.frog':['Há uma rã no nosso lago!','Uma rã! Estava escondida no lago.','Olha, vive aqui uma rã.'],
+'gard.worm':['Uma minhoca! É sinal de que a terra é boa.','Olá, minhoca! Estamos só a tirar as ervas.','Olhe, apareceu uma minhoca.','As minhocas mantêm a terra fofa.','Essa minhoca vive aqui.'],
+'gard.robin':['Um pisco! Os piscos vêm quando alguém cava.','Olhe, um pisco está a observar-nos.','O pisco anda à procura de minhocas.','Há um pisco no nosso jardim!'],
+'gard.frog':['Há uma rã no nosso lago!','Uma rã! Estava escondida no lago.','Olhe, vive aqui uma rã.'],
 'gard.frog.tap':['Olá, rã!','A rã manda cumprimentos.','Que rã tão barulhenta.'],
 /* the wheelbarrow, and what Ember burns */
-'gard.barrow':['O carrinho de mão está a ficar cheio.','Toca no carrinho, que eu queimo as ervas.','Olha tantas ervas no carrinho de mão.'],
+'gard.barrow':['O carrinho de mão está a ficar cheio.','Toque no carrinho, que eu queimo as ervas.','Olhe tantas ervas no carrinho de mão.'],
 'gard.barrow.empty':['Ainda há pouco no carrinho de mão.','Vamos pôr mais umas ervas primeiro.'],
-'gard.burn':['Mmm, estas folhas eram estaladiças!','Estas folhas ardem bem.','Essa queimo eu por ti.','Obrigada! Gosto de folhas estaladiças.','As folhas verdes fazem muito fumo.','Que belo crepitar!'],
+'gard.burn':['Mmm, estas folhas eram estaladiças!','Estas folhas ardem bem.','Essa queimo eu por si.','Obrigada! Gosto de folhas estaladiças.','As folhas verdes fazem muito fumo.','Que belo crepitar!'],
 'gard.burn.thi':['Os cardos crepitam quando ardem!','Esse cardo picava, mas era saboroso.','Esse cardo fez-me cócegas.'],
 'gard.fire':['O carrinho de mão está vazio outra vez.','Foi uma bela fogueirinha.','As ervas arderam todas.','A cinza faz bem à terra.','Que fogo tão bom e quentinho.'],
 /* she does one herself */
-'gard.help':['Esta arranco eu.','Deixa-me fazer esta.','Eu também sei arrancar ervas.','É a minha vez! Esta puxo eu.','Eu ajudo-te com esta.'],
-'gard.help.done':['Apanhei uma!','Vês, eu também sei arrancar ervas.','Consegui, com raiz e tudo.','Essa arranquei eu sozinha.'],
+'gard.help':['Esta arranco eu.','Deixe-me fazer esta.','Eu também sei arrancar ervas.','É a minha vez! Esta puxo eu.','Eu ajudo com esta.'],
+'gard.help.done':['Apanhei uma!','Vê, eu também sei arrancar ervas.','Consegui, com raiz e tudo.','Essa arranquei eu sozinha.'],
 /* tools */
-'gard.rake':['O ancinho faz linhas bonitas na terra.','Podes passar o ancinho onde quiseres.','Adoro um canteiro acabado de alisar.'],
-'gard.raked':['O canteiro está todo alisado. Está lindo.','Olha que linhas tão certinhas.'],
-'gard.can':['As plantas agradeciam um pouco de água.','Podes regar tudo menos eu.','Põe o regador por cima de uma planta.'],
-'gard.watered':['Essa planta precisava de água.','Olha para as gotas nas folhas.','Agora as folhas estão a brilhar.','A água faz bem às raízes.'],
-'gard.tools':['Podes alisar o canteiro ou regá-lo.','Agora podíamos alisar a terra.','O ancinho e o regador estão aqui em baixo.'],
+'gard.rake':['O ancinho faz linhas bonitas na terra.','Pode passar o ancinho onde quiser.','Adoro um canteiro acabado de alisar.'],
+'gard.raked':['O canteiro está todo alisado. Está lindo.','Olhe que linhas tão certinhas.'],
+'gard.can':['As plantas agradeciam um pouco de água.','Pode regar tudo menos eu.','Ponha o regador por cima de uma planta.'],
+'gard.watered':['Essa planta precisava de água.','Olhe para as gotas nas folhas.','Agora as folhas estão a brilhar.','A água faz bem às raízes.'],
+'gard.tools':['Pode alisar o canteiro ou regá-lo.','Agora podíamos alisar a terra.','O ancinho e o regador estão aqui em baixo.'],
 /* clean */
-'gard.clean.straw':['O canteiro dos morangos está limpo. Muito bem!','Olha tantos morangos!','Agora os morangos têm o sol todo.','Libertámos os morangos todos!'],
-'gard.clean.veg':['O canteiro dos legumes está limpo!','Olha como os legumes estão arrumadinhos.','Agora os legumes têm espaço para crescer.','Olha para aquela abóbora grande e laranja!'],
-'gard.clean.flow':['Olha tantas flores!','O canteiro das flores está limpo. Que bonito!','Agora já se veem as flores todas.','As flores têm espaço outra vez.'],
+'gard.clean.straw':['O canteiro dos morangos está limpo. Muito bem!','Olhe tantos morangos!','Agora os morangos têm o sol todo.','Libertámos os morangos todos!'],
+'gard.clean.veg':['O canteiro dos legumes está limpo!','Olhe como os legumes estão arrumadinhos.','Agora os legumes têm espaço para crescer.','Olhe para aquela abóbora grande e laranja!'],
+'gard.clean.flow':['Olhe tantas flores!','O canteiro das flores está limpo. Que bonito!','Agora já se veem as flores todas.','As flores têm espaço outra vez.'],
 'gard.clean.pond':['O lago parece tão sereno agora.','O lago está limpo. A rã gosta.','Que lago tão bonito que nós temos.','Podia ficar horas ao pé deste lago.'],
-'gard.clean.all':['Os canteiros estão todos limpos. Olha para o nosso jardim!','Fizemos o jardim todo juntos.','Era o último canteiro. O nosso jardim está lindo.'],
+'gard.clean.all':['Os canteiros estão todos limpos. Olhe para o nosso jardim!','Fizemos o jardim todo juntos.','Era o último canteiro. O nosso jardim está lindo.'],
 'gard.before':['Antes era esta selva.','Custa a crer que era uma selva.','Limpámos isto tudo juntos.','Que diferença! Está tão bonito agora.'],
 /* a real plant by mistake */
-'gard.oops.near':['Cuidado, essa não é erva daninha.','Espera, essa planta é para ficar.','Essa não é erva daninha. Podes largar.'],
+'gard.oops.near':['Cuidado, essa não é erva daninha.','Espere, essa planta é para ficar.','Essa não é erva daninha. Pode largar.'],
 'gard.oops':['Oh, essa não era erva daninha!','Ups, essa planta era para ficar.','É uma planta a sério. Podemos voltar a pô-la.'],
-'gard.oops.car':['Isso não é erva daninha, é uma cenoura!','Arrancaste uma cenoura!','Uma cenoura! Come-a, ou volta a pô-la.'],
+'gard.oops.car':['Isso não é erva daninha, é uma cenoura!','Arrancou uma cenoura!','Uma cenoura! Coma-a, ou volte a pô-la.'],
 'gard.oops.back':['Pronto, está outra vez na terra.','A planta está de volta ao seu lugar.','Essa planta vai crescer bem.'],
 /* what somebody lost */
 'gard.lost.gnome':['Um gnomo de jardim! Estava debaixo das ervas.','Encontrámos um gnomo! Pode ficar aqui.'],
 'gard.lost.key':['Uma chave antiga! O que será que abre?','Alguém perdeu esta chave há muito tempo.'],
-'gard.lost.marble':['Um berlinde! Alguém o perdeu aqui.','Olha, havia um berlinde na terra!'],
+'gard.lost.marble':['Um berlinde! Alguém o perdeu aqui.','Olhe, havia um berlinde na terra!'],
 'gard.lost.boat':['Um barquinho de brincar! O lugar dele é no lago.','Um barquinho! Vamos pô-lo no lago.'],
 /* a tap on a plant that may stay */
-'gard.plant.low':['Essa não é erva daninha. Precisa de mais luz.','Essa planta está presa debaixo das ervas.','Primeiro arranca as ervas à volta dessa planta.','Essa planta vai voltar a erguer-se.'],
+'gard.plant.low':['Essa não é erva daninha. Precisa de mais luz.','Essa planta está presa debaixo das ervas.','Primeiro arranque as ervas à volta dessa planta.','Essa planta vai voltar a erguer-se.'],
 'gard.plant.straw':['Os morangos podem ficar.','Os morangos cheiram tão bem.','Esses morangos estão quase maduros.'],
 'gard.plant.let':['Isso é uma alface. Pode ficar.','A alface parece bem estaladiça.','Os caracóis também adoram alface.'],
 'gard.plant.car':['Há uma cenoura debaixo dessas folhas.','As cenouras ainda estão a crescer.','As cenouras crescem melhor com espaço.'],
@@ -2238,10 +2238,10 @@ const CABGL={
 'gard.plant.lav':['A alfazema cheira maravilhosamente.','As abelhas adoram a alfazema.'],
 'gard.plant.poppy':['As papoilas mexem-se com o mais leve vento.','As papoilas parecem chamazinhas.'],
 'gard.plant.fern':['Os fetos gostam de sombra.','O feto pode ficar.','As folhas novas do feto enrolam-se como caracóis.'],
-'gard.plant.forget':['As não-me-esqueças são de um azul tão bonito.','As não-me-esqueças gostam de terra húmida.'],
+'gard.plant.forget':['As não-me-esqueça são de um azul tão bonito.','As não-me-esqueça gostam de terra húmida.'],
 'gard.plant.bell':['As campainhas são tão azuis.','As campainhas gostam de estar ao pé do lago.'],
 /* a tap on Ember */
-'gard.tap':['Olá! Qual é a próxima erva?','Gosto de trabalhar no jardim contigo.','Olá! Estou mesmo aqui.','Isso faz cócegas!','Gosto do cheiro a terra fresca.','Somos uma boa equipa.','Com calma, não temos pressa.']};
+'gard.tap':['Olá! Qual é a próxima erva?','Gosto de trabalhar no jardim consigo.','Olá! Estou mesmo aqui.','Isso faz cócegas!','Gosto do cheiro a terra fresca.','Somos uma boa equipa.','Com calma, não temos pressa.']};
 /* GARDEN START (24 Dec 2026): pull the weeds with Ember until a patch is nice and clean.
    Manu, 24 Dec 01:16: "look at a garden and remove the different types of weed from the garden and after sometime the garden becomes nice and clean".
    The room gives `host` (CONTRACT.md). Pictures: render/gard.py + gardcut.py + gardpub.py. Her words: gard-lines.js. How to join and test: GARD.md.

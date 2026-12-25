@@ -176,10 +176,10 @@ const L={
  en:['Hello','English','Choose your language','Hello! I\u2019m Ember.','So nice to meet you.'],
  hi:['नमस्ते','हिन्दी','अपनी भाषा चुनें','नमस्ते! मैं एम्बर हूँ।','आपसे मिलकर अच्छा लगा।'],
  es:['Hola','Español','Elige tu idioma','¡Hola! Soy Ember.','Qué alegría conocerte.'],
- pt:['Olá','Português','Escolhe a tua língua','Olá! Eu sou a Ember.','Que bom conhecer-te.','Portugal'],
+ pt:['Olá','Português','Escolha a sua língua','Olá! Eu sou a Ember.','Muito prazer.','Portugal'],
  br:['Oi','Português','Escolha o seu idioma','Oi! Eu sou a Ember.','Que bom conhecer você.','Brasil'],
  de:['Hallo','Deutsch','Wähl deine Sprache','Hallo! Ich bin Ember.','Schön, dass du da bist.'],
- fr:['Bonjour','Français','Choisis ta langue','Bonjour\u00a0! Je suis Ember.','Contente de te rencontrer.'],
+ fr:['Bonjour','Français','Choisissez votre langue','Bonjour\u00a0! Je suis Ember.','Contente de vous rencontrer.'],
  ar:['مرحبًا','العربية','ما لغتك؟','مرحبًا! أنا إمبر.','سعيدة بلقائك.']};
 /* the two kinds of Portuguese: our short name and the real language code */
 const TAG={pt:'pt-PT',br:'pt-BR'},tag=l=>TAG[l]||l,code=t=>{const c=String(t).toLowerCase(),k=Object.keys(TAG).find(k=>TAG[k].toLowerCase()===c),b=c.split('-')[0];return k||(b!=='br'&&L[b]?b:'')};
@@ -484,7 +484,7 @@ const see=(R,t,cut)=>two(norm(t)).some(s=>{for(const c of cut)s=s.replace(c,' ')
 const ONLY=/^ (?:kms|(?:(?:bas|ab|yaar|mujhe) )*(?:marna|mar jana|mar jaana) (?:hai|h)(?: ab| yaar)?) $/;
 /* every sentence is also read alone, so "I keep cutting. Help" ends where it ends */
 const each=t=>{t=String(t||'').slice(0,4000);const p=t.split(/[.!?\u2026\n;\u0964\u061f]+/).filter(x=>x.trim());return p.length>1?[t,...p]:[t]};
-const ASK={hi:'क्या किसी से बात करने का मन है?',es:'¿Quieres hablar con alguien?','pt-PT':'Queres falar com alguém?','pt-BR':'Quer falar com alguém?',de:'Möchtest du mit jemandem reden?',fr:'Tu veux parler à quelqu’un ?',ar:'ما رأيك بالحديث مع أحد؟'}/* languages/make.py leaves this block alone */;
+const ASK={hi:'क्या किसी से बात करने का मन है?',es:'¿Quieres hablar con alguien?','pt-PT':'Quer falar com alguém?','pt-BR':'Quer falar com alguém?',de:'Möchtest du mit jemandem reden?',fr:'Vous voulez parler à quelqu’un ?',ar:'ما رأيك بالحديث مع أحد؟'}/* languages/make.py leaves this block alone */;
 const W=window.happyWords={hard:t=>each(t).some(x=>ONLY.test(norm(x))||see(HARD,x,[PLAY])||see(MORE,x,[PLAY])||see(HARM,x,[PLAY])),sad:t=>see(SAD,t,[PLAY,CALM]),scare:t=>see(SCARE,t,[PLAY]),low:t=>W.hard(t)||W.sad(t),
 /* one small question under a place where you write. It never stops or changes what you write, and it leaves by itself */
 ask(f,at){let b=null,t=0,h=0;const look=v=>{if(W.hard(v)){if(!b){b=document.createElement('button');b.type='button';b.className='sfw-q';b.textContent=ASK[document.documentElement.lang]||'Do you want to talk to someone?';b.onclick=()=>window.happyHelp&&happyHelp.open({solo:1});at.after(b)}b.hidden=false;clearTimeout(h);h=setTimeout(()=>{if(!f.value)b.hidden=true},3e4)}else if(b&&v.trim())b.hidden=true};
