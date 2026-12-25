@@ -1,0 +1,72 @@
+<!-- LAN START: Happy in more languages (23 Dec 2026, Manu). English stands at /happy/, every other language is its own page (/happy/hi, /happy/es, /happy/pt = Portugal, /happy/br = Brazil, /happy/de, /happy/fr, /happy/ar), made from this file by happy-web/extras/languages/make.py. This block picks the right page, draws the lanterns, and keeps the choice. A new language is one more line in L. Source: happy-web/extras/languages/lantern/ -->
+<link rel="alternate" hreflang="en" href="https://happember.com/"><link rel="alternate" hreflang="hi" href="https://happember.com/hi"><link rel="alternate" hreflang="es" href="https://happember.com/es"><link rel="alternate" hreflang="pt-PT" href="https://happember.com/pt"><link rel="alternate" hreflang="pt-BR" href="https://happember.com/br"><link rel="alternate" hreflang="de" href="https://happember.com/de"><link rel="alternate" hreflang="fr" href="https://happember.com/fr"><link rel="alternate" hreflang="ar" href="https://happember.com/ar"><link rel="alternate" hreflang="x-default" href="https://happember.com/">
+<script id="lanJs">
+window.happyLang=(()=>{
+/* only finished languages: hello, its own name, "Choose your language", what Ember answers, her second line, the country when a language stands here twice */
+const L={
+ en:['Hello','English','Choose your language','Hello! I\u2019m Ember.','So nice to meet you.'],
+ hi:['नमस्ते','हिन्दी','अपनी भाषा चुनें','नमस्ते! मैं एम्बर हूँ।','आपसे मिलकर अच्छा लगा।'],
+ es:['Hola','Español','Elige tu idioma','¡Hola! Soy Ember.','Qué alegría conocerte.'],
+ pt:['Olá','Português','Escolha a sua língua','Olá! Eu sou a Ember.','Muito prazer.','Portugal'],
+ br:['Oi','Português','Escolha o seu idioma','Oi! Eu sou a Ember.','Que bom conhecer você.','Brasil'],
+ de:['Hallo','Deutsch','Wähl deine Sprache','Hallo! Ich bin Ember.','Schön, dass du da bist.'],
+ fr:['Bonjour','Français','Choisissez votre langue','Bonjour\u00a0! Je suis Ember.','Contente de vous rencontrer.'],
+ ar:['مرحبًا','العربية','ما لغتك؟','مرحبًا! أنا إمبر.','سعيدة بلقائك.']};
+/* the two kinds of Portuguese: our short name and the real language code */
+const TAG={pt:'pt-PT',br:'pt-BR'},tag=l=>TAG[l]||l,code=t=>{const c=String(t).toLowerCase(),k=Object.keys(TAG).find(k=>TAG[k].toLowerCase()===c),b=c.split('-')[0];return k||(b!=='br'&&L[b]?b:'')};
+const KEY='happy.lang',AUTO='happy.lang.auto',GO='happy.lang.go',R=document.documentElement,here=code(R.lang)||'en',file=/\.html$/.test(location.pathname);
+const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},own=k=>L[k]?k:'';
+/* the language of the phone, if Happy speaks it */
+const phone=()=>{for(const x of navigator.languages||[navigator.language||'']){const c=code(x);if(c)return c}return''};
+const url=l=>l==='en'?file?'index.html':'./':l+(file?'.html':'');
+const isNew=()=>!raw('ld-last')&&!/done/.test(raw('happy.fvs')||'')&&!raw('sb-wjkqnuhoptscpxlwirwf-auth-token');
+let came=null;try{came=JSON.parse(sessionStorage.getItem(GO));sessionStorage.removeItem(GO)}catch(e){}
+const mine=own(raw(KEY));
+if(here==='en'){/* the plain address: open the language this person chose. A new person gets the language of the phone, and can choose at once */
+ let to=mine||own(raw(AUTO));if(!to&&isNew()){to=phone();if(to&&to!=='en')put(AUTO,to)}
+ if(to&&to!=='en'){location.replace(url(to)+location.search+location.hash);document.write('<plaintext hidden>')}/* nothing below runs any more */
+}else if(!mine&&!own(raw(AUTO))&&isNew())put(KEY,here);/* a new person with a link that opens Happy in this language */
+if(came&&came.first){R.classList.add('lan-go');setTimeout(()=>R.classList.remove('lan-go'),6e3)}
+/* the page of another language, ready before we leave this one */
+const load=l=>fetch(url(l)).then(r=>r.ok?r.text().then(()=>true):false,()=>false);
+const go=(l,o,at)=>{put(KEY,l);try{sessionStorage.setItem(GO,JSON.stringify(o||{}))}catch(e){}location.replace(url(l)+(at===undefined?location.search+location.hash:at))};
+const lamp=l=>`<button type="button" class="lan-l" lang="${tag(l)}" data-l="${l}"><span><img src="img/welcome/lantern.webp" alt="" width="460" height="455"><b>${L[l][0]}</b><i>${L[l][1]}${L[l][5]?'<br>'+L[l][5]:''}</i></span></button>`;
+/* Ember's settings: every language is a lantern, yours is lit */
+function view(S){S.innerHTML=`<h2>Language</h2><p class="gr-sub" role="status" id="lanW">Happember speaks ${Object.keys(L).length} languages.</p><div class="lan-g">${Object.keys(L).map(lamp).join('')}</div><button type="button" class="emb-lnk" data-back="1" style="margin:18px auto 0">Back</button>`;
+ const B=[...S.querySelectorAll('.lan-l')],lit=l=>B.forEach(b=>b.dataset.l===l?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));lit(here);let busy=false;
+ B.forEach(b=>b.onclick=async()=>{const l=b.dataset.l,h=S.querySelector('h2');if(busy)return;if(l===here){put(KEY,l);return}busy=true;lit(l);h.lang=tag(l);h.textContent=L[l][3].split('!')[0]+'!';S.querySelector('#lanW').textContent='\u00a0';
+  const ok=await Promise.all([load(l),new Promise(r=>setTimeout(r,900))]);if(ok[0]){go(l,{set:1},'#home');return}busy=false;if(!b.isConnected)return;lit(here);h.lang=tag(here);h.textContent='Language';S.querySelector('#lanW').textContent='I can\u2019t reach it right now. Try again in a moment.'})}
+/* the choice goes along to your other phone */
+function join(rem,base){const m=own(raw(KEY));return m&&m!==base?m:own(rem)||m}
+function got(l){if(!own(l)||l===raw(KEY))return;put(KEY,l);if(l===here)return;/* you just signed in: change now, but never in the middle of something */
+ let n=0,quiet=0;const t=setInterval(()=>{if(n++>120){clearInterval(t);return}quiet=document.hidden||(window.happyOver&&happyOver())||!(window.happyHome&&happyHome.isOpen)?0:quiet+1;if(quiet>5){clearInterval(t);go(l,{set:1},'#home')}},500)}
+addEventListener('load',()=>{if(came&&came.set)setTimeout(()=>window.happyEmber&&happyEmber.toast('From now on I speak English.'),1600)});
+return{L,here,tag,came,phone,load,go,lamp,view,join,got,get chosen(){return own(raw(KEY))},set:l=>put(KEY,l),name:L[here][1]+(L[here][5]?' ('+L[here][5]+')':'')}})();
+</script>
+<style id="lanCss">
+@font-face{font-family:'Lan Deva';font-weight:400 800;font-display:swap;src:url(fonts/noto-deva.woff2) format('woff2');unicode-range:U+0900-097F,U+200C-200D,U+25CC}@font-face{font-family:'Lan Arab';font-weight:300 900;font-display:swap;src:url(fonts/rubik-arab.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+html.lan-go,html.lan-go body{background:#0A3D83}html.lan-go body>*:not(#fvs){visibility:hidden}
+.lan-l{position:relative;display:block;aspect-ratio:460/455;padding:0;border:0;background:none;color:#3B1703;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif;touch-action:manipulation}
+.lan-l span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:inline-size}
+.lan-l span::before{content:"";position:absolute;inset:-44%;background:radial-gradient(closest-side,rgba(255,178,84,.6),rgba(255,160,70,.23) 52%,rgba(255,150,60,0));pointer-events:none;transition:opacity .4s}
+.lan-l img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.lan-l b,.lan-l i{position:relative;font-style:normal;white-space:nowrap}
+.lan-l b{font-weight:780;font-size:25cqw;line-height:1.14;letter-spacing:-.02em;margin-top:7%}.lan-l[lang=fr] b{font-size:20.5cqw;line-height:1.32}.lan-l i{font-weight:650;font-size:max(13px,10.5cqw);line-height:1.22;color:#5A2A0A;text-align:center}
+.lan-l:lang(hi) b,.lan-l:lang(hi) i{letter-spacing:0;line-height:1.35}.lan-l:lang(ar) :is(b,i){letter-spacing:0}
+/* first visit */
+#fv-lan{z-index:4;pointer-events:none}#fvs #fv-lan .lan-l{color:#3B1703;position:absolute;width:var(--lanw);margin:calc(var(--lanw)*-.495) 0 0 calc(var(--lanw)*-.5);pointer-events:auto;transition:transform 1s cubic-bezier(.3,0,.2,1),opacity .7s;animation:lan-in .9s var(--land,0s) cubic-bezier(.22,1,.36,1) backwards}
+@keyframes lan-in{from{opacity:0;transform:translateY(46px) scale(.8)}}
+#fv-lan .lan-l span{transform-origin:50% -60%;animation:lan-sw var(--lans,5.4s) ease-in-out infinite alternate}@keyframes lan-sw{from{transform:translateY(-5px) rotate(-2.2deg)}to{transform:translateY(6px) rotate(2deg)}}
+#fv-lan .lan-l:active span::before{opacity:.5}#fvs #fv-lan .lan-l:focus-visible{outline-offset:6px;border-radius:26px}
+#fv-lan.away .lan-l{pointer-events:none}#fvs #fv-lan.away .lan-l:not(.my){transform:translateY(-34vh) scale(.72);opacity:0;transition:transform 2s cubic-bezier(.4,0,.7,1),opacity 1.5s .2s}
+#fv-lan .lan-l.my{pointer-events:none}#fv-lan .lan-l.up{opacity:0!important;transition:transform 2.8s cubic-bezier(.5,0,.7,.6),opacity 1.2s 1.4s!important}
+#fv-say p.lan-f{opacity:0}#fvs.lan-on #fv-say p{transition:opacity .4s}#fvs.lan-on #fv-say h1{font-size:clamp(30px,8vw,50px)}#fvs #fv-say:is(:lang(hi),:lang(ar)) :is(h1,p){letter-spacing:0;line-height:1.32;font-family:'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif}#fvs.lan-on #fv-say p{font-family:'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif}
+/* Ember's settings */
+.emb-sh.emh .gr-sm.tdy-set .lan-r{order:-2;position:relative;padding-right:76px}.emb-sh .lan-r .lan-m{position:absolute;right:14px;top:50%;width:46px;height:46px;margin-top:-23px;background:url(img/welcome/lantern.webp) center/contain no-repeat;display:grid;place-items:center;font:780 15px/1 'Schibsted Grotesk','Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:0;color:#3B1703}
+.emb-sh .lan-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;max-width:420px;margin:26px auto 0}
+.emb-sh .lan-g .lan-l{width:100%;filter:brightness(.62) saturate(.8);transition:filter .5s,transform .16s}.emb-sh .lan-g .lan-l span::before{opacity:0}
+.emb-sh .lan-g .lan-l[aria-current]{filter:none}.emb-sh .lan-g .lan-l[aria-current] span::before{opacity:1}.emb-sh .lan-g .lan-l:active{transform:scale(.95)}.emb-sh .lan-g .lan-l:focus-visible{outline:3px solid #FFD27A;outline-offset:3px;border-radius:20px}
+@media(hover:hover){.emb-sh .lan-g .lan-l:hover{filter:brightness(.9)}.emb-sh .lan-g .lan-l[aria-current]:hover{filter:none}}
+@media(prefers-reduced-motion:reduce){#fvs #fv-lan .lan-l{transition-duration:.01s!important}}
+</style>
+<!-- LAN END -->
