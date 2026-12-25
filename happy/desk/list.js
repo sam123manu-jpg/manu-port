@@ -1,0 +1,69 @@
+/* What Happember can do, and what Ember does and learns. For Manu's desk only. Checked against the live code of 25 Dec 2026 (89a1030).
+   A new feature = a new line here, in the same push. k = the name the counter uses; ~ in front = not counted. A name stays the same for ever, Manu's marks hang on it.
+   No numbers that grow (stories, films, books): nobody would keep them right. */
+window.DESK_LIST={
+groups:[
+ ['Feel better',[
+  ['news','Good stories, clips and jokes, one after the other.',['Stories, clips, jokes and clever ideas','Asks how you feel, at the start and at the end','A heart goes to Ember and into Saved'],'Catches your hearts. This is where she learns most.'],
+  ['slow','For days when everyone seems ahead of you.',['Things you did today, tap what is true','People who started late, at every age','Songs for slowing down'],''],
+  ['sunrise','A place where the sun is rising or setting right now.',['Next sunrise, next sunset'],''],
+  ['shake','One song, 60 seconds, dance it off.',['The sun gets brighter while you move'],'Dances along under a mirror ball.']]],
+ ['Slow down',[
+  ['calm','A breathing game. You bring light to a dark lake.',['3 minutes','A bell for the breath'],'She is the light in the game.'],
+  ['min','Breathe with Ember for one minute.',[],'Breathes with you.'],
+  ['sit','Her home. Cook, play, or sit by the fire.',['Cook real recipes','Pick flowers, weed the garden, do a puzzle','Ball, marshmallow, draw a ride, teach a dance, burn a thought'],'Does her half of everything here, and asks small questions.'],
+  ['heavy','Something gentle for a bad day.',['A letter you wrote for such a day comes first','Then a friend’s note or something you saved'],'Brings it to you.']]],
+ ['Understand',[
+  ['simple','Tell it a worry, get calm facts in plain words.',['Topics are mostly world news'],''],
+  ['feedfix','Turn down bad news in other apps.',['Step by step for Instagram, TikTok, YouTube and more'],'']]],
+ ['Grow',[
+  ['onestep','One tiny thing for today.',['Press and hold when it is done'],''],
+  ['habits','A small habit. A day off is fine.',['Rest days are part of the plan','No streaks to lose'],''],
+  ['learn','Short lessons for real life.',['A hard talk, a small habit, money, speaking, starting, switching off'],'']]],
+ ['Rest',[
+  ['movies','Say how much time you have. It finds a film.',['Films and shows, only happy ones'],'Eats popcorn beside you.'],
+  ['read','Books and short stories to read right here.',['Books in six languages','Rain, a stream or a fan while you read'],'Sits in the picture.'],
+  ['ton','One good pick for this evening.',['Only shows in the evening'],''],
+  ['card','A new postcard every Sunday.',['Your own postcards from Write appear on Home'],'']]],
+ ['Yours',[
+  ['kept','Everything you gave a heart to.',[],'Brings one back on a heavy day.'],
+  ['jar','Happy moments you write down.',['Photos too','One comes back a week later'],'Brings one back on a heavy day.'],
+  ['cir','Notes between friends, by the fire.',['Words, photo, voice or video','Open on a day you choose, or on a heavy day','Birds and stamps as an answer'],''],
+  ['fut','Write to yourself now, open it later.',[],''],
+  ['help','Real people who listen, free.',['Emergency numbers of 13 countries'],'']]],
+ ['Everywhere',[
+  ['tour','The first visit: bad news burns, then the house.',['Less than a minute','“Show me around” brings it back'],'Shows people around.'],
+  ['tell','Letters to you, by email.',['Under “Help Ember glow”'],'Asks what could be better.'],
+  ['me','Account and settings.',['A code by email, or your face. No password','Language, Ember’s look, birthday, what you may see'],''],
+  ['~good','One good thing|On Home, Ember hands you one good thing before she asks anything.',['A photo, a piece of good news or a joke','“Something else” and “It’s a heavy day” beside it'],'Holds it out to you.'],
+  ['~find','Find|One house with every room. Type a word and it opens.',['Finds films, books and stories by name too'],''],
+  ['~lang','Eight languages|English, Hindi, Spanish, German, French, Arabic, and Portuguese for Brazil and Portugal.',[],'Speaks all eight.'],
+  ['~safe','Help when words sound dangerous|Asks once if you want to talk to someone.',['Works in all eight languages'],''],
+  ['~link','Shared links|A story, a book or an invitation opens straight away.',[],'']]]],
+soon:[
+ ['Play with a friend','One big puzzle, 2 to 6 people, each in their own time.','Built. You are trying the new look'],
+ ['Ember’s newspaper','Tells people what is new.','Built. Comes after the puzzle'],
+ ['Flowers for a friend','Give a bunch, it grows in their garden.','Being built'],
+ ['Draw together','Half a drawing each, or guess what a friend drew.','Planned. Comes after the puzzle']],
+/* topic, what teaches it, picture */
+likes:[['The sea','sea'],['Animals','animals'],['Nature','nature'],['Music','music'],['Kind people','people'],['Clever ideas','ideas'],['A good laugh','laughs']],
+learns:[
+ ['What they played with her','The last game, the dance they taught her, the days they came','Her hello fits'],
+ ['Small answers in the cabin','Seven of her questions, like how sweet they take their tea, if they said yes to “Can I remember that?”','She says it again next time'],
+ ['Their birthday','Only if they tell her','She wears her hat'],
+ ['A look they picked for her','Ember’s look, in Settings','She stays that way'],
+ ['What she already brought them','Things they saved or wrote in the Smile jar','She brings something else']],
+never:[
+ ['How they feel','The Feed asks it, and the last 60 answers stay on the phone. Ember does not look at them.'],
+ ['Heavy days','She keeps what she brought, not that the day was heavy.'],
+ ['Worries they type','Not in Make it simple, and not on the paper she burns.'],
+ ['Letters, notes and memories','She carries them. She learns nothing from the words.'],
+ ['Time away','She keeps the days they came, and never says that she missed them.']],
+does:[
+ ['On Home','Says hello by the time of day. Dances when they give hearts. At the twelfth she fills the screen.'],
+ ['In the cabin','Cooks, plays, picks flowers and does puzzles with them.'],
+ ['On a heavy day','Brings their own letter, a friend’s note or something they saved.'],
+ ['When it gets too much','Breathes with them.'],
+ ['In other rooms','Joins in at Read, Watch and Shake it off.'],
+ ['Until 1 January','Wears a Christmas hat.']]
+};
