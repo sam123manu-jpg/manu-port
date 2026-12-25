@@ -1,0 +1,3 @@
+#!/bin/bash
+# qa <tester> '<js>'   or   qa <tester> < file.js
+N=$1; shift; T=$(cat /home/user/qa/run/$N.port); if [ $# -gt 0 ]; then printf '%s' "$*" | curl -sS --max-time 118 --data-binary @- http://127.0.0.1:$T/; else curl -sS --max-time 118 --data-binary @- http://127.0.0.1:$T/; fi

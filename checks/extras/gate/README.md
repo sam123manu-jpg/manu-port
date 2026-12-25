@@ -1,0 +1,23 @@
+# The gate: one command before every push of Happember (25 Dec 2026)
+```
+bash gate.sh <happy folder> --mine "FVS EMB REST"        # PASS or FAIL. 25 checks, about 16 minutes. Start it in the background, or run it again when it says NOT FINISHED: it goes on where it stopped
+bash gate.sh <happy folder> --slip                       # 1 second, right before git push: are these the tested files, and has nobody pushed in between?
+bash after.sh <clone>                                    # after the push: waits for the live address, opens it in eight languages (40 s)
+bash back.sh <clone> <commit>                            # the way back: one new commit without that update, all languages. It does not push
+```
+Order: fresh live, your work, faster/splice.py, rename.py, languages/make.py, then the gate. It needs a clone of manu-port (--clone <folder>, else /home/user/sam123manu-jpg/manu-port).
+- `--mine` = the blocks you changed (names from `<!-- FVS START -->`; REST = outside the blocks; new blocks too). Any other changed block stops you.
+- `--less "KSF: the old card is replaced by the new one; img/a.webp: not used any more"` = what goes away on purpose, with the reason. This takes the place of "lower on purpose" in the old --check lists: the new version is compared with what is LIVE, not with an old number.
+- `--hosts "a.com: reason"` = a new outside service, only after Manu's yes. `--only "Find|Safari"` = some checks while you repair. A pass for a push needs all of them.
+- A FAIL is never talked away. Is the check wrong? Repair the check and say so in this file. `known.txt` = faults that the live version has too, with who repairs them.
+- A check that fails beside others is run again alone. If it passes then, the line says "second try": look at it when the same one does it often.
+- New feature = new check: one line in `more.txt` (name | command, exit code 0 = well). A fault that a person found = first a check that shows it, then the repair.
+- After changing the gate: `python3 -I proof/break.py [numbers]` puts 18 faults into copies. All must be caught.
+- A live database change: add its file to the list in `kitfix.sh`, or the made-up people test old rules. Every database change needs an undo file, and the page that is live must work with the old AND the new database.
+- Files: `checks/lost.py` `fresh.py` `files.js` `langs.sh` `open.js` `safari.py` `live.js`, `checks/people/` (1 update and way back, 2 account on two phones, 3 friends and a stranger), `passes/` (one slip for each tested version).
+## What it can not see
+A real iPhone (touch, Face ID, bars, memory), real emails, the real Supabase, YouTube, if a picture looks good, if words are right for a native reader. So look at pictures of what you changed, on a phone and a laptop.
+## Learned while building it
+- innerWidth grows with a page that is too wide on a phone. A check that compares with it is blind: compare with the width of the phone.
+- The test kit had no storage list and stood two database changes behind live: sign-in never finished syncing, and no test said so.
+- comeback.js, hover.js, friends/test.js and over.js (through checks/over.sh, three browsers at a time) fail when many tests run beside them: they have their own turn at the end. Eight browsers at once on 4 cores made a letter come 1 second late and the check failed for nothing (25 Dec).
