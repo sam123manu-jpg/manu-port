@@ -7514,7 +7514,7 @@ const P={
 const SPACES=[['मन हल्का करो',['news','slow','sunrise','shake'],'t-news'],['समझो',['simple','feedfix'],'t-simple'],['फ़ुर्सत',['movies','read'],'t-movies'],['आगे बढ़ो',['onestep','habits','learn'],'t-onestep']];
 const spaceOf=id=>SPACES.find(s=>s[1].includes(id));
 const vis=()=>Object.keys(P).find(id=>$(id)&&!$(id).hidden)||'news';
-const go=id=>{if(location.hash!=='#'+id)location.hash=id;else{const b=document.querySelector('#spRow button[data-id="'+id+'"]');b&&b.click()}};
+const go=id=>{if(location.hash!=='#'+id)location.hash=id;else if(/*HMH*/R.classList.contains('ld-open'))dispatchEvent(new HashChangeEvent('hashchange'));else{const b=document.querySelector('#spRow button[data-id="'+id+'"]');b&&b.click()}};
 const cards=(ids,cur)=>ids.filter(id=>$(id)).map(id=>`<button type="button" data-hnv="${id}" aria-current="${id===cur}"><img alt="" src="${PIC(id)}" loading="lazy"><b>${esc(P[id][0])}</b><span>${esc(P[id][2])}</span></button>`).join('');
 
 /* ---------- Home: "I don't know" door ---------- */
@@ -7605,12 +7605,13 @@ function band(){
  const c=getComputedStyle(top).color.match(/\d+/g)||[0,0,0],lum=(+c[0]*.3+ +c[1]*.59+ +c[2]*.11);
  const dark=lum>150;R.style.setProperty('--hnv-band',dark?'#16171D':'#FFFCF6');R.style.setProperty('--hnv-ink',dark?'#F4EFE6':'#18181B');
  R.style.setProperty('--hnv-top',Math.round(top.getBoundingClientRect().height)+'px');
+ /*HMH*/if(R.classList.contains('ld-open')){const k=document.querySelector('#ld .wld-sky'),on=R.classList.contains('wld-clear'),c=on&&k&&k.style.getPropertyValue('--ws').trim()||'#FCFBF8',i=!on?'#111312':R.classList.contains('wld-lt')?'#13243A':'#fff';for(const e of[top,pan]){e.style.setProperty('--hmh',c);e.style.setProperty('--hmh-i',i)}}
 }
-function openPanel(spBtn){const sp=SPACES.find(s=>s[2]===spBtn.id);if(!sp)return;panFor=sp;pan.querySelector('.cards').innerHTML=cards(sp[1],vis());band();pan.classList.add('on');dim.classList.add('on')}
+function openPanel(spBtn){const sp=SPACES.find(s=>s[2]===spBtn.id);if(!sp)return;panFor=sp;pan.querySelector('.cards').innerHTML=cards(sp[1],/*HMH*/R.classList.contains('ld-open')?'':vis());band();pan.classList.add('on');dim.classList.add('on')}
 function closePanel(){pan.classList.remove('on');dim.classList.remove('on');panFor=null}
 const nav=document.querySelector('.tabs');
 if(nav){
- nav.addEventListener('pointerover',e=>{if(!hover.matches||mq.matches||R.classList.contains('ld-open'))return;const b=e.target.closest('button');clearTimeout(tOut);if(!b||!SPACES.some(s=>s[2]===b.id)){return}clearTimeout(tIn);/*MOT*/if(b===shut)return;tIn=setTimeout(()=>openPanel(b),panFor?0:260)});
+ nav.addEventListener('pointerover',e=>{if(!hover.matches||mq.matches/*HMH*/)return;const b=e.target.closest('button');clearTimeout(tOut);if(!b||!SPACES.some(s=>s[2]===b.id)){return}clearTimeout(tIn);/*MOT*/if(b===shut)return;tIn=setTimeout(()=>openPanel(b),panFor?0:260)});
  nav.addEventListener('pointerleave',()=>{clearTimeout(tIn);tOut=setTimeout(closePanel,220)});
  /*MOT*/let shut=null;addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tabs button');if(b&&nav.contains(b))shut=b},true);addEventListener('pointermove',e=>{if(!shut)return;const r=shut.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut=null},{passive:true,capture:true});
  nav.addEventListener('click',()=>{clearTimeout(tIn);closePanel()},true);
@@ -17391,6 +17392,16 @@ html .snd-tip{z-index:16!important}
 @media(min-width:601px) and (max-width:820px){#ld.wld .ld-in{padding-top:78px!important}}
 /* Learn, laptop: the coins lie above the words, not under them */
 @media(min-width:1001px){.ln-g[data-k=money]>i{background-position:50% 76%!important}}
+</style>
+<style id="hmhCss">/*HMH: the cards under the menu also open on Home, in the colour of Home's sky. Home lies on 40, its menu on 41. Source: happy-web/extras/home-hover/ */
+@media(min-width:821px){
+ html.ld-open .hnv-dim{z-index:40}
+ html.ld-open .hnv-panel{z-index:41;background:var(--hmh,#FCFBF8);color:var(--hmh-i,#111312)}html.ld-open .hnv-panel span{opacity:.82!important}
+ html.ld-open header.top.lgt-pan.lgt-pan{background:var(--hmh,#FCFBF8)!important}
+ /* white words need a darker sky */
+ html.ld-open.wld-clear:not(.wld-lt) .hnv-panel{background:color-mix(in srgb,var(--hmh) 45%,#1D1A35)}
+ html.ld-open.wld-clear:not(.wld-lt) header.top.lgt-pan.lgt-pan{background:color-mix(in srgb,var(--hmh) 45%,#1D1A35)!important}
+}
 </style>
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
 <script id="lgtJs">
