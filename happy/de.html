@@ -836,6 +836,102 @@ input{flex:1 1 160px;font:inherit;font-size:16px;padding:14px 20px;border-radius
  </div>
 </section>
 
+<!-- XPC START: Christmas postcard from Manu (25 Dec 2026). Until the end of 1 January 2027 (phone's own clock) it is the postcard in the envelope on Home. It opens by itself once, the first time somebody stands on Home, out of the envelope, and folds back into it. Source: happy-web/extras/xmas-card/ -->
+<style id="xpcCss">
+.xpc{--bar:#4A4E95;--bar-t:#4A4E95;position:fixed;inset:0;z-index:2147483000;display:flex;overflow:auto;overscroll-behavior:contain;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));font-family:"Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;color:#2A1A10;-webkit-tap-highlight-color:transparent}
+.xpc-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#4A4E95 radial-gradient(120% 62% at 50% 46%,#C98BA6 0%,#8A6CA6 46%,rgba(74,78,149,0) 100%) no-repeat;animation:xpcBg .32s cubic-bezier(.32,.72,0,1) both;transition:opacity .42s .16s cubic-bezier(.32,.72,0,1)}
+@keyframes xpcBg{from{opacity:0}}
+.xpc-in{position:relative;margin:auto;width:min(100%,500px,calc((100dvh - 330px)*1.5));min-width:min(100%,290px);display:grid;gap:20px;justify-items:center;perspective:1400px}
+.xpc-c{position:relative;width:100%;box-sizing:border-box;padding:10px;border-radius:6px;background:linear-gradient(168deg,#FFFDF8,#F7EEDF);box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(38,20,50,.2),0 34px 60px -22px rgba(38,20,50,.62);transform:rotate(-1.2deg);animation:xpcIn .95s cubic-bezier(.2,1.05,.3,1) both}
+@keyframes xpcIn{from{opacity:0;transform:translateY(-46vh) rotate(9deg) rotateX(38deg)}45%{opacity:1}to{opacity:1;transform:rotate(-1.2deg)}}
+.xpc-p{position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/2;background:#B58AA6;container-type:inline-size}
+.xpc-p img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:52% 24%;animation:xpcNear 7s cubic-bezier(.2,.6,.3,1) both}
+@keyframes xpcNear{from{transform:scale(1.14)}}
+.xpc-p b{position:absolute;left:0;right:0;bottom:2.2cqw;text-align:center;font-size:8.8cqw;line-height:1.05;font-weight:800;letter-spacing:-.035em;color:#fff;text-shadow:0 .3cqw 1cqw rgba(58,34,80,.55),0 0 6cqw rgba(58,34,80,.5)}
+.xpc-t{margin:0;padding:20px 12px 0;font-size:clamp(19px,5.2vw,23px);line-height:1.32;font-weight:500;letter-spacing:-.012em;text-wrap:balance;white-space:pre-line}
+.xpc-f{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:6px 8px 6px 12px}
+.xpc-s{display:block;height:44px;width:auto;fill:#2B3F8C;margin-bottom:12px;overflow:visible}
+.xpc-m{position:relative;flex:none;width:66px;height:77px;transform:rotate(3deg);margin-inline-end:4px}
+.xpc-m i{position:absolute;inset:0;padding:6px;background:#fff;filter:drop-shadow(0 1px 1.5px rgba(60,30,20,.35));-webkit-mask:linear-gradient(#000 0 0) 50%/calc(100% - 7px) calc(100% - 7px) no-repeat,radial-gradient(circle at 50% 50%,transparent 2.3px,#000 2.7px) -5.5px -5.5px/11px 11px;mask:linear-gradient(#000 0 0) 50%/calc(100% - 7px) calc(100% - 7px) no-repeat,radial-gradient(circle at 50% 50%,transparent 2.3px,#000 2.7px) -5.5px -5.5px/11px 11px}
+.xpc-m i img{display:block;width:100%;height:100%;object-fit:cover}
+.xpc-m svg{position:absolute;right:42px;top:22px;width:92px;height:66px;overflow:visible;fill:none;stroke:rgba(43,63,140,.62);stroke-width:1.5;transform:rotate(-13deg)}
+.xpc-m text{fill:rgba(43,63,140,.8);stroke:none;font:700 8.4px "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.04em;text-anchor:middle}
+.xpc button{font-family:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.xpc button:focus-visible{outline:3px solid #FFD27A;outline-offset:3px}
+.xpc-go{min-height:54px;padding:0 34px;border-radius:27px;background:#FFF8EC;color:#2A1A10;font-size:18px;font-weight:700;letter-spacing:-.01em;box-shadow:0 14px 30px -12px rgba(30,14,50,.6);animation:xpcUp .5s .75s cubic-bezier(.32,.72,0,1) both;transition:transform .14s}
+.xpc-go:active{transform:scale(.97)}
+@keyframes xpcUp{from{opacity:0;transform:translateY(12px)}}
+.xpc-ch{min-height:44px;margin-top:-10px;padding:0 12px;background:none;color:#fff;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* Manu's voice: only plays when somebody taps it */
+.xpc-v{display:flex;align-items:center;gap:12px;width:calc(100% - 16px);margin:16px 8px 2px;min-height:56px;padding:6px 16px 6px 6px;border-radius:28px;background:#F3E3CB;color:#2A1A10;font-size:16px;font-weight:700;text-align:start}
+.xpc-v>span:first-child{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#C8372D}
+.xpc-v svg{width:18px;height:18px;fill:#fff}
+.xpc-v .xpc-w{flex:1;height:26px;min-width:40px;display:flex;align-items:center;justify-content:space-between;direction:ltr}
+.xpc-w u{width:3px;border-radius:2px;background:#C8372D;opacity:.32;transition:opacity .2s}.xpc-w u.on{opacity:1}
+.xpc-v small{font-size:14px;font-weight:600;color:#6B4A33;font-variant-numeric:tabular-nums}
+.xpc-n i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:xpcSnow linear infinite}
+@keyframes xpcSnow{to{transform:translate3d(var(--x),calc(100vh + 30px),0)}}
+.xpc.bye{pointer-events:none;overflow:hidden}.xpc.bye .xpc-bg{animation:none;opacity:0}.xpc.bye .xpc-in>button{animation:none;opacity:0;transition:opacity .14s}
+.xpc.bye .xpc-c{animation:none;opacity:0;transition:opacity .26s}
+/* the card folds in half, the lower half goes behind the picture, and flies back into the envelope */
+.xpc-fo{position:absolute;left:0;right:0;top:0;transform-style:preserve-3d;transform-origin:50% 25%;will-change:transform}
+.xpc-fo>.xpc-c.xpc-c{position:absolute;inset:0;opacity:1;transform:none;transition:none;animation:none;box-shadow:none}
+.xpc-fo>.xpc-c:first-child{clip-path:inset(0 0 50% 0);filter:drop-shadow(0 8px 12px rgba(38,20,50,.3))}.xpc-fo>.xpc-c:last-child{clip-path:inset(50% 0 0 0);transform-origin:50% 50%;animation:xpcDim .27s ease-out forwards}@keyframes xpcDim{to{filter:brightness(.72)}}
+.xpc-fo img{animation:none}
+#ftuEnv.xpc-wait .ftu-pc{opacity:0;transition:none}#ftuEnv.xpc-hop{animation:xpcHop .5s cubic-bezier(.3,1.4,.5,1)}@keyframes xpcHop{35%{transform:scale(1.035)}}
+@media(min-width:900px) and (min-height:560px){.xpc-in{width:min(560px,calc((100dvh - 330px)*1.5))}}
+@media(max-width:359px){.xpc-s{height:36px}.xpc-m svg path{display:none}}
+@media(prefers-reduced-motion:reduce){.xpc-c,.xpc-p img,.xpc-go{animation:none}.xpc-n i{display:none}}
+</style>
+<script id="xpcJs">
+window.happyCard=(()=>{
+const KEY='happy.xmas.card',R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* his recording: put the file in audio/ and its name here, and the button appears */
+const VOICE='',SECS=10;
+const TITLE='Frohe Weihnachten',TEXT='Ich habe diesen Ort für Tage gemacht, an denen alles zu laut ist.\nKomm rein, hier ist es warm.',PIC='img/xmas/card.webp';
+const FROM=Date.UTC(2026,11,25,12);/* a postcard that Manu writes after this moment is newer, and takes its place on Home */
+const on=()=>{const n=Date.now();return n>=+new Date(2026,11,24)&&n<+new Date(2027,0,2)};
+let V=null,was=-1e9;
+const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+/* the little card in the envelope on Home, if you can see it now */
+const nest=()=>{const e=document.getElementById('ftuEnv'),c=e&&e.querySelector('.ftu-pc');if(!c||!window.happyHome||!happyHome.isOpen)return null;const q=e.getBoundingClientRect(),b=e.querySelector('.ftu-art').getBoundingClientRect();return q.width&&q.top>=0&&q.bottom<=innerHeight?{e,x:b.left+b.width/2,y:b.top+b.height*.4,w:c.offsetWidth}:null};
+const clock=s=>'0:'+String(Math.max(0,Math.round(s))).padStart(2,'0');
+function voice(box){const a=new Audio(VOICE),b=document.createElement('button');a.preload='none';b.type='button';b.className='xpc-v';
+ const P='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13l11-6.5z"/></svg>',S='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.6v12H4zM10.4 3H14v12h-3.6z"/></svg>';
+ b.innerHTML=`<span>${P}</span><span>Hör es von Manu</span><span class="xpc-w" aria-hidden="true">${[9,16,24,13,20,26,11,18,23,8,15,21,12,7].map(h=>`<u style="height:${h}px"></u>`).join('')}</span><small>${clock(SECS)}</small>`;
+ const ic=b.firstChild,u=[...b.querySelectorAll('u')],t=b.lastChild,len=()=>isFinite(a.duration)&&a.duration||SECS;
+ const show=()=>{ic.innerHTML=a.paused?P:S;b.setAttribute('aria-pressed',!a.paused);const k=a.currentTime/len();u.forEach((e,i)=>e.classList.toggle('on',a.currentTime>0&&i/u.length<=k));t.textContent=clock(a.currentTime>0?len()-a.currentTime:len())};
+ b.onclick=()=>{a.paused?a.play().catch(()=>{}):a.pause()};for(const e of['play','pause','timeupdate','loadedmetadata'])a.addEventListener(e,show);a.addEventListener('ended',()=>{a.currentTime=0;show()});
+ box.append(b,a);return a}
+/* opened from the envelope on Home. Back closes it, and the quiet chapter of the week is there */
+function open(){if(V)return;const v=V=document.createElement('div');v.className='xpc';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Eine Weihnachtspostkarte von Manu');
+ let snow='';if(!RM)for(let i=0;i<26;i++){const s=2+Math.random()*4,d=9+Math.random()*10;snow+=`<i style="left:${(i*3.9+Math.random()*3).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;opacity:${(.35+Math.random()*.5).toFixed(2)};--x:${Math.round(Math.random()*90-45)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random()*d).toFixed(1)}s"></i>`}
+ v.innerHTML=`<div class="xpc-bg xpc-n" aria-hidden="true">${snow}</div><div class="xpc-in"><div class="xpc-c"><div class="xpc-p"><img src="${PIC}" alt="" width="1320" height="880" fetchpriority="high"><b>${TITLE}</b></div><p class="xpc-t"></p><div class="xpc-f"><svg class="xpc-s" viewBox="23 -787 2825 877" role="img" aria-label="Manu"><path d="M756 67Q755 66 755 62Q755 57 756 55Q757 53 760 43Q763 33 767 22Q771 11 774 1Q777 -9 778 -12Q807 -105 829 -178Q851 -252 871 -322Q891 -392 910 -466Q930 -541 954 -636V-658Q925 -668 892 -656Q858 -644 823 -617Q788 -590 752 -552Q716 -515 682 -474Q648 -432 616 -392Q584 -351 557 -318Q530 -284 508 -262Q487 -241 474 -238Q465 -236 452 -240Q439 -245 439 -250V-318Q442 -329 448 -353Q453 -377 460 -407Q466 -437 474 -470Q481 -503 488 -533Q494 -563 499 -586Q504 -610 507 -622Q512 -645 516 -667Q521 -689 518 -713Q488 -723 454 -698Q420 -672 384 -623Q349 -574 313 -509Q277 -444 243 -375Q209 -306 178 -239Q146 -172 120 -120Q94 -69 74 -38Q55 -8 44 -12Q30 -16 34 -45Q37 -74 53 -118Q69 -163 94 -220Q119 -276 148 -336Q178 -396 209 -456Q240 -516 268 -567Q296 -618 318 -656Q339 -695 349 -713Q370 -705 386 -708Q402 -710 416 -718Q430 -726 444 -737Q457 -748 474 -758Q510 -780 531 -777Q552 -774 562 -755Q571 -736 571 -704Q571 -671 566 -633Q561 -595 552 -556Q544 -516 536 -482Q528 -449 522 -426Q517 -402 518 -396Q526 -392 532 -397Q537 -402 541 -407Q544 -412 556 -426Q567 -440 582 -458Q597 -477 614 -498Q631 -519 646 -538Q662 -556 673 -570Q684 -584 688 -589Q775 -658 836 -692Q896 -725 934 -729Q971 -733 988 -711Q1005 -689 1006 -648Q1007 -608 994 -552Q981 -495 959 -430Q956 -421 948 -392Q939 -364 927 -326Q915 -287 902 -244Q890 -201 878 -162Q866 -124 858 -96Q849 -67 846 -58Q846 -57 844 -45Q842 -33 838 -16Q833 0 827 18Q821 37 812 52Q803 67 792 75Q780 83 766 78Q765 78 761 74Q757 69 756 67ZM1071 -23Q1047 -43 1044 -82Q1042 -121 1056 -170Q1069 -219 1096 -272Q1122 -326 1157 -374Q1192 -423 1233 -462Q1274 -500 1315 -518Q1356 -537 1395 -532Q1434 -526 1466 -486Q1486 -461 1490 -436Q1494 -410 1489 -384Q1484 -357 1473 -330Q1462 -302 1452 -274Q1441 -246 1434 -217Q1428 -188 1432 -158Q1437 -120 1466 -113Q1495 -106 1536 -117Q1576 -128 1621 -152Q1666 -176 1704 -200Q1743 -224 1768 -242Q1794 -260 1794 -260Q1822 -266 1826 -256Q1829 -247 1814 -228Q1800 -210 1771 -186Q1742 -163 1705 -141Q1668 -119 1626 -101Q1584 -83 1544 -76Q1504 -70 1468 -78Q1433 -85 1410 -113Q1399 -125 1394 -137Q1388 -149 1376 -158Q1361 -144 1340 -122Q1319 -99 1294 -76Q1270 -54 1242 -34Q1215 -14 1186 -4Q1157 6 1128 3Q1098 0 1071 -23ZM1082 -57Q1091 -25 1122 -28Q1153 -30 1194 -58Q1235 -86 1279 -134Q1323 -183 1358 -242Q1393 -302 1412 -368Q1430 -434 1421 -498Q1397 -517 1361 -500Q1325 -482 1284 -442Q1244 -403 1204 -348Q1165 -294 1135 -238Q1105 -183 1090 -134Q1074 -85 1082 -57ZM2106 -11Q2103 -44 2112 -76Q2120 -109 2134 -140Q2149 -172 2166 -204Q2182 -235 2194 -266Q2206 -296 2211 -326Q2216 -355 2207 -384Q2182 -393 2150 -380Q2117 -367 2081 -340Q2045 -314 2006 -278Q1968 -243 1932 -206Q1895 -170 1862 -137Q1829 -104 1802 -82Q1776 -61 1758 -56Q1740 -50 1734 -68Q1733 -69 1746 -94Q1758 -118 1776 -155Q1795 -192 1818 -235Q1840 -278 1860 -316Q1880 -353 1895 -379Q1910 -405 1914 -407Q1935 -393 1936 -376Q1936 -360 1930 -342Q1924 -325 1916 -307Q1909 -289 1914 -271Q1930 -282 1958 -302Q1987 -321 2020 -342Q2054 -363 2090 -383Q2127 -403 2159 -414Q2191 -426 2216 -427Q2242 -428 2254 -412Q2266 -396 2262 -360Q2257 -323 2230 -260Q2227 -253 2216 -226Q2204 -200 2190 -170Q2177 -139 2166 -112Q2154 -86 2151 -79Q2150 -75 2148 -64Q2147 -54 2145 -42Q2143 -29 2139 -18Q2135 -6 2129 0Q2123 6 2115 -2Q2107 -9 2106 -11ZM2722 -11Q2695 -22 2679 -40Q2663 -58 2654 -81Q2645 -104 2640 -130Q2635 -155 2631 -181Q2622 -187 2599 -170Q2576 -152 2546 -126Q2516 -100 2482 -72Q2447 -45 2415 -32Q2383 -19 2356 -27Q2330 -35 2315 -79Q2310 -94 2318 -122Q2327 -151 2344 -185Q2361 -219 2384 -256Q2406 -292 2428 -324Q2449 -355 2468 -378Q2486 -400 2496 -407Q2519 -396 2516 -374Q2514 -351 2498 -322Q2483 -293 2458 -260Q2434 -227 2412 -194Q2391 -162 2378 -132Q2365 -102 2371 -79Q2393 -70 2426 -88Q2458 -107 2496 -140Q2533 -173 2572 -216Q2612 -258 2646 -298Q2680 -337 2706 -367Q2732 -397 2744 -407Q2765 -397 2765 -374Q2765 -352 2754 -323Q2742 -294 2726 -260Q2709 -227 2697 -194Q2685 -161 2683 -131Q2681 -101 2699 -79L2733 -39H2834Q2841 -39 2837 -33Q2833 -27 2826 -20Q2818 -13 2810 -6Q2802 0 2801 0Q2775 5 2759 2Q2743 -2 2722 -11Z"/></svg><span class="xpc-m" aria-hidden="true"><i><img src="img/xmas/stamp.webp" alt=""></i><svg viewBox="0 0 92 66"><circle cx="60" cy="33" r="27"/><circle cx="60" cy="33" r="23.5"/><path d="M2 21q8-5 16 0t14 0M0 29q8-5 16 0t16 0M0 37q8-5 16 0t16 0M2 45q8-5 16 0t14 0"/><text x="60" y="29">25.12</text><text x="60" y="41">2026</text></svg></span></div></div><button type="button" class="xpc-go">Schließen</button></div>`;
+ v.querySelector('.xpc-t').textContent=TEXT;let a=null;if(VOICE)a=voice(v.querySelector('.xpc-c'));
+ const x=window.happySunday&&happySunday.current&&happySunday.current();let next=null;
+ if(x&&window.happyReader){const b=document.createElement('button');b.type='button';b.className='xpc-ch';b.textContent='Und ein ruhiges Kapitel für dich';b.onclick=()=>{next=()=>happyReader.open(x.k,{book:x.b,ch:x.c==null?null:x.c,gift:1});close()};v.querySelector('.xpc-in').append(b)}
+ let live=true;const mine=()=>history.state&&history.state.hx==='xpc',pop=()=>{if(!mine())close(true)},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='Tab'){const f=[...v.querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}};
+ function fold(){was=performance.now();const n=!RM&&nest(),c=v.querySelector('.xpc-c'),end=()=>{v.remove();V=null;was=performance.now()};
+  if(!n||!c.animate){v.classList.add('bye');setTimeout(end,460);return}
+  v.scrollTop=0;const w=c.offsetWidth,h=c.offsetHeight,b=c.parentNode.getBoundingClientRect(),f=document.createElement('div');f.className='xpc-fo';f.style.height=h+'px';f.setAttribute('aria-hidden','true');const lo=c.cloneNode(true);f.append(c.cloneNode(true),lo);f.querySelectorAll('audio').forEach(a=>a.remove());c.parentNode.append(f);c.style.visibility='hidden';v.classList.add('bye');n.e.classList.add('xpc-wait');
+  lo.animate([{transform:'rotateX(0deg)'},{transform:'rotateX(-90deg)',offset:.5},{transform:'rotateX(-179deg)'}],{duration:540,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
+  const m=f.animate([{transform:'rotate(-1.2deg)'},{transform:`translate(${n.x-b.left-w/2}px,${n.y-b.top-h/4}px) rotate(4deg) scale(${n.w/w})`}],{duration:680,delay:430,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
+  let d=0;const land=()=>{if(d++)return;end();document.querySelectorAll('#ftuEnv').forEach(e=>{e.classList.remove('xpc-wait');e.classList.add('xpc-hop');setTimeout(()=>e.classList.remove('xpc-hop'),600)})};m.onfinish=land;setTimeout(land,document.hidden?0:1600)}
+ function close(back){if(!live)return;live=false;if(a)a.pause();removeEventListener('keydown',key,true);removeEventListener('popstate',pop);fold();
+  if(back!==true&&mine()){const go=next;next=null;if(go){let n=0;const f=()=>{if(!n++)go()};addEventListener('popstate',f,{once:true});setTimeout(f,350)}history.back()}}
+ v.querySelector('.xpc-go').onclick=()=>close();addEventListener('keydown',key,true);history.pushState({hx:'xpc'},'',location.href);addEventListener('popstate',pop)
+ R.append(v);try{localStorage.setItem(KEY,'1')}catch(e){}
+ const N=!RM&&nest(),C=v.querySelector('.xpc-c');if(N&&C.animate){const q=C.getBoundingClientRect(),w=C.offsetWidth,h=C.offsetHeight,i=C.parentNode.getBoundingClientRect();C.style.animation='none';C.animate([{transform:`translate(${N.x-i.left-w/2}px,${N.y-i.top-h/2}px) rotate(4deg) scale(${N.w/w})`,opacity:0},{opacity:1,offset:.12},{transform:'rotate(-1.2deg)',opacity:1}],{duration:620,easing:'cubic-bezier(.2,.9,.25,1)'})}
+ v.querySelector('.xpc-go').focus({preventScroll:true,focusVisible:false})}
+/* the first time somebody stands on Home and nothing else is going on: the envelope opens by itself, once. A friend's note that waits there comes first */
+let T=0,calm=0,tap=0;const look=()=>{if(raw(KEY)||!on()){clearInterval(T);return}
+ const D=document.documentElement,n=nest(),ok=n&&!document.hidden&&!document.getElementById('fvs')&&!(window.happyTour&&happyTour.on)&&!(window.happyOver&&happyOver())&&!(window.happyOpening&&happyOpening.on)&&window.happyPostcard&&happyPostcard.current().x&&performance.now()-tap>900&&!document.querySelector('.pet-tip,.emh-tip,.fru-offer,.emb-bg.on')&&!D.matches('.rd-on,.fl-open,.jar-open,.fru-open');
+ if(!ok){calm=0;return}if(++calm<3)return;clearInterval(T);n.e.click()};
+addEventListener('pointerdown',()=>{tap=performance.now()},{capture:true,passive:true});addEventListener('scroll',()=>{tap=performance.now()},{capture:true,passive:true});
+addEventListener('load',()=>{if(on()&&!raw(KEY))T=setInterval(look,300)});
+return{open,on,/* the line about the house waits for the card */get busy(){return !!V||on()&&!raw(KEY)&&!!nest()||performance.now()-was<6e3},from:FROM,card:()=>({by:'manu',x:1,body:TEXT,img:PIC,t:new Date(FROM)})}})();
+</script>
+<!-- XPC END -->
 <script>/*XMS: Ember's Christmas hat, her look until the end of 1 January 2027. extras/santa*/window.happyXmas=()=>{const n=Date.now();if(n<+new Date(2026,11,24)||n>=+new Date(2027,0,2))return false;try{return!localStorage.getItem('happy.ember.xmas')}catch(e){return true}};
 window.happyHat=(g,r,t,a,lean,still)=>{const f=happyHat,i=f.i||(f.i=Object.assign(new Image(),{src:'img/ember/santa.webp'}));if(!i.complete||!i.naturalWidth||a<.02)return;const s=r*2.15*(.55+.45*a);g.save();g.globalAlpha*=Math.min(1,a*1.6);g.translate(0,-r*.58);g.rotate(-.13+(still?0:.022*Math.sin(t*1.9)+.012*Math.sin(t*4.7+1))+lean*.10);g.drawImage(i,-s/2,-s*.767,s,s);g.restore()}</script>
 <!-- FVS START: first visit, "Bring the light back" (22 Dec 2026). A short game a new visitor sees once. Skip is always there. Shows only when this browser has never opened Happy, on the plain address (no #place, no share link). See it again: #welcome, or "Show me around" in Ember's sheet. Ember is the same drawing as in the EMB block. Source: happy-web/extras/first-visit/, re-apply with splice.py -->
@@ -13630,7 +13726,7 @@ const chTitle=x=>x.c==null?x.b.t:(TT[x.k+':'+x.c]||x.b.t);
 /* Manu's postcard: shown for 8 days after he posts it. Cached so Home paints it at once. */
 const FRESH=8*864e5;
 function manuCard(){const m=LS.get('happy.pc',null);return m&&m.body&&Date.now()-new Date(m.t)<FRESH?m:null}
-function card(){const m=manuCard();if(m)return{by:'manu',id:m.id/*STP*/,body:m.body,img:m.img||'',t:m.t};const a=AUTO[mod(weekIdx(),AUTO.length)];return{by:'happy',body:a[1],img:a[0]}}
+function card(){const m=manuCard();/*XPC*/if(window.happyCard&&happyCard.on()&&!(m&&new Date(m.t)>happyCard.from))return happyCard.card();if(m)return{by:'manu',id:m.id/*STP*/,body:m.body,img:m.img||'',t:m.t};const a=AUTO[mod(weekIdx(),AUTO.length)];return{by:'happy',body:a[1],img:a[0]}}
 const dstr=d=>d.toLocaleDateString('de-DE',{day:'numeric',month:'short'}).toUpperCase();
 function html(p,x){const ws=weekStart();
  return `<p class="pc-k"><span>Sonntagspost</span><span class="pc-stamp" aria-hidden="true">${esc(dstr(p.t?new Date(p.t):ws))}</span></p>
@@ -13651,7 +13747,7 @@ function layer(inner,label){const v=document.createElement('div');v.className='p
  let down=false;v.addEventListener('pointerdown',e=>{down=e.target===v});let live=true;history.pushState({hx:'pc'},'',location.href);const pop=()=>{if(!(history.state&&history.state.hx==='pc'))close(true)};addEventListener('popstate',pop);const close=fromPop=>{if(!live)return;live=false;v.classList.remove('on');setTimeout(()=>v.remove(),380);removeEventListener('keydown',esc2);removeEventListener('popstate',pop);if(fromPop!==true&&history.state&&history.state.hx==='pc')history.back()};
  const esc2=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc2);
  v.addEventListener('click',e=>{if((e.target===v&&down)||e.target.closest('.pcv-x'))close()});requestAnimationFrame(()=>v.classList.add('on'));return{v,close}}
-function open(){const p=card(),x=current();const L=layer(`<div class="pc" style="margin:0;box-shadow:none;background:none;padding:6px 0 0">${html(p,x).replace(/<button type="button" class="pc-own"[\s\S]*$/,'')}</div>`,'Sonntagspost');
+function open(){const p=card(),x=current();/*XPC*/if(p.x)return happyCard.open();const L=layer(`<div class="pc" style="margin:0;box-shadow:none;background:none;padding:6px 0 0">${html(p,x).replace(/<button type="button" class="pc-own"[\s\S]*$/,'')}</div>`,'Sonntagspost');
  L.v.querySelector('.pc').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='read'){let go=()=>{go=()=>{};onClick({target:a})};addEventListener('popstate',()=>go(),{once:true});setTimeout(()=>go(),350);L.close()}});
  if(owner){const b=document.createElement('button');b.type='button';b.className='tdy-pw';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>'+(p.by==='manu'?'Neue Postkarte schreiben':'Postkarte dieser Woche schreiben');b.onclick=()=>{let go=()=>{go=()=>{};writer()};addEventListener('popstate',()=>go(),{once:true});setTimeout(()=>go(),350);L.close()};L.v.querySelector('.pc').append(b)}/*TDY*/
  /*STP*/if(p.by==='manu'&&p.id&&window.happyStamps)happyStamps.door(L,p,owner);
@@ -13687,7 +13783,7 @@ paint();
 const ld=$('ld');if(ld)new MutationObserver(()=>{const d=$('ldDoors'),el=$('gftCard');if(d&&(!el||!el.isConnected))paint()}).observe(ld,{childList:true,subtree:true});
 setTimeout(refresh,1200);setTimeout(checkOwner,2500);
 window.happySunday={current};
-window.happyPostcard={current:()=>{const p=card();return{by:p.by,img:p.img,body:p.body}},open,paint};
+window.happyPostcard={current:()=>{const p=card();return{by:p.by,img:p.img,body:p.body,/*XPC*/x:p.x}},open,paint};
 })();
 </script>
 <!-- GFT END -->
@@ -14062,7 +14158,7 @@ function env(){const ld=$('ld'),q=$('ldQ');if(!ld||!q||!window.happyPostcard)ret
  /*STP*/const nw=!!(window.happyStamps&&happyStamps.isNew());const k=key(p)+seen+nw;if(el.dataset.k===k)return;el.dataset.k=k;el.classList.toggle('ftu-seen',seen);el.classList.remove('ftu-open');
  el.setAttribute('aria-label',seen?'Die Postkarte dieser Woche noch einmal öffnen':'Eine Postkarte ist für dich gekommen. Öffne sie');
  el.innerHTML=`<span class="ftu-art" aria-hidden="true"><span class="ftu-bk"></span><span class="ftu-pc" style="background-image:url('${esc(p.img||'img/home/sunrise.jpg')}')"></span><span class="ftu-fr"></span><span class="ftu-fl"></span><span class="ftu-seal"></span></span>
- <span class="ftu-tx"><span class="ftu-k">Sonntagspost</span><span class="ftu-t">${nw/*STP*/?'Neue Briefmarken':seen?'Die Postkarte dieser Woche':'Eine Postkarte ist da'}</span><span class="ftu-s">${esc(seen?(from)+' · und ein ruhiges Kapitel':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'Öffnen'}</span>`;/*EGT*/if(window.happyTop)setTimeout(happyTop)}
+ <span class="ftu-tx"><span class="ftu-k">${/*XPC*/p.x?'Weihnachtspostkarte':'Sonntagspost'}</span><span class="ftu-t">${nw/*STP*/?'Neue Briefmarken':/*XPC*/p.x&&seen?'Frohe Weihnachten':seen?'Die Postkarte dieser Woche':'Eine Postkarte ist da'}</span><span class="ftu-s">${esc(seen?(from)+' · und ein ruhiges Kapitel':from)}</span></span><span class="ftu-go" aria-hidden="true">${seen?'\u203a':'Öffnen'}</span>`;/*EGT*/if(window.happyTop)setTimeout(happyTop)}
 function openEnv(){const el=$('ftuEnv'),p=happyPostcard.current();const first=!el.classList.contains('ftu-seen');
  LS.set('happy.ftu.pc',key(p));
  if(first&&!RM){el.classList.add('ftu-open');setTimeout(()=>{happyPostcard.open();setTimeout(env,500)},/*MOT*/380)}else{happyPostcard.open();setTimeout(env,500)}}
@@ -16590,7 +16686,7 @@ window.happyOnb=(()=>{
 const KEY='happy.onb',raw=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}},put=v=>{try{localStorage.setItem(KEY,v)}catch(e){}},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms));
 let T=0,B=null,at=-1e9,on=false,flown=false;
 const lens=()=>{const b=document.getElementById('fndB');if(!b||!b.offsetWidth)return null;const l=b.querySelector('.fnd-lens')||b,r=l.getBoundingClientRect();return r.width&&r.top>-4&&r.bottom<innerHeight?{b,r}:null};
-const calm=()=>!document.hidden&&/*BKT*/!(window.happyTour&&happyTour.on)&&window.happyHome&&happyHome.isOpen&&!document.getElementById('fvs')&&!(window.happyOver&&happyOver())&&!document.querySelector('.pet-tip,.emh-tip,.fru-offer,.emb-bg.on')&&!document.documentElement.matches('.rd-on,.fl-open,.jar-open,.fru-open');
+const calm=()=>!document.hidden&&/*XPC*/!(window.happyCard&&happyCard.busy)&&/*BKT*/!(window.happyTour&&happyTour.on)&&window.happyHome&&happyHome.isOpen&&!document.getElementById('fvs')&&!(window.happyOver&&happyOver())&&!document.querySelector('.pet-tip,.emh-tip,.fru-offer,.emb-bg.on')&&!document.documentElement.matches('.rd-on,.fl-open,.jar-open,.fru-open');
 function end(){if(!B)return;/* somebody goes on: the house slips back at once */if(F){const t=F.currentTime/4200;if(t<.26)F.updatePlaybackRate(-2);else{if(t<.78)F.currentTime=4200*.78;F.updatePlaybackRate(2)}}const b=B;B=null;on=false;at=performance.now();b.classList.remove('on');setTimeout(()=>b.remove(),350);removeEventListener('scroll',end,true);removeEventListener('resize',end);document.removeEventListener('pointerdown',off,true)}
 const off=e=>{if(B&&!B.contains(e.target))end()};
 /* the house comes out of the glass and goes back into it. It is drawn once on a small canvas, rooms and all, so the phone moves one flat picture */
