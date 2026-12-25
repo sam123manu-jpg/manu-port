@@ -36,6 +36,7 @@ function stop(){document.write('<plaintext hidden>')}
 })();
 </script>
 <!-- HOM END -->
+<script>/*DSK*/window.happyOops=[];addEventListener("error",function(e){if(happyOops.length<20)happyOops.push(e)},true)</script>
 <title>Happember</title>
 <meta name="description" content="Que des choses heureuses : de vraies bonnes nouvelles, des vidéos qui font du bien, des explications toutes calmes et de petites habitudes quotidiennes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23FBF3E6%22/%3E%3Cpath d=%22M14 42a18 18 0 0 1 36 0z%22 fill=%22%23FF9A3D%22/%3E%3Crect x=%2210%22 y=%2245%22 width=%2244%22 height=%225%22 rx=%222.5%22 fill=%22%23261815%22/%3E%3C/svg%3E">
@@ -1141,7 +1142,7 @@ function loop(now){if(!run)return;const dt=Math.min(.05,(now-last)/1000||.016);l
 async function say(a,b='',lg){const s=$('say'),k=++say.k;s.classList.add('off');await wait(RM?0:240);if(k!==say.k)return;/*LAN*/s.lang=lg||R.lang;s.children[0].textContent=nm(a);s.children[1].textContent=nm(b);s.classList.remove('off')}say.k=0;
 const jump=v=>{if(!RM){E.vh=v;E.hop=1}};
 /* ---- steps ---- */
-/*EGT*/const first=localStorage.getItem('happy.fvs')!=='done';let G=0,off=null,at=-1;
+/*EGT*/const first=localStorage.getItem('happy.fvs')!=='done';/*DSK*/const dsk=n=>{(window.happySteps=window.happySteps||[]).push([n,first])};let G=0,off=null,at=-1;
 const guard=()=>{if(G||gone)return;try{history.pushState({hx:'fvs'},'',location.href);G=1}catch(e){}};
 /* do this once our entry is out of the history */
 const past=fn=>{if(!G||!history.state||history.state.hx!=='fvs'){G=0;fn();return}let d=0;const go=()=>{if(d)return;d=1;off=null;G=0;fn()};off=go;history.back();setTimeout(go,400)};
@@ -1169,7 +1170,7 @@ const lanBox=()=>{const B=[...$('lan').children],n=B.length,t=$('say').getBoundi
  const v=$('str');v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML=S.map(d=>`<path d="${d}"/>`).join('');chips()};
 /* the line under the title: "choose your language" in the other languages, one after the other */
 let lanT=0;function lanTurn(K){clearInterval(lanT);const m=gen,p=$('say').children[1];let i=0;lanT=setInterval(()=>{if(mode!=='lan'||m!==gen){clearInterval(lanT);p.classList.remove('lan-f');p.removeAttribute('aria-hidden');p.removeAttribute('lang');return}if(document.hidden)return;p.setAttribute('aria-hidden','true');p.classList.add('lan-f');setTimeout(()=>{if(mode!=='lan'||m!==gen)return;i=(i+1)%K.length;p.lang=LX.tag(K[i]);p.textContent=LX.L[K[i]][2];p.classList.remove('lan-f')},420)},2600)}
-function lamps(){mode='lan';cur='';D.classList.remove('fv-nb','fv-hm');$('lan').classList.remove('away');D.classList.remove('lan-off');D.classList.add('lan-on');const big=LX.phone()||LX.here,K=[big,...Object.keys(LX.L).filter(k=>k!==big)];$('lan').innerHTML=K.map(LX.lamp).join('');$('say').children[0].textContent=LX.L[LX.here][2];$('say').children[1].textContent='\u00a0';lanBox();
+function lamps(){/*DSK*/dsk('lan');mode='lan';cur='';D.classList.remove('fv-nb','fv-hm');$('lan').classList.remove('away');D.classList.remove('lan-off');D.classList.add('lan-on');const big=LX.phone()||LX.here,K=[big,...Object.keys(LX.L).filter(k=>k!==big)];$('lan').innerHTML=K.map(LX.lamp).join('');$('say').children[0].textContent=LX.L[LX.here][2];$('say').children[1].textContent='\u00a0';lanBox();
  const T=K.filter(k=>LX.L[k][2]!==LX.L[LX.here][2]);say(LX.L[LX.here][2],o.k==='in'?'C’est bon, vous êtes là. Ember va vous faire visiter.':LX.L[T[0]][2]);if(o.k!=='in')lanTurn(T);$('lan').onclick=e=>{const b=e.target.closest('.lan-l');if(b&&mode==='lan')tapLamp(b)}}
 const lanSeat=b=>{const w=b.offsetWidth,q=R0*2.5;b.classList.add('my');b.style.transform=`translate(${Math.min(W-q*.6,seat.x+R0*2.75)-parseFloat(b.style.left)}px,${seat.y-R0*.42-parseFloat(b.style.top)}px) scale(${q/w})`};
 const lanUp=b=>{b.classList.add('up');b.style.transform+=` translateY(${-H*1.5}px)`;setTimeout(()=>{/*EGT*/if(mode==='lan'||!$('lan'))return;$('lan').innerHTML='';D.classList.remove('lan-on')},2900)};
@@ -1197,7 +1198,7 @@ const askOff=()=>{const a=$('ask');if(a.classList.contains('on')){a.classList.re
 /*LHB*/let askT=0,homeT=0;/* a second quick tap must not answer a question nobody has read */const askSoon=f=>()=>{if(performance.now()-askT>650)f()};
 const askSkip=()=>{if(mode==='home'||mode==='away')return;const a=$('ask');if(a.classList.contains('on'))return;/*LHB*/askT=performance.now();cam=null;a.classList.add('on');D.classList.add('fv-as');setTimeout(()=>a.classList.contains('on')&&a.querySelector('.fv-go').focus({preventScroll:true,focusVisible:false}),60)};
 const clean=()=>{fgOff();lookOff(1);D.classList.remove('fv-wy','fv-ld','fv-nt','fv-mo','fv-se');hearts=[];sp=[];shut();$('act').classList.remove('on');$('pile').innerHTML='';papers=[];$('cv2').style.display='none';houseOff();$('lights').classList.add('fv-hide')};
-const step=n=>{gen++;clean();cur=n;D.classList.toggle('fv-ld',n==='pile'||n==='see'||n==='why');mode='busy';guard();lbShow();({pile,see,why,house,home})[n](gen)};
+const step=n=>{/*DSK*/dsk(n);gen++;clean();cur=n;D.classList.toggle('fv-ld',n==='pile'||n==='see'||n==='why');mode='busy';guard();lbShow();({pile,see,why,house,home})[n](gen)};
 const fv2=(a,b)=>{D.classList.toggle('fv-nb',!a);D.classList.toggle('fv-hm',!!b)};
 const open=h=>{$('taste').innerHTML=h;$('taste').classList.add('on')},shut=()=>$('taste').classList.remove('on');
 const act=(t,f)=>{const a=$('act');a.innerHTML=`<button type="button" class="fv-go">${t}</button>`;a.firstChild.onclick=e=>{e.currentTarget.disabled=true;f()};a.classList.add('on');setTimeout(()=>{if(a.classList.contains('on')&&a.firstChild)a.firstChild.focus({preventScroll:true,focusVisible:false})},600)};
@@ -1347,7 +1348,7 @@ let gone=false;
 const PAGE=['news','slow','sunrise','shake','simple','feedfix','onestep','habits','learn','movies','read'];
 /*LHB*//* a heavy day is a line of Ember on Home: Back puts the line away and stays in Happy */
 function heavyBack(){const mine=()=>history.state&&history.state.hx==='vis',up=()=>document.querySelector('.emb-bg.on');try{history.pushState({hx:'vis'},'',location.href)}catch(e){return}let seen=0,n=0;const off=()=>{clearInterval(t);removeEventListener('popstate',pop)},pop=()=>{if(mine())return;if(history.state&&history.state.hx)return;off();if(window.happyEmber)happyEmber.bringEnd()},t=setInterval(()=>{if(up()){seen=1;return}if(seen&&mine()){off();history.back()}else if(!seen&&++n>40)off()},250);addEventListener('popstate',pop)}
-function leave(to,keep){if(gone)return;gone=true;keepRaven();LSET('happy.fvs','done');/*OPN*/const go=()=>{const H0=window.happyHome;
+function leave(to,keep){if(gone)return;gone=true;/*DSK*/if(to)dsk('in');keepRaven();LSET('happy.fvs','done');/*OPN*/const go=()=>{const H0=window.happyHome;
  if(to){if(H0&&H0.isOpen)H0.close();if(to==='calm'&&window.firstLight)firstLight.open();else if(!PAGE.includes(to)){/* not a page: opened the way Find opens it */if(H0&&!H0.isOpen)H0.open();setTimeout(()=>window.happyFind&&happyFind.go(to),RM?0:420)}else{if(to==='news'&&window.happyFeed)happyFeed.feed.scrollTop=0;if(location.hash!=='#'+to)location.hash=to}}
  else if(H0&&!H0.isOpen)H0.open()};/* Happy is still coming in: its colour and the sun stand there, and it goes on once it is built */if(document.readyState==='loading'){window.happyOpening&&happyOpening.tint(to&&to!=='calm'?to:'home');document.addEventListener('DOMContentLoaded',()=>past(go))}else past(go)/*EGT*/;$('lb').hidden=true;
 /*EDG: the page goes back up, and this window with it, so nothing jumps. It is not pinned now either: Safari would keep its colour */if(ET){R.classList.remove('fv-ed');D.style.top='-72px';scrollTo(0,0)} R.classList.remove('fvs-on');$('say').classList.add('off');$('home').classList.remove('on');$('home').style.visibility='visible';setTimeout(()=>D.classList.add('bye'),RM?0:120);setTimeout(()=>{keep>=0?visit(to,keep):window.happyOnb&&happyOnb.start();/*LHB*/if(to==='heavy'&&!(keep>=0))heavyBack();run=false;D.close();D.remove();/*EGT*/if(!G)fvPop=null},RM?0:740)}
@@ -16054,7 +16055,7 @@ function sync(first){firstDue=firstDue||!!first;if(run){again=true;return run}
  run=(async()=>{try{do{again=false;const sb=await cli(),s=await sb.auth.getSession(),u=s.data.session&&s.data.session.user;if(!u)return false;syncs=u.id;
    /* whatever door was used to sign in: things left here by someone else never go into this account, and a first visit never drops what is on this device */
    const B0=LS.get(BASE,null);if(B0&&B0.uid&&B0.uid!==u.id)await api.left();const f=firstDue||!LS.get(BASE,null);
-   /*EGT*/let bad=null;if(window.happyJar){/* a first visit: what is here is written down as waiting, so nothing gets lost when this stops halfway */if(f)LS.set(UP,[...new Set([...list(UP),...jar().map(x=>x.id)])]);firstDue=false;try{await jarSync(sb,u.id)}catch(e){bad=e}}else firstDue=false;await stateSync(sb,u.id);if(bad)throw bad}while(again);failed=false;if(full){full=0;tell(`Votre bocal est plein. Les nouvelles photos restent sur votre ${DEV}.`)}return true}catch(e){failed=true;return false}finally{run=null;syncs=''}})();return run}
+   /*EGT*/let bad=null;if(window.happyJar){/* a first visit: what is here is written down as waiting, so nothing gets lost when this stops halfway */if(f)LS.set(UP,[...new Set([...list(UP),...jar().map(x=>x.id)])]);firstDue=false;try{await jarSync(sb,u.id)}catch(e){bad=e}}else firstDue=false;await stateSync(sb,u.id);if(bad)throw bad}while(again);failed=false;if(full){full=0;tell(`Votre bocal est plein. Les nouvelles photos restent sur votre ${DEV}.`)}return true}catch(e){failed=true;/*DSK*/if(navigator.onLine!==false&&!document.hidden&&window.happyOops)happyOops.push(['server']);return false}finally{run=null;syncs=''}})();return run}
 const soon=(ms=1500)=>{if(!isOn())return;clearTimeout(timer);timer=setTimeout(()=>sync(),ms)};
 const tell=m=>window.happyEmber&&happyEmber.toast(m);
 const dirty=()=>{const B=LS.get(BASE,null);if(!B)return true;const n=mineNow();return JSON.stringify([n.ember,n.name])!==JSON.stringify([clean(B.ember),B.name])||JSON.stringify(n.more)!==JSON.stringify(B.more)||JSON.stringify(n.learn)!==JSON.stringify(B.learn||{})/*LRN*//*OVT*/||!!(window.happyFromUs&&happyFromUs.opened&&happyFromUs.opened().some(x=>!(B.opened||[]).includes(x)))||failed||!!list(UP).length||!!list(GONE).length};
@@ -16090,7 +16091,7 @@ function frame(on,cls){/*WAI*/if(!FACE)on=false;eye.className=cls||'';if(on&&!ey
  if(!on)eyeOn=false}
 const MSG={off:'Pas de connexion. Réessayez quand vous aurez du réseau.'};
 /*BUG3*//* a code is on its way: close the sheet to read the mail, or come back to a page the phone loaded again, and she still asks for the six numbers. For 15 minutes, as long as the code works */
-const CODE='happy.acc.code',sent=()=>{const c=LS.get(CODE,null);if(c&&Date.now()-c.t<9e5)return c;if(c)LS.del(CODE);return null},sentTo=neu=>{fresh1=neu;mode='code';LS.set(CODE,{m:email,n:neu,t:Date.now()})};sent();
+const CODE='happy.acc.code',sent=()=>{const c=LS.get(CODE,null);if(c&&Date.now()-c.t<9e5)return c;if(c){LS.del(CODE);/*DSK*/(window.happyOops=window.happyOops||[]).push(['code'])}return null},sentTo=neu=>{fresh1=neu;mode='code';LS.set(CODE,{m:email,n:neu,t:Date.now()})};sent();
 /*WAI*//* fly: the mail is just being sent. turn: which screen is on; an answer for a screen you already left changes nothing. DOTS: she is busy */
 let fly=null,turn=0;const DOTS=window.happyBusy.dots,line=()=>fly?`J’envoie un code à ${esc(email)}${DOTS}`:`J’ai envoyé un code à ${esc(email)}${fresh1?', pour vérifier que c’est bien le vôtre':''}.`;
 function form(S){const my=++turn;/* what signing in needs comes while you type */cli().catch(()=>{});S.classList.add('acc-big');drop();drop=lift(S);const up=mode==='up',M=mode;
@@ -16144,13 +16145,13 @@ async function welcome(S,neu){const my=++turn;drop();drop=()=>{};const open=S.cl
  S.innerHTML=`<h2>${neu?'Je me souviendrai de vous':'C’est vous'}${n?',<br>'+esc(n):''}!</h2><p class="acc-s">${off?'C’est bon pour la connexion. Le reste suivra quand le réseau ira mieux.':neu/*LHB*/&&(j||k)?'Connectez-⁠vous sur n’importe quel téléphone ou navigateur, et j’y serai avec tout ça.':neu?'Connectez-⁠vous sur n’importe quel téléphone ou navigateur et je serai là.':j||k?'Regardez ce que j’ai gardé pour vous.':'Je n’ai rien raté. Allons trouver quelque chose d’heureux.'}</p>
  ${!off&&(j||k)?`<div class="acc-got">${j?`<span><img src="img/worlds/jar2-s.webp" alt="">${j===1?'1 souvenir heureux':(j)+' souvenirs heureux'}</span>`:''}${k?`<span><img src="img/worlds/o-heart.webp" alt="">${k===1?'1 chose que vous avez aimée':(k)+' choses que vous avez aimées'}</span>`:''}</div>`:''}
  <p class="acc-m" role="alert"></p>${n?'':`<form class="acc-f acc-nf" novalidate><label><span>Je vous appelle comment ?</span><input type="text" name="nick" autocomplete="given-name" maxlength="24"></label></form>`}<button type="button" class="acc-go" data-x="ok">${neu?'Joli':'Salut, Ember'}</button>${own&&!A.hasPasskey()?`<button type="button" class="acc-go2" data-x="face">${TID?'La prochaine fois, utilisez Touch ID':FACE?'La prochaine fois, regardez-⁠moi, c’est tout':'La prochaine fois, utilisez le verrouillage de mon écran'}</button>`:''}`;
- S.scrollTop=0;if(!early)happyEmber.cheer();const nf=S.querySelector('.acc-nf'),ok=()=>{const v=nf&&nf.nick.value.trim().slice(0,24);if(v){LS.set(NAME,v);hello();soon()}happyEmber.closeSheet();if(v)tell('Salut, '+(v)+' !')};if(nf){drop=lift(S);nf.onsubmit=e=>{e.preventDefault();ok()}}S.querySelector('[data-x=ok]').onclick=ok;S.querySelector('[data-x=ok]').focus({preventScroll:true});
+ S.scrollTop=0;if(!early)happyEmber.cheer();const nf=S.querySelector('.acc-nf'),ok=()=>{const v=nf&&nf.nick.value.trim().slice(0,24);if(v){LS.set(NAME,v);hello();soon()}/*DSK*/if(neu&&window.happyMay&&happyMay.after(S))return;happyEmber.closeSheet();if(v)tell('Salut, '+(v)+' !')};if(nf){drop=lift(S);nf.onsubmit=e=>{e.preventDefault();ok()}}S.querySelector('[data-x=ok]').onclick=ok;S.querySelector('[data-x=ok]').focus({preventScroll:true});
  const b=S.querySelector('[data-x=face]');if(b)b.onclick=()=>{/*WAI*/const free=happyBusy(b);/*BUG4*/window.happyLeave.face(A.addPasskey()).then(()=>{b.remove();S.querySelector('.acc-m').textContent='Compris. Je vous reconnaîtrai.';happyEmber.cheer()}).catch(()=>{free();S.querySelector('.acc-m').textContent='Ça n’a pas marché ici. Un code par e-mail, ça marche toujours.'})}}
 /* signed in: your name, sign out */
-function me(S){turn++;S.classList.add('acc-big');S.innerHTML=`<h2>Vous et moi</h2><p class="acc-s">Comptez : ${esc(A.mail()||'vous')}</p><form class="acc-f" novalidate><label>Comment je vous appelle<input type="text" name="nick" autocomplete="given-name" maxlength="24" value="${esc(nm()/*EGT*/||window.happyFromUs&&happyFromUs.myName||'')}"></label>${window.happyFromUs&&happyFromUs.member?'<p class="egt-nm">Vos amis voient aussi ce nom.</p>':''}<button class="acc-go" type="submit">Enregistrer</button></form><p class="acc-m" role="alert" style="margin-top:10px"></p><div class="acc-lk"><button type="button" data-x="pw">Mot de passe</button><button type="button" data-x="out">Se déconnecter</button></div><div class="acc-lk acc-del"><button type="button" data-x="del">Supprimer mon compte</button></div>`;S.scrollTop=0;
+function me(S){turn++;S.classList.add('acc-big');S.innerHTML=`<h2>Vous et moi</h2><p class="acc-s">Comptez : ${esc(A.mail()||'vous')}</p><form class="acc-f" novalidate><label>Comment je vous appelle<input type="text" name="nick" autocomplete="given-name" maxlength="24" value="${esc(nm()/*EGT*/||window.happyFromUs&&happyFromUs.myName||'')}"></label>${window.happyFromUs&&happyFromUs.member?'<p class="egt-nm">Vos amis voient aussi ce nom.</p>':''}<button class="acc-go" type="submit">Enregistrer</button></form><p class="acc-m" role="alert" style="margin-top:10px"></p><div class="acc-lk"><button type="button" data-x="pw">Mot de passe</button><button type="button" data-x="out">Se déconnecter</button></div>${/*DSK*/window.happyMay?'<div class="acc-lk"><button type="button" data-x="may">Ce que Manu peut voir</button></div>':''}<div class="acc-lk acc-del"><button type="button" data-x="del">Supprimer mon compte</button></div>`;S.scrollTop=0;
  S.querySelector('form').onsubmit=e=>{e.preventDefault();LS.set(NAME,e.target.nick.value.trim().slice(0,24));/*EGT*/if(window.happyFromUs&&happyFromUs.rename)happyFromUs.rename(nm());hello();sync();happyEmber.closeSheet();tell(nm()?'Salut, '+(nm())+' !':'Enregistré.')};
  S.querySelector('[data-x=pw]').onclick=()=>{/*MOT*/const o=()=>K.open();window.happyMove&&happyMove.ember?happyMove.ember(o):(happyEmber.closeSheet(),setTimeout(o,380))};
- S.querySelector('[data-x=del]').onclick=()=>wipe(S);
+ /*DSK*/{const m=S.querySelector('[data-x=may]');if(m)m.onclick=async()=>{const free=window.happyBusy?happyBusy(m):()=>{};await happyMay.ready();free();if(S.contains(m)){turn++;happyMay.view(S)}}}S.querySelector('[data-x=del]').onclick=()=>wipe(S);
  const o=S.querySelector('[data-x=out]');o.onclick=()=>{/*WAI*/const free=happyBusy(o,'Déconnexion…');A.out().then(()=>{happyEmber.closeSheet();tell('À bientôt. Vos affaires sont en sécurité.')}).catch(e=>{free();/*EGT*/if(e&&e.code==='acc_nofit'){stay(S);return}S.querySelector('.acc-m').textContent=A.err(e)})}}
 /*EGT*//* what is only on this phone goes with the sign-out: say what, and offer to make room */
 function stay(S){if(!S||!S.isConnected||S.nodeType!==1){happyEmber.openSheet(stay);return}turn++;S.classList.add('acc-big');const L=jar().filter(x=>x.nofit),n=L.length,ph=L.every(x=>x.kind==='photo'),h=n===1?ph?'Une photo serait perdue':'Un souvenir serait perdu':ph?`${n} photos seraient perdues`:`${n} souvenirs seraient perdus`;S.innerHTML=`<h2>${h}</h2><p class="acc-s">${n===1?`Votre bocal est plein : ça reste seulement sur votre ${DEV}. Faites de la place et ça ira dans votre compte.`:`Votre bocal est plein : tout ça reste seulement sur votre ${DEV}. Faites de la place et ça ira dans votre compte.`}</p><button type="button" class="acc-go" data-x="room">Faire de la place</button><button type="button" class="acc-go2" data-x="yes">${n===1?'Me déconnecter quand même':'Me déconnecter quand même'}</button><p class="acc-m" role="alert" style="margin-top:12px"></p>`;S.scrollTop=0;
@@ -17083,15 +17084,16 @@ const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()
 const mon=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
 /* a part 0..1 in five steps; the last one = all of it */
 const fifth=x=>x>=.999?5:Math.min(4,1+Math.floor(Math.max(0,x)*4));
+/*DSK: where a new phone came from, one word of this list, never the address*/const from=()=>{let u=location.href,r='';try{u=performance.getEntriesByType('navigation')[0].name||u}catch(e){}try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}const w=((u.match(/[?&]utm_source=([a-z]+)/i)||[])[1]||'')+' '+r;return/[?&](join|to|read)=/.test(u)||r===location.hostname?'friend':/linkedin|lnkd/i.test(w)?'linkedin':/instagram/i.test(w)?'instagram':/youtu/i.test(w)?'youtube':/facebook|fb\.|messenger/i.test(w)?'facebook':/whatsapp|wa\.me/i.test(w)?'whatsapp':/google|bing|duckduckgo|ecosia|yahoo|qwant|brave/i.test(w)?'search':w.trim()?'other':'direct'};
 function visit(){const old=get(),o=old||{},now=Date.now(),d=ymd(new Date());
  if(o.t&&now-o.t>=0&&now-o.t<18e5&&o.d===d){o.t=now;put(o);return}/* back within 30 minutes: the same visit */
  add(o,'visit');
  if(o.d!==d)add(o,'day');
- if(o.w!==mon()){add(o,'week');
+ if(o.w!==mon()){add(o,'week');/*DSK*/{const l=new Date(mon()+'T12:00:00');l.setDate(l.getDate()-7);if(o.w===ymd(l))add(o,'again')}
   /* once a week: how much of the Feed this phone knows by now */
   const f=window.happyFeedShare?happyFeedShare():null;if(f!=null)add(o,'feed.q'+fifth(f))}
  if(o.m!==d.slice(0,7))add(o,'month');
- if(!old){let was=null;try{was=localStorage.getItem('ld-last')||localStorage.getItem('happy.fvs')==='done'||localStorage.getItem('happy.feed.seen')}catch(e){}if(!was)add(o,'new')}
+ if(!old){let was=null;try{was=localStorage.getItem('ld-last')||localStorage.getItem('happy.fvs')==='done'||localStorage.getItem('happy.feed.seen')}catch(e){}if(!was){add(o,'new');/*DSK*/add(o,'from.'+from())}}
  o.d=d;o.w=mon();o.m=d.slice(0,7);o.t=now;if(put(o))setTimeout(send,4000)}
 let busy=false;
 function send(){if(busy||N.onLine===false)return;const o=get();if(!o||!o.q||!Object.keys(o.q).length)return;
@@ -17101,9 +17103,10 @@ function send(){if(busy||N.onLine===false)return;const o=get();if(!o||!o.q||!Obj
 const one=(k,again)=>{const o=get();if(!o)return;add(o,k+(again?'.again':'.new'));o.t=Date.now();put(o)};
 addEventListener('happy:story',e=>one('story',e.detail&&e.detail.again));
 addEventListener('happy:heard',e=>one('ember',e.detail&&e.detail.again));
-document.addEventListener('visibilitychange',()=>{if(document.hidden){const o=get();if(o){o.t=Date.now();put(o)}send()}else visit()});
-addEventListener('pagehide',send);setInterval(()=>{if(!document.hidden){const o=get();if(o){o.t=Date.now();put(o)}send()}},12e4);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){/*DSK*/window.happyBye&&happyBye();const o=get();if(o){o.t=Date.now();put(o)}send()}else visit()});
+addEventListener('pagehide',()=>{/*DSK*/window.happyBye&&happyBye();send()});setInterval(()=>{if(!document.hidden){const o=get();if(o){o.t=Date.now();put(o)}send()}},12e4);
 visit();
+/*DSK*/window.happyCnt={add(k){const o=get();if(!o)return;add(o,k);put(o)}};
 })();
 </script>
 <!-- CNT END -->
@@ -17618,6 +17621,137 @@ addEventListener('hashchange',hash);if(document.readyState==='complete')hash();e
 })();
 </script>
 <!-- TOM END -->
+<!-- DSK START: what Manu's desk (happy/desk/) needs from the app (25 Dec 2026). Two separate things.
+ 1. For everybody, only totals per day, no id: which rooms a phone opened this week, how far a first visit came, the last place, what broke. It follows the same rules as CNT (nothing when the browser asks not to be counted).
+ 2. Only for people who are signed in AND said yes on the sheet below: rooms, times and faults with their account. Never words, moods or the calm rooms. The database asks for the yes again. window.happyMay={open,view,after}. Source: happy-web/extras/desk/ -->
+<style id="dskCss">
+.emb-sh.emh .may-h{font-size:28px;line-height:1.04;padding:0 8px}.emb-sh.emh .may-h+.acc-s{margin:7px auto 6px;font-size:15.5px}
+.may-r{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:start;width:100%;margin:0;padding:10px 2px;border:0;background:none;color:#FFF4E6;text-align:start;font:500 15.5px/1.35 var(--ft),system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.may-r b{display:block;font-size:18px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.may-r small{display:block;margin-top:3px;font-size:15px;color:#DCC3A4}
+.may-r i{position:relative;width:54px;height:32px;margin-top:-3px;border-radius:16px;background:#4E3B2C;box-shadow:inset 0 0 0 1.5px #B0957A;transition:background .2s,box-shadow .2s}
+.may-r i::after{content:"";position:absolute;inset-inline-start:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#EBD9C0;transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s}
+.may-r[aria-checked=true] i{background:#FF9A3A;box-shadow:inset 0 0 0 1.5px #FF9A3A}
+.may-r[aria-checked=true] i::after{background:#1A0F08;transform:translateX(22px)}[dir=rtl] .may-r[aria-checked=true] i::after{transform:translateX(-22px)}
+.may-r:focus-visible{outline:2px solid #FFD9A0;outline-offset:2px;border-radius:12px}
+.may-n{margin:6px 2px 0;padding-top:11px;border-top:1px solid rgba(255,220,180,.18);color:#D9C2AA;font:500 14.5px/1.38 var(--ft),system-ui,sans-serif;text-wrap:pretty}
+.may-n a{color:#FFE3C4;font-weight:700;text-underline-offset:4px;display:inline-block;padding:6px 0;margin:-6px 0}
+.may-b{position:sticky;bottom:0;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px;padding-top:10px}
+/* both answers stay in sight on small phones: the text goes under them */
+.may-b::before{content:"";position:absolute;inset:-14px -30px -40px;z-index:-1;background:linear-gradient(rgba(21,13,10,0),#150D0A 20px);pointer-events:none}.may-b .acc-go,.may-b .acc-go2{margin:0;min-height:54px}
+.emb-sh.emh .may-b .may-m{grid-column:1/-1;margin:2px 0 0;text-align:center}.may-b .may-m:empty{display:none}
+@media(prefers-reduced-motion:reduce){.may-r i,.may-r i::after{transition:none}}
+</style>
+<script id="dskJs">
+(()=>{
+const D=document,R=D.documentElement,N=navigator,$=(s,e=D)=>e.querySelector(s),SB='https://wjkqnuhoptscpxlwirwf.supabase.co/rest/v1/rpc/',KEY='sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F';
+const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+/* test copies on other addresses never send anything */
+const LIVE=/^(www\.)?happember\.com$/.test(location.hostname)||!!window.__cntTest;
+const UA=N.userAgent,DEV=/iPhone|iPod/.test(UA)?'iPhone':/iPad/.test(UA)||/Macintosh/.test(UA)&&N.maxTouchPoints>1?'iPad':/Android/.test(UA)?'Android':/Macintosh/.test(UA)?'Mac':/Windows/.test(UA)?'Windows':'Other';
+const APP=/Instagram/.test(UA)?'Instagram':/FBAN|FBAV/.test(UA)?'Facebook':/LinkedInApp/.test(UA)?'LinkedIn':/SamsungBrowser/.test(UA)?'Samsung Internet':/Edg/.test(UA)?'Edge':/Firefox|FxiOS/.test(UA)?'Firefox':/OPR|OPiOS/.test(UA)?'Opera':/Chrome|CriOS/.test(UA)?'Chrome':/Safari/.test(UA)?'Safari':'';
+const CALM=['calm','min','heavy','help'];
+const post=(f,body,tok)=>fetch(SB+f,{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:Object.assign({apikey:KEY,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:JSON.stringify(body)});
+
+/* ---------- where somebody is: the top window first ---------- */
+const TABS=['news','slow','sunrise','shake','simple','feedfix','onestep','habits','learn','movies','read'];
+function place(){
+ if($('.hlp'))return'help';if(R.classList.contains('fl-open'))return'calm';
+ if($('#fvs'))return'tour';
+ const pet=R.classList.contains('pet-on')&&$('.emb-pet');if(pet)return pet.classList.contains('brt')?'min':'sit';
+ const s=$('#embSh.emb-on');if(s){if($('.tom-p',s))return'tell';if(s.classList.contains('acc-big')||$('.acc-f',s))return'me'}
+ if($('#fruAdd.on')||$('.fru-ly.on'))return'cir';if($('#detFut.on'))return'fut';if(R.classList.contains('jar-open')||$('#jarSh.jar-on'))return'jar';
+ if($('.xpc')||$('.pcv.on'))return'card';if(R.classList.contains('rd-on'))return'read';
+ const k=$('.kep-sh.on');if(k&&!k.classList.contains('fru-sh'))return'kept';
+ if(window.happyHome&&happyHome.isOpen)return'home';
+ for(const id of TABS){const e=D.getElementById(id);if(e&&!e.hidden)return id}
+ return''}
+
+/* ---------- 1. totals, without names ---------- */
+const mon=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const cnt=k=>{const C=window.happyCnt;if(LIVE&&C)C.add(k)};
+/* {w: week, r: rooms counted this week, s: first steps counted, l: last place, t: when it was left} */
+const mem=()=>{const o=LS.get('happy.dsk',{});if(o.w!==mon()){o.w=mon();o.r=[]}if(!Array.isArray(o.r))o.r=[];if(!Array.isArray(o.s))o.s=[];return o};
+function room(p){const o=mem();if(o.r.includes(p))return;o.r.push(p);LS.set('happy.dsk',o);cnt('room.'+p)}
+const step1=x=>{if(!x[1])return;const o=mem();if(o.s.includes(x[0]))return;o.s.push(x[0]);LS.set('happy.dsk',o);cnt('step.'+x[0])};
+const early=window.happySteps||[];window.happySteps={push:step1};early.forEach(step1);
+
+let cur='',cand='',since=0,gone=false;
+function arrive(p){if(p===cur)return;cur=p;room(p);if(!CALM.includes(p))note('open',p)}
+function look(){if(D.hidden||gone)return;const p=place(),t=performance.now();if(p!==cand){cand=p;since=t}else if(p&&p!==cur&&t-since>=1800)arrive(p)}
+setInterval(look,900);
+/* the last place = places left, minus those where somebody came back within half an hour */
+function here(){const o=mem();if(o.l&&Date.now()-o.t>=0&&Date.now()-o.t<18e5)cnt('back.'+o.l);if(o.l){delete o.l;delete o.t;LS.set('happy.dsk',o)}}
+function bye(){if(gone)return;gone=true;const p=cur||place();if(p){const o=mem();o.l=p;o.t=Date.now();LS.set('happy.dsk',o);cnt('left.'+p);if(cur&&!CALM.includes(p))note('bye',p)}flush(true);sendF()}
+window.happyBye=bye;/* CNT calls it before it sends its totals */
+D.addEventListener('visibilitychange',()=>{if(D.hidden)bye();else if(gone){gone=false;here();load()}});addEventListener('pagehide',bye);addEventListener('pageshow',e=>{if(e.persisted&&gone){gone=false;here()}});
+here();
+/* a heavy day is a small line of Ember on Home, no window. Only its total counts */
+if(window.happyEmber&&happyEmber.heavyDay){const h=happyEmber.heavyDay;happyEmber.heavyDay=function(){room('heavy');return h.apply(this,arguments)}}
+/* so is Tonight: a card on Home */
+D.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('#embSh [data-d="heavy"]'))room('heavy');else if(t.closest('#tntCard')){room('ton');note('open','ton')}},true);
+
+/* ---------- what broke: our own short words, a file and a line. Never the text of the error ---------- */
+let F=[],ft=0;const had=new Set();
+const spot=(u,l,c,n)=>{let f='';try{const x=new URL(u,location.href);if(x.origin!==location.origin)return null;f=x.pathname.replace(/^\/(happy\/)?/,'')||'index.html'}catch(e){return null}return((/^[A-Za-z]{1,30}$/.test(n||'')?n+':':'')+f+(l?':'+l+(c?':'+c:''):'')).replace(/[^A-Za-z0-9._/:-]/g,'').slice(0,80)};
+function fault(code,s){if(s==null||D.hidden&&code==='picture')return;const id=code+s;if(had.has(id)||had.size>=12)return;had.add(id);const p=cur||place()||'home';if(window.happyCnt&&LIVE){F.push({c:code,p,d:DEV,s});clearTimeout(ft);ft=setTimeout(sendF,5000)}if(!CALM.includes(p))note('fault',code)}
+function sendF(){clearTimeout(ft);if(!F.length||N.onLine===false)return;const f=F;F=[];post('fault_up',{items:f}).catch(()=>{})}
+function oops(x){try{if(Array.isArray(x)){fault(x[0],'');return}const t=x.target;
+ if(t&&t.tagName){const u=t.currentSrc||t.src||t.href||'';if(N.onLine===false||!/^https?:/.test(u))return;fault(/^(IMG|IMAGE)$/i.test(t.tagName)?'picture':/^(AUDIO|VIDEO|SOURCE)$/i.test(t.tagName)?'sound':'script',spot(u));return}
+ if(!x.lineno||/ResizeObserver/.test(x.message||''))return;fault('script',spot(x.filename,x.lineno,x.colno,x.error&&x.error.name))}catch(e){}}
+const first=Array.isArray(window.happyOops)?window.happyOops:[];window.happyOops={push:oops,length:0};first.forEach(oops);
+addEventListener('unhandledrejection',e=>{const r=e.reason;if(!r||!r.stack||/^(AbortError|NotAllowedError|NetworkError|TimeoutError)$/.test(r.name)||/fetch|network|load failed|import/i.test(r.message||''))return;const m=String(r.stack).match(/(https?:\/\/[^\s)]+?):(\d+):(\d+)/);if(m)try{fault('script',spot(m[1],m[2],m[3],r.name))}catch(x){}});
+
+/* ---------- 2. only with a yes ---------- */
+const MK='happy.may',QK='happy.may.q',me=()=>{const s=LS.get('sb-wjkqnuhoptscpxlwirwf-auth-token',null);return s&&s.access_token&&s.user&&s.user.id?{id:s.user.id,tok:s.access_token,ok:s.expires_at*1000>Date.now()+5000}:null};
+const may=()=>{const m=LS.get(MK,null),u=me();return m&&u&&m.u===u.id?m:null},K=()=>window.happyKeep;
+const queue=()=>{const o=LS.get(QK,null),u=me();return o&&u&&o.u===u.id&&Array.isArray(o.q)?o:{u:u?u.id:'',q:[]}};
+function note(e,k){const m=may();if(!m||!m.see||!LIVE)return;const o=queue(),l=o.q[o.q.length-1];if(l&&l.e===e&&l.k===k&&Date.now()-l.t<3000)return;o.q.push({t:Date.now(),k,e});o.q=o.q.slice(-100);LS.set(QK,o)}
+let busy=false;
+function flush(leaving){const m=may(),u=me();if(!m||!m.see||!u||busy||N.onLine===false)return;const o=queue();if(!o.q.length)return;
+ if(!u.ok){if(!leaving&&K())K().client().then(c=>c.auth.getSession()).catch(()=>{});return}
+ busy=true;const q=o.q;LS.set(QK,{u:u.id,q:[]});/* taken out first: rather one too few than one twice */
+ const back=()=>{const n=queue();if(n.u===u.id&&may()&&may().see)LS.set(QK,{u:u.id,q:[...q,...n.q].slice(-100)})};
+ post('my_steps',{items:q,dev:DEV+(APP?', '+APP:'')},u.tok).then(async r=>{if(!r.ok){if(r.status===401||r.status>=500)back();return}if(await r.json()===false){/* the yes was taken back on another phone */const n=may();if(n){n.see=false;LS.set(MK,n)}LS.del(QK)}},back).finally(()=>{busy=false})}
+setInterval(()=>{if(!D.hidden)flush()},20000);
+
+/* what this account answered. Asked again after half a day, so a no on another phone counts here too */
+let asking=null;
+function load(force){const u=me();if(!u||!K())return Promise.resolve(null);const m=may();if(m&&!force&&Date.now()-m.t<432e5)return Promise.resolve(m);
+ return asking=asking||K().client().then(c=>c.rpc('may_get')).then(r=>{if(r.error||!r.data)return null;const x=me();if(!x||x.id!==u.id)return null;const o={u:u.id,t:Date.now(),asked:!!r.data.asked,see:!!r.data.see,write:!!r.data.write,said:m&&m.said?1:0};LS.set(MK,o);if(!o.see)LS.del(QK);return o}).catch(()=>null).finally(()=>{asking=null})}
+const said=()=>{const m=may();if(m&&!m.said){m.said=1;LS.set(MK,m)}};
+const nm=()=>{try{return String(JSON.parse(localStorage.getItem('happy.name'))||'').trim().slice(0,24)}catch(e){return''}};
+
+/* ---------- the question ---------- */
+const row=(k,on,b,s)=>`<button type="button" class="may-r" role="switch" aria-checked="${on}" data-k="${k}"><span><b>${b}</b>${s?`<small>${s}</small>`:''}</span><i aria-hidden="true"></i></button>`;
+function view(S,o){o=o&&o.first?o:{};const m=may()||{},yes=!!(m.see||m.write);S.classList.add('acc-big');said();
+ S.innerHTML=`<h2 class="may-h">Manu peut voir comment ça se passe pour vous ?</h2><p class="acc-s">Manu fait Happember et veut savoir ce qui aide et ce qui ne marche pas.</p>
+ ${row('see',!!m.see,'Manu peut voir ce que j’utilise','Quelles pièces, quand, sur quel téléphone, et ce qui ne marche pas. Avec mon nom et mon e-mail.')}${row('write',!!m.write,'Manu peut m’écrire','Pour m’aider, ou si je ne viens plus depuis un moment.')}${yes?'':row('old',false,'J’ai 16 ans ou plus','')}
+ <p class="may-n">Jamais ce que vous écrivez, ce que vous ressentez ni vos pièces calmes. Changez d’avis quand vous voulez dans les Réglages d’Ember. Tout marche aussi sans. ${window.happyPrivacy?`<a href="${happyPrivacy()}">Comment ça marche</a>`:''}</p>
+ <div class="may-b"><p class="acc-m may-m" role="alert"></p><button type="button" class="acc-go2" data-x="no">${m.asked?'Retour':'Non merci'}</button><button type="button" class="acc-go" data-x="save">Enregistrer</button></div>`;S.scrollTop=0;
+ const E=window.happyEmber,on=k=>{const b=$(`[data-k=${k}]`,S);return b?b.getAttribute('aria-checked')==='true':k==='old'},msg=t=>{$('.may-m',S).textContent=t},no=$('[data-x=no]',S),sv=$('[data-x=save]',S);
+ S.querySelectorAll('.may-r').forEach(b=>b.onclick=()=>{b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true');msg('')});
+ let run=false;const put=async(b,see,write)=>{if(run)return;run=true;msg('');no.disabled=sv.disabled=true;const free=window.happyBusy?happyBusy(b,'Enregistrement…'):()=>{};let ok=false;
+  try{const c=await K().client(),r=await Promise.race([c.rpc('may_set',{see,write,old16:on('old'),name:nm(),lang:R.lang||'en',words:'v1 '+(R.lang||'en')}),new Promise((a,z)=>setTimeout(z,15000))]),u=me();if(!r.error&&r.data&&u){ok=true;LS.set(MK,{u:u.id,t:Date.now(),asked:true,see:!!r.data.see,write:!!r.data.write,said:1});if(!r.data.see)LS.del(QK);else if(cur&&!CALM.includes(cur)&&!m.see)note('open',cur)}}catch(e){}
+  run=false;free();no.disabled=sv.disabled=false;
+  if(!ok){if(S.contains(b))msg('Ça n’a pas marché. Réessayez dans un instant.');return}
+  if(!S.contains(b))return;E.closeSheet();if(see||write){E.cheer&&E.cheer();E.toast('Merci. Ça fera plaisir à Manu.')}else E.toast(yes?'C’est fait. Ce qui était gardé est effacé.':'Pas de souci. Rien n’est gardé.')};
+ no.onclick=()=>{if(m.asked){E.closeSheet();return}put(no,false,false)};
+ sv.onclick=()=>{const s=on('see'),w=on('write');if((s||w)&&!on('old')){msg('C’est seulement à partir de 16 ans.');/* small phones: bring that switch into sight */const r=S.querySelector('.may-r[data-k=old]');if(r)S.scrollTo({top:r.offsetTop-S.clientHeight/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}if(m.asked&&s===!!m.see&&w===!!m.write){E.closeSheet();return}put(sv,s,w)}}
+window.happyMay={view,ready:()=>load(true),/* from a link: happember.com/#may */async open(){const E=window.happyEmber;if(!E)return;if(!K()||!K().auth||!K().auth.on()){E.toast('Connectez-⁠vous d’abord, ensuite vous pourrez le changer.');window.happyAcc&&happyAcc.open&&happyAcc.open();return}await load(true);E.openSheet(view)},
+ /* right after somebody signed up. False = the server can't ask yet, then nothing happens */after(S){const m=may();if(!m||m.asked||m.said)return false;view(S,{first:1});return true}};
+/* somebody who had an account already is asked once, quietly, on Home. Never on a heavy day, never over something else */
+const low=()=>{try{const d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return mem().r.includes('heavy')||(localStorage.getItem('happy.moodIn')||'').includes(t)}catch(e){return false}};
+let calm=0;const strip=setInterval(()=>{const m=may();if(!m)return;if(m.asked||m.said){clearInterval(strip);return}const E=window.happyEmber;
+ if(D.hidden||!E||cur!=='home'||E.busy||low()||window.happyOver&&happyOver()||$('.emb-bg,.xpc,.fru-offer,.onb-tip,.emb-sh.emb-on')){calm=0;return}
+ if(++calm<8)return;clearInterval(strip);E.strip({html:'<div><p>Manu, qui fait Happember, a une question pour vous.</p><button type="button" class="emb-bs">La lire</button></div>',go:()=>E.openSheet(view)});if($('.emb-bg'))said()},1500);
+addEventListener('happy:in',()=>{load(true)});addEventListener('happy:gone',()=>{LS.del(MK);LS.del(QK)});
+setTimeout(()=>load().then(m=>{if(m&&m.see)flush()}),3500);
+const hash=()=>{if(location.hash!=='#may')return;history.replaceState(history.state,'',location.pathname+location.search);let n=0;const t=setInterval(()=>{if(window.happyEmber&&!$('.xpc')&&!R.classList.contains('emb-hide')||n++>40){clearInterval(t);happyMay.open()}},150)};
+addEventListener('hashchange',hash);if(D.readyState==='complete')hash();else addEventListener('load',hash);
+})();
+</script>
+<!-- DSK END -->
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
 <script id="lgtJs">
 (()=>{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);

@@ -1,0 +1,155 @@
+/* Manu's desk. Source: happy-web/extras/desk/page/. Everything people typed goes through esc() */
+(()=>{
+const SB='https://wjkqnuhoptscpxlwirwf.supabase.co',KEY='sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token';
+const V=document.getElementById('v'),H=document.querySelector('header'),R=document.documentElement,$=(s,e=V)=>e.querySelector(s),$$=(s,e=V)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let C=null;const cli=()=>C=C||supabase.createClient(SB,KEY,{auth:{detectSessionInUrl:false}});
+/* 403: the database knows this account and says no. 401: the sign-in itself was not taken (it ran out, or the server was just waking up). Then try again, then with a fresh sign-in, and only then say so */
+const nap=t=>new Promise(r=>setTimeout(r,t));
+const rpc=async(f,a,n=0)=>{const r=await cli().rpc(f,a);if(!r.error)return r.data;
+ if(r.status===401&&n<2){await nap(700);if(n)await cli().auth.refreshSession().catch(()=>{});return rpc(f,a,n+1)}
+ const e=new Error(f);e.out=r.status===401;e.shut=!e.out&&(r.error.code==='42501'||r.status===403);e.none=r.error.code==='PGRST202'||r.status===404;throw e};
+
+/* ---------- words ---------- */
+/* the windows of the house: left, right, top, bottom in house.webp (1580 x 1165) */
+const X1=[[116,269],[280,434],[445,599],[609,764],[796,952],[961,1116],[1126,1279],[1290,1445]],X2=[[116,236],[248,368],[378,500],[510,632],[641,764],[796,952],[961,1116],[1126,1279],[1290,1445]],X3=X1.slice(0,4);
+const ROOM={};[['news','Feed'],['slow','Not behind'],['sunrise','Sky'],['shake','Shake it off'],['calm','First Light'],['min','One slow minute'],['sit','Ember’s cabin'],['heavy','A heavy day']].forEach(([k,n],i)=>ROOM[k]=[n,...X1[i],345,500]);
+[['simple','Make it simple'],['feedfix','Fix your feed'],['onestep','One step'],['habits','Habits'],['learn','Learn'],['movies','Watch'],['read','Read'],['ton','Tonight'],['card','Sunday postcard']].forEach(([k,n],i)=>ROOM[k]=[n,...X2[i],623,778]);
+[['kept','Saved'],['jar','Smile jar'],['cir','Friends'],['fut','Note to future you']].forEach(([k,n],i)=>ROOM[k]=[n,...X3[i],902,1056]);
+const OTHER={home:'Home',tour:'First visit',tell:'Help Ember glow',me:'Settings',help:'Talk to someone'},name=k=>ROOM[k]?ROOM[k][0]:OTHER[k]||k;
+const CALM=['calm','min','heavy','help'];
+const FAULT={code:'Sign-in code was never typed in',server:'Saving did not work',script:'Something stopped working',picture:'Picture did not load',sound:'Sound or film did not load'};
+const STEP=[['lan','Language'],['pile','Bad news burns'],['see','First heart'],['why','What it is'],['house','The house'],['in','Opens a room']];
+const FROM={friend:'A shared link',linkedin:'LinkedIn',instagram:'Instagram',youtube:'YouTube',facebook:'Facebook',whatsapp:'WhatsApp',search:'Search',other:'Another website',direct:'Typed in, or not known'};
+const LANG={en:'English',hi:'Hindi',es:'Spanish',pt:'Portuguese (Portugal)',br:'Portuguese (Brazil)','pt-PT':'Portuguese (Portugal)','pt-BR':'Portuguese (Brazil)',de:'German',fr:'French',ar:'Arabic'};
+const ONE=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'],word=n=>ONE[n]||num(n),num=n=>n.toLocaleString('en-GB'),pl=(n,a,b)=>num(n)+' '+(n===1?a:b);
+
+/* ---------- days: the database counts in Madrid time ---------- */
+const day=(d=0)=>{const x=new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Madrid'})+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-d);return x.toISOString().slice(0,10)};
+const wd=()=>(new Date(day()+'T12:00:00Z').getUTCDay()+6)%7;
+const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});
+const lday=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},ago=t=>Math.round((new Date(lday(Date.now())+'T12:00:00')-new Date(lday(t)+'T12:00:00'))/864e5);
+const agoT=t=>{const n=ago(t);return n<=0?'Today':n===1?'Yesterday':n+' days ago'},dm=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long'}),hm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+
+/* ---------- numbers ---------- */
+let T=null,P=null,back=0;/* back: 0 this week, 1 last week */
+const span=(w=back)=>{const a=day(wd()+7*w);return[a,w?day(wd()+7*(w-1)+1):day()]};
+const sum=(k,[a,b]=span())=>T.counts.reduce((t,[d,x,n])=>t+(x===k&&d>=a&&d<=b?+n:0),0);
+const faults=([a,b]=span())=>{const m={};for(const[d,c,p,v,s,n]of T.faults)if(d>=a&&d<=b){const g=m[c+p]=m[c+p]||{c,p,n:0,dev:{},spot:{},from:d};g.n+=+n;g.dev[v]=(g.dev[v]||0)+ +n;if(s)g.spot[s]=(g.spot[s]||0)+ +n;if(d<g.from)g.from=d}return Object.values(m).sort((x,y)=>y.n-x.n)};
+const top=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]);
+const gone=()=>P.filter(p=>p.see&&p.last&&ago(p.last)>=7);
+const steps=()=>{const n=STEP.map(([k,t])=>[t,sum('step.'+k)]);let bad=-1,lost=0;for(let i=1;i<n.length;i++){const l=n[i-1][1]-n[i][1];if(l>lost){lost=l;bad=i}}return{n,bad,lost}};
+/* since when rooms are counted at all */
+const since=()=>T.counts.reduce((a,[d,k])=>k.startsWith('room.')&&(!a||d<a)?d:a,'');
+const few=(k,n)=>CALM.includes(k)&&n>0&&n<5?'few':num(n);
+
+/* what needs Manu, worst first, at most three */
+function todo(){const L=[],w=back?'last week':'this week',F=faults(),by=c=>F.filter(f=>f.c===c).reduce((t,f)=>t+f.n,0);
+ const code=by('code');if(code>=2)L.push(['Sign-in codes may not arrive',`${pl(code,'person','people')} never typed one in ${w}`,'#paths']);
+ const sv=by('server');if(sv>=5)L.push(['Saving fails for some people',`${pl(sv,'time','times')} ${w}`,'#paths']);
+ const f=F.filter(x=>!['code','server'].includes(x.c)&&x.n>=3)[0];if(f)L.push([`${FAULT[f.c]}: ${name(f.p)}`,`${pl(f.n,'time','times')} ${w}, ${top(f.dev).slice(0,2).join(' and ')}`,'#paths']);
+ const s=steps();if(s.bad>0&&s.n[s.bad-1][1]>=10&&s.lost/s.n[s.bad-1][1]>=.25){const a=s.n[s.bad-1];L.push([`New people stop at “${a[0]}”`,`${num(s.lost)} of ${num(a[1])} go no further`,'#paths'])}
+ const g=gone().filter(p=>p.write&&!(p.wrote&&p.wrote>p.last));if(g.length&&!back)L.push([`${word(g.length)} ${g.length===1?'person':'people'} stayed away`,'You may write to them','#people']);
+ const q=[1,2,3,4,5].map(i=>sum('feed.q'+i,wd()<3?[day(wd()+7),day()]:span(0))),all=q.reduce((a,b)=>a+b,0);if(!back&&all&&(q[3]+q[4])*2>=all)L.push(['Time for new stories',`${q[3]+q[4]} of ${pl(all,'phone','phones')} have seen most of them`,'../numbers/']);
+ const dark=Object.keys(ROOM).filter(k=>!sum('room.'+k));if(sum('week')>=20&&dark.length&&dark.length<21)L.push([`${word(dark.length)} ${dark.length===1?'room is':'rooms are'} dark`,dark.length<4?dark.map(name).join(', '):`Nobody opened them ${w}`,'']);
+ if(+T.files>75e7)L.push(['The space for photos is nearly full',`${Math.round(T.files/1e7)}% of the free 1 GB`,'']);
+ return L.slice(0,3)}
+
+/* ---------- pictures ---------- */
+const PIC={help:'fnd-r-help',tell:'fnd-r-tell',me:'fnd-r-me',tour:'fnd-r-start'};
+const th=(k,z,x='')=>{const r=ROOM[k];if(!r)return PIC[k]?`<i class="th p" style="width:${z}px;height:${z}px;background-image:url(../img/worlds/${PIC[k]}.webp)" title="${esc(name(k))}">${x}</i>`:'';const w=r[2]-r[1],h=r[4]-r[3],m=Math.min(w,h);
+ /* in percent, so the same picture works in any size */return`<i class="th" style="width:${z}px;height:${z}px;background-size:${(158000/m).toFixed(2)}% auto;background-position:${((r[1]+(w-m)/2)/(1580-m)*100).toFixed(2)}% ${((r[3]+(h-m)/2)/(1165-m)*100).toFixed(2)}%" title="${esc(r[0])}">${x}</i>`};
+
+/* ---------- the four parts ---------- */
+const week=()=>`<div class="wk" role="group" aria-label="Which week"><button type="button" data-w="0" aria-pressed="${!back}">This week</button><button type="button" data-w="1" aria-pressed="${!!back}">Last week</button></div>`;
+const bindW=()=>$$('[data-w]').forEach(b=>b.onclick=()=>{back=+b.dataset.w;show();const n=$(`[data-w="${back}"]`);n&&n.focus()});
+function today(){const L=todo(),w=sum('week'),lw=sum('week',span(back+1)),ag=sum('again'),s=since(),mx=Math.max(1,...Object.keys(ROOM).map(k=>sum('room.'+k)));
+ const dim=n=>!n?.86:n/mx<.08?.6:n/mx<.25?.34:0,hp=sum('room.help');
+ V.innerHTML=`<div class="td"><div><h1>${L.length?`${word(L.length)} ${L.length===1?'thing':'things'} to look at.`:back?'A quiet week.':'Nothing needs you today.'}</h1>${week()}
+ ${L.length?`<ol class="todo">${L.map(([a,b,h])=>`<li>${h?`<a href="${h}">`:'<span>'}<b>${esc(a)}</b><small>${esc(b)}</small>${h?'</a>':'</span>'}</li>`).join('')}</ol>`:''}
+ <div class="nr"><div><b>${num(w)}</b><span>${w===1?'phone':'phones'} ${back?'last week':'this week'}</span></div><div><b>${num(sum('new'))}</b><span>new</span></div><div><b>${lw?Math.min(100,Math.round(ag/lw*100))+'%':'–'}</b><span>${lw?'came back':'came back, from next week on'}</span></div><div><b>${num(+T.accounts)}</b><span>${+T.accounts===1?'account':'accounts'}, ${num(+T.accounts7)} new</span></div><div><b>${num(+T.see)}</b><span>let you see what they use</span></div></div>
+ <p class="sub" style="margin-top:26px"><a href="../numbers/">Visits, stories and Ember’s lines</a></p></div>
+ <div class="hw"><p class="leg">${s?`Light on = people go there. Dark = nobody ${back?'last week':'this week'}.`:'No room was counted yet.'}</p><div class="hs"><img src="house.webp" alt="" width="1580" height="1165">${Object.entries(ROOM).map(([k,r])=>{const n=sum('room.'+k),d=dim(n);return`<i class="${!n?'z':d?'':'g'}" style="left:${r[1]/15.8}%;top:${r[3]/11.65}%;width:${(r[2]-r[1])/15.8}%;height:${(r[4]-r[3])/11.65}%;background:rgba(7,10,32,${d})" title="${esc(r[0])}"><b aria-label="${esc(r[0])}: ${few(k,n)}">${few(k,n)}</b></i>`}).join('')}<i class="dr" style="left:63.4%;top:82.4%"><b>${few('help',hp)==='few'?'A few phones':pl(hp,'phone','phones')}</b></i></div>
+ <div class="rl">${[...Object.keys(ROOM),'help'].map(k=>{const n=sum('room.'+k);return`<div>${th(k,100,`<b>${few(k,n)}</b>`).replace('style="',`style="--d:${dim(n)};`)}${esc(name(k))}</div>`}).join('')}</div>
+ ${s&&s>span()[0]?`<p class="sub" style="font-size:16px">Rooms are counted since ${nice(s)}.</p>`:''}</div></div>`;bindW()}
+
+const bars=(A,none)=>A.length?(m=>'<div class="lns">'+A.map(([t,n])=>`<div class="ln"><span>${esc(t)}</span><i><u style="width:${n/m*100}%"></u></i><b>${num(n)}</b></div>`).join('')+'</div>')(Math.max(...A.map(x=>x[1]))):`<p class="sub">${none}</p>`;
+function paths(){const s=steps(),m=Math.max(1,...s.n.map(x=>x[1])),nw=sum('new'),F=faults(),big=s.bad>0&&s.lost>0;
+ const last=[...Object.keys(ROOM),...Object.keys(OTHER)].map(k=>[name(k),Math.max(0,sum('left.'+k)-sum('back.'+k))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const fr=Object.keys(FROM).map(k=>[FROM[k],sum('from.'+k)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ V.innerHTML=`<h1>${big?`${num(s.lost)} ${s.lost===1?'person stops':'people stop'} at “${s.n[s.bad-1][0]}”.`:s.n[0][1]?'Everyone gets through.':'No first visits yet.'}</h1><p class="sub">The first visit, step by step. ${pl(nw,'new phone','new phones')} ${back?'last week':'this week'}.</p>${week()}
+ <div class="st">${s.n.map(([t,n],i)=>`<div class="${big&&i===s.bad?'x':''}"><b>${num(n)}</b><i aria-hidden="true"><u style="height:${n/m*100}%"></u></i><span>${t}</span></div>`).join('')}</div>
+ <div class="two"><div><h2>Last place before they leave</h2>${bars(last,'Nothing counted yet.')}<h2 style="margin-top:40px">Where new people come from</h2>${bars(fr,'Nothing counted yet.')}</div>
+ <div><h2>What broke</h2>${F.length?`<ul class="ft">${F.slice(0,12).map(f=>{const h=`<b>${FAULT[f.c]}</b><span class="c">${num(f.n)}</span><small>${esc(name(f.p))}, ${esc(top(f.dev).slice(0,3).join(', '))}, since ${nice(f.from)}</small>`,p=top(f.spot);return`<li>${p.length?`<details><summary>${h}</summary><p>${p.slice(0,6).map(x=>esc(x)+' · '+f.spot[x]).join('<br>')}</p></details>`:`<div class="r" style="cursor:default">${h}</div>`}</li>`}).join('')}</ul><div class="bs"><button type="button" class="b o s" data-copy>Copy the list for Claude</button></div>`:`<p class="sub">Nothing ${back?'last week':'this week'}.</p>`}</div></div>`;bindW();
+ const c=$('[data-copy]');if(c)c.onclick=async()=>{const t=`Faults in Happember, ${span().join(' to ')}\n`+F.map(f=>`${f.n} x ${f.c} | ${f.p} | ${top(f.dev).join(', ')} | since ${f.from} | ${top(f.spot).slice(0,6).join(' ; ')}`).join('\n');try{await navigator.clipboard.writeText(t);c.textContent='Copied'}catch(e){c.textContent='Copying did not work here'}setTimeout(()=>{c.textContent='Copy the list for Claude'},2500)}}
+
+const nm=p=>p.name||p.email.split('@')[0],end=p=>{if(!p.see)return['Only letters',0];if(!p.last)return['Not here since the yes',0];if(p.fault&&p.fault_at&&new Date(p.last)-new Date(p.fault_at)<18e5)return[(p.end?name(p.end)+', ':'')+FAULT[p.fault].replace(/^./,c=>c.toLowerCase()),1];return[p.end?name(p.end):'',0]};
+const SETS={gone:['Dropped off',()=>gone().sort((a,b)=>a.last<b.last?1:-1),n=>n?`${word(n)} ${n===1?'person':'people'} stayed away.`:'Nobody stayed away.','Here before, but not in the last 7 days.'],fault:['Hit a fault',()=>P.filter(p=>p.fault),n=>n?`${word(n)} ${n===1?'person':'people'} hit a fault.`:'Nobody hit a fault.','Something broke while they were here.'],neu:['New',()=>P.filter(p=>ago(p.joined)<7),n=>n?`${word(n)} new ${n===1?'person':'people'}.`:'Nobody new.','Signed up in the last 7 days.'],all:['Everyone',()=>P,n=>`${word(n)} ${n===1?'person':'people'} said yes.`,'Last here comes first.']};
+function people(k){if(!SETS[k])k=gone().length?'gone':'all';const S=SETS[k],L=S[1]();
+ V.innerHTML=`<h1>${S[2](L.length)}</h1><p class="sub">${S[3]} Only people who said you may see or write: ${num(P.length)} of ${pl(+T.accounts,'account','accounts')}.</p>
+ <div class="tb">${Object.entries(SETS).map(([x,s])=>`<a href="#people/${x}"${x===k?' aria-current="true"':''}>${s[0]} <b>${num(s[1]().length)}</b></a>`).join('')}</div>
+ ${L.length?`<ul class="pt">${L.map(p=>{const[e,x]=end(p);return`<li><a class="w" href="#person/${esc(p.id)}"><b><bdi>${esc(nm(p))}</bdi></b><small>${esc(p.email)}</small></a><span class="a">${p.last?agoT(p.last):''}</span><span class="e${x?' x':''}">${esc(e)}</span><span class="p">${p.rooms.slice(0,3).map(r=>th(r[0],52)).join('')}</span><span class="z">${p.write?p.wrote?`Written ${dm(p.wrote).replace(/(\w{3})\w*$/,'$1')}`:`<button type="button" class="b s${x?'':' o'}" data-wr="${esc(p.id)}">Write</button>`:'No letters'}</span></li>`}).join('')}</ul>`:P.length?'':`<p class="nob">People are asked once, after they sign up. Whoever says yes appears here from that day on.</p>`}`;
+ $$('[data-wr]').forEach(b=>b.onclick=()=>letter(P.find(p=>p.id===b.dataset.wr)))}
+
+/* one person: visits are cut where nothing happened for half an hour */
+let way={};
+async function person(id){const p=P.find(x=>x.id===id);if(!p){V.innerHTML='<a class="bk" href="#people">All people</a><h1>Not in the list any more.</h1><p class="sub">They took their yes back, or deleted the account.</p>';return}
+ if(!way[id]){V.innerHTML='<h1>One moment…</h1>';way[id]=p.see?await rpc('desk_person',{person:id}):[];if(!location.hash.endsWith(id))return}
+ const W=way[id],vis=[];for(const[at,kind,k,dev]of W){const t=+new Date(at),l=vis[vis.length-1];if(l&&t-l.to<18e5){l.s.push([t,kind,k]);l.to=t}else vis.push({from:t,to:t,dev,s:[[t,kind,k]]})}
+ const days=p.see?Math.min(60,Math.max(14,ago(p.since)+1)):0,by={};vis.forEach((v,i)=>(by[lday(v.from)]=by[lday(v.from)]||[]).push(i));
+ const D=[...Array(days)].map((_,i)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-(days-1-i));return lday(d)});
+ const used={};for(const v of vis){const s=new Set(v.s.filter(x=>x[1]==='open').map(x=>x[2]));s.forEach(k=>{if(!['home','tour','me'].includes(k))used[k]=(used[k]||0)+1})}
+ V.innerHTML=`<div class="on"><div><a class="bk" href="#people">All people</a><h1><bdi>${esc(nm(p))}</bdi></h1><p class="id">${esc(p.email)}<br>${esc([LANG[p.lang]||p.lang,p.dev].filter(Boolean).join(', '))}. Signed up ${dm(p.joined)}.</p>
+ ${p.see?`<section><h2>${pl(vis.length,'visit','visits')}</h2><div class="cal">${D.map(d=>{const n=(by[d]||[]).length;return n?`<button type="button" class="v${n>1?' w':''}" data-d="${d}" aria-pressed="false" aria-label="${dm(d+'T12:00:00')}: ${pl(n,'visit','visits')}"></button>`:'<button type="button" tabindex="-1" disabled aria-hidden="true"></button>'}).join('')}</div><div class="ax"><span>${dm(D[0]+'T12:00:00')}</span><span>today</span></div></section>
+ ${Object.keys(used).length?`<section><h2>Rooms used</h2><div class="us">${top(used).slice(0,8).map(k=>`<div>${th(k,100)}<b>${num(used[k])}</b>${esc(name(k))}</div>`).join('')}</div></section>`:''}`:`<section><p class="sub">You may write to this person, but not see what they use.</p></section>`}
+ <div class="bs">${p.write?`<button type="button" class="b" data-l>Write a letter</button><button type="button" class="b o" data-q>They want no more letters</button>`:''}${W.length?'<button type="button" class="b o" data-f>Delete history</button>':''}</div>${p.wrote?`<p class="nt">You wrote on ${dm(p.wrote)}.</p>`:''}<p class="er" role="alert"></p></div>
+ ${p.see?`<div class="rt"></div>`:''}</div>`;
+ const er=$('.er'),box=$('.rt'),draw=d=>{const I=by[d]||[];$$('.cal .v').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
+  box.innerHTML=(I.length?I.slice().reverse().map((i,j)=>{const v=vis[i];return`<h2${j?' style="margin-top:28px"':''}>${i===vis.length-1?'Last visit, ':''}${dm(v.from)}</h2><p class="nt" style="margin:4px 0 0">${esc(v.dev||'')}</p><ul class="tr">${v.s.map(([t,kind,k])=>`<li class="${kind==='fault'?'x':kind==='bye'?'q':''}"><b>${hm(t)}</b>${kind==='fault'?FAULT[k]:kind==='bye'?'Left':esc(name(k))}</li>`).join('')}</ul>`}).join(''):'<h2>Nothing yet</h2>')+`<p class="nt">Yes given on ${dm(p.since)}. Words, feelings and calm rooms are never kept.</p>`};
+ if(box){draw(vis.length?lday(vis[vis.length-1].from):'');$$('.cal .v').forEach(b=>b.onclick=()=>draw(b.dataset.d))}
+ const sure=(b,t,f)=>{if(b)b.onclick=async()=>{if(!b.dataset.s){b.dataset.s=1;const o=b.textContent;b.textContent=t;setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.s;b.textContent=o}},5000);return}b.disabled=true;try{await f();delete way[id];P=await rpc('desk_people');show()}catch(e){b.disabled=false;delete b.dataset.s;er.textContent='That didn’t work. Try again in a moment.'}}};
+ sure($('[data-f]'),'Really delete it?',()=>rpc('desk_forget',{person:id}));sure($('[data-q]'),'Switch letters off?',()=>rpc('desk_quiet',{person:id}));
+ const l=$('[data-l]');if(l)l.onclick=()=>letter(p)}
+
+/* a letter goes out from Manu's own mail, so the answer comes back there */
+const FOOT='\n\n--\nYou get this because you allowed letters from me in Happember. To stop them: happember.com/#may, or just answer “stop”.';
+function letter(p){const[e,x]=end(p),away=p.last&&ago(p.last)>=7,n=p.name?' '+p.name:'';
+ const sub=x?'Something broke in Happember. I am sorry':away?'How was Happember for you?':'Hello from Happember',
+ txt=x?`Hi${n},\n\nThis is Manu, I make Happember. I saw that something did not work when you were here last (${name(p.end||'home')}). I am sorry. I am looking at it.\n\nDid it work again for you? You can just answer this mail.\n\nManu`:away?`Hi${n},\n\nThis is Manu, I make Happember. You have not been here for a while, and that is fine.\n\nI would like to know one thing: was something missing, or in the way? One line is enough. You can just answer this mail.\n\nManu`:`Hi${n},\n\nThis is Manu, I make Happember. Thank you for trying it.\n\nWhat do you like so far, and what is in the way? One line is enough. You can just answer this mail.\n\nManu`;
+ const d=document.createElement('dialog');d.setAttribute('aria-label','Letter');d.innerHTML=`<h2>To <bdi>${esc(nm(p))}</bdi></h2><p class="sub" style="font-size:16.5px">${esc(p.email)}. Uses Happember in ${esc(LANG[p.lang]||p.lang)}.</p><label class="t">Subject<input type="text" maxlength="120"></label><label class="t">Letter<textarea maxlength="1500"></textarea></label><p class="nt" style="margin-top:12px">Your own mail opens with it, and you send it there. A line on how to stop your letters is added.</p><p class="er" role="alert"></p><div class="bs"><button type="button" class="b" data-go>Open in my mail</button><button type="button" class="b o" data-no>Close</button></div>`;
+ document.body.append(d);const i=$('input',d),t=$('textarea',d);i.value=sub;t.value=txt;d.showModal();d.onclose=()=>d.remove();$('[data-no]',d).onclick=()=>d.close();
+ $('[data-go]',d).onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;let ok=false;/* the database says if this person still wants letters */try{ok=await rpc('desk_wrote',{person:p.id})}catch(e){b.disabled=false;$('.er',d).textContent='No connection. Try again in a moment.';return}
+  if(!ok){$('.er',d).textContent='This person does not want letters any more.';return}
+  p.wrote=new Date().toISOString();location.href='mailto:'+encodeURIComponent(p.email).replace('%40','@')+'?subject='+encodeURIComponent(i.value)+'&body='+encodeURIComponent((t.value+FOOT).replace(/\r?\n/g,'\r\n'));setTimeout(()=>{d.close();show()},600)}}
+
+/* postcards: the same table the app writes to. The newest one is on Home for 8 days */
+let cards=null,draft={t:'',b:null,u:''};
+const pic=p=>SB+'/storage/v1/object/public/postcards/'+encodeURIComponent(p);
+async function write(){if(!cards){V.innerHTML='<h1>One moment…</h1>';const r=await cli().from('postcards').select('id,created_at,body,photo_path').order('created_at',{ascending:false}).limit(8);if(r.error)throw r.error;cards=r.data;if(!location.hash.startsWith('#write'))return}
+ const now=cards[0]&&Date.now()-new Date(cards[0].created_at)<8*864e5;
+ V.innerHTML=`<h1>Write a postcard.</h1><p class="sub">Everyone sees it on Home for 8 days. It replaces the one before, and appears in the language you type.</p>
+ <div class="wr"><div><div class="pc${draft.u?' f':''}">${draft.u?`<img src="${draft.u}" alt="">`:''}<div><textarea maxlength="240" aria-label="Your words" placeholder="What do you want to tell everyone?"></textarea><span>Manu</span></div></div><p class="nt" data-n></p>
+ <input type="file" accept="image/*" hidden><div class="bs" style="margin-top:14px"><button type="button" class="b" data-s>Send to everyone</button><button type="button" class="b o" data-p>${draft.u?'Take the photo away':'Add a photo'}</button></div><p class="er" role="alert"></p></div>
+ <div><h2>${now?'On Home now':'Earlier postcards'}</h2>${cards.length?`<ul class="hm">${cards.map((c,i)=>`<li><b dir="auto">${esc(c.body)}</b><small>${dm(c.created_at)}${i===0&&now?`, until ${dm(+new Date(c.created_at)+8*864e5)}`:''}</small>${i===0&&now?`<button type="button" class="b o s" data-x="${+c.id}">Take it down</button>`:''}</li>`).join('')}</ul>`:`<p class="sub">${new Date()<new Date(2027,0,1)?'The Christmas postcard is on Home until 1 January. A new one takes its place.':'None yet.'}</p>`}</div></div>`;
+ const t=$('textarea'),f=$('input[type=file]'),er=$('.er'),s=$('[data-s]');t.value=draft.t;
+ const pr=()=>{draft.t=t.value;$('[data-n]').textContent=`${240-t.value.length} letters left`;er.textContent=''};t.oninput=()=>{pr();if(s.dataset.s){delete s.dataset.s;s.textContent='Send to everyone'}};pr();
+ $('[data-p]').onclick=()=>{if(draft.u){URL.revokeObjectURL(draft.u);draft.u='';draft.b=null;show()}else f.click()};
+ f.onchange=async()=>{const x=f.files[0];if(!x)return;try{const i=await createImageBitmap(x),k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(!b)throw 0;draft.b=b;draft.u=URL.createObjectURL(b);show()}catch(e){er.textContent='This photo can’t be opened here. Try another one.'}};
+ s.onclick=async()=>{if(!t.value.trim()){t.focus();return}if(!s.dataset.s){s.dataset.s=1;s.textContent='Really send it?';return}s.disabled=true;s.textContent='Sending…';let path=null;
+  try{if(draft.b){path=Date.now().toString(36)+'.jpg';const u=await cli().storage.from('postcards').upload(path,draft.b,{contentType:'image/jpeg'});if(u.error)throw u.error}const r=await cli().from('postcards').insert({body:t.value.trim(),photo_path:path}).select('id').single();if(r.error)throw r.error;if(draft.u)URL.revokeObjectURL(draft.u);draft={t:'',b:null,u:''};cards=null;show()}
+  catch(e){s.disabled=false;delete s.dataset.s;s.textContent='Send to everyone';er.textContent='It didn’t go out. Your words are still here. Try again.'}};
+ const x=$('[data-x]');if(x)x.onclick=async()=>{if(!x.dataset.s){x.dataset.s=1;x.textContent='Really take it down?';return}x.disabled=true;const r=await cli().from('postcards').delete().eq('id',x.dataset.x).select('id');if(r.error||!r.data.length){x.disabled=false;er.textContent='That didn’t work. Try again in a moment.';return}cards=null;show()}}
+
+/* ---------- doors ---------- */
+const msg=(h,p,a)=>{H.hidden=true;R.classList.remove('n');V.innerHTML=`<h1>${h}</h1><p class="sub">${p}</p><div class="bs">${a}</div>`},home='<a class="b" href="../">Open Happember</a>';
+let at='';
+async function show(){const[k,x]=(location.hash.slice(1)||'today').split('/'),n=['paths','people','person','write'].includes(k)?k:'today';R.classList.toggle('n',n==='today');H.hidden=false;$$('nav a',H).forEach(a=>{const c=a.hash==='#'+(n==='person'?'people':n);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ try{if(n==='today')today();else if(n==='paths')paths();else if(n==='people')people(x);else if(n==='person')await person(x);else await write();if(at!==location.hash){at=location.hash;scrollTo(0,0)}}catch(e){fail(e)}}
+function fail(e){if(e&&e.out)msg('Your sign-in has run out.','Open Happember, tap Ember and sign in again. Then come back to this page.',home);else if(e&&e.shut)msg('This page is only for Manu.','You are signed in with another account.',home);else if(e&&e.none)msg('The desk is not switched on yet.','The database does not know it.',home);else{msg('No connection right now.','Nothing is lost. Try again in a moment.','<button type="button" class="b" id="again">Try again</button>');document.getElementById('again').onclick=go}}
+async function go(){V.innerHTML='<h1>One moment…</h1>';let s=null;try{s=localStorage.getItem(TOK)}catch(e){}if(!s){msg('Sign in first.','Open Happember, tap Ember and sign in. Then come back to this page.',home);return}
+ try{[T,P]=await Promise.all([rpc('desk_totals',{days:90}),rpc('desk_people')]);way={};cards=null;show()}catch(e){fail(e)}}
+addEventListener('hashchange',()=>{if(T)show()});
+/* a desk left open all day shows new numbers when you come back to it */
+let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)seen=Date.now();else if(T&&Date.now()-seen>6e5&&!document.querySelector('dialog')&&!location.hash.startsWith('#write'))go()});
+go();
+})();
