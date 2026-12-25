@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Happy in numbers</title>
+<title>Happember in numbers</title>
 <link rel="icon" href="../img/icon-180.png">
 <style>
 @font-face{font-family:'Schibsted Grotesk';font-weight:400 900;font-display:swap;src:url(../fonts/sg-latin.woff2) format('woff2')}
@@ -36,11 +36,11 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:34px}@media(max-width:700px){.two{grid-template-columns:1fr;gap:30px}}
 .two p{margin:0 0 4px}.two .big{font-size:19px;font-weight:650;margin-bottom:12px}
 .btn{font:600 16px "Schibsted Grotesk",system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:13px 22px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-block;margin-top:14px}
-</style>
+/*HBR: the name, "ember" in its own color*/.hb{direction:ltr;unicode-bidi:isolate;letter-spacing:calc(0em - .04em)!important;white-space:nowrap}.hb b{font:inherit;color:#C2470F}@media(max-width:400px){.logo.logo{font-size:21px}.bk.bk{font-size:14px;white-space:nowrap}}</style>
 </head>
 <body>
 <main>
-<a class="logo" href="../">happy</a>
+<a class="logo" href="../"><span class="hb">happ<b>ember</b></span></a>
 <div id="v" aria-live="polite"><h1>One moment…</h1></div>
 <section id="me" hidden><h2>This phone or computer</h2><p class="note" id="meT" style="margin:0"></p><button type="button" class="btn" id="meB"></button></section>
 </main>
@@ -52,7 +52,7 @@ const SB='https://wjkqnuhoptscpxlwirwf.supabase.co',KEY='sb_publishable_8Esayfhj
 const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const msg=(h,p,a)=>{V.innerHTML=`<h1>${h}</h1><p class="lead">${p}</p>${a||''}`};
 /* do not count the phone Manu tests with */
-function mine(){const off=!!ls('happy.cnt.off');$('me').hidden=false;if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'){$('meT').textContent='Not counted. This browser asks websites not to track you, and Happy listens to that.';$('meB').hidden=true;return}$('meT').textContent=off?'Not counted. Your own visits do not change the numbers.':'Counted like any other. Switch it off if you use it to test Happy.';$('meB').textContent=off?'Count this one again':'Do not count this one'}
+function mine(){const off=!!ls('happy.cnt.off');$('me').hidden=false;if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'){$('meT').textContent='Not counted. This browser asks websites not to track you, and Happember listens to that.';$('meB').hidden=true;return}$('meT').textContent=off?'Not counted. Your own visits do not change the numbers.':'Counted like any other. Switch it off if you use it to test Happember.';$('meB').textContent=off?'Count this one again':'Do not count this one'}
 $('meB').onclick=()=>{try{ls('happy.cnt.off')?localStorage.removeItem('happy.cnt.off'):localStorage.setItem('happy.cnt.off','1')}catch(e){}mine()};
 const day=(d=0)=>{const x=new Date(new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Madrid'})+'T12:00:00Z');x.setUTCDate(x.getUTCDate()-d);return x.toISOString().slice(0,10)};
 const nice=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
@@ -60,7 +60,7 @@ const pl=(n,a,b)=>n.toLocaleString('en-GB')+' '+(n===1?a:b);
 function draw(rows){
  const wd=(new Date(day()+'T12:00:00Z').getUTCDay()+6)%7,mon=day(wd),m1=day().slice(0,8)+'01',last=day(29);
  const sum=(k,from)=>rows.reduce((t,r)=>t+(r.k===k&&r.day>=from?Number(r.n):0),0);
- if(!rows.length){msg('Nothing counted yet.','The first numbers come when someone opens Happy.');return}
+ if(!rows.length){msg('Nothing counted yet.','The first numbers come when someone opens Happember.');return}
  /* this week's phones by how much they know; early in the week, take last week too */
  const from=wd<3?day(wd+7):mon,span=wd<3?'since last Monday':'this week';
  const know=w=>{const q=[1,2,3,4,5].map(i=>sum(w+'.q'+i,from)),all=q.reduce((a,b)=>a+b,0);return{all,much:q[3]+q[4],none:!all}};
@@ -72,17 +72,17 @@ function draw(rows){
  const feed=box('Feed',F.none&&!tot('story'),`${F.much} of ${pl(F.all,'phone','phones')} ${F.much===1?'has':'have'} seen most stories`,F.all?F.much/F.all:0,`${span[0].toUpperCase()+span.slice(1)}. New stories are worth making at half.`,pl(tot('story'),'story seen','stories seen'),sub('story'));
  const pc=el?ea/el:0,ember=box('Ember',!tot('ember'),el?`${Math.round(pc*100)}% of her lines were repeats`:'No lines heard lately',pc,'In the last 14 days. New lines are worth writing at half.',pl(tot('ember'),'line heard','lines heard'),sub('ember'));
  const days=[...Array(30)].map((_,i)=>day(29-i)),vis=days.map(d=>rows.reduce((t,r)=>t+(r.day===d&&r.k==='visit'?Number(r.n):0),0)),top=Math.max(1,...vis);
- V.innerHTML=`<h1>${h}</h1><p class="lead">Happy counts phones and computers, not people. It does not know who they are.</p>
- <section><h2>Who opens Happy</h2><div class="row"><div><b>${sum('day',day())}</b><span>today</span></div><div><b>${sum('week',mon)}</b><span>this week</span></div><div><b>${sum('month',m1)}</b><span>this month</span></div><div><b>${sum('new',m1)}</b><span>new this month</span></div></div>
+ V.innerHTML=`<h1>${h}</h1><p class="lead">Happember counts phones and computers, not people. It does not know who they are.</p>
+ <section><h2>Who opens Happember</h2><div class="row"><div><b>${sum('day',day())}</b><span>today</span></div><div><b>${sum('week',mon)}</b><span>this week</span></div><div><b>${sum('month',m1)}</b><span>this month</span></div><div><b>${sum('new',m1)}</b><span>new this month</span></div></div>
  <div class="bars" role="group" aria-label="Visits per day, 30 days">${days.map((d,i)=>`<button type="button" aria-label="${nice(d)}: ${pl(vis[i],'visit','visits')}" data-i="${i}"><i style="height:${vis[i]?Math.max(3,vis[i]/top*100):0}%"></i></button>`).join('')}</div>
  <div class="ax"><span>${nice(days[0])}</span><span>today</span></div><p id="tip"></p></section>
  <section class="two">${feed}${ember}</section>`;
  const tip=i=>{$('tip').textContent=i==null?`${pl(vis.reduce((a,b)=>a+b,0),'visit','visits')} in 30 days`:`${nice(days[i])}: ${pl(vis[i],'visit','visits')}`};tip();
  V.querySelectorAll('.bars button').forEach(b=>{const on=()=>tip(+b.dataset.i);b.onpointerenter=on;b.onfocus=on;b.onclick=on;b.onpointerleave=()=>tip();b.onblur=()=>tip()})}
 async function go(){mine();
- if(!ls(TOK)){msg('Sign in first.','Open Happy, tap Ember and sign in. Then come back to this page.','<a class="btn" href="../">Open Happy</a>');return}
+ if(!ls(TOK)){msg('Sign in first.','Open Happember, tap Ember and sign in. Then come back to this page.','<a class="btn" href="../">Open Happember</a>');return}
  try{const c=supabase.createClient(SB,KEY,{auth:{detectSessionInUrl:false}}),r=await c.rpc('count_read',{days:90});
-  if(r.error){if(r.error.code==='42501'||r.status===401||r.status===403){msg('This page is only for Manu.','You are signed in with another account.','<a class="btn" href="../">Open Happy</a>');return}throw r.error}
+  if(r.error){if(r.error.code==='42501'||r.status===401||r.status===403){msg('This page is only for Manu.','You are signed in with another account.','<a class="btn" href="../">Open Happember</a>');return}throw r.error}
   draw(r.data||[])}
  catch(e){msg('No connection right now.','The numbers are safe. Try again in a moment.','<button type="button" class="btn" id="again">Try again</button>');$('again').onclick=()=>{V.innerHTML='<h1>One moment…</h1>';go()}}}
 go();
