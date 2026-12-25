@@ -42,6 +42,7 @@ A real iPhone (touch, Face ID, bars, memory), real emails, the real Supabase, Yo
 
 ## The robot (robot/)
 checks.yml = the workflow. plan.sh = what has to run. run.sh = one group on one computer, without internet. groups.txt = the groups. pack.sh + scan.py = what goes into the public repository, and a look for private things. send.sh = try / wait / live. Limits from here: no tags, no deleting of branches, no change of GitHub settings (Manu's Chrome, he types the email code).
+- The way back was wrong from 21:00 to 23:50 on 25 Dec, nobody used it in that time: back.sh took out one commit, but an update is several since the robot came, so only its tests went. Now it takes out the whole update, name any commit of it. The gate knows a version that was live before, file by file ("a way back: exactly the version that was live as ..."), and asks for no reasons and no new languages then. "Less:" lines count in every commit of an update.
 - after.sh said "live" on 25 Dec 21:39 while Cloudflare had not built the update: it only looked at index.html, which was the same. Now it looks at the files of the last six commits that touched the app. "NOT LIVE YET" (exit code 3) = Cloudflare is late or hangs; the app has no fault and nothing must be taken back.
 - Cloudflare builds one version at a time. One build that hangs holds up all later ones: happember > Deployments, cancel it there (ask Manu first).
 - Cloudflare hides email addresses on the pages it sends out (privacy/). live.js called that a fault on 25 Dec (0ca42d7); it now reads the address back and compares it.
