@@ -107,7 +107,7 @@ body.day .track i{background:rgba(42,27,23,.18)}
 <div class="words" id="words"></div>
 <div class="own" id="own"><input id="ownIn" maxlength="24" placeholder="Name it in a word or two" autocomplete="off" enterkeyhint="done"><div class="own-b"><button type="button" id="ownBack">Pick a word</button><button type="button" id="ownGo" disabled>Done</button></div><small>It stays on this device.</small><button type="button" id="ownAsk">Do you want to talk to someone?</button><!--SFW--></div>
 <button id="skip">Skip</button><button id="again2">Play again</button>
-<div class="end" id="end"><button id="stay">Stay a while</button><button id="five2">Breathe 5 minutes</button><button id="home">Back to the feed</button><button id="again">Play again</button></div>
+<div class="end" id="end"><button id="stay">Stay a while</button><button id="five2">Breathe 5 minutes</button><button id="home">Back</button><button id="again">Play again</button></div>
 
 <script>
 (()=>{
@@ -458,10 +458,10 @@ function sleepLilies(xs){xs.forEach((dx,i)=>blooms.push({wx:ISL+dx,y:WL-.035-has
 function pickWord(w){
  (LG.had=LG.had||[]).push(w);
  $('words').innerHTML='';LG.word=w;S.sub='heavy';
- say('How heavy is it?',2800);
+ say('How heavy is it?',1e6);/*GLR*/
  after(2.1,()=>choose(['a little','a lot','so much'],pickHeavy,'row'));
 }
-function pickHeavy(h){
+function pickHeavy(h){clearLines();
  const n=h==='a little'?3:h==='a lot'?6:9;
  $('words').innerHTML='';S.relQ=0;LG.total+=n;S.sub='load';S.letP=LG.thrown/LG.total;S.Lr=S.L;S.n0=LG.thrown;
  if(LG.round>0)sleepLilies([-.34+LG.round*.05,.05+LG.round*.06,.31-LG.round*.04]);
@@ -518,7 +518,7 @@ function release(){
  blooms.filter(b=>!b.on).sort((a,b)=>Math.abs(a.wx-ISL)-Math.abs(b.wx-ISL)).forEach((b,i)=>after(.7+i*.28,()=>{b.on=true;addRipple(b.wx,b.y,.6);bell(note(5+i,5),.05,3,clamp((b.wx-ISL)*3,-.8,.8))}));
  after(1.2,()=>say(L1.r1,2600));after(2.2,()=>visit(0));rareStart('meteors');
  after(4.4,()=>say(L1.r2,3600));
- after(9,()=>{if(LG.round>=2){others();return}say('Anything else on your mind?',3600);after(2.2,()=>choose(['yes, something else','no, I feel lighter'],a=>{if(a[0]==='y'){LG.round++;S.sub='ask';say('What else?',1e6);after(1.4,()=>feelings())}else others()},'row'))});
+ after(9,()=>{if(LG.round>=2){others();return}say('Anything else on your mind?',1e6);after(2.2,()=>choose(['yes, something else','no, I feel lighter'],a=>{if(a[0]==='y'){LG.round++;S.sub='ask';say('What else?',1e6);after(1.4,()=>feelings())}else others()},'row'))});
 }
 function others(){
  S.sub='done';
