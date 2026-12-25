@@ -1,0 +1,28 @@
+/* open.js <happy folder> [phone,laptop,...] [en,hi,...]   Opens every main page and every pop-up in all eight languages, on a phone and a laptop (English also on the small phone, Android and a tablet).
+   Bad = an error in the code, a file that is missing, a page that is empty, a page that slides sideways, a pop-up that does not open, a language that is wrong, or English words where the text should be translated. Pictures of faults: /tmp/gate/ */
+const L=require('./lib'),fs=require('fs');const [ROOT,D,G]=process.argv.slice(2);fs.mkdirSync('/tmp/gate',{recursive:true});
+const PAGES=['home','news','slow','sunrise','shake','simple','feedfix','movies','read','onestep','habits','learn'];
+const POP={ember:['happyEmber.openSheet()','#embSh.emb-on'],jar:['happyJar.open()','#jarSh.jar-on'],find:['happyFind.open()','#fndIn'],help:['happyHelp.open()',''],kept:['happyKeep.open()','.kep-sh.on'],letters:['happyLetters.open()',''],book:["happyBooks.open('willows')",''],reader:["happyReader.open('willows')",'']};
+/* the width must come from outside: on a phone the browser zooms out when something is too wide, and innerWidth grows with it. The first version of this check did not see it */
+const see=W=>{const o=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const s=t.data.replace(/\s+/g,' ').trim();if(!s)continue;const e=t.parentElement;if(!e||/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(e.tagName)||!e.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;const g=document.createRange();g.selectNode(t);const b=g.getBoundingClientRect();if(b.width<1||b.bottom<0||b.top>innerHeight||b.right<0||b.left>innerWidth)continue;o.push(s)}
+ const H=document.documentElement;return{t:o.join(' · '),n:o.join('').length,over:Math.max(H.scrollWidth,document.body.scrollWidth)-W,x:scrollX,lang:H.lang,dir:H.dir||'ltr'}};
+(async()=>{const s=await L.serve(ROOT),b=await L.launch();let bad=0,n=0;const EN={};const jobs=[];
+ const dl=D?D.split(','):null,ll=G?G.split(','):L.LANGS;for(const l of ll)for(const d of dl||(l==='en'?['phone','laptop','small','android','tablet']:['phone','laptop']))jobs.push([l,d]);
+ jobs.sort((x,y)=>(x[0]==='en'?0:1)-(y[0]==='en'?0:1));
+ const one=async([l,d])=>{const c=await b.newContext({...L.DEV[d],timezoneId:'Europe/Lisbon',locale:'en-GB',reducedMotion:'reduce'}),er=new Set(),say=(k,m)=>{bad++;console.log(`BAD  ${l} ${d} ${k}: ${m}`)};
+  await c.addInitScript(([o,l])=>{if(top!==window)return;try{for(const k in o)if(localStorage.getItem(k)===null)localStorage.setItem(k,o[k]);localStorage.setItem('happy.lang',JSON.stringify(l))}catch(e){}},[L.OLD,l]);
+  await c.route(u=>u.hostname!=='127.0.0.1'&&!/^(blob|data)/.test(u.protocol),r=>r.abort());const p=await c.newPage();p.setDefaultTimeout(15000);let at='start';
+  p.on('pageerror',e=>er.add(at+': error in the code: '+String(e).slice(0,140)));p.on('response',r=>{if(r.status()>=400&&/127\.0\.0\.1/.test(r.url()))er.add(at+': missing file '+new URL(r.url()).pathname)});p.on('dialog',x=>{er.add(at+': the browser shows a warning box: '+x.message().slice(0,80));x.dismiss().catch(()=>{})});
+  try{await p.goto(`http://127.0.0.1:${s.port}/${l==='en'?'':l}`,{waitUntil:'load',timeout:60000});await p.waitForFunction(()=>window.happyFind&&window.happyEmber&&window.happyKeep&&window.happyAcc,null,{timeout:20000});await p.waitForTimeout(1500);
+   const look=async(k,min)=>{let v=await p.evaluate(see,L.DEV[d].viewport.width);if(v.n<min){await p.waitForTimeout(1500);v=await p.evaluate(see,L.DEV[d].viewport.width)}n++;
+    if(v.n<min){say(k,`almost no words on the screen (${v.n} letters)`);await p.screenshot({path:`/tmp/gate/${l}-${d}-${k}.jpg`,type:'jpeg',quality:60}).catch(()=>{})}
+    if(v.over>1){say(k,`slides sideways by ${v.over} px`);await p.screenshot({path:`/tmp/gate/${l}-${d}-${k}.jpg`,type:'jpeg',quality:60}).catch(()=>{})}
+    const w={br:'pt-BR',pt:'pt-PT'}[l]||l;if(!v.lang.toLowerCase().startsWith(w.slice(0,2)))say(k,`the page says its language is "${v.lang}"`);if((l==='ar')!==(v.dir==='rtl'))say(k,`reading direction is ${v.dir}`);
+    if(l==='en')EN[k+d]=v.t;else if(EN[k+d]&&v.n>60&&v.t===EN[k+d])say(k,'the whole screen is in English')};
+   for(const k of PAGES){at=k;await p.evaluate(h=>{location.hash=h},k);await p.waitForTimeout(650);await look(k,20);const ok=await p.evaluate(k=>{if(k==='home')return true;const e=document.getElementById(k);return !!e&&e.checkVisibility()},k);if(!ok)say(k,'the page does not come up')}
+   for(const k in POP){at=k;await p.evaluate(()=>{location.hash='read'});await p.waitForTimeout(250);const h0=await p.evaluate(()=>document.body.innerText.length);await p.evaluate(c=>{(0,eval)(c)},POP[k][0]);await p.waitForTimeout(900);if(POP[k][1]&&!await p.evaluate(q=>{const e=document.querySelector(q);return !!e&&e.checkVisibility({visibilityProperty:true})},POP[k][1]))say(k,'does not open');await look(k,20);
+    /* and it must be possible to leave it: the Back button */
+    await p.goBack({timeout:4000}).catch(()=>{});await p.waitForTimeout(450);if(POP[k][1]&&await p.evaluate(q=>{const e=document.querySelector(q);return !!e&&e.checkVisibility({visibilityProperty:true,opacityProperty:true})},POP[k][1]))say(k,'Back does not close it');if(!/127\.0\.0\.1/.test(p.url())){say(k,'Back leaves the app');break}}
+  }catch(e){say(at,'STOP '+String(e.message).split('\n')[0].slice(0,200))}
+  for(const e of er){bad++;console.log(`BAD  ${l} ${d} ${e}`)}await c.close()};
+ await L.pool(jobs,5,one);console.log(bad?bad+' BAD on the screens (pictures in /tmp/gate/)':`every page opens (${n} screens, ${jobs.length} devices and languages)`);await b.close();s.close();process.exit(bad?1:0)})();

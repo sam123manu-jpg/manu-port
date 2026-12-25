@@ -1,0 +1,59 @@
+# The robot. Runs the checks of Happember on every update before it can go live.
+# An update is sent as a branch try/... (see checks/extras/gate/README.md). The live branch only takes a commit for which "gate" has passed.
+name: checks
+on:
+  push:
+    branches: ['try/**', 'soak/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      groups: ${{ steps.p.outputs.groups }}
+      app: ${{ steps.p.outputs.app }}
+      rounds: ${{ steps.p.outputs.rounds }}
+      copies: ${{ steps.p.outputs.copies }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 80 }
+      - id: p
+        run: bash checks/extras/gate/robot/plan.sh >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    if: needs.plan.outputs.app == 'yes'
+    name: ${{ matrix.group }}${{ matrix.copy > 0 && format(' {0}', matrix.copy) || '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+        copy: ${{ fromJSON(needs.plan.outputs.copies) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 80 }
+      - run: git fetch -q --depth=80 origin main:refs/remotes/origin/main
+      - run: sudo -E bash checks/extras/gate/robot/run.sh "$GROUP" "$ROUNDS"
+        env:
+          GROUP: ${{ matrix.group }}
+          ROUNDS: ${{ needs.plan.outputs.rounds }}
+  gate:
+    needs: [plan, check]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - run: |
+          echo "plan: $PLAN, checks: $CHECK"
+          [ "$PLAN" = success ] && { [ "$CHECK" = success ] || [ "$CHECK" = skipped ]; }
+        env:
+          PLAN: ${{ needs.plan.result }}
+          CHECK: ${{ needs.check.result }}

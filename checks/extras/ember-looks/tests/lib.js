@@ -1,0 +1,15 @@
+const {chromium}=require('/opt/node-tools/node_modules/playwright-core');const http=require('http'),fs=require('fs'),path=require('path');
+const ROOT=process.env.SITE||'/home/user/w/site';
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.mp4':'video/mp4'};
+exports.serve=()=>new Promise(ok=>{const s=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';fs.readFile(path.join(ROOT,p),(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':MIME[path.extname(p)]||'application/octet-stream'});r.end(d)})});s.listen(0,()=>ok({s,port:s.address().port}))});
+const IPH='Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1';
+const m=(w,h,d=2)=>({viewport:{width:w,height:h},deviceScaleFactor:d,isMobile:true,hasTouch:true,userAgent:IPH});
+const DEV=exports.DEV={phone:m(390,740),tall:m(390,844),small:m(320,568),big:m(430,850),ipad:m(820,1180,1),land:m(844,390),lap:{viewport:{width:1440,height:900},deviceScaleFactor:+process.env.DSF||1},lap2:{viewport:{width:1280,height:640},deviceScaleFactor:1}};
+const OLD={'ld-last':'1','happy.fvs':'"done"','happy.wake':'{"old":1}','happy.pet.tip':'3','happy.pet.did':'1','happy.emh.hint':'1'};
+const HS=fs.readdirSync('/opt/pw-browsers/chromium_headless_shell-1243').map(d=>'/opt/pw-browsers/chromium_headless_shell-1243/'+d+'/chrome-headless-shell').find(f=>fs.existsSync(f));
+exports.run=async(o,fn)=>{const{s,port}=await exports.serve();const b=await chromium.launch({executablePath:HS||'/usr/bin/google-chrome',headless:true,args:['--mute-audio','--no-sandbox','--disable-gpu','--disable-3d-apis']});
+ try{const c=await b.newContext(Object.assign({},DEV[o.dev||'phone'],{timezoneId:'Europe/Madrid',locale:'en-GB',reducedMotion:o.rm?'reduce':'no-preference'}));const ls=Object.assign({},o.fresh?{}:OLD,o.ls||{});
+  await c.addInitScript(l=>{try{if(!sessionStorage.__s){sessionStorage.__s=1;for(const k in l)localStorage.setItem(k,typeof l[k]==='string'?l[k]:JSON.stringify(l[k]))}}catch(e){}},ls);if(o.time)await c.clock.setFixedTime?0:0;
+  if(o.hook)await c.route('**/happy/',async r=>{const q=await r.fetch();let b=await q.text();if(!b.includes('art:lookArt'))b=b.replace('/* PET END */',()=>o.hook+'/* PET END */').replace('window.happyEmber={',()=>'window.happyEmber={art:lookArt,');await r.fulfill({response:q,body:b})});
+  await c.route(u=>u.hostname!=='localhost'&&!/^blob|^data/.test(u.protocol),r=>r.abort());
+  const p=await c.newPage();p.errs=[];p.on('pageerror',e=>(p.errs.push(String(e.stack||e).slice(0,400)),console.log('ERR',String(e.stack||e).slice(0,300))));p.w=t=>p.waitForTimeout(t);await p.goto(`http://localhost:${port}/happy/`,{waitUntil:'load'});await p.w(1500);await fn(p,c);if(p.errs.length)console.log('ERRORS',p.errs);return p.errs}finally{await b.close();s.close()}};

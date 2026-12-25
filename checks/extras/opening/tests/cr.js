@@ -1,0 +1,9 @@
+// Chrome driver with an iPhone profile
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');const {LS}=require('./st');
+const IPH='Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1';
+exports.open=async(o={})=>{const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1243/chrome-linux64/chrome',args:['--mute-audio','--no-sandbox','--headless=new','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
+ const c=await b.newContext(o.lap?{viewport:{width:1440,height:800},deviceScaleFactor:1,timezoneId:'Europe/Madrid',locale:'en-GB'}:{viewport:{width:402,height:o.h||760},deviceScaleFactor:o.dpr||1,isMobile:true,hasTouch:true,userAgent:IPH,timezoneId:'Europe/Madrid',locale:'en-GB'});
+ await c.addInitScript(fs.readFileSync(__dirname+'/ini.js','utf8').replace('__LS__',JSON.stringify(Object.assign({},LS,o.ls))));
+ const px=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==','base64');
+ await c.route(u=>u.hostname!=='127.0.0.1'&&!/^(blob|data)/.test(u.protocol),r=>{const t=r.request().resourceType();if(/ytimg/.test(r.request().url()))return r.fulfill({status:200,contentType:'image/png',body:px});if(t==='document')return r.fulfill({status:200,contentType:'text/html',body:'<body style="background:#222">'});return r.abort()});
+ const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(String(e).slice(0,160)));const s=await c.newCDPSession(p);p.cdp=s;p.b=b;await s.send('Performance.enable');p.M=async()=>Object.fromEntries((await s.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));return p};
