@@ -30,6 +30,7 @@ groups:[
   ['jar','Happy moments you write down.',['Photos too','One comes back a week later'],'Brings one back on a heavy day.'],
   ['cir','Notes between friends, by the fire.',['Words, photo, voice or video','Open on a day you choose, or on a heavy day','Birds and stamps as an answer'],''],
   ['two','Play with a friend|One big puzzle for 2 to 6 people. Everyone lays a part, each in their own time.',['A secret picture to guess','Choose friends by name, group or link','Alone? Ember plays with you','A card on Home when somebody played'],'Plays along when no friend is there. Tells you who was here.'],
+  ['draw','Draw with a friend|Draw together: 2 to 6 people, each a part of one paper. Guess my drawing: one draws, up to five friends guess.',['Twelve papers, 140 secret words','Each in their own time','Your newest one hangs in the cabin','Alone? Guess drawings with Ember'],'Shows your secret word in her light. Draws a part when a friend is away for a week.'],
   ['fut','Write to yourself now, open it later.',[],''],
   ['help','Real people who listen, free.',['Emergency numbers of 13 countries'],'']]],
  ['Everywhere',[
@@ -43,8 +44,7 @@ groups:[
   ['~link','Shared links|A story, a book or an invitation opens straight away.',[],'']]]],
 soon:[
  ['Ember’s newspaper','Tells people what is new.','Built. Comes next'],
- ['Flowers for a friend','Give a bunch, it grows in their garden.','Being built'],
- ['Draw together','Half a drawing each, or guess what a friend drew.','Being built']],
+ ['Flowers for a friend','Give a bunch, it grows in their garden.','Being built']],
 /* topic, what teaches it, picture */
 likes:[['The sea','sea'],['Animals','animals'],['Nature','nature'],['Music','music'],['Kind people','people'],['Clever ideas','ideas'],['A good laugh','laughs']],
 learns:[
