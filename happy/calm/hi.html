@@ -88,6 +88,8 @@ body.day .track i{background:rgba(42,27,23,.18)}
 @media(max-width:520px){#lamps{top:calc(max(10px,env(safe-area-inset-top)) + 58px)}}
 .end button[hidden]{display:none}
 </style>
+<script>/*XMS: Ember's Christmas hat, her look until the end of 1 January 2027. extras/santa*/window.happyXmas=()=>{const n=Date.now();if(n<+new Date(2026,11,24)||n>=+new Date(2027,0,2))return false;try{return!localStorage.getItem('happy.ember.xmas')}catch(e){return true}};
+window.happyHat=(g,r,t,a,lean,still)=>{const f=happyHat,i=f.i||(f.i=Object.assign(new Image(),{src:'../img/ember/santa.webp'}));if(!i.complete||!i.naturalWidth||a<.02)return;const s=r*2.15*(.55+.45*a);g.save();g.globalAlpha*=Math.min(1,a*1.6);g.translate(0,-r*.58);g.rotate(-.13+(still?0:.022*Math.sin(t*1.9)+.012*Math.sin(t*4.7+1))+lean*.10);g.drawImage(i,-s/2,-s*.767,s,s);g.restore()}</script>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -1704,15 +1706,16 @@ function faceLife(dt){const e=E3;e.t+=dt;if(e.bt<0&&e.t>e.nb){e.bt=0;e.nb=e.t+1.
  const hop=sol.mode==='hop';let x='open';if(S.beat===1&&sol.mode==='in')x='sleep';else if(hop)x=sol.h>.55?'happy':'sleep';else if(S.beat===2&&load>2)x='sleepy';else if(S.beat===2&&(S.sub==='free'||S.sub==='done'))x='happy';else if(S.beat>=4)x=Math.sin(e.t*.7)>.1?'happy':'open';else if(S.beat===3&&P.down)x=Math.sin(e.t*.9)>.55?'happy':'open';else if(S.beat===0&&S.started&&S.heavy>.8)x=Math.sin(e.t*.8)>.6?'sleepy':'open';
  if(sol.sq<-.25)x='happy';e.expr=x;const k=1-Math.exp(-dt*14);e.lookX+=(e.tlx-e.lookX)*k;e.lookY+=(e.tly-e.lookY)*k;e.flare=Math.max(e.flare*Math.exp(-dt*2.2),sol.sq<-.1?-sol.sq*1.4:0);
  const v=trail3.length>2?project(emW)[0]-project(trail3[2].p)[0]:0;e.lean=lerp(e.lean,clamp(-v/(.05*V),-1.2,1.2),1-Math.exp(-dt*5))}
-let flT=0,mkOf=null;function drawFlame(dt){const g=eg,E=E3,t=E.t,r=ER,cx=r*3.5,cy=r*8.6*.7,load=Math.min(9,LG.stones.length+(LG.drag?1:0)),hv=S.heavy;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,EC.width,EC.height);
- const hTip=r*(lerp(2.25,1.45,clamp(hv,0,1))*(S.beat===2?1-load*.055:1)+.2*Math.sin(t*2.3)+.12*Math.sin(t*5.9))+E.flare*r*1.1;
+let flT=0,mkOf=null;function drawFlame(dt){const g=eg,E=E3,t=E.t,r=ER,cx=r*3.5,cy=r*8.6*.7,/*XMS*/hat=window.happyXmas&&happyXmas(),load=Math.min(9,LG.stones.length+(LG.drag?1:0)),hv=S.heavy;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,EC.width,EC.height);
+ const hTip=/*XMS*/hat?r*(1.45+.08*Math.sin(t*2.3)+.05*Math.sin(t*5.9)+E.flare*.4):r*(lerp(2.25,1.45,clamp(hv,0,1))*(S.beat===2?1-load*.055:1)+.2*Math.sin(t*2.3)+.12*Math.sin(t*5.9))+E.flare*r*1.1;
  const prof=(R,H,y,s)=>{if(y>=0)return Math.sqrt(Math.max(0,R*R-y*y));const u=Math.min(1,-y/H),b=R*Math.pow(1-u,1.3),w=RM?0:.13*u*Math.sin(t*(s>0?7.1:6.3)+y*.10+(s>0?0:2.1))+.06*u*Math.sin(t*13.7+y*.22);return Math.max(0,b*(1+w))};
  const sway=(R,H,y)=>{if(y>=0)return 0;const u=Math.min(1,-y/H);return(RM?0:1)*u*u*(R*.32*Math.sin(t*1.9)+R*.12*Math.sin(t*4.7+1))+E.lean*u*R*.9};
  const path=(x,y0,R,H)=>{g.beginPath();const N=26;for(let i=0;i<=N;i++){const y=R-(R+H)*i/N;const q=x+sway(R,H,y)+prof(R,H,y,1);i?g.lineTo(q,y0+y):g.moveTo(q,y0+y)}for(let i=N;i>=0;i--){const y=R-(R+H)*i/N;g.lineTo(x+sway(R,H,y)-prof(R,H,y,-1),y0+y)}g.closePath()};
- if(!RM&&t>nTong){nTong=t+.22+Math.random()*.35;tong.push({x:(Math.random()-.5)*r*.5,l:0,m:.38+Math.random()*.22,s:.34+Math.random()*.16})}
+ if(/*XMS*/!hat&&!RM&&t>nTong){nTong=t+.22+Math.random()*.35;tong.push({x:(Math.random()-.5)*r*.5,l:0,m:.38+Math.random()*.22,s:.34+Math.random()*.16})}
  g.shadowBlur=r*.5;g.shadowColor='rgba(255,110,40,.85)';path(cx,cy,r,hTip);let gr=g.createLinearGradient(0,cy+r,0,cy-hTip);gr.addColorStop(0,hv>.6?'#DE4A20':'#EF5527');gr.addColorStop(.42,'#FF7B31');gr.addColorStop(.8,'rgba(255,150,70,.78)');gr.addColorStop(1,'rgba(255,175,90,.25)');g.fillStyle=gr;g.fill();
  for(let i=tong.length-1;i>=0;i--){const k=tong[i];k.l+=dt;const p=k.l/k.m;if(p>=1){tong.splice(i,1);continue}const R=r*k.s*(1-p*.6),y0=-hTip*.55-p*hTip*.5;g.globalAlpha=(1-p)*(p<.15?p/.15:1)*.85;path(cx+sway(r,hTip,y0)+k.x*(1-p),cy+y0,R,R*2.4);g.fillStyle='rgba(255,128,52,1)';g.fill()}
  g.globalAlpha=1;g.shadowBlur=r*.4;g.shadowColor='rgba(255,196,100,.9)';path(cx,cy+r*.14,r*.72,hTip*.6);gr=g.createRadialGradient(cx,cy+r*.28,0,cx,cy+r*.05,r*1.15);gr.addColorStop(0,'#FFFBEC');gr.addColorStop(.38,'#FFE6A6');gr.addColorStop(.72,'#FFB650');gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fill();g.shadowBlur=0;
+ /*XMS*/if(hat){g.save();g.translate(cx,cy);happyHat(g,r,t,1,E.lean,RM);g.restore()}
  /* cute face */
  const ey=cy+r*.1,lx=E.lookX*r*.13,ly=E.lookY*r*.09,w=r*.44,h=r*.53*E.blink,gap=r*.37,ink='rgba(62,26,8,.94)';g.save();g.translate(cx,ey);g.rotate((RM?0:Math.sin(t*.9)*.07)+E.lookX*.05);g.translate(-cx,-ey);
  for(const s of[-1,1]){const bx=cx+s*r*.62+lx*.4,by=ey+r*.3;gr=g.createRadialGradient(bx,by,0,bx,by,r*.22);gr.addColorStop(0,'rgba(255,112,96,.45)');gr.addColorStop(1,'rgba(255,112,96,0)');g.fillStyle=gr;g.fillRect(bx-r*.22,by-r*.22,r*.44,r*.44)}

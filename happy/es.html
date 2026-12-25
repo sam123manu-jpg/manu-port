@@ -835,6 +835,8 @@ input{flex:1 1 160px;font:inherit;font-size:16px;padding:14px 20px;border-radius
  </div>
 </section>
 
+<script>/*XMS: Ember's Christmas hat, her look until the end of 1 January 2027. extras/santa*/window.happyXmas=()=>{const n=Date.now();if(n<+new Date(2026,11,24)||n>=+new Date(2027,0,2))return false;try{return!localStorage.getItem('happy.ember.xmas')}catch(e){return true}};
+window.happyHat=(g,r,t,a,lean,still)=>{const f=happyHat,i=f.i||(f.i=Object.assign(new Image(),{src:'img/ember/santa.webp'}));if(!i.complete||!i.naturalWidth||a<.02)return;const s=r*2.15*(.55+.45*a);g.save();g.globalAlpha*=Math.min(1,a*1.6);g.translate(0,-r*.58);g.rotate(-.13+(still?0:.022*Math.sin(t*1.9)+.012*Math.sin(t*4.7+1))+lean*.10);g.drawImage(i,-s/2,-s*.767,s,s);g.restore()}</script>
 <!-- FVS START: first visit, "Bring the light back" (22 Dec 2026). A short game a new visitor sees once. Skip is always there. Shows only when this browser has never opened Happy, on the plain address (no #place, no share link). See it again: #welcome, or "Show me around" in Ember's sheet. Ember is the same drawing as in the EMB block. Source: happy-web/extras/first-visit/, re-apply with splice.py -->
 <style id="fvsCss">
 html.fvs-on,html.fvs-on body{overflow:hidden;background:#4A4E95}
@@ -1001,12 +1003,12 @@ const SPK=spr(32,[[0,'rgba(255,240,200,1)'],[.3,'rgba(255,214,130,.7)'],[1,'rgba
 const prof=(r,h,y,t,s)=>{if(y>=0)return Math.sqrt(Math.max(0,r*r-y*y));const q=24/Math.max(24,r),u=Math.min(1,-y/h),b=r*Math.pow(1-u,1.3),w=RM?0:.13*u*Math.sin(t*(s>0?7.1:6.3)+y*q*.22+(s>0?0:2.1))+.06*u*Math.sin(t*13.7+y*q*.5);return Math.max(0,b*(1+w))};
 const sway=(r,h,y,t)=>{if(y>=0)return 0;const u=Math.min(1,-y/h);return(RM?0:1)*u*u*(r*.32*Math.sin(t*1.9)+r*.12*Math.sin(t*4.7+1))+E.lean*u*r*.9};
 function flame(cy,r,h,t){g.beginPath();const N=60;for(let i=0;i<=N;i++){const y=r-(r+h)*i/N,x=sway(r,h,y,t)+prof(r,h,y,t,1);i?g.lineTo(x,cy+y):g.moveTo(x,cy+y)}for(let i=N;i>=0;i--){const y=r-(r+h)*i/N;g.lineTo(sway(r,h,y,t)-prof(r,h,y,t,-1),cy+y)}g.closePath()}
-function ember(){const r=R0*E.s,t=E.t,sl=E.expr==='sleep',h=r*((sl?1.2:2.15)+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9)+E.flare);
+function ember(){const r=R0*E.s,t=E.t,sl=E.expr==='sleep',/*XMS*/hat=window.happyXmas&&happyXmas(),h=r*((hat?1.45:sl?1.2:2.15)+(hat?.4:1)*(.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9)+E.flare));
  g.save();g.translate(E.x,E.y+R0*.92-r*.92-E.hop);
  g.globalAlpha=E.glow;g.drawImage(HALO,-r*4.6,-r*5,r*9.2,r*9.2);g.globalAlpha=Math.min(1,E.glow*1.5);g.drawImage(HALO,-r*2.15,r*1.5-(r*3+h*1.05),r*4.3,r*3+h*1.05);g.globalAlpha=1;
  flame(0,r,h,t);let q=g.createLinearGradient(0,r,0,-h);q.addColorStop(0,'#EF5527');q.addColorStop(.42,'#FF7B31');q.addColorStop(.8,'rgba(255,150,70,.78)');q.addColorStop(1,'rgba(255,175,90,.28)');g.fillStyle=q;g.fill();
  q=g.createRadialGradient(0,r*.28,0,0,r*.05,r*1.3);q.addColorStop(0,'#FFFBEC');q.addColorStop(.34,'#FFE6A6');q.addColorStop(.66,'#FFB650');q.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=q;g.globalAlpha=.4;flame(r*.1,r*.83,h*.72,t+.35);g.fill();g.globalAlpha=1;flame(r*.14,r*.72,h*.6,t+.7);g.fill();
- eyes(r,t);g.restore()}
+ /*XMS*/if(hat)happyHat(g,r,t,1,E.lean,RM);eyes(r,t);g.restore()}
 function eyes(r,t){const ey=r*.1,lx=E.lookX*r*.13,ly=E.lookY*r*.09,w=r*.4,h=r*.48*E.blink,gap=r*.36,ink='rgba(62,26,8,.9)',x0=E.expr;
  g.save();g.translate(0,ey);g.rotate((RM?0:Math.sin(t*.9)*.07)+E.lookX*.05);g.translate(0,-ey);
  for(const s of[-1,1]){const bx=s*r*.6+lx*.4,by=ey+r*.28,q=g.createRadialGradient(bx,by,0,bx,by,r*.2);q.addColorStop(0,'rgba(255,112,96,.38)');q.addColorStop(1,'rgba(255,112,96,0)');g.fillStyle=q;g.fillRect(bx-r*.2,by-r*.2,r*.4,r*.4)}
@@ -11146,9 +11148,9 @@ html.emb-jam #embCv{z-index:4}
 .gr-sm{display:flex;justify-content:center;flex-wrap:wrap;gap:0 12px;margin-top:4px}.emb-sh.emh .gr-sm button{margin:0;min-height:44px;border:0;background:none;color:#A08B78;font:500 13.5px var(--ft),system-ui,sans-serif;text-decoration:underline;text-decoration-color:rgba(160,139,120,.5);text-underline-offset:4px;cursor:pointer;padding:0}
 @media(max-width:430px){.emb-sh.emh .gr-sm{gap:0 10px;margin-inline:-8px}.emb-sh.emh .gr-sm button{font-size:12.5px;letter-spacing:-.01em}}
 @media(prefers-reduced-motion:reduce){.emb-db,.emb-db i,.emb-dots i{animation:none}.emb-bp{transition:none}}
-/*LOK*/.lok-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+/*LOK*/.lok-g{display:grid;grid-template-columns:repeat(/*XMS: nine looks*/3,1fr);gap:8px;margin:14px 0 0}
 .emb-sh .lok-t{appearance:none;position:relative;border:0;margin:0;padding:0 0 10px;min-height:0;border-radius:20px;background:#2A1D14;color:#E9D9C6;font:600 14px/1 var(--ft),system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;overflow:hidden;transition:background .25s,color .25s,scale .16s}
-.emb-sh .lok-t:active{scale:.96}.lok-t canvas{display:block;width:100%;aspect-ratio:1/1.12;pointer-events:none}
+.emb-sh .lok-t:active{scale:.96}.lok-t canvas{display:block;width:100%;aspect-ratio:1/.88;object-fit:contain;pointer-events:none}
 .emb-sh .lok-t[aria-checked=true]{background:#6E3818;color:#FFF6E6;box-shadow:inset 0 0 0 3px #FFD9A0}
 .emb-sh .lok-t:focus-visible{outline:2px solid #FFD9A0;outline-offset:3px}
 .lok-a{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 0;padding:12px 4px;border:0;background:none;color:#F6EADB;text-align:left;font:600 16.5px/1.2 var(--ft),system-ui,sans-serif;cursor:pointer}
@@ -11560,7 +11562,7 @@ const morning=()=>{const h=new Date().getHours();return h>=5&&h<11};
 function isBday(){const b=LS.get(BK,null);if(!b)return false;const n=new Date(),y=n.getFullYear(),leap=new Date(y,1,29).getMonth()===1;let[m,d]=b;if(m===2&&d===29&&!leap)d=28;return n.getMonth()+1===m&&n.getDate()===d}
 let bday=isBday(),bl=0,stretchAt=-1,strT=0,ballAt=0,munch=null,nextMunch=0,nextSpin=0;
 const ballOn=()=>(taste.animals||0)>=3&&!resting&&!(night()&&!peek);
-function daily(now){if(now-(daily.at||-1e9)<20000)return;daily.at=now;bday=isBday()}
+function daily(now){if(now-(daily.at||-1e9)<20000)return;daily.at=now;bday=isBday();/*XMS*/xmasEnd()}
 /* what her body does when nothing else is going on */
 function living(now,dt,P){daily(now);growParts(now,dt);const seat=lastK,free=!meal&&!dance&&!party&&!pet&&!breathing&&E.mode==='seat';
  if(seat!==where){where=seat;ballAt=0;munch=null;nextMunch=now+1800;nextSpin=now+1500;D.classList.toggle('emb-jam',seat==='shake')}
@@ -11640,7 +11642,7 @@ function langView(){S.classList.add('acc-big');happyLang.view(S);bindCommon();S.
 function bdayView(){const b=LS.get(BK,null)||[0,0],M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
  S.innerHTML=`<h2>¿Cuándo es<br>tu cumpleaños?</h2><p class="gr-sub">Solo para poder ponerme mi gorro.${window.happyAcc&&happyAcc.on?'':' Se queda en este dispositivo.'}</p><div class="emb-bd"><select aria-label="Día" id="embBd"><option value="">Día</option>${Array.from({length:31},(_,i)=>`<option${b[1]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Mes" id="embBm"><option value="">Mes</option>${M.map((m,i)=>`<option value="${i+1}"${b[0]===i+1?' selected':''}>${m}</option>`).join('')}</select></div><button type="button" class="emb-bs" id="embBo">Recuérdalo</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">${b[0]?'Volver':'Ahora no'}</button>`;bindCommon();
  $('embBo').onclick=()=>{const d=+$('embBd').value,m=+$('embBm').value;if(!d||!m){$(d?'embBm':'embBd').focus();return}const mx=new Date(2024,m,0).getDate();LS.set(BK,[m,Math.min(d,mx)]);bday=isBday();E.hop=9;express('happy',2);burst(10);closeSheet();toast(bday?'¡Feliz cumpleaños!':'Tendré listo mi gorro.')}}
-function forget(){/*CAB*/cabLoad();if(cabS.mem){delete cabS.mem;cabSave()}/*LOK*/look=null;LS.set(LK,null);taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('Un nuevo comienzo. Muéstrame lo que te gusta.')}
+function forget(){/*CAB*/cabLoad();if(cabS.mem){delete cabS.mem;cabSave()}/*LOK*/look=null;LS.set(LK,null);/*XMS*/try{localStorage.removeItem('happy.ember.xmas')}catch(e){}if(xmas())look='santa';taste={};LS.set(TK,taste);LS.set(BR,[]);try{localStorage.removeItem(BK)}catch(e){}bday=false;shape();ballAt=0;closeSheet();toast('Un nuevo comienzo. Muéstrame lo que te gusta.')}
 function freshView(){S.innerHTML=`<h2>¿Empezamos de nuevo?</h2><p class="gr-sub">Volveré a aprender lo que te gusta${(cabLoad(),Object.keys(cabS.mem||{}).some(k=>k!=='no'&&k!=='ok'))?LS.get(BK,null)?', tus respuestas en la cabaña y tu cumpleaños':' y tus respuestas en la cabaña':LS.get(BK,null)?' y tu cumpleaños':''}. Todo lo que guardaste se queda aquí.</p><button type="button" class="emb-bs" id="embFr">Empezar de nuevo</button><button type="button" class="emb-lnk" data-back="1" style="margin:14px auto 0">Ahora no</button>`;bindCommon();$('embFr').onclick=forget}
 
 /* ---------- YOURS (22 Dec): what you like shapes her. Parts are made of her own fire, or are real things in the same look as her glasses.
@@ -11765,16 +11767,19 @@ PART.nature={at:'tip',tip:.74,back(r,h,t,a){if(r<13)return;const w=r*3.4;g.globa
 PART.ideas={at:'near',tip:1,back(r,h,t,a){g.globalCompositeOperation='lighter';orbit(r,t,a,-1)},front(r,h,t,a){g.globalCompositeOperation='lighter';orbit(r,t,a,1)}};
 /* ---------- HER LOOK, YOUR CHOICE (23 Dec): she says why she changed, one tap changes her back, and every look is open to everyone.
    happy.ember.look: null = she changes with what you like, '' = just her, or the look you picked. Changing it never forgets what she learned. ---------- */
-const LK='happy.ember.look',LOOKS=[['','Solo yo'],['sea','Ola'],['animals','Zorro'],['nature','Hojas'],['laughs','Rizo'],['music','Música'],['people','Con alguien'],['ideas','Luces']];
+const LK='happy.ember.look',LOOKS=[['','Solo yo'],/*XMS*/['santa','Navidad'],['sea','Ola'],['animals','Zorro'],['nature','Hojas'],['laughs','Rizo'],['music','Música'],['people','Con alguien'],['ideas','Luces']];
 const WHY={sea:['Te gusta el mar.','Así que atrapé una ola.'],animals:['Te gustan los animales.','Así que me salieron orejas y cola.'],nature:['Te gusta la naturaleza.','Así que me están saliendo hojas.'],music:['Te gusta la música.','Así que me puse los audífonos.'],people:['Te gusta la gente amable.','Así que traje compañía.'],ideas:['Te gustan las buenas ideas.','Así que encontré unas lucecitas.'],laughs:['Te gusta reírte con ganas.','Así que me salió un rizo.']};
 let look=LS.get(LK,null),lookWas='';if(look&&!PART[look])look=null;
+/*XMS: for one week the hat is her look. What somebody picked before stays in happy.ember.look and comes back by itself */
+const myLook=()=>{const k=LS.get(LK,null);return k===''||PART[k]?k:null},xmas=()=>!!(window.happyXmas&&happyXmas());PART.santa={at:'tip',tip:.7,front(r,h,t,a){if(!bday)happyHat(g,r,t,a,E.lean,RM)}};look=xmas()?'santa':myLook();
+function xmasEnd(){if(look==='santa'&&myLook()!=='santa'&&!xmas()){look=myLook();YP.length=0;shape(true)}}
 const lead=()=>{const p=YP.find(p=>p.to);return p?p.k:''};
-function setLook(k){look=k;LS.set(LK,k);shape();for(const p of YP)p.at=0;E.hop=Math.max(E.hop,E.r*.4);sqv=-4;E.flare=.35;express('joy',1.5);burst(7)}
+function setLook(k){/*XMS*/if(xmas())LS.set('happy.ember.xmas',1);look=k;LS.set(LK,k);shape();for(const p of YP)p.at=0;E.hop=Math.max(E.hop,E.r*.4);sqv=-4;E.flare=.35;express('joy',1.5);burst(7)}
 /* a new look from your likes: she says why and you decide. She waits for a quiet moment, and only speaks while it is still true */
 function newLook(k){let n=0;const go=()=>{if(look!==null||!YP.some(p=>p.k===k&&p.to))return;
  if(resting||party||breathing||sheetOn||BG||hidden||pet||peek||meal||dance||document.hidden||window.happyOver&&happyOver()||/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test((document.activeElement||{}).tagName)){if(n++<40)setTimeout(go,1000);return}
  const w=WHY[k];bringBack({html:`<div><p>${w[0]} ${w[1]}</p><div class="lok-b"><button type="button" class="emb-bs">Me encanta</button><button type="button" class="lok-u">Volver como antes</button></div></div>`,go(){express('joy',1.6)}});if(!BG)return;BG.classList.add('lok');const u=BG.querySelector('.lok-u');u.onclick=()=>{u.disabled=true;setLook(lookWas);setTimeout(()=>{bringEnd();toast('Volví a ser como antes. Tócame para elegir otro look.')},900)}};setTimeout(go,1500)}
-function lookView(){S.classList.add('acc-big');const why=()=>look===null?(lead()?WHY[lead()].join(' '):'Guarda algunas cosas que te gusten y cambiaré contigo.'):look===''?'Solo yo. Así también me gusta.':'Este lo elegiste para mí.';
+function lookView(){S.classList.add('acc-big');const why=()=>look===null?(lead()?WHY[lead()].join(' '):'Guarda algunas cosas que te gusten y cambiaré contigo.'):look===''?'Solo yo. Así también me gusta.':/*XMS*/look==='santa'&&xmas()?'Es Navidad, así que llevo mi gorro.':'Este lo elegiste para mí.';
  S.innerHTML=`<h2>El look de Ember</h2><p class="gr-sub" id="lokW" role="status">${why()}</p><div class="lok-g" role="radiogroup" aria-label="El look de Ember">${LOOKS.map(([k,n])=>`<button type="button" class="lok-t" role="radio" data-k="${k}"><canvas width="168" height="188" aria-hidden="true"></canvas>${n}</button>`).join('')}</div>
  <button type="button" class="lok-a" role="switch" id="lokA"><span>Que cambie con lo que me gusta<small>Cambia de look con las cosas que guardas</small></span><i></i></button><button type="button" class="emb-lnk" data-back="1" style="margin:8px auto 0">Volver</button>`;bindCommon();S.scrollTop=0;
  const T=[...S.querySelectorAll('.lok-t')],A=$('lokA'),show=()=>{const n=look===null?lead():look;T.forEach(b=>b.setAttribute('aria-checked',b.dataset.k===n));A.setAttribute('aria-checked',look===null);$('lokW').textContent=why()};
@@ -11821,7 +11826,7 @@ function drawEmber(dt,P=REST){
  const t=E.t,r=E.r*E.s,cx=E.x,cy=E.y-E.hop-(RM?0:Math.sin(t*2.1)*r*.05);if(r<1||E.a<.01)return null;
  const coal=resting&&!sheetOn&&!breathing&&!pet,nt=night(),hTip=r*((coal?1.2:(2.15-.5*bl)*tipLeft())+.22*Math.sin(t*2.3)+.13*Math.sin(t*5.9))+E.flare*r*1.1*tipLeft()**2;
  const bx=cx+P.x*r,by=cy-P.j*r;
- if(!coal&&YP.some(p=>/sea|laughs|animals/.test(p.k)))tongues.length=0;else if(!RM&&!coal&&t>nextTongue){nextTongue=t+.22+Math.random()*.35;tongues.push({x:(Math.random()-.5)*r*.5,life:0,max:.38+Math.random()*.22,sz:.34+Math.random()*.16,r})}
+ if(!coal&&YP.some(p=>/sea|laughs|animals|santa/.test(p.k)))tongues.length=0;else if(!RM&&!coal&&t>nextTongue){nextTongue=t+.22+Math.random()*.35;tongues.push({x:(Math.random()-.5)*r*.5,life:0,max:.38+Math.random()*.22,sz:.34+Math.random()*.16,r})}
  g.save();
  if(!(party&&party.go&&!party.end)&&!(pet&&!pet.end)){g.globalAlpha=E.a*(nt?.85:.62);g.drawImage(HALO,bx-r*2.15,by+r*1.5-(r*3+hTip*1.05),r*4.3,r*3+hTip*1.05);g.globalAlpha=E.a*(nt?.3:.2);g.drawImage(HALO,bx-r*3.5,by-r*4,r*7,r*7)}
  g.globalAlpha=E.a;
@@ -11830,7 +11835,7 @@ function drawEmber(dt,P=REST){
   g.beginPath();g.moveTo(-W,0);g.bezierCurveTo(-W*1.05,-L*.45,-W*.62+k,-L*.72,k*1.6,-L);g.bezierCurveTo(W*.72+k,-L*.72,W*1.05,-L*.45,W,0);g.closePath();
   const q=g.createLinearGradient(0,0,0,-L);q.addColorStop(0,'#FF7430');q.addColorStop(.55,'#FF8E3C');q.addColorStop(1,'rgba(255,196,110,.7)');g.fillStyle=q;g.fill();g.restore()}
  if(!coal)parts('back',r,hTip,t);
- if(coal)flamePath(0,0,r,hTip,t);else{g.beginPath();shapePath(0,r,hTip,t)}const solid=!coal&&YP.some(p=>p.a>.02&&/sea|laughs|animals|nature/.test(p.k));let q=g.createLinearGradient(0,r,0,-hTip*(solid?1.15:1));
+ if(coal)flamePath(0,0,r,hTip,t);else{g.beginPath();shapePath(0,r,hTip,t)}const solid=!coal&&YP.some(p=>p.a>.02&&/sea|laughs|animals|nature|santa/.test(p.k));let q=g.createLinearGradient(0,r,0,-hTip*(solid?1.15:1));
  q.addColorStop(0,nt?'#DE4A20':'#EF5527');q.addColorStop(.42,nt?'#F66C2C':'#FF7B31');if(solid){q.addColorStop(.8,'#FF9844');q.addColorStop(1,'#FFB45C')}else{q.addColorStop(.8,'rgba(255,150,70,.78)');q.addColorStop(1,'rgba(255,175,90,.28)')}g.fillStyle=q;g.fill();
  for(let i=tongues.length-1;i>=0;i--){const k=tongues[i];k.life+=dt;const p=k.life/k.max;if(p>=1){tongues.splice(i,1);continue}
   const tr=r*k.sz*(1-p*.6),y0=-hTip*.55-p*hTip*.55;g.globalAlpha=E.a*(1-p)*(p<.15?p/.15:1)*(tipLeft()<.8?.3:.85);flamePath(swayAt(r,hTip,y0,t)+k.x*(r/k.r)*(1-p),y0,tr,tr*2.4,t*1.3+i);g.fillStyle='#FF8034';g.fill()}
@@ -13226,8 +13231,8 @@ function lookArt(c,ks,o={}){const w=c.width,h=c.height,G=g,K={...E},Y=YP.slice()
 raf=requestAnimationFrame(frame);
 let said=false;try{said=sessionStorage.getItem('happy.ember.hi')}catch(e){}
 if(!said){try{sessionStorage.setItem('happy.ember.hi','1')}catch(e){}setTimeout(rise,500)}else{const tg=seatTarget();E.x=tg.x;E.y=tg.y;E.r=tg.r;E.s=1;E.a=1}
-/*ACC*/const accState=()=>({fed,en,taste:{...taste},bday:LS.get(BK,null),ate:LS.get(ATE,[]),play:PD,days:plyDays(),/*LOK*/look,/*CAB*/cab:(cabLoad(),{book:cabS.book||[],mem:cabS.mem||{},flow:cabS.flow||{},jig:cabS.jig||{},gard:cabS.gard||{}})});
-function accSet(o){fed=o.fed;LS.set(FED,fed);en=Math.max(0,Math.min(FULL-1,o.en));LS.set(EN,en);LS.set(ATE,o.ate||[]);if(o.play||!o.fed)LS.set(PK,o.play||{});if(o.days||!o.fed)LS.set(DK,o.days||[]);/*CAB*/if(o.cab){cabLoad();cabS.book=o.cab.book||[];cabS.mem=o.cab.mem||{};if(o.cab.flow)cabS.flow={...cabS.flow,...o.cab.flow};if(o.cab.jig)cabS.jig=o.cab.jig;if(o.cab.gard)cabS.gard=o.cab.gard;cabSave();if(pet&&!pet.end&&typeof cabHere==='function')cabHere(pet)}else if(!o.fed){cabS={};cabSave()}plyLoad();taste={...o.taste};LS.set(TK,taste);/*LOK*/look=o.look===''||PART[o.look]?o.look:null;LS.set(LK,look);if(o.bday)LS.set(BK,o.bday);else try{localStorage.removeItem(BK)}catch(e){}bday=isBday();shape(true)}
+/*ACC*/const accState=()=>({fed,en,taste:{...taste},bday:LS.get(BK,null),ate:LS.get(ATE,[]),play:PD,days:plyDays(),/*LOK*/look:/*XMS*/myLook(),/*CAB*/cab:(cabLoad(),{book:cabS.book||[],mem:cabS.mem||{},flow:cabS.flow||{},jig:cabS.jig||{},gard:cabS.gard||{}})});
+function accSet(o){fed=o.fed;LS.set(FED,fed);en=Math.max(0,Math.min(FULL-1,o.en));LS.set(EN,en);LS.set(ATE,o.ate||[]);if(o.play||!o.fed)LS.set(PK,o.play||{});if(o.days||!o.fed)LS.set(DK,o.days||[]);/*CAB*/if(o.cab){cabLoad();cabS.book=o.cab.book||[];cabS.mem=o.cab.mem||{};if(o.cab.flow)cabS.flow={...cabS.flow,...o.cab.flow};if(o.cab.jig)cabS.jig=o.cab.jig;if(o.cab.gard)cabS.gard=o.cab.gard;cabSave();if(pet&&!pet.end&&typeof cabHere==='function')cabHere(pet)}else if(!o.fed){cabS={};cabSave()}plyLoad();taste={...o.taste};LS.set(TK,taste);/*LOK*/look=o.look===''||PART[o.look]?o.look:null;LS.set(LK,look);/*XMS*/if(xmas())look='santa';if(o.bday)LS.set(BK,o.bday);else try{localStorage.removeItem(BK)}catch(e){}bday=isBday();shape(true)}
 function cheer(){E.hop=11;E.flare=.8;express('joy',2.2);if(!RM){sqv=-4;burst(16);setTimeout(()=>{E.hop=9},620);setTimeout(()=>{E.hop=7},1180)}}
 window.happyEmber={/* a still or live picture of her in any look */art:lookArt,lookView,/*LAN*/langView,/*FND*/heavyDay,/*FLY*/get seat(){return seatTarget()},state:accState,setState:accSet,cheer,strip:bringBack,openPet,closePet,get pet(){return pet},get parts(){return YP.map(p=>[p.k,+p.a.toFixed(2)])},learn,bringBack,bringEnd,get taste(){return taste},E,openSheet,closeSheet,/*CAB*/express,catchFrom,toast,feedHer,startDance,startParty,eat,get big(){return !!(party&&party.go&&!party.end&&performance.now()-party.go>1150)},endParty,get fed(){return fed},get en(){return en},set en(v){en=v;LS.set(EN,v)},snap(){gw=growth()},get busy(){return !!(meal||dance||party||peek)},get resting(){return resting}};
 })();
