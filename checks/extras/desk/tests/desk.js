@@ -16,8 +16,8 @@ const tap=(p,s)=>p.locator(s).last().click({timeout:7000});
 const calls=(x,f)=>x.log.filter(l=>l.startsWith('POST')&&l.includes('/rpc/'+f)).length;
 const T={};
 /* every room of the house is counted under its own name, and no other room with it */
-const ROOMS=['news','slow','sunrise','shake','min','sit','heavy','simple','feedfix','onestep','habits','learn','movies','read','ton','card','kept','jar','cir','fut','help','tell'];
-for(let i=0;i<5;i++)T['rooms'+i]=async()=>{for(const id of ROOMS.filter((_,j)=>j%5===i)){const c=await L.ctx(b,port,{be:be(),ls:X,init:LIVE});const p=await c.page0('',1500);await p.evaluate(id=>id==='tell'?happyTell.open():happyFind.go(id),id);await until(p,id=>JSON.parse(localStorage['happy.dsk']||'{"r":[]}').r.includes(id),id,8000);await p.w(400);const r=((await J(p,'happy.dsk'))||{r:[]}).r.filter(x=>x!=='home'&&x!=='me');ok('room '+id,r.join()===(id==='ton'&&r.includes('movies')?r.join():id),r);await c.close()}};
+const ROOMS=['news','slow','sunrise','shake','min','sit','two','heavy','simple','feedfix','onestep','habits','learn','movies','read','ton','card','kept','jar','cir','fut','help','tell'];
+for(let i=0;i<5;i++)T['rooms'+i]=async()=>{for(const id of ROOMS.filter((_,j)=>j%5===i)){const c=await L.ctx(b,port,{be:be(),ls:X,init:LIVE});const p=await c.page0('',1500);await p.evaluate(id=>id==='tell'?happyTell.open():id==='two'?happyTwo.go():happyFind.go(id),id);await until(p,id=>JSON.parse(localStorage['happy.dsk']||'{"r":[]}').r.includes(id),id,8000);await p.w(400);const r=((await J(p,'happy.dsk'))||{r:[]}).r.filter(x=>x!=='home'&&x!=='me');ok('room '+id,r.join()===(id==='ton'&&r.includes('movies')?r.join():id),r);await c.close()}};
 T.calm=async()=>{const c=await L.ctx(b,port,{be:be(),ls:X,init:LIVE});const p=await c.page0('',1500);await p.evaluate(()=>document.documentElement.classList.add('fl-open'));ok('First Light',await until(p,()=>JSON.parse(localStorage['happy.dsk']||'{"r":[]}').r.includes('calm'),0,6000));await c.close()};
 /* leaving, coming back, faults without their words */
 T.leave=async()=>{const x=be(),c=await L.ctx(b,port,{be:x,ls:X,init:LIVE});const p=await c.page0('#learn',3600);
