@@ -10,6 +10,9 @@ def opt(n,d=''):
 mine,less,hosts,clone,only,live=opt('--mine'),opt('--less'),opt('--hosts'),opt('--clone','/home/user/sam123manu-jpg/manu-port'),opt('--only'),opt('--live')
 slip='--slip' in a
 if slip:a.remove('--slip')
+# --english (Manu, 26 Dec 2026: "only do the language test when I say, okay, push it live"): the English version while he tries it. The seven other pages are still the live ones. Never a pass for a push
+EN='--english' in a or os.environ.get('GATE_ENGLISH')=='1'
+if '--english' in a:a.remove('--english')
 if len(a)!=1 or not os.path.exists(a[0]+'/index.html'):sys.exit('gate.sh <new happy folder> --mine "BLOCKS"')
 N=os.path.realpath(a[0]);sh=lambda *c,**k:subprocess.run(c,capture_output=True,text=True,**k)
 def print_of(r):
@@ -76,16 +79,22 @@ QUIET=[('Inviting a friend',nd('human-words/friends/test.js'),1),
  ('Sign-in and notices over days',f'bash {G}/checks/over.sh {T}/n/happy',2,250)]
 if xmas:MAIN.append(('The Christmas postcard',nd('xmas-card/tests/look.js'),1))
 # checks that other threads bring: one line each in more.txt:  name | command with {N} for the new folder and {X} for extras
-NEW=[]
+NEW=[];MORE=[]
 if os.path.exists(G+'/more.txt'):
     for l in open(G+'/more.txt',encoding='utf8'):
-        if '|' in l and l[0]!='#':n,c,*m=l.split('|');NEW+=[] if m and '50' in m[0] else [n.strip()];MAIN.append((n.strip(),c.strip().replace('{N}',T+'/n/happy').replace('{X}',X),1))
+        if '|' in l and l[0]!='#':n,c,*m=l.split('|');MORE.append(n.strip());NEW+=[] if m and '50' in m[0] else [n.strip()];MAIN.append((n.strip(),c.strip().replace('{N}',T+'/n/happy').replace('{X}',X),1))
+if EN:
+    LATER=re.compile('^All languages made|Brazil to Arabic|other languages$|every language$')
+    FIRST=[c for c in FIRST if not LATER.search(c[0])];MAIN=[c for c in MAIN if not LATER.search(c[0]) or c[0].startswith('Films')]
+    MAIN=[('Every page opens: phones, English to Portuguese',f'node {G}/checks/open.js {N} "" en',2) if c[0].startswith('Every page opens') else (c[0],saf('laptop' if 'laptop' in c[0] else 'phone','en'),1) if c[0].startswith('Safari') else c for c in MAIN]
+    NEW=[c[0] for c in MAIN if c[0] in MORE]  # tests of single parts may look at other languages too, where the new part is not yet: they only warn here
+    print('     English only: the seven other languages are not looked at',flush=True)
 # these only warn: they look at single moments of a movement and fail by chance on a slow computer (GitHub, 25 Dec: a good version failed twice), or they end on a date. Read the line, look at the page, then decide
 WARN=[l.strip() for l in open(G+'/warn.txt',encoding='utf8') if l.strip() and l[0]!='#']
 soft=lambda n:n in NEW or any(n.startswith(w) for w in WARN)
 if only:FIRST=[c for c in FIRST if re.search(only,c[0],re.I)];MAIN=[c for c in MAIN if re.search(only,c[0],re.I)];QUIET=[c for c in QUIET if re.search(only,c[0],re.I)]
 res={};RC={};lock=threading.Lock();t0=time.time()
-DONE=f'{T}/done/{ID}-{C}';os.makedirs(DONE,exist_ok=True);END=float(os.environ.get('GATE_MINUTES','9'))*60
+DONE=f'{T}/done/{ID}-{C}{"-en" if EN else ""}';os.makedirs(DONE,exist_ok=True);END=float(os.environ.get('GATE_MINUTES','9'))*60
 key=lambda c:DONE+'/'+hashlib.md5((c[0]+c[1]).encode()).hexdigest()[:12]
 # the test database and its data server. A restart of the computer stops them (25 Dec, two checks failed for nothing in one second): so they are started again before the checks, and before a second try
 DOWN=re.compile(r'pg/(db|pg-up)\.sh|ECONNREFUSED|Failed to connect to 127|does not exist.*tpl|could not connect|test database|postmaster')
@@ -167,6 +176,7 @@ if look:print('\nLOOK  '+'; '.join(look)+': this does not stop the update. Open 
 if bad:print(f'\nFAIL  {len(bad)} of {len(res)} checks: '+'; '.join(bad)+f'. Do not push. ({m:.1f} min, details in {T}/log/)\nTell Manu for each one, in one plain line: what it found, and if the app or the test was wrong (WHOSE FAULT above).');sys.exit(1)
 if late:print(f'\nNOT FINISHED  {len(late)} checks are left ({m:.1f} min). Start the same command again: it goes on where it stopped');sys.exit(3)
 if print_of(N)!=ID:sys.exit('\nFAIL  the files changed while the checks ran. Run it again')
+if EN:print(f'\nPASS IN ENGLISH  {len(res)} checks ({m:.1f} min). This is not a pass for going live: that one looks at all eight languages');sys.exit(0)
 if only:print(f'\n{len(res)} chosen checks pass ({m:.1f} min). This is not a pass for a push');sys.exit(0)
 os.makedirs(G+'/passes',exist_ok=True);open(SL,'w').write(f'{datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC, live {C}, version {ID}, blocks: {mine}\n'+(f'on purpose: {less}\n' if less else '')+''.join(f'{"pass" if v else "look"} {k}\n' for k,v in res.items()))
 print(f'\nPASS  all {len(res)} checks ({m:.1f} min). Right before the push: bash gate.sh <happy folder> --slip . After it: bash after.sh')
