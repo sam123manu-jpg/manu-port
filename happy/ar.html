@@ -10832,7 +10832,7 @@ async function layer(onlyNew,intro,opt){opt=opt||{};if(!opt.list&&!notes.length&
  const trk=ly.querySelector('.fru-trk'),sls=[...trk.querySelectorAll(':scope>.fru-sl')],bgEl=[...ly.querySelectorAll('.fru-bgs i')],bars=[...ly.querySelectorAll('.fru-bars i')],nav=[...ly.querySelectorAll('.fru-nav')];
  ly._sls=sls;ly._cur=-1;/*ACC*/ly._ns=ns;ly._at=Date.now();/*BUG4*/if(window.happyAcc)ly.querySelectorAll('.fru-sun[aria-pressed=true]').forEach(b=>happyAcc.toJar(b,happyJar.has(b.dataset.smile)?'in':'ask'));
  ns.forEach((z,i)=>{if(z.src||!z.n.media_path)return;z.p=msrc(z.n).catch(()=>'').then(async u=>{z.src=u;if(u&&z.n.kind==='photo'){const im=new Image();im.src=u;await Promise.race([im.decode().catch(()=>{}),new Promise(ok=>setTimeout(ok,8000))])}if(ly._ns!==ns)return;const w=ly.querySelector(`[data-w="${i}"]`);if(w)w.outerHTML=mhtml(z.n,u);if(u&&z.n.kind==='photo'){bgEl[i].classList.remove('fru-w');bgEl[i].style.backgroundImage='url("'+u.replace(/["\\\n\r]/g,encodeURIComponent)+'")'}})});
- const act=()=>{const c=trk.scrollLeft+trk.clientWidth/2;let b=0,bd=1e9;sls.forEach((x,k)=>{const d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;b=k}});if(b===ly._cur)return;ly._cur=b;/*PPL*/if(ly._ns[b])readNow(ly._ns[b].n.id);
+ const act=()=>{const c=trk.scrollLeft+trk.clientWidth/2;let b=0,bd=1e9;sls.forEach((x,k)=>{const d=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(d<bd){bd=d;b=k}});if(b===ly._cur)return;ly._cur=b;/*PPL*/if(ly._ns[b]){readNow(ly._ns[b].n.id);sawNote(ly._ns[b].n.id)}
   sls.forEach((x,k)=>x.classList.toggle('on',k===b));bgEl.forEach((x,k)=>x.classList.toggle('on',k===b));bars.forEach((x,k)=>x.classList.toggle('on',k<=b));
   if(nav.length){nav[0].disabled=b===0;nav[1].disabled=b===sls.length-1}
   const s=sls[b];if(s.classList.contains('fru-was')&&!s.classList.contains('fru-opn'))setTimeout(()=>s.classList.add('fru-opn'),420);
@@ -10841,9 +10841,9 @@ async function layer(onlyNew,intro,opt){opt=opt||{};if(!opt.list&&!notes.length&
  if(opt.start){const s0=sls[opt.start];if(s0)trk.scrollLeft=s0.offsetLeft-(trk.clientWidth-s0.offsetWidth)/2}
  trk.addEventListener('scroll',()=>requestAnimationFrame(act),{passive:true});
  ly.classList.add('on');R.classList.add('fru-open');history.pushState({fruly:1},'');requestAnimationFrame(act);
- LS.set('seen',[...new Set([...seen,...list.map(n=>n.id)])].slice(-200));unseen=0;/*OVT*/dispatchEvent(new Event('happy:opened'));
  const sm=LS.get('smiles',[]);LS.set('smiles',[...new Set([...sm,...(window.__fruRs||[]).map(brdKey)/*BRD*/])].slice(-400));smiles=[];paintRow();
  setTimeout(()=>ly.querySelector('.fru-close')?.focus({preventScroll:true}),80)}
+/*OVT: a note counts as read when it was on the screen, not when another one was opened*/const sawNote=id=>{const s=LS.get('seen',[]);if(s.includes(id))return;const n=[...s,id].slice(-200);LS.set('seen',n);unseen=notes.filter(x=>!n.includes(x.id)&&Date.now()-new Date(x.u)<7*864e5).length;dispatchEvent(new Event('happy:opened'));paintRow()};
 /*PPL*/const readQ=new Set();let readT=0;function readNow(id){readQ.add(id);clearTimeout(readT);readT=setTimeout(()=>{const ids=[...readQ];readQ.clear();if(sb&&ids.length)sb.rpc('notes_opened',{ids}).then(()=>{},()=>{})},900)}
 async function dropNote(id){const r=await sb.rpc('drop_note',{note:id}).then(x=>x,e=>({error:e}));if(r.error||!r.data){toast('تعذّرت الإزالة. لنحاول بعد قليل.');return}closeLayer();const nt=notes,al=arcAll;notes=notes.filter(n=>n.id!==id);arcAll=arcAll.filter(n=>n.id!==id);paintRow();
  setTimeout(()=>K.bar('أُزيلت الرسالة.',[['تراجع',async()=>{const q=await sb.rpc('drop_note',{note:id,undo:true}).then(x=>x,e=>({error:e}));if(q.error||!q.data){toast('تعذّرت إعادتها.');return}notes=nt;arcAll=al;paintRow()}]]),300)}
@@ -19860,7 +19860,7 @@ return{seat,after,home,view,leave,opened,can,may,offer,shown,yes,notNow}})();
 @media (max-width:600px){
 html.phn-doc:not(.hld-off) :is(.kep-sh,.emb-scr,.hlp-solo,.hnv-sheet,.snd-lyr.on,.futv,.pcv,.h4-sh,.frs-sh,.fru-sh,.jar-dim,#rdR .rd-bar,dialog.pl,#lnPl){touch-action:pinch-zoom}
 html.phn-doc:not(.hld-off) [data-st]{touch-action:pinch-zoom!important}
-html.phn-doc:not(.hld-off) [data-st=x]{touch-action:pan-x pinch-zoom!important}
+html.phn-doc:not(.hld-off) :is([data-st=x],.fru-trk [data-st]){touch-action:pan-x pinch-zoom!important}
 html.phn-doc:not(.hld-off) :is([data-st],.kep-sh,.fru-sh) :is(.cw-vr,.cw-q,.sts-g,.fru-trk,.fru-arc-sl,.fru-chips,.gr-st,.tgm-s,.tgo-n,.tgo-r,.tgo-g){touch-action:pan-x pinch-zoom}
 html.phn-doc :is(.snd-sheet,.hnv-pan,.jar-card,.futv-in,.pcv-in,.fru-sl,.bk-open,.det-one,.dw-line,[role=dialog] textarea){overscroll-behavior-y:contain}
 }
