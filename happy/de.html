@@ -7936,7 +7936,7 @@ function news(g){const me=seatMe(g),seen=ms(g.seen),W=new Set(),r={began:!g.join
  if(r.began){const m=g.seats.find(s=>s.maker);if(m)W.add(m.s)}
  else{if(g.kind==='paper'){r.done=!!g.done&&ms(g.done)>seen;g.parts.forEach(p=>{if(p.done&&p.by!=null&&p.by!==me&&!(seat(g,p.by)||{}).ember&&ms(p.at)>seen){r.part++;W.add(p.by)}});if(r.done&&!W.size&&others(g).every(s=>s.ember))r.done=false;if(g.title&&g.tby!==me&&g.tby!=null&&r.done)W.add(g.tby)}
   else for(const q of g.guess)if(q.s!==me&&over(q)&&ms(q.at)>seen&&(g.mine||over(quizMe(g)))){r.know++;W.add(q.s)}
-  for(const l of g.lines)if(l.s!==me&&ms(l.at)>seen){r.line=l;W.add(l.s)}}
+  /* words with a drawing to guess come when they know it: before that there is nothing to look at */if(g.kind!=='guess'||g.mine||over(quizMe(g)))for(const l of g.lines)if(l.s!==me&&ms(l.at)>seen){r.line=l;W.add(l.s)}}
  r.who=[...W].map(i=>seat(g,i)).filter(Boolean);r.any=r.began||r.done||r.part>0||r.know>0||!!r.line;return r}
 /* in words. No verb with a name in it: in many languages the verb says "he" or "she" */
 const said=(g,w=news(g))=>w.began?g.kind==='guess'?'Ein Bild. Was ist das?':'Ein Blatt für dich':w.done?g.parts.length===2?'Beide Teile sind da':'Alle Teile sind da':w.know>1?`${w.know} neue Antworten`:w.know?'1 neue Antwort':w.part?'Noch ein Teil ist fertig':w.line?'Ein paar Worte für dich':'';
@@ -7991,7 +7991,7 @@ const api={STEPS,get games(){return st.games},get:find,me:seatMe,seat,quiz:quizM
   add({k:'try',g,word:w,step:n});await Promise.race([flush(),new Promise(f=>setTimeout(f,9e3))]);const y=quizMe(find(g)||x);return !y||y.wait===w?null:!!y.right},
  leave:g=>{const x=find(g);if(!x)return;const only=x.only||x.draft||x.guest||st.q.some(o=>o.g===g&&o.k==='start'&&!o.f);st.q=st.q.filter(o=>o.g!==g||o.f);if(!only)st.q.push({k:'leave',g});st.games=st.games.filter(y=>y!==x);delete st.loc[g];keep();tell();poke()},
  report:g=>call('draw_report',{g}).then(()=>true,()=>false),
- /* a line or a part that could not go out yet */owe:g=>(navigator.onLine===false||miss>0)&&st.q.some(o=>o.g===g&&/^(done|start|try)$/.test(o.k)&&!o.hold),
+ /* words that could not go out yet */late:g=>(navigator.onLine===false||miss>0)&&st.q.some(o=>o.g===g&&o.k==='say'),/* a line or a part that could not go out yet */owe:g=>(navigator.onLine===false||miss>0)&&st.q.some(o=>o.g===g&&/^(done|start|try)$/.test(o.k)&&!o.hold),
  open:()=>st.games.filter(g=>g.mine&&!g.done&&!g.draft).length,
  tip:k=>{if(st.tip[k])return false;st.tip[k]=1;keep();return true},
  /* the game you are at now: if the page is loaded again, it opens again */at(g){atG=g||null;mark()},go:(g,el,sh)=>TW().go(g,el,sh)};
@@ -13742,7 +13742,7 @@ const cabM=/*@map*/{"p":{"size":[780,1688],"ember":[0.6182,0.7274,0.1005],"windo
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,cabGard=null,/*GIF*/cabGift=null,/*TWO*/cabTwo=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
-function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/de/cabin.js?v=5983a46d';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,gard:cabGard,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/de/cabin.js?v=51618fa3';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,gard:cabGard,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
 function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('Gleich da. Einen Moment.')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&(!p.sub||/*LTP*/p.cs)&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('Gerade keine Verbindung. Versuch es gleich noch einmal.')})}
 /* lines: lines.js wins, these only stand in when a key is missing there */
 if(typeof CABL==='object')Object.assign(LN,CABL);
