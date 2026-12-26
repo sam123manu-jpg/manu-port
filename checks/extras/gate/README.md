@@ -72,3 +72,6 @@ Each FAIL shows what was found, WHY IT MATTERS (why.txt, one line for each check
 - NOT THE UPDATE = the live version has the same fault. TEST = it fails there in another way: the test or the computer is broken. TEST? = cut off or crashed without a fault it can name.
 Tell Manu each one in one plain line. All stops are kept in stops.tsv; a check that stops twice in a week for a wrong reason goes to warn.txt until it is repaired.
 A test that can't tap a button names what lies on top of it: print why(e) and not only the first line of the error (over-time/tests/over.js).
+
+## Changed: "no push messages to the phone" (over-time, A9), 26 Dec 14:35 UTC
+Until then the app had no notifications and the test said so. Manu 26 Dec 14:07 UTC: "push this update live" (notifications). The test now says: only the block NTC may ask or send, in one place, and there is never a number on the icon. notices/check/notice-gate.js shows that the browser is asked only after a tap.
