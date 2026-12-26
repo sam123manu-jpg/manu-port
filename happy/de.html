@@ -7657,7 +7657,7 @@ addEventListener('resize',band);all();setTimeout(all,600);
 .ksf-g .tx{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:18px 18px 18px;box-sizing:border-box;pointer-events:none}
 .ksf-g .tx>b{max-width:54%;font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.02;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance;text-shadow:0 1px 8px rgba(8,4,24,.6)}
 .ksf-g .tx>b.lo{font-size:21px;max-width:56%;line-height:1.06}
-.ksf-g small{max-width:44%;margin-top:6px;font-size:15px;line-height:1.2;font-weight:650;color:#FFDDAE;text-shadow:0 1px 8px rgba(8,4,24,.6)}
+.ksf-g small{max-width:/*GMN*/56%;margin-top:6px;font-size:15px;line-height:1.2;font-weight:650;color:#FFDDAE;text-shadow:0 1px 8px rgba(8,4,24,.6)}
 .ksf-g .two-fan~.tx>b,.ksf-g .two-fan~.tx>b.lo{max-width:51%;font-size:20px;line-height:1.05}.ksf-g .two-fan~.tx small{max-width:46%}.ksf-g .go{margin-top:auto;height:42px;padding:0 21px;border-radius:21px;background:#FFC45A;color:#3A1A06;font-weight:800;font-size:16px;display:grid;place-items:center;position:relative}
 @media(min-width:900px){html #ld #ksfTop.gm:has(>*){max-width:560px}.ksf-g{height:206px}.ksf-g .two-cv.one{width:300px;height:206px}.ksf-g .tx{padding:24px 26px 22px}.ksf-g .tx>b{font-size:34px}.ksf-g .tx>b.lo,.ksf-g .two-fan~.tx>b,.ksf-g .two-fan~.tx>b.lo{font-size:26px}.ksf-g small{font-size:16.5px}.ksf-g .go{height:44px;font-size:17px;padding:0 24px}.two-fan{right:24px;top:30px;width:224px;height:150px}.two-pr{width:122px}.two-fan .two-pr:nth-child(2){right:52px}.two-fan .two-pr:nth-child(3){right:104px}}
 @media(max-width:760px){#ld.gdt .ksf-g{height:150px}#ld.gdt .ksf-g .tx{padding:15px 18px}#ld.gdt .ksf-g .two-cv.one{height:150px;width:218px}#ld.gdt .two-fan{top:14px}#ld.gdt .ksf-g .go{height:40px}}
@@ -7715,40 +7715,44 @@ const find=g=>st.games.find(x=>x.id===g),seatMe=g=>(g.seats.find(s=>s.me)||{s:0}
 
 /* ---------- one thing that you did, put on top of a game ---------- */
 function put(g,o){const t=o.t||now(),me=seatMe(g);
- if(o.k==='lay'){const p=g.parts[o.part];if(!p||(p.l|o.laid)===p.l)return;p.l|=o.laid;p.at=t;p.by=o.chair==null?me:o.chair;g.at=t;g.joined=true;if(!g.done&&g.parts.every(x=>x.l===FULL))g.done=t}
+ if(o.k==='lay'){const p=g.parts[o.part];if(!p||(p.l|o.laid)===p.l)return;p.l|=o.laid;p.at=t;p.by=o.chair==null?me:o.chair;/*GMN*/if(p.s===p.by)delete p.h;g.at=t;g.joined=true;if(!g.done&&g.parts.every(x=>x.l===FULL))g.done=t}
  else if(o.k==='take'){const p=g.parts[o.part];if(p)p.s=me}
  else if(o.k==='seen'){g.seen=[t,g.done,...g.parts.map(p=>p.at),...(g.lines||[]).map(l=>l.at),...(g.guess||[]).map(q=>q.at)].filter(Boolean).reduce((a,b)=>ms(b)>ms(a)?b:a);g.saw=o.saw}
  else if(o.k==='say'){g.lines=g.lines.filter(l=>l.s!==me);if(o.body)g.lines.push({s:me,body:o.body,at:t});g.at=t;g.joined=true}
  else if(o.k==='try'){let q=g.guess.find(x=>x.s===me);if(!q)g.guess.push(q={s:me,right:false,first:false,at:null,words:[]});q.words=q.words||[];if(!q.right){if(!q.words.includes(o.word))q.words.push(o.word);if(o.word===g.word){q.first=!g.guess.some(x=>x!==q&&x.right);q.right=true;q.at=t}}g.joined=true}
- else if(o.k==='hang')g.hung=o.up}
-const RPC={start:o=>['play_start',o.a],lay:o=>['play_lay',{g:o.g,part:o.part,laid:o.laid,chair:o.chair==null?null:o.chair}],take:o=>['play_take',{g:o.g,part:o.part}],seen:o=>['play_seen',{g:o.g,saw:o.saw}],say:o=>['play_say',{g:o.g,body:o.body}],try:o=>['play_try',{g:o.g,word:o.word,known:o.known||null}],hang:o=>['play_hang',{g:o.g,up:o.up}],leave:o=>['play_leave',{g:o.g}],sit:o=>['play_sit',{code:o.code}]};
+ else if(o.k==='hang')g.hung=o.up
+ /*GMN: Play, for a game a friend began. And Ember lends a hand: a free part becomes hers, the part of a friend stays theirs */else if(o.k==='yes')g.joined=true;else if(o.k==='help'){const p=g.parts[o.part],e=!p||g.done?null:sitE(g);if(e==null)return;if(p.s==null)p.s=e;else if(p.s!==e)g.parts.forEach(x=>{if(x.s===p.s&&x.l!==FULL)x.h=true});g.joined=true}}
+/* Ember's chair: hers, or the first one that is free. All six used: the server finds one */
+const sitE=g=>{let s=g.seats.find(s=>s.ember);if(!s){let i=0;while(g.seats.some(x=>x.s===i))i++;if(i>5)return null;g.seats.push(s={s:i,ember:true,here:true})}delete s.gone;return s.s};
+const RPC={start:o=>['play_start',o.a],lay:o=>['play_lay',{g:o.g,part:o.part,laid:o.laid,chair:o.chair==null?null:o.chair}],take:o=>['play_take',{g:o.g,part:o.part}],seen:o=>['play_seen',{g:o.g,saw:o.saw}],say:o=>['play_say',{g:o.g,body:o.body}],try:o=>['play_try',{g:o.g,word:o.word,known:o.known||null}],hang:o=>['play_hang',{g:o.g,up:o.up}],leave:o=>['play_leave',/*GMN*/o.copy?{g:o.g,copy:o.copy}:{g:o.g}],yes:o=>['play_yes',{g:o.g}],help:o=>['play_help',{g:o.g,part:o.part}],sit:o=>['play_sit',{code:o.code}]};
 /* a game fresh from the server: what is not sent yet goes on top again */
-function take(g,t){if(!g||!g.id||!Array.isArray(g.parts)||!Array.isArray(g.seats))return;/* until when we know what the others did */g.got=t||now();if(st.q.some(o=>o.g===g.id&&o.k==='leave'))return;g.lines=g.lines||[];g.guess=g.guess||[];g.saw=Array.isArray(g.saw)?g.saw:[];const i=st.games.findIndex(x=>x.id===g.id);for(const o of st.q)if(o.g===g.id&&o.k!=='start'&&o.k!=='sit')put(g,o);if(i<0)st.games.unshift(g);else st.games[i]=g}
+function take(g,t){if(!g||!g.id||!Array.isArray(g.parts)||!Array.isArray(g.seats))return;/* until when we know what the others did */g.got=t||now();if(st.q.some(o=>o.g===g.id&&o.k==='leave'))return;g.lines=g.lines||[];g.guess=g.guess||[];g.saw=Array.isArray(g.saw)?g.saw:[];const i=st.games.findIndex(x=>x.id===g.id);/*GMN*/if(i>=0&&st.games[i].old)g.old=1;for(const o of st.q)if(o.g===g.id&&o.k!=='start'&&o.k!=='sit')put(g,o);if(i<0)st.games.unshift(g);else st.games[i]=g}
 
 /* ---------- to the server ---------- */
 let sb=null;const client=()=>sb?Promise.resolve(sb):happyKeep.client().then(c=>sb=c);
 /* why it did not work: 'net' = try again later, 'no' = the server said no, 'off' = the server doesn't know games yet */
 const why=e=>{const c=String(e&&e.code||'');return /^(P0001|22|23)/.test(c)?'no':/^PGRST2|^42/.test(c)?'off':'net'};
 async function call(f,a){let r;try{const c=await client();r=await c.rpc(f,a||{})}catch(e){throw{why:'net'}}if(r.error)throw{why:why(r.error),msg:String(r.error.message||'')};const d=r.data;if(d&&d.now){st.off=ms(d.now)-Date.now()}return d}
-/* a guest: the pieces wait until you have your chair */const next=()=>{const h=new Set(st.q.filter(o=>o.hold).map(o=>o.g));return st.q.find(o=>!h.has(o.g))};
+/* a guest: the pieces wait until you have your chair *//*GMN: who left can come back for ten seconds. Until then it waits here, and so does all that belongs to that game */const next=()=>{const h=new Set(st.q.filter(o=>o.hold||o.until>Date.now()).flatMap(o=>[o.g,o.copy]));return st.q.find(o=>!h.has(o.g))};
 let busy=null,tQ=0,miss=0;const sat={};
+/*GMN: wr = which of your moves the server took last, for every game. An answer to a question that is older than that knows less than this phone, and is left out */let wn=0;const wr={},moved=id=>{wr[id]=++wn},old_=(id,n)=>(wr[id]||0)>n;
 const poke=(w=0)=>{clearTimeout(tQ);tQ=setTimeout(()=>flush(),w)};
 function flush(){if(busy)return busy;if(!st.q.length||!uid()||navigator.onLine===false)return Promise.resolve(!st.q.length);clearTimeout(tQ);const u=st.u;
  busy=(async()=>{while(uid()===u){const o=next();if(!o)break;o.f=1;let d;try{d=await call(...RPC[o.k](o))}catch(e){delete o.f;if(uid()!==u)break;if(e.why!=='no'){miss++;break}
     /* the server says no: this one is out. A game that can't be on the server stays on this phone */
     st.q=st.q.filter(x=>x!==o);if(o.k==='start'){st.q=st.q.filter(x=>x.g!==o.g);const g=find(o.g);if(g)g.only=1}else if(/no seat|bad id/.test(e.msg)){st.q=st.q.filter(x=>x.g!==o.g);st.games=st.games.filter(x=>x.id!==o.g)}keep();tell();continue}
-   if(uid()!==u||st.u!==u)break;miss=0;st.q=st.q.filter(x=>x!==o);if(o.k==='sit'&&!(d&&d.game)){st.q=st.q.filter(x=>x.g!==o.g);st.games=st.games.filter(x=>x.id!==o.g)}else if(d&&d.game){take(d.game,d.now);if(o.k==='sit')sat[o.code]=d.game.id}keep();tell()}
-  return !st.q.length})().finally(()=>{busy=null;if(uid()&&next())poke(Math.min(60e3,3e3*2**Math.min(miss,5)))});return busy}
+   if(uid()!==u||st.u!==u)break;miss=0;st.q=st.q.filter(x=>x!==o);/*GMN*/moved(o.k==='sit'&&d&&d.game?d.game.id:o.g);if(o.k==='sit'&&!(d&&d.game)){st.q=st.q.filter(x=>x.g!==o.g);st.games=st.games.filter(x=>x.id!==o.g)}else if(d&&d.game){take(d.game,d.now);if(o.k==='sit')sat[o.code]=d.game.id}keep();tell()}
+  return !st.q.length})().finally(()=>{busy=null;/*GMN: a leave that still waits goes out when its ten seconds are over, also after the app was closed */const h=st.q.find(o=>o.until>Date.now());if(uid()&&next())poke(Math.min(60e3,3e3*2**Math.min(miss,5)));else if(uid()&&h)poke(h.until-Date.now()+60)});return busy}
 /* pieces are sent a moment later, all together: ten pieces are one or two calls */
 function add(o){const g=find(o.g);if(!g)return;o.t=now();put(g,o);if(!g.only){const l=st.q[st.q.length-1],m=l&&!l.f&&l.g===o.g&&l.k===o.k;
   if(m&&o.k==='lay'&&l.part===o.part&&l.chair===o.chair){l.laid|=o.laid;l.t=o.t}else if(m&&/^(seen|say|hang)$/.test(o.k))st.q[st.q.length-1]=o;else st.q.push(o)}keep();tell();poke(o.k==='lay'?2500:o.k==='seen'?600:0)}
 
 let asking=null;
 /* look what is new. One call for all games */
-function look(){if(asking)return asking;const u=uid();if(!u)return Promise.resolve(false);if(navigator.onLine===false)return Promise.resolve(false);
- asking=flush().then(()=>call('play_all')).then(d=>{if(uid()!==u||st.u!==u||!d)return false;const L=d.games||[],own=st.games.filter(g=>!L.some(x=>x.id===g.id)&&(g.only||g.guest||st.q.some(o=>o.g===g.id&&(o.k==='start'))));st.games=[];L.slice().reverse().forEach(g=>take(g,d.now));st.games.push(...own);st.at=Date.now();
+function look(){if(asking)return asking;const u=uid();/*GMN*/let n=0;if(!u)return Promise.resolve(false);if(navigator.onLine===false)return Promise.resolve(false);
+ asking=flush().then(()=>/*GMN*/{n=wn;return call('play_all')}).then(d=>{if(uid()!==u||st.u!==u||!d)return false;const L=d.games||[],own=st.games.filter(g=>!L.some(x=>x.id===g.id)&&(g.only||g.guest||/*GMN*/g.old||old_(g.id,n)||st.q.some(o=>o.g===g.id&&(o.k==='start')||o.copy===g.id))),was=st.games;st.games=[];L.slice().reverse().forEach(g=>/*GMN*/{if(!old_(g.id,n)){take(g,d.now);return}const x=was.find(x=>x.id===g.id);if(x)st.games.unshift(x)});st.games.push(...own);st.at=Date.now();
    for(const k in st.loc)if(!find(k)||find(k).done)delete st.loc[k];keep();tell();return true},()=>false).finally(()=>{asking=null});return asking}
-function one(id){const u=uid(),g=find(id);if(!u||!g||g.only||g.guest||st.q.some(o=>o.g===id&&o.k==='start'))return Promise.resolve(false);return call('play_one',{g:id}).then(d=>{if(uid()!==u||st.u!==u)return false;if(d&&d.game)take(d.game,d.now);else st.games=st.games.filter(x=>x.id!==id);keep();tell();return true},()=>false)}
+function one(id){const u=uid(),g=find(id);if(!u||!g||g.only||g.guest||st.q.some(o=>o.g===id&&o.k==='start'/*GMN*/||o.copy===id))return Promise.resolve(false);const n=wn;return call('play_one',{g:id}).then(d=>{if(uid()!==u||st.u!==u)return false;/*GMN*/if(old_(id,n))return find(id)?one(id):false;if(d&&d.game)take(d.game,d.now);else st.games=st.games.filter(x=>x.id!==id);keep();tell();return true},()=>false)}
 /* while a game is open: every 15 seconds */
 let wT=0,wG=null;/* a table left open: after 5 minutes without a finger it asks only once a minute, after an hour not at all (free traffic) */
 let tch=Date.now(),wN=0;for(const k of['pointerdown','keydown'])addEventListener(k,()=>{tch=Date.now()},{passive:true,capture:true});
@@ -7760,27 +7764,51 @@ function when(t){const a=new Date(ms(t)-st.off),b=new Date(),d0=x=>new Date(x.ge
 const name=s=>!s?'':s.me?'Du':s.ember?'Ember':s.name||'Jemand',others=g=>g.seats.filter(s=>!s.me&&!s.gone);
 const list=L=>window.happyFromUs&&happyFromUs.listOf?happyFromUs.listOf(L):L.join(', ');
 const bits=n=>{let k=0;for(;n;n&=n-1)k++;return k};
-/* what the others did since you last looked: parts = the new pieces of each part, n = how many, who = their chairs, line, right = somebody knows the secret picture, sat = somebody took their chair, began = a new game for you, done */
-function news(g){const me=seatMe(g),seen=ms(g.seen),W=new Set(),r={parts:g.parts.map(()=>0),n:0,line:null,right:null,began:(!g.joined||/*STS*/!g.seen)&&!g.mine,done:!!g.done&&ms(g.done)>seen,who:[],any:false};
+/* what the others did since you last looked: parts = the new pieces of each part, n = how many, who = their chairs, line, right = somebody knows the secret picture, sat = somebody took their chair, began = a new game for you, done. (GMN) left = who gave up their place, last = and now nobody but you and Ember is there */
+function news(g){const me=seatMe(g),seen=ms(g.seen),W=new Set(),r={left:[],last:false,parts:g.parts.map(()=>0),n:0,line:null,right:null,began:(!g.joined||/*STS*/!g.seen)&&!g.mine,done:!!g.done&&ms(g.done)>seen,who:[],any:false};
  g.parts.forEach((p,i)=>{const s=seat(g,p.by);if(p.by===me||s&&s.ember)return;const m=p.l&~(g.saw[i]||0);if(!m)return;r.parts[i]=m;r.n+=bits(m);if(p.by!=null)W.add(p.by)});
  for(const l of g.lines)if(l.s!==me&&ms(l.at)>seen){r.line=l;W.add(l.s)}for(const q of g.guess)if(q.s!==me&&q.right&&ms(q.at)>seen){r.right=q;W.add(q.s)}
  if(r.began){r.n=0;const m=g.seats.find(s=>s.maker);if(m){W.clear();W.add(m.s)}}if(r.done&&!W.size)others(g).forEach(s=>s.ember||W.add(s.s));if(r.done&&others(g).every(s=>s.ember))r.done=false;
- r.who=[...W].map(i=>seat(g,i)).filter(Boolean);r.any=r.began||r.done||r.n>0||!!r.line||!!r.right;return r}
+ /*GMN*/if(!g.done&&!r.began){r.left=g.seats.filter(s=>!s.me&&s.left&&ms(s.left)>seen);r.left.forEach(s=>W.add(s.s));r.last=r.left.length>0&&!others(g).some(s=>!s.ember)}
+ r.who=[...W].map(i=>seat(g,i)).filter(Boolean);r.any=r.began||r.done||r.n>0||!!r.line||!!r.right||r.left.length>0;return r}
+/*GMN: never why, and never a verb with the name in it */const free=N=>N.length===1?`Der Platz von ${N[0]} ist frei`:'Einige Plätze sind frei',
+/* the games in the row of the menu: the open ones, and a finished one until you have opened it once */row=g=>!g.done||news(g).any,
+/* six places, only for puzzles that you began and where one more person has a chair or a link */places=()=>st.games.filter(g=>(g.own??g.mine)&&!g.done&&!g.guest&&g.seats.some(s=>!s.me&&!s.ember&&!s.gone)).length;
 /* in words. No verb with a name in it: in many languages the verb says "he" or "she" */
-const said=(g,w=news(g))=>w.began?'Ein neues Puzzle für dich':w.done?'Das Puzzle ist fertig':w.n>1?`${w.n} neue Teile`:w.n?'1 neues Teil':w.line?'Ein paar Worte für dich':w.right?'Jemand kennt das Bild':'';
-const fresh=()=>st.games.map(g=>({g,w:news(g)})).filter(x=>x.w.any);
+const said=(g,w=news(g))=>w.began?'Ein neues Puzzle für dich':w.done?'Das Puzzle ist fertig':/*GMN*/w.left.length?free([...new Set(w.left.map(name))]):w.n>1?`${w.n} neue Teile`:w.n?'1 neues Teil':w.line?'Ein paar Worte für dich':w.right?'Jemand kennt das Bild':'';
+const fresh=()=>st.games.map(g=>({g,w:news(g)})).filter(x=>x.w.any)/*GMN*/.map(x=>x.w.left.length?{...x,left:name(x.w.left[0])}:x);
 /* the one card on Home. People you made quiet don't show there */
-function card(){const L=fresh().filter(x=>!x.w.who.length||x.w.who.some(s=>!s.quiet));if(!L.length)return null;const N=[...new Set(L.flatMap(x=>x.w.who.filter(s=>!s.quiet)).map(name))],one=L.length===1,x=L[0],who=list(N.length>3?[...N.slice(0,2),'anderen']:N);
+function card(){const L=fresh().filter(x=>!x.w.who.length||x.w.who.some(s=>!s.quiet));if(!L.length)return null;/*GMN: somebody who only left did not play. Several places free on one day are one card */const N=[...new Set(L.flatMap(x=>x.w.who.filter(s=>!s.quiet&&!x.w.left.includes(s))).map(name))],one=L.length===1,x=L[0],who=list(N.length>3?[...N.slice(0,2),'anderen']:N),Q=[...new Set(L.flatMap(x=>x.w.left.filter(s=>!s.quiet)).map(name))];
+ if(Q.length&&(!N.length||one&&x.w.last))return{f:1,g:one?x.g.id:'',names:[],t:free(Q),s:one?x.w.last?'Mit wem spielst du weiter?':'In deinem Puzzle':'In mehreren Spielen',b:'Ansehen'};
  return{g:one?x.g.id:'',names:N,t:N.length?one&&x.w.began?`${who} hat ein Puzzle angefangen`:`Neues von ${who}`:'Dein Puzzle',s:one?said(x.g,x.w):'In mehreren Spielen',b:one&&!x.w.done&&!x.w.began?'Weitermachen':'Ansehen'}}
 
 /* ---------- what you do ---------- */
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 /* o: pic, o, n, secret, word, seats, owner. With Ember alone it starts at once, also without a connection or an account. With a friend the server has to know it first */
-async function start(o){const g=uuid(),t=now(),sd=Math.floor(Math.random()*1e9),a={g,pic:o.pic,shape:o.o,n:o.n,sd,secret:!!o.secret,word:o.word||null,seats:o.seats,owner:o.owner,cut:1};
- if(!o.seats.some(s=>s.id||s.name)){st.games.unshift({id:g,pic:o.pic,o:o.o,n:o.n,sd,cut:1,secret:!!o.secret,word:o.word||null,mine:true,began:t,at:t,done:null,seen:t,saw:o.owner.map(()=>0),hung:false,joined:true,seats:o.seats.map((s,i)=>s.me?{s:i,me:true,maker:true,here:true}:{s:i,ember:true,here:true}),parts:o.owner.map(s=>({s:s<0?null:s,l:0,at:null,by:null})),lines:[],guess:[]});st.q.push({k:'start',g,a});keep();tell();poke();return find(g)}
+async function start(o){/*GMN*/if(o.seats.some(s=>s.id||s.name))await rush();const g=uuid(),t=now(),sd=Math.floor(Math.random()*1e9),a={g,pic:o.pic,shape:o.o,n:o.n,sd,secret:!!o.secret,word:o.word||null,seats:o.seats,owner:o.owner,cut:1};
+ if(!o.seats.some(s=>s.id||s.name)){st.games.unshift({id:g,pic:o.pic,o:o.o,n:o.n,sd,cut:1,secret:!!o.secret,word:o.word||null,mine:true,/*GMN*/own:true,began:t,at:t,done:null,seen:t,saw:o.owner.map(()=>0),hung:false,joined:true,seats:o.seats.map((s,i)=>s.me?{s:i,me:true,maker:true,here:true}:{s:i,ember:true,here:true}),parts:o.owner.map(s=>({s:s<0?null:s,l:0,at:null,by:null})),lines:[],guess:[]});st.q.push({k:'start',g,a});keep();tell();poke();return find(g)}
  if(o.me&&!(window.happyFromUs&&happyFromUs.myName))await call('make_invite',{hello:'',grp:null,name:o.me,gid:null});
- const d=await call('play_start',a);if(!d||!d.game)throw{why:'net'};take(d.game,d.now);keep();tell();if(window.happyFromUs&&happyFromUs.again)happyFromUs.again();return find(g)}
+ const d=await call('play_start',a);if(!d||!d.game)throw{why:'net'};/*GMN*/moved(d.game.id);take(d.game,d.now);keep();tell();if(window.happyFromUs&&happyFromUs.again)happyFromUs.again();return find(g)}
 const open=()=>st.games.filter(g=>g.mine&&!g.done).length;
+/*GMN START: leaving, and who goes on (26 Dec 2026). Database: migrate-20 */
+/* everything that still waits its ten seconds goes to the server now */
+const rush=()=>{let n=0;for(const o of st.q)if(o.until){delete o.until;n++}if(n){keep();tell()}return n?Promise.resolve(busy).then(flush):Promise.resolve()};
+/* your own copy with Ember, the same as the server makes it: what lies there stays, only your own pieces keep a name */
+function twin(x){const s=seatMe(x),e=s===0?1:0,t=now();return{id:uuid(),pic:x.pic,o:x.o,n:x.n,sd:x.sd,cut:x.cut,secret:x.secret,word:x.word,mine:true,own:true,began:x.began,at:t,done:null,seen:t,saw:x.parts.map(p=>p.l),hung:false,joined:true,seats:[{s,me:true,maker:true,here:true},{s:e,ember:true,here:true}].sort((a,b)=>a.s-b.s),parts:x.parts.map(p=>({s:p.s===s?s:e,l:p.l,at:p.at,by:p.by===s?s:null})),lines:[],guess:x.guess.filter(q=>q.s===s)}}
+/* o.copy = go on with Ember, o.hold = so many ms until it is sent. Gives the copy, or null. bin = what you need to come back */
+const bin={};
+function leave(id,o={}){const x=find(id);if(!x)return null;const only=x.only||x.guest||st.q.some(o=>o.g===id&&o.k==='start'&&!o.f),b=bin[id]={x,i:st.games.indexOf(x),loc:st.loc[id],q:[],only,c:null};let c=null;
+ if(o.copy&&!x.guest){c=twin(x);b.c=c.id;if(st.loc[id])st.loc[c.id]=JSON.parse(JSON.stringify(st.loc[id]))}
+ /* pieces that did not go out yet still belong to your friends: they are sent first */if(only){b.q=st.q.filter(q=>q.g===id&&!q.f);st.q=st.q.filter(q=>q.g!==id||q.f)}else st.q.push({k:'leave',g:id,...(c?{copy:c.id}:{}),...(o.hold?{until:Date.now()+o.hold}:{})});
+ st.games=st.games.filter(y=>y!==x);if(c)st.games.unshift(c);delete st.loc[id];keep();tell();if(only||!o.hold)poke();else setTimeout(()=>{const q=st.q.find(q=>q.k==='leave'&&q.g===id);if(q)poke()},o.hold+60);return c}
+/* back again. False = too late, the server knows it already */
+function undo(id){const b=bin[id];delete bin[id];if(!b||find(id))return false;if(!b.only){const q=st.q.find(q=>q.k==='leave'&&q.g===id&&q.until>Date.now());if(!q)return false;st.q=st.q.filter(y=>y!==q)}
+ if(b.c){st.q=st.q.filter(q=>q.g!==b.c);st.games=st.games.filter(g=>g.id!==b.c);delete st.loc[b.c]}st.q=[...b.q,...st.q];st.games.splice(Math.min(b.i,st.games.length),0,b.x);if(b.loc)st.loc[id]=b.loc;keep();tell();poke();return true}
+/* a free part for somebody else: who = {id} or {name}, parts = which ones, none = all that are free. me = your own name, if nobody asked for it yet */
+async function give(id,who,parts,me){await rush();if(me&&!(window.happyFromUs&&happyFromUs.myName))await call('make_invite',{hello:'',grp:null,name:me,gid:null});const d=await call('play_add',{g:id,who,parts:parts||null});if(!d||!d.game)throw{why:'net'};moved(id);take(d.game,d.now);keep();tell();if(who.name&&window.happyFromUs&&happyFromUs.again)happyFromUs.again();return find(id)}
+/* an old finished puzzle that is not on this phone. It stays until the app is loaded again */
+const fetch1=id=>find(id)?Promise.resolve(find(id)):call('play_one',{g:id}).then(d=>{if(!d||!d.game)return null;d.game.old=1;take(d.game,d.now);keep();return find(id)});
+/*GMN END */
 /* the words and the link that go to a friend. A chair that waits has its own link */
 function share(g,s){const me=window.happyFromUs&&happyFromUs.myName||'';if(s&&s.code)return{text:me?`${me} hat auf Happember ein Puzzle mit dir angefangen. Ein Feld gehört dir.`:'Ich hab auf Happember ein Puzzle mit dir angefangen. Ein Feld gehört dir.',url:SITE+'?join='+encodeURIComponent(s.code)+(me?'&from='+encodeURIComponent(me):'')+(s.name?'&to='+encodeURIComponent(s.name):'')+'&play=1'};
  return{text:g.done?'Unser Puzzle auf Happember ist fertig. Komm und schau!':g.parts.some(p=>p.by===seatMe(g))?'In unserem Puzzle auf Happember liegen neue Teile.':'Das ist unser Puzzle auf Happember.',url:SITE+'?play='+g.id}}
@@ -7792,11 +7820,11 @@ async function peek(code){const d=await call('play_peek',{code});if(!d||!d.id)re
 function sit(code){const o=st.q.find(o=>o.k==='sit'&&o.code===code);if(o){delete o.hold;st.q=[o,...st.q.filter(x=>x!==o)]}else st.q.unshift({k:'sit',g:'?'+code,code});keep();return Promise.resolve(busy).then(flush).then(()=>{const id=sat[code];if(id){look();return id}if(st.q.some(o=>o.k==='sit'&&o.code===code))throw 0;return null})}
 
 /* ---------- when we look ---------- */
-read();for(const g of st.games)if(g.guest&&Date.now()-g.t0>12096e5){st.q=st.q.filter(o=>o.g!==g.id);g.dead=1}st.games=st.games.filter(g=>!g.dead);for(const o of st.q)delete o.f;
+read();for(const g of st.games)if(g.guest&&Date.now()-g.t0>12096e5){st.q=st.q.filter(o=>o.g!==g.id);g.dead=1}st.games=st.games.filter(g=>!g.dead/*GMN*/&&!g.old);for(const o of st.q){delete o.f;/*GMN*/delete o.until}
 const mayBe=()=>{try{return !!uid()&&(localStorage.getItem('fru-mem')==='1'||st.games.length>0||st.q.length>0)}catch(e){return false}};
 let t1=0;const soon=(w=1300)=>{clearTimeout(t1);t1=setTimeout(()=>{if(mayBe()&&!document.hidden)look()},w)};
 addEventListener('load',()=>soon());if(document.readyState==='complete')soon();
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(st.q.length)flush();return}read0();if(Date.now()-st.at>6e4)soon(300);else if(st.q.length)flush()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){/*GMN*/rush();if(st.q.length)flush();return}read0();if(Date.now()-st.at>6e4)soon(300);else if(st.q.length)flush()});
 /* the page can come back from memory days later */addEventListener('pageshow',e=>{if(e.persisted){read0();soon(300)}});
 const read0=()=>{if(busy||asking)return;read();tell()};
 /* loaded again while you stood at the very top: stay there. Otherwise the browser holds on to what was on top before and slides the new card out of sight */
@@ -7805,7 +7833,7 @@ addEventListener('online',()=>poke(500));addEventListener('happy:in',()=>{sb=nul
 addEventListener('storage',e=>{if(e.key===KEY||e.key===TOK)read0()});
 const api={FULL,get games(){return st.games},get:find,on:()=>!!uid(),me:seatMe,seat,name,others,bits,when,news,said,fresh,card,list,start,open,share,peek,/*STS: what a guest did, still waiting for the seat*/held:()=>st.q.filter(o=>o.k==='sit'&&o.hold).map(o=>({id:o.g,code:o.code})),/* somebody laid pieces before they signed in */guest:c=>st.games.some(g=>g.guest&&g.code===c&&g.parts.some(p=>p.by===seatMe(g))),sit,look,one,watch,flush,get asked(){return st.at},get wait(){return st.q.length},
  lay:(g,part,laid,chair)=>add({k:'lay',g,part,laid,chair}),take:(g,part)=>add({k:'take',g,part}),seen:g=>{const x=find(g);if(x&&x.guest){x.saw=x.parts.map(p=>p.l);keep()}else if(x)add({k:'seen',g,saw:x.parts.map(p=>p.l)})},say:(g,body)=>add({k:'say',g,body}),guess:(g,word)=>{const x=find(g);add({k:'try',g,word,known:x&&x.got||null});return !!x&&x.word===word},hang:(g,up)=>add({k:'hang',g,up}),
- leave:g=>{const x=find(g);if(!x)return;const only=x.only||x.guest||st.q.some(o=>o.g===g&&o.k==='start'&&!o.f);st.q=st.q.filter(o=>o.g!==g||o.f);if(!only)st.q.push({k:'leave',g});st.games=st.games.filter(y=>y!==x);delete st.loc[g];keep();tell();poke()},
+ /*GMN*/yes:g=>add({k:'yes',g}),help:(g,part)=>add({k:'help',g,part}),leave,undo,rush,give,fetch:fetch1,past:t=>call('play_past',{before:t||null}),row,places,full:()=>places()>=6,free,quit:id=>st.q.some(q=>q.k==='leave'&&q.g===id),
  back:(g,chair)=>call('play_back',{g,chair}).then(d=>{if(d&&d.game)take(d.game);keep();tell();return true},()=>false),
  /* the loose pieces of a part, only on this phone */loc:(g,k,v)=>{const l=st.loc[g]||(st.loc[g]={});if(v===undefined)return l[k];l[k]=v;keep()},
  /* pieces that could not go out yet */owe:g=>(navigator.onLine===false||miss>0)&&st.q.some(o=>o.g===g&&o.k==='lay'&&!o.hold),
@@ -7828,13 +7856,13 @@ function home(){const c=card();if(!c)return '';later();const L=c.g?[find(c.g)]:f
 /* the news came when Home was already there: the card makes room for itself, nothing jumps */
 let had=0;function late(el){const b=el.querySelector('.ksf-g'),n=b?1:0,w=had;had=n;if(!n||w||performance.now()<1900||!b.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const h=b.offsetHeight;b.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:420,easing:'cubic-bezier(.32,.72,0,1)'})}
 function tile(){const L=fresh(),c=card()||(L[0]?{g:L.length===1?L[0].g.id:'',t:'',s:'Neue Teile in deinem Puzzle'}:null),A=(L.length?L.map(x=>x.g):st.games.filter(g=>!g.done)).slice(0,3);api.tileGo=c?c.g:A.length===1&&st.games.length===1?A[0].id:'';if(A.length)later();
- return `<div class="wm onb-wm two-w${c?' nw':''}"><button type="button" class="emh-d wm-c${A.length?'':' st'}" data-d="two">${A.length?pics(A):''}<i></i><span class="emh-cap"><b>Mit Freunden spielen</b><small>${esc(c?c.t?c.g?`${c.t}: ${c.s}`:c.t:c.s:'Ein großes Puzzle, ein Feld für jeden')}</small></span>${c?`<span class="two-go" aria-hidden="true">${esc(c.b||'Ansehen')}</span>`:''}</button></div>`}
+ return `<div class="wm onb-wm two-w${c?' nw':''}"><button type="button" class="emh-d wm-c${A.length?'':' st'}" data-d="two">${A.length?pics(A):''}<i></i><span class="emh-cap"><b>Mit Freunden spielen</b><small>${esc(c?c.t?c.g&&/*GMN*/!c.f?`${c.t}: ${c.s}`:c.t:c.s:'Ein großes Puzzle, ein Feld für jeden')}</small></span>${c?`<span class="two-go" aria-hidden="true">${esc(c.b||'Ansehen')}</span>`:''}</button></div>`}
 let lit=null;function light(){const b=document.getElementById('t-kept'),y=!!(/*DRW*/window.happyDraw?happyDraw.both():card())||/*STS*/!!(window.happySeat&&happySeat.lit());if(!b||y===lit)return;lit=y;b.classList.toggle('two-lit',y);b.setAttribute('aria-label',y?'Ember. Neues von Freunden':'Ember')}
 /*STS*/api.light=light;addEventListener('happy:two',light);addEventListener('load',()=>setTimeout(light));setTimeout(light);
 
 /* ---------- a link to a game: ?play=<game>. Who is not signed in signs in first ---------- */
 {const u=new URL(location.href),id=u.searchParams.get('play');if(id&&!u.searchParams.get('join')){u.searchParams.delete('play');history.replaceState(history.state,'',u.pathname+u.search+u.hash);if(/^[0-9a-f-]{36}$/.test(id)){
- const open=()=>{if(find(id))return api.go(id);look().then(()=>{if(find(id))api.go(id);else if(navigator.onLine===false)happyEmber.toast('Gerade keine Verbindung. Versuch es gleich noch einmal.');else happyEmber.toast('Dieses Puzzle ist nicht mehr bei deinen Spielen.')})};
+ const open=()=>{if(find(id))return api.go(id);look()/*GMN*/.then(()=>find(id)||fetch1(id).catch(()=>null)).then(()=>{if(find(id))api.go(id);else if(navigator.onLine===false)happyEmber.toast('Gerade keine Verbindung. Versuch es gleich noch einmal.');else happyEmber.toast('Dieses Puzzle ist nicht mehr bei deinen Spielen.')})};
  addEventListener('load',()=>setTimeout(()=>{if(uid()||find(id))open();else if(window.happyAcc){addEventListener('happy:in',()=>setTimeout(open,1500),{once:true});happyAcc.open('in')}},700))}}
  /* you were at a puzzle a moment ago, and the page was loaded again: there it is */
  else if(!u.search){let a=null;try{a=JSON.parse(sessionStorage.getItem(AT));sessionStorage.removeItem(AT)}catch(e){}if(a&&a.g&&Date.now()-a.t<18e5&&find(a.g)&&/^(#home)?$/.test(location.hash))addEventListener('load',()=>setTimeout(()=>{if(!happyEmber.pet&&find(a.g))api.go(a.g)},500))}}
@@ -7864,63 +7892,67 @@ return api})();
 window.happyDraw=(()=>{'use strict';
 const KEY='happy.draw',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',TW=()=>window.happyTwo;
 const uid=()=>{try{return JSON.parse(localStorage.getItem(TOK)).user.id||null}catch(e){return null}},ms=t=>t?Date.parse(t)||0:0,obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},STEPS=10,DAY=864e5;
-/* st: u = whose games these are (null = nobody signed in), at = when we last asked, off = the server's clock minus ours, games = as the server sees them with everything of ours on top, q = what still has to be sent, loc = what lies on this phone only: the lines you are drawing, tip = told once */
-const blank=u=>({u,at:0,off:0,games:[],q:[],loc:{},tip:{},old:[]});
+/* st: u = whose games these are (null = nobody signed in), at = when we last asked, off = the server's clock minus ours, games = as the server sees them with everything of ours on top, q = what still has to be sent, loc = what lies on this phone only: the lines you are drawing, tip = told once, pd = our count of open games minus the server's */
+const blank=u=>({u,at:0,off:0,games:[],q:[],loc:{},tip:{},old:[],pd:{}});
 let st=blank(null);
 function read(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}s=obj(s);const u=uid();if(!Array.isArray(s.games)||!Array.isArray(s.q))s=blank(u);
  /* somebody else signed in here, or nobody: the games of the last person go. Without an account your drawings wait, and come along when you sign in */
- if(s.u&&s.u!==u)s=blank(u);s.u=u;s.loc=obj(s.loc);s.tip=obj(s.tip);s.old=Array.isArray(s.old)?s.old:[];s.off=+s.off||0;s.at=+s.at||0;st=s}
+ if(s.u&&s.u!==u)s=blank(u);s.u=u;s.loc=obj(s.loc);s.tip=obj(s.tip);s.pd=obj(s.pd);s.old=Array.isArray(s.old)?s.old:[];s.off=+s.off||0;s.at=+s.at||0;st=s}
 /* a full phone: the lines of the oldest finished drawings go, the server has them */
 function keep(){for(let n=0;n<4;n++)try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch(e){const L=st.games.filter(g=>g.done&&!g.only&&!g.draft&&g.parts.some(p=>p.ink)).sort((a,b)=>ms(a.at)-ms(b.at)).slice(0,8);if(!L.length)return false;for(const g of L)for(const p of g.parts)delete p.ink}return false}
 /* one bell for all games with friends: Home, the lantern and the list listen to it */
 let tE=0;const tell=()=>{clearTimeout(tE);tE=setTimeout(()=>dispatchEvent(new Event('happy:two')),0)};
 const now=()=>new Date(Date.now()+st.off).toISOString();
-const find=g=>st.games.find(x=>x.id===g),seatMe=g=>(g.seats.find(s=>s.me)||{s:0}).s,seat=(g,i)=>i==null?null:g.seats.find(s=>s.s===i)||null;
+/* arch = finished games older than the newest sixty, asked for by "Finished". Only in memory */const arch=new Map(),find=g=>st.games.find(x=>x.id===g)||arch.get(g),seatMe=g=>(g.seats.find(s=>s.me)||{s:0}).s,seat=(g,i)=>i==null?null:g.seats.find(s=>s.s===i)||null;
 const quizMe=g=>g.guess.find(q=>q.s===seatMe(g)),fresh0=g=>({s:seatMe(g),step:1,right:false,gave:false,at:null,words:[]});
 
 /* ---------- one thing that you did, put on top of a game ---------- */
 function put(g,o){const t=o.t||now(),me=seatMe(g);
- if(o.k==='done'){const p=g.parts[o.part];if(!p)return;Object.assign(p,{ink:o.ink,cols:o.cols,strip:o.strip,done:true,at:t,by:o.chair==null?me:o.chair});if(o.chair==null)p.s=me;g.at=t;g.joined=true;if(g.kind==='paper'&&!g.guest&&!g.done&&g.parts.every(x=>x.done))g.done=t}
- else if(o.k==='help'){const p=g.parts[o.part];if(!p||p.done)return;let e=g.seats.find(s=>s.ember);if(!e)g.seats.push(e={s:Math.max(...g.seats.map(s=>s.s))+1,ember:true,here:true});Object.assign(p,{s:e.s,by:e.s,ink:o.ink,cols:o.cols,strip:o.strip,done:true,at:t});g.at=t;if(!g.done&&g.parts.every(x=>x.done))g.done=t}
+ if(o.k==='done'){const p=g.parts[o.part];if(!p)return;Object.assign(p,{ink:o.ink,cols:o.cols,strip:o.strip,done:true,at:t,by:o.chair==null?me:o.chair});if(o.chair==null)p.s=me;g.at=t;g.joined=true;if(g.kind==='paper'&&!g.guest&&!g.done&&g.parts.every(x=>x.done)){g.done=t;g.late=false}}
+ else if(o.k==='help'){const p=g.parts[o.part];if(!p||p.done)return;let e=g.seats.find(s=>s.ember);if(!e)g.seats.push(e={s:Math.max(...g.seats.map(s=>s.s))+1,ember:true,here:true});/* it was the part of a friend, who can still draw it */if(p.s!=null&&p.s!==me)p.was=p.s;Object.assign(p,{s:e.s,by:e.s,ink:o.ink,cols:o.cols,strip:o.strip,done:true,at:t});g.at=t;if(!g.done&&g.parts.every(x=>x.done))g.done=t}
  else if(o.k==='take'){const p=g.parts[o.part];if(p&&!p.done)p.s=me}
+ else if(o.k==='yes'){g.joined=true;g.seen=t}
  else if(o.k==='seen')g.seen=[t,g.at,g.done].filter(Boolean).reduce((a,b)=>ms(b)>ms(a)?b:a)
  else if(o.k==='say'){g.lines=g.lines.filter(l=>l.s!==me);if(o.body)g.lines.push({s:me,body:o.body,at:t});g.at=t;g.joined=true}
  else if(o.k==='more'||o.k==='give'||o.k==='try'){let q=quizMe(g);if(!q)g.guess.push(q=fresh0(g));g.joined=true;if(q.right||q.gave)return;if(o.k==='more')q.step=Math.max(q.step,Math.min(STEPS,o.step));else if(o.k==='give'){q.gave=true;q.step=STEPS;q.at=t;g.at=t}else{q.step=Math.max(q.step,Math.min(STEPS,o.step));/* the page may know the word (Ember's drawings), else only the server does */if(g.word&&o.word===g.word){q.right=true;q.at=t;g.at=t}else if(g.word&&!q.words.some(w=>w[0]===o.word)){q.words.push([o.word,q.step]);q.step=Math.min(STEPS,q.step+1)}else if(!g.word)q.wait=o.word}}
  else if(o.k==='title'){if(!g.title||g.tby===me){g.title=o.title||null;g.tby=o.title?me:null;g.at=t}}
  else if(o.k==='hang')g.hung=o.up?t:null/* when: the newest one is on the wall */
  else if(o.k==='undo'){for(const p of g.parts)if(p.by===me){p.ink=g.done?[]:null;p.gone=!!g.done;if(!g.done)Object.assign(p,{done:false,at:null,by:null,strip:null,cols:null})}}}
-const RPC={start:o=>['draw_start',o.a],done:o=>['draw_done',{g:o.g,part:o.part,ink:o.ink,strip:o.strip||null,cols:o.cols||[],chair:o.chair==null?null:o.chair}],keep:o=>['draw_keep',{g:o.g,part:o.part,ink:o.ink}],take:o=>['draw_take',{g:o.g,part:o.part}],help:o=>['draw_help',{g:o.g,part:o.part,ink:o.ink,strip:o.strip||null,cols:o.cols||[]}],seen:o=>['draw_seen',{g:o.g}],say:o=>['draw_say',{g:o.g,body:o.body}],try:o=>['draw_try',{g:o.g,word:o.word,step:o.step}],more:o=>['draw_more',{g:o.g,step:o.step}],give:o=>['draw_give',{g:o.g}],title:o=>['draw_title',{g:o.g,title:o.title||''}],hang:o=>['draw_hang',{g:o.g,up:o.up}],undo:o=>['draw_undo',{g:o.g}],leave:o=>['draw_leave',{g:o.g}],sit:o=>['draw_sit',{code:o.code}]};
+const RPC={start:o=>['draw_start',o.a],done:o=>['draw_done',{g:o.g,part:o.part,ink:o.ink,strip:o.strip||null,cols:o.cols||[],chair:o.chair==null?null:o.chair}],keep:o=>['draw_keep',{g:o.g,part:o.part,ink:o.ink}],take:o=>['draw_take',{g:o.g,part:o.part}],help:o=>['draw_help',{g:o.g,part:o.part,ink:o.ink,strip:o.strip||null,cols:o.cols||[]}],yes:o=>['draw_yes',{g:o.g}],seen:o=>['draw_seen',{g:o.g}],say:o=>['draw_say',{g:o.g,body:o.body}],try:o=>['draw_try',{g:o.g,word:o.word,step:o.step}],more:o=>['draw_more',{g:o.g,step:o.step}],give:o=>['draw_give',{g:o.g}],title:o=>['draw_title',{g:o.g,title:o.title||''}],hang:o=>['draw_hang',{g:o.g,up:o.up}],undo:o=>['draw_undo',{g:o.g}],leave:o=>['draw_leave',{g:o.g}],sit:o=>['draw_sit',{code:o.code}]};
 /* a game fresh from the server. The lines of a drawing come only when you open it (full), so what is already here stays. What is not sent yet goes on top again */
-function take(g,t){if(!g||!g.id||!Array.isArray(g.parts)||!Array.isArray(g.seats))return;if(st.q.some(o=>o.g===g.id&&o.k==='leave'))return;g.lines=g.lines||[];g.guess=(g.guess||[]).map(q=>({...q,words:q.words||[]}));g.opts=g.opts||[];const i=st.games.findIndex(x=>x.id===g.id),old=st.games[i];
+function take(g){if(!g||!g.id||!Array.isArray(g.parts)||!Array.isArray(g.seats))return;if(st.q.some(o=>o.g===g.id&&o.k==='leave'))return;g.lines=g.lines||[];g.guess=(g.guess||[]).map(q=>({...q,words:q.words||[]}));g.opts=g.opts||[];const i=st.games.findIndex(x=>x.id===g.id),old=st.games[i]||arch.get(g.id);
  if(old)g.parts.forEach((p,k)=>{const o=old.parts[k];if(!p.ink&&o&&o.ink&&o.at===p.at&&(p.done||p.s===seatMe(g)))p.ink=o.ink;if(!p.strip&&o&&o.strip&&o.at===p.at)p.strip=o.strip});if(!g.word&&old&&old.word)g.word=old.word;
- for(const o of st.q)if(o.g===g.id&&!/^(start|sit|keep)$/.test(o.k))put(g,o);if(i<0)st.games.unshift(g);else st.games[i]=g}
+ for(const o of st.q)if(o.g===g.id&&!/^(start|sit|keep)$/.test(o.k))put(g,o);if(i>=0)st.games[i]=g;else if(arch.has(g.id))arch.set(g.id,g);else st.games.unshift(g)}
 
 /* ---------- to the server ---------- */
 let sb=null;const client=()=>sb?Promise.resolve(sb):happyKeep.client().then(c=>sb=c);
 /* why it did not work: 'net' = try again later, 'no' = the server said no, 'off' = the server doesn't know drawings yet */
 const why=e=>{const c=String(e&&e.code||'');return /^(P0001|22|23)/.test(c)?'no':/^PGRST2|^42/.test(c)?'off':'net'};
 async function call(f,a){let r;try{const c=await client();r=await c.rpc(f,a||{})}catch(e){throw{why:'net'}}if(r.error)throw{why:why(r.error),msg:String(r.error.message||'')};const d=r.data;if(d&&d.now){st.off=ms(d.now)-Date.now()}return d}
-const next=()=>{const h=new Set(st.q.filter(o=>o.hold).map(o=>o.g));return st.q.find(o=>!h.has(o.g))};
+/* nb = not before: leaving waits a few seconds, so you can take it back */
+const next=()=>{const h=new Set(st.q.filter(o=>o.hold).map(o=>o.g));return st.q.find(o=>!h.has(o.g)&&!(o.nb>Date.now()))};
+/* wr = which of my moves the server took last, for every game. An answer to a question that is older than that knows less than this phone: old_ says so, and it is left out */
+let wn=0;const wr={},moved=id=>{wr[id]=++wn},old_=(id,n)=>(wr[id]||0)>n;
 let busy=null,tQ=0,miss=0;const sat={};
 const poke=(w=0)=>{clearTimeout(tQ);tQ=setTimeout(()=>flush(),w)};
-const drop=id=>{st.q=st.q.filter(x=>x.g!==id);st.games=st.games.filter(x=>x.id!==id);delete st.loc[id]};
+const drop=id=>{st.q=st.q.filter(x=>x.g!==id);st.games=st.games.filter(x=>x.id!==id);arch.delete(id);delete st.loc[id]};
 function flush(){if(busy)return busy;if(!st.q.length||!uid()||navigator.onLine===false)return Promise.resolve(!st.q.length);clearTimeout(tQ);const u=st.u;
  busy=(async()=>{while(uid()===u){const o=next();if(!o)break;o.f=1;let d;try{d=await call(...RPC[o.k](o))}catch(e){delete o.f;if(uid()!==u)break;if(e.why!=='no'){miss++;tell();break}
     st.q=st.q.filter(x=>x!==o);const g=find(o.g);
     /* the server says no: this one is out. A game that can't be on the server stays on this phone */
     if(o.k==='start'){st.q=st.q.filter(x=>x.g!==o.g);if(g)g.only=1}else if(/no seat|bad id/.test(e.msg))drop(o.g);else if((o.k==='done'||/not free|taken/.test(e.msg))&&g){/* two people took the same part, or something else was wrong: the lines wait on this phone, and the page looks again */if(o.ink)loc(o.g,'ink',o.ink);one(o.g)}keep();tell();continue}
-   if(uid()!==u||st.u!==u)break;miss=0;st.q=st.q.filter(x=>x!==o);if(o.k==='sit'&&!(d&&d.game))drop(o.g);else if(d&&d.game){take(d.game,d.now);if(o.k==='sit')sat[o.code]=d.game.id}keep();tell()}
-  return !st.q.length})().finally(()=>{busy=null;if(uid()&&next())poke(Math.min(60e3,3e3*2**Math.min(miss,5)))});return busy}
+   if(uid()!==u||st.u!==u)break;miss=0;st.q=st.q.filter(x=>x!==o);moved(o.k==='sit'&&d&&d.game?d.game.id:o.g);if(o.k==='sit'&&!(d&&d.game))drop(o.g);else if(d&&d.game){take(d.game);if(o.k==='sit')sat[o.code]=d.game.id}keep();tell()}
+  return !st.q.length})().finally(()=>{busy=null;if(!uid())return;if(next())poke(Math.min(60e3,3e3*2**Math.min(miss,5)));else{/* a leave that still waits goes out when its seconds are over, also when the app was closed in between */const w=Math.min(...st.q.map(o=>o.nb-Date.now()).filter(x=>x>0));if(w<6e4)poke(w+50)}});return busy}
 function add(o){const g=find(o.g);if(!g)return;o.t=now();if(o.k!=='keep')put(g,o);if(!g.only&&!g.draft){const l=st.q[st.q.length-1];if(l&&!l.f&&l.g===o.g&&l.k===o.k&&/^(seen|say|hang|keep|more|title)$/.test(o.k))st.q[st.q.length-1]=o;else st.q.push(o)}keep();tell();poke(o.k==='seen'?600:o.k==='keep'?8e3:0)}
 
 let asking=null;
 function look(){if(asking)return asking;const u=uid();if(!u||navigator.onLine===false)return Promise.resolve(false);
- asking=flush().then(()=>call('draw_all')).then(d=>{if(uid()!==u||st.u!==u||!d)return false;const L=d.games||[],was=st.games,own=was.filter(g=>!L.some(x=>x.id===g.id)&&(g.only||g.draft||g.guest||st.q.some(o=>o.g===g.id&&o.k==='start')));st.games=was.filter(g=>L.some(x=>x.id===g.id));L.slice().reverse().forEach(g=>take(g,d.now));st.games.push(...own);st.at=Date.now();for(const k in st.loc)if(k!=='?'&&!find(k))delete st.loc[k];keep();tell();return true},()=>false).finally(()=>{asking=null});return asking}
+ let n=0;asking=flush().then(()=>{n=wn;return call('draw_all')}).then(d=>{if(uid()!==u||st.u!==u||!d)return false;const L=d.games||[],was=st.games,own=was.filter(g=>!L.some(x=>x.id===g.id)&&(g.only||g.draft||g.guest||old_(g.id,n)||st.q.some(o=>o.g===g.id&&o.k==='start'))),late=L.filter(g=>old_(g.id,n)&&was.some(x=>x.id===g.id));st.games=was.filter(g=>L.some(x=>x.id===g.id));L.slice().reverse().forEach(g=>{if(old_(g.id,n))return;arch.delete(g.id);take(g)});late.forEach(g=>one(g.id,1));st.games.push(...own);if(d.places)for(const k in LIM)st.pd[k]=Math.max(0,taken(k)-d.places[k]);st.at=Date.now();for(const k in st.loc)if(k!=='?'&&!find(k))delete st.loc[k];keep();tell();return true},()=>false).finally(()=>{asking=null});return asking}
 /* one game with all its lines */
-function one(id,quick){const u=uid(),g=find(id);if(!u||!g||g.only||g.draft||g.guest||st.q.some(o=>o.g===id&&o.k==='start'))return Promise.resolve(false);return call('draw_one',{g:id,lines:!quick}).then(d=>{if(uid()!==u||st.u!==u)return false;if(d&&d.game)take(d.game,d.now);else drop(id);keep();tell();const x=find(id);return quick&&x&&!has(x)?one(id):true},()=>false)}
+function one(id,quick){const u=uid(),g=find(id);if(!u||!g||g.only||g.draft||g.guest||st.q.some(o=>o.g===id&&o.k==='start'))return Promise.resolve(false);const n=wn;return call('draw_one',{g:id,lines:!quick}).then(d=>{if(uid()!==u||st.u!==u)return false;if(old_(id,n))return find(id)?one(id,quick):false;if(d&&d.game)take(d.game);else drop(id);keep();tell();const x=find(id);return quick&&x&&!has(x)?one(id):true},()=>false)}
 /* are the lines of this drawing on the phone? */
 const has=g=>g.kind==='guess'?!!(g.parts[0]&&(g.parts[0].ink||g.parts[0].gone)):g.parts.every(p=>p.ink||p.gone||!g.done&&!(p.done&&p.by===seatMe(g)));
-const full=id=>{const g=find(id);return !g?Promise.resolve(false):has(g)?Promise.resolve(true):one(id).then(()=>{const x=find(id);return !!x&&has(x)})};
+const full=id=>{const g=find(id);return !g?Promise.resolve(false):has(g)?Promise.resolve(true):/* the others' lines come only once the server has the last part: mine, or Ember's, goes out first */(st.q.some(o=>o.g===id)?flush():Promise.resolve()).then(()=>one(id)).then(()=>{const x=find(id);return !!x&&has(x)})};
 /* while a game is open: every 15 seconds, more seldom when nobody touches the page */
 let wT=0,tch=Date.now(),wN=0;for(const k of['pointerdown','keydown'])addEventListener(k,()=>{tch=Date.now()},{passive:true,capture:true});
 function watch(id){clearInterval(wT);tch=Date.now();if(id)wT=setInterval(()=>{const q=Date.now()-tch,g=find(id);wN++;if(q>36e5||q>3e5&&wN%4)return;if(!document.hidden&&g&&g.seats.some(s=>!s.me&&!s.ember||g.code))one(id,has(g))},15e3)}
@@ -7930,20 +7962,32 @@ const name=s=>TW().name(s),others=g=>g.seats.filter(s=>!s.me&&!s.gone),list=L=>T
 const loc=(g,k,v)=>{const l=st.loc[g]||(st.loc[g]={});if(v===undefined)return l[k];if(v===null)delete l[k];else l[k]=v;return keep()};
 /* over = this guess has its end: they know it, or they looked */
 const over=q=>!!q&&(q.right||q.gave);
+/* since when a game is finished for me: a paper when it opened, a drawing of mine when everybody has guessed, a drawing of a friend when I know what it is. null = it still runs */
+const fin=g=>{if(g.kind==='paper'||g.mine)return g.done||null;const q=quizMe(g);return over(q)?q.at||g.done||g.at:null};
+/* does it belong among the games that run? A finished one stays there until you have opened it once, and comes back for something new */
+const row=g=>g.draft?!!((st.loc[g.id]||{}).ink||[]).length:!fin(g)||ms(fin(g))>ms(g.seen)||news(g).any;
+/* how many places are taken: games I began, that still run and still have another person in them. Never more than the server counts */
+const LIM={paper:6,guess:12},taken=k=>st.games.filter(g=>g.kind===k&&!g.draft&&!g.only&&!g.guest&&(g.begun??g.mine)&&!g.done&&!g.late&&now0()-ms(g.began)<30*DAY&&(g.free>0||g.seats.some(s=>!s.me&&!s.ember&&!s.gone))).length,now0=()=>Date.now()+st.off,places=k=>Math.max(0,taken(k)-(st.pd[k]||0));
+/* a friend left a paper that is not finished. part = the free part, or null when only mine is missing (mine). fresh = since you last looked */
+function left(g){if(g.kind!=='paper'||g.done||g.late||g.draft)return null;const s=g.seats.filter(s=>s.left&&!s.me).sort((a,b)=>ms(b.left)-ms(a.left))[0];if(!s)return null;const i=g.parts.findIndex(p=>!p.done&&p.s==null),me=seatMe(g),mine=i<0&&g.parts.every(p=>p.done||p.s===me);return i<0&&!mine?null:{name:name(s),s:s.s,part:i<0?null:i,mine,quiet:!!s.quiet,fresh:ms(s.left)>ms(g.seen)}}
 /* the ribbon: for whoever needed the fewest lines, when everybody has guessed or after three days. Two with the same number both get it. With one friend there is no contest */
 function ribbon(g){if(g.kind!=='guess')return[];const P=g.seats.filter(s=>!s.maker&&!s.gone),R=g.guess.filter(q=>q.right);if(P.length+(g.free||0)<2&&P.length<2||!R.length)return[];const all=!g.free&&P.every(s=>over(g.guess.find(q=>q.s===s.s)));if(!all&&Date.now()+st.off-ms(g.began)<3*DAY)return[];const m=Math.min(...R.map(q=>q.step));return R.filter(q=>q.step===m).map(q=>q.s)}
 /* what the others did since you last looked. who = their seats */
-function news(g){const me=seatMe(g),seen=ms(g.seen),W=new Set(),r={began:(!g.joined||/*STS*/!g.seen)&&!g.mine,done:false,part:0,know:0,line:null,title:false,who:[],any:false};if(g.draft)return r;
- if(r.began){const m=g.seats.find(s=>s.maker);if(m)W.add(m.s)}
+/* who began it with me: the one it belongs to, or the one who left it to me */
+const starter=g=>g.seats.find(s=>s.maker&&!s.me)||g.seats.find(s=>s.left&&!s.me)||g.seats.find(s=>!s.me&&!s.ember)||null;
+function news(g){const me=seatMe(g),seen=ms(g.seen),W=new Set(),r={began:(!g.joined||/*STS*/!g.seen)&&!(g.begun??g.mine),done:false,part:0,know:0,line:null,title:false,left:[],free:null,who:[],any:false};if(g.draft)return r;
+ if(r.began){const m=starter(g);if(m)W.add(m.s)}
  else{if(g.kind==='paper'){r.done=!!g.done&&ms(g.done)>seen;g.parts.forEach(p=>{if(p.done&&p.by!=null&&p.by!==me&&!(seat(g,p.by)||{}).ember&&ms(p.at)>seen){r.part++;W.add(p.by)}});if(r.done&&!W.size&&others(g).every(s=>s.ember))r.done=false;if(g.title&&g.tby!==me&&g.tby!=null&&r.done)W.add(g.tby)}
   else for(const q of g.guess)if(q.s!==me&&over(q)&&ms(q.at)>seen&&(g.mine||over(quizMe(g)))){r.know++;W.add(q.s)}
   /* words with a drawing to guess come when they know it: before that there is nothing to look at */if(g.kind!=='guess'||g.mine||over(quizMe(g)))for(const l of g.lines)if(l.s!==me&&ms(l.at)>seen){r.line=l;W.add(l.s)}}
- r.who=[...W].map(i=>seat(g,i)).filter(Boolean);r.any=r.began||r.done||r.part>0||r.know>0||!!r.line;return r}
+ const l=!r.began&&left(g);if(l&&l.fresh&&!l.quiet){r.free=l;/* left = who gave up a place since you looked, the same list as in the puzzle */r.left=g.seats.filter(s=>!s.me&&s.left&&!s.quiet&&ms(s.left)>seen)}r.who=[...W].map(i=>seat(g,i)).filter(Boolean);r.any=r.began||r.done||r.part>0||r.know>0||!!r.line||!!r.free;return r}
 /* in words. No verb with a name in it: in many languages the verb says "he" or "she" */
-const said=(g,w=news(g))=>w.began?g.kind==='guess'?'Ein Bild. Was ist das?':'Ein Blatt für dich':w.done?g.parts.length===2?'Beide Teile sind da':'Alle Teile sind da':w.know>1?`${w.know} neue Antworten`:w.know?'1 neue Antwort':w.part?'Noch ein Teil ist fertig':w.line?'Ein paar Worte für dich':'';
-const fresh=()=>st.games.map(g=>({g,w:news(g)})).filter(x=>x.w.any);
+const said=(g,w=news(g))=>w.began?g.kind==='guess'?'Ein Bild. Was ist das?':'Ein Blatt für dich':w.free&&w.free.mine?'Mal deinen Teil, dann geht das Blatt auf':w.free?`Der Platz von ${w.free.name} ist frei`:w.done?g.parts.length===2?'Beide Teile sind da':'Alle Teile sind da':w.know>1?`${w.know} neue Antworten`:w.know?'1 neue Antwort':w.part?'Noch ein Teil ist fertig':w.line?'Ein paar Worte für dich':'';
+const fresh=()=>st.games.map(g=>{const w=news(g);return{g,w,left:w.free?w.free.name:null}}).filter(x=>x.w.any);
 const loud=x=>!x.w.who.length||x.w.who.some(s=>!s.quiet);
 function card(){const L=fresh().filter(loud);if(!L.length)return null;const N=[...new Set(L.flatMap(x=>x.w.who.filter(s=>!s.quiet)).map(name))],one=L.length===1,x=L[0],who=few(N);
+ /* somebody left, and nothing else is new: one card, also when it was more than one game */
+ if(L.every(x=>x.left&&!x.w.who.length)&&new Set(L.map(x=>x.left)).size===1)return{g:one?x.g.id:'',names:[],f:true,t:`Der Platz von ${x.left} ist frei`,s:!one?'In mehreren Spielen':x.w.free.mine?'Mal deinen Teil, dann geht das Blatt auf':'Mit wem spielst du weiter?',b:'Ansehen'};
  return{g:one?x.g.id:'',names:N,t:N.length?`Neues von ${who}`:x.g.kind==='guess'?'Dein Bild':'Dein Blatt',s:one?said(x.g,x.w):'In mehreren Spielen',b:one?x.w.began?x.g.kind==='guess'?'Raten':'Malen':x.w.done?'Öffnen':'Ansehen':'Ansehen'}}
 
 /* ---------- what you do ---------- */
@@ -7955,15 +7999,32 @@ function begin(o){const id=uuid(),t=now(),S=o.seats.map((s,i)=>s.me?{s:i,me:true
 async function send(id,p,o={}){const g=find(id);if(!g)throw{why:'no',msg:'gone'};const L=o.seats||g.seats.map(s=>s.me?{me:1}:s.ember?{ember:1}:s.id?{id:s.id}:{name:s.name}),a={g:g.id,kind:g.kind,pic:g.pic,n:g.n,sd:g.sd,word:g.word,opts:g.opts,seats:L,grp:!!o.grp,part:p.part,ink:p.ink,strip:p.strip||null,cols:p.cols||[]};
  const alone=L.every(s=>s.me||s.ember);if(alone&&!o.grp){delete g.draft;const q={k:'start',g:id,a};st.q.push(q);put(g,{k:'done',...p});if(!uid())g.only=0;delete st.loc[id];keep();tell();poke();return g}
  /* only a new link needs the server now. To friends who are here already the drawing goes as soon as there is a connection */const known=!o.grp&&L.every(s=>s.me||s.ember||s.id),later=()=>{const P=window.happyFromUs&&happyFromUs.people?happyFromUs.people():[];delete g.draft;if(o.seats)g.seats=L.map((s,i)=>s.me?g.seats.find(x=>x.me):{s:i,id:s.id,name:(P.find(p=>p.id===s.id)||{}).name||''});st.q.push({k:'start',g:id,a});put(g,{k:'done',...p});delete st.loc[id];keep();tell();poke(4000);return g};
- if(known&&navigator.onLine===false)return later();
+ for(const q of st.q)if(q.k==='leave')delete q.nb;if(known&&navigator.onLine===false)return later();
  if(o.me&&!(window.happyFromUs&&happyFromUs.myName))await call('make_invite',{hello:'',grp:null,name:o.me,gid:null});
- let d;try{d=await call('draw_start',a)}catch(e){if(known&&e.why!=='no')return later();throw e}if(!d||!d.game)throw{why:'net'};delete g.draft;take(d.game,d.now);const x=find(id);if(x&&!x.parts[p.part].ink)x.parts[p.part].ink=p.ink;delete st.loc[id];keep();tell();if(window.happyFromUs&&happyFromUs.again)happyFromUs.again();return find(id)}
+ await rush();let d;try{d=await call('draw_start',a)}catch(e){if(known&&e.why!=='no')return later();throw e}if(!d||!d.game)throw{why:'net'};delete g.draft;moved(d.game.id);take(d.game);const x=find(id);if(x&&!x.parts[p.part].ink)x.parts[p.part].ink=p.ink;delete st.loc[id];keep();tell();if(window.happyFromUs&&happyFromUs.again)happyFromUs.again();return find(id)}
 /* one more friend for a drawing that is on its way */
-async function more(id,s,me){if(me&&!(window.happyFromUs&&happyFromUs.myName))await call('make_invite',{hello:'',grp:null,name:me,gid:null});const d=await call('draw_add',{g:id,seats:s.seats||[],grp:!!s.grp});if(!d||!d.game)throw{why:'net'};take(d.game,d.now);keep();tell();return find(id)}
+async function more(id,s,me){if(me&&!(window.happyFromUs&&happyFromUs.myName))await call('make_invite',{hello:'',grp:null,name:me,gid:null});await rush();const d=await call('draw_add',{g:id,seats:s.seats||[],grp:!!s.grp});if(!d||!d.game)throw{why:'net'};moved(id);take(d.game);keep();tell();return find(id)}
+/* a free part, or the part of somebody who never came, goes to somebody else. s = {id} or {name} */
+async function pass(id,part,s,me){if(me&&!(window.happyFromUs&&happyFromUs.myName))await call('make_invite',{hello:'',grp:null,name:me,gid:null});await rush();const d=await call('draw_pass',{g:id,part,seat:s});if(!d||!d.game)throw{why:'net'};moved(id);take(d.game);delete (st.loc[id]||{}).sent;keep();tell();if(window.happyFromUs&&happyFromUs.again)happyFromUs.again();return find(id)}
+/* Ember drew my part and I want to see the paper as it is */
+const asis=id=>flush().then(()=>call('draw_look',{g:id})).then(d=>{if(!d||!d.game)return false;moved(id);take(d.game);keep();tell();return true},()=>false);
+/* older finished games, page by page. before = the oldest "fin" you have. They come without their lines: some(ids) brings those of the pictures in view */
+const olds=(L,n)=>L.map(g=>{if(old_(g.id,n))return find(g.id);if(!st.games.some(x=>x.id===g.id)&&!st.q.some(o=>o.g===g.id&&o.k==='leave')&&!arch.has(g.id))arch.set(g.id,g);take(g);return find(g.id)}).filter(Boolean);
+const old=before=>{const n=wn;return call('draw_old',{before:before||null}).then(d=>({more:!!(d&&d.more),games:olds(d&&d.games||[],n)}))};
+async function some(ids){const L=[...new Set(ids)].filter(i=>{const g=find(i);return g&&!has(g)&&!g.only&&!g.draft});for(let i=0;i<L.length;i+=12){const n=wn,d=await call('draw_some',{ids:L.slice(i,i+12)});olds(d&&d.games||[],n)}if(L.length)keep();return ids.map(find).filter(Boolean)}
+/* out of a game. w = how long it can be taken back (back). What a friend still gets from me goes first */
+const gone=new Map();
+function leave(g,w=0){const x=find(g);if(!x)return;const only=x.only||x.draft||x.guest||st.q.some(o=>o.g===g&&o.k==='start'&&!o.f),stay=o=>o.g!==g||o.f||!only&&/^(done|undo|say)$/.test(o.k);
+ if(w){const z={x,a:arch.has(g),q:st.q.filter(o=>!stay(o)),loc:st.loc[g],only};gone.set(g,z);setTimeout(()=>{if(gone.get(g)===z)gone.delete(g);flush()},w+80)}
+ st.q=st.q.filter(stay);if(!only)st.q.push(w?{k:'leave',g,nb:Date.now()+w}:{k:'leave',g});st.games=st.games.filter(y=>y!==x);arch.delete(g);delete st.loc[g];keep();tell();if(!w)poke()}
+/* a leaving that still waits holds a place on the server: before something new starts, it goes */
+const rush=()=>{for(const o of st.q)if(o.k==='leave')delete o.nb;return flush()};
+/* "Bring it back". false = too late, it is with the server already */
+function back(g){const z=gone.get(g),o=st.q.find(o=>o.k==='leave'&&o.g===g);gone.delete(g);if(!z||!z.only&&(!o||o.f))return false;st.q=[...st.q.filter(y=>y!==o),...z.q];if(z.loc)st.loc[g]=z.loc;z.a?arch.set(g,z.x):st.games.unshift(z.x);keep();tell();poke();return true}
 /* the words and the link that go to a friend. s = a seat that waits (its own link), 'all' = one link for a group */
-function share(g,s){const me=window.happyFromUs&&happyFromUs.myName||'',c=s==='all'?g.code:s&&s.code,q=g.kind==='guess';
+function share(g,s){const me=window.happyFromUs&&happyFromUs.myName||'',mk=!g.mine&&over(quizMe(g)),c=s==='all'?g.code:s&&s.code,q=g.kind==='guess';
  if(c)return{text:q?me?`${me} hat auf Happember etwas für dich gemalt. Errätst du, was es ist?`:'Ich hab auf Happember etwas für dich gemalt. Errätst du, was es ist?':me?`${me} hat auf Happember ein Bild mit dir angefangen. Ein Teil gehört dir.`:'Ich hab auf Happember ein Bild mit dir angefangen. Ein Teil gehört dir.',url:SITE+'?join='+encodeURIComponent(c)+(me?'&from='+encodeURIComponent(me):'')+(s&&s.name?'&to='+encodeURIComponent(s.name):'')+'&play='+(q?3:2)};
- return{text:q?'Schau, was ich auf Happember gemalt habe. Errätst du, was es ist?':g.done?'Unser Bild auf Happember ist fertig. Komm und schau!':'Mein Teil von unserem Bild auf Happember ist fertig.',url:SITE+'?draw='+g.id}}
+ return{text:mk&&q?quizMe(g).right?'Ich weiß, was du auf Happember gemalt hast!':'Ich hab dein Bild auf Happember gesehen!':q?'Schau, was ich auf Happember gemalt habe. Errätst du, was es ist?':g.done?'Unser Bild auf Happember ist fertig. Komm und schau!':'Mein Teil von unserem Bild auf Happember ist fertig.',url:SITE+'?draw='+g.id}}
 /* ---------- a friend with the link, before they sign in ---------- */
 async function peek(code){const d=await call('draw_peek',{code});if(!d||!d.id)return null;const old=find(d.id);if(old&&!old.guest)return old;const g={id:d.id,kind:d.kind,pic:d.pic,n:d.n,sd:d.sd,opts:d.opts||[],word:null,mine:false,began:d.began,at:d.at,done:null,seen:null,joined:false,hung:false,title:null,tby:null,seats:d.seats.map(s=>s.maker?{...s,name:d.from,here:true}:s),parts:d.parts,lines:[],guess:old&&old.guess||[],guest:1,code,from:d.from,t0:old&&old.t0||Date.now()};
  if(!st.q.some(o=>o.g===d.id&&o.k==='sit'))st.q.push({k:'sit',g:d.id,code,hold:1});take(g);keep();tell();return find(d.id)}
@@ -7977,23 +8038,21 @@ read();for(const g of st.games)if(g.guest&&Date.now()-g.t0>14*DAY)g.dead=1;for(c
 const mayBe=()=>{try{return !!uid()&&(localStorage.getItem('fru-mem')==='1'||st.games.length>0||st.q.length>0)}catch(e){return false}};
 const read0=()=>{if(busy||asking)return;read();tell()};let t1=0;const soon=(w=1500)=>{clearTimeout(t1);t1=setTimeout(()=>{if(mayBe()&&!document.hidden)look()},w)};
 addEventListener('load',()=>soon());if(document.readyState==='complete')soon();
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(st.q.length)flush();return}read0();if(Date.now()-st.at>6e4)soon(400);else if(st.q.length)flush()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){/* you go: what waited for "Bring it back" goes now */for(const o of st.q)delete o.nb;gone.clear();if(st.q.length)flush();return}read0();if(Date.now()-st.at>6e4)soon(400);else if(st.q.length)flush()});
 addEventListener('pageshow',e=>{if(e.persisted){read0();soon(400)}});
 addEventListener('online',()=>poke(700));addEventListener('happy:in',()=>{sb=null;read0();setTimeout(()=>{if(uid())look()},1000)});addEventListener('happy:gone',()=>{watch();st=blank(uid());keep();tell()});
 addEventListener('storage',e=>{if(e.key===KEY||e.key===TOK)read0()});
 
-const api={STEPS,get games(){return st.games},get:find,me:seatMe,seat,quiz:quizMe,over,ribbon,news,said,fresh,card,when,others,begin,send,more,share,peek,sit,look,one,full,has,watch,flush,loc,get old(){return st.old},get asked(){return st.at},
+const api={STEPS,get games(){return st.games},get:find,me:seatMe,seat,quiz:quizMe,over,ribbon,news,said,fresh,card,when,others,begin,send,more,pass,asis,share,peek,fin,row,left,starter,back,leave,rush,some,old,get places(){return{paper:places('paper'),guess:places('guess')}},room:k=>places(k)<(LIM[k]||1),sit,look,one,full,has,watch,flush,loc,get words(){return st.old},get asked(){return st.at},
  /*STS: what a guest did, still waiting for the seat*/held:()=>st.q.filter(o=>o.k==='sit'&&o.hold).map(o=>({id:o.g,code:o.code})),guest:c=>st.games.some(g=>g.guest&&g.code===c&&(g.guess.length>0||g.parts.some(p=>p.by===seatMe(g)))),
- done:(g,p)=>{add({k:'done',g,...p});loc(g,'ink',null)},draft:(g,part,ink)=>{const ok=loc(g,'ink',ink),x=find(g);if(x&&!x.draft&&!x.only&&!x.guest)add({k:'keep',g,part,ink});return ok},take:(g,part)=>add({k:'take',g,part}),help:(g,p)=>add({k:'help',g,...p}),seen:g=>{const x=find(g);if(x&&!x.guest)add({k:'seen',g})},say:(g,body)=>add({k:'say',g,body}),title:(g,t)=>add({k:'title',g,title:t}),hang:(g,up)=>add({k:'hang',g,up}),undo:g=>add({k:'undo',g}),
+ done:(g,p)=>{add({k:'done',g,...p});loc(g,'ink',null)},draft:(g,part,ink)=>{const ok=loc(g,'ink',ink),x=find(g);if(x&&!x.draft&&!x.only&&!x.guest)add({k:'keep',g,part,ink});return ok},take:(g,part)=>add({k:'take',g,part}),help:(g,p)=>add({k:'help',g,...p}),yes:g=>add({k:'yes',g}),seen:g=>{const x=find(g);if(x&&!x.guest)add({k:'seen',g})},say:(g,body)=>add({k:'say',g,body}),title:(g,t)=>add({k:'title',g,title:t}),hang:(g,up)=>add({k:'hang',g,up}),undo:g=>add({k:'undo',g}),
  step:(g,n)=>add({k:'more',g,step:n}),give:async g=>{add({k:'give',g});await flush();return one(g)},
  /* a guess. Gives true, false, or null = no connection, the answer comes later */
  async guess(g,w){const x=find(g);if(!x)return null;const q=quizMe(x)||fresh0(x),n=q.step;if(x.word){add({k:'try',g,word:w,step:n});return x.word===w}
   if(x.guest){let d;try{d=await ask(x,w,n)}catch(e){return null}if(!d)return null;let y=quizMe(x);if(!y)x.guess.push(y=fresh0(x));if(d.right){y.right=true;y.at=now();x.word=w;y.step=n}else{if(!y.words.some(v=>v[0]===w))y.words.push([w,n]);y.step=Math.min(STEPS,n+1)}st.q.push({k:'try',g,word:w,step:n});keep();tell();return !!d.right}
   add({k:'try',g,word:w,step:n});await Promise.race([flush(),new Promise(f=>setTimeout(f,9e3))]);const y=quizMe(find(g)||x);return !y||y.wait===w?null:!!y.right},
- leave:g=>{const x=find(g);if(!x)return;const only=x.only||x.draft||x.guest||st.q.some(o=>o.g===g&&o.k==='start'&&!o.f);st.q=st.q.filter(o=>o.g!==g||o.f);if(!only)st.q.push({k:'leave',g});st.games=st.games.filter(y=>y!==x);delete st.loc[g];keep();tell();poke()},
  report:g=>call('draw_report',{g}).then(()=>true,()=>false),
  /* words that could not go out yet */late:g=>(navigator.onLine===false||miss>0)&&st.q.some(o=>o.g===g&&o.k==='say'),/* a line or a part that could not go out yet */owe:g=>(navigator.onLine===false||miss>0)&&st.q.some(o=>o.g===g&&/^(done|start|try)$/.test(o.k)&&!o.hold),
- open:()=>st.games.filter(g=>g.mine&&!g.done&&!g.draft).length,
  tip:k=>{if(st.tip[k])return false;st.tip[k]=1;keep();return true},
  /* the game you are at now: if the page is loaded again, it opens again */at(g){atG=g||null;mark()},go:(g,el,sh)=>TW().go(g,el,sh)};
 let atG=null;const AT='happy.draw.at',mark=()=>{try{atG?sessionStorage.setItem(AT,JSON.stringify({g:atG,t:Date.now()})):sessionStorage.removeItem(AT)}catch(e){}};addEventListener('pagehide',()=>atG&&mark());document.addEventListener('visibilitychange',()=>{if(document.hidden&&atG)mark()});
@@ -8007,11 +8066,11 @@ const paint=()=>{if(cvs().length)warm().then(()=>cvs().forEach(c=>{const g=find(
 const pap=(g,one)=>`<span class="drw-c${one?' one':''}" aria-hidden="true"><canvas data-g="${g.id}"></canvas></span>`;
 /* a puzzle and a drawing in one fan */
 const fan=(P,L)=>`<span class="two-fan" aria-hidden="true">${[...L.map(g=>`<span class="two-pr"><i>${pap(g)}</i></span>`),...P.map(g=>`<span class="two-pr"><i><canvas class="two-cv" data-g="${g.id}"></canvas></i></span>`)].slice(0,3).join('')}</span>`;
-const both=()=>{const T=TW(),a=T.card(),b=card();if(!b)return a;if(!a)return b;const N=[...new Set([...b.names,...a.names])];return{g:'',names:N,t:N.length?`Neues von ${few(N)}`:'Deine Spiele',s:'In mehreren Spielen',b:'Ansehen'}};
+const both=()=>{const T=TW(),a=T.card(),b=card();if(!b)return a;if(!a)return b;/* f = only a free place, in both the same one */if(a.f&&b.f&&a.t===b.t)return{...a,g:'',s:'In mehreren Spielen'};const N=[...new Set([...b.names,...a.names])];return{g:'',names:N,t:N.length?`Neues von ${few(N)}`:'Deine Spiele',s:'In mehreren Spielen',b:'Ansehen'}};
 function home(){const T=TW(),c=card();if(!c)return T.home();const P=T.fresh().filter(loud).map(x=>x.g),L=fresh().filter(loud).map(x=>x.g),x=both();if(P.length)/* it also wakes the drawer of the puzzles */T.home();later();
  return `<button type="button" class="ksf-g" data-k="game" data-g="${x.g}" data-v="${Math.max(...[...P,...L].map(g=>ms(g.at)))}">${x.g?pap(find(x.g),1):fan(P,L)}<span class="tx"><b${[...x.t].length>16?` class="lo${[...x.t].length>24?' xs':''}"`:''}>${esc(x.t)}</b><small>${esc(x.s)}</small><span class="go" aria-hidden="true">${esc(x.b)}</span></span></button>`}
 function tile(){const T=TW(),t=T.tile(),L=fresh(),G=L.length?L.map(x=>x.g):st.games.filter(g=>!g.done&&!g.draft);if(!G.length)return both()||T.fresh().length?t:t.replace(/<small>[^<]*<\/small>/,()=>`<small>${esc('Ein Puzzle oder ein Bild, für jeden ein Teil')}</small>`)/* not by its words: they are other words in each language */;const c=both(),P=(T.fresh().length?T.fresh().map(x=>x.g):L.length?[]:T.games.filter(g=>!g.done)),one=G.length+P.length===1;T.tileGo=c?c.g:one&&st.games.length+T.games.length===1?G[0].id:'';later();
- return `<div class="wm onb-wm two-w${c?' nw':''}"><button type="button" class="emh-d wm-c" data-d="two">${one?pap(G[0],1):fan(P.slice(0,2),G)}<i></i><span class="emh-cap"><b>Mit Freunden spielen</b><small>${esc(c?c.g?`${c.t}: ${c.s}`:c.t:'Ein Puzzle oder ein Bild, für jeden ein Teil')}</small></span>${c?`<span class="two-go" aria-hidden="true">${esc(c.b||'Ansehen')}</span>`:''}</button></div>`}
+ return `<div class="wm onb-wm two-w${c?' nw':''}"><button type="button" class="emh-d wm-c" data-d="two">${one?pap(G[0],1):fan(P.slice(0,2),G)}<i></i><span class="emh-cap"><b>Mit Freunden spielen</b><small>${esc(c?c.g&&!c.f?`${c.t}: ${c.s}`:c.t:'Ein Puzzle oder ein Bild, für jeden ein Teil')}</small></span>${c?`<span class="two-go" aria-hidden="true">${esc(c.b||'Ansehen')}</span>`:''}</button></div>`}
 Object.assign(api,{home,tile,both});
 
 /* ---------- a link to a drawing: ?draw=<game>. Who is not signed in signs in first ---------- */
@@ -9188,7 +9247,7 @@ const A=[
  ['music','Musik ändern',()=>'Ton für die ganze App','music sound song mute volume quiet vibe off musik ton lied stumm lautstarke ruhig aus','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Regen, Ventilator oder Bach',()=>'Ein gleichmäßiger Klang, auch beim Lesen','rain noise fan stream steady white background sound concentrate focus quiet window tent water regen rauschen ventilator bach weisses hintergrund ton konzentrieren konzentration ruhig fenster zelt wasser','fnd-r-music',()=>happyRdSound.openSheet()],
  ['me','Dein Konto',()=>'Anmelden, abmelden, anderes Gerät','account sign in login log logout signout out settings password email phone new delete profile name konto anmelden einloggen abmelden ausloggen passwort email handy neu loschen profil name','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}],
- /*NWS*/['new','Was ist neu',()=>'Embers Zeitung','new news whats what update updates changes changed latest feature features newspaper paper neu neues neuigkeiten nachrichten zeitung update aenderungen new','../news/tile5-'+(R0=>R0==='pt-BR'?'br':R0.slice(0,2)||'en')(document.documentElement.lang),()=>happyNews.open()],
+ /*NWS*/['new','Was ist neu',()=>'Embers Zeitung','new news whats what update updates changes changed latest feature features newspaper paper neu neues neuigkeiten nachrichten zeitung update aenderungen new','../news/tile6-'+(R0=>R0==='pt-BR'?'br':R0.slice(0,2)||'en')(document.documentElement.lang),()=>happyNews.open()],
  /*TOM*/['tell','Bring Ember zum Leuchten',()=>'Was kann besser werden? Sag es mir.','feedback better glow improve contact write message tell manu ember email mail us bug fault error broken problem idea suggestion wish support complaint review rate who made maker feedback kontakt schreiben nachricht manu email mail fehler problem idee vorschlag wunsch beschwerde meinung','fnd-r-tell',()=>happyTell.open()],
  /*LDY*/['priv','Datenschutz und Kontakt',()=>'Was Happember speichert und wie du uns schreibst','privacy private data contact email mail who made about legal imprint impressum terms gdpr cookies delete','fnd-r-me',()=>{location.href=happyPrivacy()}]
 ];
@@ -10259,7 +10318,7 @@ let jq=Promise.resolve();const spot=()=>{const q=LS.get('spot',0);return JOIN&&q
 function joinQ(){const q=spot();if(!goes(q))return;/*STS*/window.happyInvited=1;const c=JOIN;jq=(async()=>{const u=await who();if(!u)return;let name=me&&me.display_name||'';for(let i=0;!name&&i<16;i++){try{name=JSON.parse(localStorage.getItem('happy.name')||'""')||''}catch(e){}if(!name)await new Promise(ok=>setTimeout(ok,500))}
  if(!name)return;const j=await sb.rpc('join_invite',{code:c,name});if(j.error||!j.data||!/^(new|in)$/.test(j.data.state))return;const z=spot();if(z)LS.set('spot',{...z,go:0,done:j.data.state,g:j.data.group||''})})().catch(()=>{})}
 /*TWO*//* you are friends now: take the chair at the table, and sit down */
-const seated=(c,go,p=PLAY)=>/*DRW*/(p>1?happyDraw:happyTwo).sit(c).then(id=>{if(!id)toast('Dieser Platz ist nicht mehr frei.');else if(go)happyTwo.go(id)},()=>toast('Gerade keine Verbindung. Versuch es gleich noch einmal.'));
+const seated=(c,go,p=PLAY)=>/*DRW*/(p>1?happyDraw:happyTwo).sit(c).then(id=>{if(!id)toast('Diesen Platz gibt es nicht mehr. Fangen wir ein neues Spiel an?');if(go)/*GMN: without a game the page with all games comes */happyTwo.go(id||undefined)},()=>toast('Gerade keine Verbindung. Versuch es gleich noch einmal.'));
 /*GIF*//* you are friends now: the flowers are yours, and you see them */
 const flowered=(c,go)=>happyGift.takeIt(c).then(id=>{if(!id)toast('Diese Blumen sind nicht mehr da.');else if(go)happyGift.go({v:'come',id})},()=>toast('Gerade keine Verbindung. Versuch es gleich noch einmal.'));
 /*STS*//* what lies on the seat. One thing: it opens as its own invite does. More: the seat shows them all. Asked at once and without the library */
@@ -14243,7 +14302,7 @@ const cabM=/*@map*/{"p":{"pot":[0.33639,0.49455,0.11554,0.10409],"lid":[0.34797,
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,/*GIF*/cabGift=null,/*TWO*/cabTwo=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
-function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/de/cabin.js?v=d663a892';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/de/cabin.js?v=03d6a00e';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
 function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('Gleich da. Einen Moment.')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&(!p.sub||/*LTP*/p.cs)&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('Gerade keine Verbindung. Versuch es gleich noch einmal.')})}
 /* lines: lines.js wins, these only stand in when a key is missing there */
 if(typeof CABL==='object')Object.assign(LN,CABL);
@@ -14614,13 +14673,13 @@ function cabTwoRoom(){const T=window.happyTwo;if(!T)return;const F=[...T.fresh()
  const L=[...F.map(x=>x.g),...[...T.games,/*DRW*/...happyDraw.games.filter(g=>!g.draft)].filter(g=>!g.done&&!F.some(x=>x.g===g)).sort((a,b)=>a.at<b.at?1:-1)].slice(0,2),k=L.map(g=>g.id+g.at+F.some(x=>x.g===g)+T.others(g).map(s=>s.name)).join();if(cabTwoRoom.k===k&&PE.querySelectorAll('.cab-pr').length===L.length)return;cabTwoRoom.k=k;PE.querySelectorAll('.cab-pr').forEach(b=>b.remove());
  L.forEach(g=>{const b=document.createElement('button'),w=/*DRW*/cabGK(g).news(g),O=T.others(g),P=O.filter(s=>!s.ember),n=g.code&&!P.length?'':T.name((w.who.find(s=>!s.ember))||P[0]||O[0]);b.type='button';b.className='cab-pr'+(w.any?' nw':'');b.dataset.c='two';b.dataset.g=g.id;b.innerHTML='<s></s><i><u><canvas></canvas></u><b></b></i>';b.querySelector('b').textContent=P.length>1?`${n} +${P.length-1}`:n;b.setAttribute('aria-label',`${T.list([...P,...O.filter(s=>s.ember)].map(T.name))}${w.any?'. '+/*DRW*/cabGK(g).said(g,w):''}`);cabBX.append(b);g.kind?requestAnimationFrame(()=>cabTwo.paper(b.querySelector('canvas'),g)):cabTwo.mini(b.querySelector('canvas'),g,w,{w:240,h:202,pad:9})});cabTwoPut(pet.G)}
 /* she says once who was here */
-function cabTwoNews(){const T=window.happyTwo,F=T?[...T.fresh(),.../*DRW*/happyDraw.fresh()]:[];if(!F.length||pet.low)return '';const at=F.map(x=>x.g.at).sort().pop();if(cabS.tw===at)return '';cabS.tw=at;cabSave();const N=[...new Set(F.flatMap(x=>x.w.who).map(T.name))];return !N.length?'Es gibt etwas Neues von Freunden.':N.length===1?`${N[0]} war hier. Komm und schau.`:`${T.list(N.slice(0,3))} waren hier. Komm und schau.`}
+function cabTwoNews(){const T=window.happyTwo,F=T?[...T.fresh(),.../*DRW*/happyDraw.fresh()]:[];if(!F.length||pet.low)return '';const at=F.map(x=>x.g.at).sort().pop();if(cabS.tw===at)return '';cabS.tw=at;cabSave();/*GMN: somebody who gave up a place was not here to play */const Q=[...new Set(F.flatMap(x=>x.w.left||[]).map(T.name))],N=[...new Set(F.flatMap(x=>x.w.who.filter(s=>!(x.w.left||[]).includes(s))).map(T.name))];if(!N.length&&Q.length)return `${T.free(Q)}. Komm und schau.`;return !N.length?'Es gibt etwas Neues von Freunden.':N.length===1?`${N[0]} war hier. Komm und schau.`:`${T.list(N.slice(0,3))} waren hier. Komm und schau.`}
 addEventListener('happy:two',()=>{if(pet&&!pet.end){cabTwoRoom();/*DRW*/cabDrwWall();if(cabJig)cabJigWall()}});
 /*DRW: the string of lights. On it hang the three newest finished games, the ones you hung up first. A tap opens that game. Ember's own puzzle hangs last */
 /* how they hang: next to each other with a gap, in the middle of the string, never one on the other. A long drawing gets more room. All together at most 350 of the 1688 points of the room, else fewer hang */
 const cabStrY=x=>.268-.011*((x-.8165)/.061)**2,cabStrAsk=new Set;
 function cabStrLay(G){const T=window.happyTwo,at=g=>Date.parse(g.done&&g.done!==true?g.done:g.at)||0,Q=cabJig&&cabJig.has()&&cabJig.wallPic(),own=Q?{own:1,o:Q.o==='P'?.75:4/3}:null,size=e=>{const o=e.o;if(o<1){e.h=104;e.w=104*o}else if(o>2.4){e.w=Math.min(o*50,230);e.h=e.w/o}else{e.w=Math.min(80*o,o>1.6?120:106);e.h=e.w/o}return e},A=[],sum=()=>A.reduce((n,e)=>n+e.w+12,-12)+(own?own.w+12:0);if(own)size(own);
- if(T&&cabTwo&&cabTwo.paper){const all=[...T.games,...happyDraw.games.filter(g=>!g.draft)].filter(g=>(g.done||g.hung)&&!cabGK(g).news(g).any).sort((a,b)=>(b.hung?1:0)-(a.hung?1:0)||(b.hung?Date.parse(b.hung)-Date.parse(a.hung):at(b)-at(a)));
+ if(T&&cabTwo&&cabTwo.paper){const all=[...T.games,...happyDraw.games.filter(g=>!g.draft)].filter(g=>g.hung/*GMN: only what you hung up. Take down really takes it down */&&!cabGK(g).news(g).any).sort((a,b)=>(b.hung?1:0)-(a.hung?1:0)||(b.hung?Date.parse(b.hung)-Date.parse(a.hung):at(b)-at(a)));
   /* the list from the server comes without the lines of a drawing: ask for the newest ones */all.slice(0,3).forEach(g=>{if(!g.kind||happyDraw.has(g)||cabStrAsk.has(g.id))return;cabStrAsk.add(g.id);happyDraw.full(g.id).then(ok=>{if(ok&&pet&&!pet.end)cabJigWall();else cabStrAsk.delete(g.id)},()=>cabStrAsk.delete(g.id))});
   for(const g of all){if(g.kind&&!happyDraw.has(g))continue;if(A.length+(own?1:0)>=3)break;A.push(size({g,o:g.kind?cabTwo.pen.shape(g):g.o==='P'?.75:4/3}));if(sum()>392){A.pop();break}}}
  if(own)A.push(own);const n=A.reduce((n,e)=>n+e.w+12,-12),z=Math.min(1,350/n),u=G.w/1688;let x=1378-n*z/2;for(const e of A){e.w*=z;e.h*=z;const c=(x+e.w/2)/1688;x+=e.w+12*z;e.w*=u;e.h*=u;e.x=c*G.w-e.w/2;e.y=cabStrY(c)*G.h}return A}
@@ -15790,7 +15849,8 @@ let P=null;
 function press(p){if(p.on||p.dead)return;p.on=true;p.t=performance.now();const r=p.r;
  if(!RM.matches)p.a=p.el.animate([{scale:1},{scale:p.s}],{duration:90,easing:OUT,fill:'forwards'});
  const g=document.createElement('i');g.className='fel-glow';g.setAttribute('aria-hidden','true');
- g.style.cssText=`left:${r.left+scrollX}px;top:${r.top+scrollY}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(p.el).borderRadius};--gx:${p.x-r.left}px;--gy:${p.y-r.top}px;--gr:${Math.max(56,Math.min(150,r.width*.6))}px`;
+ const gs=getComputedStyle(p.el),gr=Math.max(56,Math.min(150,r.width*.6)),/*GMN*/ge=(r.height<64||p.el.closest('.jg'))&&/^(transparent|rgba\(.*, 0\))$/.test(gs.backgroundColor)&&gs.backgroundImage==='none'&&gs.boxShadow==='none'&&!parseFloat(gs.borderTopWidth)?Math.ceil(gr*.74):0,/* never past the screen: a light over the edge makes the page of a phone wider, and everything jumps */gl=ge?Math.max(0,r.left-ge):r.left,gt=ge?Math.max(0,r.top-ge):r.top,gw=(ge?Math.min(document.documentElement.clientWidth,r.right+ge):r.right)-gl,gh=(ge?Math.min(innerHeight,r.bottom+ge):r.bottom)-gt;
+ g.style.cssText=`left:${gl+scrollX}px;top:${gt+scrollY}px;width:${gw}px;height:${gh}px;border-radius:${ge?0:gs.borderRadius};--gx:${p.x-gl}px;--gy:${p.y-gt}px;--gr:${gr}px`;
  if(!p.el.closest('dialog')){document.body.appendChild(g);p.g=g;p.ga=g.animate([{opacity:0,scale:1},{opacity:1,scale:RM.matches?1:p.s}],{duration:90,easing:OUT,fill:'forwards'});/*MOT*/let gn=0;const go=()=>{if(!g.isConnected)return;if(++gn>3&&gn%3){requestAnimationFrame(go);return}/*FST: measured every third frame, a long drag made the page be measured sixty times a second*/const q=p.el.isConnected&&p.el.checkVisibility({visibilityProperty:true,opacityProperty:true})?p.el.getBoundingClientRect():null;if(!q||Math.hypot(q.left+q.width/2-r.left-r.width/2,q.top+q.height/2-r.top-r.height/2)>14){g.animate([{opacity:getComputedStyle(g).opacity},{opacity:0}],{duration:70,fill:'forwards'}).onfinish=()=>g.remove();return}requestAnimationFrame(go)};requestAnimationFrame(go)}}
 function release(p,cancel){if(!p||p.done)return;p.done=true;clearTimeout(p.w);if(cancel&&!p.on){p.dead=true;return}
  press(p);const left=cancel?0:Math.max(0,95-(performance.now()-p.t));                    /* a quick tap still shows a full press */
@@ -19500,6 +19560,9 @@ const puzzle=()=>pet('home',()=>{let n=0;const t=()=>{const b=document.querySele
 const game=i=>{const T=window.happyTwo,D=window.happyDraw;if(T){D&&D.loc&&D.loc('?','g',i);T.go()}};
 /* newest first: a name that never changes, the day, up to 3 stories: picture, headline, one line, what the link says, where it goes */
 const EDS=[
+{id:'2026-12-26f',d:[2026,11,26],s:[
+ {im:IMG+'games.webp',at:'50% 50%',h:'Alle deine Spiele auf einer Seite',p:'Mach bei einem weiter, oder fang ein neues an.',a:'Deine Spiele ansehen',go:()=>window.happyTwo&&happyTwo.go()},
+ {im:IMG+'wall.webp',at:'50% 34%',h:'Fertige Spiele noch einmal ansehen',p:'Sie hängen an einer Lichterkette. Such nach Namen oder Monat.',a:'Die fertigen ansehen',go:()=>window.happyTwo&&happyTwo.go('old')}]},
 {id:'2026-12-26e',d:[2026,11,26],s:[
  {im:IMG+'gift.webp',at:'60% 45%',h:'Geschenke kommen jetzt verpackt',p:'Sie stehen über dem Feuer. Zieh am Band.',a:'Blumen verschenken',go:()=>window.happyGift&&happyGift.pick()},
  {im:IMG+'petals.webp',at:'50% 45%',h:'Antworte mit Blütenblättern',p:'Halt die Blumen fest, lass los, und Blütenblätter fliegen zurück.',a:'Dein Regal ansehen',go:()=>window.happyGift&&happyGift.go({v:'shelf',base:'home'})},
@@ -19613,7 +19676,7 @@ function open(o,q,from){if(V||performance.now()-last<(from==='menu'?300:700))ret
  v.querySelector('.nws-x').focus({preventScroll:true,focusVisible:false})}
 
 /* ---------- 3 it lives in her menu: on the upper edge, beside her ---------- */
-let I=null,fly=0;const ART='5',side=L==='ar'?-1:1;
+let I=null,fly=0;const ART='6',side=L==='ar'?-1:1;
 /* only on the first page of the menu, not in her settings or on a heavy day */
 const inMenu=()=>{const s=$('embSh');return!!s&&s.classList.contains('emb-on')&&!!s.querySelector('.tdy-gear')};
 /* the middle of the paper that lies there, and its width. Worked out from the size of the menu, because the menu still moves */
@@ -19718,7 +19781,7 @@ return{seat,after,home,view,leave,opened,can,may,offer,shown,yes,notNow}})();
 html.phn-doc:not(.hld-off) :is(.kep-sh,.emb-scr,.hlp-solo,.hnv-sheet,.snd-lyr.on,.futv,.pcv,.h4-sh,.frs-sh,.fru-sh,.jar-dim,#rdR .rd-bar,dialog.pl,#lnPl){touch-action:pinch-zoom}
 html.phn-doc:not(.hld-off) [data-st]{touch-action:pinch-zoom!important}
 html.phn-doc:not(.hld-off) [data-st=x]{touch-action:pan-x pinch-zoom!important}
-html.phn-doc:not(.hld-off) :is([data-st],.kep-sh,.fru-sh) :is(.cw-vr,.cw-q,.sts-g,.fru-trk,.fru-arc-sl,.fru-chips,.gr-st){touch-action:pan-x pinch-zoom}
+html.phn-doc:not(.hld-off) :is([data-st],.kep-sh,.fru-sh) :is(.cw-vr,.cw-q,.sts-g,.fru-trk,.fru-arc-sl,.fru-chips,.gr-st,.tgm-s,.tgo-n,.tgo-r,.tgo-g){touch-action:pan-x pinch-zoom}
 html.phn-doc :is(.snd-sheet,.hnv-pan,.jar-card,.futv-in,.pcv-in,.fru-sl,.bk-open,.det-one,.dw-line,[role=dialog] textarea){overscroll-behavior-y:contain}
 }
 </style>
