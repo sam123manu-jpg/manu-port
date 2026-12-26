@@ -33,10 +33,15 @@ Between 21:00 and 22:24 the robot ran the full check 10 times for 4 updates. So:
 
 ## Every button answers a finger (checks/tap.js, 26 Dec)
 Back was dead on the flower pages: an invisible layer lay over it. The tests had gone back by code, and code reaches a button through any layer. Now one check for all rooms: it takes the rooms from Find by itself, touches their buttons at their place on the screen, looks at the screens behind them, and touches Back there.
-- `node checks/tap.js <happy folder> phone home,sit` = some rooms only. `V=1` tells each step. A room without a tile in Find: add its word to WORD.
-- It is BAD only if a person SEES the button (it takes the button away and compares two pictures), it is out of reach twice at the same place, and the touch does not close the layer. Seen windows on top, dimmed pages and things under the top menu are no faults.
-- It also scrolls down each page and looks again, and it ends a page that takes more than 2.5 GB of memory and says after which button. It found both on its first day: the invisible newspaper button on Home, and the cabin that takes more and more memory after a game with "Reduce motion" (`proof/memory.js` shows the numbers).
+- `node checks/tap.js <happy folder> phone home,sit` = some rooms only; `phone 2/4` = the second of four shares, about 80 seconds each. `V=1` tells each step. A room without a tile in Find: add its word to WORD. The robot runs eight shares on two computers (groups tap-1 phone, tap-2 laptop). 56 runs on GitHub on 26 Dec without one wrong stop: since then it can stop an update.
+- It is BAD only if a person SEES the button (it takes the button away and compares two pictures), it is out of reach three times at the same place with all pictures loaded, the layer on top paints nothing there itself, and the touch does not just close that layer. Seen windows on top, dimmed pages and things that pass under a bar at the top are no faults.
+- "NOT LOOKED AT ... no time" = the computer was too slow for all buttons. Never read that as a pass for those rooms.
+- CHANGED tap.js? Run it on old versions too: it must still find Back and Sound in "Flowers" (a60218eb, phone, sit) and the newspaper button on Home (2555107d, phone, home). A repair on 26 Dec made it blind for all of them, and only this showed it.
+- Memory: checks/heavy.js goes into each cabin game, stays 5 seconds, goes back and measures. 2555107d is over 1,500 MB after the meadow, right is about 500 MB.
 - Blind: screens for signed-in people, First Light, buttons drawn in a canvas. Tests of your own part must cover those, with a finger.
+
+## Arabic shows every room like English (checks/mirror.js, 26 Dec)
+Arabic is turned around. The big cabin slid out of the screen there, and only a picture showed it. The check opens each room of Find in both languages on a phone size and compares WHICH buttons a finger reaches (class names, not words, and not only how many: behind a lost room it reaches the page). Right is 93 to 100%, a pushed-away cabin gives 55%, BAD is under 65%, twice. In an English-only try a new room is not in Arabic yet: there it only warns, that is right.
 
 ## What it can not see
 A real iPhone (touch, Face ID, bars, memory), real emails, the real Supabase, YouTube, if a picture looks good, if words are right for a native reader. So look at pictures of what you changed, on a phone and a laptop.
