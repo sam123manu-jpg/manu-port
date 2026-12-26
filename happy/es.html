@@ -9733,7 +9733,7 @@ return{I,House,win,wall,row,village,night,/*CHR*/chair,chairNight,nameOk,bar,one
 .fru-seal .fru-stx b{display:block;font-size:clamp(72px,24vw,104px);font-weight:800;letter-spacing:-.06em;line-height:1;margin:4px 0 6px}
 .fru-seal .fru-stx b.fru-lw{font-size:clamp(50px,15vw,72px);letter-spacing:-.045em}
 /* a sealed note opening: seal breaks, light spills out */
-.fru-env.fru-cov{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg)}
+.fru-env.fru-cov{pointer-events:none;position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg)}
 .fru-sl.fru-was .fru-note{opacity:0;transform:translateY(26px) scale(.95)}
 .fru-sl.fru-was .fru-sun{opacity:0}
 .fru-sl.fru-was.fru-opn .fru-note{opacity:1;transform:rotate(var(--r,-2deg));transition:opacity .6s .6s,transform .9s .6s cubic-bezier(.22,1,.36,1)}
@@ -12160,7 +12160,7 @@ html[dir=rtl] .emb-pet.cab :is(p,b,small,h2,h3,li,span,button),html[dir=rtl] .ck
 .cab-dr.pz{padding:3px!important;background:#FFFBF2}@media(hover:hover){.cab-dr:hover{transform:rotate(1.6deg)}}
 .cab-jig-frame::before{content:"";position:absolute;left:50%;top:-9px;width:7px;height:16px;margin-left:-3.5px;border-radius:2px;background:linear-gradient(90deg,#B98A3E,#F0CC82 45%,#A5752E);z-index:1}
 /* a letter opens over the room */
-html.pet-on :is(.fru-ly,.fru-sh){z-index:82}
+html.pet-on :is(.fru-ly,.fru-sh,/*SMJ*/.jar-sh){z-index:82}
 @media(prefers-reduced-motion:reduce){.cab-dish.hot::before,.cab-letter.nw i{animation:none}}
 /* the buttons of the cabin: smooth and round, as on the pages of the flowers. Orange = go, cream = another way, green = quiet */
 .emb-pet .cab-b{--b1:#FFF6E3;--b2:#EBD6B0;--b3:#B99A6A;min-height:56px;padding:0 24px;border-radius:29px;text-shadow:none}
@@ -12180,6 +12180,7 @@ html.pet-on :is(.fru-ly,.fru-sh){z-index:82}
 @media(max-height:620px) and (max-width:639px) and (orientation:portrait){.emb-pet .cab-b[data-pl]{min-height:50px}}
 /* held sideways the string of lights runs behind the sound button */
 @media(max-height:480px){.emb-pet.cab-wd:not(.cabck):not(.sub) .pet-s{background:rgba(24,40,28,.72);border-radius:50%}}
+/* SMJ CSS */.cab-jar i img{transform-origin:50% 88%}.cab-fl{position:absolute;pointer-events:none;max-width:none;transform-origin:50% 50%}
 /* BIG CSS END */
 /* CABIN CSS END */
 </style>
@@ -12972,7 +12973,7 @@ function closePet(fromPop){if(!pet||pet.end)return;const now=performance.now(),p
  if(pout&&ac)pout.gain.setTargetAtTime(0,ac.currentTime,.15);sound(0,1);E.ts=1;
  setTimeout(()=>{if(pet!==p)return;pet=null;PE.hidden=true;dispatchEvent(new Event('happy:petend'));PE.style.transitionDelay='';D.classList.remove('pet-on');lower();express('happy',2);const f=openPet.f;if(f&&f.isConnected&&f!==document.body)try{f.focus({preventScroll:true})}catch(_){}},Math.max(d,p.from?1080:720));
  if(!fromPop&&history.state&&history.state.hx==='pet')history.go(deep)}
-addEventListener('popstate',()=>{if(pet&&!pet.end&&!(history.state&&history.state.hx==='pet'))closePet(true)});
+addEventListener('popstate',()=>{if(pet&&!pet.end&&!(history.state&&/^(pet|jar)$/.test(history.state.hx)))closePet(true)});
 function petSay(s,ms){clearTimeout(petSayT);PSAY.classList.remove('qk');const put=()=>{PSAY.textContent=s;PSAY.classList.add('on');if(ms)petSayT=setTimeout(()=>PSAY.classList.remove('on'),ms)};if(PSAY.classList.contains('on')&&PSAY.textContent!==s){PSAY.classList.remove('on');petSayT=setTimeout(put,600)}else put()}
 /* the breath words change at once, so the word is there when she does it */
 function petWord(w){clearTimeout(petSayT);PSAY.classList.add('qk','on');PSAY.textContent=w;if(!RM&&PSAY.animate)PSAY.animate([{opacity:0,filter:'blur(5px)'},{opacity:1,filter:'none'}],{duration:320,easing:'ease-out'})}
@@ -12998,7 +12999,7 @@ HIT.addEventListener('pointermove',e=>{if(pet&&PP.on){PP.x=e.clientX;PP.y=e.clie
  ps.d+=Math.hypot(e.clientX-ps.lx,e.clientY-ps.ly);ps.lx=e.clientX;ps.ly=e.clientY;lookAt(e.clientX,e.clientY,.5);express('happy',.9);E.lean=clamp((e.clientX-E.x)/E.r,-1,1)*.8;E.flare=Math.max(E.flare,.12);
  if(ps.d>E.r*3&&performance.now()-ps.t>380&&openPet('home')){petDown(e);PP.over=false}});
 {const off=()=>{if(ps&&ps.go&&!pet){E.hop=6;express('happy',1.4)}ps=null;petUp()};HIT.addEventListener('pointerup',off);HIT.addEventListener('pointercancel',off);for(const k of['pointerup','pointercancel','blur'])addEventListener(k,()=>setTimeout(()=>ps=null),true)}
-addEventListener('keydown',e=>{if(!pet||pet.end||/*CAB*/D.classList.contains('fl-open'))return;if(e.key==='Escape'){e.stopPropagation();/*GIF*/if(pet.gi&&cabGift.esc())return;pet.sub?history.back():closePet()}
+addEventListener('keydown',e=>{if(!pet||pet.end||/*CAB*/D.classList.contains('fl-open')||/*SMJ*/D.classList.contains('jar-open'))return;if(e.key==='Escape'){e.stopPropagation();/*GIF*/if(pet.gi&&cabGift.esc())return;pet.sub?history.back():closePet()}
  else if(e.key===' '&&!e.target.closest('button,.hlp,textarea,/*TWO*/input')){e.preventDefault();petBed();petKey=true}
  else if(e.key==='Tab'){const L=[...PE.querySelectorAll('button:not(:disabled),a[href],select,textarea')].filter(b=>b.offsetParent&&getComputedStyle(b).visibility!=='hidden'/*CAB*/&&!b.closest('[inert]')),i=L.indexOf(document.activeElement);e.preventDefault();L[(i+(e.shiftKey?-1:1)+L.length)%L.length].focus()}},true);
 addEventListener('keyup',e=>{if(e.key===' ')petKey=false});
@@ -13772,7 +13773,7 @@ for(const k in LN)LN[k]=LN[k].map(s=>W[s]||s)}
 /* ROOM START (23 Dec 2026): Ember's cabin, the new place for her page. She sits in the fire of the stove, her toys lie around in the room.
    Two moods, one room: normal (she is awake, toys, cook) and quiet (lights low, breathe with me, the lake, talk to someone).
    Source: happy-web/extras/cabin/ (room.js, room.css, splice.py). How the parts fit: CONTRACT.md. The toys themselves are in block PLY. */
-const cabM=/*@map*/{"p":{"pot":[0.33639,0.49455,0.11554,0.10409],"lid":[0.34797,0.47318,0.09238,0.06136],"pan":[0.31484,0.515,0.11365,0.08182],"potall":[0.33639,0.47318,0.11554,0.12546],"book":[0.31511,0.50136,0.03609,0.08273],"pad":[0.56531,0.49727,0.03717,0.06818],"bowl":[0.62295,0.49318,0.04902,0.05727],"cray":[0.80986,0.58909,0.08107,0.09727],"drum":[0.6725,0.705,0.04929,0.07909],"letter":[0.58982,0.48091,0.04067,0.05273],"lake":[0.527,0.3,0.1112,0.1045],"lamp":[0.68758,0.30136,0.03151,0.14864],"size":[1688,1000],"ember":[0.6083,0.7389,0.0224],"window":[0.1063,0.0897,0.1749,0.5563],"mouth":[0.565,0.603,0.0875,0.147],"floor":0.835,"potIn":[0.3665,0.527,0.055,0.012],"panIn":[0.373,0.541,0.045,0.01],"pebbles":[0.5335,0.742,0.03,0.052],"dish":[0.4502,0.531,0.0308,0.052],"jig-box":[0.71586,0.55909,0.08241,0.10727],"gard-can":[0.25243,0.6185,0.04194,0.0574],"gard-tap":[0.25373,0.6264,0.03596,0.0416],"jig-frame":[0.8535,0.262,0.047,0.078]},"cook":{"board":{"p":{"size":[936,2026],"file":"board-p","board":[0.0376,0.4153,0.9247,0.26],"back":0.2958,"ember":[0.5,0.3249,0.1277],"window":[-0.3429,-0.467,1.6858,0.5672],"knife":[0.45593,0.42021,0.16568,0.26626],"knifeAt":[0.0694,0.24],"mortarIn":[0.5,0.4263,0.4232,0.3503],"eggbowlIn":[0.5,0.4731,0.4424,0.405],"sieveIn":[0.3049,0.485,0.2764,0.4337]},"l":{"size":[1728,1080],"file":"board-l","board":[0.3057,0.3767,0.3886,0.3784],"back":0.2028,"ember":[0.5,0.2451,0.0537],"window":[0.1457,-0.9075,0.7085,0.8256],"knife":[0.48148,0.38386,0.06963,0.38756],"knifeAt":[0.0694,0.24],"mortarIn":[0.5,0.4263,0.4232,0.3503],"eggbowlIn":[0.5,0.4731,0.4424,0.405],"sieveIn":[0.3049,0.485,0.2764,0.4337]}},"stove":{"p":{"size":[936,2026],"file":"stove-p","ember":[0.5724,0.6661,0.1678],"window":[-0.8657,-0.354,0.8855,0.5139],"mouth":[0.2241,0.5778,0.7205,0.2205],"logs":0.6788,"potIn":[0.4603,0.2929,0.3207,0.0782],"potLow":[0.4618,0.3632,0.2855,0.0747],"potRim":[0.4596,0.2633,0.3462,0.0818],"panIn":[0.4611,0.3269,0.2231,0.0564],"panLow":[0.4619,0.3604,0.1961,0.0513],"panRim":[0.4606,0.301,0.2357,0.0581],"pot":[-0.23497,0.0712,1.38992,0.4992],"lid":[-0.03616,0.10849,0.99109,0.29709],"pan":[-0.41243,0.12706,1.35794,0.42351],"spoon":[0.30846,-0.0278,0.5866,0.48197]},"l":{"size":[1728,1080],"file":"stove-l","ember":[0.5313,0.7692,0.0727],"window":[-0.0915,-0.761,0.3835,0.7708],"mouth":[0.3805,0.6367,0.3121,0.3308],"logs":0.7882,"potIn":[0.4828,0.2094,0.1389,0.1173],"potLow":[0.4835,0.3149,0.1236,0.1121],"potRim":[0.4825,0.165,0.1499,0.1227],"panIn":[0.4832,0.2603,0.0966,0.0846],"panLow":[0.4835,0.3106,0.0849,0.0769],"panRim":[0.4829,0.2216,0.1021,0.0871],"pot":[0.18167,-0.1232,0.602,0.7488],"lid":[0.26778,-0.06726,0.42926,0.44563],"pan":[0.10481,-0.03941,0.58815,0.63526],"spoon":[0.41704,-0.2717,0.25407,0.72296]}},"sit":{"p":{"size":[936,2026],"file":"sit-p","ember":[0.5,0.5959,0.1526],"window":[-0.1035,-0.0931,1.207,0.4927],"counter":[0.6262,0.7469],"bowl-1In":[0.5014,0.404,0.4375,0.2747],"bowl-2In":[0.4977,0.3863,0.4291,0.2511],"mug-1In":[0.6474,0.2124,0.3065,0.1253],"mug-2In":[0.3439,0.2199,0.2924,0.126]},"l":{"size":[1728,1080],"file":"sit-l","ember":[0.5,0.6103,0.0645],"window":[0.2452,-0.3974,0.5097,0.7205],"counter":[0.6546,0.831],"bowl-1In":[0.5014,0.404,0.4375,0.2747],"bowl-2In":[0.4977,0.3863,0.4291,0.2511],"mug-1In":[0.6474,0.2124,0.3065,0.1253],"mug-2In":[0.3439,0.2199,0.2924,0.126]}}}}/*@end*/,cabKEY='happy.ember.cabin';
+const cabM=/*@map*/{"p":{"pot":[0.33639,0.49455,0.11554,0.10409],"lid":[0.34797,0.47318,0.09238,0.06136],"pan":[0.31484,0.515,0.11365,0.08182],"potall":[0.33639,0.47318,0.11554,0.12546],"book":[0.31511,0.50136,0.03609,0.08273],"pad":[0.53272,0.72591,0.03771,0.07227],"bowl":[0.63318,0.73455,0.04902,0.05909],"cray":[0.80986,0.58909,0.08107,0.09727],"drum":[0.74172,0.73727,0.05333,0.085],"letter":[0.6305,0.48227,0.04121,0.05273],"lake":[0.527,0.3,0.1112,0.1045],"lamp":[0.68758,0.30136,0.03151,0.14864],"size":[1688,1000],"ember":[0.6083,0.7389,0.0224],"window":[0.1063,0.0897,0.1749,0.5563],"mouth":[0.565,0.603,0.0875,0.147],"floor":0.835,"potIn":[0.3665,0.527,0.055,0.012],"panIn":[0.373,0.541,0.045,0.01],"jar":[0.57797,0.44045,0.05144,0.1],"jarlid":[0.58174,0.44409,0.04336,0.04227],"dish":[0.4502,0.531,0.0308,0.052],"jig-box":[0.71586,0.55909,0.08241,0.10727],"gard-can":[0.25243,0.6185,0.04194,0.0574],"gard-tap":[0.25373,0.6264,0.03596,0.0416],"jig-frame":[0.8535,0.262,0.047,0.078]},"cook":{"board":{"p":{"size":[936,2026],"file":"board-p","board":[0.0376,0.4153,0.9247,0.26],"back":0.2958,"ember":[0.5,0.3249,0.1277],"window":[-0.3429,-0.467,1.6858,0.5672],"knife":[0.45593,0.42021,0.16568,0.26626],"knifeAt":[0.0694,0.24],"mortarIn":[0.5,0.4263,0.4232,0.3503],"eggbowlIn":[0.5,0.4731,0.4424,0.405],"sieveIn":[0.3049,0.485,0.2764,0.4337]},"l":{"size":[1728,1080],"file":"board-l","board":[0.3057,0.3767,0.3886,0.3784],"back":0.2028,"ember":[0.5,0.2451,0.0537],"window":[0.1457,-0.9075,0.7085,0.8256],"knife":[0.48148,0.38386,0.06963,0.38756],"knifeAt":[0.0694,0.24],"mortarIn":[0.5,0.4263,0.4232,0.3503],"eggbowlIn":[0.5,0.4731,0.4424,0.405],"sieveIn":[0.3049,0.485,0.2764,0.4337]}},"stove":{"p":{"size":[936,2026],"file":"stove-p","ember":[0.5724,0.6661,0.1678],"window":[-0.8657,-0.354,0.8855,0.5139],"mouth":[0.2241,0.5778,0.7205,0.2205],"logs":0.6788,"potIn":[0.4603,0.2929,0.3207,0.0782],"potLow":[0.4618,0.3632,0.2855,0.0747],"potRim":[0.4596,0.2633,0.3462,0.0818],"panIn":[0.4611,0.3269,0.2231,0.0564],"panLow":[0.4619,0.3604,0.1961,0.0513],"panRim":[0.4606,0.301,0.2357,0.0581],"pot":[-0.23497,0.0712,1.38992,0.4992],"lid":[-0.03616,0.10849,0.99109,0.29709],"pan":[-0.41243,0.12706,1.35794,0.42351],"spoon":[0.30846,-0.0278,0.5866,0.48197]},"l":{"size":[1728,1080],"file":"stove-l","ember":[0.5313,0.7692,0.0727],"window":[-0.0915,-0.761,0.3835,0.7708],"mouth":[0.3805,0.6367,0.3121,0.3308],"logs":0.7882,"potIn":[0.4828,0.2094,0.1389,0.1173],"potLow":[0.4835,0.3149,0.1236,0.1121],"potRim":[0.4825,0.165,0.1499,0.1227],"panIn":[0.4832,0.2603,0.0966,0.0846],"panLow":[0.4835,0.3106,0.0849,0.0769],"panRim":[0.4829,0.2216,0.1021,0.0871],"pot":[0.18167,-0.1232,0.602,0.7488],"lid":[0.26778,-0.06726,0.42926,0.44563],"pan":[0.10481,-0.03941,0.58815,0.63526],"spoon":[0.41704,-0.2717,0.25407,0.72296]}},"sit":{"p":{"size":[936,2026],"file":"sit-p","ember":[0.5,0.5959,0.1526],"window":[-0.1035,-0.0931,1.207,0.4927],"counter":[0.6262,0.7469],"bowl-1In":[0.5014,0.404,0.4375,0.2747],"bowl-2In":[0.4977,0.3863,0.4291,0.2511],"mug-1In":[0.6474,0.2124,0.3065,0.1253],"mug-2In":[0.3439,0.2199,0.2924,0.126]},"l":{"size":[1728,1080],"file":"sit-l","ember":[0.5,0.6103,0.0645],"window":[0.2452,-0.3974,0.5097,0.7205],"counter":[0.6546,0.831],"bowl-1In":[0.5014,0.404,0.4375,0.2747],"bowl-2In":[0.4977,0.3863,0.4291,0.2511],"mug-1In":[0.6474,0.2124,0.3065,0.1253],"mug-2In":[0.3439,0.2199,0.2924,0.126]}}}}/*@end*/,cabKEY='happy.ember.cabin';
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,cabGard=null,/*GIF*/cabGift=null,/*TWO*/cabTwo=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
@@ -13789,9 +13790,9 @@ const cabOn=()=>!!pet&&!pet.out,cabHp=()=>PE.classList.contains('hlp-on'),cabTod
 /* k in the map, what a tap does, spoken name, name on the wall, where the name stands (a = above, b = below, m = middle). From left to right: flowers, cook, fire, play. A thing lies where you use it */
 const cabT=[['window','out','Ir al prado con Ember','Prado','m'],['gard-can','gard','Ir al jardín con Ember','Jardín','a'],
  ['book','book','Libro de recetas','Recetas','a'],['pot','cook','Cocinar con Ember','Cocinar','a'],['dish','dish','Tu último plato','Tu último plato','a'],
- ['lake','lake','Ir al lago','El lago','b'],['pad','pad','Libreta: dibuja un recorrido o quema un pensamiento feo','Libreta','a'],['letter','letter','Cartas de tus amistades','Cartas de tus amistades','a'],['bowl','mal','Tostar un malvavisco','Malvaviscos','a'],['pebbles','lake','Ir al lago','El lago','a'],
+ ['lake','lake','Ir al lago','El lago','b'],['jar','jar','Tu tarro de sonrisas','Tarro de sonrisas','a'],['letter','letter','Cartas de tus amistades','Cartas de tus amistades','a'],['pad','pad','Libreta: dibuja un recorrido o quema un pensamiento feo','Libreta','a'],['bowl','mal','Tostar un malvavisco','Malvaviscos','a'],
  ['drum','dance','Enseñarle un baile a Ember','Tambor','a'],['jig-box','jig','Armar un rompecabezas con Ember','Rompecabezas','a'],['cray','draw','Dibujar con Ember','Dibujar con Ember','a'],['ball','ball','Lanzar la pelota','Pelota','a']],
- cabPIC=k=>k==='pot'?'<img data-p="pan" alt="" draggable="false" hidden><img data-p="pot" alt="" draggable="false"><img data-p="lid" alt="" draggable="false">':k==='ball'?'<img data-s="ball" alt="" draggable="false">':/^(window|lake|pebbles|dish)$/.test(k)?'':`<img data-p="${k}" alt="" draggable="false">`;
+ cabPIC=k=>k==='pot'?'<img data-p="pan" alt="" draggable="false" hidden><img data-p="pot" alt="" draggable="false"><img data-p="lid" alt="" draggable="false">':k==='ball'?'<img data-s="ball" alt="" draggable="false">':k==='jar'?'<img data-p="jar" alt="" draggable="false"><img data-p="jarlid" alt="" draggable="false">':/^(window|lake|dish)$/.test(k)?'':`<img data-p="${k}" alt="" draggable="false">`;
 PE.querySelector('.ply-fl').insertAdjacentHTML('afterend',`<div class="cab-bx"><i class="cab-win"><canvas></canvas><canvas></canvas><img class="cab-nf" alt="" hidden></i><img class="cab-rm" alt="" draggable="false"><i class="cab-co"></i><i class="cab-lt"></i><div class="cab-aus">${cabT.filter(t=>t[0]!=='window').map(([k],i)=>`<img class="cab-au" data-a="${k}" style="--n:${i}" alt="" draggable="false">`).join('')}</div>${cabT.map(([k,y,l])=>`<button type="button" class="cab-o cab-${k}" data-y="${y}" data-k="${k}" aria-label="${l}"${/^(dish|letter)$/.test(k)?' hidden':''}><i>${cabPIC(k)}</i></button>`).join('')}<canvas class="cab-wf" aria-hidden="true"></canvas>${[0,1,2].map(i=>`<button type="button" class="cab-o cab-sh cab-sh${i}" data-y="sh${i}" data-k="sh${i}" hidden><i></i></button>`).join('')}<button type="button" class="cab-o cab-shm" data-y="shm" data-k="shm" aria-label="Las flores de todas tus amistades" hidden>Todas ›</button><i class="cab-dk"></i></div>`);
 PCV.insertAdjacentHTML('afterend',`<div class="cab-tgs" aria-hidden="true">${cabT.filter(t=>t[3]).map(t=>`<span class="cab-tag" data-t="${t[0]}">${t[3]}</span>`).join('')}</div><div class="cab-lay" hidden></div>`);
 PE.insertAdjacentHTML('beforeend',`<div class="cab-nms" role="group" aria-label="La habitación"></div><div class="cab-ft"><div class="cab-fn"><button type="button" class="cab-gd" data-c="garden"><i class="gft-ac gard" aria-hidden="true"></i><span>Jardín</span></button><button type="button" class="cab-b main" data-pl="0" data-c="meadow">Cortar flores</button><button type="button" class="cab-b main" data-pl="1" data-c="cook">Cocinar con Ember</button><button type="button" class="cab-b main" data-pl="2" data-c="calm">Un rato de calma</button><button type="button" class="cab-b main" data-pl="3" data-c="two">${''}Jugar con alguien</button></div><div class="cab-fq"><button type="button" class="cab-b main" data-c="breathe">Respira conmigo</button><button type="button" class="cab-b" data-c="lake">Ir al lago</button><button type="button" class="cab-b quiet" data-c="talk">Habla con alguien</button></div></div>
@@ -13810,7 +13811,7 @@ const cabP=[{n:'Flores',x:.1843,s:[.0943,.6638,.037]},{n:'Cocinar',x:.3945,s:[.3
 /* the feet of a seat and the size of her there */
 const cabSpot=(i,l,t,w,h)=>{const s=cabP[i].s,r=s[2]*.4*w;return{x:l+s[0]*w,y:t+s[1]*h-r*.92,r}};
 function cabStage(){const all=VW/.884,wide=VW>=820&&all/1.688>=VH*.9||VW/VH>1.55,w=wide?Math.max(all,VH*1.688):Math.max(VH*2,VW*1.6),h=w/1.688,m=cabM.p;if(wide){cabC.x=.5;cabC.f=null}else if(cabStage.w){cabC.x=cabP[cabC.i].x;cabC.f=null}cabStage.w=wide;
- let l=VW/2-cabC.x*w-(wide?0:cabC.n),t=wide?VH<480?clamp(-.177*h,VH-h,0):(VH-h)/2:clamp((VH-w/2)*.55-.078*h+/* a short phone: room for her words above the string */clamp((760-VH)/192,0,1)*16,VH-h,0),{x,y,r}=cabSpot(cabC.at,l,t,w,h),R=r;const f=cabSpot(2,l,t,w,h),G={k:1,cab:VW/VH<.9?'p':'l',wide,w,h,VW,VH,hs:{x,y,r},R0:R,RF:f.r};
+ let l=VW/2-cabC.x*w-(wide?0:cabC.n),t=wide?VH<480?clamp(-.212*h,VH-h,0):(VH-h)/2:clamp((VH-w/2)*.55-.078*h+/* a short phone: room for her words above the string */clamp((760-VH)/192,0,1)*16,VH-h,0),{x,y,r}=cabSpot(cabC.at,l,t,w,h),R=r;const f=cabSpot(2,l,t,w,h),G={k:1,cab:VW/VH<.9?'p':'l',wide,w,h,VW,VH,hs:{x,y,r},R0:R,RF:f.r};
  /* the help list is on top: the room moves up with her, so she stands just above the words */
  const q=pet&&pet.lift;if(q){const dy=Math.min(0,(q.gy-R*.92-y)*q.k),dx=(q.x||0)*q.k;y+=dy;x+=dx;t+=dy;l+=dx;f.x+=dx;f.y+=dy;const z=clamp((y+R*.92-6)/(R*3.5),.5,1);R*=1-(1-z)*q.k;G.hs={x,y,r:R}}
  G.fs=f;G.l=l;G.t=t;G.fl=t+.835*h;const s=pet&&pet.seat;if(s){x=s.x;y=s.y;R=s.r}
@@ -13916,6 +13917,23 @@ function cabWinDraw(grow){const p=pet,G=p&&p.G,S=cabGF();if(!cabGift||!S||!G||!G
 
 /* ---------- the letter on the mantel, and the last dish on the counter ---------- */
 function cabNote(){const F=window.happyFromUs,e=cabO('letter');if(!F||!e)return;const f=F.fresh?F.fresh():[],on=!!f.length;/* read = it has left for the friends' page and the jar */if(e.hidden!==!on)e.hidden=!on;const a=cabAU('letter');if(a)a.hidden=!on;e.classList.toggle('nw',!!f.length);const t=f.length?`Una carta de ${f[0].name}`:'Cartas de tus amistades',g=cabTG.querySelector('[data-t=letter]');if(g.textContent!==t){g.textContent=t;e.setAttribute('aria-label',t)}}
+/* SMJ START (26 Dec 2026, Manu: "shouldn't the smile jar have a place in the cabin?"). It stands above the fire and a tap opens it. The more you keep, the fuller it is: 0, 1, 5, 15 notes.
+   "Put in my jar" on a letter you read here: when you close the letter, it hops into the jar. Source: happy-web/extras/big-room/jar/ */
+function cabJarN(){if(cabJar.n==null)cabJar.n=cabJarL();return cabJar.n}
+function cabJarL(){const J=window.happyJar,n=J?J.list().length:0;return n>14?3:n>4?2:n?1:0}
+function cabJar(){if(cabJar.w)return;const e=cabO('jar');cabJar.n=cabJarL();if(e&&pet&&pet.G&&pet.G.cab)cabSrc(e.querySelector('[data-p=jar]'),cabU('jar'))}
+function cabJarLid(up){const l=cabO('jar').querySelector('[data-p=jarlid]');if(RM||!l.animate)return;const h=cabBox('jar').h,U=`translate(${(-h*.36).toFixed(1)}px,${(-h*.30).toFixed(1)}px) rotate(-24deg)`,g=cabAU('jar');
+ if(up&&g&&g.animate)g.animate([{opacity:0},{opacity:0}],{duration:1150});
+ l.animate(up?[{transform:'none'},{transform:U,offset:.24,easing:'linear'},{transform:U,offset:.72,easing:'ease-in'},{transform:'none'}]:[{transform:'none'},{transform:`translateY(${(-h*.1).toFixed(1)}px) rotate(-5deg)`},{transform:'none'}],{duration:up?1150:300,easing:'ease-out'})}
+function cabJarTap(){const p=pet;if(!window.happyJar||cabJar.w)return;cabNoNames();cabJarLid();nz(3300,{q:7,d:.05,v:.05});p.nt=p.t+1;setTimeout(()=>{if(pet===p&&!p.end)happyJar.open()},RM?0:150)}
+function cabJarIn(){const p=pet;cabJar.w=0;if(!p||p.end)return;if(RM||p.low||!cabRest()||cabC.i!==2&&!p.G.wide){cabJar();return}
+ const a=cabBox('letter'),b=cabBox('jar'),j=cabO('jar'),i=new Image(),dx=b.x+b.w/2-a.x-a.w/2,up=b.y-a.y-a.h*.95,dn=b.y+b.h*.55-a.y;if(!i.animate){cabJar();return}
+ i.src=cabU('letter');i.alt='';i.className='cab-fl';cabPx(i,a);j.before(i);cabJar.w=1;cabJarLid(1);
+ i.animate([{transform:'none',easing:'cubic-bezier(.3,0,.3,1)'},{transform:`translate(${dx}px,${up}px) rotate(-10deg) scale(.7)`,offset:.55,easing:'cubic-bezier(.6,0,.9,.6)'},{transform:`translate(${dx}px,${dn}px) rotate(4deg) scale(.55)`}],{duration:900,fill:'forwards'});
+ setTimeout(()=>{i.remove();cabJar.w=0;if(pet!==p||p.end)return;cabJar();petBell(1047,.04);petBell(1319,.035,.09);const g=j.firstChild;if(g.animate)g.animate([{transform:'none'},{transform:'scale(1.05,.95)',offset:.3},{transform:'scale(.98,1.03)',offset:.65},{transform:'none'}],{duration:320,easing:'ease-out'});bits(p.G.l+b.x+b.w/2,p.G.t+b.y+b.h*.2,'#FFE3A0',8,.7)},900)}
+addEventListener('happy:jar',()=>{const p=pet;if(!p||p.end)return;if(!document.querySelector('.fru-ly.on')){cabJar();return}if(cabJar.w)return;cabJar.w=1;const t=setInterval(()=>{if(pet!==p||p.end){clearInterval(t);cabJar.w=0}else if(!document.querySelector('.fru-ly.on')){clearInterval(t);setTimeout(cabJarIn,380)}},120)});
+addEventListener('happy:jar-close',()=>{if(pet)cabJar()});
+/* SMJ END */
 addEventListener('happy:opened',cabNote);/* gone before the letter is closed again */
 const cabLast=()=>{const b=Array.isArray(cabS.book)&&cabS.book[cabS.book.length-1];return b&&b[1]?b:null};
 function cabDish(){const e=cabO('dish'),b=cabLast(),a=cabAU('dish');if(!e)return;e.hidden=!b||!cabCook;if(a)a.hidden=e.hidden;if(e.hidden)return;const k=b.join();if(cabDish.k===k)return;cabDish.k=k;const i=e.firstChild;i.textContent='';i.append(cabCook.card(cabHost,b))}
@@ -13930,7 +13948,7 @@ function cabBigTick(p,dt){cabEye(p,dt);if(p.t>(p.nt||0)){p.nt=p.t+2;cabNote();ca
 function cabCam(){const G=pet.G,v=`translate(${G.l.toFixed(1)}px,${G.t.toFixed(1)}px)`;if(cabCam.v!==v){cabCam.v=v;cabBX.style.transform=v;cabTG.style.transform=v;cabRow()}}
 const cabBox=(k,G=pet.G)=>{if(k==='ball'){/* it lies where it was left */const[x,y]=cabBallAt(cabC.bl),w=67/1688*G.w;return{x:x*G.w-w/2,y:y*G.h-w/2,w,h:w}}const b=cabM.p[k];return b&&{x:b[0]*G.w,y:b[1]*G.h,w:b[2]*G.w,h:b[3]*G.h}};
 /* ---------- where everything stands: the picture of the room, what lies in it, its light and its names ---------- */
-const cabU=n=>`img/cabin/big-${n==='jig-box'?'jig':n==='gard-can'?'can':n}.webp`;
+const cabU=n=>`img/cabin/big-${n==='jig-box'?'jig':n==='gard-can'?'can':n==='jar'?'jar-'+cabJarN():/^(au-)?(pad|bowl|drum|letter)$|^room/.test(n)?n+'-3':n}.webp`;
 /* the soft light around everything you can touch: its picture is the box of the thing with a margin, a part of the room's width */
 const cabAM=.009,cabAU=k=>cabBX.querySelector(`.cab-au[data-a=${k}]`);
 /* a name never runs off the screen. Measured again when it shows, because the letters may load late */
@@ -13946,7 +13964,7 @@ function cabScene(){const G=pet.G;cabRooms(G);cabBX.style.width=cabTG.style.widt
   const W={w:Math.max(46,b.w),h:Math.max(46,b.h)};if(k==='window')Object.assign(W,b);else{W.x=b.x+b.w/2-W.w/2;W.y=b.y+b.h/2-W.h/2}if(k==='gard-can'){const t=cabBox('gard-tap');Object.assign(W,{x:Math.min(t.x,t.x+t.w/2-23),y:Math.min(t.y,t.y+t.h/2-23),w:Math.max(46,t.w),h:Math.max(46,t.h)})}cabPx(e,W);const i=e.firstChild;cabPx(i,{x:b.x-W.x,y:b.y-W.y,w:b.w,h:b.h});
   for(const g of i.children)if(g.dataset.p){cabSrc(g,cabU(g.dataset.p));if(g.dataset.p!==k){const c=cabBox(g.dataset.p);cabPx(g,{x:c.x-b.x,y:c.y-b.y,w:c.w,h:c.h})}}}
  for(const[k,,,n,a]of cabT){if(!n)continue;const e=cabTG.querySelector(`[data-t=${k}]`),b=cabBox(k),c=k==='pot'?cabBox(cabPot().kind==='pan'?'pan':'lid'):k==='gard-can'?cabBox('gard-tap'):b;e.dataset.a=a;e.style.left=cabTagX(e,b.x+b.w/2).toFixed(1)+'px';e.style.top=(a==='a'?c.y-4:a==='b'?b.y+b.h+4:b.y+b.h*.8).toFixed(1)+'px'}
- cabBallPut();cabTwoPut(G);cabCam.v='';cabCam();cabPotSet();cabRowSize();cabWinDraw();cabDrwWall();cabDish();cabNote()}
+ cabBallPut();cabTwoPut(G);cabCam.v='';cabCam();cabPotSet();cabRowSize();cabWinDraw();cabDrwWall();cabDish();cabNote();cabJar()}
 /* a tap on the wall: in the wide room she goes to that place, else the light runs once around the things you can use */
 function cabWall(x){const p=pet;if(cabRest()&&!p.low&&p.G.wide){const u=(x-p.G.l)/p.G.w,i=cabP.reduce((a,s,j)=>Math.abs(s.x-u)<Math.abs(cabP[a].x-u)?j:a,0);if(i!==cabC.at){cabTo(i);return true}}return cabNames()}
 /* a game opens or the lights go low while she is on her way: she sits down first */
@@ -13991,7 +14009,7 @@ cabBX.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||e.buttons)r
 cabBX.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.buttons&&e.target.closest('.cab-o[data-y]')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.cab-o[data-y]')))cabNoNames()});
 cabBX.addEventListener('focusin',e=>{const b=e.target.closest('.cab-o[data-y]');if(b&&b.matches(':focus-visible')&&cabRest())cabName(b.dataset.k)});cabBX.addEventListener('focusout',()=>cabNoNames());
 /* now and then one of the things moves a little: it can be used */
-function cabWig(p){if(RM||p.low||p.out||p.sub||p.act||p.cv||PP.on||p.t<6||p.t<(p.wg||9))return;p.wg=p.t+rnd(9,15);const L=['ball','pad','bowl','drum','pot','jig-box','cray','book','gard-can'].filter(k=>k!==p.wl),k=p.wl=any(L);if(k==='pot'){cabRat(.5);return}if(k==='ball'&&p.ball.s!=='dock')return;const e=cabO(k).firstChild;if(e.animate)e.animate([{transform:'none'},{transform:'rotate(-5deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'none'}],{duration:420,easing:'ease-out'})}
+function cabWig(p){if(RM||p.low||p.out||p.sub||p.act||p.cv||PP.on||p.t<6||p.t<(p.wg||9))return;p.wg=p.t+rnd(9,15);const L=['ball','pad','bowl','jar','drum','pot','jig-box','cray','book','gard-can'].filter(k=>k!==p.wl),k=p.wl=any(L);if(k==='pot'){cabRat(.5);return}if(k==='ball'&&p.ball.s!=='dock')return;const e=cabO(k).firstChild;if(e.animate)e.animate([{transform:'none'},{transform:'rotate(-5deg)'},{transform:'rotate(4deg)'},{transform:'rotate(-2deg)'},{transform:'none'}],{duration:420,easing:'ease-out'})}
 
 /* ---------- one step deeper has its own Back. A step can also take the place of the one before it (cs) ---------- */
 function cabLv(k,off,cls){const p=pet,n={k,off,cls};if(p.cs){p.cs=0;p.lv[p.lv.length-1]=n}else{p.lv.push(n);history.pushState({hx:'pet',sub:p.lv.length},'',location.href)}p.sub=p.lv.length;if(cls)PE.classList.add(cls);cabNoNames()}
@@ -14080,7 +14098,7 @@ function cabCkEnd(popped){const p=pet;if(!p||!p.ck)return;const v=p.cv;p.ck=0;p.
 function cabCookGo(how){const p=pet;if(p.ck){if(!p.cv)cabCook.tap();return}p.ck=1;hush();cabCkShow(p);cabCook.open(cabHost,how)}
 
 /* ---------- a tap on something in the room. True = done here, false = block PLY does it ---------- */
-function cabDo(k){const p=pet;if(!p||p.end||cabHp())return true;/* the finger that held a thing does not tap it too */if(cabHeld&&performance.now()-cabHeld<4000&&/^(wall|bunch|old)$/.test(k)){cabHeld=0;return true}if(k==='lake'){cabLake();return true}if(p.low&&k!=='calm')cabWake();
+function cabDo(k){const p=pet;if(!p||p.end||cabHp())return true;/* the finger that held a thing does not tap it too */if(cabHeld&&performance.now()-cabHeld<4000&&/^(wall|bunch|old)$/.test(k)){cabHeld=0;return true}if(k==='lake'){cabLake();return true}/*SMJ*/if(k==='jar'){cabJarTap();return true}if(p.low&&k!=='calm')cabWake();
  if(!p.sub||p.cs){if(k==='bunch'||k==='old'){cabMadeTap(k);return true}if(k==='out'){cabNeed(cabFlowGo);return true}if(/^sh/.test(k)){const id=cabO(k).dataset.id;if(k==='shm')cabNeed(()=>cabGiftGo({v:'shelf',base:'room'}));else if(id)cabNeed(()=>cabGiftGo({v:'vases',id,base:'room',alone:1}));else cabNeed(cabFlowGo);return true}if(k==='draw'){/* the paper with Ember, alone */cabNeed(()=>{happyTwo.want='ember';happyTwo.from=null;cabTwoGo()});return true}if(k==='dish'){if(cabLast())cabNeed(()=>cabCookGo('last'));return true}if(k==='letter'){const F=window.happyFromUs;if(F)F.fresh&&F.fresh().length?F.openFresh():F.open();pet.nt=pet.t+1;return true}if(k==='jig'||k==='wall'){cabNeed(()=>cabJigGo(k==='wall'?'frame':''));return true}if(k==='gard'){cabNeed(cabGardenGo);return true}if(k==='pad'){cabPad.key=cabDo.key;cabPad();return true}if(k==='cook'||k==='book'){cabNeed(()=>cabCookGo(k==='book'?'book':''));return true}}
  if(k==='ball'||k==='mal'||k==='ride')cabFree();if(k==='dance'&&p.act){cabFree();return true}return false}
 /* a plate goes down under the finger with a small dull knock and comes up again. A quick tap shows it too */
@@ -19091,6 +19109,36 @@ addEventListener('load',()=>{setTimeout(()=>{setInterval(tick,500)},1200)});addE
 return{get up(){return !!up&&!V},open,tap,draw,door,tile:'../news/tile2-'+L,small:e=>{const i=e.querySelector('img')||e,q=i.getBoundingClientRect();return{x:q.left+q.width/2,y:q.top+q.height/2,w:q.width}}}})();
 </script>
 <!-- NWS END -->
+<!-- HLD START: under an open window the page stands still (26 Dec 2026). Manu's recordings: a list too short to scroll ("Who shall we play with?", the pictures of the puzzle) let the finger through to the page behind it.
+     On a phone the page itself scrolls (html.phn-doc). overscroll-behavior only holds a box that really has something to scroll, so a box that fits gets touch-action here. No touch code: taps stay as they are.
+     A NEW WINDOW: its root goes into the first list, a box in it that scrolls up and down into SC, one that scrolls sideways into the last list. Source: happy-web/extras/hold/ -->
+<style id="hldCss">
+@media (max-width:600px){
+html.phn-doc:not(.hld-off) :is(.kep-sh,.emb-scr,.hlp-solo,.hnv-sheet,.snd-lyr.on,.futv,.pcv,.h4-sh,.frs-sh,.fru-sh,.jar-dim,#rdR .rd-bar,dialog.pl,#lnPl){touch-action:pinch-zoom}
+html.phn-doc:not(.hld-off) [data-st]{touch-action:pinch-zoom!important}
+html.phn-doc:not(.hld-off) [data-st=x]{touch-action:pan-x pinch-zoom!important}
+html.phn-doc:not(.hld-off) :is([data-st],.kep-sh,.fru-sh) :is(.cw-vr,.cw-q,.fru-trk,.fru-arc-sl,.fru-chips,.gr-st){touch-action:pan-x pinch-zoom}
+html.phn-doc :is(.snd-sheet,.hnv-pan,.jar-card,.futv-in,.pcv-in,.fru-sl,.bk-open,.det-one,.dw-line,[role=dialog] textarea){overscroll-behavior-y:contain}
+}
+</style>
+<script id="hldJs">
+(()=>{'use strict';const R=document.documentElement,B=document.body,V=window.visualViewport;if(!window.ResizeObserver)return;
+const SC='.xpc,.mpc,.nws,.h4-bx,.bk-open,.snd-sheet,.hnv-pan,.kep-pan,.fh-sc,.cw-sc,.fru-wel,.fru-sl,.det-one,.rd-chs,.rds,.jar-sh,.jar-card,.jar-all,.emb-sh,.futv-in,.pcv-in,.frs-pan,#lnS,.hlp,.ck-pg,.jg-pg,.fr-l,.dw-rl,.dw-sc,.gft-sc,textarea';
+/* data-st = everything in this box is on the screen, there is nothing to scroll */
+const fit=e=>{const s=e.scrollHeight>e.clientHeight+1?null:e.matches('.dw-sc')&&e.scrollWidth>e.clientWidth+1?'x':'';if(s!==e.getAttribute('data-st'))s===null?e.removeAttribute('data-st'):e.setAttribute('data-st',s)};
+const seen=new WeakSet,ro=new ResizeObserver(l=>{for(const e of new Set(l.map(x=>x.target.matches(SC)?x.target:x.target.parentElement)))if(e&&e.matches(SC))fit(e)});
+const box=e=>{if(seen.has(e))return;seen.add(e);ro.observe(e);for(const c of e.children)ro.observe(c)};
+const look=n=>{if(n.matches(SC))box(n);n.querySelectorAll(SC).forEach(box)};
+const mo=new MutationObserver(l=>{const again=new Set;for(const m of l){if(m.target===B||m.target===R){for(const n of m.addedNodes)layer(n);continue}for(const n of m.addedNodes)if(n.nodeType===1){look(n);if(seen.has(m.target))ro.observe(n)}if(seen.has(m.target))again.add(m.target)}again.forEach(fit)});
+/* only what stands beside the pages, not the pages themselves */
+function layer(n){if(n.nodeType!==1||n.matches('head,body,script,style,link,canvas,svg,header,nav,main,#ld,section[role=tabpanel]'))return;look(n);mo.observe(n,{childList:true,subtree:true})}
+/* the postcard and the newspaper hang on <html>, beside the body */for(const p of [B,R]){for(const n of p.children)layer(n);mo.observe(p,{childList:true})}
+/* a text field grows while you write, its box does not */for(const k of ['input','focusin'])document.addEventListener(k,e=>{if(seen.has(e.target))fit(e.target)},{passive:true});
+document.querySelectorAll('section[role=tabpanel] .h4-bx').forEach(box);
+/* zoomed in, or the keyboard is open: then a finger must be able to move the picture */
+if(V)V.addEventListener('resize',()=>R.classList.toggle('hld-off',V.scale>1.02||V.height*V.scale<innerHeight-120))})();
+</script>
+<!-- HLD END -->
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
 <script id="lgtJs">
 (()=>{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);
