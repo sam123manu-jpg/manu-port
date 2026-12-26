@@ -12679,6 +12679,8 @@ html[dir=rtl] .emb-pet.cab :is(p,b,small,h2,h3,li,span,button),html[dir=rtl] .ck
 .cab-jig-frame::before{content:"";position:absolute;left:50%;top:-9px;width:7px;height:16px;margin-left:-3.5px;border-radius:2px;background:linear-gradient(90deg,#B98A3E,#F0CC82 45%,#A5752E);z-index:1}
 /* a letter opens over the room */
 html.pet-on :is(.fru-ly,.fru-sh,/*SMJ*/.jar-sh){z-index:82}
+/*AFR: Ember's sheet (Make an account) opened from inside the cabin. The cabin has 74, so the sheet stood behind it and nobody could reach it*/
+html.emb-ov .emb-scr{z-index:78}html.emb-ov .emb-sh{z-index:79}/* Ember keeps her 76: she waits in the room behind it. In front she covered a button in the flowers */
 @media(prefers-reduced-motion:reduce){.cab-dish.hot::before,.cab-letter.nw i{animation:none}}
 /* the buttons of the cabin: smooth and round, as on the pages of the flowers. Orange = go, cream = another way, green = quiet */
 .emb-pet .cab-b{--b1:#FFF6E3;--b2:#EBD6B0;--b3:#B99A6A;min-height:56px;padding:0 24px;border-radius:29px;text-shadow:none}
@@ -12991,7 +12993,7 @@ function whenWas(at){const n=new Date(),d=new Date(at),days=Math.round((new Date
  if(days<1)return'today';if(days<7)return'on '+d.toLocaleDateString('en-GB',{weekday:'long'});if(d.getFullYear()===n.getFullYear())return d.getMonth()===n.getMonth()?'this month':'in '+M;return d.getFullYear()===n.getFullYear()-1?`in ${M} last year`:`in ${M} ${d.getFullYear()}`}
 function pickLoved(){let K=emhKept().filter(x=>x&&x.img&&x.title);if(!K.length)return null;const old=K.filter(x=>Date.now()-(x.at||0)>864e5);if(old.length)K=old;const last=LS.get(BR,[])||[];const f=K.filter(x=>!last.includes(x.slug));if(f.length)K=f;
  const top=favs()[0],b=K.filter(x=>top&&topics(String(x.title),x.kind).includes(top));if(b.length)K=b;const x=K[Math.floor(Math.random()*K.length)];LS.set(BR,last.filter(s=>s!==x.slug).concat(x.slug).slice(-Math.max(1,Math.floor(emhKept().length/2))));return x}
-let BG=null;const lower=()=>{if(!breathing&&!sheetOn&&!BG&&!peek&&!meal&&!dance&&!party)D.classList.remove('emb-up')};
+let BG=null;const lower=()=>{if(!breathing&&!sheetOn&&!BG&&!peek&&!meal&&!dance&&!party)D.classList.remove('emb-up'/*AFR*/,'emb-ov')};
 /*ACC*//*LTP*//* the place you are in: a game, a window on top, Home, or one of the pages */
 const bgAt=()=>{const o=window.happyOver&&happyOver(),p=[...document.querySelectorAll('section[role=tabpanel]')].find(x=>!x.hidden);return{o:D.classList.contains('fl-open')||D.classList.contains('pet-on')?1:o&&o!==S?o:0,p:(homeOpen()?'home ':'')+(p?p.id:'')}};
 function bringBack(o){if(BG||hidden||party||breathing||/*LTP*/bgAt().o===1)return;o=o&&o.html?o:null;const J=o?[]:emhJar().filter(l=>Date.now()-(l.at||0)>36e5),jr=J.length&&(!emhKept().length||Math.random()<.5),x=o||jr?null:pickLoved(),l=!x&&J.length?J[Math.floor(Math.random()*J.length)]:null;
@@ -13469,7 +13471,7 @@ function emhLanded(){setTimeout(emhDot,60);if(LS.get('happy.emh.hint',0)||sheetO
 function openSheet(view){
  if(BG)bringEnd();
  /*ABK*/upFrom=null;S.classList.add('emh');/*ACC*/if(typeof view==='function')view(S);else askView();
- if(!S.classList.contains('emb-on'))S.scrollTop=0;/*LHB*/S.classList.add('emb-on');SC.classList.add('emb-on');sheetOn=true;D.classList.add('emb-up');E.tlx=0;E.tly=.4;glanceEnd=E.t+1.5;
+ if(!S.classList.contains('emb-on'))S.scrollTop=0;/*LHB*/S.classList.add('emb-on');SC.classList.add('emb-on');sheetOn=true;D.classList.add('emb-up');/*AFR*/D.classList.toggle('emb-ov',!!(pet&&!pet.end));E.tlx=0;E.tly=.4;glanceEnd=E.t+1.5;
  if(E.expr==='sleep'||E.expr==='sleepy')E.expr='open';
  if(!history.state||history.state.hx!=='emb')history.pushState({hx:'emb'},'',location.href);
  touched();lineT=performance.now();S.onpointerdown=touched;S.onkeydown=touched;stayTick();emhOpen()}
