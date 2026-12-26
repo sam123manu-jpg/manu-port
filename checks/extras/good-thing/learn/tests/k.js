@@ -21,7 +21,7 @@ const T={
   const a=seen.filter(x=>/animals/.test(x)).length;console.log('   12 things:',a,'animals;',new Set(seen).size,'different');ok('most animals, not all: '+a,a>=4&&a<12);ok('12 different',new Set(seen).size===12);
   await p.at(NOW+DAY);await p.reload();await p.waitForTimeout(3000);console.log('   next day:',await say(p));await p.fin('fav')},
  async light(){const p=await open({ls:{'happy.ember.taste':'{"animals":9}','fl-visits':'3','happy.ember.fl':JSON.stringify({t:NOW-DAY,v:3})}});ok('First Light again?: '+await say(p),/First Light again/.test(await say(p)));await p.screenshot({path:OUT+'/light.png'});
-  await p.locator('#gdt .gdt-p').click();await p.waitForTimeout(2500);ok('opens First Light',await p.evaluate(()=>[...document.querySelectorAll('iframe')].some(f=>/calm/.test(f.src)&&f.getBoundingClientRect().height>300)));await p.screenshot({path:OUT+'/light-open.png'});
+  await p.locator('#gdt .gdt-p').click();await p.waitForTimeout(2500);ok('opens First Light',await p.evaluate(()=>[...document.querySelectorAll('iframe')].some(f=>/calm/.test(f.src)&&f.getBoundingClientRect().height>300)));/* only a picture to look at: a slow computer may need too long for the 3D game */await p.screenshot({path:OUT+'/light-open.png',timeout:6000}).catch(()=>console.log('    (no picture of the open game, computer too slow)'));
   await p.at(NOW+DAY);await p.reload();await p.waitForTimeout(3000);ok('asked once only: '+await say(p),!/First Light/.test(await say(p)));await p.fin('light')},
  async notyet(){const a=await open({ls:{'fl-visits':'3','happy.ember.fl':JSON.stringify({t:NOW-36e5,v:3})}});ok('not on the same day',!/First Light/.test(await say(a)));await a.fin('same day');
   const c=await open({ls:{'fl-visits':'4','happy.ember.fl':JSON.stringify({t:NOW-DAY,v:3})}});ok('not when the last visit did not end',!/First Light/.test(await say(c)));await c.fin('left early')},
@@ -38,5 +38,8 @@ const T={
  async tap(){for(const l of['','de.html']){const p=await open({page:l});const id=await p.evaluate(()=>{const x=happyStories().find(s=>s.k==='story'&&(happyKnow.about(s.slug)||[]).includes('animals'));happyFeed.top(x.w);return x.slug});await p.waitForTimeout(1800);const h=await p.evaluateHandle(()=>[...document.querySelectorAll('.keep')].map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.width&&r.top>0&&r.top<innerHeight&&r.left>=0&&r.left<innerWidth).map(a=>a[0])[0]);await h.asElement().click();await p.waitForTimeout(900);const t=await J(p,'happy.ember.taste');ok('a heart teaches '+(l||'en')+' '+id+' '+JSON.stringify(t),t&&t.animals>=1);await p.fin('tap '+l)}},
 };
 const only=(process.argv[4]||'').split(',').filter(Boolean),Q=Object.keys(T).filter(k=>!only.length||only.includes(k));
-await Promise.all([1,2].map(async()=>{while(Q.length){const k=Q.shift();try{const t0=Date.now();await T[k]();console.log('    '+k,Math.round((Date.now()-t0)/1000)+' s')}catch(e){bad++;console.log('BAD ',k,'broke off:',String(e.message).replace(/\s+/g,' ').slice(0,300))}}}));
+/* "light" opens First Light, a 3D game. Without a graphics card it takes the whole computer, and a page beside it waits for its next picture: so it runs last, alone */
+const run=async k=>{try{const t0=Date.now();await T[k]();console.log('    '+k,Math.round((Date.now()-t0)/1000)+' s')}catch(e){bad++;console.log('BAD ',k,'broke off:',String(e.message).replace(/\s+/g,' ').slice(0,1500))}};
+const L=Q.includes('light')&&Q.splice(Q.indexOf('light'),1);
+await Promise.all([1,2].map(async()=>{while(Q.length)await run(Q.shift())}));if(L)await run('light');
 process.exitCode=bad?1:0;console.log(n,'checks,',bad?bad+' WRONG':'Ember learns right');await b.close();srv.close()})();
