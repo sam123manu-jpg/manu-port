@@ -64,7 +64,9 @@ jobs:
       - run: sudo -E bash checks/extras/gate/robot/run.sh "$GROUP" 1
         env:
           GROUP: ${{ matrix.group }}
+  # a try in English only (branch try/en-...) ends as "english": the live branch never takes it, it wants "gate"
   gate:
+    name: ${{ startsWith(github.ref, 'refs/heads/try/en-') && 'english' || 'gate' }}
     needs: [plan, check]
     if: always()
     runs-on: ubuntu-24.04
