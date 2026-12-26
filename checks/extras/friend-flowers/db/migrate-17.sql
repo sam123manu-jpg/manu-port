@@ -1,4 +1,4 @@
--- Happember: flowers for a friend (25 Dec 2026). migrate-17. NOT RUN on the real database yet.
+-- Happember: flowers for a friend (25 Dec 2026). migrate-17. Ran on the real database 26 Dec 2026, 00:46 UTC.
 -- Adds three tables and their functions. It changes nothing that exists: circle_blocks only gets one more trigger. Needs migrate-8 and 9, and for the desk 15. Safe to run twice. Way back: undo-flowers.sql
 -- The page never reads a table. It calls the functions below, and each of them only touches what belongs to the person who calls.
 begin;
