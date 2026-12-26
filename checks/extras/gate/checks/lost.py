@@ -12,7 +12,7 @@ def opt(n):
         i=a.index(n);v=a[i+1];del a[i:i+2];return v
     return ''
 mine=set(opt('--mine').replace(',',' ').split());less={}
-for x in opt('--less').split(';'):
+for x in re.split(r';(?=[^;]*:)',opt('--less')):  # a ; inside a reason belongs to the reason (26 Dec: it stopped the big cabin room for nothing)
     if x.strip():
         k,_,why=x.partition(':')
         if len(why.strip())<8:sys.exit(f'BAD  --less "{k.strip()}" needs a reason in words, for example "{k.strip()}: the old card is replaced by the new one"')
