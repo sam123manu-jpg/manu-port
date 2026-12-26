@@ -31,6 +31,8 @@ groups:[
   ['cir','Notes between friends, by the fire.',['Words, photo, voice or video','Open on a day you choose, or on a heavy day','Birds and stamps as an answer'],''],
   ['two','Play with a friend|One big puzzle for 2 to 6 people. Everyone lays a part, each in their own time.',['A secret picture to guess','Choose friends by name, group or link','Alone? Ember plays with you','A card on Home when somebody played'],'Plays along when no friend is there. Tells you who was here.'],
   ['draw','Draw with a friend|Draw together: 2 to 6 people, each a part of one paper. Guess my drawing: one draws, up to five friends guess.',['Twelve papers, 140 secret words','Each in their own time','Your newest one hangs in the cabin','Alone? Guess drawings with Ember'],'Shows your secret word in her light. Draws a part when a friend is away for a week.'],
+  ['flw','Pick flowers|A meadow. They pull flowers, tie a bunch, and keep it or give it to a friend.',['Paper or a pot, and a ribbon','A flower window in the cabin, one shelf for each friend','One special flower grows only in their meadow, and a new one comes every Monday','Works without friends too'],'Pulls along. Brings the flowers to them.'],
+  ['grd','My garden|Four beds to weed, and the flowers from friends on the grass in front.',['Flowers get older only on days they visit','Old ones bloom again, or make room for new ones','A flower book keeps one of each bunch'],'Asks once when flowers have turned to seed. Never asks again.'],
   ['fut','Write to yourself now, open it later.',[],''],
   ['help','Real people who listen, free.',['Emergency numbers of 13 countries'],'']]],
  ['Everywhere',[
@@ -43,8 +45,7 @@ groups:[
   ['~safe','Help when words sound dangerous|Asks once if you want to talk to someone.',['Works in all eight languages'],''],
   ['~link','Shared links|A story, a book or an invitation opens straight away.',[],'']]]],
 soon:[
- ['Ember’s newspaper','Tells people what is new.','Built. Comes next'],
- ['Flowers for a friend','Give a bunch, it grows in their garden.','Being built']],
+ ['Ember’s newspaper','Tells people what is new.','Built. Comes next']],
 /* topic, what teaches it, picture */
 likes:[['The sea','sea'],['Animals','animals'],['Nature','nature'],['Music','music'],['Kind people','people'],['Clever ideas','ideas'],['A good laugh','laughs']],
 learns:[

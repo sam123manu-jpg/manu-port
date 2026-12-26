@@ -16,7 +16,7 @@ const X1=[[116,269],[280,434],[445,599],[609,764],[796,952],[961,1116],[1126,127
 const ROOM={};[['news','Feed'],['slow','Not behind'],['sunrise','Sky'],['shake','Shake it off'],['calm','First Light'],['min','One slow minute'],['sit','Ember’s cabin'],['heavy','A heavy day']].forEach(([k,n],i)=>ROOM[k]=[n,...X1[i],345,500]);
 [['simple','Make it simple'],['feedfix','Fix your feed'],['onestep','One step'],['habits','Habits'],['learn','Learn'],['movies','Watch'],['read','Read'],['ton','Tonight'],['card','Sunday postcard']].forEach(([k,n],i)=>ROOM[k]=[n,...X2[i],623,778]);
 [['kept','Saved'],['jar','Smile jar'],['cir','Friends'],['fut','Note to future you']].forEach(([k,n],i)=>ROOM[k]=[n,...X3[i],902,1056]);
-const OTHER={home:'Home',tour:'First visit',tell:'Help Ember glow',me:'Settings',help:'Talk to someone',two:'Play with a friend',draw:'Draw with a friend'},name=k=>ROOM[k]?ROOM[k][0]:OTHER[k]||k;
+const OTHER={home:'Home',tour:'First visit',tell:'Help Ember glow',me:'Settings',help:'Talk to someone',two:'Play with a friend',draw:'Draw with a friend',flw:'Pick flowers',grd:'My garden'},name=k=>ROOM[k]?ROOM[k][0]:OTHER[k]||k;
 const CALM=['calm','min','heavy','help'];
 const FAULT={code:'Sign-in code was never typed in',server:'Saving did not work',script:'Something stopped working',picture:'Picture did not load',sound:'Sound or film did not load'};
 const STEP=[['lan','Language'],['pile','Bad news burns'],['see','First heart'],['why','What it is'],['house','The house'],['in','Opens a room']];
@@ -45,6 +45,7 @@ const few=(k,n)=>CALM.includes(k)&&n>0&&n<5?'few':num(n);
 
 /* what needs Manu, worst first, at most three */
 function todo(){const L=[],w=back?'last week':'this week',F=faults(),by=c=>F.filter(f=>f.c===c).reduce((t,f)=>t+f.n,0);
+ if(RP&&RP.total){const t=RP.list[0].at,n=RP.total;L.push([n===1?'A drawing was reported':`${word(n)} drawings were reported`,`${n===1?agoT(t):'The first one '+agoT(t).toLowerCase()}, ${hm(t)}`,'#reports'])}
  const code=by('code');if(code>=2)L.push(['Sign-in codes may not arrive',`${pl(code,'person','people')} never typed one in ${w}`,'#paths']);
  const sv=by('server');if(sv>=5)L.push(['Saving fails for some people',`${pl(sv,'time','times')} ${w}`,'#paths']);
  const f=F.filter(x=>!['code','server'].includes(x.c)&&x.n>=3)[0];if(f)L.push([`${FAULT[f.c]}: ${name(f.p)}`,`${pl(f.n,'time','times')} ${w}, ${top(f.dev).slice(0,2).join(' and ')}`,'#paths']);
@@ -56,7 +57,7 @@ function todo(){const L=[],w=back?'last week':'this week',F=faults(),by=c=>F.fil
  return L.slice(0,3)}
 
 /* ---------- pictures ---------- */
-const PIC={help:'fnd-r-help',tell:'fnd-r-tell',me:'fnd-r-me',tour:'fnd-r-start',two:'fnd-r-two',draw:'fnd-r-draw'};
+const PIC={help:'fnd-r-help',tell:'fnd-r-tell',me:'fnd-r-me',tour:'fnd-r-start',two:'fnd-r-two',draw:'fnd-r-draw',flw:'fnd-r-flw',grd:'fnd-r-grd'};
 const th=(k,z,x='')=>{const r=ROOM[k];if(!r)return PIC[k]?`<i class="th p" style="width:${z}px;height:${z}px;background-image:url(../img/worlds/${PIC[k]}.webp)" title="${esc(name(k))}">${x}</i>`:'';const w=r[2]-r[1],h=r[4]-r[3],m=Math.min(w,h);
  /* in percent, so the same picture works in any size */return`<i class="th" style="width:${z}px;height:${z}px;background-size:${(158000/m).toFixed(2)}% auto;background-position:${((r[1]+(w-m)/2)/(1580-m)*100).toFixed(2)}% ${((r[3]+(h-m)/2)/(1165-m)*100).toFixed(2)}%" title="${esc(r[0])}">${x}</i>`};
 
@@ -107,8 +108,7 @@ async function person(id){const p=P.find(x=>x.id===id);if(!p){V.innerHTML='<a cl
  const er=$('.er'),box=$('.rt'),draw=d=>{const I=by[d]||[];$$('.cal .v').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d));
   box.innerHTML=(I.length?I.slice().reverse().map((i,j)=>{const v=vis[i];return`<h2${j?' style="margin-top:28px"':''}>${i===vis.length-1?'Last visit, ':''}${dm(v.from)}</h2><p class="nt" style="margin:4px 0 0">${esc(v.dev||'')}</p><ul class="tr">${v.s.map(([t,kind,k])=>`<li class="${kind==='fault'?'x':kind==='bye'?'q':''}"><b>${hm(t)}</b>${kind==='fault'?FAULT[k]:kind==='bye'?'Left':esc(name(k))}</li>`).join('')}</ul>`}).join(''):'<h2>Nothing yet</h2>')+`<p class="nt">Yes given on ${dm(p.since)}. Words, feelings and calm rooms are never kept.</p>`};
  if(box){draw(vis.length?lday(vis[vis.length-1].from):'');$$('.cal .v').forEach(b=>b.onclick=()=>draw(b.dataset.d))}
- const sure=(b,t,f)=>{if(b)b.onclick=async()=>{if(!b.dataset.s){b.dataset.s=1;const o=b.textContent;b.textContent=t;setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.s;b.textContent=o}},5000);return}b.disabled=true;try{await f();delete way[id];P=await rpc('desk_people');show()}catch(e){b.disabled=false;delete b.dataset.s;er.textContent='That didn’t work. Try again in a moment.'}}};
- sure($('[data-f]'),'Really delete it?',()=>rpc('desk_forget',{person:id}));sure($('[data-q]'),'Switch letters off?',()=>rpc('desk_quiet',{person:id}));
+ const then=f=>async()=>{await rpc(f,{person:id});delete way[id];P=await rpc('desk_people')};sure($('[data-f]'),'Really delete it?',then('desk_forget'),er);sure($('[data-q]'),'Switch letters off?',then('desk_quiet'),er);
  const l=$('[data-l]');if(l)l.onclick=()=>letter(p)}
 
 /* a letter goes out from Manu's own mail, so the answer comes back there */
@@ -171,14 +171,38 @@ function ember(){const hn=sum('ember.new'),ha=sum('ember.again'),all=hn+ha;
  <div class="two e2"><section><h2>What she does</h2><dl>${L_.does.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
  <section><h2>Good to know</h2><dl><div><dt>She is not an AI</dt><dd>Every line she says was written before. She can’t make up an answer.</dd></div><div><dt>Where it is kept</dt><dd>On the phone. With an account, also in the account, so she is the same on every device.</dd></div><div><dt>How people clear it</dt><dd>“Start fresh” in Settings. The days and games with her stay.</dd></div>${all?`<div><dt>${num(all)} lines heard ${back?'last week':'this week'}</dt><dd>${Math.round(ha/all*100)}% of them for the second time or more.</dd></div>`:''}</dl></section></div>`}
 
+/* a button that asks once more: the second tap within five seconds does it */
+const sure=(b,t,f,er)=>{if(!b)return;const o=b.textContent,off=()=>{delete b.dataset.s;b.textContent=o};b.onclick=async()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent=t;setTimeout(()=>{if(b.isConnected&&!b.disabled)off()},5000);return}
+ b.disabled=true;er.textContent='';try{await f();show()}catch(e){b.disabled=false;off();if(e.out||e.shut)fail(e);else er.textContent='That didn’t work. Try again in a moment.'}}};
+/* ---------- drawings that people reported (database: migrate-16). A picture stays covered until Manu wants to see it, and so do the words. Nobody's name is here ---------- */
+const PAPERS={dog:'The longest dog in the world',train:'A train full of odd people',wash:'A very odd washing line',street:'A street with strange neighbours',dragon:'A dragon with a cold',queue:'The queue for ice cream',sandwich:'A sandwich that is far too tall',giraffe:'A giraffe that sees the sea',who:'Somebody nobody has met',house:'A house with odd neighbours',water:'Deep water',rocket:'A rocket'},TALL=['sandwich','giraffe','who','house','water','rocket'];
+const CRAYON=['#5B3A28','#D63E2A','#E8701A','#EFB01A','#2C8B4C','#2C66B8','#7C54B0','#E3628E'],THICK=[1.6,2.8,6.2],lim=(v,a,b)=>Math.min(b,Math.max(a,v));
+/* the same lines as in the app (friend-games/src/draw-wax.js, dec): colour, width, first point, then steps, all in tenths */
+function paint(cv,r){const n=Math.max(1,r.parts.length),tall=r.kind==='paper'&&TALL.includes(r.pic),h=tall?75:100,W=tall||r.kind!=='paper'?100:100*n,Y=tall?h*n:h,k=Math.min(8,2400/Math.max(W,Y));cv.width=W*k;cv.height=Y*k;
+ const c=cv.getContext('2d');c.fillStyle='#FBF5E8';c.fillRect(0,0,cv.width,cv.height);c.globalCompositeOperation='multiply';c.lineCap=c.lineJoin='round';
+ r.parts.forEach((p,i)=>{for(const s of (Array.isArray(p.ink)?p.ink:[]).slice(0,900)){if(!Array.isArray(s)||s.length<4)continue;let x=0,y=0;c.setTransform(k,0,0,k,tall?0:i*100*k,tall?i*h*k:0);c.strokeStyle=CRAYON[lim(s[0]|0,0,7)];c.lineWidth=THICK[lim(s[1]|0,0,2)];c.beginPath();
+  for(let j=2;j+1<s.length;j+=2){x+=+s[j];y+=+s[j+1];if(!isFinite(x+y))break;const a=lim(x,-60,1060)/10,b=lim(y,-60,1060)/10;if(j===2){c.moveTo(a,b);c.lineTo(a+.01,b)}else c.lineTo(a,b)}c.stroke()}})}
+let RP=null;const looked=new Set();
+function reports(){const L=RP?RP.list:[],n=RP?RP.total:0;
+ V.innerHTML=`<h1>${n?`${word(n)} ${n===1?'drawing was':'drawings were'} reported.`:'No drawing is reported.'}</h1><p class="sub">${n?'Somebody said that something is not okay. A drawing stays covered until you want to see it.':'When somebody reports a drawing, you see it here and in Today.'}</p>
+ ${n?'<p class="sub">Does one look like a crime, or like somebody is in danger? Then leave it here and call the police. Both buttons delete your copy, and the police may need it.</p>':''}
+ <ol class="rp">${L.map((r,i)=>{const by=new Set(r.parts.map(p=>p.who).filter(Boolean)).size,ink=r.parts.some(p=>Array.isArray(p.ink)&&p.ink.length),open=!ink||looked.has(r.g),ag=Math.max(0,...r.parts.map(p=>+p.again||0)),tall=TALL.includes(r.pic);return`<li data-i="${i}"><div class="pp${open?' o':''}${ink?'':' none'}${r.kind==='paper'&&r.parts.length>2?tall?' high':' wide':''}"><div class="sc"${open?' tabindex="0"':''}><canvas role="img" aria-label="${open?'The reported drawing':'A covered drawing'}"></canvas></div>${ink?open?'':'<button type="button" class="b" data-o>Look at it</button>':'<p class="em">Nothing is drawn on it.</p>'}</div>
+ <div class="tx"><h2>${r.kind==='guess'?'Guess my drawing':'Draw together'}</h2><p>Reported ${lday(r.at)===lday(Date.now())?'today':'on '+dm(r.at)}, ${hm(r.at)}${r.people>1?`, by ${num(+r.people)} people`:''}.</p>
+ ${open?`<dl>${r.kind==='paper'&&PAPERS[r.pic]?`<div><dt>They were asked to draw</dt><dd>${PAPERS[r.pic]}</dd></div>`:''}${r.word?`<div><dt>The word to guess</dt><dd>${esc(String(r.word).replace(/-/g,' '))}</dd></div>`:''}${r.title?`<div><dt>Its title</dt><dd><bdi>${esc(r.title)}</bdi></dd></div>`:''}${r.lines.length?`<div><dt>Written under it</dt>${r.lines.map(l=>`<dd><bdi>${esc(l.body)}</bdi></dd>`).join('')}</div>`:''}${by?`<div><dt>Drawn by</dt><dd>${pl(by,'person','people')}${ag?`. ${by>1?'One of them':'The same person'} also drew on ${pl(ag,'other reported drawing','other reported drawings')}.`:''}</dd></div>`:''}</dl>
+ <div class="bs"><button type="button" class="b o" data-k>Nothing is wrong</button>${r.here?'<button type="button" class="b o" data-t>Take it away for everyone</button>':''}</div>${r.here?'':'<p class="nt">It is gone from the app already. This is only your copy.</p>'}<p class="er" role="alert"></p>`:''}</div></li>`}).join('')}</ol>${n>L.length?`<p class="sub">${num(n-L.length)} more will follow when you are done with these.</p>`:''}`;
+ $$('.rp>li').forEach(li=>{const r=L[li.dataset.i],g=s=>li.querySelector(s),er=g('.er');paint(g('canvas'),r);
+  const o=g('[data-o]');if(o)o.onclick=()=>{looked.add(r.g);const y=scrollY;reports();scrollTo(0,y);const k=$(`.rp>li[data-i="${li.dataset.i}"] .sc`);if(k)k.focus({preventScroll:true})};
+  const end=f=>async()=>{await rpc(f,{g:r.g,upto:r.upto});looked.delete(r.g);RP=await rpc('desk_reports')};
+  sure(g('[data-k]'),'Close it and delete your copy?',end('desk_report_close'),er);sure(g('[data-t]'),'Really take it away?',end('desk_report_take'),er)})}
+
 /* ---------- doors ---------- */
 const msg=(h,p,a)=>{H.hidden=true;R.classList.remove('n');V.innerHTML=`<h1>${h}</h1><p class="sub">${p}</p><div class="bs">${a}</div>`},home='<a class="b" href="../">Open Happember</a>';
 let at='';
-async function show(){const[k,x]=(location.hash.slice(1)||'today').split('/'),n=['paths','people','person','write','features','ember'].includes(k)?k:'today';R.classList.toggle('n',n==='today');H.hidden=false;$$('nav a',H).forEach(a=>{const c=a.hash==='#'+(n==='person'?'people':n);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- try{if(n==='today')today();else if(n==='paths')paths();else if(n==='people')people(x);else if(n==='person')await person(x);else if(n==='features')features(x);else if(n==='ember')ember();else await write();if(at!==location.hash){at=location.hash;scrollTo(0,0)}}catch(e){fail(e)}}
+async function show(){const[k,x]=(location.hash.slice(1)||'today').split('/'),n=['paths','people','person','write','features','ember','reports'].includes(k)?k:'today';R.classList.toggle('n',n==='today');H.hidden=false;$$('nav a',H).forEach(a=>{const c=a.hash==='#'+(n==='person'?'people':n==='reports'?'today':n);c?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ try{if(n==='today')today();else if(n==='paths')paths();else if(n==='people')people(x);else if(n==='person')await person(x);else if(n==='features')features(x);else if(n==='ember')ember();else if(n==='reports')reports();else await write();if(at!==location.hash){at=location.hash;scrollTo(0,0)}}catch(e){fail(e)}}
 function fail(e){if(e&&e.out)msg('Your sign-in has run out.','Open Happember, tap Ember and sign in again. Then come back to this page.',home);else if(e&&e.shut)msg('This page is only for Manu.','You are signed in with another account.',home);else if(e&&e.none)msg('The desk is not switched on yet.','The database does not know it.',home);else{msg('No connection right now.','Nothing is lost. Try again in a moment.','<button type="button" class="b" id="again">Try again</button>');document.getElementById('again').onclick=go}}
 async function go(){V.innerHTML='<h1>One moment…</h1>';let s=null;try{s=localStorage.getItem(TOK)}catch(e){}if(!s){msg('Sign in first.','Open Happember, tap Ember and sign in. Then come back to this page.',home);return}
- try{[T,P,marks]=await Promise.all([rpc('desk_totals',{days:90}),rpc('desk_people'),rpc('desk_marks_get').catch(e=>{if(e.none)return null;throw e})]);way={};cards=null;show()}catch(e){fail(e)}}
+ try{const may=f=>rpc(f).catch(e=>{if(e.none)return null;throw e});[T,P,marks,RP]=await Promise.all([rpc('desk_totals',{days:90}),rpc('desk_people'),may('desk_marks_get'),may('desk_reports')]);way={};cards=null;show()}catch(e){fail(e)}}
 addEventListener('hashchange',()=>{if(T)show()});
 /* a desk left open all day shows new numbers when you come back to it */
 let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(document.hidden)seen=Date.now();else if(T&&Date.now()-seen>6e5&&!document.querySelector('dialog')&&!location.hash.startsWith('#write')&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName))go()});
