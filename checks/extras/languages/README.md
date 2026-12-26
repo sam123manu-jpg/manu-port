@@ -1,5 +1,7 @@
 # Happy in more languages (23 Dec 2026)
 
+WHEN (Manu, 26 Dec 2026): a big update stays English while he tries it. Translate and run make.py only after his "push it live", once, right before send.sh try. A small update: at once.
+
 English `happy/index.html` is the only master. Every other language is a page made from it: `hi.html`, `es.html`, `pt.html` (Portugal), `br.html` (Brazil), `de.html`, `fr.html`, `ar.html` (right to left). The first five LIVE since 23 Dec 22:20 UTC (4cfdbe8), French and Arabic since 24 Dec 01:10 UTC (8936692). `before-7-languages/` = the tools before that.
 
 ## Steps for every push
