@@ -1,0 +1,41 @@
+/* what a person does after the menu is open */
+const back=async t=>{await t.tap('Back',{w:1400})};
+module.exports={
+ menu:async t=>{},
+ /* the whole way there and back: menu, wall, month, wall, one puzzle, wall, Find, a drawing, Find, wall, menu, out */
+ tour:async t=>{const pg=()=>t.T(()=>{const P=[...document.querySelectorAll('.emb-pet.on .jg-pg')].pop();return P?P.className.replace(/jg-pg |jg-p-|tw /g,'')+(document.querySelector('.tgo-m')?' month':''):'none'}),L=[];const go=async(n,o)=>{await t.tap(n,o);L.push(n.slice(0,14)+' = '+await pg())};
+  await go('Finished',{w:2000});await go('.tgo-h',{css:1,i:1,w:1800});await back(t);L.push('Back = '+await pg());await go('.tgo-p',{css:1,w:4200});await t.shot('tour1');await back(t);L.push('Back = '+await pg());await go('Find',{w:1600});await go('Drawings',{w:1800});await go('.tgo-p',{css:1,w:4200});await t.shot('tour2');await back(t);L.push('Back = '+await pg());await back(t);L.push('Back = '+await pg());await back(t);L.push('Back = '+await pg());await back(t);L.push('Back = '+await pg());await t.T(s=>{window.__way=s},L.join(' | '))},
+ down:async t=>{await t.tap('Finished',{w:2000});await t.tap('.tgo-p',{css:1,w:4500});await t.tap('Hang it up',{w:5200});await t.shot('down1');await t.tap('.cab-dr',{css:1,w:5000});await t.shot('down2');await t.tap('Take it down',{w:3000});await t.shot('down3');await t.tap('Bring it back',{w:1500})},
+ no:async t=>{await t.tap('.tgm-p[data-g$="09"]',{css:1,w:4200});await t.tap('Not this one',{w:2200})},
+ yes:async t=>{await t.tap('.tgm-p[data-g$="09"]',{css:1,w:4200});await t.tap('Play',{w:2200})},
+ free:async t=>{await t.tap('.tgm-p[data-g$="0'+(t.st==='freed'?1:2)+'"]',{css:1,w:4400})},
+ freeEmber:async t=>{await t.tap('.tgm-p[data-g$="01"]',{css:1,w:4400});await t.tap('Ember',{w:7000})},
+ freeElse:async t=>{await t.tap('.tgm-p[data-g$="01"]',{css:1,w:4400});await t.tap('Someone else',{w:3000})},
+ freeEnd:async t=>{await t.tap('.tgm-p[data-g$="01"]',{css:1,w:4400});await t.tap('End it',{w:2600})},
+ freeTag:async t=>{await t.tap('.tgm-p[data-g$="02"]',{css:1,w:4400});await t.tap('.tw-tag.tgm-tb',{css:1,w:1800})},
+ kind:async t=>{await t.tap('.tgm-r.puz .tgm-h',{css:1,w:2200})},
+ old:async t=>{await t.tap('Finished',{w:3200})},
+ kindscroll:async t=>{await t.tap('button.tgm-h',{css:1,w:1800});await t.T(()=>{const P=[...document.querySelectorAll('.jg-pg')].pop();P.scrollTop=130});await t.wait(500)},
+ menuscroll:async t=>{await t.T(()=>{const P=[...document.querySelectorAll('.jg-pg')].pop();P.scrollTop=110});await t.wait(500)},
+ oldscroll:async t=>{await t.tap('Finished',{w:2600});await t.T(()=>{const P=document.querySelector('.tgo');P.scrollTop=900});await t.wait(2600)},
+ month:async t=>{await t.tap('Finished',{w:2600});await t.tap('.tgo-h',{css:1,i:1,w:2600})},
+ find:async t=>{await t.tap('Finished',{w:2600});await t.tap('Find',{w:2200})},
+ findmia:async t=>{await t.tap('Finished',{w:2600});await t.tap('Find',{w:1600});await t.tap('Mia',{w:500});await t.tap('Drawings',{w:2600})},
+ findtype:async t=>{await t.tap('Finished',{w:2600});await t.tap('Find',{w:1600});await t.tap('.tgo-q input',{css:1,w:300});await t.p.keyboard.type('otter',{delay:60});await t.wait(2600)},
+ table:async t=>{await t.tap('.tgm-p[data-g$="'+(t.st==='full'?'02':'01')+'"]',{css:1,w:3600})},
+ more:async t=>{await t.tap('.tgm-p[data-g$="01"]',{css:1,w:3400});await t.tap('More',{w:1600})},
+ leave:async t=>{await t.tap('.tgm-p[data-g$="01"]',{css:1,w:3400});await t.tap('More',{w:1400});await t.tap('Leave this game',{w:1600})},
+ ember:async t=>{await t.tap('.tgm-p[data-g$="01"]',{css:1,w:3400});await t.tap('More',{w:1400});await t.tap('Leave this game',{w:1400});await t.tap('Go on with Ember',{w:3600})},
+ end:async t=>{await t.tap('.tgm-p[data-g$="01"]',{css:1,w:3400});await t.tap('More',{w:1400});await t.tap('Leave this game',{w:1400});await t.tap('End it for me',{w:2600})},
+ undo:async t=>{await module.exports.end(t);await t.tap('Bring it back',{w:3600})},
+ newfull:async t=>{await t.tap('.tgm-p.new.puz',{css:1,w:2600})},
+ newone:async t=>{await t.tap('.tgm-p.new.puz',{css:1,w:2600})},
+ newdraw:async t=>{await t.tap('.tgm-p.new.paper',{css:1,w:2600})},
+ newguess:async t=>{await t.tap('.tgm-p.new.guess',{css:1,w:2600})},
+ began:async t=>{await t.tap('.tgm-p[data-g$="09"]',{css:1,w:4200})},
+ part:async t=>{await t.tap('.tgm-p[data-g$="'+(t.st==='gap'?'05':'04')+'"]',{css:1,w:3600});const h=await t.T(()=>[...document.querySelectorAll('.tw-tag')].map(e=>e.className+'='+e.textContent).join(' ; '));console.log(t.d,t.st,h);await t.tap('.tw-tag.tgm-tb',{css:1,w:1800})},
+ sam:async t=>{await t.tap('.tgm-p[data-g$="02"]',{css:1,w:3600});await t.tap('.tw-tag.tgm-tb',{css:1,w:1800})},
+ /* a part of a friend, touched on the picture itself */
+ board:async t=>{await t.tap('.tgm-p[data-g$="'+(t.st==='gap'?'05':t.st==='full'?'02':'01')+'"]',{css:1,w:3600});await t.touch(.5,t.st==='gap'?.76:.72);await t.wait(1600)},
+ done:async t=>{await t.tap('.tgm-p[data-g$="09"]',{css:1,w:15000})},
+};
