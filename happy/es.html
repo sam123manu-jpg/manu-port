@@ -9263,7 +9263,7 @@ const A=[
  ['music','Cambiar la música',()=>'Sonido de toda la app','music sound song mute volume quiet vibe off musica sonido cancion silenciar volumen silencio apagar','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Lluvia, ventilador o arroyo',()=>'Un sonido constante, también mientras lees','rain noise fan stream steady white background sound concentrate focus quiet window tent water lluvia ruido ventilador arroyo rio blanco fondo sonido concentrar concentracion tranquilo ventana agua','fnd-r-music',()=>happyRdSound.openSheet()],
  ['me','Tu cuenta',()=>'Iniciar sesión, cerrar sesión, otro dispositivo','account sign in login log logout signout out settings password email phone new delete profile name cuenta entrar iniciar sesion salir cerrar contrasena correo telefono nuevo borrar eliminar perfil nombre','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}],
- /*NWS*/['new','Novedades',()=>'El periódico de Ember','new news whats what update updates changes changed latest feature features newspaper paper nuevo novedades noticias cambios actualizacion periodico new','../news/tile6-'+(R0=>R0==='pt-BR'?'br':R0.slice(0,2)||'en')(document.documentElement.lang),()=>happyNews.open()],
+ /*NWS*/['new','Novedades',()=>'El periódico de Ember','new news whats what update updates changes changed latest feature features newspaper paper nuevo novedades noticias cambios actualizacion periodico new','../news/tile5-'+(R0=>R0==='pt-BR'?'br':R0.slice(0,2)||'en')(document.documentElement.lang),()=>happyNews.open()],
  /*TOM*/['tell','Haz brillar a Ember',()=>'¿Qué puedo mejorar? Cuéntame.','feedback better glow improve contact write message tell manu ember email mail us bug fault error broken problem idea suggestion wish support complaint review rate who made maker feedback contacto escribir mensaje manu correo email error fallo problema idea sugerencia queja opinion','fnd-r-tell',()=>happyTell.open()],
  /*LDY*/['priv','Privacidad y contacto',()=>'Qué guarda Happember y cómo escribirnos','privacy private data contact email mail who made about legal imprint impressum terms gdpr cookies delete','fnd-r-me',()=>{location.href=happyPrivacy()}]
 ];
@@ -19576,6 +19576,10 @@ const puzzle=()=>pet('home',()=>{let n=0;const t=()=>{const b=document.querySele
 const game=i=>{const T=window.happyTwo,D=window.happyDraw;if(T){D&&D.loc&&D.loc('?','g',i);T.go()}};
 /* newest first: a name that never changes, the day, up to 3 stories: picture, headline, one line, what the link says, where it goes */
 const EDS=[
+{id:'2026-12-26g',d:[2026,11,26],s:[
+ {im:IMG+'gift.webp',at:'60% 45%',h:'Tus regalos llegan envueltos',p:'Tira de la cinta. El ramo entero puede quedarse en una maceta, en tu jardín.',a:'Regalar flores',go:()=>window.happyGift&&happyGift.pick()},
+ {im:IMG+'queen.webp',at:'62% 50%',h:'Una flor que se abre de noche',p:'Otra se vuelve cristal con la lluvia. Y cada estación trae una nueva.',a:'Ir al prado',go:()=>window.happyGift&&happyGift.pick()},
+ {im:IMG+'notice.webp',at:'60% 62%',h:'Entérate cuando te envían algo',p:'Activa las notificaciones. Tú eliges cuáles.',a:'Abrir las notificaciones',go:()=>{const A=window.happyAcc,N=window.happyNotice;A&&N&&(A.on?happyEmber.openSheet(N.view):A.open())}}]},
 {id:'2026-12-26f',d:[2026,11,26],s:[
  {im:IMG+'games.webp',at:'50% 50%',h:'Todos tus juegos en una página',p:'Sigue con uno, o empieza uno nuevo.',a:'Ver tus juegos',go:()=>window.happyTwo&&happyTwo.go()},
  {im:IMG+'wall.webp',at:'50% 34%',h:'Vuelve a ver los juegos terminados',p:'Cuelgan de una guirnalda de luces. Búscalos por nombre o por mes.',a:'Ver los terminados',go:()=>window.happyTwo&&happyTwo.go('old')}]},
@@ -19688,7 +19692,7 @@ function open(o,q,from){if(V||performance.now()-last<(from==='menu'?300:700))ret
  v.querySelector('.nws-x').focus({preventScroll:true,focusVisible:false})}
 
 /* ---------- 3 it lives in her menu: on the upper edge, beside her ---------- */
-let I=null,fly=0;const ART='6',side=L==='ar'?-1:1;
+let I=null,fly=0;const ART='5',side=L==='ar'?-1:1;
 /* only on the first page of the menu, not in her settings or on a heavy day */
 const inMenu=()=>{const s=$('embSh');return!!s&&s.classList.contains('emb-on')&&!!s.querySelector('.tdy-gear')};
 /* the middle of the paper that lies there, and its width. Worked out from the size of the menu, because the menu still moves */
