@@ -3,7 +3,7 @@
 # A new database change that is live: add its file to the list below.
 X=/mnt/project-files/happy-web/extras; D=/tmp/hpg; P="psql -h $D -p 5497 -U postgres -d tpl"
 $P -Atqc "create table if not exists public.zz_done(f text primary key)" 2>/dev/null; $P -qc "revoke all on public.zz_done from anon,authenticated" 2>/dev/null
-for f in keepsafe/db/migrate-9.sql eight/db/migrate-10.sql desk/db/migrate-12.sql desk/db/migrate-13.sql friend-games/db/migrate-11.sql desk/db/migrate-14.sql friend-games/db/migrate-15.sql desk/db/migrate-16.sql friend-flowers/db/migrate-17.sql send-receive/db/migrate-18.sql friend-flowers/db/migrate-19.sql; do
+for f in keepsafe/db/migrate-9.sql eight/db/migrate-10.sql desk/db/migrate-12.sql desk/db/migrate-13.sql friend-games/db/migrate-11.sql desk/db/migrate-14.sql friend-games/db/migrate-15.sql desk/db/migrate-16.sql friend-flowers/db/migrate-17.sql send-receive/db/migrate-18.sql friend-flowers/db/migrate-19.sql notices/db/migrate-21.sql notices/db/migrate-23.sql giving-back/db/migrate-22.sql; do
   [ "$($P -Atc "select count(*) from public.zz_done where f='$f'")" = 1 ] && continue
   cp $X/$f $D/cur.sql || { echo "BAD  the test kit has no $f"; exit 1; }; chmod 644 $D/cur.sql; $P -v ON_ERROR_STOP=1 -q -f $D/cur.sql >$D/out 2>$D/err && $P -qc "insert into public.zz_done values('$f')" && echo "ok   $f" || { echo "BAD  the test database can't take $f"; grep -v NOTICE $D/err | head -3; exit 1; }
 done
