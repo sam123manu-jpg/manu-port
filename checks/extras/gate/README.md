@@ -26,6 +26,18 @@ Between 21:00 and 22:24 the robot ran the full check 10 times for 4 updates. So:
 - `send.sh who <clone>` shows other updates that wait. Two that are ready go as one: the second thread stands its work on the first one's branch (origin/try/N), builds the languages, one try. pack.sh keeps the first one's tests.
 - An urgent repair may go alone.
 
+## Languages only after "push it live" (Manu, 26 Dec 01:23)
+- A BIG update: build it in English, no make.py. `send.sh try <clone> --english` = the same checks, only for the English page; the seven other pages are still the live ones. It ends as "english", and the lock wants "gate", so it can never go live like that.
+- Manu tries it. After his "push it live": fresh live, translate, make.py, `send.sh try <clone>` once with all eight languages, then `send.sh live <clone>`. No second question to him.
+- A small update: languages at once, one try.
+
+## Every button answers a finger (checks/tap.js, 26 Dec)
+Back was dead on the flower pages: an invisible layer lay over it. The tests had gone back by code, and code reaches a button through any layer. Now one check for all rooms: it takes the rooms from Find by itself, touches their buttons at their place on the screen, looks at the screens behind them, and touches Back there.
+- `node checks/tap.js <happy folder> phone home,sit` = some rooms only. `V=1` tells each step. A room without a tile in Find: add its word to WORD.
+- It is BAD only if a person SEES the button (it takes the button away and compares two pictures), it is out of reach twice at the same place, and the touch does not close the layer. Seen windows on top, dimmed pages and things under the top menu are no faults.
+- It also scrolls down each page and looks again, and it ends a page that takes more than 2.5 GB of memory and says after which button. It found both on its first day: the invisible newspaper button on Home, and the cabin that takes more and more memory after a game with "Reduce motion" (`proof/memory.js` shows the numbers).
+- Blind: screens for signed-in people, First Light, buttons drawn in a canvas. Tests of your own part must cover those, with a finger.
+
 ## What it can not see
 A real iPhone (touch, Face ID, bars, memory), real emails, the real Supabase, YouTube, if a picture looks good, if words are right for a native reader. So look at pictures of what you changed, on a phone and a laptop.
 ## Learned while building it
