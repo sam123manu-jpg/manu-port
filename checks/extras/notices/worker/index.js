@@ -1,5 +1,5 @@
 /* happember-notices: once a minute it asks the database what is due and sends it to the phones that said yes. Nothing is stored or logged.
-   Vars: SB (https://....supabase.co), ANON (the public key of the page), APP (https://happember.com), PUB (public VAPID key, set after the first run). Store: KV. Cron: every minute.
+   Vars: PUB (public VAPID key, set after the first run), APP (only for a test: another address than happember.com). The address and the public key of the database are the ones that stand in the page. Store: KV. Cron: every minute.
    Nobody types or sees a secret: while PUB is not set, the first run makes KEY and VAPID itself and puts them in KV. The address of the worker shows only what may be public: PUB and the fingerprint of KEY for push_key. Once PUB is set no keys are made any more. */
 import { words } from './words.js';
 const te = new TextEncoder(), b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -40,6 +40,7 @@ export async function run(env) {
   return { due: due.length, sent, gone: dead.length };
 }
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const OPEN = { SB: 'https://wjkqnuhoptscpxlwirwf.supabase.co', ANON: 'sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F', APP: 'https://happember.com' };
 export async function keys(env, make) {
   let k = await env.KV.get('keys', 'json');
   if (!k && make && !env.PUB) {
@@ -48,6 +49,6 @@ export async function keys(env, make) {
   }
   return k;
 }
-export async function tick(env) { const k = await keys(env, true); if (!k || !env.PUB || k.PUB !== env.PUB) return null; return run({ ...env, ...k }); }
+export async function tick(env) { const k = await keys(env, true); if (!k || !env.PUB || k.PUB !== env.PUB) return null; return run({ ...OPEN, ...env, ...k }); }
 export async function show(env) { const k = await keys(env); return k ? { pub: k.PUB, fp: hex(await crypto.subtle.digest('SHA-256', te.encode(k.KEY))) } : {}; }
 export default { async scheduled(_, env, ctx) { ctx.waitUntil(tick(env)); }, async fetch(_, env) { return Response.json(await show(env), { headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } }); } };

@@ -13,3 +13,7 @@ TO TRY needs, in this order: sending and receiving live (migrate-18), migrate-21
 
 ## Keys, 26 Dec 13:10 UTC (replaces "with a key pair" above)
 Nobody types a secret. The worker makes KEY and VAPID itself in its KV store (binding KV) on the first run; its address shows only {pub, fp}. SET UP, only after Manu's yes on the card of 13:03: 1 migrate-21 in the real database; 2 KV store + worker with SB, ANON, APP and the cron; 3 open the worker's address, take pub and fp; 4 fp into push_key, pub as var PUB of the worker; 5 PUB=<pub> src/splice.py on fresh live, push as a try branch, test address <branch>.happember.pages.dev. OUT again: delete the worker, undo-21.sql, delete the branch.
+
+## Set up 26 Dec 13:03 to 13:10 UTC (Manu tapped "Yes, set it up for my test" 13:03)
+- migrate-21 is in the real database (13:05). Worker happember-notices and KV store happember-notices (93077a892b6c4c1b9275b5df521a759e) in his Cloudflare, clock every minute. Its code = worker/out/one-line.mjs. Address: https://happember-notices.sam123-manu.workers.dev/ . Test branch: phone-test, https://phone-test.happember.pages.dev .
+- LATER, before live: words for petals, bloom, back, hangs, bird (thread "Make giving and receiving feel rewarding", migrate-22 calls push_add itself), and petals, bloom, back count as gifts in push_due. Until then they say "News from Mia".
