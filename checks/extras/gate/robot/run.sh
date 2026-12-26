@@ -18,8 +18,8 @@ setup(){ set -e
 }
 (setup) >/tmp/setup.log 2>&1 || { tail -30 /tmp/setup.log; echo "::error title=$g::the computer could not be set up: $(tail -1 /tmp/setup.log | cut -c1-200)"; exit 1; }
 echo "ready after $(( $(date +%s)-s0 )) s"
-# what goes away on purpose, and a new outside service, stand in the message of the update:  Less: KSF: reason   Hosts: a.com: reason
-M=$(git -C $R log -1 --format=%B); less=$(echo "$M" | sed -n 's/^Less: *//p' | paste -sd';'); hosts=$(echo "$M" | sed -n 's/^Hosts: *//p' | paste -sd';')
+# what goes away on purpose, and a new outside service, stand in the messages of the update's commits (all of them, not only the last one: that is "The checks of today"):  Less: KSF: reason   Hosts: a.com: reason
+M=$(git -C $R log --format=%B origin/main..HEAD); less=$(echo "$M" | sed -n 's/^Less: *//p' | paste -sd';'); hosts=$(echo "$M" | sed -n 's/^Hosts: *//p' | paste -sd';')
 cp -r $R/happy /tmp/new-happy; mkdir -p /tmp/n; rm -rf /tmp/n/happy; mv /tmp/new-happy /tmp/n/happy
 [ $g != saved-things ] || git -C $R fetch -q --depth=1 origin $(grep -o "^OLD=.[0-9a-f]*" $G/gate.py | cut -c6-) || echo "::warning::the version of 23 December could not be fetched"
 export R G g n only less hosts

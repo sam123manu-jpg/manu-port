@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs all checks, several at a time, and says PASS or FAIL. Started by gate.sh. The list of checks is CHECKS below: to add one, add a line. A check is any command that ends with exit code 0 when all is well."""
-import hashlib,os,re,subprocess,sys,threading,time,datetime
+import hashlib,os,re,shlex,subprocess,sys,threading,time,datetime
 G=os.path.dirname(os.path.abspath(__file__));X=os.path.dirname(G) if os.path.isdir(os.path.dirname(G)+'/steady') else '/mnt/project-files/happy-web/extras';T=os.environ.get('GATE_T','/tmp/gate');os.makedirs(T+'/log',exist_ok=True)
 a=sys.argv[1:]
 def opt(n,d=''):
@@ -39,12 +39,23 @@ xmas=datetime.date.today()<datetime.date(2027,1,2)
 os.makedirs(T+'/n',exist_ok=True);subprocess.run(['ln','-sfn',N,T+'/n/happy'])
 # faults that the live version has itself and that wait for their repair: known.txt, one line each. They are shown, but they do not stop your update
 KNOWN=[l.split('|')[0].strip() for l in open(G+'/known.txt',encoding='utf8') if l.strip() and l[0]!='#'] if os.path.exists(G+'/known.txt') else []
+q=shlex.quote
+# the way back (back.sh): a version that is file by file an earlier live one, wanted with "OLD: ...". Its languages were made and checked at that time, and what came after it goes on purpose
+def was_live():
+    e={**os.environ,'GIT_INDEX_FILE':T+'/way.index'};w=os.path.dirname(N);z=['git','--git-dir',os.path.realpath(clone)+'/.git','--work-tree',w]
+    if os.path.basename(N)!='happy' or not any(x.strip().startswith('OLD:') for x in less.split(';')):return ''
+    if os.path.exists(T+'/way.index'):os.remove(T+'/way.index')
+    if sh(*z,'add','-f','-A','happy',env=e,cwd=w).returncode:return ''
+    t=sh(*z,'write-tree','--prefix=happy/',env=e,cwd=w).stdout.strip()
+    return next((c for c in sh('git','-C',clone,'log','-40','--format=%h','origin/main','--','happy').stdout.split() if t and sh('git','-C',clone,'rev-parse',c+':happy').stdout.strip()==t),'')
+BACK=was_live()
 # (what it protects, command, how heavy it is; 4 fit side by side)
-FIRST=[('Built on the newest live version',f"python3 -I {G}/checks/fresh.py {N} {L} {clone} --less '{less}'",1),
- ('Nothing live is lost',f"python3 -I {G}/checks/lost.py {N} {L} --mine '{mine}' --less '{less}'",1),
- ('Files are whole, no secrets',f"node {G}/checks/files.js {N} {L} --hosts '{hosts}'",1),
+FIRST=[('Built on the newest live version',f"python3 -I {G}/checks/fresh.py {N} {L} {clone} --less {q(less)}",1),
+ ('Nothing live is lost',f"python3 -I {G}/checks/lost.py {N} {L} --mine {q(mine)} --less {q(less)}",1),
+ ('Files are whole, no secrets',f"node {G}/checks/files.js {N} {L} --hosts {q(hosts)}",1),
  ('All languages made from this page',f'bash {G}/checks/langs.sh {N}',1),
  ('Words of danger bring help',f'node {X}/safe-words/tests/words.js {N}/index.html',1)]
+if BACK:FIRST=[(c[0],f'echo "ok   on purpose: exactly the version that was live as {BACK}"',1) if re.match('Nothing live|All lang',c[0]) else c for c in FIRST];print(f'     a way back: exactly the version that was live as {BACK}',flush=True)
 MAIN=[('Every page opens: phones, English to Portuguese',f'node {G}/checks/open.js {N} "" en,hi,es,pt',2),
  ('Every page opens: phones, Brazil to Arabic',f'node {G}/checks/open.js {N} "" br,de,fr,ar',2),
  ("Safari's engine, phone",saf('phone','en,ar,hi,es'),1),("Safari's engine, phone, other languages",saf('phone','pt,br,de,fr'),1),("Safari's engine, laptop",saf('laptop','en,ar'),1),
