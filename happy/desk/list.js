@@ -40,12 +40,12 @@ groups:[
   ['tell','Letters to you, by email.',['Under “Help Ember glow”'],'Asks what could be better.'],
   ['me','Account and settings.',['A code by email, or your face. No password','Language, Ember’s look, birthday, what you may see','“What I know about you”: they see and remove everything Ember knows'],''],
   ['~good','One good thing|On Home, Ember hands you one good thing before she asks anything.',['A photo, a piece of good news or a joke','“Something else” and “It’s a heavy day” beside it'],'Holds it out to you.'],
+  ['~paper','What’s new|When something is new, Ember holds up a newspaper on Home. You decide what goes in.',['Up to three stories, each one opens the right place','People who are new here do not get it','Afterwards it lies at the front door in Find'],'Holds the paper and reads it.'],
   ['~find','Find|One house with every room. Type a word and it opens.',['Finds films, books and stories by name too'],''],
   ['~lang','Eight languages|English, Hindi, Spanish, German, French, Arabic, and Portuguese for Brazil and Portugal.',[],'Speaks all eight.'],
   ['~safe','Help when words sound dangerous|Asks once if you want to talk to someone.',['Works in all eight languages'],''],
   ['~link','Shared links|A story, a book or an invitation opens straight away.',[],'']]]],
-soon:[
- ['Ember’s newspaper','Tells people what is new.','Built. Comes next']],
+soon:[],
 /* topic, what teaches it, picture */
 likes:[['The sea','sea'],['Animals','animals'],['Nature','nature'],['Music','music'],['Kind people','people'],['Clever ideas','ideas'],['A good laugh','laughs']],
 learns:[

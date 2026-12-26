@@ -189,7 +189,7 @@ const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v
 /* the language of the phone, if Happy speaks it */
 const phone=()=>{for(const x of navigator.languages||[navigator.language||'']){const c=code(x);if(c)return c}return''};
 const url=l=>l==='en'?file?'index.html':'./':l+(file?'.html':'');
-const isNew=()=>!raw('ld-last')&&!/done/.test(raw('happy.fvs')||'')&&!raw('sb-wjkqnuhoptscpxlwirwf-auth-token');
+const isNew=()=>!raw('ld-last')&&!/done/.test(raw('happy.fvs')||'')&&!raw('sb-wjkqnuhoptscpxlwirwf-auth-token');/*NWS*/if(!raw('happy.news')&&isNew())put('happy.news','new');
 let came=null;try{came=JSON.parse(sessionStorage.getItem(GO));sessionStorage.removeItem(GO)}catch(e){}
 const mine=own(raw(KEY));
 if(here==='en'){/* the plain address: open the language this person chose. A new person gets the language of the phone, and can choose at once */
@@ -9007,6 +9007,7 @@ const A=[
  ['music','Mudar a música',()=>'Som para o app inteiro','music sound song mute volume quiet vibe off musica som cancao silenciar volume silencio desligar','fnd-r-music',()=>{const d=$('sndDisc');d&&d.click()}],
  /*RDS*/['rain','Chuva, ventilador ou riacho',()=>'Um som constante, também enquanto você lê','rain noise fan stream steady white background sound concentrate focus quiet window tent water chuva ruido ventilador riacho branco fundo som concentrar concentracao foco tranquilo janela agua','fnd-r-music',()=>happyRdSound.openSheet()],
  ['me','Sua conta',()=>'Entrar, sair, outro aparelho','account sign in login log logout signout out settings password email phone new delete profile name conta entrar login sair senha email celular novo apagar excluir perfil nome','fnd-r-me',()=>{const H=window.happyAcc;if(H.on)E().openSheet(H.me);else H.open()}],
+ /*NWS*/['new','Novidades',()=>'O jornal da Ember','new news whats what update updates changes changed latest feature features newspaper paper novo novidades noticias mudancas atualizacao jornal new','../news/tile-'+(R0=>R0==='pt-BR'?'br':R0.slice(0,2)||'en')(document.documentElement.lang),()=>happyNews.open()],
  /*TOM*/['tell','Ajude a Ember a brilhar',()=>'O que pode melhorar? Me conte.','feedback better glow improve contact write message tell manu ember email mail us bug fault error broken problem idea suggestion wish support complaint review rate who made maker feedback contato escrever mensagem manu email erro problema ideia sugestao reclamacao opiniao','fnd-r-tell',()=>happyTell.open()],
  /*LDY*/['priv','Privacidade e contato',()=>'O que o Happember guarda e como escrever para nós','privacy private data contact email mail who made about legal imprint impressum terms gdpr cookies delete','fnd-r-me',()=>{location.href=happyPrivacy()}]
 ];
@@ -9051,7 +9052,7 @@ const NAME={feel:'Ficar bem',calm:'Acalmar',und:'Entender',grow:'Crescer',rest:'
 const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/></svg>',GO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const LENS=`<span class="fnd-lens" aria-hidden="true"><i><img src="${W}fnd-peek.webp" alt=""></i><img src="${W}fnd-lens-s.webp" alt=""></span>`;
 const lap=()=>innerWidth>=768,box=(l,t,w,h)=>`left:calc(var(--u)*${l});top:calc(var(--u)*${t});width:calc(var(--u)*${w});height:calc(var(--u)*${h})`;
-function house(){
+function house(N/*NWS*/){
  const K=lap()?'lap':'phone',o=HOUSE[K],mem=F().member,im=`${W}fnd-house2-${K}${mem?'':'1'}.webp`;let h='';
  /* attic: your people; no circle = Ember at the window, never an empty seat */
  if(mem){const n=(F().names||[]).slice(0,5),w=[['me',F().myName||'Você',0]].concat(n.map((x,i)=>['open',x,(F().hue?F().hue(i):i)+1]));if(n.length<5)w.push(['add','Convidar',PLUS]);if(w.length<6)w.push(['write','Escrever',PEN]);
@@ -9062,7 +9063,7 @@ function house(){
  o.rows.forEach((gs,r)=>{let c=0;const y=o.eb+r*o.fp+o.g;/*LRN: a wall has four rooms, or five narrower ones*/const wall=[];gs.forEach(g=>{const k=P.filter(p=>p[4]===g).length,w=wall[wall.length-1];if(w&&w.n<4)w.n+=k;else wall.push({n:k})});{let f=0;wall.forEach((w,i)=>{w.f=f;f+=w.n;w.x=o.x0[i];w.p=4*o.p/Math.max(4,w.n)})}const at=i=>wall.find(w=>i<w.f+w.n)||wall[0],X=i=>{const w=at(i);return +(w.x+(i-w.f)*w.p).toFixed(2)};
   gs.forEach(g=>{h+=`<h3 style="${box(X(c)+2,o.hd[r][0],o.p*2,(o.hd[r][1]-o.hd[r][0]).toFixed(1))}">${NAME[g]}</h3>`;
   P.filter(p=>p[4]===g).forEach(p=>{const x=X(c);c++;   h+=`<button type="button" class="fhr" data-go="${p[0]}" style="${box(x,y,+(at(c-1).p-o.p+o.w).toFixed(2),o.h+o.lb)};--d:${Math.round((o.rows.length-1-r)*75+(c%4)*35)}ms"><span class="fhi" style="height:calc(var(--u)*${o.h})"><span class="fhs">${pic(p[2])}</span></span><b data-w="${(at(c-1).p-5).toFixed(1)}" data-h="${(o.sh[r][1]-o.sh[r][0]).toFixed(1)}" style="${box((o.w-o.p+5)/2,(o.sh[r][0]-y).toFixed(1),(at(c-1).p-5).toFixed(1),(o.sh[r][1]-o.sh[r][0]).toFixed(1))}">${esc(p[1])}</b></button>`})})});
- const[dx,dy,dw,dh]=o.door,[tx,ty,tw]=o.dt;h+=`<button type="button" class="fhr fhd" data-go="help" style="${box(dx-4,dy-6,tx+tw-dx,dh+10)}"><i class="fhq" style="${box(4,6,dw,dh)}"></i><b style="left:calc(var(--u)*${tx-dx+4});top:calc(var(--u)*${ty-dy+6})">Falar com alguém<small>Pessoas de verdade, de graça</small></b></button>`;
+ const[dx,dy,dw,dh]=o.door,[tx,ty,tw]=o.dt;h+=`<button type="button" class="fhr fhd" data-go="help" style="${box(dx-4,dy-6,tx+tw-dx,dh+10)}"><i class="fhq" style="${box(4,6,dw,dh)}"></i><b style="left:calc(var(--u)*${tx-dx+4});top:calc(var(--u)*${ty-dy+6})">Falar com alguém<small>Pessoas de verdade, de graça</small></b></button>`;/*NWS*/if(N&&window.happyNews)h+=happyNews.door(K,box);
  return `<div class="fh fh-off" data-k="${K}" style="--W:${o.W};--H:${o.H};--BL:${o.BL};--lb:${o.lb};--m:url(${im})">${RM?'':`<i class="fh-sm" style="left:calc(var(--u)*${o.sm[0]});top:calc(var(--u)*${o.sm[1]-18})"></i>`.repeat(4)}${h}<img src="${im}" alt="" decoding="async"><span class="fh-nt"></span></div>`}
 function size(){const h=S&&S.querySelector('.fh');if(!h)return;const o=HOUSE[h.dataset.k],w=innerWidth,u=h.dataset.k==='phone'?Math.min(w,470)/o.W:Math.max(.78,Math.min((w-60)/o.W,(innerHeight-83)/o.H,1.5)),free=innerHeight-83-o.H*u;h.style.marginTop=h.dataset.k==='lap'&&free>80?Math.min(free*.42,260).toFixed(0)+'px':'';S.style.setProperty('--u',u.toFixed(4)+'px');h.style.setProperty('--fs',Math.max(h.dataset.k==='phone'?11.6:12,o.fs*u).toFixed(2));fitN(h)}
 /*SHF: one letter size for the whole house: the largest at which every name fits its shelf (two lines) or its board on the roof (one line). A name that is much longer than the others gets its own size. The letters themselves stand in the middle of the wood, also tall Hindi and Arabic ones*/
@@ -9080,7 +9081,7 @@ const sc=()=>S.querySelector('.fh-sc');
 /* look into the rooms: the picture sits behind the frame, so it moves a little when you scroll or move the mouse */
 function deep(){raf=0;if(!S||RM)return;const m=innerHeight/2;S.querySelectorAll('.fh .fhr[data-go] .fhs').forEach(e=>{const r=e.parentNode.getBoundingClientRect();if(r.bottom>-40&&r.top<innerHeight+40)e.style.setProperty('--sy',((r.top+r.height/2-m)/m*-6).toFixed(1)+'px')})}
 function tilt(e){if(RM||!S||e.pointerType==='touch'||S.dataset.go)return;const h=S.querySelector('.fh');if(!h)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;h.style.transition='transform .5s cubic-bezier(.22,1,.36,1)';h.style.transform=`perspective(1700px) rotateY(${(x*5).toFixed(2)}deg) rotateX(${(-y*2.6).toFixed(2)}deg)`;h.style.setProperty('--mx',(x*11).toFixed(1));h.style.setProperty('--my',(y*9).toFixed(1))}
-function draw(){const old=S.querySelector('.fh'),n=document.createElement('div');n.innerHTML=house();if(old)old.replaceWith(n.firstChild);size();deep()}
+function draw(){const old=S.querySelector('.fh'),n=document.createElement('div');n.innerHTML=house(/*NWS*/1);if(old)old.replaceWith(n.firstChild);size();deep()}
 function lights(now){const h=S&&S.querySelector('.fh');if(!h)return;const on=()=>setTimeout(()=>h.classList.remove('fh-off'),now);const g=h.querySelector(':scope>img');(g.decode?g.decode().catch(()=>{}):Promise.resolve()).then(on)}
 function open(q,key){
  if(!S){S=document.createElement('div');S.id='fndSh';S.className='kep-sh fnd';S.setAttribute('role','dialog');S.setAttribute('aria-modal','true');S.setAttribute('aria-label','Encontre tudo no Happember');document.body.appendChild(S);S.addEventListener('click',click);S.addEventListener('pointermove',tilt);addEventListener('resize',()=>{if(!S.classList.contains('on'))return;const h=S.querySelector('.fh');if(h&&(h.dataset.k==='lap')!==lap()){draw();h.classList.remove('fh-off');lights(0);paint()}else size()})}
@@ -9112,7 +9113,7 @@ let pend=null;
 function close(f){if(!S||!S.classList.contains('on'))return;/*FLY*/if(!f)happyFly.leave(S);S.classList.remove('full','on');$('fndIn').blur();pend=f||null;if(S.dataset.h){delete S.dataset.h;if(history.state&&history.state.fnd){history.back();return}}run()}
 const run=()=>{const f=pend;pend=null;if(f)setTimeout(f,/*MOT*/window.happyMove&&happyMove.cover?0:120)};
 /* walk into the room, then the page is there */
-function walk(el,f){if(S.dataset.go)return;S.dataset.go=1;/*MOT*/const mv=window.happyMove;if(mv&&mv.layer&&/^ln-/.test(el.dataset.go||'')){const f0=f;f=()=>mv.layer(f0)}/*FLY: only the picture leaves the house. The phone had to draw the whole house five times bigger, it broke into pieces and stood still*/if(mv&&!RM&&window.happyFly){const L=happyFly.lift(el,el.dataset.go||'cir');S.classList.add('mot-cv');(L?L.up:Promise.resolve()).then(()=>{if(!S.classList.contains('on')){L&&L.end();S.classList.remove('mot-cv');return}mv.over([S],close,f,el.dataset.go,L)});return}/* a lesson: straight to its card, Learn is not shown before it */if(RM)return mv?mv.over([S],close,f):close(f);const t=el.querySelector('.fhi')||el,r=t.getBoundingClientRect(),m=el.closest('.fh')||el,q=m.getBoundingClientRect();
+function walk(el,f){if(S.dataset.go)return;S.dataset.go=1;/*MOT*/const mv=window.happyMove;/*NWS*/if(el.dataset.go==='new'&&window.happyNews){const o=happyNews.small(el),f=()=>happyNews.open(o,1);return mv?mv.over([S],close,f):close(f)}if(mv&&mv.layer&&/^ln-/.test(el.dataset.go||'')){const f0=f;f=()=>mv.layer(f0)}/*FLY: only the picture leaves the house. The phone had to draw the whole house five times bigger, it broke into pieces and stood still*/if(mv&&!RM&&window.happyFly){const L=happyFly.lift(el,el.dataset.go||'cir');S.classList.add('mot-cv');(L?L.up:Promise.resolve()).then(()=>{if(!S.classList.contains('on')){L&&L.end();S.classList.remove('mot-cv');return}mv.over([S],close,f,el.dataset.go,L)});return}/* a lesson: straight to its card, Learn is not shown before it */if(RM)return mv?mv.over([S],close,f):close(f);const t=el.querySelector('.fhi')||el,r=t.getBoundingClientRect(),m=el.closest('.fh')||el,q=m.getBoundingClientRect();
  m.style.transition='none';m.style.transformOrigin=`${r.left+r.width/2-q.left}px ${r.top+r.height/2-q.top}px`;
  const k=el.closest('.fh')?Math.min(5,innerWidth/r.width*1.05):1.35;m.style.zIndex=20;m.animate([{transform:'none'},{transform:`translate(${(innerWidth/2-r.left-r.width/2)*.9}px,${(innerHeight/2-r.top-r.height/2)*.9}px) scale(${k})`}],{duration:460,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'});
  S.classList.add('go');/*MOT*/if(mv)S.classList.add('mot-cv');setTimeout(()=>{if(!S.classList.contains('on')){S.classList.remove('mot-cv');return}mv?mv.over([S],close,f,el.dataset.go):close(f)},130)}
@@ -12365,6 +12366,7 @@ function onHer(r,t){const im=(n,x,y,s)=>{const i=pr(n);if(i)g.drawImage(i,x-s/2,
  if(r>12&&lastK==='movies'&&!meal&&!dance&&!party){im('popcorn',r*.74,r*.50,r*1.78);
   const q=g.createRadialGradient(r*.24,r*.62,0,r*.24,r*.62,r*.24);q.addColorStop(0,'#FFD08A');q.addColorStop(.6,'#FF9A48');q.addColorStop(1,'#FF7E34');g.fillStyle=q;g.beginPath();g.ellipse(r*.27,r*.62,r*.19,r*.125,-.35,0,7);g.fill();
   if(munch){const u=(performance.now()-munch.t0)/620;if(u<1){const x=r*(.72*(1-u)),y=r*(.02+.36*u)-r*.75*4*u*(1-u)*.6;g.fillStyle='#FFF6DF';g.beginPath();g.arc(x,y,r*.085,0,7);g.arc(x+r*.07,y-r*.05,r*.07,0,7);g.arc(x-r*.05,y-r*.06,r*.06,0,7);g.fill()}}}
+ /*NWS*/if(lastK==='home'&&r>12&&!pet&&!party&&!meal&&!dance&&!breathing&&!sheetOn&&window.happyNews)happyNews.draw(g,r);
  if(bday&&r>7){g.save();g.translate(-r*.30,-r*.74);g.rotate(-.27);im('hat',0,-r*.30,r*1.9);g.restore()}}
 /* the ball: drops in, waits, then rolls past her feet to the other side */
 function drawBall(now,f){if(!ballAt||!f||party||meal&&!peek)return;const T=(now-ballAt)/1000;if(T<0)return;const i=pr('ball');if(!i)return;const r=f.r,R=r*.40,gy=E.y+r*.92,fr=YP.some(p=>p.k==='people'),s0=peek?(peek.x<VW/2?1:-1):YP.length?(fr?side():-side()):-1;let h=0,x,rot=0,front=0;
@@ -12761,13 +12763,13 @@ let holdT,downAt=0;
 HIT.addEventListener('pointerdown',e=>{if(breathing)return;e.preventDefault();lastInput=performance.now();
  if(resting){resting=false;LS.set('happy.ember.rest',false);frame.still=null;frame.stillAt=0;E.hop=8;E.flare=.6;express('happy',1.4);toast('Oi de novo.');downAt=0;return}
  downAt=performance.now();E.ts=1.25;E.tlx=0;E.tly=-.3;glanceEnd=E.t+1.5;sound(.3,.6);holdT=setTimeout(()=>{downAt=0;/*CAB*/E.ts=1;sound(0,.8);openPet('breathe')},1400)});
-const up=()=>{clearTimeout(holdT);if(breathing)return;E.ts=1;sound(0,.8);if(downAt&&performance.now()-downAt<450){E.hop=8;sheetOn?openPet('sheet'):openSheet()}downAt=0};
+const up=()=>{clearTimeout(holdT);if(breathing)return;E.ts=1;sound(0,.8);if(downAt&&performance.now()-downAt<450){E.hop=8;sheetOn?openPet('sheet'):/*NWS*/lastK==='home'&&window.happyNews&&happyNews.tap()||openSheet()}downAt=0};
 HIT.addEventListener('pointerup',up);HIT.addEventListener('pointercancel',up);
 /*LTP*//* one tap opens one thing: a button only takes a click when the finger also went down on it. After happyLeave's own click listener, so that one still sees the click */
 {const BT='button,a[href],[role=button]';let dn=null;addEventListener('pointerdown',e=>{const t=e.target,b=t.closest&&t.closest(BT);dn=t===HIT||HIT.contains(t)||t.closest&&t.closest('.emb-pet')&&(!b||b.matches('.cab-o'))?t:null},true);
 addEventListener('click',e=>{const d=dn;dn=null;if(!d||!e.isTrusted||!e.detail)return;const b=e.target.closest&&e.target.closest(BT);if(b&&!b.contains(d)&&!b.contains(HIT)){e.stopImmediatePropagation();e.preventDefault()}},true)}
 HIT.addEventListener('pointerleave',()=>{if(downAt){clearTimeout(holdT);E.ts=1;sound(0,.8);downAt=0}});
-HIT.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resting?(resting=false,LS.set('happy.ember.rest',false)):sheetOn?openPet('sheet'):openSheet()}});
+HIT.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resting?(resting=false,LS.set('happy.ember.rest',false)):sheetOn?openPet('sheet'):/*NWS*/lastK==='home'&&window.happyNews&&happyNews.tap()||openSheet()}});
 HIT.addEventListener('contextmenu',e=>e.preventDefault());
 
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sheetOn/*CAB*/)closeSheet()});
@@ -13015,7 +13017,7 @@ function wmArt(b,now){const c=b&&b.querySelector('canvas'),w=c?c.offsetWidth:0,h
 let petTipT=0;
 function petTipEnd(){if(!petTipOn)return;petTipOn=0;clearTimeout(petTipT);const b=document.querySelector('.pet-tip');if(b){b.classList.remove('on');setTimeout(()=>b.remove(),380)}}
 function petTip(){if(LS.get('happy.pet.did',0)||LS.get('happy.pet.tip',0)>=3)return;
- const no=/*ONB*/(window.happyOnb&&happyOnb.busy)||!homeOpen()||hidden||sheetOn||resting||pet||party||breathing||meal||dance||peek||TW||lastK!=='home'||E.a<.9||document.hidden||document.elementFromPoint(E.x,E.y)!==HIT||document.querySelector('.emh-tip,.emb-toast[style*="opacity: 1"]');
+ const no=/*NWS*/window.happyNews&&happyNews.up||/*ONB*/(window.happyOnb&&happyOnb.busy)||!homeOpen()||hidden||sheetOn||resting||pet||party||breathing||meal||dance||peek||TW||lastK!=='home'||E.a<.9||document.hidden||document.elementFromPoint(E.x,E.y)!==HIT||document.querySelector('.emh-tip,.emb-toast[style*="opacity: 1"]');
  if(no){petTipT=setTimeout(petTip,1500);return}
  LS.set('happy.pet.tip',LS.get('happy.pet.tip',0)+1);const b=document.createElement('button');b.type='button';b.className='pet-tip';/*ONB*/b.textContent='Venha à minha cabana';b.onclick=()=>openPet('home');document.body.appendChild(b);
  b.style.transform=/*GDT*/window.happyGood&&innerWidth<=760?`translate(${Math.round(VW-12-b.offsetWidth)}px,${Math.round(E.y-E.r*2.9-46)}px)`:`translate(${Math.round(E.x-E.r*1.5-b.offsetWidth)}px,${Math.round(E.y-E.r*1.1-22)}px)`;void b.offsetWidth;b.classList.add('on');petTipOn=performance.now();petTipT=setTimeout(petTipEnd,7600)}
@@ -17986,7 +17988,7 @@ const later=(c,ms)=>{clearTimeout(c.t);c.t=setTimeout(()=>cov===c&&bare(),ms)};
 /* the next one is a page (or nothing came): the old screen dissolves over it */
 function uncover(c){const s=window.happySpacesSync;if(s)try{s()}catch(e){}/*FLY*/if(c.fly){c.up=1;later(c,4200);c.fly.page(c,where(),()=>cov===c&&bare());return}const ms=RM()?140:240;c.els.forEach(e=>c.A.push(e.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'})));later(c,ms)}
 /* the next one is a screen: it grows out of what was tapped, over the old one */
-function stand(c,n){c.up=1;/*XPC*/if(n.classList.contains('xpc')){later(c,0);return}const p=pan(n),z=+getComputedStyle(n).zIndex||0;if(c.el)home.set(n,c.el);
+function stand(c,n){c.up=1;/*XPC*/if(n.matches('.xpc,.nws'/*NWS*/)){later(c,0);return}const p=pan(n),z=+getComputedStyle(n).zIndex||0;if(c.el)home.set(n,c.el);
  /*FLY: the house stays in front until the picture is there*/if(!c.fly)c.els.forEach(e=>{const y=+getComputedStyle(e).zIndex||0;if(y>=z){const o=e.style.zIndex;e.style.zIndex=z-1;c.X.push(()=>{e.style.zIndex=o})}});
  /*FLY*/if(c.fly){later(c,4800);c.fly.screen(c,n,p,()=>cov===c&&bare());return}
  const e0=c.els.find(e=>e.matches('.emh'));
@@ -18748,6 +18750,183 @@ new ResizeObserver(()=>size()).observe(q);const T=()=>size();addEventListener('r
 window.happyGood=api;{const T=document.getElementById('tntCard');ton(T&&T._x,T&&T.dataset.eve==='1')}window.happyFtu&&happyFtu.env();return api})();
 </script>
 <!-- GDT END -->
+<!-- NWS START: What's new = Ember's newspaper (25 Dec 2026, Manu: old users must find out that something is new, in a creative way). Ember holds the paper on Home until you open it, once for each edition. It never opens by itself. Later it lies at the front door of the house in Find. A new edition: one more entry on top of EDS. Only real features, at most 3, no repairs. Source: happy-web/extras/whats-new/ -->
+<style id="nwsCss">
+.nws-b{position:absolute;left:0;top:0;z-index:6;min-height:44px;max-width:210px;padding:10px 17px;border:0;border-radius:20px;background:#FFF8EC;color:#2A1A10;font:700 17px/1.18 "Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:-.01em;text-align:start;box-shadow:0 14px 30px -8px rgba(20,14,40,.55);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-origin:100% 50%;animation:nwsPop .42s .25s cubic-bezier(.3,1.35,.5,1) both}
+.nws-b::before{content:"";position:absolute;right:-8px;top:calc(50% - 9px);width:10px;height:18px;background:inherit;clip-path:polygon(0 0,100% 50%,0 100%)}
+.nws-b.r{transform-origin:0 50%}.nws-b.r::before{right:auto;left:-8px;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.nws-b.t{transform-origin:var(--nb,80%) 100%;text-align:center;font-size:15px;padding:8px 11px;min-height:44px}.nws-b.t::before{right:auto;left:calc(var(--nb,80%) - 9px);top:auto;bottom:-8px;width:18px;height:10px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.nws-b.q{padding:0;border-radius:8px;background:none;box-shadow:none;color:transparent;overflow:hidden;animation:none}.nws-b.q::before{display:none}
+.nws-b.off{animation:none;opacity:0;transition:opacity .2s;pointer-events:none}
+@keyframes nwsPop{from{opacity:0;transform:scale(.6)}}
+.nws-b:focus-visible,.nws button:focus-visible{outline:3px solid #2A5FD0;outline-offset:3px}
+html.emb-hide .nws-b{visibility:hidden}
+.nws{--bar:#201010;--bar-t:#50406A;--nk:1;position:fixed;inset:0;z-index:2147483000;direction:ltr;overflow:hidden auto;overscroll-behavior:contain;font-family:"Schibsted Grotesk",'Lan Deva','Lan Arab',system-ui,sans-serif;color:#221A14;-webkit-tap-highlight-color:transparent;
+ --nw:min(107.7vw,640px,max(433px,calc((100dvh - 96px)/1.58)));--nt:max(calc(var(--nw)*.268),calc((100dvh - var(--nw)*1.62)*.5 + var(--nw)*.06));--fly:linear(0,0.1116,0.2199,0.3229,0.4182,0.5041,0.5794,0.6441,0.699,0.7452,0.784,0.8165,0.8439,0.867,0.8866,0.9032,0.9174,0.9296,0.94,0.949,0.9567,0.9634,0.9692,0.9741,0.9784,0.9821,0.9853,0.988,0.9903,0.9923,0.994,0.9953,0.9965,0.9975,0.9982,0.9988,0.9993,0.9996,0.9998,1,1)}
+.nws-dawn{--bar:#1B2417;--bar-t:#5B6178}.nws-day{--bar:#263A14;--bar-t:#4C6C8A}.nws-night{--bar:#0A1410;--bar-t:#06265A}
+.nws-bg{position:fixed;inset:0;pointer-events:none;background:#3A2432 center/cover no-repeat;animation:nwsBg .32s ease-out both;transition:opacity .36s .1s}
+.nws-q .nws-bg{animation:none}
+@keyframes nwsBg{from{opacity:0}}
+.nws-s{position:relative;width:var(--nw);margin:var(--nt) 0 0;left:calc((100% - var(--nw))/2);transform-origin:50% 40%}
+.nws-e{position:absolute;pointer-events:none;width:86%;left:7%;top:calc(var(--nw)*-.764);-webkit-mask:radial-gradient(closest-side at 50% 62%,#000 70%,transparent 100%);mask:radial-gradient(closest-side at 50% 62%,#000 70%,transparent 100%)}
+.nws-p{position:relative;width:100%;min-height:calc(var(--nw)*1.6192);container-type:inline-size;margin-bottom:calc(var(--nw)*-.09)}
+.nws-p::before{content:"";position:absolute;inset:0;background:url(img/news/page.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.35))}
+.nws-t{position:relative;box-sizing:border-box;padding:12.4cqw 10cqw 16cqw}
+.nws h1{display:flex;align-items:center;justify-content:center;height:25cqw;margin:0;font-weight:900;font-size:30cqw;line-height:1;letter-spacing:-.055em;color:#C23A19;white-space:nowrap;background:none}
+.nws h1 span{flex:none}
+:is(.nws:lang(hi),.nws:lang(ar)) h1{letter-spacing:0}
+.nws-t:lang(ar){direction:rtl}
+.nws-l{height:3px;background:#221A14;margin:1.6cqw 0 0}
+.nws-d{display:flex;justify-content:space-between;gap:12px;padding:1.4cqw 0 1.8cqw;font-size:max(13px,3.3cqw);line-height:1.25;font-weight:650;letter-spacing:-.01em;color:#40342A}
+.nws button{font-family:inherit;color:inherit;background:none;border:0;margin:0;cursor:pointer;touch-action:manipulation}
+.nws-a{display:block;width:100%;padding:0;text-align:start}
+.nws-i{position:relative;display:block;overflow:hidden;border-radius:3px;background:#2B1C30;container-type:inline-size}
+.nws-i img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:0;box-shadow:none;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.nws-a1 .nws-i{height:calc(31.4cqw*var(--nk))}
+.nws-i>span{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1000/640;transform:translate(-50%,-46%)}
+.nws-i b{position:absolute;left:56%;top:19%;width:26.2%;height:31%;display:grid;place-items:center;font-size:min(9.6cqw,calc(34cqw/var(--n)));line-height:1;font-weight:800;letter-spacing:-.03em;color:#4A1D0C;transition:inherit}
+.nws h2{margin:2.5cqw 0 0;font-size:calc(6.7cqw*var(--nk));line-height:1.04;font-weight:850;letter-spacing:-.035em;text-wrap:balance;color:#221A14}
+.nws p{margin:1.6cqw 0 0;font-size:max(15px,3.7cqw);line-height:1.28;font-weight:480;color:#40342A}
+.nws u{display:inline-block;margin:1.9cqw 0 0;font-size:max(15px,3.7cqw);line-height:1.3;font-weight:750;text-decoration-thickness:2px;text-underline-offset:4px}
+.nws-m{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:4.2cqw;margin-top:3cqw;padding-top:2.8cqw;border-top:2px solid #221A14}
+.nws-m .nws-i{height:19.8cqw}.nws-m h2{margin-top:1.8cqw;font-size:calc(4.2cqw*var(--nk));line-height:1.1}.nws-m :is(p,u){display:none}
+.nws-o{display:flex;gap:22px;justify-content:space-between;margin-top:2cqw}.nws-o button{min-height:44px;padding:0;text-align:start}.nws-o u{margin:0}
+.nws-x.nws-x{position:fixed;z-index:3;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#FFF8EC;color:#221A14;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+.nws-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+@media(hover:hover){.nws-a:hover .nws-i img{transform:scale(1.05)}.nws-a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}}
+.nws-a:active .nws-i{opacity:.85}
+@media(min-width:900px) and (min-height:560px) and (min-aspect-ratio:11/10){
+.nws{--nw:min(81vw,1500px,calc((100dvh - 57px)*1.47));--nt:max(75px,calc(100dvh - var(--nw)*.665))}
+.nws-e{width:37.7%;left:31.1%;top:calc(var(--nw)*-.3285)}
+.nws-p{min-height:calc(var(--nw)*.68);margin-bottom:calc(var(--nw)*-.05)}
+.nws-p::before{background-image:url(img/news/wide.webp)}
+.nws-t{display:grid;grid-template-columns:39.45cqw 39.3cqw;justify-content:space-between;align-items:start;padding:5.6cqw 8.1cqw 6.6cqw}
+.nws h1{height:14.4cqw;font-size:15.1cqw}.nws-l{margin-top:1cqw}.nws-d{font-size:max(14px,1.45cqw);padding:.6cqw 0 .8cqw}
+.nws-a1 .nws-i{height:calc(19cqw*var(--nk))}.nws h2{margin-top:1.3cqw;font-size:calc(3.4cqw*var(--nk))}.nws :is(p,u){font-size:max(15px,1.5cqw)}.nws p{margin-top:.8cqw}.nws u{margin-top:.8cqw}
+.nws-a1 .nws-i>span{transform:translate(-50%,-52%)}
+.nws-m{gap:2.2cqw;margin:.7cqw 0 0;padding:0;border:0}.nws-m .nws-i{height:calc(27.4cqw*var(--nk))}.nws-m h2{margin-top:1.1cqw;font-size:calc(2.75cqw*var(--nk));line-height:1.04}.nws-m p{display:block}.nws-m u{display:inline-block}
+.nws-o{margin-top:1.6cqw;padding-top:.6cqw;border-top:2px solid #221A14}
+.nws-x.nws-x{right:34px;top:28px}}
+.nws-tu .nws-t{animation:nwsTu .34s cubic-bezier(.22,1,.36,1)}@keyframes nwsTu{from{opacity:0;transform:translateX(18px)}}
+.nws.bye{pointer-events:none;overflow:hidden}.nws.bye .nws-bg{animation:none;opacity:0}.nws.bye :is(.nws-x,.nws-e){opacity:0;transition:opacity .16s}
+.nws.bye.go .nws-s{opacity:0;transform:translateY(24px);transition:opacity .22s,transform .3s ease-in}
+/* the paper folds in half, the lower half behind the upper one, and flies into the magnifier */
+.nws-fo{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 25%;will-change:transform}
+.nws-fo>.nws-p{position:absolute;inset:0;margin:0}.nws-fo>.nws-p:first-child{clip-path:inset(0 0 50% 0)}.nws-fo>.nws-p:last-child{clip-path:inset(50% 0 0 0);transform-origin:50% 50%}
+#fndB.nws-hop .fnd-lens{animation:nwsHop .5s cubic-bezier(.3,1.4,.5,1)}@keyframes nwsHop{35%{scale:1.22}}
+/* at the front door of the house in Find */
+.fhn{position:absolute;z-index:5;border:0;padding:0;margin:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .35s}
+.fhn img{position:absolute;right:0;bottom:0;height:auto;width:var(--iw);filter:drop-shadow(0 7px 5px rgba(20,5,10,.55));transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.fhn b{position:absolute;right:calc(var(--iw) + var(--u)*8);bottom:12%;color:#FFF3DF;font:750 calc(var(--fs)*1.32px)/1.1 var(--ft),system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 1px 8px #1A0A08,0 1px 2px #1A0A08}
+.fhn:focus{outline:0}.fhn:focus-visible{outline:3.5px solid #FFC15C;outline-offset:2px;border-radius:6px}
+@media(hover:hover){.fhn:hover img{transform:translateY(-3px) rotate(-1.5deg)}.fhn:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:#FFC15C}}
+.fh.fh-dk .fhn:not(.fh-lit){opacity:.2}
+@media(prefers-reduced-motion:reduce){.nws-b,.nws-bg,.nws-tu .nws-t{animation:none}}
+</style>
+<script id="nwsJs">
+window.happyNews=(()=>{
+const KEY='happy.news',R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)').matches,L=R.lang==='pt-BR'?'br':R.lang.slice(0,2)||'en',IMG='img/news/',$=i=>document.getElementById(i);
+const raw=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=v=>{try{localStorage.setItem(KEY,v)}catch(e){}mem=v};let mem=null;
+/* Ember comes back a moment after a screen closes: try until she can */
+const pet=(how,then)=>{let n=0;const t=()=>{const E=window.happyEmber;if((!E||R.classList.contains('emb-hide')||E.openPet(how)===false)&&n++<25)setTimeout(t,120);else then&&then()};t()};
+const puzzle=()=>pet('home',()=>{let n=0;const t=()=>{const b=document.querySelector('.emb-pet.on .cab-jig-box');if(b&&b.offsetWidth&&n>7)b.click();else if(n++<40)setTimeout(t,120)};t()});
+/* the page "What shall we play?", with this game lit: 0 the puzzle, 1 Draw together */
+const game=i=>{const T=window.happyTwo;if(T){T.loc&&T.loc('?','g',i);T.go()}};
+/* newest first: a name that never changes, the day, up to 3 stories: picture, headline, one line, what the link says, where it goes */
+const EDS=[
+{id:'2026-12-26',d:[2026,11,26],s:[
+ {im:IMG+'two.webp',h:'Jogar com alguém',p:'Um quebra-cabeça grande, uma parte para cada um.',a:'Começar um quebra-cabeça',go:()=>game(0)},
+ {im:IMG+'draw.webp',at:'50% 54%',h:'Desenho a várias mãos',p:'Cada um desenha uma parte. As outras só aparecem no final.',a:'Começar um desenho',go:()=>game(1)},
+ {im:IMG+'flowers.webp',at:'50% 22%',h:'Flores para alguém querido',p:'Faça um buquê. Ele cresce no jardim de quem recebe.',a:'Colher flores',go:()=>window.happyGift&&happyGift.pick()}]},
+{id:'2026-12-25',d:[2026,11,25],s:[
+ {im:IMG+'chair.webp',on:'Mãe',h:'Escreva o nome de alguém numa cadeira',p:'A pessoa vê o próprio lugar perto do fogo.',a:'Convidar alguém',go:()=>{const F=window.happyFromUs;F&&(F.member?F.invite():F.start())}},
+ {im:'img/cabin/jig-pic-berries.webp',at:'50% 50%',h:'Um quebra-cabeça perto do fogo',p:'Fotos reais, na cabana da Ember.',a:'Começar um',go:puzzle},
+ {im:'img/worlds/fnd-r-tell.webp',at:'50% 34%',h:'Escreva para Manu',p:'Conte o que pode melhorar.',a:'Escrever uma carta',go:()=>window.happyTell&&happyTell.open()}]},
+{id:'2026-12-24',d:[2026,11,24],s:[
+ {im:'img/worlds/fnd-r-cab.webp',at:'50% 86%',h:'A Ember tem uma cabana',p:'Faça uma sopa com ela, ou só fique perto do fogo.',a:'Entrar',go:()=>pet('home')},
+ {im:'img/worlds/fnd-r-lang.webp',at:'50% 45%',h:'Oito idiomas',p:'Escolha o idioma em que você pensa.',a:'Mudar o idioma',go:()=>window.happyEmber&&happyEmber.openSheet(happyEmber.langView)},
+ {im:'img/worlds/fnd-r-learn.webp',at:'50% 50%',h:'Lições curtas',p:'Para a vida real, uma de cada vez.',a:'Aprender algo',go:()=>window.happyFind&&happyFind.go('learn')}]}];
+const TOP=EDS[0].id;
+/* who comes for the first time reads "new" here (the line in the language block): everything is new to them, so they get the next edition */
+{const v=raw(KEY);if(v==='new')put(TOP);else mem=v}
+const unread=()=>(raw(KEY)||mem)!==TOP;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- 1 she holds it on Home ---------- */
+let up=0,t0=0,B=null,V=null,small=null,last=-1e9;
+const ld=()=>$('ld');
+/* the photos are here before the paper opens, so it never flies in empty */
+let got=0;const ready=()=>{if(got)return;got=1;[IMG+(wide()?'wide':'page')+'.webp',IMG+'bg-'+tone()+(wide()?'-w':'')+'.webp',...EDS[0].s.map(s=>s.im)].forEach(u=>{const i=new Image();i.src=u;i.decode&&i.decode().catch(()=>{});got===1?got=[i]:got.push(i)})};
+/* a friend's note, a letter of your own, an invite: that card stands on Home, and it goes first */
+const friend=()=>!!$('ksfTop');
+const calm=()=>{const E=window.happyEmber;return E&&!document.hidden&&window.happyHome&&happyHome.isOpen&&!$('fvs')&&!(window.happyTour&&happyTour.on)&&!(window.happyOver&&happyOver())&&!(window.happyOpening&&(happyOpening.on||happyOpening.busy))&&!(window.happyCard&&happyCard.busy)&&!document.querySelector('.pet-tip,.emh-tip,.fru-offer,.emb-bg.on')&&!R.matches('.rd-on,.fl-open,.jar-open,.fru-open,.emb-hide')};
+function place(){if(!B)return;const s=window.happyStone&&happyStone(),box=B.offsetParent;if(!s||!box)return;const q=box.getBoundingClientRect(),r=innerWidth>=900?30:25,left=s.x>innerWidth*.42;B.classList.toggle('r',!left);
+ /* Home stands things beside her (block GDT): a photo, the postcard, a book. The bubble goes above her head, between them. No room there, or a phone: no bubble, the paper says NEW by itself, and the button lies over it */
+ const by=[...document.querySelectorAll('#gdt .gdt-p,#gdt .gdt-c,#gdt .gdt-t')].map(e=>e.getBoundingClientRect()).filter(a=>a.width);B.classList.toggle('t',!!by.length);
+ if(by.length){B.classList.remove('r');let L0=8,R0=innerWidth-8;for(const a of by)if(a.bottom>s.y-r*7&&a.top<s.y){if(a.left+a.width/2<s.x)L0=Math.max(L0,a.right+6);else R0=Math.min(R0,a.left-6)}
+  B.style.width=B.style.height='';B.style.maxWidth=Math.min(230,Math.max(0,R0-L0))+'px';B.classList.remove('q');const no=innerWidth<900||R0-L0<70||B.scrollWidth>B.clientWidth+1;B.classList.toggle('q',no);
+  if(no){const w=r*size();B.style.maxWidth='none';B.style.width=Math.round(w)+'px';B.style.height=Math.round(w*.78)+'px'}
+  const w=B.offsetWidth,h=B.offsetHeight,x=no?s.x-w/2:Math.max(L0,Math.min(R0-w,s.x-w/2));B.style.setProperty('--nb',Math.round(s.x-x)+'px');B.style.left=Math.round(x-q.left)+'px';B.style.top=Math.round((no?s.y+r*.54-h/2:s.y-r*3.3-9-h)-q.top-box.clientTop+box.scrollTop*(box===ld()?1:0))+'px';return}
+ const room=(left?s.x:innerWidth-s.x)-r*2.15-14;B.style.maxWidth=Math.min(230,room)+'px';const w=B.offsetWidth,h=B.offsetHeight;
+ B.style.left=Math.round((left?s.x-r*2.15-w:s.x+r*2.15)-q.left)+'px';B.style.top=Math.round(s.y-r*1.5-h/2-q.top-box.clientTop+box.scrollTop*(box===ld()?1:0))+'px'}
+function show(){const sky=document.querySelector('#ld .wld-sky');if(up||!sky)return;up=1;t0=performance.now();B=document.createElement('button');B.type='button';B.className='nws-b';B.textContent=EDS[0].s.length===3?'3 novidades!':'Tem novidade!';B.onclick=()=>tap();sky.after(B);place();step(1);const E=window.happyEmber;if(E&&E.express)E.express('joy',1.6)}
+function drop(){if(!up)return;up=0;step(0);const b=B;B=null;if(b){b.classList.add('off');setTimeout(()=>b.remove(),220)}}
+let seen=0;
+function tick(){if(V)return;if(up){if(!unread()||friend())drop();else if(!document.hidden)place();return}
+ if(!unread()||friend()||!calm()){seen=0;return}
+ if(!small){ready();small=new Image();small.src=IMG+'small-'+L+'.webp';return}
+ if(small.complete&&small.naturalWidth&&++seen>2)show()}
+/* drawn with her, in her own squash and turn. r: her size, 0,0: the middle of her body */
+const size=()=>innerWidth<345?2.9:3.5;/* very small phones: the play button stands right beside her */
+/* in Arabic the name of the game on Home stands where the paper is: it steps aside to the play button while she holds it */
+const step=on=>{const t=document.querySelector('#flHero .fl-hero-t'),s=on&&L==='ar'&&happyStone();if(!t)return;t.style.transition='none';t.style.translate='';if(!s||innerWidth>=768)return;const q=t.getBoundingClientRect(),l=s.x-25*size()/2-4,x=q.right,w=q.width;if(x-w<s.x+25*size()/2)t.style.translate=Math.round(Math.max(l-x,72-x+w))+'px 0'};
+function draw(g,r){if(!up||V||!small)return;const u=RM?1:Math.min(1,(performance.now()-t0)/460),k=u>=1?1:1+2.2*(u-1)**3+1.2*(u-1)**2,z=size(),w=r*z*k,h=w*small.naturalHeight/small.naturalWidth;g.save();g.globalAlpha*=Math.min(1,u*3);g.drawImage(small,-w/2,r*.1+(1-k)*r*1.4,w,h);g.restore()}
+function tap(){if(!up||!B||V||performance.now()-last<700)return false;const s=happyStone(),r=innerWidth>=900?30:25;open(s&&{x:s.x,y:s.y-r*.92+r*1.46,w:r*size()});return true}
+
+/* ---------- 2 the open paper ---------- */
+const tone=()=>{const k=document.querySelector('#ld .wld-sky'),m=/lake-(dawn|day|dusk|night)/.exec(k?getComputedStyle(k).getPropertyValue('--wi'):'');if(m)return m[1];const h=new Date().getHours();return h>=5&&h<9?'dawn':h>=9&&h<17?'day':h>=17&&h<21?'dusk':'night'};
+const wide=()=>matchMedia('(min-width:900px) and (min-height:560px) and (min-aspect-ratio:11/10)').matches;
+const lens=()=>{const e=document.querySelector('#fndB .fnd-lens'),q=e&&e.getBoundingClientRect();return q&&q.width&&q.bottom>0&&q.right>0&&q.left<innerWidth?q:null};
+const story=(s,i)=>`<button type="button" class="nws-a nws-a${i?2:1}" data-i="${i}"><span class="nws-i" aria-hidden="true">${s.on?`<span><img src="${s.im}" decoding="sync" alt=""><b style="--n:${s.on.length}">${esc(s.on)}</b></span>`:`<img src="${s.im}" decoding="sync" alt="" style="object-position:${s.at||'50% 50%'}">`}</span><h2>${esc(s.h)}</h2><p>${esc(s.p)}</p><u>${esc(s.a)}</u></button>`;
+function page(n){const e=EDS[n],D=new Date(...e.d);return`<div><h1><span>NOVO</span></h1><div class="nws-l"></div><div class="nws-d"><span>no Happember</span><span>${D.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</span></div>${story(e.s[0],0)}</div><div><div class="nws-m">${e.s.slice(1).map((s,i)=>story(s,i+1)).join('')}</div><div class="nws-o">${EDS[n+1]?'<button type="button" data-n="1"><u>Novidades anteriores</u></button>':''}${n?'<button type="button" data-n="0"><u>Últimas novidades</u></button>':''}</div></div>`}
+/* the big word fills the page in every language; long headlines get smaller until the paper holds them */
+function fit(v){const h=v.querySelector('h1'),s=h.firstChild,t=v.querySelector('.nws-t'),p=v.querySelector('.nws-p');if(!p.offsetWidth)return;h.style.fontSize='';const W=h.clientWidth,own=/^(hi|ar)$/.test(L);let f=parseFloat(getComputedStyle(h).fontSize);if(own)f*=.8;f=Math.min(f,f*W*.93/Math.max(1,s.offsetWidth*(own?.8:1)));h.style.fontSize=f.toFixed(1)+'px';
+ let k=1;v.style.setProperty('--nk',1);if(wide()){const max=p.offsetWidth*.68;while(t.offsetHeight>max+1&&k>.66)v.style.setProperty('--nk',(k-=.04).toFixed(2))}}
+/* o: where it comes from (x, y of its middle, and its width). q: the ground is there at once, the house in Find lies behind it */
+function open(o,q){if(V||performance.now()-last<700)return;const v=V=document.createElement('div'),T=tone();let n=0,live=true,next=null,F=document.activeElement;v.className=`nws nws-${T}${q?' nws-q':''}`;v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Novidades');
+ v.innerHTML=`<i class="nws-bg" style="background-image:url(${IMG}bg-${T}${wide()?'-w':''}.webp)"></i><div class="nws-s"><canvas class="nws-e" width="800" height="1040" aria-hidden="true"></canvas><div class="nws-p"><div class="nws-t">${page(0)}</div></div></div><button type="button" class="nws-x" aria-label="Fechar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>`;
+ const S=v.querySelector('.nws-s'),P=v.querySelector('.nws-p'),C=v.querySelector('.nws-e');
+ /* her eyes over the top: she looks at the paper, then at you, and blinks now and then */
+ let bt=0;const face=(expr,lx)=>{const E=window.happyEmber;if(E&&E.art&&C.isConnected)E.art(C,[],{r:224,x:400,y:720,expr,lx})},look=()=>{clearTimeout(bt);if(!live||V!==v)return;face('sleep',0);bt=setTimeout(()=>{face('open',[0,0,-.5,.5][Math.random()*4|0]);bt=setTimeout(look,2200+Math.random()*2600)},130)};
+ const mine=()=>history.state&&history.state.hx==='nws',pop=()=>{if(!mine())close(true)},size=()=>fit(v),
+ key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}else if(e.key==='Tab'){const f=[...v.querySelectorAll('button')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}};
+ function away(){last=performance.now();clearTimeout(bt);const l=!RM&&!next&&lens(),end=()=>{v.remove();if(V===v)V=null;last=performance.now()};
+  if(next||!l||!P.animate){v.classList.add('bye','go');setTimeout(end,next?260:460);return}
+  const b=P.getBoundingClientRect(),st=v.scrollTop,f=document.createElement('div');f.className='nws-fo';f.setAttribute('aria-hidden','true');const lo=P.cloneNode(true);f.append(P.cloneNode(true),lo);f.querySelectorAll('h1').forEach(h=>h.style.fontSize=P.querySelector('h1').style.fontSize);S.append(f);P.style.visibility='hidden';v.classList.add('bye');v.scrollTop=st;
+  lo.animate([{transform:'rotateX(0deg)',opacity:1},{transform:'rotateX(-90deg)',opacity:1,offset:.5},{transform:'rotateX(-90deg)',opacity:0,offset:.5},{transform:'rotateX(-179deg)',opacity:0}],{duration:420,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'});
+  const m=f.animate([{transform:'none',opacity:1},{opacity:1,offset:.8},{transform:`translate(${l.left+l.width*.36-b.left-b.width/2}px,${l.top+l.height*.36-b.top-b.height/4}px) rotate(10deg) scale(${(l.width*.6/b.width).toFixed(4)})`,opacity:0}],{duration:560,delay:240,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
+  let d=0;const land=()=>{if(d++)return;end();const e=$('fndB');if(e){e.classList.add('nws-hop');setTimeout(()=>e.classList.remove('nws-hop'),600)}};m.onfinish=land;setTimeout(land,document.hidden?0:1400)}
+ function close(back){if(!live)return;live=false;removeEventListener('keydown',key,true);removeEventListener('popstate',pop);removeEventListener('resize',size);away();
+  const go=next;if(go){let n=0;const f=()=>{if(!n++)setTimeout(go,60)};if(back!==true&&mine()){addEventListener('popstate',f,{once:true});setTimeout(f,400);history.back()}else f()}
+  else{if(back!==true&&mine())history.back();if(F&&F.isConnected&&F!==document.body&&F.focus)F.focus({preventScroll:true,focusVisible:false})}}
+ v.addEventListener('click',e=>{const a=e.target.closest('.nws-a'),b=e.target.closest('[data-n]');if(!live)return;if(e.target.closest('.nws-x')||e.target===v||e.target===S||e.target.matches('.nws-bg'))return close();
+  if(a){next=EDS[n].s[+a.dataset.i].go;close()}
+  else if(b){n=+b.dataset.n?n+1:0;v.classList.remove('nws-tu');P.firstChild.innerHTML=page(n);void v.offsetWidth;v.classList.add('nws-tu');fit(v);v.scrollTo({top:0});v.querySelector('.nws-a').focus({preventScroll:true,focusVisible:false})}});
+ addEventListener('keydown',key,true);history.pushState({hx:'nws'},'',location.href);addEventListener('popstate',pop);addEventListener('resize',size);
+ R.append(v);fit(v);document.fonts&&document.fonts.ready.then(()=>{if(V===v)fit(v)});face('open',0);bt=setTimeout(look,1300);
+ put(TOP);drop();
+ if(!RM&&o&&S.animate){const q=P.getBoundingClientRect(),k=o.w/q.width,cx=q.left+q.width/2,cy=q.top+Math.min(q.height,q.width*1.62)/2,s=S.getBoundingClientRect(),ox=s.left+s.width*.5,oy=s.top+s.height*.4,E=getComputedStyle(v).getPropertyValue('--fly').trim();
+  S.animate([{transform:`translate(${o.x-ox-(cx-ox)*k}px,${o.y-oy-(cy-oy)*k}px) scale(${k})`,opacity:.3},{opacity:1,offset:.14},{transform:'none',opacity:1}],{duration:620,easing:CSS.supports('transition-timing-function',E)?E:'cubic-bezier(.2,.9,.25,1)'})}
+ v.querySelector('.nws-x').focus({preventScroll:true,focusVisible:false})}
+
+/* ---------- 3 it lies at the front door of the house in Find ---------- */
+const DOOR={phone:[128,1244,254,46,122],lap:[628,708,262,58,116]};
+const door=(k,box)=>{const[l,t,w,h,i]=DOOR[k];setTimeout(ready,900);return`<button type="button" class="fhn" data-go="new" style="${box(l,t,w,h)};--iw:calc(var(--u)*${i})"><img src="${IMG}roll-${L}.webp" alt="" draggable="false"><b>Novidades</b></button>`};
+
+addEventListener('load',()=>{setTimeout(()=>{setInterval(tick,500)},1200)});addEventListener('resize',()=>{place();up&&step(1)});
+return{get up(){return !!up&&!V},open,tap,draw,door,tile:'../news/tile-'+L,small:e=>{const i=e.querySelector('img')||e,q=i.getBoundingClientRect();return{x:q.left+q.width/2,y:q.top+q.height/2,w:q.width}}}})();
+</script>
+<!-- NWS END -->
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
 <script id="lgtJs">
 (()=>{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);
