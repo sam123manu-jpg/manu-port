@@ -8766,7 +8766,14 @@ photos();{const g=$('ldGrid');if(g)new MutationObserver(()=>setTimeout(photos,0)
 }
 @media(min-width:821px) and (max-width:1299px){/*MFT*/html:lang(fr) #fndB.fnd-gl,html:lang(fr) #fndB{right:142px}}
 @media(min-width:821px) and (max-width:899px){html body .top .tabs{margin-right:58px}html body .top .tabs button{padding-left:5px;padding-right:5px}}
-@media(min-width:821px) and (max-width:979px){html .top .tabs{margin-right:40px}html .top .tabs button{padding-left:7px;padding-right:7px}}
+@media(min-width:821px) and (max-width:979px){html .top .tabs{margin-right:40px}html .top .tabs button{padding-left:7px;padding-right:7px}}/*MFT2*/
+@media(min-width:900px) and (max-width:939px){html body .top .tabs{margin-right:58px}html body .top .tabs button{padding-left:5px;padding-right:5px}}
+@media(min-width:980px) and (max-width:1059px),(min-width:1100px) and (max-width:1179px){html .top .tabs{margin-right:40px}}
+@media(min-width:1180px) and (max-width:1239px){html:lang(en) .top .tabs{margin-right:50px}}
+@media(min-width:1300px) and (max-width:1365px){html:is(:lang(de),:lang(fr),:lang(es),:lang(pt)) .top .tabs{margin-right:50px}}
+@media(min-width:821px) and (max-width:899px){html:lang(de) #fndB.fnd-gl,html:lang(de) #fndB{right:126px}html:lang(fr) #fndB.fnd-gl,html:lang(fr) #fndB{right:136px}}
+@media(min-width:1024px) and (max-width:1179px){html #fndB.fnd-gl,html #fndB{right:144px}html:lang(fr) #fndB.fnd-gl,html:lang(fr) #fndB{right:150px}}
+@media(min-width:1180px) and (max-width:1299px){html:is(:lang(de),:lang(es),:lang(pt)) #fndB.fnd-gl,html:is(:lang(de),:lang(es),:lang(pt)) #fndB{right:144px}html:lang(fr) #fndB.fnd-gl,html:lang(fr) #fndB{right:150px}}
 @media(min-width:900px) and (max-width:1000px){html.wld-clear #spRow.sp-row button{color:var(--ct,#fff)!important;opacity:.8}html.wld-clear #spRow.sp-row button[aria-current=true]{opacity:1;font-weight:750}}
 /* iPhone Safari: the logo row and the menu row lie on the page itself. At the top there is nothing behind them; scrolled, a soft edge in the colour that is under them. No blur here: Safari then keeps its own bars see-through */
 @media(max-width:600px){
@@ -13739,7 +13746,7 @@ const cabM=/*@map*/{"p":{"size":[780,1688],"ember":[0.6182,0.7274,0.1005],"windo
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,cabGard=null,/*GIF*/cabGift=null,/*TWO*/cabTwo=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
-function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/hi/cabin.js?v=44994fd2';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,gard:cabGard,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/hi/cabin.js?v=e07fdb8d';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,gard:cabGard,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
 function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('बस आ ही गया। एक पल।')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&(!p.sub||/*LTP*/p.cs)&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('अभी इंटरनेट नहीं है। थोड़ी देर में फिर कोशिश करें।')})}
 /* lines: lines.js wins, these only stand in when a key is missing there */
 if(typeof CABL==='object')Object.assign(LN,CABL);
