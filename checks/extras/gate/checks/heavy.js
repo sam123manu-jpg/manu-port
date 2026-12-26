@@ -1,0 +1,22 @@
+/* heavy.js <happy folder> [laptop,phone]   Goes into each cabin game, stays 5 seconds, touches Back like a finger does, and measures 6 seconds how much memory the page takes.
+   Why: on 26 Dec 2026 the room took 400 MB more each second after Back, with "Reduce motion" on, and the page stopped. tap.js is too quick to see it every time.
+   Right = the number stays about the same. proof/memory.js shows the numbers of one game, second by second. */
+const L=require('./lib'),fs=require('fs');const [ROOT,D='laptop']=process.argv.slice(2),V=process.env.V;
+const GAMES=[['Go to the meadow'],['Cook with Ember'],['Do a puzzle'],['Go to the garden'],['Games with friends','Play with a friend'],['Recipe book'],['Flowers']];
+/* memory of the pages of one browser, in MB. Each game has its own browser, so nothing else is counted */
+const mb=pid=>{const P={},R=[];for(const q of fs.readdirSync('/proc')){if(!/^\d+$/.test(q))continue;try{const t=fs.readFileSync(`/proc/${q}/stat`,'utf8'),f=t.slice(t.lastIndexOf(')')+2).split(' ');P[q]=f[1];if(fs.readFileSync(`/proc/${q}/cmdline`,'utf8').includes('--type=renderer'))R.push([q,+f[21]*4096/1e6])}catch(e){}}let m=0;for(const [q,x] of R){let k=q;while(k&&k!=='0'&&k!==String(pid))k=P[k];if(k===String(pid))m=Math.max(m,x)}return m};
+(async()=>{const s=await L.serve(ROOT),bad=[],ok=[],none=[];const jobs=[];for(const d of D.split(','))for(const g of GAMES)jobs.push([d,g]);
+ await L.pool(jobs,3,async([d,g])=>{const {chromium}=require('/opt/node22/lib/node_modules/playwright');const sv=await chromium.launchServer({args:['--mute-audio','--disable-dev-shm-usage']}),b=await chromium.connect(sv.wsEndpoint()),pid=sv.process().pid;let p;
+  try{const c=await b.newContext({...L.DEV[d],locale:'en-GB',reducedMotion:'reduce'});await c.addInitScript(o=>{if(top!==window)return;try{for(const k in o)localStorage.setItem(k,o[k])}catch(e){}},{...L.OLD,'happy.cnt.off':'1','happy.ember.cabin':JSON.stringify({v:3,been:3,flow:{tip:255,dt:1}})});await c.route(u=>u.hostname!=='127.0.0.1'&&!/^(blob|data)/.test(u.protocol),r=>r.abort());
+   p=await c.newPage();p.setDefaultTimeout(12000);await p.goto(`http://127.0.0.1:${s.port}/#read`,{waitUntil:'load'});await p.waitForFunction(()=>window.happyFind&&window.happyEmber,null,{timeout:20000});await p.waitForTimeout(700);await p.evaluate(()=>happyFind.go('sit'));
+   const at=(names,ms)=>p.waitForFunction(ns=>{for(const e of document.querySelectorAll('.emb-pet button')){const n=(e.getAttribute('aria-label')||e.innerText).trim();if(!e.checkVisibility()||!ns.some(w=>n.startsWith(w)))continue;const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;const h=document.elementFromPoint(x,y);if(h&&e.contains(h))return[x,y]}return false},names,{timeout:ms}).then(h=>h.jsonValue()).catch(()=>null);
+   const press=q=>L.DEV[d].hasTouch?p.touchscreen.tap(...q):p.mouse.click(...q);
+   await p.waitForTimeout(3000);const q=await at(g,4000);if(!q){none.push(g[0]);return}await press(q);await p.waitForTimeout(5000);
+   const B=await at(['Back','Close'],4000);if(!B){none.push(g[0]+' (no Back)');return}await press(B);await p.waitForTimeout(1500);
+   const m=[mb(pid)];for(let i=0;i<5&&m[m.length-1]<3000;i++){await p.waitForTimeout(900);m.push(mb(pid))}const up=m[m.length-1]-m[0];if(V)console.log(d,g[0],m.map(Math.round).join(' '));
+   if(up>400||Math.max(...m)>1100)bad.push(`BAD  ${d}, cabin, after Back from "${g[0]}": the page takes more and more memory, ${m.map(Math.round).join(', ')} MB in ${m.length} looks. On a phone it would load again or freeze`);else ok.push(m[m.length-1])}
+  catch(e){const t=String(e.message).split('\n')[0];bad.push(/crash/i.test(t)?`BAD  ${d}, cabin, after "${g[0]}": the page broke down, too much memory`:`BAD  ${d}, "${g[0]}": STOP ${t.slice(0,160)}`)}
+  finally{await b.close().catch(()=>{});await sv.close().catch(()=>{})}});
+ /* games get other names or places: if most are not found, this check looks at nothing */
+ if(none.length&&V)console.log('not found:',none.join(', '));if(ok.length+bad.length<D.split(',').length*4)bad.push(`BAD  only ${ok.length} games were found, not: ${none.join(', ')}. New names? Put them into GAMES in gate/checks/heavy.js`);
+ for(const l of bad)console.log(l);console.log(bad.length?bad.length+' BAD: the cabin takes too much memory':`the cabin stays light after ${ok.length} games (most: ${Math.round(Math.max(...ok))} MB)`);s.close();process.exit(bad.length?1:0)})();

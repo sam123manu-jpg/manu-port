@@ -82,7 +82,7 @@ if xmas:MAIN.append(('The Christmas postcard',nd('xmas-card/tests/look.js'),1))
 NEW=[];MORE=[]
 if os.path.exists(G+'/more.txt'):
     for l in open(G+'/more.txt',encoding='utf8'):
-        if '|' in l and l[0]!='#':n,c,*m=l.split('|');MORE.append(n.strip());NEW+=[] if m and '50' in m[0] else [n.strip()];MAIN.append((n.strip(),c.strip().replace('{N}',T+'/n/happy').replace('{X}',X),1))
+        if '|' in l and l[0]!='#':n,c,*m=l.split('|');MORE.append(n.strip());NEW+=[] if m and '50' in m[0] else [n.strip()];MAIN.append((n.strip(),c.strip().replace('{N}',T+'/n/happy').replace('{X}',X),4 if m and 'alone' in m[0] else 1))  # alone = nothing else runs beside it: it looks at moments, or two people wait for each other
 if EN:
     LATER=re.compile('^All languages made|Brazil to Arabic|other languages$|every language$')
     FIRST=[c for c in FIRST if not LATER.search(c[0])];MAIN=[c for c in MAIN if not LATER.search(c[0]) or c[0].startswith('Films')]
