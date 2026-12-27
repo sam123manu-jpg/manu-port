@@ -20,7 +20,7 @@ const open=async(dev,o={})=>{const x={},mouse=dev==='lap';x.c=await L.ctx(b,port
  x.sh=async n=>{if(OUT){fs.mkdirSync(OUT,{recursive:true});await x.p.screenshot({path:`${OUT}/${n}-${dev}.jpg`,type:'jpeg',quality:80})}};
  x.at=t=>x.T(t=>{for(const e of [...document.querySelectorAll(/^[.#\[]/.test(t)?t:'button,a')].reverse()){if(!/^[.#\[]/.test(t)&&!((e.innerText||'').trim()||e.getAttribute('aria-label')||'').replace(/\s+/g,' ').startsWith(t))continue;const r=e.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height/2,h=r.width>4&&!e.disabled&&document.elementFromPoint(X,Y);if(h&&e.contains(h))return[X,Y]}},t);
  x.xy=async(X,Y,w=700)=>{await(mouse?x.p.mouse.click(X,Y):x.p.touchscreen.tap(X,Y));await x.w(w)};
- x.tap=async(t,w=700)=>{for(let i=0;i<60;i++){const r=await x.at(t);if(r){await x.xy(...r,w);return}await x.w(250)}throw Error('no button to tap: '+t)};
+ x.tap=async(t,w=700)=>{/* only a button that stands still: on a slow computer the sheet may still move */let l='';for(let i=0;i<60;i++){const r=await x.at(t),k=r&&r.map(Math.round).join();if(r&&k===l){await x.xy(...r,w);return}l=k;await x.w(r?160:250)}throw Error('no button to tap: '+t)};
  x.has=s=>x.T(s=>!!document.querySelector(s),s);x.ls=k=>x.T(k=>JSON.parse(localStorage.getItem(k)||'null'),k);x.says=t=>x.T(t=>[...document.querySelectorAll('h2,h3,p,span,button,b')].some(e=>e.offsetWidth&&e.innerText.replace(/\s+/g,' ').trim()===t),t);
  x.top=async()=>{await x.T(()=>scrollTo({top:0,behavior:'instant'}));await x.w(300)};
  x.find=async w=>{await x.top();await x.tap('#fndB',900);await x.tap('#fndIn',200);await x.p.keyboard.type(w,{delay:8});await x.w(1000);await x.xy(190,230,1500)};

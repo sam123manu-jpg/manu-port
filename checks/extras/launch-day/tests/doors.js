@@ -8,7 +8,7 @@ const Q={en:'privacy',hi:'प्राइवेसी',es:'privacidad',pt:'priva
 let bad=0;const say=(ok,...a)=>{if(!ok)bad++;console.log(ok?'ok  ':'BAD ',...a)};
 srv.listen(0,async()=>{const U='http://127.0.0.1:'+srv.address().port+'/',b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--mute-audio']});
 const page=async(l,vp)=>{const c=await b.newContext(vp||{viewport:{width:375,height:740},isMobile:true,hasTouch:true}),p=await c.newPage();p.er=[];p.on('pageerror',e=>p.er.push(String(e).slice(0,120)));await p.route(u=>u.hostname!=='127.0.0.1',r=>r.abort());
- await p.addInitScript(l=>{localStorage.setItem('ld-last',String(Date.now()));localStorage.setItem('happy.fvs','"done"');localStorage.setItem('happy.lang',l)},l);return p};
+ await p.addInitScript(l=>{localStorage.setItem('ld-last',String(Date.now()));localStorage.setItem('happy.fvs','"done"');/* since 27 Dec a plain address opens Home: the Christmas postcard was seen before */localStorage.setItem('happy.xmas.card','1');localStorage.setItem('happy.lang',l)},l);return p};
 const L=Object.keys(Q),shot=async(p,n)=>{if(OUT)await p.screenshot({path:`${OUT}/${n}.jpg`,type:'jpeg',quality:70})};
 const one=async l=>{const p=await page(l),want=l==='en'?'/privacy/':`/privacy/${l}.html`;try{
  const home=async()=>{await p.goto(U+(l==='en'?'':l),{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.happyFind&&window.happyAcc&&window.happyEmber,null,{timeout:2e4});await p.waitForTimeout(900)};
