@@ -8298,6 +8298,19 @@ happyRing.kind('fire',{name:'Imposter by the Fire',link:4,
   if(a.ph==='argue'){if(ms(a.open)>s)return{t:'The answers are open',who:[],b:'Ver'};const n=a.lines.filter(l=>l.s!==me&&ms(l.at)>s);if(n.length)return{t:n.length>1?`${n.length} new lines`:'A new line',who:n.map(l=>l.s)}}
   if(a.ph==='ask'&&!a.mine&&ms(a.began)>s)return{t:'A new question',who:[],b:'Answer'};return{who:[]}}});
 /* FIRE END */
+/* HIDE START (27 Dec 2026): Hide Ember, what the page has to know of it. The rules are in migrate-30, the pages in ember/cabin.js (cabHide) */
+happyRing.kind('hide',{name:'Hide Ember',link:5,
+ invite:me=>me?`${me} has hidden an Ember on Happember. Hide yours too, then we look for each other.`:'I have hidden an Ember on Happember. Hide yours too, then we look for each other.',door:{h:f=>`${f} is hiding an Ember from you`,p:'Paint yours in the colours of the room, so that nobody sees her. Then you all hunt. Sign in once, and hide her.'},tell:()=>'Our Embers on Happember are hidden. Come and find them!',
+ /* a turn of mine, before the server has it */
+ put(r,k,b,g){const me=happyRing.me(g);if(k==='hide'){if(!r.open){r.mine=b;if(!r.hid.includes(me))r.hid=[...r.hid,me]}}else if(k==='hunt'){if(!r.done&&!r.over){r.hunt=b;if(b.over){r.over=true;if(!r.ready.includes(me))r.ready=[...r.ready,me]}}}else if(k==='maps')g.rounds.forEach(x=>{x.maps=b.on;x.mapby=me});else if(k==='laugh'&&!r.laugh){r.laugh=b;if(b&&b.to!=null)r.laughs=[...(r.laughs||[]),{by:me,to:b.to,at:new Date(happyRing.now0()).toISOString()}]}},
+ news(g){const ms=t=>t?Date.parse(t)||0:0,s=ms(g.seen),me=happyRing.me(g),R=g.rounds,D=R.filter(r=>r.done&&r.res&&r.res.length).sort((a,b)=>b.n-a.n)[0],A=R.find(r=>r.open&&!r.done),B=R.find(r=>!r.open);
+  if(!g.seen&&!g.begun){const m=g.seats.find(x=>x.maker);return{began:true,who:m?[m.s]:[],t:'Hide your Ember',b:'Ocultar'}}
+  if(g.done)return ms(g.done)>s?{t:'This game is over',who:[]}:{who:[]};
+  if(D&&ms(D.done)>s)return{t:'Who hid best?',who:[],b:'Ver'};
+  if(A&&!A.over&&A.hid.some(x=>x!==me)&&ms(A.open)>s)return{t:'They are hidden. Find them!',who:[],b:'Hunt'};
+  if(D){const n=(D.laughs||[]).filter(l=>l.to===me&&ms(l.at)>s);if(n.length)return{t:n.length>1?`${n.length} laughs for you`:'A laugh for you',who:n.map(l=>l.by)}}
+  if(B&&!B.mine&&ms(B.last)>s){const n=B.hid.filter(x=>x!==me);if(n.length)return{t:n.length>1?`${n.length} are hidden already`:'One is hidden already',who:n,b:'Ocultar'}}return{who:[]}}});
+/* HIDE END */
 </script>
 <!-- DRAW END -->
 <!-- ART START: sharing (27 Dec 2026). A drawing goes on to somebody outside: just the picture, or as a round to guess. Whoever gets it hangs it in the own cabin, also without an account, and can ask the artist to be friends. The pages are in ember/cabin.js (cabPen: art_, sendOn, asked_). Database: migrate-31. Any other game can use it: see "For another game" -->
@@ -14935,7 +14948,7 @@ const cabM=/*@map*/{"p":{"pot":[0.33639,0.49455,0.11554,0.10409],"lid":[0.34797,
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,/*GIF*/cabGift=null,/*TWO*/cabTwo=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
-function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/es/cabin.js?v=d09e2bb0';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/es/cabin.js?v=5a71f99c';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
 function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('Ya casi llega. Un momento.')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&(!p.sub||/*LTP*/p.cs)&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('Ahora no hay conexión. Prueba otra vez en un momento.')})}
 /* lines: lines.js wins, these only stand in when a key is missing there */
 if(typeof CABL==='object')Object.assign(LN,CABL);
