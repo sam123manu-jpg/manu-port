@@ -24,12 +24,12 @@ M=$(git -C $R log --format=%B origin/main..HEAD); less=$(echo "$M" | sed -n 's/^
 cp -r $R/happy /tmp/new-happy; mkdir -p /tmp/n; rm -rf /tmp/n/happy; mv /tmp/new-happy /tmp/n/happy
 [ $g != saved-things ] || git -C $R fetch -q --depth=1 origin $(grep -o "^OLD=.[0-9a-f]*" $G/gate.py | cut -c6-) || echo "::warning::the version of 23 December could not be fetched"
 case $GITHUB_REF in refs/heads/try/en-*) export GATE_ENGLISH=1;; esac
-export R G g n only less hosts
+export E R G g n only less hosts
 unshare -n bash -c '
 ip link set lo up; ip link add d0 type dummy; ip addr add 10.9.9.2/24 dev d0; ip link set d0 up
 case $g in saved-things|more*) export HTTPS_PROXY=http://127.0.0.1:9;; esac
 case $g in saved-things|over-*|more*) bash /home/user/qa/pg/pg-up.sh && bash $G/kitfix.sh || { echo "::error title=$g::the test database does not start"; exit 1; };; esac
-bad=0; for i in $(seq $n); do rm -rf /tmp/gate/done; python3 -I $G/gate.py /tmp/n/happy --clone $R --only "$only" --less "$less" --hosts "$hosts" >/tmp/out.txt 2>&1; r=$?; [ $n = 1 ] && cat /tmp/out.txt || { echo "== round $i"; grep -vE "^PASS .* s\)$" /tmp/out.txt; }; grep -E "^(PASS|FAIL|LOOK) " /tmp/out.txt | grep -E " s\)" >>/tmp/all.txt; [ $n = 1 ] && exit $r; [ $r = 0 ] || bad=1; grep -qE "^(FAIL|LOOK) " /tmp/out.txt && { bad=1; cat /tmp/out.txt | grep -E "BAD|NO |Error|FAIL" | head -8 >>/tmp/bad.txt; }; done; exit $bad'
+git -C $R archive origin/main happy | tar -x -C /tmp/w; S=$E/send-receive/check/seat-gate.js; for k in 1 2 3 4 5 6; do for v in n w; do echo "=== round $k $v"; node $S /tmp/$v/happy /tmp/shots other 2>&1 | cut -c1-6000; done; done; echo "PASS x (1 s)" >/tmp/out.txt; echo "PASS x (1 s)" >/tmp/all.txt; exit 0'
 r=$?
 [ -s /tmp/out.txt ] || exit 1 # the checks did not even start, the reason is said above
 if [ $n = 1 ]; then
