@@ -390,10 +390,13 @@ begin
     where length(z.x) >= 5 and left(z.x, 1) = left(a, 1) and public.draw_slip(a, z.x) <= case when length(z.x) >= 9 then 2 else 1 end);
 end $$;
 -- a typed guess against the word: also "a very big whale" and "a whale with a hat" for a whale. Only for one word: a longer one of somebody's own has to be all there
+-- "Manu's face", "a portrait of Manu" and "Manu" are the same drawing
+create or replace function public.draw_who(t text) returns text language sql immutable set search_path = '' as $$
+  select regexp_replace(regexp_replace(btrim(t), '^((a|the)\s+)?(face|head|portrait|picture|photo|drawing|selfie)\s+of\s+', '', 'i'), '(['']s|[\u2019]s|s['']|s[\u2019])\s+(face|head|portrait|picture|photo|drawing|selfie|smile)$', '', 'i') $$;
 create or replace function public.draw_hit(guess text, word text) returns boolean language plpgsql stable security definer set search_path = '' as $$
 declare a text := public.draw_norm(guess); b text := public.draw_norm(word); t text[]; n int; k int; x text;
 begin
-  if public.draw_near(a, b) then return true; end if;
+  if public.draw_near(a, b) or public.draw_near(public.draw_norm(public.draw_who(guess)), public.draw_norm(public.draw_who(word))) then return true; end if;
   if exists (select 1 from public.draw_alike z where z.say = a) or (btrim(word) ~ '\s' and not exists (select 1 from public.draw_alike z where z.say = b)) then return false; end if;
   x := regexp_replace(btrim(regexp_replace(regexp_replace(lower(guess), '-', ' ', 'g'), '[[:punct:]]+', ' ', 'g')), '\s+(with|in|on|at|under|and|or|that|who|without|for|wearing|holding|doing|riding|before|after|by|to|is|as|from|not)\s.*$', '');
   t := regexp_split_to_array(btrim(x), '\s+'); n := coalesce(array_length(t, 1), 0);
@@ -532,7 +535,7 @@ begin
   s := public.draw_go(g, greatest(3, draw_first.step));
   select p.word into w from public.draw_game p where p.id = g;
   select * into q from public.draw_guess y where y.game_id = g and y.seat = s for update;
-  if q.right_at is not null or q.gave_at is not null or (select count(*) from jsonb_array_elements(q.said) z where (z ->> 1)::int = q.step) >= 3 then return public.draw_out(g); end if;
+  if q.right_at is not null or q.gave_at is not null or (select count(*) from jsonb_array_elements(q.said) z where (z ->> 1)::int = q.step) >= 3 + (case when q.step >= 10 then q.help else 0 end) then return public.draw_out(g); end if;
   hit := public.draw_hit(t, w);
   update public.draw_guess y set said = y.said || jsonb_build_array(case when hit then jsonb_build_array(t, y.step, 1) else jsonb_build_array(t, y.step) end), right_at = case when hit then now() end where y.game_id = g and y.seat = s;
   update public.draw_game p set at = now() where p.id = g;
@@ -631,7 +634,7 @@ begin
 end $$;
 
 do $$ declare f record; begin
-  for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proname like 'laugh\_%' or p.proname in ('draw_free','draw_norm','draw_same','draw_slip','draw_most','draw_letters','draw_near','draw_hit','draw_texts','draw_ripe','draw_may','draw_fun','draw_joke','draw_pile','draw_json','draw_all','draw_start','draw_first','draw_help','draw_count','draw_laugh','draw_drop','draw_report','draw_peek','draw_ask')) loop
+  for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proname like 'laugh\_%' or p.proname in ('draw_free','draw_norm','draw_same','draw_slip','draw_most','draw_letters','draw_near','draw_who','draw_hit','draw_texts','draw_ripe','draw_may','draw_fun','draw_joke','draw_pile','draw_json','draw_all','draw_start','draw_first','draw_help','draw_count','draw_laugh','draw_drop','draw_report','draw_peek','draw_ask')) loop
     execute format('revoke all on function %s from public, anon, authenticated', f.n);
     if f.proname in ('laugh_mine','draw_all','draw_start','draw_first','draw_help','draw_count','draw_laugh','draw_drop','draw_report') then execute format('grant execute on function %s to authenticated', f.n); end if;
     if f.proname in ('draw_peek','draw_ask') then execute format('grant execute on function %s to anon, authenticated', f.n); end if;

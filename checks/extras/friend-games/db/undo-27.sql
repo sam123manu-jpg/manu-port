@@ -118,7 +118,7 @@ begin
   delete from public.draw_flag f where f.game_id = g and f.at <= upto;
   return p.id is not null;
 end $$;
-drop function if exists public.draw_fun(uuid, smallint), public.draw_pile(uuid), public.draw_joke(uuid, uuid), public.draw_may(uuid, smallint), public.draw_ripe(uuid), public.draw_texts(uuid), public.draw_hit(text, text), public.draw_letters(text, int, text), public.draw_most(text), public.draw_near(text, text), public.draw_slip(text, text), public.draw_same(text, text), public.draw_norm(text), public.draw_free(text, int), public.laugh_sum(uuid), public.laugh_add(uuid, uuid, text, uuid, text, text);
+drop function if exists public.draw_fun(uuid, smallint), public.draw_pile(uuid), public.draw_joke(uuid, uuid), public.draw_may(uuid, smallint), public.draw_ripe(uuid), public.draw_texts(uuid), public.draw_hit(text, text), public.draw_who(text), public.draw_letters(text, int, text), public.draw_most(text), public.draw_near(text, text), public.draw_slip(text, text), public.draw_same(text, text), public.draw_norm(text), public.draw_free(text, int), public.laugh_sum(uuid), public.laugh_add(uuid, uuid, text, uuid, text, text);
 drop table if exists public.draw_vote, public.draw_alike;
 alter table public.draw_guess drop column if exists said, drop column if exists help;
 alter table public.draw_game drop constraint if exists draw_game_word_check;
