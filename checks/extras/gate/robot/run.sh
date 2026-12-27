@@ -29,7 +29,7 @@ unshare -n bash -c '
 ip link set lo up; ip link add d0 type dummy; ip addr add 10.9.9.2/24 dev d0; ip link set d0 up
 case $g in saved-things|more*) export HTTPS_PROXY=http://127.0.0.1:9;; esac
 case $g in saved-things|over-*|more*) bash /home/user/qa/pg/pg-up.sh && bash $G/kitfix.sh || { echo "::error title=$g::the test database does not start"; exit 1; };; esac
-git -C $R archive origin/main happy | tar -x -C /tmp/w; S=$E/send-receive/check/seat-gate.js; for k in 1 2 3 4 5 6; do for v in n w; do echo "=== round $k $v"; node $S /tmp/$v/happy /tmp/shots 2>&1 | cut -c1-6000; done; done; echo "PASS x (1 s)" >/tmp/out.txt; echo "PASS x (1 s)" >/tmp/all.txt; exit 0'
+git -C $R archive origin/main happy | tar -x -C /tmp/w; S=$E/send-receive/check/seat-gate.js; for k in 1 2 3 4 5 6; do for v in n w; do echo "=== round $k $v"; node $S /tmp/$v/happy 2>&1 | cut -c1-6000; done; done; echo "PASS x (1 s)" >/tmp/out.txt; echo "PASS x (1 s)" >/tmp/all.txt; exit 0'
 r=$?
 [ -s /tmp/out.txt ] || exit 1 # the checks did not even start, the reason is said above
 if [ $n = 1 ]; then
