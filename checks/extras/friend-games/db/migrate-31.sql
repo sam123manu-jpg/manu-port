@@ -106,11 +106,14 @@ create or replace function public.art_peek(code text) returns jsonb language sql
 -- a guess: right or wrong, nothing else
 create or replace function public.art_say(code text, say text) returns jsonb language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('right', public.draw_hit(left(art_say.say, 60), p.word)) from public.art_link l join public.draw_game p on p.id = l.ref where l.code = art_say.code and l.game = 'draw' and l.play and public.art_live(l) $$;
--- the round begins: what was shut comes, and the clock of the server starts. Too many in one hour: they still play, only nobody counts it
-create or replace function public.art_begin(code text) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare l public.art_link; t uuid;
+-- the round begins: what was shut comes, and the clock of the server starts. Too many in one hour: they still play, only nobody counts it.
+-- try = the round this phone began already: it goes on, past = how long it runs (ms), so a page that loads again starts no new clock. With an account the server finds it by itself
+create or replace function public.art_begin(code text, try uuid default null) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare l public.art_link; t uuid; o public.art_try;
 begin
   select * into l from public.art_link x where x.code = art_begin.code and x.play; if l.id is null or not public.art_live(l) then return null; end if;
+  select * into o from public.art_try y where y.link_id = l.id and (y.id = art_begin.try or auth.uid() is not null and y.user_id = auth.uid()) order by (y.id = art_begin.try) desc nulls last, y.at limit 1;
+  if o.id is not null then return jsonb_build_object('try', o.id, 'shut', l.shut, 'past', (extract(epoch from clock_timestamp() - o.at) * 1000)::bigint, 'over', o.done_at is not null); end if;
   if (select count(*) from public.art_try y where y.link_id = l.id and y.at > now() - interval '1 hour') < 120 and (select count(*) from public.art_try y where y.link_id = l.id) < 5000 then
     insert into public.art_try (link_id, user_id) values (l.id, auth.uid()) returning id into t; end if;
   return jsonb_build_object('try', t, 'shut', l.shut);
