@@ -1,0 +1,80 @@
+# parts.txt   which checks look at which part of the app. The robot reads it for a small update (touch.py): it runs the base (groups.txt) and only the checks of the parts that the update touches.
+# NEW BLOCK in index.html or cabin.js = one line "block". NEW TEST in more.txt = its name in the part it looks at. A block or file that is not here: everything runs. A test that is in no part: it runs every time.
+# part <name> | names of checks (the beginning is enough), with ;
+part always | Buttons that would fail outside English; Names in the cabin; The desk's list of features; Arabic shows every room
+part home | The first screen of Home; Home and the way; The menu on small laptops; The heavy day; Ember's newspaper; What Ember learns
+part ember | What Ember learns; Sad moments; The heavy day; Home and the way; The first screen of Home
+part cabin | The rest of the cabin; A finger on Back; A read letter; The Smile jar by the fire; Sad moments; Make an account inside; The cabin stays light; The games menu; The page stands still
+part cook | The rest of the cabin; Sad moments; The cabin stays light
+part flowers | Flowers for a friend; A whole bunch; A gift comes; A finger on Back; The cabin stays light; Make an account inside
+part draw | The drawing games; The games menu; A friend with a link; Sending to a friend; Reported drawings; The cabin stays light
+part puzzle | The games menu; A friend with a link; Sending to a friend; A finger on Back; The cabin stays light; The rest of the cabin
+part garden | The rest of the cabin; A finger on Back; The cabin stays light
+part friends | A seat; A gift comes; Notifications; Notes from friends; Sending to a friend; A friend with a link; A read letter; The whole trips; The small points; Nothing gets lost
+part account | Make an account; Nothing gets lost; The small points; The whole trips; Notes from friends; A friend with a link; Manu's desk
+part jar | The Smile jar; Nothing gets lost; The small points; The rest of the cabin
+part rooms | The small points; Nothing gets lost; The page stands still
+part feed | Coming back; The page stands still; The small points; Home and the way
+part watch | Films; The small points
+part desk | Manu's desk; The desk's; Reported drawings
+part find | Home and the way; The page stands still; The small points; Ember's newspaper
+part motion | Coming back; Menu on; The heavy day; Home and the way; A finger on Back; Ember's newspaper
+part window | The page stands still; Letters to Manu; The Smile jar; Coming back
+part letters | Letters to Manu; The small points
+part news | Ember's newspaper; The first screen of Home; Home and the way
+part xmas | The Christmas postcard; Ember's newspaper; The first screen of Home; Manu's desk
+part help | Sad moments; The heavy day; Nothing gets lost; Home and the way
+part menu | Menu on; The menu on small laptops; Coming back
+part notes | Notifications; Notes from friends
+# block <names between <!-- NAME START and END in index.html> | parts      "full" = the whole app stands on it, so everything runs
+block HOM OPN LAN WAI PHN LAP MOB UIX BUGS FIX20 BUG2 LGT HM-FF | full
+block LVE | rooms, notes, account
+block SFW HLP LOW BDY | help
+block XPC | xmas
+block FVS ONH WKE FTU | home, find
+block LDS-SEC LDS HNV GLN VSP GDT BTW TNT TDY | home
+block WLD | home, ember
+block SPC-SEC SPC HB4 BTN SUN-SEC SUN LRN MIS2 RVP DET SML WOW LHB | rooms
+block BKS-SEC BKS RDR RDS EGS SND | rooms, feed
+block FED STP | feed
+block CALM | ember
+block TRP | home, friends, account
+block TWO | puzzle, friends
+block DRAW | draw, friends
+block KSF EGT | friends, jar, rooms
+block KEP ACC | account, friends
+block GIF YRD GLD | flowers, friends
+block WHR | flowers, draw, puzzle
+block MNU TPM HNT | menu, home
+block FND FLY | find
+block PPL DOR SNF FRU STS FRS BRD | friends
+block JAR | jar
+block FUT GFT | friends, home, rooms
+block EMB | ember
+block KNW | ember, home, account
+block FEL MOT | motion
+block CNT DSK | desk
+block TOM | letters
+block NWS | news
+block NTC | notes, friends
+block HLD | window
+# words in a changed line of a big block that belong to another part as well:   word <block> <search> | parts
+word EMB \bcab[A-Z_]|\.cab-|cabin | cabin
+word EMB happyHat|santa | xmas
+word EMB heavy|\bhv | home
+# cabin <parts of ember/cabin.js, by their START or heading> | parts
+cabin COOK COOK-LINES | cook
+cabin FLOW FLOW-LINES GIFT YARD POT | flowers
+cabin GLD | flowers, friends
+cabin LOOK WHO | flowers, draw, puzzle, friends
+cabin PUZZLE PUZZLE-LINES TWO | puzzle
+cabin WAX PEN | draw
+cabin GARDEN GARDEN-LINES | garden
+# file <search in the path under happy/> | parts     (pictures and sounds always come with a change of the page; the base opens every page and looks for missing files)
+file ^(img|audio|fonts)/ | always
+file ^calm/ | ember
+file ^desk/ | desk
+file ^books/ | rooms
+file ^(s|privacy|numbers|move|reset)/ | letters
+file ^ember/doodles\.json$ | draw
+file ^ember/week\.json$ | ember
