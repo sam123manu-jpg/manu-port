@@ -7,7 +7,7 @@ if(!fs.readFileSync(F+'/index.html','utf8').includes('SNF START')){console.log('
 const SITE=fs.mkdtempSync('/tmp/dog-');fs.symlinkSync(F,SITE+'/happy');process.on('exit',()=>fs.rmSync(SITE,{recursive:true,force:true}));
 const QA=process.env.QA||'/home/user/qa',DB='flow_s',PORT='5594';Object.assign(process.env,{SITE,DB,PR:PORT});execFileSync('bash',[QA+'/pg/db.sh',DB,PORT],{stdio:'ignore'});
 const PS=`psql -h /tmp/hpg -p 5497 -U postgres -d ${DB} -q -At -v ON_ERROR_STOP=1 `;
-if(execSync(PS+`-c "select count(*) from pg_proc where proname='wait_note'"`).toString().trim()==='0'){/* the test database is older than this version */fs.copyFileSync(path.join(__dirname,'../db/migrate-26.sql'),'/tmp/hpg/flow_s.sql');fs.chmodSync('/tmp/hpg/flow_s.sql',0o644);execSync(PS+'-f /tmp/hpg/flow_s.sql',{stdio:'pipe'});execSync(PS+`-c "notify pgrst,'reload schema'"`,{stdio:'pipe'})}
+if(execSync(PS+`-c "select count(*) from pg_proc where proname='wait_note'"`).toString().trim()==='0'){/* the test database is older than this version */fs.copyFileSync(path.join(__dirname,'migrate-26.sql')/* a copy, the robot takes only this folder along */,'/tmp/hpg/flow_s.sql');fs.chmodSync('/tmp/hpg/flow_s.sql',0o644);execSync(PS+'-f /tmp/hpg/flow_s.sql',{stdio:'pipe'});execSync(PS+`-c "notify pgrst,'reload schema'"`,{stdio:'pipe'})}
 const K=require(QA+'/t/kit.js'),{L}=K,wait=t=>new Promise(r=>setTimeout(r,t));let port,b,good=0,bad=0;
 const no=(n,g)=>{bad++;console.log('BAD ',n,g===undefined?'':'| got '+g)},yes=n=>{good++;if(process.env.V)console.log('ok  ',n)};
 /* looks again until it is right, for at most 20 seconds: the robot is slow at times */
