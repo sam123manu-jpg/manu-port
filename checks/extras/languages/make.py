@@ -15,6 +15,9 @@ G0='<!doctype html><html lang="en"><head><style>\n</style></head><body><script i
 # a story you kept is found by its English address, also when its headline is translated
 PJ=CJ.index('PICS=/*@pics*/')+14;SL='|'.join(p[0]+':'+re.sub('^-|-$','',re.sub('[^a-z0-9]+','-',p[2].replace('*','').strip().lower())) for p in json.JSONDecoder().raw_decode(CJ[PJ:])[0]);PC=json.load(open(X+'/patch-cab.json',encoding='utf8'));PC['pre'].append(['slug(p[2]).startsWith(',"'"+SL+"'.split('|').find(z=>z.startsWith(p[0]+':')).slice(p[0].length+1).startsWith(",1]);json.dump(PC,open(X+'/patch-cab.json','w',encoding='utf8'),ensure_ascii=False)
 CV=re.findall(r"'(ember/cabin\.js\?v=\w+)'",open(W+'/index.html',encoding='utf8').read());assert len(CV)==1,CV
+# browsers keep the games for four hours under this address. A new cabin.js needs a new one (27 Dec 2026: two updates went out with the old one)
+ch=hashlib.md5(CJ.encode()).hexdigest()[:8]
+if not CV[0].endswith('='+ch):sys.exit(f'index.html still asks for {CV[0]}. The English games have changed: write ember/cabin.js?v={ch} there, then build again')
 print('main page',run('node','lang.js','list',W+'/index.html',X+'/units.json'));print('First Light',run('node','lang.js','list',W+'/calm/index.html',X+'/calm.json',env=C));print('games',run('node','lang.js','list',X+'/games.html',X+'/games.json',env=G))
 shutil.copy(X+'/units.json',H+'/tr/units-now.json');o=run('python3',H+'/compile.py',X,*LS);print(o.splitlines()[-1]);bad+=[l for l in o.splitlines() if l.startswith('MISSING')]
 D={l:json.load(open(f'{X}/{l}.json',encoding='utf8')) for l in LS}
