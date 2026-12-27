@@ -8149,7 +8149,7 @@ const api={STEPS,get games(){return st.games},get:find,me:seatMe,seat,quiz:quizM
   if(x.guest){let d;try{d=await ask(x,t,n)}catch(e){return null}if(!d)return null;st.q.push({k:'first',g,text:t,step:n});put(x,{k:'first',g,text:t,step:n});const y=quizMe(x);delete y.wait;if(d.right){y.right=true;y.gave=false;y.at=now();y.said[y.said.length-1]=[t,y.step,1]}keep();tell();return !!d.right}
   add({k:'first',g,text:t,step:n});await Promise.race([flush(),new Promise(f=>setTimeout(f,9e3))]);const y=quizMe(find(g)||x);return !y||y.wait===t?null:!!y.right},
  /* a little help: how many letters, then one letter more each time. It costs the ribbon. true = here it is */
- async help(g){const x=find(g);if(!x||x.guest)return false;const q=quizMe(x);await Promise.race([flush(),new Promise(f=>setTimeout(f,6e3))]);return call('draw_help',{g,step:Math.max(FROM,q?q.step:FROM),/* the letters come in the language of this page */lang:(l=>l==='pt-BR'?'br':l.slice(0,2))(document.documentElement.lang||'en')}).then(d=>{if(d&&d.game)take(d.game);keep();tell();return true},()=>false)},
+ async help(g){const x=find(g);if(!x||x.guest)return false;const q=quizMe(x);await Promise.race([flush(),new Promise(f=>setTimeout(f,6e3))]);return call('draw_hint',{g,step:Math.max(FROM,q?q.step:FROM),/* the letters come in the language of this page */lang:(l=>l==='pt-BR'?'br':l.slice(0,2))(document.documentElement.lang||'en')}).then(d=>{if(d&&d.game)take(d.game);keep();tell();return true},()=>false)},
  /* the one who drew: this guess was right after all */
  count:(g,s,i)=>add({k:'count',g,s,i}),
  /* p = {s, i} whose guess and which one, or null = nobody this time */

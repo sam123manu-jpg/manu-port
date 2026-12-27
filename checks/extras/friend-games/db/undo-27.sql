@@ -2,7 +2,7 @@
 begin;
 delete from public.draw_game where own;
 drop function if exists public.draw_start(uuid, text, text, int, int, text, text[], jsonb, boolean, int, jsonb, jsonb, int[], boolean, uuid, int);
-drop function if exists public.draw_first(uuid, text, int), public.draw_help(uuid, int, text), public.draw_count(uuid, int, int), public.draw_laugh(uuid, int, int), public.draw_drop(uuid), public.laugh_mine();
+drop function if exists public.draw_first(uuid, text, int), public.draw_hint(uuid, int, text), public.draw_count(uuid, int, int), public.draw_laugh(uuid, int, int), public.draw_drop(uuid), public.laugh_mine();
 create or replace function public.draw_json(g uuid, u uuid, everything boolean) returns jsonb language sql stable security definer set search_path = '' as $$
   with z as (select p.*, me.seat me, me.seen_at, me.hung, me.joined_at, p.maker_id = u mine, l.lp, case when l.lp is null then p.done_at end open_at,
       p.kind = 'paper' or p.maker_id = u or q.over_at is not null knows, case when p.kind = 'paper' or p.maker_id = u then case when l.lp is null then p.done_at end else q.over_at end fin,

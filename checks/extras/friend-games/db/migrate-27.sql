@@ -855,10 +855,10 @@ begin
   return public.draw_out(g);
 end $$;
 -- a little help: how many letters, then one letter more each time. Who asks for help does not get the ribbon
-create or replace function public.draw_help(g uuid, step int, lang text default 'en') returns jsonb language plpgsql security definer set search_path = '' as $$
-declare s smallint := public.draw_go(g, greatest(3, draw_help.step));
+create or replace function public.draw_hint(g uuid, step int, lang text default 'en') returns jsonb language plpgsql security definer set search_path = '' as $$
+declare s smallint := public.draw_go(g, greatest(3, draw_hint.step));
 begin
-  update public.draw_guess q set lang = case when draw_help.lang ~ '^[a-z]{2}$' then draw_help.lang else 'en' end, help = least(q.help + 1, 1 + public.draw_most(public.draw_called(p.word, p.own, draw_help.lang))) from public.draw_game p where p.id = g and q.game_id = g and q.seat = s and q.right_at is null and q.gave_at is null;
+  update public.draw_guess q set lang = case when draw_hint.lang ~ '^[a-z]{2}$' then draw_hint.lang else 'en' end, help = least(q.help + 1, 1 + public.draw_most(public.draw_called(p.word, p.own, draw_hint.lang))) from public.draw_game p where p.id = g and q.game_id = g and q.seat = s and q.right_at is null and q.gave_at is null;
   return public.draw_out(g);
 end $$;
 -- "That counts": the one who drew says that a guess was right after all. s, i = whose and which one. It stands from where it was said
@@ -947,9 +947,9 @@ begin
 end $$;
 
 do $$ declare f record; begin
-  for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proname like 'laugh\_%' or p.proname in ('draw_free','draw_norm','draw_same','draw_slip','draw_most','draw_letters','draw_abc','draw_called','draw_near','draw_who','draw_hit','draw_texts','draw_ripe','draw_may','draw_fun','draw_joke','draw_pile','draw_json','draw_all','draw_start','draw_first','draw_help','draw_count','draw_laugh','draw_drop','draw_report','draw_peek','draw_ask')) loop
+  for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proname like 'laugh\_%' or p.proname in ('draw_free','draw_norm','draw_same','draw_slip','draw_most','draw_letters','draw_abc','draw_called','draw_near','draw_who','draw_hit','draw_texts','draw_ripe','draw_may','draw_fun','draw_joke','draw_pile','draw_json','draw_all','draw_start','draw_first','draw_hint','draw_count','draw_laugh','draw_drop','draw_report','draw_peek','draw_ask')) loop
     execute format('revoke all on function %s from public, anon, authenticated', f.n);
-    if f.proname in ('laugh_mine','draw_all','draw_start','draw_first','draw_help','draw_count','draw_laugh','draw_drop','draw_report') then execute format('grant execute on function %s to authenticated', f.n); end if;
+    if f.proname in ('laugh_mine','draw_all','draw_start','draw_first','draw_hint','draw_count','draw_laugh','draw_drop','draw_report') then execute format('grant execute on function %s to authenticated', f.n); end if;
     if f.proname in ('draw_peek','draw_ask') then execute format('grant execute on function %s to anon, authenticated', f.n); end if;
   end loop; end $$;
 commit;
