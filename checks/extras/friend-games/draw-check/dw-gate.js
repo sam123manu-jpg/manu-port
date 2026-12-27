@@ -1,4 +1,5 @@
-/* node dw-gate.js <happy folder> : the drawing games, without an account and without internet. English, German and Arabic. Must say "the drawing games are right". About 40 seconds, one browser.
+/* node dw-gate.js <happy folder> : the drawing games, without an account and without internet. English, German and Arabic. Must say "the drawing games are right". About 50 seconds, one browser.
+   27 Dec: three words, then one more line (Guess my drawing gets funny). 5 a friend's drawing: you write what it is, wrong ones stay, three tries for each line, and at the end a letter and nine words.
    1 "What shall we play?" shows three games. 2 Guess with Ember: tap words until one is right. 3 Draw a secret word, Done, the page for choosing friends comes. 4 a reload keeps the drawing. */
 const {chromium,devices}=require('/opt/node22/lib/node_modules/playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]),OUT=process.argv[3]||'/tmp/dwg';fs.mkdirSync(OUT,{recursive:true});
@@ -17,7 +18,7 @@ const LN=[[[20,30],[35,14],[55,12],[72,30],[60,50]],[[30,56],[28,90]],[[58,54],[
    await tap('.dw-g',2200,2);ok(T+'the secret words come',await see(main));await w(600);
    /* with Ember: one of the nine words is right */
    await tap('.cab-lay button.wpc.sky',2600);ok(T+'nine words to guess from',await see('.dw-wd button')&&await p.locator('.dw-wd button').count()===9);
-   let right=false;for(let k=0;k<9&&!right;k++){const l=p.locator('.dw-wd button:not(.no):visible');if(!await l.count())break;await l.first().click({timeout:6000}).catch(()=>{});await w(1500);right=await p.locator('.cab-lay .dw-sl.nm:visible').count()>0}
+   let right=false;for(let k=0;k<13&&!right;k++){/* three words, then one more line */if(await p.locator('.dw-wd.rest:visible').count()){await tap('.cab-lay button.wpc',900);ok(T+'one more line: the words are open again',!await p.locator('.dw-wd.rest:visible').count())}const l=p.locator('.dw-wd button:not(.no):not([disabled]):visible');if(!await l.count())break;await l.first().click({timeout:6000}).catch(()=>{});await w(1500);right=await p.locator('.cab-lay .dw-sl.nm:visible').count()>0}
    ok(T+'one of the words is right',right);await p.screenshot({path:`${OUT}/${lang}-2.png`});
    /* a drawing of my own */
    await p.evaluate(()=>{happyTwo.go('')});await w(2600);if(!await p.locator('.dw-g:visible').count()){await p.reload();await w(2500);await p.evaluate(()=>happyTwo.go(''));await see('.dw-g');await w(1200)}
@@ -26,6 +27,14 @@ const LN=[[[20,30],[35,14],[55,12],[72,30],[60,50]],[[30,56],[28,90]],[[58,54],[
    const ink=()=>p.evaluate(()=>happyDraw.games.map(g=>(happyDraw.loc(g.id,'ink')||[]).length||((g.parts[0]||{}).ink||[]).length));ok(T+'three lines are kept',(await ink()).includes(3));
    await tap(main,1600);ok(T+'after Done: who shall guess?',await see('.cab-lay .fr'));await p.screenshot({path:`${OUT}/${lang}-3.png`});
    await p.reload();await p.waitForFunction(()=>window.happyDraw,null,{timeout:15000});ok(T+'a reload keeps the drawing',(await ink()).includes(3));
+   /* a friend's drawing behind a link, before you sign in. The server is not there: the answer to a guess comes from here */
+   await c.route('**/rest/v1/rpc/draw_ask*',r=>r.fulfill({status:200,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'},contentType:'application/json',body:r.request().method()==='OPTIONS'?'':JSON.stringify({right:/cat/.test(r.request().postData()||'')})}));
+   const ID='11111111-1111-4111-8111-111111111111';await p.evaluate(ID=>{const t=new Date().toISOString(),L=[];for(let i=0;i<12;i++)L.push([1,8,100+i*60,200,100+i*60,700]);localStorage.setItem('happy.draw',JSON.stringify({u:null,at:Date.now(),off:0,loc:{},tip:{},old:[],pd:{},q:[{k:'sit',g:ID,code:'abcdefgh',hold:1}],games:[{id:ID,kind:'guess',pic:null,n:1,sd:3,word:null,opts:['cat','dog','owl','fish','bee','car','sun','key','cup-of-tea'],own:false,clue:null,mine:false,began:t,at:t,done:null,seen:null,joined:false,hung:false,title:null,tby:null,seats:[{s:0,maker:true,here:true,name:'Mia'},{s:1,me:true}],parts:[{s:0,at:t,by:0,done:true,ink:L}],lines:[],guess:[],guest:1,code:'abcdefgh',from:'Mia',t0:Date.now()}]}))},ID);
+   await p.reload();await p.waitForFunction(()=>window.happyDraw&&window.happyTwo,null,{timeout:15000});await w(1500);await p.evaluate(ID=>happyTwo.go(ID),ID);ok(T+'you write what it is',await see('.dw-fi textarea'));await w(1200);
+   const say=async t=>{await tap('.dw-fi textarea',250);await p.keyboard.type(t,{delay:10});await tap('.dw-go',1200)},said=()=>p.evaluate(ID=>(happyDraw.get(ID).guess[0]||{said:[]}).said.length,ID),shut=()=>p.locator('.dw-fi textarea').first().isDisabled();
+   for(const t of['xx one','xx two','xx three'])await say(t);ok(T+'three wrong guesses are kept',await said()===3);ok(T+'then one more line first',await shut());await p.screenshot({path:`${OUT}/${lang}-4.png`});
+   for(let k=0;k<7;k++)await tap('.cab-lay button.wpc',700);ok(T+'the whole drawing: write again',!await shut());const bt=await p.locator('.cab-lay button.wpc:visible').count();await say('xx four');ok(T+'after one guess for all of it, nine words may come',await p.locator('.cab-lay button.wpc:visible').count()>bt);await p.screenshot({path:`${OUT}/${lang}-5.png`});
+   await say('a cat');ok(T+'the right word is right',await see('.cab-lay .dw-sl.nm'));await p.screenshot({path:`${OUT}/${lang}-6.png`});
   }catch(e){ok(T+'stopped: '+String(e.message||e).split('\n').slice(0,2).join(' '),false);await p.screenshot({path:`${OUT}/${lang}-stop.png`}).catch(()=>{})}
   ok(T+'no error on the page: '+E.slice(0,2).join(' || '),!E.length);await c.close()};
  await Promise.all([one('en',false),one('ar',false)]);await one('de',true);

@@ -7937,6 +7937,23 @@ let lit=null;function light(){const b=document.getElementById('t-kept'),y=!!(/*D
 return api})();
 </script>
 <!-- TWO END -->
+<!-- LGH START: one laugh and one flame for every game with friends (27 Dec 2026) -->
+<script id="laughJs">
+/* One laugh, one flame, for every game with friends. A game tells the server who made you laugh (its own rule), the server adds it up, and this block knows the sum.
+   For another game: 1. on the server call laughAdd(by, to, {game, ref, text, about}) once for each laugh; 2. here call happyLaugh.load() when a laugh may have come; 3. the pages (choose the funniest, your flame grows, your flame) are cabFun in ember/cabin.js */
+window.happyLaugh=(()=>{'use strict';
+const KEY='happy.laugh',LV=[[0,''],[1,'a spark'],[10,'a candle'],[30,'a lantern'],[75,'a campfire'],[150,'a bonfire']];
+/* n = every laugh I ever got, of = the friends' numbers by their id, best = my lines that got one, the newest first */
+let st={n:0,of:{},best:[]};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.n==='number')st={n:s.n,of:s.of||{},best:Array.isArray(s.best)?s.best:[]}}catch(e){}
+const take=d=>{if(!d||typeof d.n!=='number')return false;const was=JSON.stringify(st);st={n:d.n,of:d.of||{},best:d.best||[]};if(was!==JSON.stringify(st)){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}dispatchEvent(new Event('happy:laugh'))}return true};
+/* which flame n laughs make: i = 0 none to 5, next = the one after it, left = how many laughs until then, u = how far on the way */
+const level=n=>{let i=0;while(i<LV.length-1&&n>=LV[i+1][0])i++;const b=LV[i+1];return{i,name:LV[i][1],next:b?b[1]:'',left:b?b[0]-n:0,u:b?(n-LV[i][0])/(b[0]-LV[i][0]):1}};
+const load=()=>happyKeep.client().then(c=>c.rpc('laugh_mine',{})).then(r=>!r.error&&take(r.data),()=>false);
+let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(load,400)};
+addEventListener('happy:gone',()=>{st={n:0,of:{},best:[]};try{localStorage.removeItem(KEY)}catch(e){}});
+return{level,take,load,soon,of:id=>id==null?st.n:st.of[id]||0,get n(){return st.n},get best(){return st.best}}})();
+</script>
+<!-- LGH END -->
 <!-- DRAW START: drawing with friends (25 Dec 2026): "Draw together" and "Guess my drawing". Kept like the puzzles in happyTwo: on the phone at once, on the server when there is a connection. The pages are in ember/cabin.js (cabPen), the crayons too (cabWax). Database: migrate-draw. Source: happy-web/extras/friend-games/ -->
 <style id="drawCss">
 /* the drawing on the wall of the cabin */
@@ -7956,22 +7973,6 @@ return api})();
 /* the invite with a drawing: a folded paper, and the two names on it */
 .cw-nite.tw-inv.dr-inv::before{background-image:url(img/worlds/fnd-r-draw.webp)}.cw-nite.tw-inv.dr-g::before{background-image:url(img/worlds/fnd-r-gues.webp)}.dr-inv .tw-it{top:calc(var(--ih)*.553);left:calc(50% - var(--ih)*.17);right:auto;border-radius:0;background:#FBF5E8;color:#33190C;box-shadow:0 6px 12px rgba(8,2,24,.45);rotate:-3deg;max-width:36%}.dr-inv .tw-it~.tw-it{top:calc(var(--ih)*.53);left:calc(50% + var(--ih)*.17);right:auto;rotate:1.5deg}.dr-g .tw-it{top:calc(var(--ih)*.565);left:calc(50% + var(--ih)*.13);right:auto;rotate:-2deg}.dr-g .tw-it~.tw-it{display:none}@media(orientation:portrait){.cab-dr{transition:opacity .5s}}
 </style>
-<script id="laughJs">
-/* LAUGH START (trial, 27 Dec 2026): one laugh, one flame, for every game with friends. A game tells the server who made you laugh (its own rule), the server adds it up, and this block knows the sum.
-   For another game: 1. on the server call laughAdd(by, to, {game, ref, text, about}) once for each laugh; 2. here call happyLaugh.load() when a laugh may have come; 3. the pages (choose the funniest, your flame grows, your flame) are cabFun in ember/cabin.js */
-window.happyLaugh=(()=>{'use strict';
-const KEY='happy.laugh',LV=[[0,''],[1,'spark'],[10,'candle'],[30,'lantern'],[75,'campfire'],[150,'bonfire']];
-/* n = every laugh I ever got, of = the friends' numbers by their id, best = my lines that got one, the newest first */
-let st={n:0,of:{},best:[]};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.n==='number')st={n:s.n,of:s.of||{},best:Array.isArray(s.best)?s.best:[]}}catch(e){}
-const take=d=>{if(!d||typeof d.n!=='number')return false;const was=JSON.stringify(st);st={n:d.n,of:d.of||{},best:d.best||[]};if(was!==JSON.stringify(st)){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}dispatchEvent(new Event('happy:laugh'))}return true};
-/* which flame n laughs make: i = 0 none to 5, next = the one after it, left = how many laughs until then, u = how far on the way */
-const level=n=>{let i=0;while(i<LV.length-1&&n>=LV[i+1][0])i++;const b=LV[i+1];return{i,name:LV[i][1],next:b?b[1]:'',left:b?b[0]-n:0,u:b?(n-LV[i][0])/(b[0]-LV[i][0]):1}};
-const load=()=>happyKeep.client().then(c=>c.rpc('laugh_mine',{})).then(r=>!r.error&&take(r.data),()=>false);
-let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(load,400)};
-addEventListener('happy:gone',()=>{st={n:0,of:{},best:[]};try{localStorage.removeItem(KEY)}catch(e){}});
-return{level,take,load,soon,of:id=>id==null?st.n:st.of[id]||0,get n(){return st.n},get best(){return st.best}}})();
-/* LAUGH END */
-</script>
 <script id="drawJs">
 window.happyDraw=(()=>{'use strict';
 const KEY='happy.draw',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',TW=()=>window.happyTwo;
@@ -8152,7 +8153,7 @@ const api={STEPS,get games(){return st.games},get:find,me:seatMe,seat,quiz:quizM
   if(x.guest){let d;try{d=await ask(x,t,n)}catch(e){return null}if(!d)return null;st.q.push({k:'first',g,text:t,step:n});put(x,{k:'first',g,text:t,step:n});const y=quizMe(x);delete y.wait;if(d.right){y.right=true;y.gave=false;y.at=now();y.said[y.said.length-1]=[t,y.step,1]}keep();tell();return !!d.right}
   add({k:'first',g,text:t,step:n});await Promise.race([flush(),new Promise(f=>setTimeout(f,9e3))]);const y=quizMe(find(g)||x);return !y||y.wait===t?null:!!y.right},
  /* a little help: how many letters, then one letter more each time. It costs the ribbon. true = here it is */
- async help(g){const x=find(g);if(!x||x.guest)return false;const q=quizMe(x);await Promise.race([flush(),new Promise(f=>setTimeout(f,6e3))]);return call('draw_help',{g,step:Math.max(FROM,q?q.step:FROM)}).then(d=>{if(d&&d.game)take(d.game);keep();tell();return true},()=>false)},
+ async help(g){const x=find(g);if(!x||x.guest)return false;const q=quizMe(x);await Promise.race([flush(),new Promise(f=>setTimeout(f,6e3))]);return call('draw_help',{g,step:Math.max(FROM,q?q.step:FROM),/* the letters come in the language of this page */lang:(l=>l==='pt-BR'?'br':l.slice(0,2))(document.documentElement.lang||'en')}).then(d=>{if(d&&d.game)take(d.game);keep();tell();return true},()=>false)},
  /* the one who drew: this guess was right after all */
  count:(g,s,i)=>add({k:'count',g,s,i}),
  /* p = {s, i} whose guess and which one, or null = nobody this time */
@@ -14775,7 +14776,7 @@ const cabM=/*@map*/{"p":{"pot":[0.33639,0.49455,0.11554,0.10409],"lid":[0.34797,
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,/*GIF*/cabGift=null,/*TWO*/cabTwo=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
-function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/cabin.js?v=94282bdc';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/cabin.js?v=9d36326a';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
 function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('Almost here. One moment.')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&(!p.sub||/*LTP*/p.cs)&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('No connection right now. Try again in a moment.')})}
 /* lines: lines.js wins, these only stand in when a key is missing there */
 if(typeof CABL==='object')Object.assign(LN,CABL);

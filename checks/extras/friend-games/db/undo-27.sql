@@ -2,7 +2,7 @@
 begin;
 delete from public.draw_game where own;
 drop function if exists public.draw_start(uuid, text, text, int, int, text, text[], jsonb, boolean, int, jsonb, jsonb, int[], boolean, uuid, int);
-drop function if exists public.draw_first(uuid, text, int), public.draw_help(uuid, int), public.draw_count(uuid, int, int), public.draw_laugh(uuid, int, int), public.draw_drop(uuid), public.laugh_mine();
+drop function if exists public.draw_first(uuid, text, int), public.draw_help(uuid, int, text), public.draw_count(uuid, int, int), public.draw_laugh(uuid, int, int), public.draw_drop(uuid), public.laugh_mine();
 create or replace function public.draw_json(g uuid, u uuid, everything boolean) returns jsonb language sql stable security definer set search_path = '' as $$
   with z as (select p.*, me.seat me, me.seen_at, me.hung, me.joined_at, p.maker_id = u mine, l.lp, case when l.lp is null then p.done_at end open_at,
       p.kind = 'paper' or p.maker_id = u or q.over_at is not null knows, case when p.kind = 'paper' or p.maker_id = u then case when l.lp is null then p.done_at end else q.over_at end fin,
@@ -118,9 +118,9 @@ begin
   delete from public.draw_flag f where f.game_id = g and f.at <= upto;
   return p.id is not null;
 end $$;
-drop function if exists public.draw_fun(uuid, smallint), public.draw_pile(uuid), public.draw_joke(uuid, uuid), public.draw_may(uuid, smallint), public.draw_ripe(uuid), public.draw_texts(uuid), public.draw_hit(text, text), public.draw_who(text), public.draw_letters(text, int, text), public.draw_most(text), public.draw_near(text, text), public.draw_slip(text, text), public.draw_same(text, text), public.draw_norm(text), public.draw_free(text, int), public.laugh_sum(uuid), public.laugh_add(uuid, uuid, text, uuid, text, text);
-drop table if exists public.draw_vote, public.draw_alike;
-alter table public.draw_guess drop column if exists said, drop column if exists help;
+drop function if exists public.draw_fun(uuid, smallint), public.draw_pile(uuid), public.draw_joke(uuid, uuid), public.draw_may(uuid, smallint), public.draw_ripe(uuid), public.draw_texts(uuid), public.draw_hit(text, text), public.draw_who(text), public.draw_letters(text, int, text), public.draw_called(text, boolean, text), public.draw_most(text), public.draw_abc(text), public.draw_near(text, text), public.draw_slip(text, text), public.draw_same(text, text), public.draw_norm(text), public.draw_free(text, int), public.laugh_sum(uuid), public.laugh_add(uuid, uuid, text, uuid, text, text, uuid);
+drop table if exists public.draw_vote, public.draw_alike, public.draw_name;
+alter table public.draw_guess drop column if exists said, drop column if exists help, drop column if exists lang;
 alter table public.draw_game drop constraint if exists draw_game_word_check;
 alter table public.draw_game drop column if exists own, drop column if exists joke, drop column if exists clue;
 alter table public.draw_game add constraint draw_game_word_check check (word is null or word ~ '^[a-z0-9-]{2,30}$');
