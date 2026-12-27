@@ -48,8 +48,9 @@ alter table public.draw_game add column if not exists own boolean not null defau
 alter table public.draw_game add column if not exists joke uuid;                             -- the laugh it comes from
 alter table public.draw_game drop constraint if exists draw_game_word_check;
 alter table public.draw_game add constraint draw_game_word_check check (word is null or case when own then char_length(word) between 1 and 60 else word ~ '^[a-z0-9-]{2,30}$' end);
-alter table public.draw_guess add column if not exists said jsonb not null default '[]';     -- what they typed: [["a sad croissant",1],["whale",2,1]]. The third number = that was it
-alter table public.draw_guess add column if not exists had boolean;                          -- own words: "did you have it?", said by the one who guessed
+alter table public.draw_guess add column if not exists said jsonb not null default '[]';     -- what they typed: [["a sad croissant",3],["whale",4,1]]. The third number: 1 = that was it, 2 = the one who drew says that it counts
+alter table public.draw_guess add column if not exists help smallint not null default 0;    -- 1 = how many letters, 2 = and one of them, 3 = two ...
+alter table public.draw_game add column if not exists clue smallint check (clue between 1 and 5);  -- a word of somebody's own: 1 someone we know, 2 a thing, 3 a place, 4 a film or a song, 5 something that happened
 create table if not exists public.draw_vote (                                                -- who made you laugh: one answer for each person and drawing. to_seat null = nobody this time
   game_id uuid not null,
   seat    smallint not null,
@@ -67,11 +68,345 @@ revoke all on public.draw_vote from public, anon, authenticated;
 -- free text: no line breaks, no empty ones, not too long
 create or replace function public.draw_free(t text, most int) returns text language sql immutable set search_path = '' as $$
   select nullif(btrim(left(btrim(regexp_replace(coalesce(t, ''), '[\s[:cntrl:]]+', ' ', 'g')), most)), '') $$;
--- two texts are the same word: big and small letters, accents, "a" or "the" in front, spaces and an s at the end do not count
+-- two texts are the same word: big and small letters, accents, "a" or "the" in front, spaces and the ending of many do not count
 create or replace function public.draw_norm(t text) returns text language sql immutable set search_path = '' as $$
-  select regexp_replace(regexp_replace(regexp_replace(translate(lower(replace(btrim(coalesce(t, '')), '-', ' ')), 'àáâãäåçèéêëìíîïñòóôõöùúûüýÿ', 'aaaaaaceeeeiiiinooooouuuuyy'), '^(an?|the|my|some)\s+', ''), '[[:space:][:punct:]]+', '', 'g'), 's$', '') $$;
+  select regexp_replace(regexp_replace(regexp_replace(regexp_replace(regexp_replace(translate(lower(replace(btrim(coalesce(t, '')), '-', ' ')), 'àáâãäåçèéêëìíîïñòóôõöùúûüýÿ', 'aaaaaaceeeeiiiinooooouuuuyy'), '^(an?|the|my|our|your|his|her|their|some)\s+', ''), '[[:space:][:punct:]]+', '', 'g'), 'ies$', 'y'), '(ch|sh|x|ss)es$', '\1'), '([^s])s$', '\1') $$;
 create or replace function public.draw_same(a text, b text) returns boolean language sql immutable set search_path = '' as $$
   select public.draw_norm(a) = public.draw_norm(b) and public.draw_norm(a) <> '' $$;
+-- other names for the words of the game: say = what somebody types, word = the word it stands for. An empty word = a word of its own, and never a typing slip ("plant" is no plane)
+create table if not exists public.draw_alike (say text not null, word text not null, primary key (say, word));
+alter table public.draw_alike enable row level security;
+revoke all on public.draw_alike from public, anon, authenticated;
+truncate public.draw_alike;
+insert into public.draw_alike (say, word) select distinct public.draw_norm(a), public.draw_norm(split_part(l, ': ', 1)) from regexp_split_to_table($w$cinnamon-roll: cinnamon bun, cinnamon swirl, cinnamon bread, cinnabon, bun, swirl bun, sweet roll, danish
+ferris-wheel: big wheel, observation wheel, giant wheel, fair wheel, london eye
+party-hat: birthday hat, birthday cap, party cone, cone hat, paper hat
+christmas-tree: xmas tree, x-mas tree, holiday tree, decorated tree, fir tree, pine tree
+ice-cream: ice cream cone, icecream cone, gelato, soft serve, ice cream cornet, cornet, ice lolly cone
+watering-can: water can, watering pot, garden can, sprinkler can
+roller-skate: roller skates, rollerskates, skate, roller blade, rollerblade, inline skate, quad skate, roller shoe
+fire-engine: fire truck, firetruck, fire brigade, fire car, fire lorry, fire department truck
+palm-tree: palm, coconut tree, coconut palm, beach tree
+hot-air-balloon: air balloon, balloon ride, hot balloon, balloon with a basket, balloon basket, montgolfier
+cup-of-tea: tea, tea cup, teacup, cup, mug, cup of coffee, coffee, coffee cup, mug of tea, mug of coffee, coffee mug, tea mug, hot drink, hot chocolate, cuppa, brew
+bow-tie: bow, bowtie, dickie bow, fly tie
+snail: garden snail, slug, slug with a house
+lollipop: lolly, lolli, sucker, candy, sweet, candy on a stick, sweet on a stick, chupa chups
+rose: red rose
+storm: thunderstorm, thunder, lightning, rain cloud, thunder cloud, stormy cloud, bad weather, rain, lightning storm
+ear: human ear
+snake: serpent, cobra, python, viper, worm snake
+roundabout: merry go round, carousel, carrousel, carousell
+fingerprint: thumbprint, finger print, thumb print, finger mark
+seashell: shell, sea shell, scallop, clam, conch, clam shell
+sun: sunshine
+flower: daisy, blossom, bloom, sunflower, tulip
+clock: wall clock, watch, alarm clock, alarm
+pizza: pizza slice, slice of pizza
+wheel: tyre, tire, cartwheel, cart wheel, car wheel, bike wheel
+spider: tarantula, daddy longlegs
+compass: magnetic compass
+lemon: lime
+football: soccer ball, soccer, ball
+mountain: mountains, hill, peak, mount everest, everest, mount fuji, alps, matterhorn
+tent: camping tent, camping, teepee, tipi, wigwam
+volcano: erupting volcano, eruption, etna, vesuvius
+roof: rooftop, house roof, roof top
+pyramid: pyramids, egypt, egyptian pyramid
+rocket: spaceship, space ship, space rocket, space shuttle, shuttle, spacecraft, rocketship, rocket ship, missile
+strawberry: berry
+dog: puppy, doggy, doggie, pup, hound, pooch, dachshund, poodle, labrador, doggo
+cat: kitten, kitty, pussycat, pussy cat, tomcat, kittycat
+horse: pony, stallion, mare, foal, mustang
+cow: bull, calf, cattle, ox, dairy cow
+giraffe: girafe, giraff
+sheep: lamb, ram, ewe
+lion: king of the jungle, lion king, simba, lioness
+table: desk, dining table, dinner table, kitchen table, coffee table
+crocodile: croc, alligator, gator, crocodille, caiman
+pig: piggy, piglet, hog, swine, peppa pig, pork
+duck: duckling, ducky, rubber duck, mallard
+penguin: pinguin, pingu, emperor penguin
+chicken: hen, rooster, cock, cockerel, chick
+owl: night owl, barn owl, hedwig
+parrot: parakeet, macaw, budgie, cockatoo
+swan: white swan
+teapot: tea pot, kettle, tea kettle, teakettle, pot of tea
+flamingo: pink bird
+dove: pigeon, bird of peace, peace bird, peace dove
+car: automobile, taxi, cab, sports car, race car, racing car, motorcar
+bus: school bus, coach, double decker, double decker bus, tour bus
+train: locomotive, steam train, railway, steam engine, choo choo, choo choo train, railroad
+tractor: farm tractor
+skateboard: skate board, longboard, long board
+shoe: sneaker, trainer, boot, running shoe, sports shoe, nike, footwear
+sofa: couch, settee, loveseat, love seat, armchair, divan
+tortoise: turtle, sea turtle, land turtle
+fish: goldfish, gold fish, nemo, tuna, salmon
+whale: blue whale, orca, killer whale, sperm whale, moby dick, humpback, humpback whale
+submarine: sub, uboat, u boat, yellow submarine
+shark: great white, great white shark, jaws, hammerhead
+leaf: leaves, autumn leaf, tree leaf, maple leaf
+eye: eyeball, eye ball
+boat: ship, sailboat, sail boat, sailing boat, sailing ship, yacht, vessel, sailing
+plane: airplane, aeroplane, aircraft, jet, jet plane, air plane, airliner
+banana: bananna
+feather: quill, bird feather
+umbrella: brolly, parasol, rain umbrella
+mushroom: toadstool, fungus, shroom, champignon, fungi
+lamp: desk lamp, table lamp, light, bedside lamp, reading lamp, floor lamp
+jellyfish: medusa, jelly fish, jelly, portuguese man of war
+tree: oak, oak tree, apple tree, big tree
+balloon: birthday balloon, party balloon, helium balloon
+broccoli: brocoli, broccolli, brocolli, brokkoli
+parachute: skydiver, sky diver, skydiving, parachutist, paraglider, chute
+bear: brown bear, grizzly, grizzly bear, teddy, teddy bear, teddybear, polar bear
+monkey: ape, chimp, chimpanzee, gorilla
+panda: panda bear, giant panda
+mouse: rat, mice, mickey mouse
+rabbit: bunny, bunny rabbit, hare, easter bunny
+clown: jester, circus clown, joker, pierrot
+astronaut: spaceman, space man, cosmonaut, spacewoman, space traveller, space traveler, man on the moon
+snowman: snow man, frosty, olaf, frosty the snowman, snow person, snowwoman
+robot: android, bot, droid, cyborg
+potato: spud, tater, potatoe
+octopus: octopuses, octopi, squid, kraken, octapus
+crab: crabby
+ant: ants
+beetle: bug, scarab
+hedgehog: porcupine, sonic, hedge hog, spiky animal
+ladybird: ladybug, lady bug, lady bird, ladybeetle, lady beetle
+bee: bumblebee, bumble bee, honey bee, honeybee, wasp, hornet
+butterfly: moth, butter fly
+scorpion: scorpio
+lobster: crayfish, langoustine, crawfish, prawn
+house: home, cottage, hut, cabin
+castle: palace, fortress, fort, fairytale castle
+lighthouse: light house, light tower, beacon
+church: chapel, cathedral, kirk
+birdhouse: bird house, nesting box, nest box, bird box, nestbox, bird feeder
+letterbox: mailbox, mail box, post box, postbox, letter box
+fridge: refrigerator, freezer, fridge freezer, frige
+telephone: phone, old phone, handset, landline, telefone
+book: open book, novel, notebook
+present: gift, gift box, christmas present, birthday present, parcel, box with a bow, wrapped gift
+pencil: pen, crayon, colored pencil, coloured pencil
+candle: candlelight, candle light, birthday candle, wax candle
+carrot: carot, carrott
+toothbrush: tooth brush, electric toothbrush
+guitar: electric guitar, acoustic guitar, bass guitar, ukulele, bass
+violin: fiddle, viola, cello
+spoon: teaspoon, tablespoon, soup spoon, wooden spoon
+key: house key, door key, old key
+broom: broomstick, broom stick, witch broom, witches broom, witchs broom, brush, sweeping brush, sweeper, besom
+flute: recorder, whistle, pan flute
+bathtub: bath, tub, bath tub, bathing tub, jacuzzi
+soup: bowl of soup, soup bowl, hot soup, bowl, stew, ramen, broth
+basket: picnic basket, shopping basket, hamper, wicker basket
+bucket: pail, beach bucket
+hat: cap, top hat, sunhat, sun hat, cowboy hat, bowler hat, fedora
+crown: tiara, kings crown, queens crown, royal crown
+cake: birthday cake, wedding cake, gateau, chocolate cake, cheesecake
+muffin: cupcake, cup cake, fairy cake, blueberry muffin
+nest: birds nest, bird nest, eggs in a nest
+glasses: spectacles, specs, sunglasses, eyeglasses, eye glasses, shades, sun glasses, reading glasses
+bicycle: bike, cycle, push bike, pushbike, road bike, mountain bike, bicicle
+cherries: cherry
+headphones: headset, head phones, earphones, ear phones, earmuffs
+motorbike: motorcycle, motor bike, motor cycle, moped, scooter, vespa, harley, dirt bike, harley davidson
+scissors: pair of scissors, shears, sissors
+binoculars: field glasses, spyglass, opera glasses
+dumbbell: dumbell, weights, weight, barbell, dumb bell, gym weight, dumbbells
+kite: flying kite, dragon kite
+$w$, '\n') l cross join lateral unnest(string_to_array(split_part(l, ': ', 2), ', ')) a where l <> '' and public.draw_norm(a) <> public.draw_norm(split_part(l, ': ', 1)) on conflict do nothing;
+insert into public.draw_alike (say, word) select distinct public.draw_norm(split_part(l, ': ', 1)), '' from regexp_split_to_table($w$cinnamon-roll: cinnamon bun, cinnamon swirl, cinnamon bread, cinnabon, bun, swirl bun, sweet roll, danish
+ferris-wheel: big wheel, observation wheel, giant wheel, fair wheel, london eye
+party-hat: birthday hat, birthday cap, party cone, cone hat, paper hat
+christmas-tree: xmas tree, x-mas tree, holiday tree, decorated tree, fir tree, pine tree
+ice-cream: ice cream cone, icecream cone, gelato, soft serve, ice cream cornet, cornet, ice lolly cone
+watering-can: water can, watering pot, garden can, sprinkler can
+roller-skate: roller skates, rollerskates, skate, roller blade, rollerblade, inline skate, quad skate, roller shoe
+fire-engine: fire truck, firetruck, fire brigade, fire car, fire lorry, fire department truck
+palm-tree: palm, coconut tree, coconut palm, beach tree
+hot-air-balloon: air balloon, balloon ride, hot balloon, balloon with a basket, balloon basket, montgolfier
+cup-of-tea: tea, tea cup, teacup, cup, mug, cup of coffee, coffee, coffee cup, mug of tea, mug of coffee, coffee mug, tea mug, hot drink, hot chocolate, cuppa, brew
+bow-tie: bow, bowtie, dickie bow, fly tie
+snail: garden snail, slug, slug with a house
+lollipop: lolly, lolli, sucker, candy, sweet, candy on a stick, sweet on a stick, chupa chups
+rose: red rose
+storm: thunderstorm, thunder, lightning, rain cloud, thunder cloud, stormy cloud, bad weather, rain, lightning storm
+ear: human ear
+snake: serpent, cobra, python, viper, worm snake
+roundabout: merry go round, carousel, carrousel, carousell
+fingerprint: thumbprint, finger print, thumb print, finger mark
+seashell: shell, sea shell, scallop, clam, conch, clam shell
+sun: sunshine
+flower: daisy, blossom, bloom, sunflower, tulip
+clock: wall clock, watch, alarm clock, alarm
+pizza: pizza slice, slice of pizza
+wheel: tyre, tire, cartwheel, cart wheel, car wheel, bike wheel
+spider: tarantula, daddy longlegs
+compass: magnetic compass
+lemon: lime
+football: soccer ball, soccer, ball
+mountain: mountains, hill, peak, mount everest, everest, mount fuji, alps, matterhorn
+tent: camping tent, camping, teepee, tipi, wigwam
+volcano: erupting volcano, eruption, etna, vesuvius
+roof: rooftop, house roof, roof top
+pyramid: pyramids, egypt, egyptian pyramid
+rocket: spaceship, space ship, space rocket, space shuttle, shuttle, spacecraft, rocketship, rocket ship, missile
+strawberry: berry
+dog: puppy, doggy, doggie, pup, hound, pooch, dachshund, poodle, labrador, doggo
+cat: kitten, kitty, pussycat, pussy cat, tomcat, kittycat
+horse: pony, stallion, mare, foal, mustang
+cow: bull, calf, cattle, ox, dairy cow
+giraffe: girafe, giraff
+sheep: lamb, ram, ewe
+lion: king of the jungle, lion king, simba, lioness
+table: desk, dining table, dinner table, kitchen table, coffee table
+crocodile: croc, alligator, gator, crocodille, caiman
+pig: piggy, piglet, hog, swine, peppa pig, pork
+duck: duckling, ducky, rubber duck, mallard
+penguin: pinguin, pingu, emperor penguin
+chicken: hen, rooster, cock, cockerel, chick
+owl: night owl, barn owl, hedwig
+parrot: parakeet, macaw, budgie, cockatoo
+swan: white swan
+teapot: tea pot, kettle, tea kettle, teakettle, pot of tea
+flamingo: pink bird
+dove: pigeon, bird of peace, peace bird, peace dove
+car: automobile, taxi, cab, sports car, race car, racing car, motorcar
+bus: school bus, coach, double decker, double decker bus, tour bus
+train: locomotive, steam train, railway, steam engine, choo choo, choo choo train, railroad
+tractor: farm tractor
+skateboard: skate board, longboard, long board
+shoe: sneaker, trainer, boot, running shoe, sports shoe, nike, footwear
+sofa: couch, settee, loveseat, love seat, armchair, divan
+tortoise: turtle, sea turtle, land turtle
+fish: goldfish, gold fish, nemo, tuna, salmon
+whale: blue whale, orca, killer whale, sperm whale, moby dick, humpback, humpback whale
+submarine: sub, uboat, u boat, yellow submarine
+shark: great white, great white shark, jaws, hammerhead
+leaf: leaves, autumn leaf, tree leaf, maple leaf
+eye: eyeball, eye ball
+boat: ship, sailboat, sail boat, sailing boat, sailing ship, yacht, vessel, sailing
+plane: airplane, aeroplane, aircraft, jet, jet plane, air plane, airliner
+banana: bananna
+feather: quill, bird feather
+umbrella: brolly, parasol, rain umbrella
+mushroom: toadstool, fungus, shroom, champignon, fungi
+lamp: desk lamp, table lamp, light, bedside lamp, reading lamp, floor lamp
+jellyfish: medusa, jelly fish, jelly, portuguese man of war
+tree: oak, oak tree, apple tree, big tree
+balloon: birthday balloon, party balloon, helium balloon
+broccoli: brocoli, broccolli, brocolli, brokkoli
+parachute: skydiver, sky diver, skydiving, parachutist, paraglider, chute
+bear: brown bear, grizzly, grizzly bear, teddy, teddy bear, teddybear, polar bear
+monkey: ape, chimp, chimpanzee, gorilla
+panda: panda bear, giant panda
+mouse: rat, mice, mickey mouse
+rabbit: bunny, bunny rabbit, hare, easter bunny
+clown: jester, circus clown, joker, pierrot
+astronaut: spaceman, space man, cosmonaut, spacewoman, space traveller, space traveler, man on the moon
+snowman: snow man, frosty, olaf, frosty the snowman, snow person, snowwoman
+robot: android, bot, droid, cyborg
+potato: spud, tater, potatoe
+octopus: octopuses, octopi, squid, kraken, octapus
+crab: crabby
+ant: ants
+beetle: bug, scarab
+hedgehog: porcupine, sonic, hedge hog, spiky animal
+ladybird: ladybug, lady bug, lady bird, ladybeetle, lady beetle
+bee: bumblebee, bumble bee, honey bee, honeybee, wasp, hornet
+butterfly: moth, butter fly
+scorpion: scorpio
+lobster: crayfish, langoustine, crawfish, prawn
+house: home, cottage, hut, cabin
+castle: palace, fortress, fort, fairytale castle
+lighthouse: light house, light tower, beacon
+church: chapel, cathedral, kirk
+birdhouse: bird house, nesting box, nest box, bird box, nestbox, bird feeder
+letterbox: mailbox, mail box, post box, postbox, letter box
+fridge: refrigerator, freezer, fridge freezer, frige
+telephone: phone, old phone, handset, landline, telefone
+book: open book, novel, notebook
+present: gift, gift box, christmas present, birthday present, parcel, box with a bow, wrapped gift
+pencil: pen, crayon, colored pencil, coloured pencil
+candle: candlelight, candle light, birthday candle, wax candle
+carrot: carot, carrott
+toothbrush: tooth brush, electric toothbrush
+guitar: electric guitar, acoustic guitar, bass guitar, ukulele, bass
+violin: fiddle, viola, cello
+spoon: teaspoon, tablespoon, soup spoon, wooden spoon
+key: house key, door key, old key
+broom: broomstick, broom stick, witch broom, witches broom, witchs broom, brush, sweeping brush, sweeper, besom
+flute: recorder, whistle, pan flute
+bathtub: bath, tub, bath tub, bathing tub, jacuzzi
+soup: bowl of soup, soup bowl, hot soup, bowl, stew, ramen, broth
+basket: picnic basket, shopping basket, hamper, wicker basket
+bucket: pail, beach bucket
+hat: cap, top hat, sunhat, sun hat, cowboy hat, bowler hat, fedora
+crown: tiara, kings crown, queens crown, royal crown
+cake: birthday cake, wedding cake, gateau, chocolate cake, cheesecake
+muffin: cupcake, cup cake, fairy cake, blueberry muffin
+nest: birds nest, bird nest, eggs in a nest
+glasses: spectacles, specs, sunglasses, eyeglasses, eye glasses, shades, sun glasses, reading glasses
+bicycle: bike, cycle, push bike, pushbike, road bike, mountain bike, bicicle
+cherries: cherry
+headphones: headset, head phones, earphones, ear phones, earmuffs
+motorbike: motorcycle, motor bike, motor cycle, moped, scooter, vespa, harley, dirt bike, harley davidson
+scissors: pair of scissors, shears, sissors
+binoculars: field glasses, spyglass, opera glasses
+dumbbell: dumbell, weights, weight, barbell, dumb bell, gym weight, dumbbells
+kite: flying kite, dragon kite
+$w$, '\n') l where l <> '' on conflict do nothing;
+insert into public.draw_alike (say, word) select w, '' from unnest(string_to_array('airline bacon barry benny blood blush boom booth bosom both bowie brash brom brood brook broome bruh brushe budge bundy bush cabot caddy cain candie capping carat caro carol cart caste cayman cell champ chanel check cheery chic chico chime chip chuck chump cindy clamping click cloak coffer compa cora cornea corner corset cough cramping crock crouch crow crowd crowe cute daily dairy diva druid duchy ducking everett father flaming flowed fluke freeze frie fringe frost gloss grass hadley hailey haley hammer hanley harlem harper hartley harvey hawley hayley horde horne horned horner hose housed hurley jeter joke joked jolly lease leon lighting linking loave lowly macau money moose morse mose mousse moved muse navel nobel noel palate pane pawn peggy phoned phony piazza ping place plan planet plank plano plant plate pooh poole poppy porch pouch preset prevent prone quell quilt rabbi racket raman ramon raven recorded robo rocked rocker root roster sail sake salman salmond salomon salon saloon samba sear seine sell setter settle shack shaded shady shake shale shall shame shane shank shape shard share sharp shave shea sheen sheer sheet shelf shelly shep sher shine shooter sine skater slade slate sleep sleeper slider smear smell smiling snape snare sonia soon spade spark speaker spear spell spicer spine spoof squad stake stark state steep steeper store stormy story sucked swear sweat sweep sweeter swell swept swing swipe tabled tablet taker tale taper tara taser tate telephoned trail trailer trained trainee trait traitor tran tryin tuttle twain villa voila waterman weigh while whistler whole wight witch wright', ' ')) w on conflict do nothing;
+-- how many letters are different: one too many, one missing, one wrong, or two swapped
+create or replace function public.draw_slip(a text, b text) returns int language plpgsql immutable set search_path = '' as $$
+declare n int := length(a); m int := length(b); p int[]; q int[]; r int[]; c int; i int; j int;
+begin
+  if abs(n - m) > 2 then return 9; end if;
+  q := array(select generate_series(0, m));
+  for i in 1..n loop
+    r := array[i];
+    for j in 1..m loop
+      c := case when substr(a, i, 1) = substr(b, j, 1) then 0 else 1 end;
+      r[j + 1] := least(q[j + 1] + 1, r[j] + 1, q[j] + c);
+      if i > 1 and j > 1 and substr(a, i, 1) = substr(b, j - 1, 1) and substr(a, i - 1, 1) = substr(b, j, 1) then r[j + 1] := least(r[j + 1], p[j - 1] + 1); end if;
+    end loop;
+    p := q; q := r;
+  end loop;
+  return q[m + 1];
+end $$;
+-- is this the word? The same word, another name for it, or a typing slip. a and b are already plain
+create or replace function public.draw_near(a text, b text) returns boolean language plpgsql stable security definer set search_path = '' as $$
+begin
+  if a = '' or b = '' then return false; end if;
+  if a = b or exists (select 1 from public.draw_alike k where (k.say = a and k.word = b) or (k.say = b and k.word = a))
+    or exists (select 1 from public.draw_alike k join public.draw_alike l on l.word = k.word where k.say = a and l.say = b and k.word <> '') then return true; end if;
+  if exists (select 1 from public.draw_alike k where k.say = a) then return false; end if;
+  if length(a) > length(b) and regexp_replace(a, '(.)\1+', '\1', 'g') = regexp_replace(b, '(.)\1+', '\1', 'g') then return true; end if;  -- "owll"
+  return exists (select 1 from (select b x union all select k.say from public.draw_alike k where k.word = b) z
+    where length(z.x) >= 5 and left(z.x, 1) = left(a, 1) and public.draw_slip(a, z.x) <= case when length(z.x) >= 9 then 2 else 1 end);
+end $$;
+-- a typed guess against the word: also "a very big whale" and "a whale with a hat" for a whale. Only for one word: a longer one of somebody's own has to be all there
+create or replace function public.draw_hit(guess text, word text) returns boolean language plpgsql stable security definer set search_path = '' as $$
+declare a text := public.draw_norm(guess); b text := public.draw_norm(word); t text[]; n int; k int; x text;
+begin
+  if public.draw_near(a, b) then return true; end if;
+  if exists (select 1 from public.draw_alike z where z.say = a) or (btrim(word) ~ '\s' and not exists (select 1 from public.draw_alike z where z.say = b)) then return false; end if;
+  x := regexp_replace(btrim(regexp_replace(regexp_replace(lower(guess), '-', ' ', 'g'), '[[:punct:]]+', ' ', 'g')), '\s+(with|in|on|at|under|and|or|that|who|without|for|wearing|holding|doing|riding|before|after|by|to|is|as|from|not)\s.*$', '');
+  t := regexp_split_to_array(btrim(x), '\s+'); n := coalesce(array_length(t, 1), 0);
+  for k in 1..least(4, n) loop if public.draw_near(public.draw_norm(array_to_string(t[n - k + 1:n], ' ')), b) then return true; end if; end loop;
+  return false;
+end $$;
+-- the letters of a word as a help. most = how many may be shown: a third, at least one, and two always stay hidden
+create or replace function public.draw_most(w text) returns int language sql immutable set search_path = '' as $$
+  select greatest(0, least(greatest(1, n / 3), n - 2)) from (select length(regexp_replace(w, '[[:space:][:punct:]]', '', 'g')) n) z $$;
+create or replace function public.draw_letters(w text, help int, seed text) returns jsonb language sql immutable set search_path = '' as $$
+  with c as (select ch, i, ch !~ '[[:space:][:punct:]]' as letter from regexp_split_to_table(replace(w, '-', ' '), '') with ordinality z(ch, i)),
+    r as (select i, row_number() over (order by md5(seed || i)) k from c where letter)
+  select jsonb_build_object('t', string_agg(case when not c.letter or r.k <= help - 1 then c.ch else '_' end, '' order by c.i), 'more', help <= public.draw_most(w)) from c left join r using (i) $$;
 -- every typed guess that was wrong, of everybody who did not leave
 create or replace function public.draw_texts(g uuid) returns table (seat smallint, i smallint, body text) language sql stable security definer set search_path = '' as $$
   select q.seat, (z.i - 1)::smallint, z.v ->> 0 from public.draw_guess q join public.draw_seat s on s.game_id = q.game_id and s.seat = q.seat and s.left_at is null and s.user_id is not null
@@ -109,7 +444,7 @@ create or replace function public.draw_json(g uuid, u uuid, everything boolean) 
     from public.draw_game p join public.draw_seat me on me.game_id = p.id and me.user_id = u and me.left_at is null and me.away_at is null
       cross join lateral (select case when p.kind = 'paper' then public.draw_late(p.id, me.seat) end lp) l
       left join lateral (select coalesce(q.right_at, q.gave_at) over_at from public.draw_guess q where q.game_id = p.id and q.seat = me.seat) q on true where p.id = g)
-  select jsonb_build_object('id', z.id, 'kind', z.kind, 'pic', z.pic, 'n', z.n, 'sd', z.sd, 'opts', to_jsonb(z.opts), 'own', z.own, 'joke', case when z.knows then public.draw_joke(z.joke, u) end, 'word', case when z.knows then z.word end, 'mine', z.mine, 'begun', z.began_by is not distinct from u, 'began', z.began_at, 'at', z.at, 'done', z.open_at, 'fin', z.fin, 'late', z.lp is not null,
+  select jsonb_build_object('id', z.id, 'kind', z.kind, 'pic', z.pic, 'n', z.n, 'sd', z.sd, 'opts', to_jsonb(z.opts), 'own', z.own, 'clue', z.clue, 'hint', case when not z.knows then (select public.draw_letters(z.word, q.help, z.id::text) from public.draw_guess q where q.game_id = z.id and q.seat = z.me and q.help > 0) end, 'joke', case when z.knows then public.draw_joke(z.joke, u) end, 'word', case when z.knows then z.word end, 'mine', z.mine, 'begun', z.began_by is not distinct from u, 'began', z.began_at, 'at', z.at, 'done', z.open_at, 'fin', z.fin, 'late', z.lp is not null,
     'seen', z.seen_at, 'joined', z.joined_at is not null, 'hung', z.hung, 'title', case when z.lp is null then z.title end, 'tby', case when z.lp is null then z.title_seat end, 'free', z.free, 'code', case when z.mine then z.code end,
     'seats', (select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('s', s.seat, 'me', case when s.user_id = u then true end, 'ember', case when s.ember then true end,
                  'maker', case when s.user_id = z.maker_id then true end,
@@ -128,7 +463,7 @@ create or replace function public.draw_json(g uuid, u uuid, everything boolean) 
                  'strip', case when y.near then x.strip end, 'cols', case when y.near then to_jsonb(x.cols) end) end order by x.part)
                from public.draw_part x cross join lateral (select z.kind = 'paper' and z.open_at is null and x.done and exists (select 1 from public.draw_part o where o.game_id = z.id and abs(o.part - x.part) = 1 and (o.part = z.lp or not o.done and (o.seat = z.me or o.seat is null and not z.drew))) near) y where x.game_id = z.id),
     'lines', coalesce((select jsonb_agg(jsonb_build_object('s', l.seat, 'body', l.body, 'at', l.at) order by l.at) from public.draw_line l join public.draw_seat s on s.game_id = l.game_id and s.seat = l.seat and s.left_at is null and s.user_id is not null where l.game_id = z.id), '[]'::jsonb),
-    'guess', coalesce((select jsonb_agg(jsonb_build_object('s', q.seat, 'step', q.step, 'right', q.right_at is not null, 'gave', q.gave_at is not null, 'at', coalesce(q.right_at, q.gave_at), 'words', q.words, 'said', q.said, 'had', q.had) order by q.right_at nulls last)
+    'guess', coalesce((select jsonb_agg(jsonb_build_object('s', q.seat, 'step', q.step, 'right', q.right_at is not null, 'gave', q.gave_at is not null, 'at', coalesce(q.right_at, q.gave_at), 'words', q.words, 'said', q.said, 'help', q.help) order by q.right_at nulls last)
                from public.draw_guess q join public.draw_seat s on s.game_id = q.game_id and s.seat = q.seat and s.left_at is null where q.game_id = z.id and (z.knows or q.seat = z.me)), '[]'::jsonb))
     || case when z.kind = 'guess' and z.knows then jsonb_build_object('fun', public.draw_fun(z.id, z.me)) else '{}'::jsonb end
   from z $$;
@@ -155,7 +490,7 @@ begin
     where q.k <= 60), '[]'::jsonb));
 end $$;
 drop function if exists public.draw_start(uuid, text, text, int, int, text, text[], jsonb, boolean, int, jsonb, jsonb, int[]);
-create or replace function public.draw_start(g uuid, kind text, pic text, n int, sd int, word text, opts text[], seats jsonb, grp boolean, part int, ink jsonb, strip jsonb, cols int[], own boolean default false, joke uuid default null) returns jsonb
+create or replace function public.draw_start(g uuid, kind text, pic text, n int, sd int, word text, opts text[], seats jsonb, grp boolean, part int, ink jsonb, strip jsonb, cols int[], own boolean default false, joke uuid default null, clue int default null) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare u uuid := auth.uid(); x jsonb; i int := 0; k int := jsonb_array_length(seats); m int; gs boolean := draw_start.kind = 'guess'; ow boolean := draw_start.kind = 'guess' and (coalesce(draw_start.own, false) or draw_start.joke is not null); w text := draw_start.word;
 begin
@@ -177,7 +512,7 @@ begin
   perform 1 from public.circle_me c where c.user_id = u for update;
   if (coalesce(grp, false) or exists (select 1 from jsonb_array_elements(seats) e where e ? 'id' or e ? 'name')) and public.draw_places(u, draw_start.kind) >= (case when gs then 12 else 6 end) then raise exception 'six games'; end if;
   if (select count(*) from public.draw_game p where p.began_by = u and p.began_at > now() - interval '24 hours') >= 20 then raise exception 'too many today'; end if;
-  insert into public.draw_game (id, kind, maker_id, began_by, pic, n, sd, word, opts, own, joke) values (g, draw_start.kind, u, u, case when gs then null else draw_start.pic end, draw_start.n, draw_start.sd, case when gs then w end, case when gs and not ow then draw_start.opts else '{}' end, ow, case when ow then draw_start.joke end);
+  insert into public.draw_game (id, kind, maker_id, began_by, pic, n, sd, word, opts, own, joke, clue) values (g, draw_start.kind, u, u, case when gs then null else draw_start.pic end, draw_start.n, draw_start.sd, case when gs then w end, case when gs and not ow then draw_start.opts else '{}' end, ow, case when ow then draw_start.joke end, case when ow and draw_start.joke is null and draw_start.clue between 1 and 5 then draw_start.clue end);
   for x in select * from jsonb_array_elements(seats) loop
     if x ? 'me' then m := i; insert into public.draw_seat (game_id, seat, user_id, joined_at, seen_at) values (g, i, u, now(), now()); else perform public.draw_chair(g, u, i, x); end if;
     i := i + 1;
@@ -189,29 +524,40 @@ begin
   return public.draw_out(g);
 end $$;
 
--- what could it be? Anything goes, and nothing is wrong. With nine words you type once, before they come. A word of somebody's own has no nine words: three tries, each wrong one shows three steps more, and after the last one the word shows
+-- what could it be? You write, three times for as much of the drawing as you see. A wrong guess shows nothing new: only you say when you want one more line (draw_more). The nine words are a help at the very end (draw_try)
 create or replace function public.draw_first(g uuid, text text, step int) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare s smallint; w text; ow boolean; t text := public.draw_free(draw_first.text, 60); n int; hit boolean;
+declare s smallint; w text; t text := public.draw_free(draw_first.text, 60); q public.draw_guess; hit boolean;
 begin
   if t is null then raise exception 'no words'; end if;
-  s := public.draw_go(g, draw_first.step);
-  select p.word, p.own into w, ow from public.draw_game p where p.id = g;
-  select jsonb_array_length(q.said) into n from public.draw_guess q where q.game_id = g and q.seat = s and q.right_at is null and q.gave_at is null;
-  if n is null or n >= (case when ow then 3 else 1 end) then return public.draw_out(g); end if;
-  hit := public.draw_same(t, w);
-  update public.draw_guess q set said = q.said || jsonb_build_array(case when hit then jsonb_build_array(t, q.step, 1) else jsonb_build_array(t, q.step) end), right_at = case when hit then now() end,
-    step = case when hit or not ow then q.step when n = 2 then 10 else least(10, q.step + 3) end, gave_at = case when ow and not hit and n = 2 then now() end where q.game_id = g and q.seat = s;
+  s := public.draw_go(g, greatest(3, draw_first.step));
+  select p.word into w from public.draw_game p where p.id = g;
+  select * into q from public.draw_guess y where y.game_id = g and y.seat = s for update;
+  if q.right_at is not null or q.gave_at is not null or (select count(*) from jsonb_array_elements(q.said) z where (z ->> 1)::int = q.step) >= 3 then return public.draw_out(g); end if;
+  hit := public.draw_hit(t, w);
+  update public.draw_guess y set said = y.said || jsonb_build_array(case when hit then jsonb_build_array(t, y.step, 1) else jsonb_build_array(t, y.step) end), right_at = case when hit then now() end where y.game_id = g and y.seat = s;
   update public.draw_game p set at = now() where p.id = g;
   perform public.draw_care(g);
   return public.draw_out(g);
 end $$;
--- a word of somebody's own is over, and it was none of my three: "Did you have it?" Only I can say that. Yes = I knew it with my last try
-create or replace function public.draw_had(g uuid, had boolean) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare s smallint := public.draw_mine(g);
+-- a little help: how many letters, then one letter more each time. Who asks for help does not get the ribbon
+create or replace function public.draw_help(g uuid, step int) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare s smallint := public.draw_go(g, greatest(3, draw_help.step));
 begin
-  if s is null then raise exception 'no seat'; end if;
-  update public.draw_guess q set had = draw_had.had, right_at = case when draw_had.had then q.gave_at end, gave_at = case when draw_had.had then null else q.gave_at end, step = case when draw_had.had then (q.said -> -1 ->> 1)::smallint else q.step end
-    from public.draw_game p where p.id = g and p.own and q.game_id = g and q.seat = s and q.gave_at is not null and q.had is null and jsonb_array_length(q.said) > 0;
+  update public.draw_guess q set help = least(q.help + 1, 1 + public.draw_most(p.word)) from public.draw_game p where p.id = g and q.game_id = g and q.seat = s and q.right_at is null and q.gave_at is null;
+  return public.draw_out(g);
+end $$;
+-- "That counts": the one who drew says that a guess was right after all. s, i = whose and which one. It stands from where it was said
+create or replace function public.draw_count(g uuid, s int, i int) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare u uuid := auth.uid(); q public.draw_guess;
+begin
+  if not exists (select 1 from public.draw_game p where p.id = g and p.kind = 'guess' and p.maker_id = u) or public.draw_mine(g) is null then raise exception 'not yours'; end if;
+  select * into q from public.draw_guess y where y.game_id = g and y.seat = draw_count.s for update;
+  if q.game_id is null or i < 0 or q.said -> i is null then raise exception 'no such guess'; end if;
+  -- already right by writing: nothing to give
+  if exists (select 1 from jsonb_array_elements(q.said) z where jsonb_array_length(z) > 2) then return public.draw_out(g); end if;
+  update public.draw_guess y set said = jsonb_set(y.said, array[i::text], (y.said -> i) || '2'::jsonb), step = (y.said -> i ->> 1)::smallint, right_at = now(), gave_at = null where y.game_id = g and y.seat = draw_count.s;
+  update public.draw_game p set at = now() where p.id = g;
+  perform public.draw_care(g);
   return public.draw_out(g);
 end $$;
 -- who made you laugh? s, i = whose guess and which one. Both null = nobody this time. One answer, and it stays
@@ -252,7 +598,7 @@ begin
         union all select s.user_id, t.body from public.draw_texts(g) t join public.draw_seat s on s.game_id = g and s.seat = t.seat) y)) from public.draw_game p where p.id = g;
 end $$;
 create or replace function public.draw_peek(code text) returns jsonb language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('id', p.id, 'kind', p.kind, 'pic', p.pic, 'n', p.n, 'sd', p.sd, 'opts', to_jsonb(p.opts), 'own', p.own, 'began', p.began_at, 'at', p.at, 'from', m.name, 'late', l.lp is not null,
+  select jsonb_build_object('id', p.id, 'kind', p.kind, 'pic', p.pic, 'n', p.n, 'sd', p.sd, 'opts', to_jsonb(p.opts), 'own', p.own, 'clue', p.clue, 'began', p.began_at, 'at', p.at, 'from', m.name, 'late', l.lp is not null,
      'seats', (select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('s', x.seat, 'maker', case when x.user_id = p.maker_id then true end, 'me', case when x.seat = c.s then true end, 'here', case when x.seat = c.s then true end, 'ember', case when x.ember then true end)) order by x.seat) from public.draw_seat x where x.game_id = p.id and x.left_at is null and (p.kind = 'paper' or x.user_id = p.maker_id or x.seat = c.s))
               || case when c.grp then jsonb_build_array(jsonb_build_object('s', c.s, 'me', true, 'here', true)) else '[]'::jsonb end,
      'parts', (select jsonb_agg(case when x.part = l.lp then jsonb_build_object('s', c.s, 'by', null, 'at', null, 'done', false, 'gone', false, 'ink', null, 'strip', null, 'cols', null)
@@ -261,7 +607,7 @@ create or replace function public.draw_peek(code text) returns jsonb language sq
     from public.draw_code(draw_peek.code) c join public.draw_game p on p.id = c.g join public.circle_me m on m.user_id = p.maker_id cross join lateral (select case when p.kind = 'paper' then public.draw_late(p.id, c.s) end lp) l where p.kind = 'guess' or p.done_at is null or l.lp is not null $$;
 -- a guess before they sign in: right or wrong, nothing else. Free text too
 create or replace function public.draw_ask(code text, word text, step int default 1) returns jsonb language sql stable security definer set search_path = '' as $$
-  select jsonb_build_object('right', public.draw_same(p.word, draw_ask.word)) from public.draw_code(draw_ask.code) c join public.draw_game p on p.id = c.g and p.kind = 'guess' $$;
+  select jsonb_build_object('right', public.draw_hit(draw_ask.word, p.word)) from public.draw_code(draw_ask.code) c join public.draw_game p on p.id = c.g and p.kind = 'guess' $$;
 -- Manu takes a reported drawing away: the typed guesses and a word of somebody's own go with it
 create or replace function public.desk_report_take(g uuid, upto timestamptz) returns boolean
 language plpgsql security definer set search_path = '' as $$
@@ -285,15 +631,15 @@ begin
 end $$;
 
 do $$ declare f record; begin
-  for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proname like 'laugh\_%' or p.proname in ('draw_free','draw_norm','draw_same','draw_texts','draw_ripe','draw_may','draw_fun','draw_joke','draw_pile','draw_json','draw_all','draw_start','draw_first','draw_had','draw_laugh','draw_drop','draw_report','draw_peek','draw_ask')) loop
+  for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proname like 'laugh\_%' or p.proname in ('draw_free','draw_norm','draw_same','draw_slip','draw_most','draw_letters','draw_near','draw_hit','draw_texts','draw_ripe','draw_may','draw_fun','draw_joke','draw_pile','draw_json','draw_all','draw_start','draw_first','draw_help','draw_count','draw_laugh','draw_drop','draw_report','draw_peek','draw_ask')) loop
     execute format('revoke all on function %s from public, anon, authenticated', f.n);
-    if f.proname in ('laugh_mine','draw_all','draw_start','draw_first','draw_had','draw_laugh','draw_drop','draw_report') then execute format('grant execute on function %s to authenticated', f.n); end if;
+    if f.proname in ('laugh_mine','draw_all','draw_start','draw_first','draw_help','draw_count','draw_laugh','draw_drop','draw_report') then execute format('grant execute on function %s to authenticated', f.n); end if;
     if f.proname in ('draw_peek','draw_ask') then execute format('grant execute on function %s to anon, authenticated', f.n); end if;
   end loop; end $$;
 commit;
 notify pgrst, 'reload schema';
 
 -- check: every line must say true
-select 'the new tables are shut' as what, bool_and(not has_table_privilege('authenticated', t, 'select') and not has_table_privilege('anon', t, 'select')) as ok from unnest(array['public.laugh','public.draw_vote']) t
+select 'the new tables are shut' as what, bool_and(not has_table_privilege('authenticated', t, 'select') and not has_table_privilege('anon', t, 'select')) as ok from unnest(array['public.laugh','public.draw_vote','public.draw_alike']) t
 union all select 'one draw_start', (select count(*) = 1 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = 'draw_start')
 union all select 'visitors can not laugh', not has_function_privilege('anon', 'public.draw_laugh(uuid,int,int)', 'execute') and not has_function_privilege('authenticated', 'public.laugh_add(uuid,uuid,text,uuid,text,text)', 'execute');

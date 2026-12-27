@@ -1,8 +1,8 @@
 -- way back from migrate-27.sql: the functions of before. Drawings with a word of somebody's own go (the old page can't show them), everything else stays. The laughs stay in their table, so nobody loses a flame if the change comes back
 begin;
 delete from public.draw_game where own;
-drop function if exists public.draw_start(uuid, text, text, int, int, text, text[], jsonb, boolean, int, jsonb, jsonb, int[], boolean, uuid);
-drop function if exists public.draw_first(uuid, text, int), public.draw_had(uuid, boolean), public.draw_laugh(uuid, int, int), public.draw_drop(uuid), public.laugh_mine();
+drop function if exists public.draw_start(uuid, text, text, int, int, text, text[], jsonb, boolean, int, jsonb, jsonb, int[], boolean, uuid, int);
+drop function if exists public.draw_first(uuid, text, int), public.draw_help(uuid, int), public.draw_count(uuid, int, int), public.draw_laugh(uuid, int, int), public.draw_drop(uuid), public.laugh_mine();
 create or replace function public.draw_json(g uuid, u uuid, everything boolean) returns jsonb language sql stable security definer set search_path = '' as $$
   with z as (select p.*, me.seat me, me.seen_at, me.hung, me.joined_at, p.maker_id = u mine, l.lp, case when l.lp is null then p.done_at end open_at,
       p.kind = 'paper' or p.maker_id = u or q.over_at is not null knows, case when p.kind = 'paper' or p.maker_id = u then case when l.lp is null then p.done_at end else q.over_at end fin,
@@ -118,11 +118,11 @@ begin
   delete from public.draw_flag f where f.game_id = g and f.at <= upto;
   return p.id is not null;
 end $$;
-drop function if exists public.draw_fun(uuid, smallint), public.draw_pile(uuid), public.draw_joke(uuid, uuid), public.draw_may(uuid, smallint), public.draw_ripe(uuid), public.draw_texts(uuid), public.draw_same(text, text), public.draw_norm(text), public.draw_free(text, int), public.laugh_sum(uuid), public.laugh_add(uuid, uuid, text, uuid, text, text);
-drop table if exists public.draw_vote;
-alter table public.draw_guess drop column if exists said, drop column if exists had;
+drop function if exists public.draw_fun(uuid, smallint), public.draw_pile(uuid), public.draw_joke(uuid, uuid), public.draw_may(uuid, smallint), public.draw_ripe(uuid), public.draw_texts(uuid), public.draw_hit(text, text), public.draw_letters(text, int, text), public.draw_most(text), public.draw_near(text, text), public.draw_slip(text, text), public.draw_same(text, text), public.draw_norm(text), public.draw_free(text, int), public.laugh_sum(uuid), public.laugh_add(uuid, uuid, text, uuid, text, text);
+drop table if exists public.draw_vote, public.draw_alike;
+alter table public.draw_guess drop column if exists said, drop column if exists help;
 alter table public.draw_game drop constraint if exists draw_game_word_check;
-alter table public.draw_game drop column if exists own, drop column if exists joke;
+alter table public.draw_game drop column if exists own, drop column if exists joke, drop column if exists clue;
 alter table public.draw_game add constraint draw_game_word_check check (word is null or word ~ '^[a-z0-9-]{2,30}$');
 do $$ declare f record; begin
   for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('draw_json','draw_all','draw_start','draw_report','draw_peek','draw_ask') loop
