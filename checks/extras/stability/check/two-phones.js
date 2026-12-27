@@ -1,0 +1,25 @@
+/* node two-phones.js <happy folder> [folder for pictures] : notes from friends on two phones of one person (27 Dec 2026), touched like with a finger.
+   A second phone asks the account what you opened. It never guesses, so an old note that nobody opened stays on Home, on both phones.
+   Must say "No note is lost between two phones". V=1 for louder */
+const path=require('path'),fs=require('fs');const F=path.resolve(process.argv[2]||''),OUT=process.argv[3];
+if(!fs.readFileSync(F+'/index.html','utf8').includes('VNS: told')){console.log('this version has no repaired notes yet, nothing to test');process.exit(0)}
+const SITE=fs.mkdtempSync('/tmp/vns-');fs.symlinkSync(F,SITE+'/happy');process.on('exit',()=>fs.rmSync(SITE,{recursive:true,force:true}));process.env.SITE=SITE;
+const QA=process.env.QA||'/home/user/qa',DB='flow_vns',PORT='5747';/* a database of its own */Object.assign(process.env,{DB,PR:PORT});require('child_process').execFileSync('bash',[QA+'/pg/db.sh',DB,PORT],{stdio:'ignore'});
+const K=require(QA+'/t/kit.js'),{L}=K,wait=t=>new Promise(r=>setTimeout(r,t));let port,b,good=0,bad=0;const errs=[];
+const is=async(n,f,want=true,ms=12000)=>{const W=JSON.stringify(want),t=Date.now();let g;do{try{g=JSON.stringify(await f())}catch(e){g=String(e.message).slice(0,160)}if(g===W){good++;if(process.env.V)console.log('ok  ',n);return}await wait(250)}while(Date.now()-t<ms);bad++;console.log('BAD ',n,'| got',g,'| want',W)};
+(async()=>{const t0=Date.now();port=(await L.serve(0)).port;b=await L.launch();const w=await K.world(3),me=w.A.id,q=(s,a)=>w.be.q(s,a),tok=await L.tok(w.be,w.A.email);
+ await q("delete from public.moments where lock_kind='low'").catch(()=>{});
+ const phone=async(name,silent)=>{const x={};x.c=await L.ctx(b,port,{be:w.be,dev:'phone',to:20000,ls:{'happy.lang':'"en"','happy.xmas.card':'1','happy.cnt.off':'1',...tok}});if(silent)await x.c.route(/user_state/,x.hold=r=>{(x.held=x.held||[]).push(r)});
+  await x.c.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='.mpc,dialog:has(.mpc),#dskAsk{display:none!important}';document.head.append(s)}));x.p=await x.c.page0('',300);x.p.on('pageerror',e=>errs.push(e.message));await x.p.waitForFunction(()=>window.happyFromUs&&window.happyHelp,null,{timeout:30000});
+  x.card=()=>x.p.evaluate(()=>((document.querySelector('#ksfTop [data-k=note]')||{}).innerText||'').replace(/\s+/g,' ').trim().replace(/ Open$/,''));x.has=async n=>{const t=await x.card();return n.every(k=>t.includes(k))};x.sh=async k=>{if(OUT){fs.mkdirSync(OUT,{recursive:true});await x.p.screenshot({path:`${OUT}/${name}-${k}.jpg`,type:'jpeg',quality:80})}};return x};
+ const who=(await q('select p.person_id id,m.id note from public.moments m join public.moment_to t on t.moment_id=m.id join public.circle_people p on p.person_id=m.author_id and p.owner_id=t.user_id where t.user_id=$1 order by m.created_at desc',[me])).rows,count=async()=>+(await q('select count(*) n from public.moment_to where user_id=$1 and opened_at is not null',[me])).rows[0].n;
+ const a=await phone('one');await is('phone 1: new notes stand on Home',async()=>/new notes/.test(await a.card()));const full=await a.card();
+ await q("update public.moments set created_at=created_at-interval '9 days'");
+ const c=await phone('two');await is('phone 2, nine days later: the same notes',c.card,full);await c.sh('nine-days');await wait(2500);
+ await a.p.reload();await is('phone 1 keeps them too',a.card,full);
+ /* read one, with a finger */const r=await a.p.evaluate(()=>{const e=document.querySelector('#ksfTop [data-k=note]').getBoundingClientRect();return[e.left+e.width/2,e.top+e.height/2]});await a.p.touchscreen.tap(...r);await is('a tap opens a note',()=>a.p.evaluate(()=>!!document.querySelector('.fru-ly.on')));await is('the server knows it',count,1);await a.p.goBack().catch(()=>{});await is('phone 1: one less',async()=>{const t=await a.card();return t!==full&&t.length>0});const less=await a.card();
+ await is('the account knows it',async()=>((await q("select data->'opened' o from public.user_state where user_id=$1",[me])).rows[0]||{o:[]}).o.length,1);
+ const d=await phone('three',1);await wait(3500);await is('phone 3, the account does not answer yet: nothing old is called new',d.card,'');await is('and nothing is written down',()=>d.p.evaluate(()=>localStorage.getItem('fru-seen')),null);
+ await d.c.unroute(/user_state/,d.hold);for(const r of d.held||[])await r.continue().catch(()=>{});await is('it answers: what you read is gone, the others are there',d.card,less);await d.sh('answered');
+ await q("update public.moments set created_at=created_at-interval '40 days'");const e=await phone('four');await is('after 49 days a new phone still has them',e.card,less);
+ for(const m of new Set(errs)){bad++;console.log('BAD  page error',m)}await b.close();console.log(bad?bad+' things are wrong':'No note is lost between two phones',`(${good} right, ${Math.round((Date.now()-t0)/1000)} s)`);process.exit(bad?1:0)})().catch(e=>{console.log('BAD  stopped:',String(e.message).slice(0,300));process.exit(1)});
