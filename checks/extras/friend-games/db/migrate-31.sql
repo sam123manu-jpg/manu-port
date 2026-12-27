@@ -128,13 +128,14 @@ begin
   end if;
   return jsonb_strip_nulls(jsonb_build_object('word', w, 'hit', h, 'res', coalesce(r, t.res), 'beat', l.beat));
 end $$;
--- on the wall of my cabin (true), down again but kept (false), or gone for me (null). Without an account only a number goes up and down: the picture is on that phone
-create or replace function public.art_hang(code text, up boolean) returns boolean language plpgsql security definer set search_path = '' as $$
+-- on the wall of my cabin (true), down again but kept (false), or gone for me (null). Without an account only a number goes up and down: the picture is on that phone. was = it hung there without an account and now comes along, so it is not counted twice
+create or replace function public.art_hang(code text, up boolean, was boolean default false) returns boolean language plpgsql security definer set search_path = '' as $$
 #variable_conflict use_column
 declare u uuid := auth.uid(); l public.art_link;
 begin
   select * into l from public.art_link x where x.code = art_hang.code; if l.id is null or not public.art_live(l) then return false; end if;
   if u is null then update public.art_link x set guests = least(999, greatest(0, x.guests + case when art_hang.up then 1 else -1 end)) where x.id = l.id; return true; end if;
+  if art_hang.was then update public.art_link x set guests = greatest(0, x.guests - 1) where x.id = l.id; end if;
   if art_hang.up is null then delete from public.art_wall w where w.user_id = u and w.link_id = l.id; return true; end if;
   if (select count(*) from public.art_wall w where w.user_id = u) >= 200 then delete from public.art_wall w where w.user_id = u and w.link_id = (select o.link_id from public.art_wall o where o.user_id = u and o.link_id <> l.id order by o.up, o.at limit 1); end if;
   insert into public.art_wall (user_id, link_id, up) values (u, l.id, art_hang.up) on conflict (user_id, link_id) do update set at = case when excluded.up and not art_wall.up then now() else art_wall.at end, up = excluded.up; return true;
