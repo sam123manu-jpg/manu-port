@@ -14,7 +14,7 @@ Order: fresh live, your work, faster/splice.py, rename.py, languages/make.py, th
 - A FAIL is never talked away. Is the check wrong? Repair the check and say so in this file. `known.txt` = faults that the live version has too, with who repairs them.
 - A check that fails beside others is run again alone. If it passes then, the line says "second try": look at it when the same one does it often.
 - New feature = new check: one line in `more.txt` (name | command, exit code 0 = well). A fault that a person found = first a check that shows it, then the repair.
-- After changing the gate: `python3 -I proof/break.py [numbers]` puts 18 faults into copies. All must be caught.
+- After changing the gate: `python3 -I proof/break.py [numbers]` puts 19 faults into copies. All must be caught.
 - A live database change: add its file to the list in `kitfix.sh`, or the made-up people test old rules. Every database change needs an undo file, and the page that is live must work with the old AND the new database.
 - Files: `checks/lost.py` `fresh.py` `files.js` `langs.sh` `open.js` `safari.py` `live.js`, `checks/people/` (1 update and way back, 2 account on two phones, 3 friends and a stranger), `passes/` (one slip for each tested version).
 
@@ -25,6 +25,15 @@ Between 21:00 and 22:24 the robot ran the full check 10 times for 4 updates. So:
 - A count, a word, a small repair: no update of its own. It waits and travels with the next bigger one.
 - `send.sh who <clone>` shows other updates that wait. Two that are ready go as one: the second thread stands its work on the first one's branch (origin/try/N), builds the languages, one try. pack.sh keeps the first one's tests.
 - An urgent repair may go alone.
+
+## Short check for small updates (Manu, 27 Dec 14:49)
+"If the thing that you're changing has no dependency on anything else, I don't understand the full check for something that's this small." So the robot decides by itself, nobody has to ask for it:
+- SMALL update = the base (groups.txt: every page in eight languages, Safari, every button, sign-in, saved things, Back, first visit) and only those checks of more.txt that look at the parts it touches.
+- BIG or unclear update = everything. `touch.py` runs everything when: a block or file is not in parts.txt, or the whole app stands on it (opening, phone layout, languages, sign-in page ...); the database, the gate or a shared test tool changed; more than 80 places changed; ten updates in a row were short; or you say `send.sh try <clone> --full` (or "Full: reason" in the commit message).
+- `send.sh try` prints which parts are touched, what runs and what is left out. The robot asks touch.py again by itself, so a line in a message can not make a check shorter. The lock still wants the same "gate".
+- NEW BLOCK, new part of cabin.js: one line in `parts.txt` ("block ABC | home, friends"). NEW TEST in more.txt: its name in the parts it looks at (in no part = it runs every time), and its seconds in times.txt (not there = 120). Without that nothing breaks, more runs than needed.
+- `python3 -I touch.py <clone> [from] [to]` shows the choice without sending anything.
+- After a change of the rules: `proof/parts.py` breaks 14 functions in 14 parts, one after the other. At GitHub all checks run on each broken copy, and every check that finds a fault must be one that the short check would have chosen. Results below.
 
 ## Languages only after "push it live" (Manu, 26 Dec 01:23)
 - A BIG update: build it in English, no make.py. `send.sh try <clone> --english` = the same checks, only for the English page; the seven other pages are still the live ones. It ends as "english", and the lock wants "gate", so it can never go live like that.
