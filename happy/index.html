@@ -8207,7 +8207,7 @@ return api})();
 </script>
 <script>
 /* RING START (27 Dec 2026): games with friends that go in rounds. The rules are on the server (migrate-28, and one file for each game), this block keeps the games on the phone and brings them there.
-   A game registers itself: happyRing.kind('fire', {name, put(round, k, body, game), news(game) -> {any, began, who: [seats], t}, card, open}). Its pages are in ember/cabin.js.
+   A game registers itself: happyRing.kind('fire', {name, put(round, k, body, game), news(game) -> {any, began, who: [seats], t}, mine(game) -> {t, b} while something waits for me, card, open}). Its pages are in ember/cabin.js.
    The rest of the page does not ask here: it asks happyDraw, the door for all games that have a kind. At the end of this block the door learns about the rounds */
 window.happyRing=(()=>{'use strict';
 const KEY='happy.ring',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',TW=()=>window.happyTwo,KIND={};
@@ -8242,7 +8242,8 @@ function watch(id){clearInterval(wT);wT=0;tch=Date.now();if(id)wT=setInterval(()
 
 /* ---------- who, and what is new ---------- */
 const name=s=>TW().name(s),none={any:false,who:[],left:[],free:null,began:false,done:false,t:''};
-const news=g=>{const K=KIND[g.kind];if(!K)return none;const w={...none,...K.news(g)};w.who=[...new Set(w.who)].map(i=>seat(g,i)).filter(s=>s&&!s.me);w.any=!!w.t;return w};
+/* news = something happened since I looked. Nothing new, but it is my turn: that stays on Home until I have done it, also when I looked and left again (Manu's friends forgot, 27 Dec). After a quiet week it only stands in the list of games */const WEEK=6048e5,owed=g=>{const K=KIND[g.kind];return K&&K.mine&&!g.done&&now0()-ms(g.at)<WEEK&&K.mine(g)||null};
+const news=g=>{const K=KIND[g.kind];if(!K)return none;const w={...none,...K.news(g)},o=w.t?null:owed(g);if(o)Object.assign(w,o,{who:[],owed:true});w.who=[...new Set(w.who)].map(i=>seat(g,i)).filter(s=>s&&!s.me);w.any=!!w.t;return w};
 const fresh=()=>st.games.map(g=>({g,w:news(g)})).filter(x=>x.w.any),loud=x=>!x.w.who.length||x.w.who.some(s=>!s.quiet);
 function card(){const L=fresh().filter(loud);if(!L.length)return null;const x=L[0],one=L.length===1,N=[...new Set(L.flatMap(x=>x.w.who.filter(s=>!s.quiet)).map(name))];return{g:one?x.g.id:'',names:N,t:one?KIND[x.g.kind].name:'Your games',s:one?x.w.t:'In different games',b:one&&x.w.b||'Look'}}
 const loc=(g,k,v)=>{const l=st.loc[g]||(st.loc[g]={});if(v===undefined)return l[k];if(v===null)delete l[k];else l[k]=v;return keep()};
@@ -8311,7 +8312,9 @@ happyRing.kind('fire',{name:'Imposter by the Fire',link:4,
   if(D){const n=(D.laughs||[]).filter(l=>l.s===me&&ms(l.at)>s);if(n.length)return{t:n.length>1?`${n.length} laughs for you`:'A laugh for you',who:n.map(l=>l.by)}}
   if(a.ph==='argue'){if(ms(a.open)>s)return{t:'The answers are open',who:[],b:'Look'};const n=a.lines.filter(l=>l.s!==me&&ms(l.at)>s);if(n.length)return{t:n.length>1?`${n.length} new lines`:'A new line',who:n.map(l=>l.s)}}
   /* a link is still open, and everybody who is here has answered: only who began knows whether somebody else is coming */if(a.ph==='ask'&&g.mine&&g.way&&a.n===1&&a.mine&&a.can&&(a.need||[]).every(i=>a.in.includes(i)))return{t:'Everybody here has answered',who:[],b:'Look'};
-  if(a.ph==='ask'&&!a.mine&&ms(a.began)>s)return{t:'A new question',who:[],b:'Answer'};return{who:[]}}});
+  return{who:[]}},
+ /* my turn: an answer, or a point at somebody. Who came late or wrote the question does not point */
+ mine(g){const a=g.rounds[0];return!a?null:a.ph==='ask'?a.mine?null:{t:'A new question',b:'Answer'}:a.ph==='argue'&&a.mine&&!a.own&&(!a.point||!(a.in||[]).includes(happyRing.me(g)))?{t:'The answers are open',b:'Look'}:null}});
 /* FIRE END */
 </script>
 <!-- DRAW END -->
