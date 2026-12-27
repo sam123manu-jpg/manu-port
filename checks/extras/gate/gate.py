@@ -132,7 +132,7 @@ def tell(c,ok,o,s,note=''):
     print(('PASS ' if ok else 'LOOK ' if soft(c[0]) else 'FAIL ')+f'{c[0]}  ({s:.0f} s){note}',flush=True)
     if not ok:
         b=found(o) or o.splitlines()[-6:]
-        for x in b[:14]:print('        '+x.strip()[:260],flush=True)
+        for x in b[:14]:print('        '+x.strip()[:4000],flush=True)
         rc=RC.get(c[0],1);cut={124:'it took longer than it may',134:'the test browser crashed',137:'this computer had no memory left',139:'the test browser crashed'}.get(rc)
         w,t=whose(c,o,rc)
         if w=='?' and 'no time' in t:open(key(c)+'.fail','w',encoding='utf8').write(o)
