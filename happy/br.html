@@ -111,7 +111,7 @@ window.happyOpening=(()=>{
 const R=document.documentElement,css=document.createElement('style'),nap=ms=>new Promise(r=>setTimeout(r,ms)),raw=(s,k)=>{try{return s.getItem(k)}catch(e){return null}};let done=false,goal='';
 /* the colour each page opens with: the same ones as when you go there (MOT) */
 /*WAY: Instagram, Facebook, newsletters and adverts put marks of their own on every link (?fbclid=, ?igsh=, ?utm_source=). With them the address did not look like a first visit, and a new person got no welcome. Only the words that Happy knows stay in the address. A new kind of link needs its word here */
-try{const u=new URL(location.href),x=[...u.searchParams.keys()].filter(k=>!/^(join|from|to|read|lesson|ask|kept|jar|tonight|play|draw|gift|garden|seat|note|story)$/.test(k));if(x.length){x.forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
+try{const u=new URL(location.href),x=[...u.searchParams.keys()].filter(k=>!/^(join|from|to|read|lesson|ask|kept|jar|tonight|play|draw|gift|garden|seat|note|story|see)$/.test(k));if(x.length){x.forEach(k=>u.searchParams.delete(k));history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
 const Q=new URLSearchParams(location.search);let land='';const PAGE={news:'#1C2036',simple:'#0B3F92',feedfix:'#231F66',movies:'#0A1550',read:'#0E4A3C',onestep:'#D97F22',habits:'#5B3BA6',learn:'#A83461',slow:'#C9553A',sunrise:'#0B0E22',shake:'#C9CDD2'},NIGHT='#0A3D83';
 const sky=()=>{const h=new Date().getHours();return h>=5&&h<9?'#A9B0C8':h>=9&&h<17?'#86B2DA':h>=17&&h<21?'#A583B2':NIGHT};
 const first=()=>{const v=raw(localStorage,'happy.fvs');return R.classList.contains('lan-go')||/"first"/.test(raw(sessionStorage,'happy.lang.go')||'')||location.hash==='#welcome'||!location.hash&&!location.search&&!/done/.test(v||'')&&(!!v||!raw(localStorage,'ld-last'))};
@@ -1441,7 +1441,7 @@ function afterLink(){
   /*GGS: Manu 26 Dec: a friend who came by a link is asked, the tour does not start by itself */const k=joined?'in':books&&!(top==='fruJoin')?'read':'home',tour=()=>{try{localStorage.setItem('happy.fvs','on')}catch(e){}start({k})};window.happyDoor?happyDoor.ask(tour):tour()},250)}
 /*LNK END*/
 let show=false;
-try{/*LNK*/if((location.hash.length>1&&location.hash!=='#welcome'||/[?&](join|read|play|note)=/.test(location.search))&&!localStorage.getItem('happy.fvs')&&!localStorage.getItem('ld-last')&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token'))localStorage.setItem('happy.fvs','link');
+try{/*LNK*/if((location.hash.length>1&&location.hash!=='#welcome'||/[?&](join|read|play|note|see)=/.test(location.search))&&!localStorage.getItem('happy.fvs')&&!localStorage.getItem('ld-last')&&!localStorage.getItem('sb-wjkqnuhoptscpxlwirwf-auth-token'))localStorage.setItem('happy.fvs','link');
  const v=localStorage.getItem('happy.fvs'),n=+localStorage.getItem('happy.fvs.n')||0,plain=!location.hash&&!location.search;
  /*LAN*/const lc=window.happyLang&&happyLang.came,lf=!!(lc&&lc.first);show=lf||location.hash==='#welcome'||plain&&v!=='done'&&/*GGS: asked first, see afterLink */v!=='link'&&n<2&&(v==='on'||!localStorage.getItem('ld-last'));if(v==='link'&&!show)afterLink();
  if(show&&v!=='done'){localStorage.setItem('happy.fvs','on');localStorage.setItem('happy.fvs.n',n+(lf?0:1))}}catch(e){}
@@ -8067,7 +8067,7 @@ function funniest(g){const f=g.fun;if(!f||!f.everyone||f.can||!f.laughs.length||
 /* who began it with me: the one it belongs to, or the one who left it to me */
 const starter=g=>g.seats.find(s=>s.maker&&!s.me)||g.seats.find(s=>s.left&&!s.me)||g.seats.find(s=>!s.me&&!s.ember)||null;
 /*TRP: when I did my part or guessed it. From then on it is not new for me*/const myAt=g=>{const me=seatMe(g),p=g.parts.find(p=>p.done&&p.by===me),q=quizMe(g);return me==null?0:g.kind==='guess'?over(q)?ms(q.at)||1:0:p?ms(p.at)||1:0};
-function news(g){const me=seatMe(g),my=/*TRP*/(g.begun??g.mine)?0:myAt(g),seen=Math.max(ms(g.seen),my),W=new Set(),r={began:(!g.joined||/*STS*/!g.seen)&&!(g.begun??g.mine)&&!my,done:false,part:0,know:0,line:null,title:false,left:[],free:null,laugh:0,fun:false,ok:false,who:[],any:false};if(g.draft)return r;
+function news(g){const me=seatMe(g),my=/*TRP*/(g.begun??g.mine)?0:myAt(g),seen=Math.max(ms(g.seen),my),W=new Set(),r={began:(!g.joined||/*STS*/!g.seen)&&!(g.begun??g.mine)&&!my,done:false,part:0,know:0,line:null,title:false,left:[],free:null,laugh:0,fun:false,ok:false,who:[],any:false};if(g.draft||/*ART*/g.art)return r;
  if(r.began){const m=starter(g);if(m)W.add(m.s)}
  else{if(g.kind==='paper'){r.done=!!g.done&&ms(g.done)>seen;g.parts.forEach(p=>{if(p.done&&p.by!=null&&p.by!==me&&!(seat(g,p.by)||{}).ember&&ms(p.at)>seen){r.part++;W.add(p.by)}});if(r.done&&!W.size&&others(g).every(s=>s.ember))r.done=false;if(g.title&&g.tby!==me&&g.tby!=null&&r.done)W.add(g.tby)}
   else for(const q of g.guess)if(q.s!==me&&over(q)&&ms(q.at)>seen&&(g.mine||over(quizMe(g)))){r.know++;W.add(q.s)}
@@ -8136,9 +8136,9 @@ addEventListener('pageshow',e=>{if(e.persisted){read0();soon(400)}});
 addEventListener('online',()=>poke(700));addEventListener('happy:in',()=>{sb=null;read0();setTimeout(()=>{if(uid())look()},1000)});addEventListener('happy:gone',()=>{watch();st=blank(uid());/*TRP*/happyMine.join(st,happyMine.back(KEY));keep();tell()});addEventListener('happy:mine',e=>{if(happyMine.join(st,e.detail[KEY])){keep();tell();poke()}});
 addEventListener('storage',e=>{if(e.key===KEY||e.key===TOK)read0()});
 
-const api={STEPS,get games(){return st.games},get:find,me:seatMe,seat,quiz:quizMe,over,ribbon,news,said,fresh,card,when,others,begin,send,more,pass,asis,share,peek,fin,row,left,starter,/*FUN*/FROM,triesOf,texts,jokes,canLaugh,gain,funniest,get pile(){return st.pile},back,leave,rush,some,old,get places(){return{paper:places('paper'),guess:places('guess')}},room:k=>places(k)<(LIM[k]||1),sit,look,one,full,has,watch,flush,loc,get words(){return st.old},get asked(){return st.at},
+const isA=g=>/^a-/.test(g),api={STEPS,get games(){return st.games},get:g=>/*ART*/isA(g)?happyArt.get(g):find(g),me:seatMe,seat,quiz:quizMe,over,ribbon,news,said,fresh,card,when,others,begin,send,more,pass,asis,share,peek,fin,row,left,starter,/*FUN*/FROM,triesOf,texts,jokes,canLaugh,gain,funniest,get pile(){return st.pile},back,leave,rush,some,old,get places(){return{paper:places('paper'),guess:places('guess')}},room:k=>places(k)<(LIM[k]||1),sit,look,one,full,has,watch,flush,loc,get words(){return st.old},get asked(){return st.at},
  /*STS: what a guest did, still waiting for the seat*/held:()=>st.q.filter(o=>o.k==='sit'&&o.hold).map(o=>({id:o.g,code:o.code})),guest:c=>st.games.some(g=>g.guest&&g.code===c&&(g.guess.length>0||g.parts.some(p=>p.by===seatMe(g)))),
- /*GGS: what only this phone has: drawings I have begun and not sent */begun:()=>st.games.filter(g=>inked(g)&&(g.draft||!g.guest&&(st.loc[g.id].olds||[]).length)).length,inked,waits:()=>st.q.filter(o=>!o.hold&&o.k!=='seen').length,done:(g,p)=>{add({k:'done',g,...p});loc(g,'ink',null);loc(g,'olds',null)},draft:(g,part,ink)=>{const ok=loc(g,'ink',ink),x=find(g);if(x&&!x.draft&&!x.only&&!x.guest)add({k:'keep',g,part,ink});return ok},take:(g,part)=>add({k:'take',g,part}),help:(g,p)=>add({k:'help',g,...p}),yes:g=>add({k:'yes',g}),seen:g=>{const x=find(g);if(x&&!x.guest)add({k:'seen',g})},say:(g,body)=>add({k:'say',g,body}),title:(g,t)=>add({k:'title',g,title:t}),hang:(g,up)=>add({k:'hang',g,up}),undo:g=>add({k:'undo',g}),
+ /*GGS: what only this phone has: drawings I have begun and not sent */begun:()=>st.games.filter(g=>inked(g)&&(g.draft||!g.guest&&(st.loc[g.id].olds||[]).length)).length,inked,waits:()=>st.q.filter(o=>!o.hold&&o.k!=='seen').length,done:(g,p)=>{add({k:'done',g,...p});loc(g,'ink',null);loc(g,'olds',null)},draft:(g,part,ink)=>{const ok=loc(g,'ink',ink),x=find(g);if(x&&!x.draft&&!x.only&&!x.guest)add({k:'keep',g,part,ink});return ok},take:(g,part)=>add({k:'take',g,part}),help:(g,p)=>add({k:'help',g,...p}),yes:g=>add({k:'yes',g}),seen:g=>{const x=find(g);if(x&&!x.guest)add({k:'seen',g})},say:(g,body)=>add({k:'say',g,body}),title:(g,t)=>add({k:'title',g,title:t}),hang:(g,up)=>/*ART*/isA(g)?happyArt.hang(g,up):add({k:'hang',g,up}),undo:g=>add({k:'undo',g}),
  step:(g,n)=>add({k:'more',g,step:n}),give:async g=>{add({k:'give',g});await flush();return one(g)},
  /* a guess. Gives true, false, or null = no connection, the answer comes later */
  async guess(g,w){const x=find(g);if(!x)return null;const q=quizMe(x)||fresh0(x),n=q.step;if(x.word){add({k:'try',g,word:w,step:n});return x.word===w}
@@ -8167,7 +8167,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* the paper is drawn by the game file. It never shows what a friend drew before you are there: folded, or with a question mark */
 let wm=null;const cab=()=>window.happyCabin&&happyCabin.two,warm=()=>cab()?Promise.resolve():wm||(wm=happyEmber.cabWarm().catch(()=>{wm=null;throw 0}));
 const cvs=()=>document.querySelectorAll('.drw-c>canvas:not([data-ok])');
-const paint=()=>{if(cvs().length)warm().then(()=>cvs().forEach(c=>{const g=find(c.dataset.g);if(!g)return;c.dataset.ok=1;cab().paper(c,g)}),()=>{})},later=()=>setTimeout(paint,document.readyState==='complete'?0:900);
+const paint=()=>{if(cvs().length)warm().then(()=>cvs().forEach(c=>{const g=/*ART*/api.get(c.dataset.g);if(!g)return;c.dataset.ok=1;cab().paper(c,g)}),()=>{})},later=()=>setTimeout(paint,document.readyState==='complete'?0:900);
 const pap=(g,one)=>`<span class="drw-c${one?' one':''}" aria-hidden="true"><canvas data-g="${g.id}"></canvas></span>`;
 /* a puzzle and a drawing in one fan */
 const fan=(P,L)=>`<span class="two-fan" aria-hidden="true">${[...L.map(g=>`<span class="two-pr"><i>${pap(g)}</i></span>`),...P.map(g=>`<span class="two-pr"><i><canvas class="two-cv" data-g="${g.id}"></canvas></i></span>`)].slice(0,3).join('')}</span>`;
@@ -8178,7 +8178,10 @@ function goOn(){const g=still();if(!g)return'';later();return `<button type="but
 /*TRP: a friend without an account: the game you played by their link. It says what you did, and that they cannot see it yet */
 function guestC(){const T=TW(),L=[...T.games,...st.games].filter(g=>g.guest&&!g.dead&&(g.kind?myAt(g):g.parts.some(p=>p.by===T.me(g)&&p.l))).sort((a,b)=>ms(b.at)-ms(a.at)),g=L[0];if(!g)return'';const n=g.from||'Uma pessoa amiga',me=T.me(g),k=g.kind?0:g.parts.reduce((s,p)=>s+(p.by===me?T.bits(p.l):0),0),t=g.kind==='guess'?quizMe(g).right?'Você acertou!':'O seu palpite':g.kind?/*TRP*/g.parts&&g.parts.length&&g.parts.every(p=>p.done)?'A sua folha está pronta':'A sua parte ficou pronta':k===1?'1 peça sua':`${k} peças suas`;if(!g.kind)T.paint();later();
  return `<button type="button" class="ksf-g" data-k="game" data-g="${g.id}" data-v="${ms(g.at)}">${g.kind?pap(g,1):`<canvas class="two-cv one" data-g="${g.id}" aria-hidden="true"></canvas>`}<span class="tx"><b${t.length>16?' class="lo"':''}>${esc(t)}</b><small>${esc(`${n} ainda não pode ver`)}</small><span class="go" aria-hidden="true">Ver</span></span></button>`}
-function home(){const T=TW(),c=card();if(!c)return T.home()||/*TRP*/guestC()||/*BTW*/goOn();const P=T.fresh().filter(loud).map(x=>x.g),L=fresh().filter(loud).map(x=>x.g),x=both();if(P.length)/* it also wakes the drawer of the puzzles */T.home();later();
+/*ART: somebody who got a drawing of mine asks to be friends, a yes to my own question, or how it goes with what was sent on */
+function artC(){const x=window.happyArt&&happyArt.news();if(!x)return'';const g=x.g&&find(x.g),T_=x.k==='ask'?`Pedido de amizade de ${x.name}`:x.k==='met'?`${x.name} já está entre seus amigos`:x.mine&&x.by.length?x.by.length>1?'Seu desenho foi compartilhado':`${x.by[0]} compartilhou seu desenho`:'O desenho compartilhado',s=x.k==='ask'?'Sim ou não?':x.k==='met'?'Que tal um desenho?':x.walls?x.walls>1?`Está pendurado em ${x.walls} cabanas`:'Está pendurado em uma cabana':x.n?x.n>1?`${x.n} pessoas responderam`:'Uma pessoa respondeu':'Veja até onde ele vai';later();
+ return `<button type="button" class="ksf-g" data-k="game" data-g="${x.to}" data-v="${x.at}">${g?pap(g,1):''}<span class="tx"><b class="lo${[...T_].length>24?' xs':''}">${esc(T_)}</b><small>${esc(s)}</small><span class="go" aria-hidden="true">Ver</span></span></button>`}
+function home(){const T=TW(),c=card();if(!c)return T.home()||/*ART*/artC()||/*TRP*/guestC()||/*BTW*/goOn();const P=T.fresh().filter(loud).map(x=>x.g),L=fresh().filter(loud).map(x=>x.g),x=both();if(P.length)/* it also wakes the drawer of the puzzles */T.home();later();
  return `<button type="button" class="ksf-g" data-k="game" data-g="${x.g}" data-v="${Math.max(...[...P,...L].map(g=>ms(g.at)))}">${x.g?pap(find(x.g),1):fan(P,L)}<span class="tx"><b${[...x.t].length>16?` class="lo${[...x.t].length>24?' xs':''}"`:''}>${esc(x.t)}</b><small>${esc(x.s)}</small><span class="go" aria-hidden="true">${esc(x.b)}</span></span></button>`}
 function tile(){const T=TW(),t=T.tile(),L=fresh(),G=L.length?L.map(x=>x.g):st.games.filter(g=>!g.done&&!g.draft);if(!G.length)return both()||T.fresh().length?t:t.replace(/<small>[^<]*<\/small>/,()=>`<small>${esc(/*BTW*/happyAlone()?'Um quebra-cabeça ou um desenho':'Um quebra-cabeça ou um desenho, uma parte para cada um')}</small>`)/* not by its words: they are other words in each language */;const c=both(),P=(T.fresh().length?T.fresh().map(x=>x.g):L.length?[]:T.games.filter(g=>!g.done)),one=G.length+P.length===1;T.tileGo=c?c.g:'';/*GGS*/later();
  return `<div class="wm onb-wm two-w${c?' nw':''}"><button type="button" class="emh-d wm-c" data-d="two">${one?pap(G[0],1):fan(P.slice(0,2),G)}<i></i><span class="emh-cap"><b>${/*BTW*/happyAlone()?'Jogar com a Ember':'Jogar com alguém'}</b><small>${esc(c?c.g&&!c.f?`${c.t}: ${c.s}`:c.t:happyAlone()?'Um quebra-cabeça ou um desenho':'Um quebra-cabeça ou um desenho, uma parte para cada um')}</small></span>${c?`<span class="two-go" aria-hidden="true">${esc(c.b||'Ver')}</span>`:''}</button></div>`}
@@ -8192,6 +8195,75 @@ Object.assign(api,{home,tile,both,/*TRP: this paper on another page*/show(c,g){c
 return api})();
 </script>
 <!-- DRAW END -->
+<!-- ART START: sharing (27 Dec 2026). A drawing goes on to somebody outside: just the picture, or as a round to guess. Whoever gets it hangs it in the own cabin, also without an account, and can ask the artist to be friends. The pages are in ember/cabin.js (cabPen: art_, sendOn, asked_). Database: migrate-31. Any other game can use it: see "For another game" -->
+<style id="artCss">
+/* the name of the artist on the paper: a tap asks to be friends */
+.dw button.dw-tg.ar{left:-9px;top:-15px;right:auto;bottom:auto;rotate:-2.4deg;display:inline-flex;align-items:center;gap:6px;min-width:0;min-height:0;margin:0;border:0;overflow:visible;padding:7px 11px 8px;font-family:inherit;font-size:15px;color:#33190C!important;text-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.dw button.dw-tg.ar::after{content:"";position:absolute;inset:-9px}
+.dw-tg.ar svg{width:17px;height:17px;flex:none;fill:none;stroke:#B4531B;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.dw-tg.ar[disabled]{cursor:default}
+[dir=rtl] .dw button.dw-tg.ar{left:auto;right:-9px;rotate:2.4deg}
+/* what you send on: the picture as it goes out, and what it is for */
+.dw-so2{position:absolute;display:flex;flex-direction:column;align-items:center;gap:12px}.dw-so2 .dw-cl{margin:0}.dw-so2 .dw-cl button{max-width:100%}.dw-so2 .gs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:min(66vw,330px)}.dw-so2 .gs{display:inline-flex;align-items:center;gap:8px}
+.dw-so2.sm{gap:8px}.dw-so2.sm .dw-cl{gap:6px}.dw-so2.sm .dw-cl button{font-size:13.5px;padding:0 11px}
+.dw-pic{position:absolute;filter:drop-shadow(0 10px 14px rgba(8,2,24,.5));border-radius:3px;rotate:-1deg}
+.dw-so2 p{margin:0;text-align:center;font-size:15px;line-height:1.3;font-weight:650;color:rgba(255,255,255,.94);text-shadow:0 1px 10px rgba(8,4,24,.7);text-wrap:balance}
+.dw-nm{position:absolute;margin:0}
+</style>
+<script id="artJs">
+/* For another game: 1. on the server a function of its own that calls art_new(...) and gives back the code; 2. here happyArt.send({code,text,file}) for the share window, .peek .begin .done for a round, .hang for the wall, .ask for friends */
+window.happyArt=(()=>{'use strict';
+const KEY='happy.art',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',DAY=864e5;
+const uid=()=>{try{return JSON.parse(localStorage.getItem(TOK)).user.id||null}catch(e){return null}},iso=()=>new Date().toISOString(),ms=t=>Date.parse(t)||0,arr=x=>Array.isArray(x)?x:[];
+/* u = whose it is (null = nobody signed in), w = what I kept: {c, j = as the server gave it, h = hangs since, t = got it}, q = what the server does not know yet, d = asks, answers and how it goes with what I sent, n = what of that I have seen, want = who I wanted to ask before I had an account */
+const blank=u=>({u,at:0,w:[],q:[],d:{},n:{},want:null});let st=blank(null);
+function read(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}const u=uid();if(!s||!Array.isArray(s.w)||!Array.isArray(s.q))s=blank(u);if(s.u&&s.u!==u)s=blank(u);
+ /* what hung here without an account comes along */
+ if(u&&!s.u)for(const x of s.w)s.q.push({c:x.c,up:!!x.h});s.u=u;s.d=s.d||{};s.n=s.n||{};st=s;keep()}
+function keep(){for(let n=0;n<9;n++)try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch(e){const x=st.w.filter(x=>!x.h).pop();if(!x)return false;st.w=st.w.filter(y=>y!==x)}return false}
+let tE=0;const tell=()=>{clearTimeout(tE);tE=setTimeout(()=>dispatchEvent(new Event('happy:two')),0)};
+async function call(f,a){let r;try{r=await(await happyKeep.client()).rpc(f,a||{})}catch(e){throw{why:'net'}}if(r.error){const c=String(r.error.code||'');throw{why:/^(P0001|22|23)/.test(c)?'no':/^PGRST2|^42/.test(c)?'off':'net',msg:String(r.error.message||'')}}return r.data}
+/* ---------- a drawing that somebody sent me, as the pages know a drawing ---------- */
+const P=new Map(),G=new Map(),row=c=>st.w.find(x=>x.c===c),j=c=>P.get(c)||(row(c)||{}).j||null;
+function game(c){const x=row(c),y=j(c);if(!y||!y.ink)return null;const h=x&&x.h||null,k=h+(y.word||'')+(y.art||'')+(y.ask||'');let g=G.get(c);if(g&&g.k===k)return g;const t=x&&x.t||y.at;
+ G.set(c,g={k,id:'a-'+c,art:c,kind:'guess',pic:null,n:1,sd:y.sd||0,word:y.word||null,opts:[],own:!!y.mine_,clue:y.clue||null,joke:null,mine:false,began:y.began||y.at,at:t,done:t,seen:'2999-01-01T00:00:00Z',joined:true,hung:h,title:null,tby:null,seats:[{s:0,maker:true,here:true,name:y.art||(y.own?y.from:'Alguém que gosta de você')},{s:1,me:true,here:true}],parts:[{s:0,by:0,done:true,at:y.at,ink:y.ink}],lines:[],guess:[{s:1,step:10,right:true,gave:false,at:t,words:[],said:[],help:0}]});return g}
+async function peek(c){const d=await call('art_peek',{code:c});if(!d){st.w=st.w.filter(x=>x.c!==c);P.delete(c);keep();tell();return null}/* I know the word already, and an answer without an account does not */const o=j(c);if(!d.word&&o&&o.word)d.word=o.word;P.set(c,d);const x=row(c);if(x){x.j=d;keep()}return d}
+/* ---------- my wall ---------- */
+let busy=0;async function flush(){if(busy||!st.q.length||navigator.onLine===false)return;busy=1;try{while(st.q.length){const o=st.q[0];try{await call('art_hang',{code:o.c,up:o.up})}catch(e){if(e.why!=='no')break}st.q=st.q.filter(x=>x!==o);keep()}}finally{busy=0}}
+/* up = true on the wall, false down but kept, null = gone for me */
+function hang(c,up){let x=row(c);if(up===null)st.w=st.w.filter(y=>y!==x);else{if(!x){const y=j(c);if(!y)return;st.w.unshift(x={c,j:y,h:null,t:iso()})}x.h=up?iso():null}if(st.u||up||x&&x.n){st.q=st.q.filter(o=>o.c!==c);st.q.push({c,up})}if(x)x.n=up?1:0;keep();tell();flush()}
+/* ---------- everything that is new ---------- */
+let asking=null;function load(){if(asking)return asking;const u=uid();if(!u&&!st.w.length||navigator.onLine===false)return Promise.resolve(false);
+ return asking=flush().then(()=>call('art_home',{codes:st.w.map(x=>x.c)})).then(d=>{if(!d||uid()!==u)return false;const dead=arr(d.dead);st.w=st.w.filter(x=>!dead.includes(x.c));dead.forEach(c=>P.delete(c));
+  if(u&&!st.q.length&&d.walls){const old=st.w;st.w=arr(d.walls).map(y=>{const o=old.find(x=>x.c===y.code);return{c:y.code,j:y,h:y.hung||null,t:o&&o.t||y.hung||y.at}})}
+  const{walls,dead:_,now,...r}=d;st.d=u?r:{};st.at=Date.now();keep();tell();return true},()=>false).finally(()=>{asking=null})}
+const sent=g=>arr(st.d.sent).filter(x=>x.g===g),mine=g=>arr(st.d.mine).find(x=>x.g===g);
+/* how it goes with one drawing: walls = in how many cabins, n = how many guessed, by = who sent mine on */
+const goes=g=>{const S=sent(g),m=mine(g);return{walls:S.reduce((n,x)=>n+x.walls,0)+(m?m.walls:0),n:S.reduce((n,x)=>n+x.n,0),by:m?arr(m.by).filter(Boolean):[],tries:S.flatMap(x=>arr(x.tries)),beat:(S.find(x=>x.play)||{}).beat,out:S.length>0||!!m}};
+const sum=g=>{const x=goes(g);return x.walls+x.n+x.by.length};
+const seen=g=>{if(!g)return;const n=sum(g);if(st.n[g]!==n){st.n[g]=n;keep();tell()}};
+/* what the card on Home says: a question first, then an answer, then how it goes. to = the page that opens */
+function news(){const a=arr(st.d.asks)[0];if(a)return{k:'ask',to:'a-?',g:a.g||'',name:a.name,n:arr(st.d.asks).length,at:ms(a.at)};const m=arr(st.d.met).find(x=>!st.n['m'+x.who]);if(m)return{k:'met',to:'a-+',g:'',name:m.name,who:m.who,at:ms(m.at)};
+ const L=[...arr(st.d.mine),...arr(st.d.sent)].filter(x=>x.game==='draw'&&sum(x.g)>(st.n[x.g]||0));const x=L[0];return x?{k:'goes',to:'a-!'+x.g,g:x.g,...goes(x.g),mine:!!mine(x.g),at:ms(x.at)}:null}
+/* ---------- to somebody outside ---------- */
+const url=c=>SITE+'?see='+encodeURIComponent(c);
+/* the window of the phone for sharing. The picture and the link go together. Gives 'sent', 'stop' (closed again), 'tap' (the phone wants one more tap) or 'copy' */
+async function send(o){const link=url(o.code),both=o.text+'\n'+link,F=o.file;if(navigator.share){const can=F&&navigator.canShare&&navigator.canShare({files:[F]});try{await navigator.share(can?{files:[F],text:both}:{text:o.text,url:link});return'sent'}catch(e){if(e&&e.name==='AbortError')return'stop';if(e&&e.name==='NotAllowedError')return'tap'}}try{await navigator.clipboard.writeText(both);return'copy'}catch(e){return prompt('Copie este link',link)===null?'stop':'copy'}}
+const api={j,get:id=>game(String(id).slice(2)),get games(){return st.w.map(x=>game(x.c)).filter(g=>g&&g.word)},peek,hang:(id,up)=>hang(String(id).slice(2),up),load,flush,news,goes,seen,send,url,
+ get asks(){return arr(st.d.asks)},get met(){return arr(st.d.met).find(x=>!st.n['m'+x.who])||null},metSeen:w=>{st.n['m'+w]=1;keep();tell()},get named(){return st.d.open!==false},back:g=>arr(st.d.back).includes(g),
+ share:async(g,play,said)=>{const d=await call('art_share',{g,play:!!play,said:said==null?null:said});load();return d},
+ begin:c=>call('art_begin',{code:c}).then(d=>d&&d.try||null,()=>null),say:async(c,t)=>{try{const d=await call('art_say',{code:c,say:t});return d?!!d.right:null}catch(e){return null}},
+ done:async(t,c,o)=>{const d=await call('art_done',{try:t,code:c,hit:!!o.hit,step:o.step||null,say:o.say||null});if(d&&d.word){const y=j(c);if(y){y.word=d.word;const x=row(c);if(x)keep()}}return d},
+ ask:async(c,whom,name)=>{const r=await call('art_ask',{code:c,whom,name:name||null}),y=j(c);if(y&&(r==='sent'||r==='friend')){y[whom==='by'?'by':'ask']=r;keep()}if(r==='friend'&&window.happyFromUs&&happyFromUs.again)happyFromUs.again();return r},
+ want(c,whom){st.want=c?{c,whom,t:Date.now()}:null;keep()},get wants(){const w=st.want;return w&&Date.now()-w.t<DAY?w:null},
+ answer:async(who,yes)=>{const r=await call('art_answer',{who,yes});st.d.asks=arr(st.d.asks).filter(a=>a.who!==who);keep();tell();if(r&&window.happyFromUs&&happyFromUs.again)happyFromUs.again();return r},
+ names:async y=>{await call('art_open',{yes:y});st.d.open=y;keep()},takeBack:async(g,b)=>{await call('art_back',{g,back:b});st.d.back=b?[...arr(st.d.back),g]:arr(st.d.back).filter(x=>x!==g);keep();tell();load()},report:c=>call('art_report',{code:c}).then(()=>true,()=>false)};
+/* ---------- when we look, and the link ?see=CODE ---------- */
+read();let t1=0;const soon=(w=2500)=>{clearTimeout(t1);t1=setTimeout(()=>{if(!document.hidden&&(uid()&&localStorage.getItem('fru-mem')==='1'||st.w.length||st.q.length))load()},w)};
+if(document.readyState==='complete')soon();else addEventListener('load',()=>soon());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-st.at>6e4)soon(700)});addEventListener('online',()=>{flush()});addEventListener('storage',e=>{if(e.key===KEY||e.key===TOK){read();G.clear();tell()}});
+addEventListener('happy:in',()=>{read();setTimeout(()=>{if(!uid())return;load();const w=api.wants;if(w&&window.happyDraw&&!(window.happyEmber&&happyEmber.pet))happyDraw.go('a-'+w.c)},1600)});addEventListener('happy:gone',()=>{st=blank(uid());P.clear();G.clear();keep();tell()});
+{const u=new URL(location.href),c=u.searchParams.get('see');if(c&&!u.searchParams.get('join')){u.searchParams.delete('see');history.replaceState(history.state,'',u.pathname+u.search+u.hash);if(/^[0-9a-f]{12}$/.test(c)){peek(c).catch(()=>{});addEventListener('load',()=>setTimeout(()=>happyDraw.go('a-'+c),300))}}}
+return api})();
+</script>
+<!-- ART END -->
 <!-- KSF START: nothing gets lost (24 Dec 2026). A small counter near the end of a text, one honest line for an iPhone without an account, and the first place on Home for what your people left you. The edits in other blocks carry /*KSF*/. Source: happy-web/extras/keepsafe/ -->
 <style id="ksfCss">
 .ksf-n{margin:8px 2px 0;font:600 14px/1.3 var(--ft),system-ui,sans-serif;color:#6b665e;text-align:end}
@@ -14758,7 +14830,7 @@ const cabM=/*@map*/{"p":{"pot":[0.33639,0.49455,0.11554,0.10409],"lid":[0.34797,
 /* the three games (cook.js, flow.js, jig.js and their looks) are a file of their own, ember/cabin.js, made by splice.py. It comes when somebody opens the cabin, so nobody else has to wait for it.
    cabNeed(f) runs f at once when it is here, else as soon as it has come, if you are still in the room */
 let cabCook=null,cabFlow=null,cabJig=null,/*GIF*/cabGift=null,/*TWO*/cabTwo=null,cabGet=null,cabWant=null;const cabHasCook=()=>!!cabCook;
-function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/br/cabin.js?v=0523fa12';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
+function cabLoadGames(){return cabGet||(cabGet=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ember/br/cabin.js?v=0b7a2f59';s.onload=()=>{const o=window.happyCabin;s.remove();if(!o)return no();const c=document.createElement('style');c.textContent=o.css;/* last in the page, so it wins like it did inside it */document.body.appendChild(c);Object.assign(LN,o.lines);({cook:cabCook,flow:cabFlow,jig:cabJig,/*TWO*/two:cabTwo,/*GIF*/gift:cabGift}=o);ok()};s.onerror=()=>{s.remove();no()};document.head.appendChild(s)}).then(()=>{if(pet&&!pet.end)cabHere(pet)},()=>{cabGet=null;throw 0}))}
 function cabNeed(f){if(cabCook){f();return}const p=pet,n=cabWant={},t=setTimeout(()=>{if(cabWant===n&&pet===p&&!p.end)petHint('Está quase. Um momento.')},500),end=()=>{clearTimeout(t);const me=cabWant===n;if(me){cabWant=null;if(pet===p&&!p.end)petHint('')}return me&&pet===p&&!p.end&&(!p.sub||/*LTP*/p.cs)&&!cabHp()};cabLoadGames().then(()=>{if(end())f()},()=>{if(end())toast('Sem conexão agora. Tente daqui a pouco.')})}
 /* lines: lines.js wins, these only stand in when a key is missing there */
 if(typeof CABL==='object')Object.assign(LN,CABL);
@@ -15147,7 +15219,7 @@ addEventListener('happy:two',()=>{if(pet&&!pet.end){cabTwoRoom();/*DRW*/cabDrwWa
 /* how they hang: next to each other with a gap, in the middle of the string, never one on the other. A long drawing gets more room. All together at most 350 of the 1688 points of the room, else fewer hang */
 const cabStrY=x=>.268-.011*((x-.8165)/.061)**2,cabStrAsk=new Set;
 function cabStrLay(G){const T=window.happyTwo,at=g=>Date.parse(g.done&&g.done!==true?g.done:g.at)||0,Q=cabJig&&cabJig.has()&&cabJig.wallPic(),own=Q?{own:1,o:Q.o==='P'?.75:4/3}:null,size=e=>{const o=e.o;if(o<1){e.h=104;e.w=104*o}else if(o>2.4){e.w=Math.min(o*50,230);e.h=e.w/o}else{e.w=Math.min(80*o,o>1.6?120:106);e.h=e.w/o}return e},A=[],sum=()=>A.reduce((n,e)=>n+e.w+12,-12)+(own?own.w+12:0);if(own)size(own);
- if(T&&cabTwo&&cabTwo.paper){const all=[...T.games,...happyDraw.games.filter(g=>!g.draft)].filter(g=>g.hung/*GMN: only what you hung up. Take down really takes it down */&&!cabGK(g).news(g).any).sort((a,b)=>(b.hung?1:0)-(a.hung?1:0)||(b.hung?Date.parse(b.hung)-Date.parse(a.hung):at(b)-at(a)));
+ if(T&&cabTwo&&cabTwo.paper){const all=[...T.games,...happyDraw.games.filter(g=>!g.draft),/*ART*/...happyArt.games].filter(g=>g.hung/*GMN: only what you hung up. Take down really takes it down */&&!cabGK(g).news(g).any).sort((a,b)=>(b.hung?1:0)-(a.hung?1:0)||(b.hung?Date.parse(b.hung)-Date.parse(a.hung):at(b)-at(a)));
   /* the list from the server comes without the lines of a drawing: ask for the newest ones */all.slice(0,3).forEach(g=>{if(!g.kind||happyDraw.has(g)||cabStrAsk.has(g.id))return;cabStrAsk.add(g.id);happyDraw.full(g.id).then(ok=>{if(ok&&pet&&!pet.end)cabJigWall();else cabStrAsk.delete(g.id)},()=>cabStrAsk.delete(g.id))});
   for(const g of all){if(g.kind&&!happyDraw.has(g))continue;if(A.length+(own?1:0)>=3)break;A.push(size({g,o:g.kind?cabTwo.pen.shape(g):g.o==='P'?.75:4/3}));if(sum()>392){A.pop();break}}}
  if(own)A.push(own);const n=A.reduce((n,e)=>n+e.w+12,-12),z=Math.min(1,350/n),u=G.w/1688;let x=1378-n*z/2;for(const e of A){e.w*=z;e.h*=z;const c=(x+e.w/2)/1688;x+=e.w+12*z;e.w*=u;e.h*=u;e.x=c*G.w-e.w/2;e.y=cabStrY(c)*G.h}return A}
