@@ -33,9 +33,9 @@ const LN=[[[20,30],[35,14],[55,12],[72,30],[60,50]],[[30,56],[28,90]],[[58,54],[
    await p.reload();await p.waitForFunction(()=>window.happyDraw&&window.happyTwo,null,{timeout:15000});await w(1500);await p.evaluate(ID=>happyTwo.go(ID),ID);ok(T+'you write what it is',await see('.dw-fi textarea'));await w(1200);
    const say=async t=>{await tap('.dw-fi textarea',250);await p.keyboard.type(t,{delay:10});await tap('.dw-go',1200)},said=()=>p.evaluate(ID=>(happyDraw.get(ID).guess[0]||{said:[]}).said.length,ID),shut=()=>p.locator('.dw-fi textarea').first().isDisabled();
    for(const t of['xx one','xx two','xx three'])await say(t);ok(T+'three wrong guesses are kept',await said()===3);ok(T+'then one more line first',await shut());await p.screenshot({path:`${OUT}/${lang}-4.png`});
-   for(let k=0;k<7;k++)await tap('.cab-lay button.wpc',700);ok(T+'the whole drawing: write again',!await shut());const bt=await p.locator('.cab-lay button.wpc:visible').count();await say('xx four');ok(T+'after one guess for all of it, nine words may come',await p.locator('.cab-lay button.wpc:visible').count()>bt);await p.screenshot({path:`${OUT}/${lang}-5.png`});
+   /* the button of one more line, not More at the top */const ln='.cab-lay button.wpc:not(.tw-mo)';for(let k=0;k<7;k++)await tap(ln,700);ok(T+'the whole drawing: write again',!await shut());const bt=await p.locator('.cab-lay button.wpc:visible').count();await say('xx four');ok(T+'after one guess for all of it, nine words may come',await p.locator('.cab-lay button.wpc:visible').count()>bt);await p.screenshot({path:`${OUT}/${lang}-5.png`});
    await say('a cat');ok(T+'the right word is right',await see('.cab-lay .dw-sl.nm'));await p.screenshot({path:`${OUT}/${lang}-6.png`});
-  }catch(e){ok(T+'stopped: '+String(e.message||e).split('\n').slice(0,2).join(' '),false);await p.screenshot({path:`${OUT}/${lang}-stop.png`}).catch(()=>{})}
+  }catch(e){ok(T+'stopped: '+String(e.message||e).split('\n').slice(0,4).join(' '),false);await p.screenshot({path:`${OUT}/${lang}-stop.png`}).catch(()=>{})}
   ok(T+'no error on the page: '+E.slice(0,2).join(' || '),!E.length);await c.close()};
  await Promise.all([one('en',false),one('ar',false)]);await one('de',true);
  console.log(bad?`${bad} of ${n} BAD: the drawing games`:`the drawing games are right, ${n} checks`);await b.close();srv.close();process.exit(bad?1:0)})();
