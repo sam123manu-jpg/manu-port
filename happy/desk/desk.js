@@ -15,7 +15,7 @@ const rpc=async(f,a,n=0)=>{const r=await cli().rpc(f,a);if(!r.error)return r.dat
 const X1=[[116,269],[280,434],[445,599],[609,764],[796,952],[961,1116],[1126,1279],[1290,1445]],X2=[[116,236],[248,368],[378,500],[510,632],[641,764],[796,952],[961,1116],[1126,1279],[1290,1445]],X3=X1.slice(0,4);
 const ROOM={};[['news','Feed'],['slow','Not behind'],['sunrise','Sky'],['shake','Shake it off'],['calm','First Light'],['min','One slow minute'],['sit','Ember’s cabin'],['heavy','A heavy day']].forEach(([k,n],i)=>ROOM[k]=[n,...X1[i],345,500]);
 [['simple','Make it simple'],['feedfix','Fix your feed'],['onestep','One step'],['habits','Habits'],['learn','Learn'],['movies','Watch'],['read','Read'],['ton','Tonight'],['card','Sunday postcard']].forEach(([k,n],i)=>ROOM[k]=[n,...X2[i],623,778]);
-[['kept','Saved'],['jar','Smile jar'],['cir','Friends'],['fut','Note to future you']].forEach(([k,n],i)=>ROOM[k]=[n,...X3[i],902,1056]);
+[['kept','Saved'],['jar','Smile jar'],['cir','Friends'],['fut','Letter to future you']].forEach(([k,n],i)=>ROOM[k]=[n,...X3[i],902,1056]);
 const OTHER={home:'Home',tour:'First visit',tell:'Help Ember glow',me:'Settings',help:'Talk to someone',two:'Play with a friend',draw:'Draw with a friend',flw:'Pick flowers',grd:'My garden'},name=k=>ROOM[k]?ROOM[k][0]:OTHER[k]||k;
 const CALM=['calm','min','heavy','help'];
 const FAULT={code:'Sign-in code was never typed in',server:'Saving did not work',script:'Something stopped working',picture:'Picture did not load',sound:'Sound or film did not load'};
