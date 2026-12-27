@@ -75,8 +75,8 @@ QUIET=[('Inviting a friend',nd('human-words/friends/test.js'),1),
  ('Coming back, iPhone',nd('feed-back/tests/comeback.js','iphone'),1),
  ('Coming back, Android',nd('feed-back/tests/comeback.js','android'),1),
  ('Menu on a laptop',nd('home-hover/tests/hover.js'),1),
- # three browsers at a time by itself, so it gets the computer alone; about 4 minutes
- ('Sign-in and notices over days',f'bash {G}/checks/over.sh {T}/n/happy',2,250)]
+ # three browsers at a time by itself, so it gets the computer alone; about 2.5 minutes each
+ ('Sign-in and notices over days, 1/2',f'bash {G}/checks/over.sh {T}/n/happy 1/2',2,150),('Sign-in and notices over days, 2/2',f'bash {G}/checks/over.sh {T}/n/happy 2/2',2,150)]
 if xmas:MAIN.append(('The Christmas postcard',nd('xmas-card/tests/look.js'),1))
 # checks that other threads bring: one line each in more.txt:  name | command with {N} for the new folder and {X} for extras
 NEW=[];MORE=[]
