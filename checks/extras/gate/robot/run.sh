@@ -21,6 +21,7 @@ echo "ready after $(( $(date +%s)-s0 )) s"
 # what goes away on purpose, and a new outside service, stand in the messages of the update's commits (all of them, not only the last one: that is "The checks of today"):  Less: KSF: reason   Hosts: a.com: reason
 M=$(git -C $R log --format=%B origin/main..HEAD); less=$(echo "$M" | sed -n 's/^Less: *//p' | paste -sd';'); hosts=$(echo "$M" | sed -n 's/^Hosts: *//p' | paste -sd';')
 cp -r $R/happy /tmp/new-happy; mkdir -p /tmp/n; rm -rf /tmp/n/happy; mv /tmp/new-happy /tmp/n/happy
+python3 -I $G/proof/parts.py break /tmp/n/happy $COPY || exit 1
 [ $g != saved-things ] || git -C $R fetch -q --depth=1 origin $(grep -o "^OLD=.[0-9a-f]*" $G/gate.py | cut -c6-) || echo "::warning::the version of 23 December could not be fetched"
 case $GITHUB_REF in refs/heads/try/en-*) export GATE_ENGLISH=1;; esac
 export R G g n only less hosts
