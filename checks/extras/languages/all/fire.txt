@@ -1,414 +1,416 @@
-# English for now, 27 Dec 2026: every = here waits for a translation. The game goes live in English first, the seven languages follow as an update.
-# Imposter by the Fire and the evening rounds it shares with Hide Ember (friend-games/db/migrate-28.sql and 29)
-# For whoever translates: the questions at the end come in pairs, and every answer to one must also fit the other. So not word for word. "who" never tells a man from a woman, and a name never gets a verb that shows it.
+# Imposter by the Fire (27 Dec 2026, extras/friend-games/db/migrate-28.sql and 29). English|Hindi (aap)|Spanish|Portugal (polite, no tu, no você)|Brazil|German|French (vous)|Arabic
+# Rules: a name never gets a verb that shows he or she, or one or many. imposter = बहरूपिया, impostor, impostor, impostor, Imposter, imposteur, دخيل. fire = अलाव, fogata, fogueira, fogueira, Feuer, feu, نار. spark = चिंगारी, chispa, faísca, faísca, Funke, étincelle, شرارة. answer = जवाब, respuesta, resposta, resposta, Antwort, réponse, إجابة. line = बात, frase, frase, frase, Satz, phrase, جملة. evening = शाम, noche, noite, noite, Abend, soir, مساء
+# The questions are at the end. The two of a pair are made for each other: every answer to one must also fit the other. Not word for word, and "who" never tells a man from a woman
 # --- the games list, the messages, the invitation
-+|DRAW::A chair by the fire is yours|=|=|=|=|=|=|=
-+|DRAW::A laugh for you|=|=|=|=|=|=|=
-+|DRAW::{1} laughs for you|=|=|=|=|=|=|=
-+|DRAW::A new line|=|=|=|=|=|=|=
-+|DRAW::{1} new lines|=|=|=|=|=|=|=
-+|DRAW::A new question|=|=|=|=|=|=|=
-+|DRAW::Answer|=|=|=|=|=|=|=
-+|DRAW::Who was it?|=|=|=|=|=|=|=
-+|DRAW::I lit a fire on Happember and kept a chair for you. One of us is the imposter, and doesn’t know it.|=|=|=|=|=|=|=
-+|DRAW::{1} lit a fire on Happember and kept a chair for you. One of us is the imposter, and doesn’t know it.|=|=|=|=|=|=|=
-+|DRAW::Imposter by the Fire|=|=|=|=|=|=|=
-+|DRAW::Our fire on Happember is burning. Come and sit down!|=|=|=|=|=|=|=
-+|DRAW::Sign in once, and you are in the game.|=|=|=|=|=|=|=
-+|DRAW::Sit down|=|=|=|=|=|=|=
-+|DRAW::The answers are open|=|=|=|=|=|=|=
-+|DRAW::The fire is out|=|=|=|=|=|=|=
-+|DRAW::{1} kept a chair for you by the fire|=|=|=|=|=|=|=
-+|DRAW::You all answer the same question. One of you got a different one, and doesn’t know it. Sign in once, and sit down.|=|=|=|=|=|=|=
-+|cabJs::Imposter by the Fire|=|=|=|=|=|=|=
-+|cabJs::New fire|=|=|=|=|=|=|=
-+|cabJs::Six fires are burning. Which one can go out?|=|=|=|=|=|=|=
-+|cabJs::{1} saved a place for you.|=|=|=|=|=|=|=
++|DRAW::A chair by the fire is yours|अलाव के पास एक कुर्सी आपकी है|Hay una silla para ti junto al fuego|Há uma cadeira para si à fogueira|Tem uma cadeira para você na fogueira|Am Feuer ist ein Stuhl für dich frei|Une chaise vous attend près du feu|لك كرسي حول النار
++|DRAW::A laugh for you|आपके लिए एक हँसी|Una risa para ti|Uma risada para si|Uma risada para você|Ein Lacher für dich|Un rire pour vous|ضحكة لك
++|DRAW::{1} laughs for you|आपके लिए {1} बार हँसी|{1} risas para ti|{1} risadas para si|{1} risadas para você|{1} Lacher für dich|{1} rires pour vous|ضحكات لك: {1}
++|DRAW::A new line|एक नई बात|Una frase nueva|Uma frase nova|Uma frase nova|Ein neuer Satz|Une nouvelle phrase|جملة جديدة
++|DRAW::{1} new lines|{1} नई बातें|{1} frases nuevas|{1} frases novas|{1} frases novas|{1} neue Sätze|{1} nouvelles phrases|جمل جديدة: {1}
++|DRAW::A new question|एक नया सवाल|Una pregunta nueva|Uma pergunta nova|Uma pergunta nova|Eine neue Frage|Une nouvelle question|سؤال جديد
++|DRAW::Answer|जवाब दें|Responder|Responder|Responder|Antworten|Répondre|إجابة
++|DRAW::Who was it?|वह कौन था?|¿Quién era?|Quem era?|Quem era?|Wer war es?|C’était qui ?|من كان؟
++|DRAW::I lit a fire on Happember and kept a chair for you. One of us is the imposter, and doesn’t know it.|Happember पर मेरा अलाव जल रहा है और एक कुर्सी आपके लिए है। हम में से एक बहरूपिया है, और उसे ख़ुद पता नहीं।|Encendí una fogata en Happember y te guardé una silla. Entre nosotros hay un impostor, y ni siquiera lo sabe.|Acendi uma fogueira no Happember e guardei uma cadeira para si. Entre nós há um impostor, e nem ele sabe.|Acendi uma fogueira no Happember e guardei uma cadeira para você. Entre nós tem um impostor, e nem ele sabe.|Ich habe auf Happember ein Feuer angezündet und dir einen Stuhl freigehalten. Jemand von uns ist der Imposter und weiß es nicht.|J’ai allumé un feu sur Happember et je vous ai gardé une chaise. L’un de nous est l’imposteur, et il ne le sait pas.|أشعلت نارًا على Happember وحجزت لك كرسيًا. بيننا دخيل، وهو نفسه لا يعرف.
++|DRAW::{1} lit a fire on Happember and kept a chair for you. One of us is the imposter, and doesn’t know it.|Happember पर {1} का अलाव जल रहा है और एक कुर्सी आपके लिए है। हम में से एक बहरूपिया है, और उसे ख़ुद पता नहीं।|Hay una fogata de {1} en Happember y una silla para ti. Entre nosotros hay un impostor, y ni siquiera lo sabe.|Há uma fogueira de {1} no Happember e uma cadeira para si. Entre nós há um impostor, e nem ele sabe.|Tem uma fogueira de {1} no Happember e uma cadeira para você. Entre nós tem um impostor, e nem ele sabe.|{1} hat auf Happember ein Feuer angezündet und dir einen Stuhl freigehalten. Jemand von uns ist der Imposter und weiß es nicht.|{1} a allumé un feu sur Happember et vous a gardé une chaise. L’un de nous est l’imposteur, et il ne le sait pas.|نار {1} مشتعلة على Happember وفيها كرسي لك. بيننا دخيل، وهو نفسه لا يعرف.
++|DRAW::Imposter by the Fire|अलाव का बहरूपिया|El impostor de la fogata|O impostor da fogueira|O impostor da fogueira|Imposter am Feuer|L’imposteur du feu de camp|الدخيل حول النار
++|DRAW::Our fire on Happember is burning. Come and sit down!|Happember पर हमारा अलाव जल रहा है। आइए, बैठिए!|Nuestra fogata en Happember ya está encendida. ¡Ven y siéntate!|A nossa fogueira no Happember já arde. Venha sentar-se!|Nossa fogueira no Happember está acesa. Venha sentar com a gente!|Unser Feuer auf Happember brennt. Komm, setz dich dazu!|Notre feu brûle sur Happember. Venez vous asseoir !|نارنا مشتعلة على Happember. مكانك بيننا!
++|DRAW::Sign in once, and you are in the game.|एक बार साइन इन करें, और आप खेल में हैं।|Inicia sesión una vez y ya estás en el juego.|Inicie sessão uma vez e já está no jogo.|Entre uma vez na conta e você já está no jogo.|Melde dich einmal an, und du bist dabei.|Connectez-vous une fois, et vous êtes dans la partie.|يكفي تسجيل الدخول مرة واحدة لدخول اللعبة.
++|DRAW::Sit down|बैठिए|Sentarme|Sentar-me|Sentar|Hinsetzen|S’asseoir|الجلوس
++|DRAW::The answers are open|जवाब खुल गए हैं|Ya se ven las respuestas|As respostas já se veem|As respostas estão abertas|Die Antworten sind offen|Les réponses sont là|الإجابات مكشوفة
++|DRAW::The fire is out|अलाव बुझ गया है|La fogata se apagó|A fogueira apagou-se|A fogueira apagou|Das Feuer ist aus|Le feu est éteint|انطفأت النار
++|DRAW::{1} kept a chair for you by the fire|अलाव के पास {1} ने आपके लिए कुर्सी रखी है|{1} te guardó una silla junto al fuego|{1} guardou-lhe uma cadeira à fogueira|{1} guardou uma cadeira para você na fogueira|{1} hat dir einen Stuhl am Feuer freigehalten|{1} vous a gardé une chaise près du feu|لك كرسي حول نار {1}
++|DRAW::You all answer the same question. One of you got a different one, and doesn’t know it. Sign in once, and sit down.|आप सब एक ही सवाल का जवाब देते हैं। एक को अलग सवाल मिला है, और उसे पता नहीं। एक बार साइन इन करें और बैठ जाइए।|Todos responden la misma pregunta. A una persona le tocó otra, y no lo sabe. Inicia sesión una vez y siéntate.|Todos respondem à mesma pergunta. A uma pessoa calhou outra, e ela não sabe. Inicie sessão uma vez e sente-se.|Todo mundo responde à mesma pergunta. Uma pessoa recebeu outra, e não sabe. Entre uma vez na conta e sente-se.|Ihr beantwortet alle dieselbe Frage. Eine Person hat eine andere bekommen und weiß es nicht. Melde dich einmal an und setz dich.|Vous répondez tous à la même question. L’un de vous en a reçu une autre, et ne le sait pas. Connectez-vous une fois, et asseyez-vous.|تجيبون كلكم عن السؤال نفسه. واحد منكم وصله سؤال آخر ولا يعرف. يكفي تسجيل الدخول مرة، ثم الجلوس.
++|cabJs::Imposter by the Fire|अलाव का बहरूपिया|El impostor de la fogata|O impostor da fogueira|O impostor da fogueira|Imposter am Feuer|L’imposteur du feu de camp|الدخيل حول النار
++|cabJs::New fire|नया अलाव|Nueva fogata|Nova fogueira|Nova fogueira|Neues Feuer|Nouveau feu|نار جديدة
++|cabJs::Six fires are burning. Which one can go out?|छह अलाव जल रहे हैं। कौन सा बुझा सकते हैं?|Hay seis fogatas encendidas. ¿Cuál se puede apagar?|Há seis fogueiras acesas. Qual se pode apagar?|Tem seis fogueiras acesas. Qual pode apagar?|Sechs Feuer brennen. Welches darf ausgehen?|Six feux brûlent. Lequel peut s’éteindre ?|ست نيران مشتعلة. أي نار يمكن أن تنطفئ؟
++|cabJs::{1} saved a place for you.|{1} ने आपके लिए जगह रखी है।|{1} te guardó un lugar.|{1} guardou-lhe um lugar.|{1} guardou um lugar para você.|{1} hat dir einen Platz freigehalten.|{1} vous a gardé une place.|لك مكان عند {1}.
 # --- how it goes, a new fire
-+|cabJs::How it goes|=|=|=|=|=|=|=
-+|cabJs::Everyone answers a question. One of you gets a different one. Some evenings, nobody does.|=|=|=|=|=|=|=
-+|cabJs::The next evening you see all the answers. Point at the one that doesn’t fit.|=|=|=|=|=|=|=
-+|cabJs::Was it yours? Talk your way out of it.|=|=|=|=|=|=|=
-+|cabJs::Point right, get away or make them laugh, and you earn a spark.|=|=|=|=|=|=|=
-+|cabJs::One of us is the imposter, and doesn’t know it.|=|=|=|=|=|=|=
-+|cabJs::Who comes to the fire?|=|=|=|=|=|=|=
-+|cabJs::Light the fire|=|=|=|=|=|=|=
-+|cabJs::Choose three to five friends.|=|=|=|=|=|=|=
-+|cabJs::One more, then the fire can burn.|=|=|=|=|=|=|=
-+|cabJs::Two more, then the fire can burn.|=|=|=|=|=|=|=
-+|cabJs::Everyone answers one question. One of you gets a different one.|=|=|=|=|=|=|=
-+|cabJs::Every place is taken.|=|=|=|=|=|=|=
-+|cabJs::Send it to your group. The first {1} who open it get a place.|=|=|=|=|=|=|=
-+|cabJs::The link brings them straight to their place.|=|=|=|=|=|=|=
-+|cabJs::Who else shall come?|=|=|=|=|=|=|=
-+|cabJs::Save a place|=|=|=|=|=|=|=
-+|cabJs::With fewer than four people the game ends.|=|=|=|=|=|=|=
-+|cabJs::The others go on without you.|=|=|=|=|=|=|=
-+|cabJs::Take this game out of Finished?|=|=|=|=|=|=|=
-+|cabJs::It is gone.|=|=|=|=|=|=|=
-+|cabJs::Did somebody write or draw something that is not okay? We look at it, and it goes out of your games now.|=|=|=|=|=|=|=
++|cabJs::How it goes|कैसे खेलें|Cómo se juega|Como se joga|Como se joga|So geht es|Comment on joue|طريقة اللعب
++|cabJs::Everyone answers a question. One of you gets a different one. Some evenings, nobody does.|सब एक सवाल का जवाब देते हैं। एक को अलग सवाल मिलता है। किसी शाम किसी को नहीं।|Todos responden una pregunta. A una persona le toca otra. Algunas noches, a nadie.|Todos respondem a uma pergunta. A uma pessoa calha outra. Há noites em que não calha a ninguém.|Todo mundo responde a uma pergunta. Uma pessoa recebe outra. Em algumas noites, ninguém recebe.|Alle beantworten eine Frage. Eine Person bekommt eine andere. An manchen Abenden niemand.|Tout le monde répond à une question. L’un de vous en reçoit une autre. Certains soirs, personne.|الكل يجيب عن سؤال. واحد منكم يصله سؤال مختلف. وفي بعض الأمسيات لا أحد.
++|cabJs::The next evening you see all the answers. Point at the one that doesn’t fit.|अगली शाम सारे जवाब दिखते हैं। जो मेल न खाए, उस पर उँगली रखें।|A la noche siguiente ves todas las respuestas. Señala la que no encaja.|Na noite seguinte vê todas as respostas. Aponte para a que não encaixa.|Na noite seguinte você vê todas as respostas. Aponte para a que não combina.|Am nächsten Abend siehst du alle Antworten. Zeig auf die, die nicht passt.|Le lendemain soir, vous voyez toutes les réponses. Montrez celle qui détonne.|في المساء التالي تظهر كل الإجابات. الإشارة تكون إلى التي لا تناسب.
++|cabJs::Was it yours? Talk your way out of it.|वह आपका जवाब था? बातों से बच निकलिए।|¿Era la tuya? Sal del apuro hablando.|Era a sua? Safe-se com conversa.|Era a sua? Escape na conversa.|War es deine? Red dich raus.|C’était la vôtre ? Tirez-vous-en en parlant.|هل كانت إجابتك؟ الكلام هو المخرج.
++|cabJs::Point right, get away or make them laugh, and you earn a spark.|सही पहचानें, बच निकलें या हँसाएँ, तो एक चिंगारी आपकी।|Acierta, líbrate o hazlos reír, y ganas una chispa.|Acerte, escape ou faça rir, e ganha uma faísca.|Acerte, escape ou faça rir, e você ganha uma faísca.|Zeig richtig, komm davon oder bring sie zum Lachen: Dafür gibt es einen Funken.|Trouvez, échappez-vous ou faites rire, et vous gagnez une étincelle.|الإشارة الصحيحة أو النجاة أو إضحاكهم: لكل منها شرارة.
++|cabJs::One of us is the imposter, and doesn’t know it.|हम में से एक बहरूपिया है, और उसे ख़ुद पता नहीं।|Entre nosotros hay un impostor, y no lo sabe.|Entre nós há um impostor, e nem ele sabe.|Entre nós tem um impostor, e nem ele sabe.|Jemand von uns ist der Imposter und weiß es nicht.|L’un de nous est l’imposteur, et ne le sait pas.|بيننا دخيل، وهو نفسه لا يعرف.
++|cabJs::Who comes to the fire?|अलाव के पास कौन आएगा?|¿Quién viene a la fogata?|Quem vem à fogueira?|Quem vem para a fogueira?|Wer kommt ans Feuer?|Qui vient près du feu ?|من يأتي إلى النار؟
++|cabJs::Light the fire|अलाव जलाएँ|Encender|Acender|Acender|Anzünden|Allumer le feu|إشعال النار
++|cabJs::Choose three to five friends.|तीन से पाँच दोस्त चुनें।|Elige de tres a cinco amistades.|Escolha três a cinco amigos.|Escolha de três a cinco amigos.|Wähle drei bis fünf Freunde.|Choisissez de trois à cinq amis.|من ثلاثة إلى خمسة أصدقاء.
++|cabJs::One more, then the fire can burn.|एक और, फिर अलाव जलेगा।|Uno más, y se puede encender.|Mais um, e já pode arder.|Mais um, e já dá para acender.|Noch eine Person, dann kann es brennen.|Encore un, et le feu peut prendre.|صديق آخر، ثم تشتعل النار.
++|cabJs::Two more, then the fire can burn.|दो और, फिर अलाव जलेगा।|Dos más, y se puede encender.|Mais dois, e já pode arder.|Mais dois, e já dá para acender.|Noch zwei, dann kann es brennen.|Encore deux, et le feu peut prendre.|صديقان آخران، ثم تشتعل النار.
++|cabJs::Everyone answers one question. One of you gets a different one.|सब एक सवाल का जवाब देते हैं। एक को अलग सवाल मिलता है।|Todos responden una pregunta. A una persona le toca otra.|Todos respondem a uma pergunta. A uma pessoa calha outra.|Todo mundo responde a uma pergunta. Uma pessoa recebe outra.|Alle beantworten eine Frage. Eine Person bekommt eine andere.|Tout le monde répond à une question. L’un de vous en reçoit une autre.|الكل يجيب عن سؤال. واحد منكم يصله سؤال مختلف.
++|cabJs::Every place is taken.|हर जगह भर चुकी है।|No quedan lugares.|Já não há lugares.|Não tem mais lugar.|Alle Plätze sind besetzt.|Toutes les places sont prises.|كل الأماكن محجوزة.
++|cabJs::Send it to your group. The first {1} who open it get a place.|इसे अपने ग्रुप में भेजें। सबसे पहले खोलने वाले {1} लोगों को जगह मिलेगी।|Envíalo a tu grupo. Las primeras {1} personas que lo abran tienen lugar.|Envie-o ao seu grupo. As primeiras {1} pessoas a abrir ficam com lugar.|Mande para o seu grupo. As primeiras {1} pessoas que abrirem ganham um lugar.|Schick ihn in deine Gruppe. Die ersten {1}, die ihn öffnen, bekommen einen Platz.|Envoyez-le à votre groupe. Les {1} premières personnes à l’ouvrir ont une place.|الرابط لمجموعتك. أول {1} يفتحونه لهم مكان.
++|cabJs::The link brings them straight to their place.|लिंक उन्हें सीधे उनकी जगह ले आता है।|El enlace lleva directo a su lugar.|O link leva-os direto ao seu lugar.|O link leva direto para o lugar.|Der Link führt direkt an den Platz.|Le lien mène chaque personne droit à sa place.|الرابط يوصلهم إلى مكانهم مباشرة.
++|cabJs::Who else shall come?|और कौन आए?|¿Quién más viene?|Quem mais vem?|Quem mais vem?|Wer soll noch kommen?|Qui d’autre vient ?|من يأتي أيضًا؟
++|cabJs::Save a place|जगह रखें|Guardar lugar|Guardar lugar|Guardar lugar|Platz freihalten|Garder une place|حجز مكان
++|cabJs::With fewer than four people the game ends.|चार से कम लोग हों तो खेल ख़त्म हो जाता है।|Con menos de cuatro personas, el juego termina.|Com menos de quatro pessoas, o jogo acaba.|Com menos de quatro pessoas, o jogo acaba.|Mit weniger als vier Leuten endet das Spiel.|À moins de quatre, la partie s’arrête.|تنتهي اللعبة إذا بقي أقل من أربعة.
++|cabJs::The others go on without you.|बाक़ी लोग आपके बिना खेलते रहेंगे।|Los demás siguen sin ti.|Os outros continuam sem si.|Os outros continuam sem você.|Die anderen machen ohne dich weiter.|Les autres continuent sans vous.|يكمل الآخرون من دونك.
++|cabJs::Take this game out of Finished?|यह खेल पूरे हुए खेलों से हटाएँ?|¿Quitar este juego de los terminados?|Tirar este jogo dos terminados?|Tirar este jogo dos terminados?|Dieses Spiel aus den Fertigen nehmen?|Retirer cette partie des parties finies ?|إزالة هذه اللعبة من المنتهية؟
++|cabJs::It is gone.|हट गया।|Ya no está.|Já não está.|Não está mais lá.|Er ist weg.|C’est retiré.|حُذفت.
++|cabJs::Did somebody write or draw something that is not okay? We look at it, and it goes out of your games now.|क्या किसी ने कुछ ऐसा लिखा या बनाया जो ठीक नहीं? हम उसे देखेंगे, और यह अभी आपके खेलों से हट जाएगा।|¿Alguien escribió o dibujó algo que no está bien? Lo revisamos, y lo quitamos ya de tus juegos.|Alguém escreveu ou desenhou algo que não está bem? Nós vemos, e o jogo sai já dos seus.|Alguém escreveu ou desenhou algo que não é legal? A gente olha, e o jogo já sai dos seus.|Hat jemand etwas geschrieben oder gemalt, das nicht in Ordnung ist? Wir sehen es uns an, und das Spiel verschwindet jetzt bei dir.|Quelqu’un a écrit ou dessiné quelque chose qui ne va pas ? Nous allons vérifier, et la partie disparaît tout de suite de vos jeux.|هل كتب أحد أو رسم شيئًا غير لائق؟ سنراجعه، وتخرج اللعبة الآن من ألعابك.
 # --- the question
-+|cabJs::Your first question.|=|=|=|=|=|=|=
-+|cabJs::A new question.|=|=|=|=|=|=|=
-+|cabJs::Another answer?|=|=|=|=|=|=|=
-+|cabJs::That is my answer|=|=|=|=|=|=|=
-+|cabJs::Your answer|=|=|=|=|=|=|=
-+|cabJs::Your number|=|=|=|=|=|=|=
-+|cabJs::A number|=|=|=|=|=|=|=
-+|cabJs::A word|=|=|=|=|=|=|=
-+|cabJs::A drawing|=|=|=|=|=|=|=
-+|cabJs::One of us|=|=|=|=|=|=|=
-+|cabJs::Say what you really think. The others see it when the answers open.|=|=|=|=|=|=|=
-+|cabJs::Nobody sees it before the answers open.|=|=|=|=|=|=|=
-+|cabJs::This paper is full.|=|=|=|=|=|=|=
++|cabJs::Your first question.|आपका पहला सवाल।|Tu primera pregunta.|A sua primeira pergunta.|Sua primeira pergunta.|Deine erste Frage.|Votre première question.|سؤالك الأول.
++|cabJs::A new question.|एक नया सवाल।|Una pregunta nueva.|Uma pergunta nova.|Uma pergunta nova.|Eine neue Frage.|Une nouvelle question.|سؤال جديد.
++|cabJs::Another answer?|कोई और जवाब?|¿Otra respuesta?|Outra resposta?|Outra resposta?|Eine andere Antwort?|Une autre réponse ?|إجابة أخرى؟
++|cabJs::That is my answer|यही मेरा जवाब है|Esa es mi respuesta|É a minha resposta|É a minha resposta|Das ist meine Antwort|C’est ma réponse|هذه إجابتي
++|cabJs::Your answer|आपका जवाब|Tu respuesta|A sua resposta|Sua resposta|Deine Antwort|Votre réponse|إجابتك
++|cabJs::Your number|आपकी संख्या|Tu número|O seu número|Seu número|Deine Zahl|Votre nombre|رقمك
++|cabJs::A number|एक संख्या|Un número|Um número|Um número|Eine Zahl|Un nombre|رقم
++|cabJs::A word|एक शब्द|Una palabra|Uma palavra|Uma palavra|Ein Wort|Un mot|كلمة
++|cabJs::A drawing|एक चित्र|Un dibujo|Um desenho|Um desenho|Ein Bild|Un dessin|رسمة
++|cabJs::One of us|हम में से एक|Uno de nosotros|Um de nós|Um de nós|Jemand von uns|L’un de nous|واحد منا
++|cabJs::Say what you really think. The others see it when the answers open.|जो सच में सोचते हैं, वही कहें। जवाब खुलने पर ही बाक़ी लोग इसे देखेंगे।|Di lo que piensas de verdad. Los demás lo ven cuando se abran las respuestas.|Diga o que pensa mesmo. Os outros só veem quando as respostas abrirem.|Diga o que você pensa de verdade. Os outros só veem quando as respostas abrirem.|Sag, was du wirklich denkst. Die anderen sehen es, wenn die Antworten aufgehen.|Dites ce que vous pensez vraiment. Les autres le verront à l’ouverture des réponses.|ما تفكر فيه حقًا. يراه الآخرون حين تُكشف الإجابات.
++|cabJs::Nobody sees it before the answers open.|जवाब खुलने से पहले इसे कोई नहीं देखता।|Nadie lo ve antes de que se abran las respuestas.|Ninguém o vê antes de as respostas abrirem.|Ninguém vê antes de as respostas abrirem.|Niemand sieht sie, bevor die Antworten aufgehen.|Personne ne la voit avant l’ouverture des réponses.|لا يراها أحد قبل كشف الإجابات.
++|cabJs::This paper is full.|यह काग़ज़ भर गया है।|Esta hoja está llena.|Esta folha está cheia.|Esta folha está cheia.|Dieses Blatt ist voll.|Cette feuille est pleine.|امتلأت هذه الورقة.
 # --- waiting
-+|cabJs::The answers open {1}|=|=|=|=|=|=|=
-+|cabJs::today at {1}|=|=|=|=|=|=|=
-+|cabJs::tomorrow at {1}|=|=|=|=|=|=|=
-+|cabJs::{1} at {2}|=|=|=|=|=|=|=
-+|cabJs::The fire is low|=|=|=|=|=|=|=
-+|cabJs::Not enough of you have answered. It burns again when somebody does.|=|=|=|=|=|=|=
-+|cabJs::Not enough of you had answered, so it waits one more evening.|=|=|=|=|=|=|=
-+|cabJs::Your group still needs the link.|=|=|=|=|=|=|=
-+|cabJs::The link is still missing for {1}.|=|=|=|=|=|=|=
-+|cabJs::With {1}. You are done until then.|=|=|=|=|=|=|=
-+|cabJs::You are done until then.|=|=|=|=|=|=|=
-+|cabJs::Change your answer|=|=|=|=|=|=|=
-+|cabJs::Your answer lies by the fire.|=|=|=|=|=|=|=
-+|cabJs::We wait for the evening.|=|=|=|=|=|=|=
-+|cabJs::No connection now. I send your answer later.|=|=|=|=|=|=|=
-+|cabJs::Write a question for later|=|=|=|=|=|=|=
-+|cabJs::Write a question|=|=|=|=|=|=|=
-+|cabJs::Older evenings|=|=|=|=|=|=|=
-+|cabJs::Last time: {1}|=|=|=|=|=|=|=
-+|cabJs::The funniest one|=|=|=|=|=|=|=
-+|cabJs::The funniest one, from you|=|=|=|=|=|=|=
-+|cabJs::The funniest one, from {1}|=|=|=|=|=|=|=
-+|cabJs::You were caught|=|=|=|=|=|=|=
-+|cabJs::You got away|=|=|=|=|=|=|=
-+|cabJs::{1} was caught|=|=|=|=|=|=|=
-+|cabJs::{1} got away|=|=|=|=|=|=|=
-+|cabJs::Nobody was the imposter|=|=|=|=|=|=|=
++|cabJs::The answers open {1}|जवाब {1} खुलेंगे|Las respuestas se abren {1}|As respostas abrem {1}|As respostas abrem {1}|Die Antworten gehen {1} auf|Les réponses s’ouvrent {1}|تُكشف الإجابات {1}
++|cabJs::today at {1}|आज {1} बजे|hoy a las {1}|hoje às {1}|hoje às {1}|heute um {1}|aujourd’hui à {1}|اليوم الساعة {1}
++|cabJs::tomorrow at {1}|कल {1} बजे|mañana a las {1}|amanhã às {1}|amanhã às {1}|morgen um {1}|demain à {1}|غدًا الساعة {1}
++|cabJs::{1} at {2}|{1} को {2} बजे|{1} a las {2}|{1} às {2}|{1} às {2}|{1} um {2}|{1} à {2}|{1} الساعة {2}
++|cabJs::The fire is low|अलाव धीमा पड़ गया है|La fogata está baja|A fogueira está fraca|A fogueira está fraca|Das Feuer brennt schwach|Le feu faiblit|النار ضعيفة
++|cabJs::Not enough of you have answered. It burns again when somebody does.|अभी कम जवाब आए हैं। किसी का जवाब आते ही यह फिर जलेगा।|Faltan respuestas. Vuelve a arder cuando alguien responda.|Faltam respostas. Volta a arder quando alguém responder.|Faltam respostas. Ela acende de novo quando alguém responder.|Es fehlen Antworten. Es brennt wieder, sobald jemand antwortet.|Il manque des réponses. Il repartira dès que quelqu’un répondra.|الإجابات قليلة. تشتعل من جديد حين يجيب أحد.
++|cabJs::Not enough of you had answered, so it waits one more evening.|कम जवाब आए थे, इसलिए यह एक शाम और रुकेगा।|Faltaban respuestas, así que espera una noche más.|Faltavam respostas, por isso espera mais uma noite.|Faltavam respostas, então espera mais uma noite.|Es fehlten Antworten, also wartet es noch einen Abend.|Il manquait des réponses, alors il attend un soir de plus.|كانت الإجابات قليلة، فننتظر مساءً آخر.
++|cabJs::Your group still needs the link.|आपके ग्रुप को अभी लिंक भेजना है।|Falta enviar el enlace a tu grupo.|Falta enviar o link ao seu grupo.|Falta mandar o link para o seu grupo.|Deine Gruppe braucht noch den Link.|Votre groupe attend encore le lien.|بقي إرسال الرابط إلى مجموعتك.
++|cabJs::The link is still missing for {1}.|{1} को अभी लिंक भेजना है।|Falta enviar el enlace a {1}.|Falta enviar o link a {1}.|Falta mandar o link para {1}.|Der Link fehlt noch für {1}.|Il manque encore le lien pour {1}.|بقي إرسال الرابط إلى {1}.
++|cabJs::With {1}. You are done until then.|{1} के साथ। तब तक आपका काम पूरा।|Con {1}. Hasta entonces, ya está todo.|Com {1}. Até lá, está tudo feito.|Com {1}. Até lá, está tudo certo.|Mit {1}. Bis dahin ist alles getan.|Avec {1}. D’ici là, tout est fait.|مع {1}. لا شيء عليك حتى ذلك الحين.
++|cabJs::You are done until then.|तब तक आपका काम पूरा।|Hasta entonces, ya está todo.|Até lá, está tudo feito.|Até lá, está tudo certo.|Bis dahin ist alles getan.|D’ici là, tout est fait.|لا شيء عليك حتى ذلك الحين.
++|cabJs::Change your answer|अपना जवाब बदलें|Cambiar tu respuesta|Mudar a sua resposta|Mudar sua resposta|Antwort ändern|Changer votre réponse|تغيير إجابتك
++|cabJs::Your answer lies by the fire.|आपका जवाब अलाव के पास है।|Tu respuesta está junto al fuego.|A sua resposta está junto à fogueira.|Sua resposta está perto da fogueira.|Deine Antwort liegt am Feuer.|Votre réponse est près du feu.|إجابتك بجانب النار.
++|cabJs::We wait for the evening.|हम शाम का इंतज़ार कर रहे हैं।|Esperamos la noche.|Esperamos pela noite.|Estamos esperando a noite.|Wir warten auf den Abend.|Nous attendons le soir.|ننتظر المساء.
++|cabJs::No connection now. I send your answer later.|अभी कनेक्शन नहीं है। आपका जवाब मैं बाद में भेज दूँगी।|No hay conexión ahora. Envío tu respuesta después.|Sem ligação agora. Envio a sua resposta mais tarde.|Sem conexão agora. Eu mando sua resposta depois.|Gerade keine Verbindung. Ich schicke deine Antwort später.|Pas de connexion. J’enverrai votre réponse plus tard.|لا يوجد اتصال الآن. سأرسل إجابتك لاحقًا.
++|cabJs::Write a question for later|बाद के लिए सवाल लिखें|Escribir una pregunta|Escrever uma pergunta|Escrever uma pergunta|Eine Frage schreiben|Écrire une question|سؤال لوقت لاحق
++|cabJs::Write a question|सवाल लिखें|Escribir una pregunta|Escrever uma pergunta|Escrever uma pergunta|Eine Frage schreiben|Écrire une question|كتابة سؤال
++|cabJs::Older evenings|पिछली शामें|Noches pasadas|Noites passadas|Noites passadas|Frühere Abende|Soirées passées|أمسيات سابقة
++|cabJs::Last time: {1}|पिछली बार: {1}|La última vez: {1}|Da última vez: {1}|Da última vez: {1}|Letztes Mal: {1}|La dernière fois : {1}|المرة الماضية: {1}
++|cabJs::The funniest one|सबसे मज़ेदार|Lo más gracioso|O mais engraçado|O mais engraçado|Am lustigsten|Le plus drôle|الأكثر إضحاكًا
++|cabJs::The funniest one, from you|सबसे मज़ेदार, आपकी ओर से|Lo más gracioso, y es tuyo|O mais engraçado, e é seu|O mais engraçado, e é seu|Am lustigsten, von dir|Le plus drôle, de vous|الأكثر إضحاكًا، منك
++|cabJs::The funniest one, from {1}|सबसे मज़ेदार, {1} की ओर से|Lo más gracioso, de {1}|O mais engraçado, de {1}|O mais engraçado, de {1}|Am lustigsten, von {1}|Le plus drôle, de {1}|الأكثر إضحاكًا، من {1}
++|cabJs::You were caught|आपका भेद खुल गया|Te descubrieron|Não escapou|Descobriram você|Du bist aufgeflogen|Vous n’y avez pas échappé|انكشف أمرك
++|cabJs::You got away|आपका भेद नहीं खुला|Te libraste|Escapou|Você escapou|Du bist davongekommen|Vous y avez échappé|نجوت
++|cabJs::{1} was caught|{1} का भेद खुल गया|Descubrieron a {1}|Descobriram {1}|Descobriram {1}|{1} ist aufgeflogen|On a démasqué {1}|انكشف أمر {1}
++|cabJs::{1} got away|{1} का भेद नहीं खुला|{1} se libró|{1} escapou|{1} escapou|{1} ist davongekommen|{1} y a échappé|لم ينكشف أمر {1}
++|cabJs::Nobody was the imposter|कोई बहरूपिया नहीं था|No había impostor|Não havia impostor|Não tinha impostor|Es gab keinen Imposter|Il n’y avait pas d’imposteur|لم يكن هناك دخيل
 # --- the answers are open
-+|cabJs::One of you got a different question. Who?|=|=|=|=|=|=|=
-+|cabJs::The question most of you got|=|=|=|=|=|=|=
-+|cabJs::Hold to see the question you got|=|=|=|=|=|=|=
-+|cabJs::Keep your finger on it. So nobody beside you reads it.|=|=|=|=|=|=|=
-+|cabJs::Tap the answer that doesn’t fit.|=|=|=|=|=|=|=
-+|cabJs::This question is yours, so you only watch and talk.|=|=|=|=|=|=|=
-+|cabJs::You wrote this question, so you can’t point. You can stir!|=|=|=|=|=|=|=
-+|cabJs::You point at {1}. Say why!|=|=|=|=|=|=|=
-+|cabJs::You think nobody got another question tonight.|=|=|=|=|=|=|=
-+|cabJs::That is your answer. Point at somebody else.|=|=|=|=|=|=|=
-+|cabJs::Point at {1}|=|=|=|=|=|=|=
-+|cabJs::Point at somebody|=|=|=|=|=|=|=
-+|cabJs::Point at somebody else|=|=|=|=|=|=|=
-+|cabJs::Or did you all get the same one?|=|=|=|=|=|=|=
-+|cabJs::Nobody|=|=|=|=|=|=|=
-+|cabJs::nobody|=|=|=|=|=|=|=
-+|cabJs::Nobody got a different question|=|=|=|=|=|=|=
-+|cabJs::{1} didn’t answer this time.|=|=|=|=|=|=|=
-+|cabJs::Nobody has said anything yet. Who starts?|=|=|=|=|=|=|=
-+|cabJs::Say something|=|=|=|=|=|=|=
-+|cabJs::Say one more thing|=|=|=|=|=|=|=
-+|cabJs::Take my last line back|=|=|=|=|=|=|=
-+|cabJs::We see who it was {1}. Until then you can change your mind.|=|=|=|=|=|=|=
-+|cabJs::We see who it was {1}.|=|=|=|=|=|=|=
-+|cabJs::It lies by the fire. You can say more.|=|=|=|=|=|=|=
-+|cabJs::It lies by the fire. Those were your three lines.|=|=|=|=|=|=|=
-+|cabJs::Your own question! Watch them argue.|=|=|=|=|=|=|=
-+|cabJs::You were not here for this one. You can still point.|=|=|=|=|=|=|=
-+|cabJs::You have said three things already.|=|=|=|=|=|=|=
-+|cabJs::The evening is over.|=|=|=|=|=|=|=
-+|cabJs::The answers have opened.|=|=|=|=|=|=|=
-+|cabJs::Tell everybody why it was {1}.|=|=|=|=|=|=|=
-+|cabJs::Tell everybody what you think.|=|=|=|=|=|=|=
-+|cabJs::It was {1}, because…|=|=|=|=|=|=|=
-+|cabJs::I don’t trust that answer…|=|=|=|=|=|=|=
++|cabJs::One of you got a different question. Who?|आप में से एक को अलग सवाल मिला। किसे?|A una persona le tocó otra pregunta. ¿A quién?|A uma pessoa calhou outra pergunta. A quem?|Uma pessoa recebeu outra pergunta. Quem?|Jemand von euch hatte eine andere Frage. Wer?|L’un de vous a eu une autre question. Qui ?|واحد منكم وصله سؤال آخر. من؟
++|cabJs::The question most of you got|ज़्यादातर को मिला सवाल|La pregunta de la mayoría|A pergunta da maioria|A pergunta da maioria|Die Frage der meisten|La question de la plupart|سؤال معظمكم
++|cabJs::Hold to see the question you got|अपना सवाल देखने के लिए दबाए रखें|Mantén pulsado: tu pregunta|Mantenha premido: a sua pergunta|Segure para ver a sua pergunta|Halten: deine Frage|Maintenez : votre question|لمسة طويلة تُظهر سؤالك
++|cabJs::Keep your finger on it. So nobody beside you reads it.|उँगली रखे रहें, ताकि पास बैठा कोई पढ़ न ले।|Deja el dedo encima, así nadie a tu lado la lee.|Deixe o dedo em cima, para ninguém ao lado ler.|Deixe o dedo em cima, para ninguém ao lado ler.|Lass den Finger darauf, damit neben dir niemand mitliest.|Gardez le doigt dessus, pour que personne à côté ne lise.|يبقى الإصبع عليه، حتى لا يقرأه من بجانبك.
++|cabJs::Tap the answer that doesn’t fit.|जो जवाब मेल न खाए, उसे छुएँ।|Toca la respuesta que no encaja.|Toque na resposta que não encaixa.|Toque na resposta que não combina.|Tippe auf die Antwort, die nicht passt.|Touchez la réponse qui détonne.|لمسة على الإجابة التي لا تناسب.
++|cabJs::This question is yours, so you only watch and talk.|यह सवाल आपका है, इसलिए आप बस देखें और बात करें।|Esta pregunta es tuya, así que solo miras y hablas.|Esta pergunta é sua, por isso só vê e conversa.|Esta pergunta é sua, então você só olha e conversa.|Diese Frage ist von dir, also schaust du nur zu und redest mit.|Cette question est de vous : vous regardez et vous parlez.|هذا سؤالك، فلك المشاهدة والكلام فقط.
++|cabJs::You wrote this question, so you can’t point. You can stir!|यह सवाल आपने लिखा है, इसलिए आप किसी पर उँगली नहीं रख सकते। पर माहौल गरमा सकते हैं!|Tú escribiste esta pregunta, así que no puedes señalar. ¡Pero sí avivar el fuego!|Escreveu esta pergunta, por isso não pode apontar. Mas pode atiçar o lume!|Você escreveu esta pergunta, então não pode apontar. Mas pode botar lenha na fogueira!|Du hast diese Frage geschrieben, also kannst du nicht zeigen. Aber Öl ins Feuer gießen!|Vous avez écrit cette question, donc pas de doigt pointé. Mais vous pouvez souffler sur les braises !|هذا سؤالك، فلا يمكنك الإشارة. لكن يمكنك إشعال النقاش!
++|cabJs::You point at {1}. Say why!|आपका शक {1} पर है। वजह बताइए!|Señalas a {1}. ¡Di por qué!|Aponta para {1}. Diga porquê!|Você aponta para {1}. Diga por quê!|Du zeigst auf {1}. Sag, warum!|Vous montrez {1}. Dites pourquoi !|إشارتك إلى {1}. ما السبب؟
++|cabJs::You think nobody got another question tonight.|आपको लगता है, आज किसी को अलग सवाल नहीं मिला।|Crees que esta noche a nadie le tocó otra pregunta.|Acha que esta noite ninguém teve outra pergunta.|Você acha que hoje ninguém recebeu outra pergunta.|Du glaubst, heute hatte niemand eine andere Frage.|Vous pensez que personne n’a eu d’autre question ce soir.|رأيك أن لا أحد وصله سؤال آخر الليلة.
++|cabJs::That is your answer. Point at somebody else.|यह आपका जवाब है। किसी और पर उँगली रखें।|Esa es tu respuesta. Señala otra.|Essa é a sua resposta. Aponte para outra.|Essa é a sua resposta. Aponte para outra.|Das ist deine Antwort. Zeig auf eine andere.|C’est votre réponse. Montrez-en une autre.|هذه إجابتك. الإشارة تكون إلى غيرها.
++|cabJs::Point at {1}|{1} पर उँगली रखें|Señalar a {1}|Apontar para {1}|Apontar para {1}|Auf {1} zeigen|Montrer {1}|الإشارة إلى {1}
++|cabJs::Point at somebody|किसी पर उँगली रखें|Señalar a alguien|Apontar para alguém|Apontar para alguém|Auf jemanden zeigen|Montrer quelqu’un|الإشارة إلى أحد
++|cabJs::Point at somebody else|किसी और पर उँगली रखें|Señalar a otra persona|Apontar para outra pessoa|Apontar para outra pessoa|Auf jemand anderen zeigen|Montrer quelqu’un d’autre|الإشارة إلى شخص آخر
++|cabJs::Or did you all get the same one?|या सबको एक ही सवाल मिला?|¿O les tocó a todos la misma?|Ou calhou a todos a mesma?|Ou todo mundo recebeu a mesma?|Oder hattet ihr alle dieselbe?|Ou aviez-vous tous la même ?|أم كان سؤالكم واحدًا؟
++|cabJs::Nobody|कोई नहीं|Nadie|Ninguém|Ninguém|Niemand|Personne|لا أحد
++|cabJs::nobody|कोई नहीं|nadie|ninguém|ninguém|niemand|personne|لا أحد
++|cabJs::Nobody got a different question|किसी को अलग सवाल नहीं मिला|A nadie le tocó otra pregunta|Ninguém teve outra pergunta|Ninguém recebeu outra pergunta|Niemand hatte eine andere Frage|Personne n’a eu d’autre question|لم يصل أحدًا سؤال آخر
++|cabJs::{1} didn’t answer this time.|इस बार {1} का जवाब नहीं आया।|Esta vez falta la respuesta de {1}.|Desta vez falta a resposta de {1}.|Desta vez falta a resposta de {1}.|Diesmal ohne Antwort: {1}.|Pas de réponse cette fois : {1}.|بلا إجابة هذه المرة: {1}.
++|cabJs::Nobody has said anything yet. Who starts?|अभी तक किसी ने कुछ नहीं कहा। शुरुआत कौन करेगा?|Nadie ha dicho nada todavía. ¿Quién empieza?|Ainda ninguém disse nada. Quem começa?|Ninguém disse nada ainda. Quem começa?|Noch hat niemand etwas gesagt. Wer fängt an?|Personne n’a encore rien dit. Qui commence ?|لم يتكلم أحد بعد. من يبدأ؟
++|cabJs::Say something|कुछ कहें|Decir algo|Dizer algo|Dizer algo|Etwas sagen|Dire quelque chose|قول شيء
++|cabJs::Say one more thing|एक बात और कहें|Decir algo más|Dizer mais uma coisa|Dizer mais uma coisa|Noch etwas sagen|Dire encore un mot|قول شيء آخر
++|cabJs::Take my last line back|मेरी पिछली बात हटाएँ|Quitar mi última frase|Retirar a minha última frase|Apagar minha última frase|Meinen letzten Satz löschen|Retirer ma dernière phrase|حذف جملتي الأخيرة
++|cabJs::We see who it was {1}. Until then you can change your mind.|{1} पता चलेगा कि वह कौन था। तब तक आप अपना मन बदल सकते हैं।|Sabremos quién era {1}. Hasta entonces puedes cambiar de idea.|Sabemos quem era {1}. Até lá pode mudar de ideias.|A gente descobre quem era {1}. Até lá, você pode mudar de ideia.|Wer es war, sehen wir {1}. Bis dahin kannst du es dir anders überlegen.|On saura qui c’était {1}. D’ici là, vous pouvez changer d’avis.|نعرف من كان {1}. وحتى ذلك الحين يمكنك تغيير رأيك.
++|cabJs::We see who it was {1}.|{1} पता चलेगा कि वह कौन था।|Sabremos quién era {1}.|Sabemos quem era {1}.|A gente descobre quem era {1}.|Wer es war, sehen wir {1}.|On saura qui c’était {1}.|نعرف من كان {1}.
++|cabJs::It lies by the fire. You can say more.|बात अलाव तक पहुँच गई। आप और भी कह सकते हैं।|Ya está junto al fuego. Puedes decir más.|Já está junto à fogueira. Pode dizer mais.|Já está na fogueira. Você pode dizer mais.|Er liegt am Feuer. Du kannst noch mehr sagen.|C’est près du feu. Vous pouvez en dire plus.|وصلت إلى النار. يمكنك قول المزيد.
++|cabJs::It lies by the fire. Those were your three lines.|बात अलाव तक पहुँच गई। ये आपकी तीन बातें थीं।|Ya está junto al fuego. Eran tus tres frases.|Já está junto à fogueira. Foram as suas três frases.|Já está na fogueira. Foram suas três frases.|Er liegt am Feuer. Das waren deine drei Sätze.|C’est près du feu. C’étaient vos trois phrases.|وصلت إلى النار. كانت هذه جملك الثلاث.
++|cabJs::Your own question! Watch them argue.|आपका अपना सवाल! अब बहस देखिए।|¡Tu propia pregunta! Mira cómo discuten.|A sua pergunta! Veja-os discutir.|A sua pergunta! Veja o povo discutir.|Deine eigene Frage! Schau zu, wie sie streiten.|Votre propre question ! Regardez-les débattre.|سؤالك أنت! حان وقت الفرجة على جدالهم.
++|cabJs::You were not here for this one. You can still point.|इस सवाल पर आपका जवाब नहीं था। फिर भी आप उँगली रख सकते हैं।|Esta te la perdiste. Aún puedes señalar.|Esta passou-lhe ao lado. Ainda pode apontar.|Essa você perdeu. Ainda dá para apontar.|Diese hast du verpasst. Zeigen kannst du trotzdem.|Celle-ci s’est jouée sans vous. Vous pouvez encore montrer quelqu’un.|فاتك هذا السؤال. ما زالت الإشارة ممكنة.
++|cabJs::You have said three things already.|आप तीन बातें कह चुके हैं।|Ya dijiste tres cosas.|Já disse três coisas.|Você já disse três coisas.|Du hast schon drei Dinge gesagt.|Vous avez déjà dit trois choses.|قلت ثلاثة أشياء من قبل.
++|cabJs::The evening is over.|शाम ख़त्म हो गई।|La noche terminó.|A noite acabou.|A noite acabou.|Der Abend ist vorbei.|La soirée est finie.|انتهى المساء.
++|cabJs::The answers have opened.|जवाब खुल गए हैं।|Se abrieron las respuestas.|As respostas abriram.|As respostas abriram.|Die Antworten sind offen.|Les réponses sont ouvertes.|كُشفت الإجابات.
++|cabJs::Tell everybody why it was {1}.|सबको बताइए कि शक {1} पर क्यों है।|Diles a todos por qué era {1}.|Diga a todos porque é que era {1}.|Diga a todo mundo por que era {1}.|Sag allen, warum es {1} war.|Dites à tous pourquoi c’était {1}.|لماذا {1}؟ الكل يسمع.
++|cabJs::Tell everybody what you think.|सबको अपनी राय बताइए।|Diles a todos qué piensas.|Diga a todos o que pensa.|Diga a todo mundo o que você acha.|Sag allen, was du denkst.|Dites à tous ce que vous pensez.|ما رأيك؟ الكل يسمع.
++|cabJs::It was {1}, because…|वह {1} है, क्योंकि…|Era {1}, porque…|Era {1}, porque…|Era {1}, porque…|Es war {1}, weil…|C’était {1}, parce que…|كان {1}، لأن…
++|cabJs::I don’t trust that answer…|मुझे इस जवाब पर शक है…|No me fío de esa respuesta…|Não confio nessa resposta…|Não confio nessa resposta…|Dieser Antwort traue ich nicht…|Je me méfie de cette réponse…|لا أثق بهذه الإجابة…
 # --- who was it
-+|cabJs::And it was…|=|=|=|=|=|=|=
-+|cabJs::It was nobody!|=|=|=|=|=|=|=
-+|cabJs::It was you!|=|=|=|=|=|=|=
-+|cabJs::It was {1}!|=|=|=|=|=|=|=
-+|cabJs::The imposter was|=|=|=|=|=|=|=
-+|cabJs::You got another question, but never answered it.|=|=|=|=|=|=|=
-+|cabJs::{1} got another question, but never answered it.|=|=|=|=|=|=|=
-+|cabJs::You all got the same question.|=|=|=|=|=|=|=
-+|cabJs::And they caught you.|=|=|=|=|=|=|=
-+|cabJs::And you caught them.|=|=|=|=|=|=|=
-+|cabJs::And you got away with it!|=|=|=|=|=|=|=
-+|cabJs::And got away with it.|=|=|=|=|=|=|=
-+|cabJs::You got|=|=|=|=|=|=|=
-+|cabJs::{1} got|=|=|=|=|=|=|=
-+|cabJs::Everyone else got|=|=|=|=|=|=|=
-+|cabJs::The question|=|=|=|=|=|=|=
-+|cabJs::A spark for your flame. Nobody saw it was you.|=|=|=|=|=|=|=
-+|cabJs::A spark for your flame. You were right.|=|=|=|=|=|=|=
-+|cabJs::Who pointed at whom|=|=|=|=|=|=|=
-+|cabJs::points at|=|=|=|=|=|=|=
-+|cabJs::Nobody pointed at anybody.|=|=|=|=|=|=|=
-+|cabJs::Suspicious for nothing: {1}|=|=|=|=|=|=|=
-+|cabJs::Give one laugh, to an answer or a line.|=|=|=|=|=|=|=
++|cabJs::And it was…|और वह था…|Y era…|E era…|E era…|Und es war…|Et c’était…|وكان…
++|cabJs::It was nobody!|कोई नहीं था!|¡No era nadie!|Não era ninguém!|Não era ninguém!|Es war niemand!|Ce n’était personne !|لم يكن أحد!
++|cabJs::It was you!|वह आपका जवाब था!|¡Eras tú!|Era a sua resposta!|Era você!|Du warst es!|C’était vous !|الدخيل هو أنت!
++|cabJs::It was {1}!|वह {1} का जवाब था!|¡Era {1}!|Era {1}!|Era {1}!|Es war {1}!|C’était {1} !|الدخيل هو {1}!
++|cabJs::The imposter was|बहरूपिया|El impostor era|O impostor era|O impostor era|Imposter war|L’imposteur, c’était|الدخيل
++|cabJs::You got another question, but never answered it.|आपको अलग सवाल मिला था, पर आपका जवाब नहीं आया।|Te tocó otra pregunta, pero no la respondiste.|Calhou-lhe outra pergunta, mas ficou sem resposta.|Você recebeu outra pergunta, mas não respondeu.|Du hattest eine andere Frage, hast aber nie geantwortet.|Vous aviez une autre question, restée sans réponse.|وصلك سؤال آخر، لكنه بقي بلا إجابة.
++|cabJs::{1} got another question, but never answered it.|{1} को अलग सवाल मिला था, पर जवाब नहीं आया।|A {1} le tocó otra pregunta, pero quedó sin respuesta.|A {1} calhou outra pergunta, mas ficou sem resposta.|{1} recebeu outra pergunta, mas ela ficou sem resposta.|{1} hatte eine andere Frage, hat aber nie geantwortet.|{1} avait une autre question, restée sans réponse.|سؤال {1} كان مختلفًا، لكنه بقي بلا إجابة.
++|cabJs::You all got the same question.|आप सबको एक ही सवाल मिला था।|A todos les tocó la misma pregunta.|Calhou a todos a mesma pergunta.|Todo mundo recebeu a mesma pergunta.|Ihr hattet alle dieselbe Frage.|Vous aviez tous la même question.|كان سؤالكم واحدًا.
++|cabJs::And they caught you.|और आपका भेद खुल गया।|Y te descubrieron.|E não escapou.|E descobriram você.|Und du bist aufgeflogen.|Et vous n’y avez pas échappé.|وانكشف أمرك.
++|cabJs::And you caught them.|और आप सबने पकड़ लिया।|Y descubrieron quién era.|E descobriram.|E vocês descobriram.|Und ihr habt es gemerkt.|Et vous l’avez vu.|وكشفتم الأمر.
++|cabJs::And you got away with it!|और आपका भेद नहीं खुला!|¡Y te libraste!|E escapou!|E você escapou!|Und du bist davongekommen!|Et vous y avez échappé !|ونجوت!
++|cabJs::And got away with it.|और भेद नहीं खुला।|Y nadie se dio cuenta.|E ninguém deu por isso.|E ninguém percebeu.|Und niemand hat es gemerkt.|Et personne n’a rien vu.|ولم ينتبه أحد.
++|cabJs::You got|आपका सवाल|Tu pregunta|A sua pergunta|Sua pergunta|Deine Frage|Votre question|سؤالك
++|cabJs::{1} got|{1} का सवाल|La de {1}|A de {1}|A de {1}|Frage an {1}|La question de {1}|سؤال {1}
++|cabJs::Everyone else got|बाक़ी सबका सवाल|La de los demás|A dos outros|A dos outros|Frage an alle anderen|Celle des autres|سؤال الآخرين
++|cabJs::The question|सवाल|La pregunta|A pergunta|A pergunta|Die Frage|La question|السؤال
++|cabJs::A spark for your flame. Nobody saw it was you.|आपकी लौ के लिए एक चिंगारी। किसी ने आपको नहीं पहचाना।|Una chispa para tu llama. Nadie vio que eras tú.|Uma faísca para a sua chama. Ninguém deu por si.|Uma faísca para a sua chama. Ninguém viu que era você.|Ein Funke für deine Flamme. Niemand hat dich erkannt.|Une étincelle pour votre flamme. Personne n’a vu que c’était vous.|شرارة لشعلتك. لم ينتبه إليك أحد.
++|cabJs::A spark for your flame. You were right.|आपकी लौ के लिए एक चिंगारी। आपने सही पहचाना।|Una chispa para tu llama. Acertaste.|Uma faísca para a sua chama. Acertou.|Uma faísca para a sua chama. Você acertou.|Ein Funke für deine Flamme. Du hattest recht.|Une étincelle pour votre flamme. Vous aviez raison.|شرارة لشعلتك. إشارتك كانت صحيحة.
++|cabJs::Who pointed at whom|किसका शक किस पर|Quién señaló a quién|Quem apontou para quem|Quem apontou para quem|Wer auf wen gezeigt hat|Qui a montré qui|من أشار إلى من
++|cabJs::points at|को शक है:|señala a|aponta para|aponta para|zeigt auf|montre|يشير إلى
++|cabJs::Nobody pointed at anybody.|किसी ने किसी पर उँगली नहीं रखी।|Nadie señaló a nadie.|Ninguém apontou para ninguém.|Ninguém apontou para ninguém.|Niemand hat auf jemanden gezeigt.|Personne n’a montré personne.|لم يشر أحد إلى أحد.
++|cabJs::Suspicious for nothing: {1}|बेवजह शक इन पर: {1}|Sospechas sin motivo: {1}|Suspeitas sem razão: {1}|Suspeitas à toa: {1}|Umsonst verdächtigt: {1}|Des soupçons pour rien : {1}|شكوك بلا سبب: {1}
++|cabJs::Give one laugh, to an answer or a line.|एक हँसी दें, किसी जवाब या बात को।|Regala una risa, a una respuesta o a una frase.|Dê uma risada a uma resposta ou a uma frase.|Dê uma risada para uma resposta ou uma frase.|Vergib einen Lacher, für eine Antwort oder einen Satz.|Offrez un rire, à une réponse ou à une phrase.|ضحكة واحدة، لإجابة أو لجملة.
 # --- what the evening brought
-+|cabJs::Your flame: {1}|=|=|=|=|=|=|=
-+|cabJs::You got away with it.|=|=|=|=|=|=|=
-+|cabJs::You pointed right.|=|=|=|=|=|=|=
-+|cabJs::A laugh from {1}.|=|=|=|=|=|=|=
-+|cabJs::No new spark this time. A new question is waiting.|=|=|=|=|=|=|=
-+|cabJs::The others choose who made them laugh until tomorrow. More can still come.|=|=|=|=|=|=|=
-+|cabJs::The next question|=|=|=|=|=|=|=
-+|cabJs::Your flame grew!|=|=|=|=|=|=|=
-+|cabJs::This is your flame.|=|=|=|=|=|=|=
-+|cabJs::{1} laughed at your answer!|=|=|=|=|=|=|=
-+|cabJs::{1} laughed at your drawing!|=|=|=|=|=|=|=
-+|cabJs::{1} laughed at your line!|=|=|=|=|=|=|=
++|cabJs::Your flame: {1}|आपकी लौ: {1}|Tu llama: {1}|A sua chama: {1}|Sua chama: {1}|Deine Flamme: {1}|Votre flamme : {1}|شعلتك: {1}
++|cabJs::You got away with it.|आपका भेद नहीं खुला।|Te libraste.|Escapou.|Você escapou.|Du bist davongekommen.|Vous y avez échappé.|نجوت.
++|cabJs::You pointed right.|आपने सही पहचाना।|Acertaste.|Acertou.|Você acertou.|Du hast richtig gezeigt.|Vous avez vu juste.|إشارتك كانت صحيحة.
++|cabJs::A laugh from {1}.|{1} की हँसी।|Una risa de {1}.|Uma risada de {1}.|Uma risada de {1}.|Ein Lacher von {1}.|Un rire de {1}.|ضحكة من {1}.
++|cabJs::No new spark this time. A new question is waiting.|इस बार नई चिंगारी नहीं। एक नया सवाल इंतज़ार में है।|Esta vez no hay chispa. Te espera otra pregunta.|Desta vez não há faísca. Há uma pergunta nova à espera.|Desta vez não teve faísca. Tem uma pergunta nova esperando.|Diesmal kein Funke. Eine neue Frage wartet.|Pas d’étincelle cette fois. Une nouvelle question attend.|لا شرارة هذه المرة. ينتظرك سؤال جديد.
++|cabJs::The others choose who made them laugh until tomorrow. More can still come.|बाक़ी लोग कल तक चुनेंगे कि किसने हँसाया। अभी और हँसी आ सकती है।|Los demás eligen hasta mañana quién les hizo reír. Aún puede llegar más.|Os outros escolhem até amanhã quem os fez rir. Ainda podem vir mais.|Os outros escolhem até amanhã quem fez rir. Ainda pode vir mais.|Die anderen wählen noch bis morgen, wer sie zum Lachen gebracht hat. Es kann noch mehr kommen.|Les autres choisissent jusqu’à demain qui les a fait rire. Il peut en venir d’autres.|يختار الآخرون حتى الغد من أضحكهم. قد يأتي المزيد.
++|cabJs::The next question|अगला सवाल|La siguiente|A próxima pergunta|A próxima pergunta|Die nächste Frage|La question suivante|السؤال التالي
++|cabJs::Your flame grew!|आपकी लौ बढ़ गई!|¡Tu llama creció!|A sua chama cresceu!|Sua chama cresceu!|Deine Flamme ist gewachsen!|Votre flamme a grandi !|كبرت شعلتك!
++|cabJs::This is your flame.|यह आपकी लौ है।|Esta es tu llama.|Esta é a sua chama.|Esta é a sua chama.|Das ist deine Flamme.|Voici votre flamme.|هذه شعلتك.
++|cabJs::{1} laughed at your answer!|आपके जवाब पर {1} की हँसी!|¡Una risa de {1} por tu respuesta!|Uma risada de {1} com a sua resposta!|Uma risada de {1} com a sua resposta!|Ein Lacher von {1} für deine Antwort!|Un rire de {1} pour votre réponse !|ضحكة من {1} على إجابتك!
++|cabJs::{1} laughed at your drawing!|आपके चित्र पर {1} की हँसी!|¡Una risa de {1} por tu dibujo!|Uma risada de {1} com o seu desenho!|Uma risada de {1} com o seu desenho!|Ein Lacher von {1} für dein Bild!|Un rire de {1} pour votre dessin !|ضحكة من {1} على رسمتك!
++|cabJs::{1} laughed at your line!|आपकी बात पर {1} की हँसी!|¡Una risa de {1} por tu frase!|Uma risada de {1} com a sua frase!|Uma risada de {1} com a sua frase!|Ein Lacher von {1} für deinen Satz!|Un rire de {1} pour votre phrase !|ضحكة من {1} على جملتك!
 # --- a question of your own
-+|cabJs::A question of your own, and one that is almost the same.|=|=|=|=|=|=|=
-+|cabJs::Most of us get|=|=|=|=|=|=|=
-+|cabJs::And one of us gets|=|=|=|=|=|=|=
-+|cabJs::Close to each other is best: every answer to one could be an answer to the other. It comes on one of the next evenings.|=|=|=|=|=|=|=
-+|cabJs::Add this question|=|=|=|=|=|=|=
-+|cabJs::Yours, still to come|=|=|=|=|=|=|=
-+|cabJs::Take it out|=|=|=|=|=|=|=
-+|cabJs::There are enough questions in the box. They come first.|=|=|=|=|=|=|=
-+|cabJs::These two are the same, or one is very short.|=|=|=|=|=|=|=
-+|cabJs::It comes one evening. You will not be the imposter then.|=|=|=|=|=|=|=
-+|cabJs::Something you find in Tom’s bag|=|=|=|=|=|=|=
-+|cabJs::Something you find in Tom’s fridge|=|=|=|=|=|=|=
-+|cabJs::Who would survive longest on an island?|=|=|=|=|=|=|=
-+|cabJs::Who would you take to an island?|=|=|=|=|=|=|=
-+|cabJs::How many cups of coffee a week?|=|=|=|=|=|=|=
-+|cabJs::How many hours of sleep a night?|=|=|=|=|=|=|=
-+|cabJs::Draw Tom’s car|=|=|=|=|=|=|=
-+|cabJs::Draw Tom’s dream car|=|=|=|=|=|=|=
++|cabJs::A question of your own, and one that is almost the same.|आपका अपना सवाल, और एक लगभग वैसा ही।|Una pregunta tuya, y otra casi igual.|Uma pergunta sua, e outra quase igual.|Uma pergunta sua, e outra quase igual.|Eine eigene Frage, und eine, die fast gleich ist.|Une question à vous, et une autre presque pareille.|سؤال منك، وآخر يشبهه كثيرًا.
++|cabJs::Most of us get|ज़्यादातर को मिलेगा|A la mayoría le toca|À maioria calha|A maioria recebe|Die meisten bekommen|La plupart reçoivent|معظمنا يصله
++|cabJs::And one of us gets|और एक को मिलेगा|Y a una persona le toca|E a uma pessoa calha|E uma pessoa recebe|Und eine Person bekommt|Et l’un de nous reçoit|وواحد منا يصله
++|cabJs::Close to each other is best: every answer to one could be an answer to the other. It comes on one of the next evenings.|दोनों मिलते-जुलते हों तो सबसे अच्छा: एक का हर जवाब दूसरे का भी जवाब हो सके। यह अगली किसी शाम आएगा।|Mejor si se parecen: cada respuesta a una podría servir para la otra. Saldrá una de las próximas noches.|O melhor é serem parecidas: cada resposta a uma podia servir à outra. Sai numa das próximas noites.|O melhor é serem parecidas: cada resposta de uma poderia servir para a outra. Ela aparece numa das próximas noites.|Am besten liegen sie nah beieinander: Jede Antwort auf die eine könnte auch zur anderen passen. Sie kommt an einem der nächsten Abende.|Proches, c’est mieux : chaque réponse à l’une pourrait aller à l’autre. Elle viendra un des prochains soirs.|الأفضل أن يتقاربا: كل إجابة عن الأول تصلح للثاني. سيظهر في إحدى الأمسيات القادمة.
++|cabJs::Add this question|यह सवाल जोड़ें|Añadir la pregunta|Juntar a pergunta|Adicionar pergunta|Frage hinzufügen|Ajouter la question|إضافة السؤال
++|cabJs::Yours, still to come|आपके सवाल, जो आने वाले हैं|Tuyas, por salir|Suas, por sair|Suas, ainda por vir|Von dir, noch in Wartestellung|Les vôtres, à venir|أسئلتك القادمة
++|cabJs::Take it out|हटाएँ|Quitar|Tirar|Tirar|Herausnehmen|Retirer|إزالة
++|cabJs::There are enough questions in the box. They come first.|डिब्बे में काफ़ी सवाल हैं। पहले वे आएँगे।|Ya hay bastantes preguntas en la caja. Primero salen esas.|Já há perguntas que cheguem na caixa. Essas saem primeiro.|Já tem perguntas suficientes na caixa. Elas vêm primeiro.|In der Kiste sind genug Fragen. Die kommen zuerst.|Il y a assez de questions dans la boîte. Elles passent d’abord.|في الصندوق أسئلة كافية. دورها أولًا.
++|cabJs::These two are the same, or one is very short.|दोनों एक जैसे हैं, या एक बहुत छोटा है।|Las dos son iguales, o una es muy corta.|As duas são iguais, ou uma é muito curta.|As duas são iguais, ou uma é muito curta.|Beide sind gleich, oder eine ist sehr kurz.|Les deux sont identiques, ou l’une est très courte.|السؤالان متطابقان، أو أحدهما قصير جدًا.
++|cabJs::It comes one evening. You will not be the imposter then.|यह किसी शाम आएगा। उस दिन आप बहरूपिया नहीं होंगे।|Saldrá alguna noche. Esa vez no te tocará ser el impostor.|Sai numa destas noites. Nessa não lhe calha ser o impostor.|Ela aparece numa dessas noites. Nessa, o impostor não vai ser você.|Sie kommt an einem Abend. Dann bist du nicht der Imposter.|Elle viendra un soir. Ce soir-là, l’imposteur, ce ne sera pas vous.|سيظهر في إحدى الأمسيات. ولن يكون الدخيل أنت.
++|cabJs::Something you find in Tom’s bag|टॉम के बैग में मिलने वाली कोई चीज़|Algo que hay en el bolso de Tom|Algo que se encontra na mala do Tom|Algo que tem na mochila do Tom|Etwas aus Toms Tasche|Quelque chose dans le sac de Tom|شيء في حقيبة توم
++|cabJs::Something you find in Tom’s fridge|टॉम के फ़्रिज में मिलने वाली कोई चीज़|Algo que hay en el refrigerador de Tom|Algo que se encontra no frigorífico do Tom|Algo que tem na geladeira do Tom|Etwas aus Toms Kühlschrank|Quelque chose dans le frigo de Tom|شيء في ثلاجة توم
++|cabJs::Who would survive longest on an island?|टापू पर सबसे लंबे समय तक कौन टिकेगा?|¿Quién duraría más en una isla?|Quem aguentava mais tempo numa ilha?|Quem aguentaria mais tempo numa ilha?|Wer hält es am längsten auf einer Insel aus?|Qui tiendrait le plus longtemps sur une île ?|من يصمد أطول وقت على جزيرة؟
++|cabJs::Who would you take to an island?|टापू पर आप किसे ले जाएँगे?|¿A quién llevarías a una isla?|Quem levaria para uma ilha?|Quem você levaria para uma ilha?|Wen würdest du auf eine Insel mitnehmen?|Qui emmèneriez-vous sur une île ?|من تأخذ معك إلى جزيرة؟
++|cabJs::How many cups of coffee a week?|हफ़्ते में कितने कप कॉफ़ी?|¿Cuántos cafés por semana?|Quantos cafés por semana?|Quantos cafés por semana?|Wie viele Tassen Kaffee pro Woche?|Combien de cafés par semaine ?|كم فنجان قهوة في الأسبوع؟
++|cabJs::How many hours of sleep a night?|रात में कितने घंटे की नींद?|¿Cuántas horas de sueño por noche?|Quantas horas de sono por noite?|Quantas horas de sono por noite?|Wie viele Stunden Schlaf pro Nacht?|Combien d’heures de sommeil par nuit ?|كم ساعة نوم في الليلة؟
++|cabJs::Draw Tom’s car|टॉम की कार बनाइए|Dibuja el auto de Tom|Desenhe o carro do Tom|Desenhe o carro do Tom|Male Toms Auto|Dessinez la voiture de Tom|رسمة: سيارة توم
++|cabJs::Draw Tom’s dream car|टॉम के सपनों की कार बनाइए|Dibuja el auto de los sueños de Tom|Desenhe o carro de sonho do Tom|Desenhe o carro dos sonhos do Tom|Male Toms Traumauto|Dessinez la voiture de rêve de Tom|رسمة: سيارة أحلام توم
 # --- older evenings, the fire is out
-+|cabJs::What happened by our fire.|=|=|=|=|=|=|=
-+|cabJs::The first evening is still to come.|=|=|=|=|=|=|=
-+|cabJs::The fire is out|=|=|=|=|=|=|=
-+|cabJs::It burned for one question. With fewer than four people it can’t go on.|=|=|=|=|=|=|=
-+|cabJs::It burned for {1} questions. With fewer than four people it can’t go on.|=|=|=|=|=|=|=
-+|cabJs::There were not enough people for it.|=|=|=|=|=|=|=
-+|cabJs::Look at the older evenings|=|=|=|=|=|=|=
-+|cabJs::Light a new one|=|=|=|=|=|=|=
-+|cabJs::That was our fire.|=|=|=|=|=|=|=
++|cabJs::What happened by our fire.|हमारे अलाव के पास क्या-क्या हुआ।|Lo que pasó junto a nuestro fuego.|O que se passou à nossa fogueira.|O que rolou na nossa fogueira.|Was an unserem Feuer passiert ist.|Ce qui s’est passé près de notre feu.|ما حدث حول نارنا.
++|cabJs::The first evening is still to come.|पहली शाम अभी आनी है।|La primera noche está por venir.|A primeira noite ainda está para vir.|A primeira noite ainda está por vir.|Der erste Abend kommt noch.|La première soirée est encore à venir.|المساء الأول لم يأتِ بعد.
++|cabJs::The fire is out|अलाव बुझ गया है|La fogata se apagó|A fogueira apagou-se|A fogueira apagou|Das Feuer ist aus|Le feu est éteint|انطفأت النار
++|cabJs::It burned for one question. With fewer than four people it can’t go on.|यह एक सवाल तक जला। चार से कम लोगों में यह आगे नहीं चल सकता।|Ardió durante una pregunta. Con menos de cuatro personas no puede seguir.|Ardeu durante uma pergunta. Com menos de quatro pessoas não pode continuar.|Queimou por uma pergunta. Com menos de quatro pessoas não dá para continuar.|Es brannte eine Frage lang. Mit weniger als vier Leuten geht es nicht weiter.|Il a brûlé le temps d’une question. À moins de quatre, il ne peut pas continuer.|اشتعلت لسؤال واحد. لا تستمر بأقل من أربعة.
++|cabJs::It burned for {1} questions. With fewer than four people it can’t go on.|यह {1} सवालों तक जला। चार से कम लोगों में यह आगे नहीं चल सकता।|Ardió durante {1} preguntas. Con menos de cuatro personas no puede seguir.|Ardeu durante {1} perguntas. Com menos de quatro pessoas não pode continuar.|Queimou por {1} perguntas. Com menos de quatro pessoas não dá para continuar.|Es brannte {1} Fragen lang. Mit weniger als vier Leuten geht es nicht weiter.|Il a brûlé le temps de {1} questions. À moins de quatre, il ne peut pas continuer.|عدد الأسئلة التي اشتعلت لها: {1}. لا تستمر بأقل من أربعة.
++|cabJs::There were not enough people for it.|इसके लिए लोग कम थे।|No había suficiente gente.|Não havia gente que chegasse.|Não tinha gente suficiente.|Es waren zu wenige dafür.|Il n’y avait pas assez de monde.|لم يكن العدد كافيًا.
++|cabJs::Look at the older evenings|पिछली शामें देखें|Ver las noches pasadas|Ver as noites passadas|Ver as noites passadas|Frühere Abende ansehen|Voir les soirées passées|عرض الأمسيات السابقة
++|cabJs::Light a new one|नया अलाव जलाएँ|Encender otra|Acender outra|Acender outra|Ein neues anzünden|En allumer un autre|إشعال نار جديدة
++|cabJs::That was our fire.|यह हमारा अलाव था।|Esa fue nuestra fogata.|Foi a nossa fogueira.|Essa foi a nossa fogueira.|Das war unser Feuer.|C’était notre feu.|كانت هذه نارنا.
 # --- in the list of games
-+|cabJs::Ends {1}|=|=|=|=|=|=|=
-+|cabJs::Opens {1}|=|=|=|=|=|=|=
-+|cabJs::Your answer is missing|=|=|=|=|=|=|=
++|cabJs::Ends {1}|{1} ख़त्म|Termina {1}|Acaba {1}|Termina {1}|Endet {1}|Se termine {1}|تنتهي {1}
++|cabJs::Opens {1}|{1} खुलेगा|Se abre {1}|Abre {1}|Abre {1}|Öffnet {1}|S’ouvre {1}|تُكشف {1}
++|cabJs::Your answer is missing|आपका जवाब बाक़ी है|Falta tu respuesta|Falta a sua resposta|Falta a sua resposta|Deine Antwort fehlt|Il manque votre réponse|بقيت إجابتك
 # --- the questions: number of the pair, first and second one (FIREQ in ember/cabin.js, fire_pair in migrate-29)
-+|cabJs::Who would survive a zombie attack?|=|=|=|=|=|=|=
-+|cabJs::Who cries at adverts?|=|=|=|=|=|=|=
-+|cabJs::Who would you call from prison?|=|=|=|=|=|=|=
-+|cabJs::Who would you never lend money to?|=|=|=|=|=|=|=
-+|cabJs::Who would be the best boss?|=|=|=|=|=|=|=
-+|cabJs::Who would be a terrible flatmate?|=|=|=|=|=|=|=
-+|cabJs::Who could talk their way out of a speeding ticket?|=|=|=|=|=|=|=
-+|cabJs::Who would cause a scene at a wedding?|=|=|=|=|=|=|=
-+|cabJs::Who would win a cooking show?|=|=|=|=|=|=|=
-+|cabJs::Who has burned water?|=|=|=|=|=|=|=
-+|cabJs::Who would you trust with your phone for a day?|=|=|=|=|=|=|=
-+|cabJs::Who reads other people’s messages on the bus?|=|=|=|=|=|=|=
-+|cabJs::Who would make the best spy?|=|=|=|=|=|=|=
-+|cabJs::Who can’t keep a secret for five minutes?|=|=|=|=|=|=|=
-+|cabJs::Who will be famous one day?|=|=|=|=|=|=|=
-+|cabJs::Who will still be paying off a gym they never visit?|=|=|=|=|=|=|=
-+|cabJs::Who gives the best advice?|=|=|=|=|=|=|=
-+|cabJs::Who gives the worst advice with the most confidence?|=|=|=|=|=|=|=
-+|cabJs::Who would you want beside you on a desert island?|=|=|=|=|=|=|=
-+|cabJs::Who would you vote off the island first?|=|=|=|=|=|=|=
-+|cabJs::Who is secretly a cat?|=|=|=|=|=|=|=
-+|cabJs::Who is secretly eighty years old?|=|=|=|=|=|=|=
-+|cabJs::Who would forget their own birthday?|=|=|=|=|=|=|=
-+|cabJs::Who starts planning their birthday in spring?|=|=|=|=|=|=|=
-+|cabJs::Who would adopt six dogs?|=|=|=|=|=|=|=
-+|cabJs::Who talks to their plants?|=|=|=|=|=|=|=
-+|cabJs::Who would win an argument with a wall?|=|=|=|=|=|=|=
-+|cabJs::Who apologises to furniture?|=|=|=|=|=|=|=
-+|cabJs::Who would run a marathon for a free T-shirt?|=|=|=|=|=|=|=
-+|cabJs::Who would take the lift for one floor?|=|=|=|=|=|=|=
-+|cabJs::Who is always early?|=|=|=|=|=|=|=
-+|cabJs::Who says "five minutes away" from the shower?|=|=|=|=|=|=|=
-+|cabJs::Who would you let choose your haircut?|=|=|=|=|=|=|=
-+|cabJs::Who should never be near scissors?|=|=|=|=|=|=|=
-+|cabJs::Who could live without the internet?|=|=|=|=|=|=|=
-+|cabJs::Who has too many tabs open right now?|=|=|=|=|=|=|=
-+|cabJs::Who would become a millionaire by accident?|=|=|=|=|=|=|=
-+|cabJs::Who would lose a winning lottery ticket?|=|=|=|=|=|=|=
-+|cabJs::Who tells the best stories?|=|=|=|=|=|=|=
-+|cabJs::Who tells the same story every time?|=|=|=|=|=|=|=
-+|cabJs::Who would be the villain in a film?|=|=|=|=|=|=|=
-+|cabJs::Who would die first in a horror film?|=|=|=|=|=|=|=
-+|cabJs::Who would sing in front of a thousand people?|=|=|=|=|=|=|=
-+|cabJs::Who sings the wrong words at full volume?|=|=|=|=|=|=|=
-+|cabJs::Who would you want as your lawyer?|=|=|=|=|=|=|=
-+|cabJs::Who would confess to something they didn’t do?|=|=|=|=|=|=|=
-+|cabJs::Who would move to another country tomorrow?|=|=|=|=|=|=|=
-+|cabJs::Who packs three suitcases for a weekend?|=|=|=|=|=|=|=
-+|cabJs::Who would share their last chip with you?|=|=|=|=|=|=|=
-+|cabJs::Who says "I’m not hungry" and then eats yours?|=|=|=|=|=|=|=
-+|cabJs::Who would make a good king or queen?|=|=|=|=|=|=|=
-+|cabJs::Who would start a cult by accident?|=|=|=|=|=|=|=
-+|cabJs::Who gets on with everybody’s parents?|=|=|=|=|=|=|=
-+|cabJs::Who flirts without noticing?|=|=|=|=|=|=|=
-+|cabJs::Who would you take to a posh dinner?|=|=|=|=|=|=|=
-+|cabJs::Who would get thrown out of a museum?|=|=|=|=|=|=|=
-+|cabJs::Who would fix your computer?|=|=|=|=|=|=|=
-+|cabJs::Who thinks the cloud is in the sky?|=|=|=|=|=|=|=
-+|cabJs::Who would win at hide and seek?|=|=|=|=|=|=|=
-+|cabJs::Who has fallen asleep in the strangest place?|=|=|=|=|=|=|=
-+|cabJs::Who would notice first that you got a haircut?|=|=|=|=|=|=|=
-+|cabJs::Who wouldn’t notice if you grew a beard?|=|=|=|=|=|=|=
-+|cabJs::Who would climb Everest?|=|=|=|=|=|=|=
-+|cabJs::Who gets out of breath tying their shoes?|=|=|=|=|=|=|=
-+|cabJs::Who would you trust to pack your parachute?|=|=|=|=|=|=|=
-+|cabJs::Who presses buttons to see what they do?|=|=|=|=|=|=|=
-+|cabJs::Who would be the strictest teacher?|=|=|=|=|=|=|=
-+|cabJs::Who was asked to leave the classroom most often?|=|=|=|=|=|=|=
-+|cabJs::Who has the best taste in music?|=|=|=|=|=|=|=
-+|cabJs::Whose playlist would clear a room?|=|=|=|=|=|=|=
-+|cabJs::Who would write a book about their life?|=|=|=|=|=|=|=
-+|cabJs::Who already talks like a podcast?|=|=|=|=|=|=|=
-+|cabJs::How many times a day do you check your phone?|=|=|=|=|=|=|=
-+|cabJs::How many times a day do you think about lunch?|=|=|=|=|=|=|=
-+|cabJs::How many hours do you sleep on a perfect Sunday?|=|=|=|=|=|=|=
-+|cabJs::How many hours could you survive in a lift with a stranger?|=|=|=|=|=|=|=
-+|cabJs::How many slices of pizza can you eat?|=|=|=|=|=|=|=
-+|cabJs::How many cups of coffee are too many?|=|=|=|=|=|=|=
-+|cabJs::How many strangers out of ten could you beat at arm wrestling?|=|=|=|=|=|=|=
-+|cabJs::How good are you at dancing, out of ten?|=|=|=|=|=|=|=
-+|cabJs::How many minutes do you take in the shower?|=|=|=|=|=|=|=
-+|cabJs::How many minutes late are you usually?|=|=|=|=|=|=|=
-+|cabJs::How many alarms do you set?|=|=|=|=|=|=|=
-+|cabJs::How many times do you say sorry in a day?|=|=|=|=|=|=|=
-+|cabJs::How many days could you wear the same socks?|=|=|=|=|=|=|=
-+|cabJs::How many days could you go without the internet?|=|=|=|=|=|=|=
-+|cabJs::How many unread messages do you have right now?|=|=|=|=|=|=|=
-+|cabJs::How many contacts in your phone are strangers by now?|=|=|=|=|=|=|=
-+|cabJs::At what age are people really grown up?|=|=|=|=|=|=|=
-+|cabJs::How old do you feel on a Monday morning?|=|=|=|=|=|=|=
-+|cabJs::How many biscuits count as one portion?|=|=|=|=|=|=|=
-+|cabJs::How many pillows does a bed need?|=|=|=|=|=|=|=
-+|cabJs::How many friends would help you move a sofa?|=|=|=|=|=|=|=
-+|cabJs::How many people know your most embarrassing story?|=|=|=|=|=|=|=
-+|cabJs::How many steps did you walk on your laziest day?|=|=|=|=|=|=|=
-+|cabJs::How many photos did you take on your last holiday?|=|=|=|=|=|=|=
-+|cabJs::How many euros would it take for you to shave your head?|=|=|=|=|=|=|=
-+|cabJs::How much is too much for a pair of shoes?|=|=|=|=|=|=|=
-+|cabJs::How many countries could you point to on a map?|=|=|=|=|=|=|=
-+|cabJs::How many songs do you know completely by heart?|=|=|=|=|=|=|=
-+|cabJs::How many minutes could you stay silent at a party?|=|=|=|=|=|=|=
-+|cabJs::How many minutes could you talk about cheese?|=|=|=|=|=|=|=
-+|cabJs::How many hot dogs could you eat in an hour?|=|=|=|=|=|=|=
-+|cabJs::How many times have you seen your favourite film?|=|=|=|=|=|=|=
-+|cabJs::How many plants have you killed?|=|=|=|=|=|=|=
-+|cabJs::How many umbrellas have you lost?|=|=|=|=|=|=|=
-+|cabJs::How many kisses is normal when you greet somebody?|=|=|=|=|=|=|=
-+|cabJs::How many times do you press the lift button?|=|=|=|=|=|=|=
-+|cabJs::How many hours of TV can you watch in one go?|=|=|=|=|=|=|=
-+|cabJs::How many hours of work a day are enough?|=|=|=|=|=|=|=
-+|cabJs::How brave are you, out of ten?|=|=|=|=|=|=|=
-+|cabJs::How tidy is your room right now, out of ten?|=|=|=|=|=|=|=
-+|cabJs::How many children is too many?|=|=|=|=|=|=|=
-+|cabJs::How many cats is too many?|=|=|=|=|=|=|=
-+|cabJs::How many weeks could you live with your parents again?|=|=|=|=|=|=|=
-+|cabJs::How many weeks does your phone survive before the screen breaks?|=|=|=|=|=|=|=
-+|cabJs::How many seconds do you wait before you eat something hot?|=|=|=|=|=|=|=
-+|cabJs::How many seconds is food on the floor still fine?|=|=|=|=|=|=|=
-+|cabJs::How many chairs do you own?|=|=|=|=|=|=|=
-+|cabJs::How many pairs of shoes do you really wear?|=|=|=|=|=|=|=
-+|cabJs::What would you save from a burning house?|=|=|=|=|=|=|=
-+|cabJs::What would you be embarrassed to show your grandma?|=|=|=|=|=|=|=
-+|cabJs::What smells better than it tastes?|=|=|=|=|=|=|=
-+|cabJs::What do you eat when nobody is watching?|=|=|=|=|=|=|=
-+|cabJs::What should never be on a pizza?|=|=|=|=|=|=|=
-+|cabJs::What is always at the back of your fridge?|=|=|=|=|=|=|=
-+|cabJs::What would you ban if you were president?|=|=|=|=|=|=|=
-+|cabJs::What do you complain about most?|=|=|=|=|=|=|=
-+|cabJs::What’s the worst thing to hear from a surgeon?|=|=|=|=|=|=|=
-+|cabJs::What’s the worst thing to hear on a first date?|=|=|=|=|=|=|=
-+|cabJs::What would your autobiography be called?|=|=|=|=|=|=|=
-+|cabJs::What will be written on your gravestone?|=|=|=|=|=|=|=
-+|cabJs::What do you need to feel at home?|=|=|=|=|=|=|=
-+|cabJs::What do you always forget when you travel?|=|=|=|=|=|=|=
-+|cabJs::What would you bring to a picnic?|=|=|=|=|=|=|=
-+|cabJs::What would you use as a weapon in the kitchen?|=|=|=|=|=|=|=
-+|cabJs::What makes a good friend?|=|=|=|=|=|=|=
-+|cabJs::What makes a good sandwich?|=|=|=|=|=|=|=
-+|cabJs::What scares you more than it should?|=|=|=|=|=|=|=
-+|cabJs::What did you find in your last pair of old trousers?|=|=|=|=|=|=|=
-+|cabJs::What’s the best present for somebody you hate?|=|=|=|=|=|=|=
-+|cabJs::What’s the best present for your mother?|=|=|=|=|=|=|=
-+|cabJs::What would you shout from a mountain?|=|=|=|=|=|=|=
-+|cabJs::What do you say when you stub your toe?|=|=|=|=|=|=|=
-+|cabJs::What’s the first thing you do in the morning?|=|=|=|=|=|=|=
-+|cabJs::What do you do when you should be working?|=|=|=|=|=|=|=
-+|cabJs::What would aliens find strange about us?|=|=|=|=|=|=|=
-+|cabJs::What do you find strange about rich people?|=|=|=|=|=|=|=
-+|cabJs::What animal would be rudest if it could talk?|=|=|=|=|=|=|=
-+|cabJs::What animal is most like your family?|=|=|=|=|=|=|=
-+|cabJs::What’s a good name for a boat?|=|=|=|=|=|=|=
-+|cabJs::What’s a bad name for a baby?|=|=|=|=|=|=|=
-+|cabJs::What would you do with a million euros first?|=|=|=|=|=|=|=
-+|cabJs::What would you do on your last day on earth?|=|=|=|=|=|=|=
-+|cabJs::What’s your secret talent?|=|=|=|=|=|=|=
-+|cabJs::What’s your worst habit?|=|=|=|=|=|=|=
-+|cabJs::What makes a party good?|=|=|=|=|=|=|=
-+|cabJs::What makes a funeral good?|=|=|=|=|=|=|=
-+|cabJs::What do you hide when guests come?|=|=|=|=|=|=|=
-+|cabJs::What do you show guests first?|=|=|=|=|=|=|=
-+|cabJs::What’s in every handbag?|=|=|=|=|=|=|=
-+|cabJs::What’s in every garage?|=|=|=|=|=|=|=
-+|cabJs::What would you never buy second hand?|=|=|=|=|=|=|=
-+|cabJs::What would you steal from a hotel?|=|=|=|=|=|=|=
-+|cabJs::What does love smell like?|=|=|=|=|=|=|=
-+|cabJs::What does a Monday smell like?|=|=|=|=|=|=|=
-+|cabJs::What’s the best excuse for being late?|=|=|=|=|=|=|=
-+|cabJs::What’s the best excuse for leaving a party?|=|=|=|=|=|=|=
-+|cabJs::What’s the sound of happiness?|=|=|=|=|=|=|=
-+|cabJs::What sound makes you leave the room?|=|=|=|=|=|=|=
-+|cabJs::What would you be arrested for?|=|=|=|=|=|=|=
-+|cabJs::What would you win a medal for?|=|=|=|=|=|=|=
-+|cabJs::What did you want to be when you were six?|=|=|=|=|=|=|=
-+|cabJs::What job would you be worst at?|=|=|=|=|=|=|=
-+|cabJs::What’s overrated?|=|=|=|=|=|=|=
-+|cabJs::What’s always worth the money?|=|=|=|=|=|=|=
-+|cabJs::What do dogs think about all day?|=|=|=|=|=|=|=
-+|cabJs::What do you think about in the shower?|=|=|=|=|=|=|=
-+|cabJs::What’s missing in this group?|=|=|=|=|=|=|=
-+|cabJs::What’s missing in your kitchen?|=|=|=|=|=|=|=
-+|cabJs::What would you put on a flag for us?|=|=|=|=|=|=|=
-+|cabJs::What would you put on your own coat of arms?|=|=|=|=|=|=|=
-+|cabJs::What’s the worst superpower?|=|=|=|=|=|=|=
-+|cabJs::What’s your most useless skill?|=|=|=|=|=|=|=
-+|cabJs::Draw your perfect holiday.|=|=|=|=|=|=|=
-+|cabJs::Draw your worst holiday.|=|=|=|=|=|=|=
-+|cabJs::Draw your boss, or a teacher you had.|=|=|=|=|=|=|=
-+|cabJs::Draw a monster under the bed.|=|=|=|=|=|=|=
-+|cabJs::Draw how you feel on Mondays.|=|=|=|=|=|=|=
-+|cabJs::Draw how you look when you’re hungry.|=|=|=|=|=|=|=
-+|cabJs::Draw your dream house.|=|=|=|=|=|=|=
-+|cabJs::Draw a prison.|=|=|=|=|=|=|=
-+|cabJs::Draw the last thing you ate.|=|=|=|=|=|=|=
-+|cabJs::Draw something you found on the beach.|=|=|=|=|=|=|=
-+|cabJs::Draw love.|=|=|=|=|=|=|=
-+|cabJs::Draw a really bad cold.|=|=|=|=|=|=|=
-+|cabJs::Draw a haircut you once had.|=|=|=|=|=|=|=
-+|cabJs::Draw a strange bird.|=|=|=|=|=|=|=
-+|cabJs::Draw what’s in your pocket.|=|=|=|=|=|=|=
-+|cabJs::Draw a present nobody wants.|=|=|=|=|=|=|=
-+|cabJs::Draw yourself in thirty years.|=|=|=|=|=|=|=
-+|cabJs::Draw your favourite vegetable as a person.|=|=|=|=|=|=|=
-+|cabJs::Draw a party.|=|=|=|=|=|=|=
-+|cabJs::Draw a traffic jam.|=|=|=|=|=|=|=
-+|cabJs::Draw your bed right now.|=|=|=|=|=|=|=
-+|cabJs::Draw a volcano.|=|=|=|=|=|=|=
-+|cabJs::Draw a perfect breakfast.|=|=|=|=|=|=|=
-+|cabJs::Draw a planet nobody has found yet.|=|=|=|=|=|=|=
-+|cabJs::Draw music.|=|=|=|=|=|=|=
-+|cabJs::Draw a headache.|=|=|=|=|=|=|=
-+|cabJs::Draw your family as animals.|=|=|=|=|=|=|=
-+|cabJs::Draw your friends as food.|=|=|=|=|=|=|=
-+|cabJs::Draw a hero.|=|=|=|=|=|=|=
-+|cabJs::Draw somebody who missed the bus.|=|=|=|=|=|=|=
-+|cabJs::Draw the sea.|=|=|=|=|=|=|=
-+|cabJs::Draw a bad hair day.|=|=|=|=|=|=|=
++|cabJs::Who would survive a zombie attack?|ज़ॉम्बी के हमले में कौन बचेगा?|¿Quién sobreviviría a un ataque zombi?|Quem sobreviveria a um ataque de zombies?|Quem sobreviveria a um ataque zumbi?|Wer würde einen Zombie-Angriff überleben?|Qui survivrait à une attaque de zombies ?|من ينجو من هجوم الزومبي؟
++|cabJs::Who cries at adverts?|विज्ञापन देखकर कौन रो पड़ता है?|¿Quién llora con los anuncios?|Quem chora com anúncios?|Quem chora com comercial de TV?|Wer weint bei Werbespots?|Qui pleure devant les publicités ?|من يبكي من الإعلانات؟
++|cabJs::Who would you call from prison?|जेल से आप किसे फ़ोन करेंगे?|¿A quién llamarías desde la cárcel?|A quem ligaria da prisão?|Para quem você ligaria da cadeia?|Wen würdest du aus dem Gefängnis anrufen?|Qui appelleriez-vous depuis la prison ?|بمن يمكنك الاتصال من السجن؟
++|cabJs::Who would you never lend money to?|आप किसे कभी उधार नहीं देंगे?|¿A quién no le prestarías dinero nunca?|A quem nunca emprestaria dinheiro?|Para quem você nunca emprestaria dinheiro?|Wem würdest du nie Geld leihen?|À qui ne prêteriez-vous jamais d’argent ?|من لا يمكن إقراضه المال أبدًا؟
++|cabJs::Who would be the best boss?|सबसे अच्छा बॉस कौन बनेगा?|¿Quién sería mejor en el puesto de jefe?|Quem daria o melhor chefe?|Quem daria o melhor chefe?|Wer wäre am besten als Boss?|Qui dirigerait le mieux une équipe ?|من يصلح أكثر ليكون المدير؟
++|cabJs::Who would be a terrible flatmate?|साथ रहने के लिए सबसे मुश्किल कौन होगा?|¿Con quién sería terrible compartir piso?|Com quem seria terrível dividir casa?|Com quem seria terrível dividir apartamento?|Mit wem wäre eine WG furchtbar?|Avec qui la colocation serait-elle un enfer ?|مع من تصعب المشاركة في السكن؟
++|cabJs::Who could talk their way out of a speeding ticket?|तेज़ गाड़ी का चालान बातों से कौन माफ़ करा सकता है?|¿Quién se libraría de una multa solo hablando?|Quem se safava de uma multa só com conversa?|Quem se livraria de uma multa só na conversa?|Wer redet sich aus einem Strafzettel raus?|Qui éviterait une amende rien qu’en parlant ?|من يفلت من مخالفة سرعة بالكلام فقط؟
++|cabJs::Who would cause a scene at a wedding?|शादी में तमाशा कौन खड़ा करेगा?|¿Quién armaría un escándalo en una boda?|Quem faria uma cena num casamento?|Quem daria um vexame num casamento?|Wer würde auf einer Hochzeit eine Szene machen?|Qui ferait un scandale à un mariage ?|من يفتعل مشكلة في حفل زفاف؟
++|cabJs::Who would win a cooking show?|कुकिंग शो कौन जीतेगा?|¿Quién ganaría un concurso de cocina?|Quem ganharia um concurso de cozinha?|Quem ganharia um reality de culinária?|Wer würde eine Kochshow gewinnen?|Qui gagnerait une émission de cuisine ?|من يفوز في برنامج طبخ؟
++|cabJs::Who has burned water?|पानी भी किससे जल जाता है?|¿A quién se le quema hasta el agua?|Quem deixa queimar até a água?|Quem queima até água?|Wem brennt sogar Wasser an?|Qui réussit à brûler de l’eau ?|من يحترق عنده حتى الماء؟
++|cabJs::Who would you trust with your phone for a day?|अपना फ़ोन एक दिन के लिए किसे सौंपेंगे?|¿A quién le dejarías tu teléfono un día entero?|A quem confiaria o seu telemóvel por um dia?|Com quem você deixaria seu celular por um dia?|Wem würdest du einen Tag lang dein Handy geben?|À qui confieriez-vous votre téléphone une journée ?|من يمكن ائتمانه على هاتفك ليوم كامل؟
++|cabJs::Who reads other people’s messages on the bus?|बस में दूसरों के मैसेज कौन पढ़ता है?|¿Quién lee los mensajes de otros en el autobús?|Quem lê as mensagens dos outros no autocarro?|Quem lê as mensagens dos outros no ônibus?|Wer liest im Bus fremde Nachrichten mit?|Qui lit les messages des autres dans le bus ?|من يقرأ رسائل غيره في الحافلة؟
++|cabJs::Who would make the best spy?|सबसे अच्छा जासूस कौन बनेगा?|¿Quién sería el mejor espía?|Quem daria o melhor espião?|Quem daria o melhor espião?|Wer hätte das Zeug zum Geheimagenten?|Qui ferait le meilleur espion ?|من يصلح أكثر ليكون جاسوسًا؟
++|cabJs::Who can’t keep a secret for five minutes?|पाँच मिनट भी राज़ किससे नहीं छिपता?|¿Quién no guarda un secreto ni cinco minutos?|Quem não guarda um segredo nem cinco minutos?|Quem não guarda segredo nem por cinco minutos?|Wer kann keine fünf Minuten ein Geheimnis bewahren?|Qui ne garde pas un secret cinq minutes ?|من لا يكتم سرًا ولو خمس دقائق؟
++|cabJs::Who will be famous one day?|एक दिन मशहूर कौन होगा?|¿Quién tendrá fama algún día?|Quem vai ter fama um dia?|Quem vai ter fama um dia?|Wer wird irgendwann berühmt?|Qui sera célèbre un jour ?|من سيصبح مشهورًا يومًا ما؟
++|cabJs::Who will still be paying off a gym they never visit?|जिम की फ़ीस कौन भरता रहेगा, बिना कभी गए?|¿Quién seguirá pagando un gimnasio al que nunca va?|Quem vai continuar a pagar um ginásio onde nunca vai?|Quem vai continuar pagando uma academia sem nunca ir?|Wer zahlt ewig fürs Fitnessstudio und geht nie hin?|Qui paiera encore longtemps une salle de sport sans y aller ?|من سيظل يدفع اشتراك نادٍ لا يزوره؟
++|cabJs::Who gives the best advice?|सबसे अच्छी सलाह कौन देता है?|¿Quién da los mejores consejos?|Quem dá os melhores conselhos?|Quem dá os melhores conselhos?|Wer gibt die besten Ratschläge?|Qui donne les meilleurs conseils ?|من يعطي أفضل النصائح؟
++|cabJs::Who gives the worst advice with the most confidence?|पूरे भरोसे के साथ सबसे ख़राब सलाह कौन देता है?|¿Quién da los peores consejos con toda seguridad?|Quem dá os piores conselhos com toda a confiança?|Quem dá os piores conselhos com toda a confiança?|Wer gibt voller Überzeugung die schlechtesten Ratschläge?|Qui donne les pires conseils avec une assurance totale ?|من يعطي أسوأ النصائح بكل ثقة؟
++|cabJs::Who would you want beside you on a desert island?|सुनसान टापू पर आप किसे साथ चाहेंगे?|¿A quién querrías a tu lado en una isla desierta?|Quem gostaria de ter ao lado numa ilha deserta?|Quem você ia querer ao seu lado numa ilha deserta?|Wen hättest du auf einer einsamen Insel gern dabei?|Qui voudriez-vous près de vous sur une île déserte ?|من يحلو وجوده معك على جزيرة نائية؟
++|cabJs::Who would you vote off the island first?|टापू से सबसे पहले किसे बाहर करेंगे?|¿A quién echarías primero de la isla?|Quem expulsaria primeiro da ilha?|Quem você eliminaria primeiro da ilha?|Wen würdest du als Erstes von der Insel wählen?|Qui élimineriez-vous en premier de l’île ?|من يخرج أولًا من الجزيرة بالتصويت؟
++|cabJs::Who is secretly a cat?|असल में छिपी हुई बिल्ली कौन है?|¿Quién es un gato en secreto?|Quem é um gato em segredo?|Quem é um gato disfarçado?|Wer ist heimlich eine Katze?|Qui est secrètement un chat ?|من هو قطة في السر؟
++|cabJs::Who is secretly eighty years old?|भीतर से अस्सी साल का कौन है?|¿Quién tiene ochenta años en secreto?|Quem tem oitenta anos em segredo?|Quem tem oitenta anos por dentro?|Wer ist heimlich achtzig Jahre alt?|Qui a secrètement quatre-vingts ans ?|من عمره ثمانون سنة في السر؟
++|cabJs::Who would forget their own birthday?|अपना ही जन्मदिन कौन भूल जाएगा?|¿Quién olvidaría su propio cumpleaños?|Quem se esqueceria do próprio aniversário?|Quem esqueceria o próprio aniversário?|Wer würde den eigenen Geburtstag vergessen?|Qui oublierait son propre anniversaire ?|من ينسى عيد ميلاده؟
++|cabJs::Who starts planning their birthday in spring?|अपने जन्मदिन की तैयारी महीनों पहले कौन शुरू करता है?|¿Quién prepara su cumpleaños con meses de antelación?|Quem prepara o próprio aniversário com meses de antecedência?|Quem planeja o próprio aniversário meses antes?|Wer plant den eigenen Geburtstag Monate im Voraus?|Qui prépare son anniversaire des mois à l’avance ?|من يخطط لعيد ميلاده قبل أشهر؟
++|cabJs::Who would adopt six dogs?|छह कुत्ते कौन गोद ले लेगा?|¿Quién adoptaría seis perros?|Quem adotaria seis cães?|Quem adotaria seis cachorros?|Wer würde sechs Hunde adoptieren?|Qui adopterait six chiens ?|من يتبنى ستة كلاب؟
++|cabJs::Who talks to their plants?|पौधों से बातें कौन करता है?|¿Quién habla con sus plantas?|Quem fala com as plantas?|Quem conversa com as plantas?|Wer redet mit den Zimmerpflanzen?|Qui parle à ses plantes ?|من يكلم نباتاته؟
++|cabJs::Who would win an argument with a wall?|दीवार से भी बहस कौन जीत लेगा?|¿Quién le ganaría una discusión a una pared?|Quem ganharia uma discussão com uma parede?|Quem ganharia uma discussão com uma parede?|Wer gewinnt einen Streit mit einer Wand?|Qui aurait le dernier mot face à un mur ?|من يغلب حتى الجدار في النقاش؟
++|cabJs::Who apologises to furniture?|मेज़ से टकराकर मेज़ से माफ़ी कौन माँगता है?|¿Quién les pide perdón a los muebles?|Quem pede desculpa aos móveis?|Quem pede desculpa para os móveis?|Wer entschuldigt sich bei Möbeln?|Qui s’excuse auprès des meubles ?|من يعتذر للأثاث؟
++|cabJs::Who would run a marathon for a free T-shirt?|मुफ़्त टी-शर्ट के लिए मैराथन कौन दौड़ेगा?|¿Quién correría un maratón por una camiseta gratis?|Quem corria uma maratona por uma t-shirt grátis?|Quem correria uma maratona por uma camiseta grátis?|Wer läuft einen Marathon für ein Gratis-T-Shirt?|Qui courrait un marathon pour un T-shirt gratuit ?|من يركض ماراثونًا من أجل قميص مجاني؟
++|cabJs::Who would take the lift for one floor?|एक मंज़िल के लिए भी लिफ़्ट कौन लेगा?|¿Quién tomaría el ascensor para un solo piso?|Quem apanha o elevador para um só andar?|Quem pega elevador para subir um andar?|Wer nimmt den Aufzug für ein einziges Stockwerk?|Qui prend l’ascenseur pour un seul étage ?|من يستخدم المصعد لطابق واحد؟
++|cabJs::Who is always early?|हमेशा वक़्त से पहले कौन पहुँचता है?|¿Quién llega siempre temprano?|Quem chega sempre cedo?|Quem sempre chega cedo?|Wer ist immer zu früh da?|Qui arrive toujours en avance ?|من يصل دائمًا قبل الموعد؟
++|cabJs::Who says "five minutes away" from the shower?|"बस पाँच मिनट में पहुँचा" नहाते हुए कौन कहता है?|¿Quién dice «llego en cinco minutos» desde la ducha?|Quem diz «chego em cinco minutos» ainda no duche?|Quem diz “chego em cinco minutos” ainda no banho?|Wer sagt unter der Dusche „Bin in fünf Minuten da“?|Qui dit « j’arrive dans cinq minutes » sous la douche ?|من يقول «خمس دقائق وأصل» وهو يستحم؟
++|cabJs::Who would you let choose your haircut?|आप अपना हेयरकट किसे चुनने देंगे?|¿A quién dejarías elegir tu corte de pelo?|A quem deixaria escolher o seu corte de cabelo?|Quem você deixaria escolher seu corte de cabelo?|Wen würdest du deine Frisur aussuchen lassen?|Qui laisseriez-vous choisir votre coupe de cheveux ?|من يمكن تركه يختار قصة شعرك؟
++|cabJs::Who should never be near scissors?|क़ैंची किसके हाथ में कभी नहीं होनी चाहिए?|¿Quién no debería acercarse nunca a unas tijeras?|Quem nunca devia chegar perto de uma tesoura?|Quem nunca deveria chegar perto de uma tesoura?|Wer sollte nie eine Schere in die Hand bekommen?|Qui ne devrait jamais approcher des ciseaux ?|من يجب إبعاد المقص عنه دائمًا؟
++|cabJs::Who could live without the internet?|इंटरनेट के बिना कौन रह सकता है?|¿Quién podría vivir sin internet?|Quem conseguia viver sem internet?|Quem conseguiria viver sem internet?|Wer könnte ohne Internet leben?|Qui pourrait vivre sans internet ?|من يستطيع العيش بلا إنترنت؟
++|cabJs::Who has too many tabs open right now?|इस वक़्त सबसे ज़्यादा टैब किसके खुले हैं?|¿Quién tiene ahora mismo demasiadas pestañas abiertas?|Quem tem agora demasiados separadores abertos?|Quem está com abas demais abertas agora?|Wer hat gerade viel zu viele Tabs offen?|Qui a trop d’onglets ouverts en ce moment ?|من لديه الآن علامات تبويب مفتوحة أكثر من اللازم؟
++|cabJs::Who would become a millionaire by accident?|ग़लती से करोड़पति कौन बन जाएगा?|¿Quién se haría millonario sin querer?|Quem ficaria milionário sem querer?|Quem ficaria milionário sem querer?|Wer würde aus Versehen Millionär?|Qui deviendrait millionnaire par accident ?|من يصبح مليونيرًا بالصدفة؟
++|cabJs::Who would lose a winning lottery ticket?|जीता हुआ लॉटरी टिकट कौन खो देगा?|¿Quién perdería un billete de lotería premiado?|Quem perderia um bilhete de lotaria premiado?|Quem perderia um bilhete premiado da loteria?|Wer würde ein gewonnenes Lotterielos verlieren?|Qui perdrait un ticket de loto gagnant ?|من يضيّع بطاقة يانصيب رابحة؟
++|cabJs::Who tells the best stories?|सबसे अच्छे क़िस्से कौन सुनाता है?|¿Quién cuenta las mejores historias?|Quem conta as melhores histórias?|Quem conta as melhores histórias?|Wer erzählt die besten Geschichten?|Qui raconte les meilleures histoires ?|من يحكي أجمل القصص؟
++|cabJs::Who tells the same story every time?|हर बार वही क़िस्सा कौन सुनाता है?|¿Quién cuenta siempre la misma historia?|Quem conta sempre a mesma história?|Quem conta sempre a mesma história?|Wer erzählt jedes Mal dieselbe Geschichte?|Qui raconte toujours la même histoire ?|من يحكي القصة نفسها كل مرة؟
++|cabJs::Who would be the villain in a film?|फ़िल्म में विलेन कौन बनेगा?|¿Quién sería el malo de la película?|Quem seria o vilão do filme?|Quem seria o vilão do filme?|Wer wäre im Film der Bösewicht?|Qui jouerait le méchant dans un film ?|من يكون الشرير في فيلم؟
++|cabJs::Who would die first in a horror film?|हॉरर फ़िल्म में सबसे पहले कौन मरेगा?|¿Quién moriría primero en una película de terror?|Quem morria primeiro num filme de terror?|Quem morreria primeiro num filme de terror?|Wer stirbt im Horrorfilm zuerst?|Qui mourrait en premier dans un film d’horreur ?|من يموت أولًا في فيلم رعب؟
++|cabJs::Who would sing in front of a thousand people?|हज़ार लोगों के सामने कौन गाएगा?|¿Quién cantaría delante de mil personas?|Quem cantaria à frente de mil pessoas?|Quem cantaria na frente de mil pessoas?|Wer würde vor tausend Leuten singen?|Qui chanterait devant mille personnes ?|من يغني أمام ألف شخص؟
++|cabJs::Who sings the wrong words at full volume?|पूरे ज़ोर से ग़लत बोल कौन गाता है?|¿Quién canta la letra equivocada a todo volumen?|Quem canta a letra errada a plenos pulmões?|Quem canta a letra errada a plenos pulmões?|Wer singt in voller Lautstärke den falschen Text?|Qui chante les mauvaises paroles à tue-tête ?|من يغني كلمات خاطئة بأعلى صوت؟
++|cabJs::Who would you want as your lawyer?|अपना वकील आप किसे बनाएँगे?|¿A quién querrías para defenderte en un juicio?|Quem gostaria de ter como advogado?|Quem você ia querer como advogado?|Wen hättest du gern als Anwalt?|Qui voudriez-vous comme avocat ?|من يناسبك محاميًا؟
++|cabJs::Who would confess to something they didn’t do?|जो किया ही नहीं, वह गुनाह कौन क़बूल कर लेगा?|¿Quién confesaría algo que no hizo?|Quem confessaria algo que não fez?|Quem confessaria algo que não fez?|Wer würde etwas gestehen, das er nie getan hat?|Qui avouerait quelque chose sans l’avoir fait ?|من يعترف بشيء لم يفعله؟
++|cabJs::Who would move to another country tomorrow?|कल ही दूसरे देश कौन चला जाएगा?|¿Quién se mudaría mañana a otro país?|Quem se mudava amanhã para outro país?|Quem se mudaria amanhã para outro país?|Wer würde morgen in ein anderes Land ziehen?|Qui partirait vivre à l’étranger dès demain ?|من ينتقل غدًا للعيش في بلد آخر؟
++|cabJs::Who packs three suitcases for a weekend?|दो दिन के लिए तीन सूटकेस कौन भरता है?|¿Quién lleva tres maletas para un fin de semana?|Quem leva três malas para um fim de semana?|Quem leva três malas para um fim de semana?|Wer packt drei Koffer für ein Wochenende?|Qui prend trois valises pour un week-end ?|من يحزم ثلاث حقائب لعطلة قصيرة؟
++|cabJs::Who would share their last chip with you?|आख़िरी चिप आपके साथ कौन बाँटेगा?|¿Quién compartiría contigo su última papa frita?|Quem partilharia consigo a última batata frita?|Quem dividiria a última batata frita com você?|Wer würde die letzte Pommes mit dir teilen?|Qui partagerait sa dernière frite avec vous ?|من يقاسمك آخر حبة بطاطس؟
++|cabJs::Who says "I’m not hungry" and then eats yours?|"भूख नहीं है" कहकर आपकी प्लेट से कौन खाता है?|¿Quién dice «no tengo hambre» y luego come de tu plato?|Quem diz «não tenho fome» e depois come do seu prato?|Quem diz “não estou com fome” e depois come do seu prato?|Wer sagt „Ich hab keinen Hunger“ und isst dann von deinem Teller?|Qui dit « je n’ai pas faim » puis pioche dans votre assiette ?|من يقول «لست جائعًا» ثم يأكل من طبقك؟
++|cabJs::Who would make a good king or queen?|राजगद्दी पर कौन जँचेगा?|¿Quién reinaría bien?|Quem ficava bem num trono?|Quem ficaria bem num trono?|Wer würde sich auf einem Thron gut machen?|Qui régnerait bien sur un pays ?|من يليق به العرش؟
++|cabJs::Who would start a cult by accident?|अनजाने में अपना पंथ कौन शुरू कर देगा?|¿Quién fundaría una secta sin querer?|Quem fundava uma seita sem querer?|Quem fundaria uma seita sem querer?|Wer würde aus Versehen eine Sekte gründen?|Qui fonderait une secte par accident ?|من يؤسس طائفة بالصدفة؟
++|cabJs::Who gets on with everybody’s parents?|सबके माता-पिता को कौन पसंद आता है?|¿Quién cae bien a los padres de todos?|De quem gostam os pais de toda a gente?|De quem os pais de todo mundo gostam?|Wen mögen alle Eltern?|Qui plaît aux parents de tout le monde ?|من يحبه أهل الجميع؟
++|cabJs::Who flirts without noticing?|बिना जाने फ़्लर्ट कौन करता रहता है?|¿Quién coquetea sin darse cuenta?|Quem namorisca sem dar por isso?|Quem paquera sem perceber?|Wer flirtet, ohne es zu merken?|Qui drague sans s’en rendre compte ?|من يغازل دون أن ينتبه؟
++|cabJs::Who would you take to a posh dinner?|शानदार डिनर पर आप किसे ले जाएँगे?|¿A quién llevarías a una cena elegante?|Quem levaria a um jantar elegante?|Quem você levaria a um jantar chique?|Wen würdest du zu einem feinen Dinner mitnehmen?|Qui emmèneriez-vous à un dîner chic ?|من يناسب عشاءً فاخرًا معك؟
++|cabJs::Who would get thrown out of a museum?|म्यूज़ियम से बाहर किसे निकाला जाएगा?|¿A quién echarían de un museo?|Quem seria posto fora de um museu?|Quem seria expulso de um museu?|Wer würde aus einem Museum fliegen?|Qui se ferait mettre dehors d’un musée ?|من يُطرد من متحف؟
++|cabJs::Who would fix your computer?|आपका कंप्यूटर कौन ठीक करेगा?|¿Quién te arreglaría la computadora?|Quem lhe arranjaria o computador?|Quem consertaria seu computador?|Wer würde deinen Computer reparieren?|Qui réparerait votre ordinateur ?|من يصلح حاسوبك؟
++|cabJs::Who thinks the cloud is in the sky?|किसे लगता है कि "क्लाउड" आसमान में है?|¿Quién cree que la nube está en el cielo?|Quem acha que a nuvem está no céu?|Quem acha que a nuvem fica no céu?|Wer glaubt, die Cloud ist am Himmel?|Qui croit que le cloud est dans le ciel ?|من يظن أن السحابة الإلكترونية في السماء؟
++|cabJs::Who would win at hide and seek?|लुका-छिपी कौन जीतेगा?|¿Quién ganaría al escondite?|Quem ganharia às escondidas?|Quem ganharia no esconde-esconde?|Wer würde beim Versteckspiel gewinnen?|Qui gagnerait à cache-cache ?|من يفوز في الغميضة؟
++|cabJs::Who has fallen asleep in the strangest place?|सबसे अजीब जगह पर कौन सो चुका है?|¿Quién se ha dormido en el lugar más raro?|Quem já adormeceu no sítio mais estranho?|Quem já dormiu no lugar mais estranho?|Wer ist schon am seltsamsten Ort eingeschlafen?|Qui s’est endormi dans l’endroit le plus étrange ?|من نام في أغرب مكان؟
++|cabJs::Who would notice first that you got a haircut?|आपका नया हेयरकट सबसे पहले किसे दिखेगा?|¿Quién notaría primero tu nuevo corte de pelo?|Quem repararia primeiro no seu novo corte de cabelo?|Quem notaria primeiro seu corte de cabelo novo?|Wem fällt deine neue Frisur zuerst auf?|Qui remarquerait en premier votre nouvelle coupe ?|من يلاحظ أولًا قصة شعرك الجديدة؟
++|cabJs::Who wouldn’t notice if you grew a beard?|आप हरे बाल कर लें, तो भी किसे पता नहीं चलेगा?|¿Quién no notaría ni que tienes el pelo verde?|Quem não repararia nem no seu cabelo verde?|Quem não notaria nem seu cabelo verde?|Wem würden nicht mal deine grünen Haare auffallen?|Qui ne verrait même pas vos cheveux verts ?|من لا يلاحظ حتى لو صار شعرك أخضر؟
++|cabJs::Who would climb Everest?|एवरेस्ट पर कौन चढ़ेगा?|¿Quién escalaría el Everest?|Quem subiria ao Evereste?|Quem escalaria o Everest?|Wer würde den Mount Everest besteigen?|Qui gravirait l’Everest ?|من يتسلق جبل إيفرست؟
++|cabJs::Who gets out of breath tying their shoes?|जूते के फ़ीते बाँधने में ही किसकी साँस फूल जाती है?|¿Quién se queda sin aire atándose los zapatos?|Quem fica sem fôlego a apertar os sapatos?|Quem perde o fôlego amarrando o tênis?|Wer kommt beim Schuhebinden außer Atem?|Qui s’essouffle en nouant ses lacets ?|من يلهث وهو يربط حذاءه؟
++|cabJs::Who would you trust to pack your parachute?|अपना पैराशूट आप किससे पैक करवाएँगे?|¿A quién le confiarías tu paracaídas?|A quem confiaria o seu paraquedas?|A quem você confiaria seu paraquedas?|Wem würdest du deinen Fallschirm anvertrauen?|À qui confieriez-vous votre parachute ?|من يمكن ائتمانه على مظلتك قبل القفز؟
++|cabJs::Who presses buttons to see what they do?|बस देखने के लिए हर बटन कौन दबा देता है?|¿Quién aprieta botones solo para ver qué hacen?|Quem carrega em botões só para ver o que fazem?|Quem aperta botões só para ver o que fazem?|Wer drückt Knöpfe, nur um zu sehen, was passiert?|Qui appuie sur les boutons juste pour voir ?|من يضغط الأزرار ليرى ماذا يحدث فقط؟
++|cabJs::Who would be the strictest teacher?|सबसे सख़्त टीचर कौन बनेगा?|¿Quién daría clase con más mano dura?|Quem daria aulas com mais rigor?|Quem daria aula com mais rigidez?|Wer wäre vor einer Klasse am strengsten?|Qui serait le plus sévère devant une classe ?|من يكون الأشد صرامة في التعليم؟
++|cabJs::Who was asked to leave the classroom most often?|क्लास से सबसे ज़्यादा बार किसे बाहर निकाला गया?|¿A quién echaron más veces de clase?|Quem foi mais vezes posto fora da sala?|Quem mais foi mandado para fora da sala?|Wer musste am öftesten vor die Klassentür?|Qui s’est fait sortir de classe le plus souvent ?|من طُرد من الصف أكثر من غيره؟
++|cabJs::Who has the best taste in music?|संगीत की सबसे अच्छी पसंद किसकी है?|¿Quién tiene el mejor gusto musical?|Quem tem o melhor gosto musical?|Quem tem o melhor gosto musical?|Wer hat den besten Musikgeschmack?|Qui a les meilleurs goûts en musique ?|من ذوقه الموسيقي هو الأفضل؟
++|cabJs::Whose playlist would clear a room?|किसकी प्लेलिस्ट से पूरा कमरा ख़ाली हो जाएगा?|¿La playlist de quién vaciaría una sala?|A playlist de quem esvaziava uma sala?|A playlist de quem esvaziaria uma sala?|Wessen Playlist leert jeden Raum?|La playlist de qui viderait une pièce ?|من قائمة أغانيه تُفرغ الغرفة؟
++|cabJs::Who would write a book about their life?|अपनी ज़िंदगी पर किताब कौन लिखेगा?|¿Quién escribiría un libro sobre su vida?|Quem escreveria um livro sobre a própria vida?|Quem escreveria um livro sobre a própria vida?|Wer würde ein Buch über das eigene Leben schreiben?|Qui écrirait un livre sur sa vie ?|من يكتب كتابًا عن حياته؟
++|cabJs::Who already talks like a podcast?|कौन अभी से पॉडकास्ट की तरह बोलता है?|¿Quién ya habla como un pódcast?|Quem já fala como um podcast?|Quem já fala como um podcast?|Wer redet jetzt schon wie ein Podcast?|Qui parle déjà comme un podcast ?|من يتكلم من الآن كأنه بودكاست؟
++|cabJs::How many times a day do you check your phone?|दिन में कितनी बार आप फ़ोन देखते हैं?|¿Cuántas veces al día miras el teléfono?|Quantas vezes por dia olha para o telemóvel?|Quantas vezes por dia você olha o celular?|Wie oft am Tag schaust du auf dein Handy?|Combien de fois par jour regardez-vous votre téléphone ?|كم مرة في اليوم تنظر إلى هاتفك؟
++|cabJs::How many times a day do you think about lunch?|दिन में कितनी बार आपको खाने का ख़याल आता है?|¿Cuántas veces al día piensas en comer?|Quantas vezes por dia pensa no almoço?|Quantas vezes por dia você pensa no almoço?|Wie oft am Tag denkst du ans Mittagessen?|Combien de fois par jour pensez-vous au déjeuner ?|كم مرة في اليوم يخطر الغداء ببالك؟
++|cabJs::How many hours do you sleep on a perfect Sunday?|शानदार रविवार को नींद कितने घंटे की होती है?|¿Cuántas horas duermes en un domingo perfecto?|Quantas horas dorme num domingo perfeito?|Quantas horas você dorme num domingo perfeito?|Wie viele Stunden schläfst du an einem perfekten Sonntag?|Combien d’heures dormez-vous un dimanche parfait ?|كم ساعة نوم في يوم العطلة المثالي؟
++|cabJs::How many hours could you survive in a lift with a stranger?|किसी अजनबी के साथ लिफ़्ट में आप कितने घंटे टिकेंगे?|¿Cuántas horas aguantarías en un ascensor con un desconocido?|Quantas horas aguentaria num elevador com um desconhecido?|Quantas horas você aguentaria num elevador com um estranho?|Wie viele Stunden hältst du es mit einem Fremden im Aufzug aus?|Combien d’heures tiendriez-vous dans un ascenseur avec un inconnu ?|كم ساعة يمكنك تحملها في مصعد مع شخص غريب؟
++|cabJs::How many slices of pizza can you eat?|आप पिज़्ज़ा के कितने स्लाइस खा सकते हैं?|¿Cuántas porciones de pizza puedes comer?|Quantas fatias de pizza consegue comer?|Quantas fatias de pizza você consegue comer?|Wie viele Stücke Pizza schaffst du?|Combien de parts de pizza pouvez-vous manger ?|كم قطعة بيتزا يمكنك أكلها؟
++|cabJs::How many cups of coffee are too many?|कितने कप कॉफ़ी हद से ज़्यादा है?|¿Cuántas tazas de café son demasiadas?|Quantos cafés são demais?|Quantas xícaras de café são demais?|Wie viele Tassen Kaffee sind zu viel?|Combien de cafés, c’est trop ?|كم فنجان قهوة يُعدّ كثيرًا؟
++|cabJs::How many strangers out of ten could you beat at arm wrestling?|पंजा लड़ाने में दस अजनबियों में से कितने आपसे हारेंगे?|¿A cuántos desconocidos de diez les ganarías un pulso?|Em dez desconhecidos, a quantos ganharia no braço de ferro?|De dez estranhos, quantos você venceria na queda de braço?|Wie viele von zehn Fremden schlägst du im Armdrücken?|Sur dix inconnus, combien battriez-vous au bras de fer ?|كم غريبًا من عشرة يمكنك هزيمته في مصارعة الأذرع؟
++|cabJs::How good are you at dancing, out of ten?|आपका डांस कैसा है, दस में से कितना?|¿Qué tal bailas, del cero al diez?|De zero a dez, como é que dança?|De zero a dez, como você dança?|Wie gut tanzt du, von null bis zehn?|Sur dix, quelle note pour votre danse ?|ما تقييم رقصك من عشرة؟
++|cabJs::How many minutes do you take in the shower?|नहाने में आपको कितने मिनट लगते हैं?|¿Cuántos minutos tardas en la ducha?|Quantos minutos demora no duche?|Quantos minutos dura seu banho?|Wie viele Minuten duschst du?|Combien de minutes passez-vous sous la douche ?|كم دقيقة يستغرق استحمامك؟
++|cabJs::How many minutes late are you usually?|आमतौर पर आपको कितने मिनट की देर होती है?|¿Con cuántos minutos de retraso sueles llegar?|Com quantos minutos de atraso costuma chegar?|Com quantos minutos de atraso você costuma chegar?|Wie viele Minuten kommst du meistens zu spät?|Combien de minutes de retard avez-vous d’habitude ?|كم دقيقة تتأخر عادة؟
++|cabJs::How many alarms do you set?|आपके कितने अलार्म लगते हैं?|¿Cuántas alarmas pones?|Quantos despertadores põe?|Quantos alarmes você põe?|Wie viele Wecker stellst du dir?|Combien de réveils mettez-vous ?|كم منبهًا على هاتفك للصباح؟
++|cabJs::How many times do you say sorry in a day?|दिन में कितनी बार आप सॉरी कहते हैं?|¿Cuántas veces pides perdón al día?|Quantas vezes por dia pede desculpa?|Quantas vezes por dia você pede desculpa?|Wie oft am Tag sagst du Entschuldigung?|Combien de fois par jour dites-vous pardon ?|كم مرة في اليوم تعتذر؟
++|cabJs::How many days could you wear the same socks?|एक ही मोज़े आप कितने दिन पहन सकते हैं?|¿Cuántos días podrías llevar los mismos calcetines?|Quantos dias conseguia usar as mesmas meias?|Quantos dias você usaria a mesma meia?|Wie viele Tage könntest du dieselben Socken tragen?|Combien de jours pourriez-vous garder les mêmes chaussettes ?|كم يومًا يمكنك ارتداء الجوارب نفسها؟
++|cabJs::How many days could you go without the internet?|इंटरनेट के बिना आप कितने दिन रह सकते हैं?|¿Cuántos días podrías estar sin internet?|Quantos dias conseguia estar sem internet?|Quantos dias você ficaria sem internet?|Wie viele Tage könntest du ohne Internet sein?|Combien de jours pourriez-vous passer sans internet ?|كم يومًا يمكنك البقاء بلا إنترنت؟
++|cabJs::How many unread messages do you have right now?|इस वक़्त आपके कितने मैसेज बिना पढ़े पड़े हैं?|¿Cuántos mensajes sin leer tienes ahora mismo?|Quantas mensagens por ler tem agora?|Quantas mensagens não lidas você tem agora?|Wie viele ungelesene Nachrichten hast du gerade?|Combien de messages non lus avez-vous en ce moment ?|كم رسالة غير مقروءة لديك الآن؟
++|cabJs::How many contacts in your phone are strangers by now?|आपके फ़ोन में कितने नंबर अब अजनबियों जैसे हैं?|¿Cuántos contactos de tu teléfono ya no sabes quiénes son?|Quantos contactos no seu telemóvel já não sabe de quem são?|Quantos contatos no seu celular você nem sabe mais quem são?|Bei wie vielen Kontakten weißt du nicht mehr, wer das ist?|Combien de vos contacts sont devenus des inconnus ?|كم رقمًا في هاتفك صار صاحبه غريبًا؟
++|cabJs::At what age are people really grown up?|लोग सच में बड़े किस उम्र में होते हैं?|¿A qué edad se es adulto de verdad?|Com que idade é que se cresce a sério?|Com que idade a gente cresce de verdade?|Mit welchem Alter ist man wirklich erwachsen?|À quel âge est-on vraiment adulte ?|في أي عمر يكبر الناس فعلًا؟
++|cabJs::How old do you feel on a Monday morning?|सोमवार सुबह आपको अपनी उम्र कितनी लगती है?|¿Cuántos años sientes que tienes un lunes por la mañana?|Que idade sente ter numa segunda de manhã?|Quantos anos você sente ter numa segunda de manhã?|Wie alt fühlst du dich am Montagmorgen?|Quel âge avez-vous l’impression d’avoir un lundi matin ?|كم تشعر أن عمرك صباح أول يوم عمل؟
++|cabJs::How many biscuits count as one portion?|एक बार में कितने बिस्किट सही हैं?|¿Cuántas galletas son una porción?|Quantas bolachas são uma dose?|Quantos biscoitos são uma porção?|Wie viele Kekse sind eine Portion?|Combien de biscuits font une portion ?|كم قطعة بسكويت تساوي حصة واحدة؟
++|cabJs::How many pillows does a bed need?|एक बिस्तर पर कितने तकिए चाहिए?|¿Cuántas almohadas necesita una cama?|De quantas almofadas precisa uma cama?|De quantos travesseiros uma cama precisa?|Wie viele Kissen braucht ein Bett?|Combien d’oreillers faut-il sur un lit ?|كم وسادة يحتاج السرير؟
++|cabJs::How many friends would help you move a sofa?|सोफ़ा उठवाने कितने दोस्त आएँगे?|¿Cuántos amigos te ayudarían a mover un sofá?|Com quantos amigos podia contar para mudar um sofá?|Quantos amigos ajudariam você a carregar um sofá?|Wie viele Freunde würden dir ein Sofa schleppen helfen?|Combien d’amis vous aideraient à porter un canapé ?|كم صديقًا يساعدك في نقل أريكة؟
++|cabJs::How many people know your most embarrassing story?|आपकी सबसे शर्मनाक कहानी कितने लोग जानते हैं?|¿Cuántas personas saben tu historia más vergonzosa?|Quantas pessoas sabem a sua história mais embaraçosa?|Quantas pessoas sabem sua história mais vergonhosa?|Wie viele Leute kennen deine peinlichste Geschichte?|Combien de gens connaissent votre pire honte ?|كم شخصًا يعرف أكثر قصصك إحراجًا؟
++|cabJs::How many steps did you walk on your laziest day?|सबसे आलसी दिन आप कितने क़दम चले?|¿Cuántos pasos diste en tu día más perezoso?|Quantos passos deu no seu dia mais preguiçoso?|Quantos passos você deu no seu dia mais preguiçoso?|Wie viele Schritte hattest du an deinem faulsten Tag?|Combien de pas pour votre journée la plus paresseuse ?|كم خطوة في أكثر أيامك كسلًا؟
++|cabJs::How many photos did you take on your last holiday?|पिछली छुट्टियों में आपने कितनी फ़ोटो लीं?|¿Cuántas fotos hiciste en tus últimas vacaciones?|Quantas fotos tirou nas últimas férias?|Quantas fotos você tirou nas últimas férias?|Wie viele Fotos hast du im letzten Urlaub gemacht?|Combien de photos avez-vous prises aux dernières vacances ?|كم صورة التُقطت في عطلتك الأخيرة؟
++|cabJs::How many euros would it take for you to shave your head?|कितने रुपयों में आप सिर मुंडवा लेंगे?|¿Por cuánto dinero te raparías la cabeza?|Por quantos euros rapava a cabeça?|Por quantos reais você rasparia a cabeça?|Für wie viele Euro würdest du dir eine Glatze rasieren?|Pour combien d’euros vous raseriez-vous la tête ?|بكم يورو يمكنك حلق شعرك كله؟
++|cabJs::How much is too much for a pair of shoes?|जूतों की एक जोड़ी के लिए कितने रुपये बहुत ज़्यादा हैं?|¿Cuánto dinero es demasiado por un par de zapatos?|Quantos euros são demais por um par de sapatos?|Quantos reais são demais por um par de sapatos?|Wie viele Euro sind zu viel für ein Paar Schuhe?|Combien d’euros, c’est trop pour une paire de chaussures ?|كم يورو يُعدّ كثيرًا لحذاء؟
++|cabJs::How many countries could you point to on a map?|नक़्शे पर आप कितने देश दिखा सकते हैं?|¿Cuántos países sabrías señalar en un mapa?|Quantos países sabe apontar num mapa?|Quantos países você sabe apontar no mapa?|Wie viele Länder kannst du auf der Karte zeigen?|Combien de pays savez-vous montrer sur une carte ?|كم بلدًا يمكنك تحديده على الخريطة؟
++|cabJs::How many songs do you know completely by heart?|कितने गाने आपको पूरे याद हैं?|¿Cuántas canciones te sabes enteras?|Quantas canções sabe de cor?|Quantas músicas você sabe inteiras de cor?|Wie viele Lieder kannst du ganz auswendig?|Combien de chansons savez-vous par cœur ?|كم أغنية محفوظة عندك كاملة؟
++|cabJs::How many minutes could you stay silent at a party?|पार्टी में आप कितने मिनट चुप रह सकते हैं?|¿Cuántos minutos aguantarías sin hablar en una fiesta?|Quantos minutos conseguia estar em silêncio numa festa?|Quantos minutos você ficaria em silêncio numa festa?|Wie viele Minuten könntest du auf einer Party schweigen?|Combien de minutes sauriez-vous vous taire à une fête ?|كم دقيقة يمكنك الصمت في حفلة؟
++|cabJs::How many minutes could you talk about cheese?|पनीर पर आप कितने मिनट बोल सकते हैं?|¿Cuántos minutos podrías hablar de queso?|Quantos minutos conseguia falar sobre queijo?|Quantos minutos você falaria sobre queijo?|Wie viele Minuten könntest du über Käse reden?|Combien de minutes pourriez-vous parler de fromage ?|كم دقيقة يمكنك الحديث عن الجبن؟
++|cabJs::How many hot dogs could you eat in an hour?|एक घंटे में आप कितने समोसे खा सकते हैं?|¿Cuántos perritos calientes comerías en una hora?|Quantos cachorros-quentes comia numa hora?|Quantos cachorros-quentes você comeria em uma hora?|Wie viele Hotdogs schaffst du in einer Stunde?|Combien de hot-dogs mangeriez-vous en une heure ?|كم قطعة فلافل يمكنك أكلها في ساعة؟
++|cabJs::How many times have you seen your favourite film?|अपनी पसंदीदा फ़िल्म आपने कितनी बार देखी है?|¿Cuántas veces has visto tu película favorita?|Quantas vezes viu o seu filme preferido?|Quantas vezes você viu seu filme favorito?|Wie oft hast du deinen Lieblingsfilm gesehen?|Combien de fois avez-vous vu votre film préféré ?|كم مرة شاهدت فيلمك المفضل؟
++|cabJs::How many plants have you killed?|आपके हाथों कितने पौधे मर चुके हैं?|¿Cuántas plantas se te han muerto?|Quantas plantas já lhe morreram?|Quantas plantas já morreram com você?|Wie viele Pflanzen sind dir schon eingegangen?|Combien de plantes avez-vous tuées ?|كم نبتة ماتت عندك؟
++|cabJs::How many umbrellas have you lost?|अब तक आपके कितने छाते खोए हैं?|¿Cuántos paraguas has perdido?|Quantos guarda-chuvas já perdeu?|Quantos guarda-chuvas você já perdeu?|Wie viele Regenschirme hast du schon verloren?|Combien de parapluies avez-vous perdus ?|كم مظلة ضاعت منك؟
++|cabJs::How many kisses is normal when you greet somebody?|मिलते वक़्त कितनी बार गले लगना ठीक है?|¿Cuántos besos son normales al saludar?|Quantos beijinhos são normais ao cumprimentar?|Quantos beijinhos são normais ao cumprimentar?|Wie viele Küsschen sind bei einer Begrüßung normal?|Combien de bises, c’est normal pour dire bonjour ?|كم قبلة تكفي عند السلام؟
++|cabJs::How many times do you press the lift button?|लिफ़्ट का बटन आप कितनी बार दबाते हैं?|¿Cuántas veces aprietas el botón del ascensor?|Quantas vezes carrega no botão do elevador?|Quantas vezes você aperta o botão do elevador?|Wie oft drückst du auf den Aufzugknopf?|Combien de fois appuyez-vous sur le bouton de l’ascenseur ?|كم ضغطة يحتاج زر المصعد؟
++|cabJs::How many hours of TV can you watch in one go?|एक बार में आप कितने घंटे टीवी देख सकते हैं?|¿Cuántas horas de tele puedes ver seguidas?|Quantas horas seguidas de televisão consegue ver?|Quantas horas seguidas de TV você aguenta?|Wie viele Stunden Fernsehen schaffst du am Stück?|Combien d’heures de télé d’affilée pouvez-vous regarder ?|كم ساعة يمكنك مشاهدة التلفاز بلا توقف؟
++|cabJs::How many hours of work a day are enough?|दिन में कितने घंटे काम काफ़ी है?|¿Cuántas horas de trabajo al día son suficientes?|Quantas horas de trabalho por dia chegam?|Quantas horas de trabalho por dia são suficientes?|Wie viele Stunden Arbeit am Tag reichen?|Combien d’heures de travail par jour suffisent ?|كم ساعة عمل تكفي في اليوم؟
++|cabJs::How brave are you, out of ten?|दस में से आपकी बहादुरी कितनी है?|¿Cuánta valentía tienes, del cero al diez?|De zero a dez, quanta coragem tem?|De zero a dez, quanta coragem você tem?|Wie mutig bist du, von null bis zehn?|Sur dix, combien pour votre courage ?|ما تقييم شجاعتك من عشرة؟
++|cabJs::How tidy is your room right now, out of ten?|इस वक़्त आपका कमरा कितना साफ़ है, दस में से?|¿Cuánto orden hay ahora en tu cuarto, del cero al diez?|De zero a dez, que arrumação tem agora o seu quarto?|De zero a dez, que nota leva a arrumação do seu quarto agora?|Wie ordentlich ist dein Zimmer gerade, von null bis zehn?|Sur dix, combien pour le rangement de votre chambre ?|ما تقييم ترتيب غرفتك الآن من عشرة؟
++|cabJs::How many children is too many?|कितने बच्चे हद से ज़्यादा हैं?|¿Cuántos hijos son demasiados?|Quantos filhos são demais?|Quantos filhos são demais?|Wie viele Kinder sind zu viele?|Combien d’enfants, c’est trop ?|كم طفلًا يُعدّ كثيرًا؟
++|cabJs::How many cats is too many?|कितनी बिल्लियाँ हद से ज़्यादा हैं?|¿Cuántos gatos son demasiados?|Quantos gatos são demais?|Quantos gatos são demais?|Wie viele Katzen sind zu viele?|Combien de chats, c’est trop ?|كم قطة تُعدّ كثيرة؟
++|cabJs::How many weeks could you live with your parents again?|माता-पिता के घर फिर से आप कितने हफ़्ते रह लेंगे?|¿Cuántas semanas podrías volver a vivir con tus padres?|Quantas semanas conseguia voltar a viver com os seus pais?|Quantas semanas você moraria de novo com seus pais?|Wie viele Wochen könntest du wieder bei deinen Eltern wohnen?|Combien de semaines pourriez-vous revivre chez vos parents ?|كم أسبوعًا يمكنك العيش من جديد مع والديك؟
++|cabJs::How many weeks does your phone survive before the screen breaks?|आपके फ़ोन की स्क्रीन कितने हफ़्तों में टूटती है?|¿Cuántas semanas te dura la pantalla de un teléfono?|Quantas semanas lhe dura o ecrã de um telemóvel?|Quantas semanas dura a tela do seu celular?|Wie viele Wochen überlebt dein Handydisplay?|Combien de semaines tient l’écran de votre téléphone ?|كم أسبوعًا تصمد شاشة هاتفك؟
++|cabJs::How many seconds do you wait before you eat something hot?|गरम खाने को मुँह में डालने से पहले आप कितने सेकंड रुकते हैं?|¿Cuántos segundos esperas antes de comer algo caliente?|Quantos segundos espera antes de comer algo quente?|Quantos segundos você espera antes de comer algo quente?|Wie viele Sekunden wartest du, bevor du etwas Heißes isst?|Combien de secondes attendez-vous avant de manger chaud ?|كم ثانية تكفي ليبرد الأكل الساخن؟
++|cabJs::How many seconds is food on the floor still fine?|ज़मीन पर गिरा खाना कितने सेकंड तक ठीक रहता है?|¿Cuántos segundos sigue siendo buena la comida del suelo?|Durante quantos segundos ainda se come o que caiu ao chão?|Até quantos segundos dá para comer o que caiu no chão?|Wie viele Sekunden lang kann man Heruntergefallenes noch essen?|Combien de secondes ce qui est tombé par terre reste-t-il mangeable ?|كم ثانية يبقى الأكل الساقط على الأرض صالحًا؟
++|cabJs::How many chairs do you own?|आपके पास कितनी कुर्सियाँ हैं?|¿Cuántas sillas tienes?|Quantas cadeiras tem?|Quantas cadeiras você tem?|Wie viele Stühle hast du?|Combien de chaises avez-vous ?|كم كرسيًا عندك؟
++|cabJs::How many pairs of shoes do you really wear?|आप सच में कितनी जोड़ी जूते पहनते हैं?|¿Cuántos pares de zapatos usas de verdad?|Quantos pares de sapatos usa mesmo?|Quantos pares de sapatos você usa de verdade?|Wie viele Paar Schuhe trägst du wirklich?|Combien de paires de chaussures portez-vous vraiment ?|كم حذاءً تستخدم فعلًا؟
++|cabJs::What would you save from a burning house?|जलते घर से आप क्या बचाएँगे?|¿Qué salvarías de una casa en llamas?|O que salvaria de uma casa a arder?|O que você salvaria de uma casa em chamas?|Was würdest du aus einem brennenden Haus retten?|Que sauveriez-vous d’une maison en feu ?|ما أول شيء يستحق الإنقاذ من بيت يحترق؟
++|cabJs::What would you be embarrassed to show your grandma?|दादी को क्या दिखाने में आपको शर्म आएगी?|¿Qué te daría vergüenza enseñarle a tu abuela?|O que teria vergonha de mostrar à sua avó?|O que você teria vergonha de mostrar para sua avó?|Was wäre dir vor deiner Oma peinlich?|Que n’oseriez-vous pas montrer à votre grand-mère ?|ما الشيء الذي يحرجك أن تراه جدتك؟
++|cabJs::What smells better than it tastes?|किस चीज़ की ख़ुशबू उसके स्वाद से बेहतर है?|¿Qué huele mejor de lo que sabe?|O que cheira melhor do que sabe?|O que cheira melhor do que o gosto que tem?|Was riecht besser, als es schmeckt?|Qu’est-ce qui sent très bon, mais déçoit à la première bouchée ?|ما الذي رائحته أطيب من طعمه؟
++|cabJs::What do you eat when nobody is watching?|जब कोई देख न रहा हो, तब आप क्या खाते हैं?|¿Qué comes cuando nadie te ve?|O que come quando ninguém está a ver?|O que você come quando ninguém está olhando?|Was isst du, wenn keiner hinschaut?|Que mangez-vous quand personne ne regarde ?|ما الذي تأكله حين لا يراك أحد؟
++|cabJs::What should never be on a pizza?|पिज़्ज़ा पर क्या कभी नहीं होना चाहिए?|¿Qué no debería llevar nunca una pizza?|O que nunca devia estar numa pizza?|O que nunca deveria estar numa pizza?|Was gehört nie auf eine Pizza?|Que ne faut-il jamais mettre sur une pizza ?|ما الذي لا يجوز وضعه على البيتزا أبدًا؟
++|cabJs::What is always at the back of your fridge?|आपके फ़्रिज के कोने में हमेशा क्या पड़ा रहता है?|¿Qué hay siempre al fondo de tu refrigerador?|O que está sempre no fundo do seu frigorífico?|O que sempre tem no fundo da sua geladeira?|Was liegt immer ganz hinten in deinem Kühlschrank?|Qu’y a-t-il toujours au fond de votre frigo ?|ما الذي تجده دائمًا في آخر ثلاجتك؟
++|cabJs::What would you ban if you were president?|राष्ट्रपति बनकर आप किस चीज़ पर रोक लगाएँगे?|¿Qué prohibirías si gobernaras el país?|O que proibia se governasse o país?|O que você proibiria se governasse o país?|Was würdest du verbieten, wenn du das Land regierst?|Qu’interdiriez-vous si vous dirigiez le pays ?|ما الذي يستحق المنع لو كان الحكم بيدك؟
++|cabJs::What do you complain about most?|आपकी सबसे ज़्यादा शिकायत किससे रहती है?|¿De qué te quejas más?|De que se queixa mais?|Do que você mais reclama?|Worüber beschwerst du dich am meisten?|De quoi vous plaignez-vous le plus ?|ما أكثر شيء تشكو منه؟
++|cabJs::What’s the worst thing to hear from a surgeon?|सर्जन के मुँह से सबसे डरावनी बात क्या होगी?|¿Qué es lo peor que puede decirte un cirujano?|Qual é a pior coisa para ouvir de um cirurgião?|Qual é a pior coisa para ouvir de um cirurgião?|Was willst du von einem Chirurgen auf keinen Fall hören?|Quelle est la pire phrase dans la bouche d’un chirurgien ?|ما أسوأ جملة تسمعها من جرّاح؟
++|cabJs::What’s the worst thing to hear on a first date?|पहली डेट पर सबसे बुरी बात क्या सुनने को मिल सकती है?|¿Qué es lo peor que puedes oír en una primera cita?|Qual é a pior coisa para ouvir num primeiro encontro?|Qual é a pior coisa para ouvir num primeiro encontro?|Was willst du beim ersten Date auf keinen Fall hören?|Quelle est la pire phrase à un premier rendez-vous ?|ما أسوأ جملة تسمعها في أول موعد؟
++|cabJs::What would your autobiography be called?|आपकी आत्मकथा का नाम क्या होगा?|¿Cómo se titularía tu autobiografía?|Como se chamava a sua autobiografia?|Como se chamaria sua autobiografia?|Wie würde deine Autobiografie heißen?|Quel serait le titre de votre autobiographie ?|ما عنوان كتاب عن حياتك؟
++|cabJs::What will be written on your gravestone?|आपकी समाधि पर क्या लिखा होगा?|¿Qué pondrá en tu lápida?|O que vai estar escrito na sua lápide?|O que vai estar escrito na sua lápide?|Was wird auf deinem Grabstein stehen?|Que lira-t-on sur votre tombe ?|ما الذي سيُكتب على قبرك؟
++|cabJs::What do you need to feel at home?|घर जैसा महसूस करने के लिए आपको क्या चाहिए?|¿Qué necesitas para sentirte en casa?|De que precisa para se sentir em casa?|Do que você precisa para se sentir em casa?|Was brauchst du, um dich zu Hause zu fühlen?|Que vous faut-il pour être comme chez vous ?|ما الذي تحتاجه لتشعر أنك في بيتك؟
++|cabJs::What do you always forget when you travel?|सफ़र पर आप हर बार क्या भूल जाते हैं?|¿Qué olvidas siempre cuando viajas?|O que se esquece sempre de levar em viagem?|O que você sempre esquece de levar em viagem?|Was vergisst du auf Reisen immer?|Qu’oubliez-vous toujours en voyage ?|ما الذي تنساه دائمًا عند السفر؟
++|cabJs::What would you bring to a picnic?|पिकनिक पर आप क्या ले जाएँगे?|¿Qué llevarías a un pícnic?|O que levaria para um piquenique?|O que você levaria para um piquenique?|Was würdest du zu einem Picknick mitbringen?|Qu’apporteriez-vous à un pique-nique ?|ما الذي يصلح أن تحمله إلى نزهة؟
++|cabJs::What would you use as a weapon in the kitchen?|रसोई में आप किस चीज़ को हथियार बनाएँगे?|¿Qué usarías como arma en la cocina?|O que usaria como arma na cozinha?|O que você usaria como arma na cozinha?|Was würdest du in der Küche als Waffe benutzen?|Que prendriez-vous comme arme dans la cuisine ?|ما الذي يصلح سلاحًا في المطبخ؟
++|cabJs::What makes a good friend?|अच्छे दोस्त में क्या होना चाहिए?|¿Qué hace buena a una amistad?|O que faz uma boa amizade?|O que faz uma boa amizade?|Was macht eine gute Freundschaft aus?|Qu’est-ce qui fait une bonne amitié ?|ما سر الصداقة الجيدة؟
++|cabJs::What makes a good sandwich?|अच्छे सैंडविच में क्या होना चाहिए?|¿Qué hace bueno a un sándwich?|O que faz uma boa sandes?|O que faz um bom sanduíche?|Was macht ein gutes Sandwich aus?|Qu’est-ce qui fait un bon sandwich ?|ما سر الشطيرة الجيدة؟
++|cabJs::What scares you more than it should?|आपको ज़रूरत से ज़्यादा डर किस चीज़ से लगता है?|¿Qué te da más miedo del que debería?|O que lhe mete mais medo do que devia?|O que assusta você mais do que deveria?|Was macht dir mehr Angst, als es sollte?|Qu’est-ce qui vous fait plus peur que nécessaire ?|ما الذي يخيفك أكثر مما يستحق؟
++|cabJs::What did you find in your last pair of old trousers?|पुरानी पैंट की जेब में आपको क्या मिला था?|¿Qué encontraste en un pantalón viejo?|O que encontrou nos bolsos de umas calças velhas?|O que você achou no bolso de uma calça velha?|Was hast du in einer alten Hosentasche gefunden?|Qu’avez-vous trouvé dans la poche d’un vieux pantalon ?|ما الذي وجدته في جيب بنطال قديم؟
++|cabJs::What’s the best present for somebody you hate?|जो आपको पसंद नहीं, उसके लिए सबसे अच्छा तोहफ़ा क्या है?|¿Cuál es el mejor regalo para alguien que odias?|Qual é o melhor presente para quem detesta?|Qual é o melhor presente para alguém que você odeia?|Was ist das beste Geschenk für jemanden, den du nicht leiden kannst?|Quel est le meilleur cadeau pour quelqu’un que vous détestez ?|ما أفضل هدية لشخص لا تطيقه؟
++|cabJs::What’s the best present for your mother?|माँ के लिए सबसे अच्छा तोहफ़ा क्या है?|¿Cuál es el mejor regalo para tu madre?|Qual é o melhor presente para a sua mãe?|Qual é o melhor presente para sua mãe?|Was ist das beste Geschenk für deine Mutter?|Quel est le meilleur cadeau pour votre mère ?|ما أفضل هدية لأمك؟
++|cabJs::What would you shout from a mountain?|पहाड़ की चोटी से आप क्या चिल्लाएँगे?|¿Qué gritarías desde una montaña?|O que gritaria do alto de uma montanha?|O que você gritaria do alto de uma montanha?|Was würdest du von einem Berg rufen?|Que crieriez-vous du haut d’une montagne ?|ما الذي تصرخ به من فوق جبل؟
++|cabJs::What do you say when you stub your toe?|पैर की उँगली मेज़ से टकराए, तो मुँह से क्या निकलता है?|¿Qué dices cuando te golpeas el dedo del pie?|O que diz quando bate com o dedo do pé?|O que você diz quando bate o dedinho do pé?|Was sagst du, wenn du dir den Zeh stößt?|Que dites-vous quand vous vous cognez l’orteil ?|ما الذي تقوله حين يصطدم إصبع قدمك بالطاولة؟
++|cabJs::What’s the first thing you do in the morning?|सुबह उठते ही आप सबसे पहले क्या करते हैं?|¿Qué es lo primero que haces por la mañana?|Qual é a primeira coisa que faz de manhã?|Qual é a primeira coisa que você faz de manhã?|Was machst du morgens als Erstes?|Que faites-vous en premier le matin ?|ما أول شيء تفعله في الصباح؟
++|cabJs::What do you do when you should be working?|काम के वक़्त आप असल में क्या करते हैं?|¿Qué haces cuando deberías estar trabajando?|O que faz quando devia estar a trabalhar?|O que você faz quando deveria estar trabalhando?|Was machst du, wenn du eigentlich arbeiten solltest?|Que faites-vous quand vous devriez travailler ?|ما الذي تفعله في وقت العمل بدل العمل؟
++|cabJs::What would aliens find strange about us?|एलियन को हमारी कौन सी बात अजीब लगेगी?|¿Qué les parecería raro de nosotros a los extraterrestres?|O que achariam os extraterrestres estranho em nós?|O que os alienígenas achariam estranho na gente?|Was fänden Außerirdische an uns seltsam?|Qu’est-ce que des extraterrestres trouveraient bizarre chez nous ?|ما الذي قد يستغربه سكان الفضاء فينا؟
++|cabJs::What do you find strange about rich people?|अमीर लोगों की कौन सी बात आपको अजीब लगती है?|¿Qué te parece raro de la gente rica?|O que acha estranho nas pessoas ricas?|O que você acha estranho em gente rica?|Was findest du an reichen Leuten seltsam?|Que trouvez-vous bizarre chez les gens riches ?|ما الذي تستغربه في الأغنياء؟
++|cabJs::What animal would be rudest if it could talk?|बोल पाता, तो सबसे बदतमीज़ जानवर कौन सा होता?|¿Qué animal sería el más grosero si hablara?|Que animal seria o mais malcriado se falasse?|Que animal seria o mais mal-educado se falasse?|Welches Tier wäre am unhöflichsten, wenn es reden könnte?|Quel animal serait le plus malpoli s’il parlait ?|أي حيوان سيكون الأوقح لو تكلم؟
++|cabJs::What animal is most like your family?|कौन सा जानवर आपके परिवार जैसा है?|¿Qué animal se parece más a tu familia?|Que animal é mais parecido com a sua família?|Que animal é mais parecido com a sua família?|Welches Tier ist deiner Familie am ähnlichsten?|Quel animal ressemble le plus à votre famille ?|أي حيوان يشبه عائلتك أكثر؟
++|cabJs::What’s a good name for a boat?|नाव के लिए अच्छा नाम क्या है?|¿Cuál es un buen nombre para un barco?|Qual é um bom nome para um barco?|Qual é um bom nome para um barco?|Was ist ein guter Name für ein Boot?|Quel serait un bon nom pour un bateau ?|ما الاسم الجميل لقارب؟
++|cabJs::What’s a bad name for a baby?|बच्चे के लिए बुरा नाम क्या है?|¿Cuál es un mal nombre para un bebé?|Qual é um mau nome para um bebé?|Qual é um nome ruim para um bebê?|Was ist ein schlechter Name für ein Baby?|Quel serait un mauvais nom pour un bébé ?|ما الاسم السيئ لمولود؟
++|cabJs::What would you do with a million euros first?|करोड़ रुपये मिलते ही आप सबसे पहले क्या करेंगे?|¿Qué harías primero con un millón?|O que fazia primeiro com um milhão de euros?|O que você faria primeiro com um milhão?|Was würdest du mit einer Million Euro zuerst machen?|Que feriez-vous en premier avec un million d’euros ?|ما أول شيء يمكن فعله بمليون؟
++|cabJs::What would you do on your last day on earth?|धरती पर अपने आख़िरी दिन आप क्या करेंगे?|¿Qué harías en tu último día en la Tierra?|O que fazia no seu último dia na Terra?|O que você faria no seu último dia na Terra?|Was würdest du an deinem letzten Tag auf der Erde machen?|Que feriez-vous de votre dernier jour sur Terre ?|ما الذي يمكن فعله في آخر يوم على الأرض؟
++|cabJs::What’s your secret talent?|आपका छिपा हुआ हुनर क्या है?|¿Cuál es tu talento secreto?|Qual é o seu talento secreto?|Qual é o seu talento secreto?|Was ist dein geheimes Talent?|Quel est votre talent caché ?|ما موهبتك السرية؟
++|cabJs::What’s your worst habit?|आपकी सबसे बुरी आदत क्या है?|¿Cuál es tu peor costumbre?|Qual é o seu pior hábito?|Qual é a sua pior mania?|Was ist deine schlimmste Angewohnheit?|Quelle est votre pire habitude ?|ما أسوأ عاداتك؟
++|cabJs::What makes a party good?|पार्टी किससे अच्छी बनती है?|¿Qué hace buena a una fiesta?|O que faz uma boa festa?|O que faz uma festa ser boa?|Was macht eine Party gut?|Qu’est-ce qui fait une bonne fête ?|ما الذي يجعل الحفلة ناجحة؟
++|cabJs::What makes a funeral good?|विदाई समारोह किससे अच्छा बनता है?|¿Qué hace bueno a un funeral?|O que faz um bom funeral?|O que faz um velório ser bom?|Was macht eine Beerdigung gut?|Qu’est-ce qui fait un bon enterrement ?|ما الذي يجعل حفل الوداع ناجحًا؟
++|cabJs::What do you hide when guests come?|मेहमान आएँ, तो आप क्या छिपाते हैं?|¿Qué escondes cuando vienen visitas?|O que esconde quando vêm visitas?|O que você esconde quando chega visita?|Was versteckst du, wenn Besuch kommt?|Que cachez-vous quand des invités arrivent ?|ما الذي تخفيه حين يأتي الضيوف؟
++|cabJs::What do you show guests first?|मेहमानों को आप सबसे पहले क्या दिखाते हैं?|¿Qué les enseñas primero a las visitas?|O que mostra primeiro às visitas?|O que você mostra primeiro para as visitas?|Was zeigst du deinem Besuch zuerst?|Que montrez-vous en premier à vos invités ?|ما أول شيء يراه الضيوف عندك؟
++|cabJs::What’s in every handbag?|हर हैंडबैग में क्या होता है?|¿Qué hay en todos los bolsos?|O que há em todas as malas de mão?|O que tem em toda bolsa?|Was ist in jeder Handtasche?|Qu’y a-t-il dans tous les sacs à main ?|ما الذي تجده في كل حقيبة يد؟
++|cabJs::What’s in every garage?|हर गैराज में क्या होता है?|¿Qué hay en todos los garajes?|O que há em todas as garagens?|O que tem em toda garagem?|Was ist in jeder Garage?|Qu’y a-t-il dans tous les garages ?|ما الذي تجده في كل مرآب؟
++|cabJs::What would you never buy second hand?|आप कौन सी चीज़ कभी पुरानी नहीं ख़रीदेंगे?|¿Qué no comprarías nunca de segunda mano?|O que nunca compraria em segunda mão?|O que você nunca compraria usado?|Was würdest du nie gebraucht kaufen?|Que n’achèteriez-vous jamais d’occasion ?|ما الذي لا يُشترى مستعملًا أبدًا؟
++|cabJs::What would you steal from a hotel?|होटल से आप क्या उठा लाएँगे?|¿Qué te llevarías a escondidas de un hotel?|O que levava às escondidas de um hotel?|O que você levaria escondido de um hotel?|Was würdest du aus einem Hotel mitgehen lassen?|Que voleriez-vous dans un hôtel ?|ما الذي يغري بأخذه من الفندق خفية؟
++|cabJs::What does love smell like?|प्यार की ख़ुशबू कैसी होती है?|¿A qué huele el amor?|A que cheira o amor?|Que cheiro tem o amor?|Wonach riecht die Liebe?|Quelle odeur a l’amour ?|ما رائحة الحب؟
++|cabJs::What does a Monday smell like?|सोमवार की महक कैसी होती है?|¿A qué huele un lunes?|A que cheira uma segunda-feira?|Que cheiro tem uma segunda-feira?|Wonach riecht ein Montag?|Quelle odeur a un lundi ?|ما رائحة أول يوم في الأسبوع؟
++|cabJs::What’s the best excuse for being late?|देर से आने का सबसे अच्छा बहाना क्या है?|¿Cuál es la mejor excusa para llegar tarde?|Qual é a melhor desculpa para chegar tarde?|Qual é a melhor desculpa para um atraso?|Was ist die beste Ausrede fürs Zuspätkommen?|Quelle est la meilleure excuse pour un retard ?|ما أفضل عذر للتأخر؟
++|cabJs::What’s the best excuse for leaving a party?|पार्टी से निकलने का सबसे अच्छा बहाना क्या है?|¿Cuál es la mejor excusa para irse de una fiesta?|Qual é a melhor desculpa para sair de uma festa?|Qual é a melhor desculpa para ir embora de uma festa?|Was ist die beste Ausrede, um eine Party zu verlassen?|Quelle est la meilleure excuse pour quitter une fête ?|ما أفضل عذر لمغادرة حفلة؟
++|cabJs::What’s the sound of happiness?|ख़ुशी की आवाज़ कैसी होती है?|¿Cómo suena la felicidad?|Que som tem a felicidade?|Que som tem a felicidade?|Wie klingt Glück?|Quel bruit fait le bonheur ?|ما صوت السعادة؟
++|cabJs::What sound makes you leave the room?|कौन सी आवाज़ सुनकर आप कमरे से निकल जाते हैं?|¿Qué sonido te hace salir de la habitación?|Com que som sai logo da sala?|Que som faz você sair da sala?|Bei welchem Geräusch verlässt du den Raum?|Quel bruit vous fait quitter la pièce ?|ما الصوت الذي يجعلك تغادر الغرفة؟
++|cabJs::What would you be arrested for?|आपकी गिरफ़्तारी किस बात पर होगी?|¿Por qué te detendrían?|Porque é que a polícia lhe punha algemas?|Por que a polícia prenderia você?|Wofür würde man dich verhaften?|Pour quoi vous arrêterait-on ?|ما الذي قد تعتقلك الشرطة بسببه؟
++|cabJs::What would you win a medal for?|आपको मेडल किस बात पर मिलेगा?|¿Por qué te darían una medalla?|Porque é que lhe davam uma medalha?|Por que dariam uma medalha a você?|Wofür würde man dir eine Medaille geben?|Pour quoi vous donnerait-on une médaille ?|ما الذي قد تنال ميدالية بسببه؟
++|cabJs::What did you want to be when you were six?|छह साल की उम्र में आप क्या बनना चाहते थे?|¿Qué querías ser a los seis años?|O que queria ser aos seis anos?|O que você queria ser aos seis anos?|Was wolltest du mit sechs Jahren werden?|Quel métier vouliez-vous faire à six ans ?|ما مهنة أحلامك في السادسة من العمر؟
++|cabJs::What job would you be worst at?|कौन सा काम आपसे सबसे ख़राब होगा?|¿En qué trabajo serías un desastre?|Em que profissão seria um desastre?|Em que profissão você seria um desastre?|In welchem Beruf wärst du am schlechtesten?|Dans quel métier seriez-vous une catastrophe ?|ما المهنة التي لا تناسبك إطلاقًا؟
++|cabJs::What’s overrated?|किस चीज़ की तारीफ़ ज़रूरत से ज़्यादा होती है?|¿Qué está sobrevalorado?|O que é que não vale a fama que tem?|O que não vale a fama que tem?|Was wird überschätzt?|Qu’est-ce qui est surcoté ?|ما الذي يأخذ أكثر من حقه؟
++|cabJs::What’s always worth the money?|किस चीज़ पर पैसे ख़र्च करना हमेशा सही है?|¿Qué vale siempre lo que cuesta?|O que vale sempre o dinheiro?|O que sempre vale o dinheiro?|Was ist sein Geld immer wert?|Qu’est-ce qui vaut toujours son prix ?|ما الذي يستحق ثمنه دائمًا؟
++|cabJs::What do dogs think about all day?|कुत्ते दिन भर क्या सोचते हैं?|¿En qué piensan los perros todo el día?|Em que pensam os cães o dia todo?|No que os cachorros pensam o dia todo?|Woran denken Hunde den ganzen Tag?|À quoi pensent les chiens toute la journée ?|بماذا تفكر الكلاب طوال اليوم؟
++|cabJs::What do you think about in the shower?|नहाते हुए आप क्या सोचते हैं?|¿En qué piensas en la ducha?|Em que pensa no duche?|No que você pensa no banho?|Woran denkst du unter der Dusche?|À quoi pensez-vous sous la douche ?|بماذا تفكر أثناء الاستحمام؟
++|cabJs::What’s missing in this group?|इस ग्रुप में किस चीज़ की कमी है?|¿Qué falta en este grupo?|O que falta neste grupo?|O que falta neste grupo?|Was fehlt in dieser Gruppe?|Que manque-t-il à ce groupe ?|ما الذي ينقص هذه المجموعة؟
++|cabJs::What’s missing in your kitchen?|आपकी रसोई में किस चीज़ की कमी है?|¿Qué falta en tu cocina?|O que falta na sua cozinha?|O que falta na sua cozinha?|Was fehlt in deiner Küche?|Que manque-t-il à votre cuisine ?|ما الذي ينقص مطبخك؟
++|cabJs::What would you put on a flag for us?|हमारे झंडे पर आप क्या बनाएँगे?|¿Qué pondrías en una bandera nuestra?|O que punha numa bandeira nossa?|O que você colocaria numa bandeira nossa?|Was würdest du auf unsere gemeinsame Flagge setzen?|Que mettriez-vous sur notre drapeau à nous ?|ما الذي يليق بعلم مجموعتنا؟
++|cabJs::What would you put on your own coat of arms?|अपनी मुहर पर आप क्या बनाएँगे?|¿Qué pondrías en tu propio escudo?|O que punha no seu próprio brasão?|O que você colocaria no seu próprio brasão?|Was würdest du auf dein eigenes Wappen setzen?|Que mettriez-vous sur votre propre blason ?|ما الذي يليق بشعارك الخاص؟
++|cabJs::What’s the worst superpower?|सबसे बेकार सुपरपावर क्या है?|¿Cuál es el peor superpoder?|Qual é o pior superpoder?|Qual é o pior superpoder?|Was ist die schlechteste Superkraft?|Quel est le pire superpouvoir ?|ما أسوأ قدرة خارقة؟
++|cabJs::What’s your most useless skill?|आपका सबसे बेकार हुनर क्या है?|¿Cuál es tu habilidad más inútil?|Qual é a sua habilidade mais inútil?|Qual é a sua habilidade mais inútil?|Was ist deine nutzloseste Fähigkeit?|Quel est votre don le plus inutile ?|ما أكثر مهاراتك عديمة الفائدة؟
++|cabJs::Draw your perfect holiday.|अपनी शानदार छुट्टियाँ बनाइए।|Dibuja tus vacaciones perfectas.|Desenhe as suas férias perfeitas.|Desenhe suas férias perfeitas.|Male deinen perfekten Urlaub.|Dessinez vos vacances parfaites.|رسمة: عطلتك المثالية.
++|cabJs::Draw your worst holiday.|अपनी सबसे बुरी छुट्टियाँ बनाइए।|Dibuja tus peores vacaciones.|Desenhe as suas piores férias.|Desenhe suas piores férias.|Male deinen schlimmsten Urlaub.|Dessinez vos pires vacances.|رسمة: أسوأ عطلة مرت بك.
++|cabJs::Draw your boss, or a teacher you had.|अपने बॉस या किसी पुराने टीचर को बनाइए।|Dibuja a tu jefe, o a alguien que te dio clase.|Desenhe o seu chefe, ou um professor que teve.|Desenhe seu chefe, ou um professor que você teve.|Male deinen Chef oder einen Lehrer von früher.|Dessinez votre chef, ou un prof que vous avez eu.|رسمة: مديرك، أو معلم من أيام المدرسة.
++|cabJs::Draw a monster under the bed.|पलंग के नीचे का राक्षस बनाइए।|Dibuja un monstruo debajo de la cama.|Desenhe um monstro debaixo da cama.|Desenhe um monstro debaixo da cama.|Male ein Monster unter dem Bett.|Dessinez un monstre sous le lit.|رسمة: وحش تحت السرير.
++|cabJs::Draw how you feel on Mondays.|सोमवार को आपको कैसा लगता है, बनाइए।|Dibuja cómo te sientes los lunes.|Desenhe como se sente às segundas.|Desenhe como você se sente às segundas.|Male, wie du dich montags fühlst.|Dessinez votre humeur du lundi.|رسمة: مزاجك أول يوم في الأسبوع.
++|cabJs::Draw how you look when you’re hungry.|भूख लगने पर आप कैसे दिखते हैं, बनाइए।|Dibuja la cara que pones cuando tienes hambre.|Desenhe a cara que faz quando tem fome.|Desenhe a sua cara quando está com fome.|Male, wie du aussiehst, wenn du Hunger hast.|Dessinez votre tête quand vous avez faim.|رسمة: وجهك وقت الجوع.
++|cabJs::Draw your dream house.|अपने सपनों का घर बनाइए।|Dibuja la casa de tus sueños.|Desenhe a casa dos seus sonhos.|Desenhe a casa dos seus sonhos.|Male dein Traumhaus.|Dessinez la maison de vos rêves.|رسمة: بيت أحلامك.
++|cabJs::Draw a prison.|एक जेल बनाइए।|Dibuja una cárcel.|Desenhe uma prisão.|Desenhe uma prisão.|Male ein Gefängnis.|Dessinez une prison.|رسمة: سجن.
++|cabJs::Draw the last thing you ate.|आपने आख़िर में जो खाया, वह बनाइए।|Dibuja lo último que comiste.|Desenhe a última coisa que comeu.|Desenhe a última coisa que você comeu.|Male, was du zuletzt gegessen hast.|Dessinez la dernière chose que vous avez mangée.|رسمة: آخر شيء أكلته.
++|cabJs::Draw something you found on the beach.|समुद्र तट पर मिली कोई चीज़ बनाइए।|Dibuja algo que encontraste en la playa.|Desenhe algo que encontrou na praia.|Desenhe algo que você achou na praia.|Male etwas, das du am Strand gefunden hast.|Dessinez une chose trouvée sur la plage.|رسمة: شيء من شاطئ البحر.
++|cabJs::Draw love.|प्यार बनाइए।|Dibuja el amor.|Desenhe o amor.|Desenhe o amor.|Male die Liebe.|Dessinez l’amour.|رسمة: الحب.
++|cabJs::Draw a really bad cold.|बहुत बुरा ज़ुकाम बनाइए।|Dibuja un resfriado horrible.|Desenhe uma grande constipação.|Desenhe um resfriado daqueles.|Male eine richtig schlimme Erkältung.|Dessinez un très gros rhume.|رسمة: زكام شديد.
++|cabJs::Draw a haircut you once had.|अपना कोई पुराना हेयरकट बनाइए।|Dibuja un peinado que llevaste.|Desenhe um penteado que já teve.|Desenhe um corte de cabelo que você já teve.|Male eine Frisur, die du mal hattest.|Dessinez une coiffure que vous avez eue.|رسمة: قصة شعر قديمة لك.
++|cabJs::Draw a strange bird.|एक अजीब पक्षी बनाइए।|Dibuja un pájaro raro.|Desenhe um pássaro estranho.|Desenhe um pássaro esquisito.|Male einen seltsamen Vogel.|Dessinez un drôle d’oiseau.|رسمة: طائر غريب.
++|cabJs::Draw what’s in your pocket.|आपकी जेब में जो है, वह बनाइए।|Dibuja lo que llevas en el bolsillo.|Desenhe o que tem no bolso.|Desenhe o que você tem no bolso.|Male, was du in der Tasche hast.|Dessinez ce que vous avez dans la poche.|رسمة: ما في جيبك.
++|cabJs::Draw a present nobody wants.|ऐसा तोहफ़ा बनाइए जो किसी को नहीं चाहिए।|Dibuja un regalo que nadie quiere.|Desenhe um presente que ninguém quer.|Desenhe um presente que ninguém quer.|Male ein Geschenk, das niemand will.|Dessinez un cadeau dont personne ne veut.|رسمة: هدية لا يريدها أحد.
++|cabJs::Draw yourself in thirty years.|तीस साल बाद ख़ुद को बनाइए।|Dibuja cómo serás dentro de treinta años.|Desenhe-se daqui a trinta anos.|Desenhe você daqui a trinta anos.|Male dich in dreißig Jahren.|Dessinez-vous dans trente ans.|رسمة: صورتك بعد ثلاثين سنة.
++|cabJs::Draw your favourite vegetable as a person.|अपनी पसंदीदा सब्ज़ी को इंसान बनाकर दिखाइए।|Dibuja tu verdura favorita como persona.|Desenhe o seu legume preferido como pessoa.|Desenhe seu legume favorito como se fosse gente.|Male dein Lieblingsgemüse als Person.|Dessinez votre légume préféré comme si c’était une personne.|رسمة: خضارك المفضلة لو كانت إنسانًا.
++|cabJs::Draw a party.|एक पार्टी बनाइए।|Dibuja una fiesta.|Desenhe uma festa.|Desenhe uma festa.|Male eine Party.|Dessinez une fête.|رسمة: حفلة.
++|cabJs::Draw a traffic jam.|ट्रैफ़िक जाम बनाइए।|Dibuja un embotellamiento.|Desenhe um engarrafamento.|Desenhe um engarrafamento.|Male einen Stau.|Dessinez un embouteillage.|رسمة: زحمة سير.
++|cabJs::Draw your bed right now.|अभी आपका बिस्तर कैसा है, बनाइए।|Dibuja cómo está tu cama ahora mismo.|Desenhe a sua cama neste momento.|Desenhe a sua cama neste momento.|Male dein Bett, wie es gerade aussieht.|Dessinez votre lit en ce moment.|رسمة: سريرك الآن.
++|cabJs::Draw a volcano.|एक ज्वालामुखी बनाइए।|Dibuja un volcán.|Desenhe um vulcão.|Desenhe um vulcão.|Male einen Vulkan.|Dessinez un volcan.|رسمة: بركان.
++|cabJs::Draw a perfect breakfast.|शानदार नाश्ता बनाइए।|Dibuja un desayuno perfecto.|Desenhe um pequeno-almoço perfeito.|Desenhe um café da manhã perfeito.|Male ein perfektes Frühstück.|Dessinez un petit déjeuner parfait.|رسمة: فطور مثالي.
++|cabJs::Draw a planet nobody has found yet.|ऐसा ग्रह बनाइए जो अभी तक किसी को नहीं मिला।|Dibuja un planeta que nadie ha descubierto.|Desenhe um planeta que ainda ninguém descobriu.|Desenhe um planeta que ninguém descobriu ainda.|Male einen Planeten, den noch niemand entdeckt hat.|Dessinez une planète encore jamais découverte.|رسمة: كوكب لم يكتشفه أحد بعد.
++|cabJs::Draw music.|संगीत बनाइए।|Dibuja la música.|Desenhe a música.|Desenhe a música.|Male Musik.|Dessinez la musique.|رسمة: الموسيقى.
++|cabJs::Draw a headache.|सिरदर्द बनाइए।|Dibuja un dolor de cabeza.|Desenhe uma dor de cabeça.|Desenhe uma dor de cabeça.|Male Kopfschmerzen.|Dessinez un mal de tête.|رسمة: صداع.
++|cabJs::Draw your family as animals.|अपने परिवार को जानवरों के रूप में बनाइए।|Dibuja a tu familia como animales.|Desenhe a sua família como animais.|Desenhe sua família como bichos.|Male deine Familie als Tiere.|Dessinez votre famille en animaux.|رسمة: عائلتك على شكل حيوانات.
++|cabJs::Draw your friends as food.|अपने दोस्तों को खाने की चीज़ों के रूप में बनाइए।|Dibuja a tus amigos como comida.|Desenhe os seus amigos como comida.|Desenhe seus amigos como comida.|Male deine Freunde als Essen.|Dessinez vos amis en nourriture.|رسمة: أصدقاؤك على شكل طعام.
++|cabJs::Draw a hero.|एक हीरो बनाइए।|Dibuja a un héroe.|Desenhe um herói.|Desenhe um herói.|Male einen Helden.|Dessinez un héros.|رسمة: بطل.
++|cabJs::Draw somebody who missed the bus.|किसी को बनाइए जिसकी बस छूट गई हो।|Dibuja a alguien que perdió el autobús.|Desenhe alguém que perdeu o autocarro.|Desenhe alguém que perdeu o ônibus.|Male jemanden, der den Bus verpasst hat.|Dessinez quelqu’un qui a raté son bus.|رسمة: شخص فاتته الحافلة.
++|cabJs::Draw the sea.|समुद्र बनाइए।|Dibuja el mar.|Desenhe o mar.|Desenhe o mar.|Male das Meer.|Dessinez la mer.|رسمة: البحر.
++|cabJs::Draw a bad hair day.|बालों का बुरा दिन बनाइए।|Dibuja un mal día para tu pelo.|Desenhe um dia mau para o cabelo.|Desenhe um dia ruim de cabelo.|Male einen Tag, an dem die Haare nicht wollen.|Dessinez un jour où les cheveux n’obéissent pas.|رسمة: شعر منكوش.
+# the button for yourself, as an answer to a question with who
++|cabJs::Me!|मैं!|¡Yo!|Eu!|Eu!|Ich!|Moi !|أنا!

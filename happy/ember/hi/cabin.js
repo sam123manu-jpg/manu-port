@@ -3320,7 +3320,7 @@ const k=pen.kit,{K,H,D,pg,area,btn,say,tap,names,choose,LK,share}=k,R=()=>window
 let cur=null,via='out';
 const home=()=>{cur=null;c.list()},back0=id=>via==='list'?()=>{cur=null;c.list({to:id})}:null,at=id=>{cur=id;R().watch(id);window.happyTwo.at(id);c.kp(id)};
 const open=(id,v)=>{const g=get(id);if(!g){home();return}if(v&&v!=='keep')via=v;at(id);GA[g.kind].open(id,v)};
-const err=(e,then)=>{const m=e&&e.msg||'';K.SND.no();if(/six games/.test(m)&&then){then();return}say(/too many/.test(m)?'एक दिन के लिए इतना बहुत है। कल जारी रखिए।':/not your friend/.test(m)?'इनमें से एक अब आपके फ़्रेंड्स में नहीं है।':/full/.test(m)?'Every place is taken.':'अभी इंटरनेट नहीं है। थोड़ी देर में फिर कोशिश करें।',6e3)};
+const err=(e,then)=>{const m=e&&e.msg||'';K.SND.no();if(/six games/.test(m)&&then){then();return}say(/too many/.test(m)?'एक दिन के लिए इतना बहुत है। कल जारी रखिए।':/not your friend/.test(m)?'इनमें से एक अब आपके फ़्रेंड्स में नहीं है।':/full/.test(m)?'हर जगह भर चुकी है।':'अभी इंटरनेट नहीं है। थोड़ी देर में फिर कोशिश करें।',6e3)};
 /* a new game. o: kind, s = who was chosen, grp, go(id), again = the page to come back to when all places are taken */
 async function start(o){const f=k.no();say('एक पल।');let g;try{g=await R().start({kind:o.kind,seats:[{me:1},...o.s.ids.map(id=>({id})),...o.s.news.map(x=>({name:x.n}))],grp:o.grp,me:o.s.me})}catch(e){if(k.live(f))err(e,()=>c.full(o.kind,()=>start(o),o.again));return}if(!k.live(f))return;via='list';at(g.id);o.go(g.id)}
 /* the links for friends without an account */
@@ -3328,15 +3328,15 @@ const TELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10.500 13
 const free=g=>g.seats.filter(s=>s.code&&!s.gone),owed=g=>(g.code&&g.free>0||free(g).length>0)&&!R().loc(g.id,'sent');
 function links(id){const g=get(id);if(!g)return home();at(id);const L=free(g),grp=!!g.code,go=()=>{tap();open(id,'keep')};if(!grp&&!L.length)return go();const one=grp||L.length===1,P=pg('send',()=>open(id,'keep'),()=>links(id)),A=area(),Q=D('div','dw-ls',P),cap=D('p','dw-cap',P),f=cl(Math.min((A.h-70)/Math.max(2,L.length)*.66,A.w*.15),24,58);LK.dusk();Q.style.cssText=`left:${A.x}px;top:${A.y}px;width:${A.w}px;height:${A.h-64}px;font-size:${f}px`;k.put(cap,A.x,A.y+A.h-58,A.w);
  const sent=()=>R().loc(id,'sent',1);
- if(grp){D('b','',Q).textContent='सबके लिए एक लिंक';cap.textContent=`Send it to your group. The first ${g.free} who open it get a place.`}
- else{L.forEach((s,i)=>{const e=D(one?'b':'button','',Q),C=LK.LIT['h'+i%5];if(!one)e.type='button';e.style.setProperty('--c',C[0]);e.style.setProperty('--g',C[2]);if(!one)D('i','',e,TELL);D('span','',e).textContent=name(s);if(!one)e.onclick=async()=>{tap();if(await share(g,s)&&e.isConnected){sent();e.classList.add('ok');e.querySelector('i').innerHTML=TICK;K.SND.lay()}}});cap.textContent='The link brings them straight to their place.'}
+ if(grp){D('b','',Q).textContent='सबके लिए एक लिंक';cap.textContent=`इसे अपने ग्रुप में भेजें। सबसे पहले खोलने वाले ${g.free} लोगों को जगह मिलेगी।`}
+ else{L.forEach((s,i)=>{const e=D(one?'b':'button','',Q),C=LK.LIT['h'+i%5];if(!one)e.type='button';e.style.setProperty('--c',C[0]);e.style.setProperty('--g',C[2]);if(!one)D('i','',e,TELL);D('span','',e).textContent=name(s);if(!one)e.onclick=async()=>{tap();if(await share(g,s)&&e.isConnected){sent();e.classList.add('ok');e.querySelector('i').innerHTML=TICK;K.SND.lay()}}});cap.textContent='लिंक उन्हें सीधे उनकी जगह ले आता है।'}
  const link=async()=>{tap();const n=k.no();if(!await share(g,grp?'all':L[0]))return;sent();if(k.live(n))K.btns([btn('फिर से भेजें',link,'quiet'),btn('जारी रखें',go,'main')])};K.btns(one?[btn('बाद में',go,'quiet'),btn('लिंक भेजें',link,'main')]:[btn('जारी रखें',go,'main')]);say(grp?'अब लिंक।':one?`${name(L[0])} के लिए लिंक।`:'हर एक के लिए एक लिंक।')}
 /* one more friend */
-function whoMore(id){const g=get(id),most=6-g.seats.filter(s=>!s.gone).length-(g.free||0);if(most<1){say('Every place is taken.',4e3);return}const s={ids:[],news:[]};c.who(s,{up:()=>open(id,'keep'),q:'Who else shall come?',go:'Save a place',max:most,not:g.seats.filter(s=>(s.id||s.name)&&!s.gone).map(s=>s.id||s.name),next:async()=>{const f=k.no();say('एक पल।');try{await R().more(id,[...s.ids.map(id=>({id})),...s.news.map(x=>({name:x.n}))],s.me)}catch(e){if(k.live(f))err(e);return}if(!k.live(f))return;R().loc(id,'sent',null);free(get(id)).length?links(id):open(id,'keep')}})}
+function whoMore(id){const g=get(id),most=6-g.seats.filter(s=>!s.gone).length-(g.free||0);if(most<1){say('हर जगह भर चुकी है।',4e3);return}const s={ids:[],news:[]};c.who(s,{up:()=>open(id,'keep'),q:'और कौन आए?',go:'जगह रखें',max:most,not:g.seats.filter(s=>(s.id||s.name)&&!s.gone).map(s=>s.id||s.name),next:async()=>{const f=k.no();say('एक पल।');try{await R().more(id,[...s.ids.map(id=>({id})),...s.news.map(x=>({name:x.n}))],s.me)}catch(e){if(k.live(f))err(e);return}if(!k.live(f))return;R().loc(id,'sent',null);free(get(id)).length?links(id):open(id,'keep')}})}
 /* out of a game. It asks once, and you have ten seconds to bring it back */
 function off(id,then){const g=get(id);if(!g){then&&then(id);return}const M=R().others(g),n=names(M.map(name)),bye=()=>{R().leave(id,1e4);K.SND.lid();if(then)then(id);else home();c.undo('यह आपके गेम से हट गया है।',()=>{if(R().back(id))then?then(id):open(id,'keep');else say('यह अब यहाँ नहीं है।')})};
- choose(g.done?'Take this game out of Finished?':'यह खेल छोड़ें?',[[g.done?'हटाएँ':'छोड़ें',bye],['रुकें']],g.done?'आपके दोस्तों के पास उनका पज़ल रहता है।':/* a game may say itself what happens to the others: few(how many are left) */GA[g.kind].few?GA[g.kind].few(M.length):M.length>3?'The others go on without you.':M.length?'With fewer than four people the game ends.':'')}
-async function report(id){const f=k.no(),a=await k.ask({q:'Did somebody write or draw something that is not okay? We look at it, and it goes out of your games now.',a:['हमें भेजें','वापस']});if(!a||!k.live(f))return;const ok=await R().report(id);if(!k.live(f))return;if(!ok){say('अभी इंटरनेट नहीं है। थोड़ी देर में फिर कोशिश करें।',5e3);return}R().leave(id);home();say('धन्यवाद। हम इसे देखेंगे।',5e3)}
+ choose(g.done?'यह खेल पूरे हुए खेलों से हटाएँ?':'यह खेल छोड़ें?',[[g.done?'हटाएँ':'छोड़ें',bye],['रुकें']],g.done?'आपके दोस्तों के पास उनका पज़ल रहता है।':/* a game may say itself what happens to the others: few(how many are left) */GA[g.kind].few?GA[g.kind].few(M.length):M.length>3?'बाक़ी लोग आपके बिना खेलते रहेंगे।':M.length?'चार से कम लोग हों तो खेल ख़त्म हो जाता है।':'')}
+async function report(id){const f=k.no(),a=await k.ask({q:'क्या किसी ने कुछ ऐसा लिखा या बनाया जो ठीक नहीं? हम उसे देखेंगे, और यह अभी आपके खेलों से हट जाएगा।',a:['हमें भेजें','वापस']});if(!a||!k.live(f))return;const ok=await R().report(id);if(!k.live(f))return;if(!ok){say('अभी इंटरनेट नहीं है। थोड़ी देर में फिर कोशिश करें।',5e3);return}R().leave(id);home();say('धन्यवाद। हम इसे देखेंगे।',5e3)}
 const rows=id=>{const g=get(id);return g?[!g.done&&g.seats.filter(s=>!s.gone).length+(g.free||0)<6?['एक और दोस्त से पूछें',()=>whoMore(id),'h2']:null,!g.done&&(free(g).length||g.code&&g.free)?[R().loc(id,'sent')?'लिंक फिर से भेजें':'लिंक भेजें',()=>links(id),'h1']:null,['यहाँ कुछ ठीक नहीं है',()=>report(id),'h4'],[g.done?'हटाएँ':'यह खेल छोड़ें',()=>off(id),'h0']].filter(Boolean):[]};
 const kit={...k,c,R,get,name,back0,home,at,open,start,links,owed,whoMore,off,rows,cl,get via(){return via},pen};
 for(const i in cabGames)GA[i]=cabGames[i](kit);
@@ -3356,125 +3356,123 @@ P.games=GA;return P};
    The rules are in migrate-29. Pages: how (three lines, the first time), ask, wait, argue, line, who (who it was), laugh, mine (questions of your own), eves (older evenings), over.
    One rule above all: no page may tell who the imposter is. The question you got is behind "Hold", for everybody, and every page says the same words to everybody */
 /* the questions of the app stand here too, so everybody reads them in their own language. nr = number of the pair and which of the two, "12b". One that a friend wrote has none, and a newer one than this page knows comes as the server sends it */
-const FIREQ=['Who would survive a zombie attack?','Who cries at adverts?',
-'Who would you call from prison?','Who would you never lend money to?',
-'Who would be the best boss?','Who would be a terrible flatmate?',
-'Who could talk their way out of a speeding ticket?','Who would cause a scene at a wedding?',
-'Who would win a cooking show?','Who has burned water?',
-'Who would you trust with your phone for a day?','Who reads other people’s messages on the bus?',
-'Who would make the best spy?','Who can’t keep a secret for five minutes?',
-'Who will be famous one day?','Who will still be paying off a gym they never visit?',
-'Who gives the best advice?','Who gives the worst advice with the most confidence?',
-'Who would you want beside you on a desert island?','Who would you vote off the island first?',
-'Who is secretly a cat?','Who is secretly eighty years old?',
-'Who would forget their own birthday?','Who starts planning their birthday in spring?',
-'Who would adopt six dogs?','Who talks to their plants?',
-'Who would win an argument with a wall?','Who apologises to furniture?',
-'Who would run a marathon for a free T-shirt?','Who would take the lift for one floor?',
-'Who is always early?','Who says "five minutes away" from the shower?',
-'Who would you let choose your haircut?','Who should never be near scissors?',
-'Who could live without the internet?','Who has too many tabs open right now?',
-'Who would become a millionaire by accident?','Who would lose a winning lottery ticket?',
-'Who tells the best stories?','Who tells the same story every time?',
-'Who would be the villain in a film?','Who would die first in a horror film?',
-'Who would sing in front of a thousand people?','Who sings the wrong words at full volume?',
-'Who would you want as your lawyer?','Who would confess to something they didn’t do?',
-'Who would move to another country tomorrow?','Who packs three suitcases for a weekend?',
-'Who would share their last chip with you?','Who says "I’m not hungry" and then eats yours?',
-'Who would make a good king or queen?','Who would start a cult by accident?',
-'Who gets on with everybody’s parents?','Who flirts without noticing?',
-'Who would you take to a posh dinner?','Who would get thrown out of a museum?',
-'Who would fix your computer?','Who thinks the cloud is in the sky?',
-'Who would win at hide and seek?','Who has fallen asleep in the strangest place?',
-'Who would notice first that you got a haircut?','Who wouldn’t notice if you grew a beard?',
-'Who would climb Everest?','Who gets out of breath tying their shoes?',
-'Who would you trust to pack your parachute?','Who presses buttons to see what they do?',
-'Who would be the strictest teacher?','Who was asked to leave the classroom most often?',
-'Who has the best taste in music?','Whose playlist would clear a room?',
-'Who would write a book about their life?','Who already talks like a podcast?',
-'How many times a day do you check your phone?','How many times a day do you think about lunch?',
-'How many hours do you sleep on a perfect Sunday?','How many hours could you survive in a lift with a stranger?',
-'How many slices of pizza can you eat?','How many cups of coffee are too many?',
-'How many strangers out of ten could you beat at arm wrestling?','How good are you at dancing, out of ten?',
-'How many minutes do you take in the shower?','How many minutes late are you usually?',
-'How many alarms do you set?','How many times do you say sorry in a day?',
-'How many days could you wear the same socks?','How many days could you go without the internet?',
-'How many unread messages do you have right now?','How many contacts in your phone are strangers by now?',
-'At what age are people really grown up?','How old do you feel on a Monday morning?',
-'How many biscuits count as one portion?','How many pillows does a bed need?',
-'How many friends would help you move a sofa?','How many people know your most embarrassing story?',
-'How many steps did you walk on your laziest day?','How many photos did you take on your last holiday?',
-'How many euros would it take for you to shave your head?','How much is too much for a pair of shoes?',
-'How many countries could you point to on a map?','How many songs do you know completely by heart?',
-'How many minutes could you stay silent at a party?','How many minutes could you talk about cheese?',
-'How many hot dogs could you eat in an hour?','How many times have you seen your favourite film?',
-'How many plants have you killed?','How many umbrellas have you lost?',
-'How many kisses is normal when you greet somebody?','How many times do you press the lift button?',
-'How many hours of TV can you watch in one go?','How many hours of work a day are enough?',
-'How brave are you, out of ten?','How tidy is your room right now, out of ten?',
-'How many children is too many?','How many cats is too many?',
-'How many weeks could you live with your parents again?','How many weeks does your phone survive before the screen breaks?',
-'How many seconds do you wait before you eat something hot?','How many seconds is food on the floor still fine?',
-'How many chairs do you own?','How many pairs of shoes do you really wear?',
-'What would you save from a burning house?','What would you be embarrassed to show your grandma?',
-'What smells better than it tastes?','What do you eat when nobody is watching?',
-'What should never be on a pizza?','What is always at the back of your fridge?',
-'What would you ban if you were president?','What do you complain about most?',
-'What’s the worst thing to hear from a surgeon?','What’s the worst thing to hear on a first date?',
-'What would your autobiography be called?','What will be written on your gravestone?',
-'What do you need to feel at home?','What do you always forget when you travel?',
-'What would you bring to a picnic?','What would you use as a weapon in the kitchen?',
-'What makes a good friend?','What makes a good sandwich?',
-'What scares you more than it should?','What did you find in your last pair of old trousers?',
-'What’s the best present for somebody you hate?','What’s the best present for your mother?',
-'What would you shout from a mountain?','What do you say when you stub your toe?',
-'What’s the first thing you do in the morning?','What do you do when you should be working?',
-'What would aliens find strange about us?','What do you find strange about rich people?',
-'What animal would be rudest if it could talk?','What animal is most like your family?',
-'What’s a good name for a boat?','What’s a bad name for a baby?',
-'What would you do with a million euros first?','What would you do on your last day on earth?',
-'What’s your secret talent?','What’s your worst habit?',
-'What makes a party good?','What makes a funeral good?',
-'What do you hide when guests come?','What do you show guests first?',
-'What’s in every handbag?','What’s in every garage?',
-'What would you never buy second hand?','What would you steal from a hotel?',
-'What does love smell like?','What does a Monday smell like?',
-'What’s the best excuse for being late?','What’s the best excuse for leaving a party?',
-'What’s the sound of happiness?','What sound makes you leave the room?',
-'What would you be arrested for?','What would you win a medal for?',
-'What did you want to be when you were six?','What job would you be worst at?',
-'What’s overrated?','What’s always worth the money?',
-'What do dogs think about all day?','What do you think about in the shower?',
-'What’s missing in this group?','What’s missing in your kitchen?',
-'What would you put on a flag for us?','What would you put on your own coat of arms?',
-'What’s the worst superpower?','What’s your most useless skill?',
-'Draw your perfect holiday.','Draw your worst holiday.',
-'Draw your boss, or a teacher you had.','Draw a monster under the bed.',
-'Draw how you feel on Mondays.','Draw how you look when you’re hungry.',
-'Draw your dream house.','Draw a prison.',
-'Draw the last thing you ate.','Draw something you found on the beach.',
-'Draw love.','Draw a really bad cold.',
-'Draw a haircut you once had.','Draw a strange bird.',
-'Draw what’s in your pocket.','Draw a present nobody wants.',
-'Draw yourself in thirty years.','Draw your favourite vegetable as a person.',
-'Draw a party.','Draw a traffic jam.',
-'Draw your bed right now.','Draw a volcano.',
-'Draw a perfect breakfast.','Draw a planet nobody has found yet.',
-'Draw music.','Draw a headache.',
-'Draw your family as animals.','Draw your friends as food.',
-'Draw a hero.','Draw somebody who missed the bus.',
-'Draw the sea.','Draw a bad hair day.'];
+const FIREQ=['ज़ॉम्बी के हमले में कौन बचेगा?','विज्ञापन देखकर कौन रो पड़ता है?',
+'जेल से आप किसे फ़ोन करेंगे?','आप किसे कभी उधार नहीं देंगे?',
+'सबसे अच्छा बॉस कौन बनेगा?','साथ रहने के लिए सबसे मुश्किल कौन होगा?',
+'तेज़ गाड़ी का चालान बातों से कौन माफ़ करा सकता है?','शादी में तमाशा कौन खड़ा करेगा?',
+'कुकिंग शो कौन जीतेगा?','पानी भी किससे जल जाता है?',
+'अपना फ़ोन एक दिन के लिए किसे सौंपेंगे?','बस में दूसरों के मैसेज कौन पढ़ता है?',
+'सबसे अच्छा जासूस कौन बनेगा?','पाँच मिनट भी राज़ किससे नहीं छिपता?',
+'एक दिन मशहूर कौन होगा?','जिम की फ़ीस कौन भरता रहेगा, बिना कभी गए?',
+'सबसे अच्छी सलाह कौन देता है?','पूरे भरोसे के साथ सबसे ख़राब सलाह कौन देता है?',
+'सुनसान टापू पर आप किसे साथ चाहेंगे?','टापू से सबसे पहले किसे बाहर करेंगे?',
+'असल में छिपी हुई बिल्ली कौन है?','भीतर से अस्सी साल का कौन है?',
+'अपना ही जन्मदिन कौन भूल जाएगा?','अपने जन्मदिन की तैयारी महीनों पहले कौन शुरू करता है?',
+'छह कुत्ते कौन गोद ले लेगा?','पौधों से बातें कौन करता है?',
+'दीवार से भी बहस कौन जीत लेगा?','मेज़ से टकराकर मेज़ से माफ़ी कौन माँगता है?',
+'मुफ़्त टी-शर्ट के लिए मैराथन कौन दौड़ेगा?','एक मंज़िल के लिए भी लिफ़्ट कौन लेगा?',
+'हमेशा वक़्त से पहले कौन पहुँचता है?','“बस पाँच मिनट में पहुँचा” नहाते हुए कौन कहता है?',
+'आप अपना हेयरकट किसे चुनने देंगे?','क़ैंची किसके हाथ में कभी नहीं होनी चाहिए?',
+'इंटरनेट के बिना कौन रह सकता है?','इस वक़्त सबसे ज़्यादा टैब किसके खुले हैं?',
+'ग़लती से करोड़पति कौन बन जाएगा?','जीता हुआ लॉटरी टिकट कौन खो देगा?',
+'सबसे अच्छे क़िस्से कौन सुनाता है?','हर बार वही क़िस्सा कौन सुनाता है?',
+'फ़िल्म में विलेन कौन बनेगा?','हॉरर फ़िल्म में सबसे पहले कौन मरेगा?',
+'हज़ार लोगों के सामने कौन गाएगा?','पूरे ज़ोर से ग़लत बोल कौन गाता है?',
+'अपना वकील आप किसे बनाएँगे?','जो किया ही नहीं, वह गुनाह कौन क़बूल कर लेगा?',
+'कल ही दूसरे देश कौन चला जाएगा?','दो दिन के लिए तीन सूटकेस कौन भरता है?',
+'आख़िरी चिप आपके साथ कौन बाँटेगा?','“भूख नहीं है” कहकर आपकी प्लेट से कौन खाता है?',
+'राजगद्दी पर कौन जँचेगा?','अनजाने में अपना पंथ कौन शुरू कर देगा?',
+'सबके माता-पिता को कौन पसंद आता है?','बिना जाने फ़्लर्ट कौन करता रहता है?',
+'शानदार डिनर पर आप किसे ले जाएँगे?','म्यूज़ियम से बाहर किसे निकाला जाएगा?',
+'आपका कंप्यूटर कौन ठीक करेगा?','किसे लगता है कि “क्लाउड” आसमान में है?',
+'लुका-छिपी कौन जीतेगा?','सबसे अजीब जगह पर कौन सो चुका है?',
+'आपका नया हेयरकट सबसे पहले किसे दिखेगा?','आप हरे बाल कर लें, तो भी किसे पता नहीं चलेगा?',
+'एवरेस्ट पर कौन चढ़ेगा?','जूते के फ़ीते बाँधने में ही किसकी साँस फूल जाती है?',
+'अपना पैराशूट आप किससे पैक करवाएँगे?','बस देखने के लिए हर बटन कौन दबा देता है?',
+'सबसे सख़्त टीचर कौन बनेगा?','क्लास से सबसे ज़्यादा बार किसे बाहर निकाला गया?',
+'संगीत की सबसे अच्छी पसंद किसकी है?','किसकी प्लेलिस्ट से पूरा कमरा ख़ाली हो जाएगा?',
+'अपनी ज़िंदगी पर किताब कौन लिखेगा?','कौन अभी से पॉडकास्ट की तरह बोलता है?',
+'दिन में कितनी बार आप फ़ोन देखते हैं?','दिन में कितनी बार आपको खाने का ख़याल आता है?',
+'शानदार रविवार को नींद कितने घंटे की होती है?','किसी अजनबी के साथ लिफ़्ट में आप कितने घंटे टिकेंगे?',
+'आप पिज़्ज़ा के कितने स्लाइस खा सकते हैं?','कितने कप कॉफ़ी हद से ज़्यादा है?',
+'पंजा लड़ाने में दस अजनबियों में से कितने आपसे हारेंगे?','आपका डांस कैसा है, दस में से कितना?',
+'नहाने में आपको कितने मिनट लगते हैं?','आमतौर पर आपको कितने मिनट की देर होती है?',
+'आपके कितने अलार्म लगते हैं?','दिन में कितनी बार आप सॉरी कहते हैं?',
+'एक ही मोज़े आप कितने दिन पहन सकते हैं?','इंटरनेट के बिना आप कितने दिन रह सकते हैं?',
+'इस वक़्त आपके कितने मैसेज बिना पढ़े पड़े हैं?','आपके फ़ोन में कितने नंबर अब अजनबियों जैसे हैं?',
+'लोग सच में बड़े किस उम्र में होते हैं?','सोमवार सुबह आपको अपनी उम्र कितनी लगती है?',
+'एक बार में कितने बिस्किट सही हैं?','एक बिस्तर पर कितने तकिए चाहिए?',
+'सोफ़ा उठवाने कितने दोस्त आएँगे?','आपकी सबसे शर्मनाक कहानी कितने लोग जानते हैं?',
+'सबसे आलसी दिन आप कितने क़दम चले?','पिछली छुट्टियों में आपने कितनी फ़ोटो लीं?',
+'कितने रुपयों में आप सिर मुंडवा लेंगे?','जूतों की एक जोड़ी के लिए कितने रुपये बहुत ज़्यादा हैं?',
+'नक़्शे पर आप कितने देश दिखा सकते हैं?','कितने गाने आपको पूरे याद हैं?',
+'पार्टी में आप कितने मिनट चुप रह सकते हैं?','पनीर पर आप कितने मिनट बोल सकते हैं?',
+'एक घंटे में आप कितने समोसे खा सकते हैं?','अपनी पसंदीदा फ़िल्म आपने कितनी बार देखी है?',
+'आपके हाथों कितने पौधे मर चुके हैं?','अब तक आपके कितने छाते खोए हैं?',
+'मिलते वक़्त कितनी बार गले लगना ठीक है?','लिफ़्ट का बटन आप कितनी बार दबाते हैं?',
+'एक बार में आप कितने घंटे टीवी देख सकते हैं?','दिन में कितने घंटे काम काफ़ी है?',
+'दस में से आपकी बहादुरी कितनी है?','इस वक़्त आपका कमरा कितना साफ़ है, दस में से?',
+'कितने बच्चे हद से ज़्यादा हैं?','कितनी बिल्लियाँ हद से ज़्यादा हैं?',
+'माता-पिता के घर फिर से आप कितने हफ़्ते रह लेंगे?','आपके फ़ोन की स्क्रीन कितने हफ़्तों में टूटती है?',
+'गरम खाने को मुँह में डालने से पहले आप कितने सेकंड रुकते हैं?','ज़मीन पर गिरा खाना कितने सेकंड तक ठीक रहता है?',
+'आपके पास कितनी कुर्सियाँ हैं?','आप सच में कितनी जोड़ी जूते पहनते हैं?',
+'जलते घर से आप क्या बचाएँगे?','दादी को क्या दिखाने में आपको शर्म आएगी?',
+'किस चीज़ की ख़ुशबू उसके स्वाद से बेहतर है?','जब कोई देख न रहा हो, तब आप क्या खाते हैं?',
+'पिज़्ज़ा पर क्या कभी नहीं होना चाहिए?','आपके फ़्रिज के कोने में हमेशा क्या पड़ा रहता है?',
+'राष्ट्रपति बनकर आप किस चीज़ पर रोक लगाएँगे?','आपकी सबसे ज़्यादा शिकायत किससे रहती है?',
+'सर्जन के मुँह से सबसे डरावनी बात क्या होगी?','पहली डेट पर सबसे बुरी बात क्या सुनने को मिल सकती है?',
+'आपकी आत्मकथा का नाम क्या होगा?','आपकी समाधि पर क्या लिखा होगा?',
+'घर जैसा महसूस करने के लिए आपको क्या चाहिए?','सफ़र पर आप हर बार क्या भूल जाते हैं?',
+'पिकनिक पर आप क्या ले जाएँगे?','रसोई में आप किस चीज़ को हथियार बनाएँगे?',
+'अच्छे दोस्त में क्या होना चाहिए?','अच्छे सैंडविच में क्या होना चाहिए?',
+'आपको ज़रूरत से ज़्यादा डर किस चीज़ से लगता है?','पुरानी पैंट की जेब में आपको क्या मिला था?',
+'जो आपको पसंद नहीं, उसके लिए सबसे अच्छा तोहफ़ा क्या है?','माँ के लिए सबसे अच्छा तोहफ़ा क्या है?',
+'पहाड़ की चोटी से आप क्या चिल्लाएँगे?','पैर की उँगली मेज़ से टकराए, तो मुँह से क्या निकलता है?',
+'सुबह उठते ही आप सबसे पहले क्या करते हैं?','काम के वक़्त आप असल में क्या करते हैं?',
+'एलियन को हमारी कौन सी बात अजीब लगेगी?','अमीर लोगों की कौन सी बात आपको अजीब लगती है?',
+'बोल पाता, तो सबसे बदतमीज़ जानवर कौन सा होता?','कौन सा जानवर आपके परिवार जैसा है?',
+'नाव के लिए अच्छा नाम क्या है?','बच्चे के लिए बुरा नाम क्या है?',
+'करोड़ रुपये मिलते ही आप सबसे पहले क्या करेंगे?','धरती पर अपने आख़िरी दिन आप क्या करेंगे?',
+'आपका छिपा हुआ हुनर क्या है?','आपकी सबसे बुरी आदत क्या है?',
+'पार्टी किससे अच्छी बनती है?','विदाई समारोह किससे अच्छा बनता है?',
+'मेहमान आएँ, तो आप क्या छिपाते हैं?','मेहमानों को आप सबसे पहले क्या दिखाते हैं?',
+'हर हैंडबैग में क्या होता है?','हर गैराज में क्या होता है?',
+'आप कौन सी चीज़ कभी पुरानी नहीं ख़रीदेंगे?','होटल से आप क्या उठा लाएँगे?',
+'प्यार की ख़ुशबू कैसी होती है?','सोमवार की महक कैसी होती है?',
+'देर से आने का सबसे अच्छा बहाना क्या है?','पार्टी से निकलने का सबसे अच्छा बहाना क्या है?',
+'ख़ुशी की आवाज़ कैसी होती है?','कौन सी आवाज़ सुनकर आप कमरे से निकल जाते हैं?',
+'आपकी गिरफ़्तारी किस बात पर होगी?','आपको मेडल किस बात पर मिलेगा?',
+'छह साल की उम्र में आप क्या बनना चाहते थे?','कौन सा काम आपसे सबसे ख़राब होगा?',
+'किस चीज़ की तारीफ़ ज़रूरत से ज़्यादा होती है?','किस चीज़ पर पैसे ख़र्च करना हमेशा सही है?',
+'कुत्ते दिन भर क्या सोचते हैं?','नहाते हुए आप क्या सोचते हैं?',
+'इस ग्रुप में किस चीज़ की कमी है?','आपकी रसोई में किस चीज़ की कमी है?',
+'हमारे झंडे पर आप क्या बनाएँगे?','अपनी मुहर पर आप क्या बनाएँगे?',
+'सबसे बेकार सुपरपावर क्या है?','आपका सबसे बेकार हुनर क्या है?',
+'अपनी शानदार छुट्टियाँ बनाइए।','अपनी सबसे बुरी छुट्टियाँ बनाइए।',
+'अपने बॉस या किसी पुराने टीचर को बनाइए।','पलंग के नीचे का राक्षस बनाइए।',
+'सोमवार को आपको कैसा लगता है, बनाइए।','भूख लगने पर आप कैसे दिखते हैं, बनाइए।',
+'अपने सपनों का घर बनाइए।','एक जेल बनाइए।',
+'आपने आख़िर में जो खाया, वह बनाइए।','समुद्र तट पर मिली कोई चीज़ बनाइए।',
+'प्यार बनाइए।','बहुत बुरा ज़ुकाम बनाइए।',
+'अपना कोई पुराना हेयरकट बनाइए।','एक अजीब पक्षी बनाइए।',
+'आपकी जेब में जो है, वह बनाइए।','ऐसा तोहफ़ा बनाइए जो किसी को नहीं चाहिए।',
+'तीस साल बाद ख़ुद को बनाइए।','अपनी पसंदीदा सब्ज़ी को इंसान बनाकर दिखाइए।',
+'एक पार्टी बनाइए।','ट्रैफ़िक जाम बनाइए।',
+'अभी आपका बिस्तर कैसा है, बनाइए।','एक ज्वालामुखी बनाइए।',
+'शानदार नाश्ता बनाइए।','ऐसा ग्रह बनाइए जो अभी तक किसी को नहीं मिला।',
+'संगीत बनाइए।','सिरदर्द बनाइए।',
+'अपने परिवार को जानवरों के रूप में बनाइए।','अपने दोस्तों को खाने की चीज़ों के रूप में बनाइए।',
+'एक हीरो बनाइए।','किसी को बनाइए जिसकी बस छूट गई हो।',
+'समुद्र बनाइए।','बालों का बुरा दिन बनाइए।'];
 const fireQ=(nr,t)=>{const m=/^(\d+)([ab])$/.exec(nr||'');return m&&FIREQ[m[1]*2-(m[2]==='a'?2:1)]||t};
 cabGames.fire=r=>{
 const Q_=fireQ;
-const{K,H,D,pg,area,later,btn,say,tap,choose,LK,W,c,R,get,cl,ms=t=>t?Date.parse(t)||0:0}=r,FN=()=>r.FN();
-const me=g=>R().me(g),nm=(g,i)=>i===me(g)?YOU:i==null?'Nobody':(s=>s?r.name(s):SOMEONE)(g.seats.find(s=>s.s===i)),all=(g,L)=>{const m=me(g),O=L.filter(i=>i!==m).map(i=>nm(g,i));return L.includes(m)?O.length?names([...O,'you']):YOU:names(O)},alive=g=>g.seats.filter(s=>!s.gone&&(s.id||s.name||s.me)),last=g=>g.rounds.find(x=>x.ph==='done'),lines=x=>x.lines||[];
-/* English for now (27 Dec 2026): the texts of this game are English on every page, so the clock is too. Written in two pieces, because the build turns the whole word into the language of the page. When the translations are there: const GB='en-'+'GB' becomes the whole word */
-const GB='en-'+'GB';
-/* Words that must stay as they are on every page. The builder of the languages leaves the names of properties alone. laugh = what the server calls that move, it stays like this for good. The others stand inside texts that are English for now: with the translations they become ordinary texts again, and names() comes from the kit */
-const[LAUGH,YOU,SOMEONE,ME_,AND]=Object.keys({laugh:1,You:1,Someone:1,Me:1,and:1}),names=L=>L.length<2?L.join(''):`${L.slice(0,-1).join(', ')} ${AND} ${L[L.length-1]}`;
+const{K,H,D,pg,area,later,btn,say,names,tap,choose,LK,W,c,R,get,cl,ms=t=>t?Date.parse(t)||0:0}=r,FN=()=>r.FN();
+const me=g=>R().me(g),nm=(g,i)=>i===me(g)?'आप':i==null?'कोई नहीं':(s=>s?r.name(s):'कोई अपना')(g.seats.find(s=>s.s===i)),all=(g,L)=>{const m=me(g),O=L.filter(i=>i!==m).map(i=>nm(g,i));return L.includes(m)?O.length?names([...O,'you']):'आप':names(O)},alive=g=>g.seats.filter(s=>!s.gone&&(s.id||s.name||s.me)),last=g=>g.rounds.find(x=>x.ph==='done'),lines=x=>x.lines||[];
+/* the word the server calls that move, never translated: the builder of the languages leaves the names of properties alone */
+const[LAUGH]=Object.keys({laugh:1});
 /* when? In your own clock: "today at 19:00", "tomorrow at 19:00", "Tuesday at 19:00" */
-const at=t=>{const d=new Date(ms(t)),n=Math.round((new Date(d).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5),h=d.toLocaleTimeString(document.documentElement.lang==='en'?navigator.language||'en':GB,{hour:'numeric',minute:'2-digit'}).replace(':00 ',' ');return n<=0?`today at ${h}`:n===1?`tomorrow at ${h}`:`${d.toLocaleDateString(GB,{weekday:'long'})} at ${h}`};
+const at=t=>{const d=new Date(ms(t)),n=Math.round((new Date(d).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5),h=d.toLocaleTimeString(document.documentElement.lang==='en'?navigator.language||'en':'hi-IN-u-hc-h23',{hour:'numeric',minute:'2-digit'}).replace(':00 ',' ');return n<=0?`आज ${h} बजे`:n===1?`कल ${h} बजे`:`${d.toLocaleDateString('hi-IN-u-hc-h23',{weekday:'long'})} को ${h} बजे`};
 const PIC={},pic=n=>PIC[n]||(PIC[n]=new Promise(ok=>{const i=new Image();i.onload=()=>{PIC[n].i=i;ok(i)};i.onerror=()=>{delete PIC[n];ok(null)};i.src='img/'+n+'.webp'})),ring=(n,lit)=>`fire/r${n>4?8:4}${lit?1:0}`;
 
 /* ---------- a page: one column that may be longer than the screen, in the light of the fire ---------- */
@@ -3487,18 +3485,18 @@ const el=(p,k,t,s='div')=>{const e=D(s,k,p);if(t!=null)e.textContent=t;if(s==='b
 /* a question on its paper. l = the small words above it */
 const ask_=(p,t,l,k='')=>{const e=el(p,'fi-q '+k);if(l)el(e,'',l,'small');el(e,'',t,'p').dir='auto';return e};
 /* an answer: a name, a number, a word or a drawing */
-function ans(p,g,x,v){if(x.k==='ink'){const e=el(p,'fi-ink',null,'canvas'),z=300;e.width=e.height=z;const q=e.getContext('2d');W.paper(q,0,0,z,z);W.all(q,W.dec(v.ink||[]),z/100);e.setAttribute('role','img');e.setAttribute('aria-label','A drawing');return e}
+function ans(p,g,x,v){if(x.k==='ink'){const e=el(p,'fi-ink',null,'canvas'),z=300;e.width=e.height=z;const q=e.getContext('2d');W.paper(q,0,0,z,z);W.all(q,W.dec(v.ink||[]),z/100);e.setAttribute('role','img');e.setAttribute('aria-label','एक चित्र');return e}
  const e=el(p,'fi-a',x.k==='who'?nm(g,v.s):x.k==='num'?Number(v.v).toLocaleString('hi-IN-u-hc-h23'):v.t,'b');e.dir='auto';return e}
 const fire=(p,g,lit=1)=>{const e=el(p,'fi-ring',null,'img');e.alt='';e.src=`img/${ring(alive(g).length+(g.free||0),lit)}.webp`;return e};
-const more=id=>c.more(b=>c_over(b,()=>[['How it goes',()=>how(()=>open(id,'keep')),'main'],!get(id).done?['Write a question',()=>mine(id),'h3']:null,last(get(id))?['Older evenings',()=>eves(id),'h1']:null,...r.rows(id)]));
+const more=id=>c.more(b=>c_over(b,()=>[['कैसे खेलें',()=>how(()=>open(id,'keep')),'main'],!get(id).done?['सवाल लिखें',()=>mine(id),'h3']:null,last(get(id))?['पिछली शामें',()=>eves(id),'h1']:null,...r.rows(id)]));
 const c_over=(b,rows)=>r.over('mo',b,B=>{const L=D('div','tw-as',B);rows().filter(Boolean).forEach(([t,f,h],n)=>{const e=el(L,'',t,'button');e.dataset.t=h||'h'+n%5;e.onclick=()=>{tap();r.shut();f()}});return r.dress(L,{col:1,min:230})});
 
 /* ---------- how it goes: four lines, once ---------- */
-function how(go,up){sheet('how',up||go,S=>{const i=el(S,'fi-ring',null,'img');i.alt='';i.src='img/fire/r41.webp';const L=el(S,'fi-how',null,'ol');for(const t of['Everyone answers a question. One of you gets a different one. Some evenings, nobody does.','The next evening you see all the answers. Point at the one that doesn\u2019t fit.','Was it yours? Talk your way out of it.','Point right, get away or make them laugh, and you earn a spark.'])el(L,'',t,'li')});K.btns([btn('बैठ जाएँ',()=>{tap();go()},'main')]);say('One of us is the imposter, and doesn\u2019t know it.')}
+function how(go,up){sheet('how',up||go,S=>{const i=el(S,'fi-ring',null,'img');i.alt='';i.src='img/fire/r41.webp';const L=el(S,'fi-how',null,'ol');for(const t of['सब एक सवाल का जवाब देते हैं। एक को अलग सवाल मिलता है। किसी शाम किसी को नहीं।','अगली शाम सारे जवाब दिखते हैं। जो मेल न खाए, उस पर उँगली रखें।','वह आपका जवाब था? बातों से बच निकलिए।','सही पहचानें, बच निकलें या हँसाएँ, तो एक चिंगारी आपकी।'])el(L,'',t,'li')});K.btns([btn('बैठ जाएँ',()=>{tap();go()},'main')]);say('हम में से एक बहरूपिया है, और उसे ख़ुद पता नहीं।')}
 
 /* ---------- a new fire ---------- */
 function begin(up,ids){const s={kind:'fire',ids:(ids||[]).filter(i=>i[0]!=='~'),news:(ids||[]).filter(i=>i[0]==='~').map(i=>({n:i.slice(1),h:'h0',wt:1}))},go=grp=>r.start({kind:'fire',s,grp,again:()=>pick(),go:id=>ask(id)}),
- pick=()=>c.who(s,{up:up||null,q:'Who comes to the fire?',go:'Light the fire',min:3,max:5,hint:'Choose three to five friends.',line:n=>n<3?n===2?'One more, then the fire can burn.':'Two more, then the fire can burn.':'Everyone answers one question. One of you gets a different one.',next:()=>go(false),more:['ग्रुप के लिए एक लिंक',()=>{if(!window.happyTwo.on()){c.sign(pick,'fire');return}s.ids=[];s.news=[];go(true)}]});
+ pick=()=>c.who(s,{up:up||null,q:'अलाव के पास कौन आएगा?',go:'अलाव जलाएँ',min:3,max:5,hint:'तीन से पाँच दोस्त चुनें।',line:n=>n<3?n===2?'एक और, फिर अलाव जलेगा।':'दो और, फिर अलाव जलेगा।':'सब एक सवाल का जवाब देते हैं। एक को अलग सवाल मिलता है।',next:()=>go(false),more:['ग्रुप के लिए एक लिंक',()=>{if(!window.happyTwo.on()){c.sign(pick,'fire');return}s.ids=[];s.news=[];go(true)}]});
  /* the first time: what kind of game is this, before you choose friends */R().tip('fire')?how(pick,up||r.home):pick()}
 
 /* ---------- the question ---------- */
@@ -3506,19 +3504,19 @@ const DR=(id,x,v)=>R().loc(id,'a'+x.n,v);
 function ask(id){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();r.at(id);if(x.ph!=='ask'){open(id,'keep');return}R().seen(id);let v=x.mine||DR(id,x)||null,busy=0;const ok=()=>{const b=K.bt.lastChild;if(b)b.disabled=!v},set=n=>{v=n;DR(id,x,n);ok()},was=!!x.mine;
  const send=()=>{if(!v||busy)return;const t=v.t;if(t&&window.happyWords&&happyWords.low(t)&&!send.q){send.q=1;r.talk(K.pg.querySelector('.fi-so'));K.btns([btn('यहीं रहने दें',send,'main')]);return}busy=1;tap();K.SND.lay();H().face('joy',2);R().turn(id,x.n,'answer',v);DR(id,x,null);if(!was&&r.owed(get(id)))r.links(id);else wait(id,1)};
  sheet('ask',was?()=>wait(id):r.back0(id),(S,P)=>{ask_(S,Q_(x.myn,x.my));const B=el(S,'fi-in '+x.k);
-  if(x.k==='who'){const L=[...alive(g)].sort((a,b)=>!!a.me-!!b.me);for(const s of L){const b=el(B,'fi-n',s.me?ME_:r.name(s),'button');b.dir='auto';const on=()=>[...B.children].forEach((e,i)=>e.setAttribute('aria-pressed',!!v&&L[i].s===v.s));b.onclick=()=>{K.SND.lay();set({s:s.s});on()};if(s===L[L.length-1])on()}}
-  else if(x.k==='num'){const f=el(B,'tw-pa fi-f'),i=el(f,'',null,'input');i.type='text';i.inputMode='numeric';i.maxLength=11;i.placeholder='A number';i.autocomplete='off';i.enterKeyHint='done';i.setAttribute('aria-label','Your number');i.value=v?Number(v.v).toLocaleString('hi-IN-u-hc-h23'):'';i.oninput=()=>{const d=i.value.replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]/g,c=>(n=>n>=0x966?n-0x966:n&15)(c.charCodeAt(0))).replace(/\D/g,'').slice(0,9);i.value=d?Number(d).toLocaleString('hi-IN-u-hc-h23'):'';set(d?{v:+d}:null)};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();send()}};soon(i)}
-  else if(x.k==='word'){const f=el(B,'tw-pa fi-f'),t=r.field(f,{eg:'Your answer'},()=>set((s=>s?{t:s}:null)(t.value.replace(/\s+/g,' ').trim())),send);t.maxLength=40;t.setAttribute('aria-label','Your answer');if(v){t.value=v.t}soon(t)}
+  if(x.k==='who'){const L=[...alive(g)].sort((a,b)=>!!a.me-!!b.me);for(const s of L){const b=el(B,'fi-n',s.me?'मैं!':r.name(s),'button');b.dir='auto';const on=()=>[...B.children].forEach((e,i)=>e.setAttribute('aria-pressed',!!v&&L[i].s===v.s));b.onclick=()=>{K.SND.lay();set({s:s.s});on()};if(s===L[L.length-1])on()}}
+  else if(x.k==='num'){const f=el(B,'tw-pa fi-f'),i=el(f,'',null,'input');i.type='text';i.inputMode='numeric';i.maxLength=11;i.placeholder='एक संख्या';i.autocomplete='off';i.enterKeyHint='done';i.setAttribute('aria-label','आपकी संख्या');i.value=v?Number(v.v).toLocaleString('hi-IN-u-hc-h23'):'';i.oninput=()=>{const d=i.value.replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]/g,c=>(n=>n>=0x966?n-0x966:n&15)(c.charCodeAt(0))).replace(/\D/g,'').slice(0,9);i.value=d?Number(d).toLocaleString('hi-IN-u-hc-h23'):'';set(d?{v:+d}:null)};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();send()}};soon(i)}
+  else if(x.k==='word'){const f=el(B,'tw-pa fi-f'),t=r.field(f,{eg:'आपका जवाब'},()=>set((s=>s?{t:s}:null)(t.value.replace(/\s+/g,' ').trim())),send);t.maxLength=40;t.setAttribute('aria-label','आपका जवाब');if(v){t.value=v.t}soon(t)}
   else pad(B,v,set);
-  el(S,'fi-so');el(S,'fi-cap',x.n===1&&!was?'Say what you really think. The others see it when the answers open.':'Nobody sees it before the answers open.','p')});
- K.pg.sig='ask';K.btns([btn(was?'बदलें':'That is my answer',send,'main')]);ok();more(id);say(was?'Another answer?':x.n===1?'Your first question.':'A new question.')}
+  el(S,'fi-so');el(S,'fi-cap',x.n===1&&!was?'जो सच में सोचते हैं, वही कहें। जवाब खुलने पर ही बाक़ी लोग इसे देखेंगे।':'जवाब खुलने से पहले इसे कोई नहीं देखता।','p')});
+ K.pg.sig='ask';K.btns([btn(was?'बदलें':'यही मेरा जवाब है',send,'main')]);ok();more(id);say(was?'कोई और जवाब?':x.n===1?'आपका पहला सवाल।':'एक नया सवाल।')}
 /* with a keyboard you just begin to write */
 const fine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches,soon=i=>{if(!fine())return;setTimeout(()=>i.isConnected&&i.focus({preventScroll:true}),300);const kd=e=>{if(!i.isConnected){removeEventListener('keydown',kd,true);return}const a=document.activeElement;if(c.ov()||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1||e.key===' '||a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;i.focus({preventScroll:true})};addEventListener('keydown',kd,true)};
 /* a small square paper and four crayons */
 function pad(B,v,set){const a=el(B,'fi-pad',null,'canvas'),T=el(B,'fi-tl'),z=600;a.width=a.height=z;a.setAttribute('role','img');a.setAttribute('aria-label','आपका काग़ज़');let L=v?W.dec(v.ink):[],col=5,cu=null,ptr=null;const q=a.getContext('2d'),s=z/100,all=()=>{q.setTransform(1,0,0,1,0,0);W.paper(q,0,0,z,z);W.all(q,L,s);if(cu)W.line(q,W.mea(cu),s)},out=()=>{const e=W.enc(L);set(L.length?{ink:e}:null);un.disabled=!L.length;return JSON.stringify(e).length};
  const C=[5,1,3,4,0].map(i=>{const b=el(T,'fi-c',null,'button');b.style.setProperty('--c',W.COL[i]);b.setAttribute('aria-label',{5:'नीला',1:'लाल',3:'पीला',4:'हरा',0:'भूरा'}[i]);b.onclick=()=>{col=i;K.SND.press();sel()};return[i,b]}),sel=()=>C.forEach(([i,b])=>b.setAttribute('aria-pressed',i===col)),un=el(T,'dw-ic',null,'button');un.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4.500 12H14a6 6 0 0 1 6 6v1"/></svg>';un.setAttribute('aria-label','आख़िरी लकीर हटाएँ');un.onclick=()=>{L.pop();K.SND.pull();all();out()};
  const p=e=>{const b=a.getBoundingClientRect();return[cl((e.clientX-b.left)/b.width*100,0,100),cl((e.clientY-b.top)/b.height*100,0,100)]};
- a.onpointerdown=e=>{if(ptr!=null||e.button>0)return;e.preventDefault();e.stopPropagation();if(out()>17e3){K.SND.no();say('This paper is full.',3e3);return}ptr=e.pointerId;try{a.setPointerCapture(ptr)}catch(_){}cu={c:col,w:1,p:p(e)};all()};
+ a.onpointerdown=e=>{if(ptr!=null||e.button>0)return;e.preventDefault();e.stopPropagation();if(out()>17e3){K.SND.no();say('यह काग़ज़ भर गया है।',3e3);return}ptr=e.pointerId;try{a.setPointerCapture(ptr)}catch(_){}cu={c:col,w:1,p:p(e)};all()};
  a.onpointermove=e=>{if(e.pointerId!==ptr||!cu)return;e.preventDefault();const[x,y]=p(e),n=cu.p.length;if(Math.hypot(x-cu.p[n-2],y-cu.p[n-1])<.6||n>1600)return;cu.p.push(x,y);if(!a.rq)a.rq=requestAnimationFrame(()=>{a.rq=0;all()})};
  const up=e=>{if(e.pointerId!==ptr)return;ptr=null;if(!cu)return;const l=W.dec(W.enc([{c:cu.c,w:cu.w,p:W.thin(cu.p)}]))[0];cu=null;if(l)L.push(l);all();out()};a.onpointerup=up;a.onpointercancel=up;a.oncontextmenu=e=>e.preventDefault();sel();all();un.disabled=!L.length}
 
@@ -3527,95 +3525,95 @@ function pad(B,v,set){const a=el(B,'fi-pad',null,'canvas'),T=el(B,'fi-tl'),z=600
 const thing=(g,x,s,i)=>{if(i>=0)return lines(x).find(l=>l.s===s&&l.i===i);const a=(x.answers||[]).find(a=>a.s===s);return a?{s,i,t:x.k==='ink'?'':x.k==='who'?nm(g,a.v.s):x.k==='num'?Number(a.v.v).toLocaleString('hi-IN-u-hc-h23'):a.v.t,v:x.k==='ink'?a.v:null}:null};
 const quo=(p,g,x,f,k='p')=>{if(f.v)ans(p,g,x,f.v);else el(p,'','\u201C'+f.t+'\u201D',k).dir='auto'};
 const fun=(g,x)=>{/* the line with the most laughs, when all have chosen */if(!x||!x.all||!(x.laughs||[]).length)return null;const N={};x.laughs.forEach(l=>{const k=l.s+'.'+l.i;N[k]=(N[k]||0)+1});const[k,n]=Object.entries(N).sort((a,b)=>b[1]-a[1])[0],[s,i]=k.split('.').map(Number),l=thing(g,x,s,i);return l?{...l,n}:null};
-const word=(g,x)=>x.imp==null?'Nobody was the imposter':x.imp===me(g)?x.how==='caught'?'You were caught':'You got away':x.how==='caught'?`${nm(g,x.imp)} was caught`:`${nm(g,x.imp)} got away`;
+const word=(g,x)=>x.imp==null?'कोई बहरूपिया नहीं था':x.imp===me(g)?x.how==='caught'?'आपका भेद खुल गया':'आपका भेद नहीं खुला':x.how==='caught'?`${nm(g,x.imp)} का भेद खुल गया`:`${nm(g,x.imp)} का भेद नहीं खुला`;
 const sig=g=>JSON.stringify([g.done,g.seats.map(s=>[s.name,s.gone,s.code]),g.rounds.slice(0,2).map(x=>[x.n,x.ph,x.due,x.low,x.wait,!!x.mine,lines(x).length,x.point,(x.laughs||[]).length,x.all,(x.answers||[]).length])]);
-function wait(id,fresh){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();if(x.ph!=='ask'){open(id,'keep');return}r.at(id);R().seen(id);const D0=last(g),P=sheet('wait',r.back0(id),S=>{fire(S,g,!x.low);el(S,'fi-when',x.low?'The fire is low':`The answers open ${at(x.due)}`,'h2');el(S,'fi-cap',x.low?'Not enough of you have answered. It burns again when somebody does.':x.wait?'Not enough of you had answered, so it waits one more evening.':r.owed(g)?g.code?'Your group still needs the link.':`The link is still missing for ${names(g.seats.filter(s=>s.code&&!s.gone).map(r.name))}.`:(o=>o?`With ${o}. You are done until then.`:'You are done until then.')(names(R().others(g).map(r.name))),'p');
-  const m=el(S,'fi-my',null,'button');el(m,'','Your answer','small');el(m,'',Q_(x.myn,x.my),'p').dir='auto';ans(m,g,x,x.mine);m.setAttribute('aria-label','Change your answer');m.onclick=()=>{tap();ask(id)};
-  if(D0){const f=fun(g,D0),b=el(S,'fi-last',null,'button');el(b,'',`Last time: ${word(g,D0)}`,'b');if(f){quo(b,g,D0,f);el(b,'',f.s===me(g)?'The funniest one, from you':`The funniest one, from ${nm(g,f.s)}`,'small')}b.onclick=()=>{tap();who(id,D0,1)}}});
- P.sig=sig(g);const ow=r.owed(g);K.btns([ow?btn(g.seats.filter(s=>s.code).length>1&&!g.code?'लिंक भेजें':'लिंक भेजें',()=>{tap();r.links(id)},'main'):D0?btn('Write a question for later',()=>{tap();mine(id)},'quiet'):null].filter(Boolean));more(id);H().face('joy',fresh?3:0);say(R().owe(id)?'No connection now. I send your answer later.':fresh?'Your answer lies by the fire.':'We wait for the evening.')}
+function wait(id,fresh){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();if(x.ph!=='ask'){open(id,'keep');return}r.at(id);R().seen(id);const D0=last(g),P=sheet('wait',r.back0(id),S=>{fire(S,g,!x.low);el(S,'fi-when',x.low?'अलाव धीमा पड़ गया है':`जवाब ${at(x.due)} खुलेंगे`,'h2');el(S,'fi-cap',x.low?'अभी कम जवाब आए हैं। किसी का जवाब आते ही यह फिर जलेगा।':x.wait?'कम जवाब आए थे, इसलिए यह एक शाम और रुकेगा।':r.owed(g)?g.code?'आपके ग्रुप को अभी लिंक भेजना है।':`${names(g.seats.filter(s=>s.code&&!s.gone).map(r.name))} को अभी लिंक भेजना है।`:(o=>o?`${o} के साथ। तब तक आपका काम पूरा।`:'तब तक आपका काम पूरा।')(names(R().others(g).map(r.name))),'p');
+  const m=el(S,'fi-my',null,'button');el(m,'','आपका जवाब','small');el(m,'',Q_(x.myn,x.my),'p').dir='auto';ans(m,g,x,x.mine);m.setAttribute('aria-label','अपना जवाब बदलें');m.onclick=()=>{tap();ask(id)};
+  if(D0){const f=fun(g,D0),b=el(S,'fi-last',null,'button');el(b,'',`पिछली बार: ${word(g,D0)}`,'b');if(f){quo(b,g,D0,f);el(b,'',f.s===me(g)?'सबसे मज़ेदार, आपकी ओर से':`सबसे मज़ेदार, ${nm(g,f.s)} की ओर से`,'small')}b.onclick=()=>{tap();who(id,D0,1)}}});
+ P.sig=sig(g);const ow=r.owed(g);K.btns([ow?btn(g.seats.filter(s=>s.code).length>1&&!g.code?'लिंक भेजें':'लिंक भेजें',()=>{tap();r.links(id)},'main'):D0?btn('बाद के लिए सवाल लिखें',()=>{tap();mine(id)},'quiet'):null].filter(Boolean));more(id);H().face('joy',fresh?3:0);say(R().owe(id)?'अभी कनेक्शन नहीं है। आपका जवाब मैं बाद में भेज दूँगी।':fresh?'आपका जवाब अलाव के पास है।':'हम शाम का इंतज़ार कर रहे हैं।')}
 
 /* ---------- the answers lie there ---------- */
 const HAND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 10.500h11.200M14 8.300h5.200a1.900 1.900 0 0 1 0 3.900H12"/><path d="M12.500 12.200h2.300a1.700 1.700 0 0 1 0 3.400h-2.300M12.600 15.600h1.100a1.600 1.600 0 0 1 0 3.200H9.500c-3.600 0-6-1.900-6-4.600v-3.700"/></svg>';
 /* what somebody said. f = it can be tapped */
 const said=(p,g,l,f)=>{const m=l.me||l.s===me(g),e=el(p,'fi-l'+(m?' me':''),null,f?'button':'div');el(e,'',nm(g,m?me(g):l.s),'small');el(e,'',l.t,'p').dir='auto';if(f)e.onclick=()=>f(l,e);return e};
 function argue(id,o={}){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();if(x.ph!=='argue'){open(id,'keep');return}r.at(id);const old=o.keep&&K.pg&&K.pg.querySelector('.fi'),y=old?old.scrollTop:0,sn=g.seen;R().seen(id);const M=me(g),own=x.own,my=lines(x).filter(l=>l.me||l.s===M);
- const pt=s=>{if(own){K.SND.no();say('You wrote this question, so you can\u2019t point. You can stir!',5e3);return}const n=x.point&&x.point.s===s?null:{s};K.SND.lay();H().thump(.06,0,220);R().turn(id,x.n,'point',n);x.point=n;show();if(n&&s!=null)say(`You point at ${nm(g,s)}. Say why!`,6e3);else if(n)say('You think nobody got another question tonight.',6e3)};let Z=[],nb=null;const show=()=>{Z.forEach(([s,e])=>{const on=!!x.point&&x.point.s===s;e.setAttribute('aria-pressed',on);e.lastChild.hidden=!on});{const o=!!x.point&&x.point.s==null;nb.setAttribute('aria-pressed',o);nb.lastChild.hidden=!o}};
- const P=sheet('argue',r.back0(id),S=>{ask_(S,Q_(x.qn,x.q),'The question most of you got');
-  /* the same for everybody: the question I got. It shows only while I hold it */const h=el(S,'fi-hold','Hold to see the question you got','button'),t0=h.textContent,on=e=>{if(e.cancelable)e.preventDefault();h.textContent=Q_(x.myn,x.my);h.classList.add('on')},of=()=>{if(h.classList.contains('on')&&Date.now()-h.t<450)say('Keep your finger on it. So nobody beside you reads it.',5e3);h.textContent=t0;h.classList.remove('on')};h.onpointerdown=e=>{h.t=Date.now();on(e)};for(const n of['pointerup','pointercancel','pointerleave','blur'])h.addEventListener(n,of);h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){if(!e.repeat)h.t=Date.now();on(e)}};h.onkeyup=of;h.oncontextmenu=e=>e.preventDefault();
-  el(S,'fi-cap',own?'This question is yours, so you only watch and talk.':'Tap the answer that doesn\u2019t fit.','p');const G=el(S,'fi-g');Z=(x.answers||[]).map(a=>{const m=a.s===M,e=el(G,'fi-p'+(m?' me':''),null,m?'div':'button');el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);const i=D('i','',e,HAND);i.hidden=true;if(m)e.onclick=()=>say('That is your answer. Point at somebody else.',4e3);else{e.setAttribute('aria-label',`Point at ${nm(g,a.s)}`);e.onclick=()=>pt(a.s)}return[a.s,e]}).filter(([,e])=>e.matches('button'));
-  nb=el(G,'fi-p no',null,'button');el(nb,'','Or did you all get the same one?','small');el(nb,'fi-a','Nobody','b');{const i=D('i','',nb,HAND);i.hidden=true}nb.setAttribute('aria-label','Nobody got a different question');nb.onclick=()=>pt(null);
-  /* who is not in the row? Otherwise you look for them */const no_=alive(g).filter(s=>s.s!==M&&!(x.answers||[]).some(a=>a.s===s.s)).map(s=>r.name(s));if(no_.length)el(S,'fi-cap',`${names(no_)} didn\u2019t answer this time.`,'p');
-  const C=el(S,'fi-chat');if(!lines(x).length)el(C,'fi-cap','Nobody has said anything yet. Who starts?','p');lines(x).forEach(l=>{const e=said(C,g,l);if(!(l.me||l.s===M)&&ms(l.at)>ms(sn)&&sn)e.classList.add('nw')});const T=el(S,'fi-tbs');if(!own){const b=el(T,'fi-tb',x.point?'Point at somebody else':'Point at somebody','button');b.onclick=()=>{tap();G.previousElementSibling.scrollIntoView({behavior:H().rm?'auto':'smooth',block:'start'});say('Tap the answer that doesn\u2019t fit.')}}if(my.length){const b=el(T,'fi-tb','Take my last line back','button');b.onclick=()=>{K.SND.pull();R().turn(id,x.n,'line',null);argue(id,{keep:1});say('It is gone.')}}
-  el(S,'fi-cap',`We see who it was ${at(x.due)}. Until then you can change your mind.`,'p')});
- show();P.sig=sig(g);P.querySelector('.fi').scrollTop=y;const L=my.length;K.btns(L<3?[btn(L?'Say one more thing':'Say something',()=>{tap();line(id)},'main')]:[]);more(id);
- if(!o.keep||o.said)say(o.said?(L<3?'It lies by the fire. You can say more.':'It lies by the fire. Those were your three lines.'):own?'Your own question! Watch them argue.':!x.mine?'You were not here for this one. You can still point.':x.point?`We see who it was ${at(x.due)}.`:'One of you got a different question. Who?')}
+ const pt=s=>{if(own){K.SND.no();say('यह सवाल आपने लिखा है, इसलिए आप किसी पर उँगली नहीं रख सकते। पर माहौल गरमा सकते हैं!',5e3);return}const n=x.point&&x.point.s===s?null:{s};K.SND.lay();H().thump(.06,0,220);R().turn(id,x.n,'point',n);x.point=n;show();if(n&&s!=null)say(`आपका शक ${nm(g,s)} पर है। वजह बताइए!`,6e3);else if(n)say('आपको लगता है, आज किसी को अलग सवाल नहीं मिला।',6e3)};let Z=[],nb=null;const show=()=>{Z.forEach(([s,e])=>{const on=!!x.point&&x.point.s===s;e.setAttribute('aria-pressed',on);e.lastChild.hidden=!on});{const o=!!x.point&&x.point.s==null;nb.setAttribute('aria-pressed',o);nb.lastChild.hidden=!o}};
+ const P=sheet('argue',r.back0(id),S=>{ask_(S,Q_(x.qn,x.q),'ज़्यादातर को मिला सवाल');
+  /* the same for everybody: the question I got. It shows only while I hold it */const h=el(S,'fi-hold','अपना सवाल देखने के लिए दबाए रखें','button'),t0=h.textContent,on=e=>{if(e.cancelable)e.preventDefault();h.textContent=Q_(x.myn,x.my);h.classList.add('on')},of=()=>{if(h.classList.contains('on')&&Date.now()-h.t<450)say('उँगली रखे रहें, ताकि पास बैठा कोई पढ़ न ले।',5e3);h.textContent=t0;h.classList.remove('on')};h.onpointerdown=e=>{h.t=Date.now();on(e)};for(const n of['pointerup','pointercancel','pointerleave','blur'])h.addEventListener(n,of);h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){if(!e.repeat)h.t=Date.now();on(e)}};h.onkeyup=of;h.oncontextmenu=e=>e.preventDefault();
+  el(S,'fi-cap',own?'यह सवाल आपका है, इसलिए आप बस देखें और बात करें।':'जो जवाब मेल न खाए, उसे छुएँ।','p');const G=el(S,'fi-g');Z=(x.answers||[]).map(a=>{const m=a.s===M,e=el(G,'fi-p'+(m?' me':''),null,m?'div':'button');el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);const i=D('i','',e,HAND);i.hidden=true;if(m)e.onclick=()=>say('यह आपका जवाब है। किसी और पर उँगली रखें।',4e3);else{e.setAttribute('aria-label',`${nm(g,a.s)} पर उँगली रखें`);e.onclick=()=>pt(a.s)}return[a.s,e]}).filter(([,e])=>e.matches('button'));
+  nb=el(G,'fi-p no',null,'button');el(nb,'','या सबको एक ही सवाल मिला?','small');el(nb,'fi-a','कोई नहीं','b');{const i=D('i','',nb,HAND);i.hidden=true}nb.setAttribute('aria-label','किसी को अलग सवाल नहीं मिला');nb.onclick=()=>pt(null);
+  /* who is not in the row? Otherwise you look for them */const no_=alive(g).filter(s=>s.s!==M&&!(x.answers||[]).some(a=>a.s===s.s)).map(s=>r.name(s));if(no_.length)el(S,'fi-cap',`इस बार ${names(no_)} का जवाब नहीं आया।`,'p');
+  const C=el(S,'fi-chat');if(!lines(x).length)el(C,'fi-cap','अभी तक किसी ने कुछ नहीं कहा। शुरुआत कौन करेगा?','p');lines(x).forEach(l=>{const e=said(C,g,l);if(!(l.me||l.s===M)&&ms(l.at)>ms(sn)&&sn)e.classList.add('nw')});const T=el(S,'fi-tbs');if(!own){const b=el(T,'fi-tb',x.point?'किसी और पर उँगली रखें':'किसी पर उँगली रखें','button');b.onclick=()=>{tap();G.previousElementSibling.scrollIntoView({behavior:H().rm?'auto':'smooth',block:'start'});say('जो जवाब मेल न खाए, उसे छुएँ।')}}if(my.length){const b=el(T,'fi-tb','मेरी पिछली बात हटाएँ','button');b.onclick=()=>{K.SND.pull();R().turn(id,x.n,'line',null);argue(id,{keep:1});say('हट गया।')}}
+  el(S,'fi-cap',`${at(x.due)} पता चलेगा कि वह कौन था। तब तक आप अपना मन बदल सकते हैं।`,'p')});
+ show();P.sig=sig(g);P.querySelector('.fi').scrollTop=y;const L=my.length;K.btns(L<3?[btn(L?'एक बात और कहें':'कुछ कहें',()=>{tap();line(id)},'main')]:[]);more(id);
+ if(!o.keep||o.said)say(o.said?(L<3?'बात अलाव तक पहुँच गई। आप और भी कह सकते हैं।':'बात अलाव तक पहुँच गई। ये आपकी तीन बातें थीं।'):own?'आपका अपना सवाल! अब बहस देखिए।':!x.mine?'इस सवाल पर आपका जवाब नहीं था। फिर भी आप उँगली रख सकते हैं।':x.point?`${at(x.due)} पता चलेगा कि वह कौन था।`:'आप में से एक को अलग सवाल मिला। किसे?')}
 function line(id){const g=get(id),x=g&&g.rounds[0];if(!g||x.ph!=='argue')return open(id,'keep');const M=me(g),P=pg('fire-line',()=>argue(id)),to=x.point&&x.point.s!=null?nm(g,x.point.s):'';P.classList.add('jg-p-tw-line','fi-w');glow_();for(const l0 of lines(x).filter(l=>!(l.me||l.s===M)).slice(-2)){const s=D('div','tw-sl',P,'<p dir="auto"></p><small></small>');s.children[0].textContent=l0.t;s.children[1].textContent=nm(g,l0.s)}
- const f=D('div','tw-pa',P),t=D('textarea','',f),n=D('small','',f),so=D('div','tw-so',P);t.maxLength=80;t.rows=3;t.dir='auto';t.value=R().loc(id,'ln')||'';t.placeholder=to?`It was ${to}, because\u2026`:'I don\u2019t trust that answer\u2026';t.setAttribute('aria-label','आपकी लाइन');t.enterKeyHint='done';const cn=()=>{const l=80-t.value.length;n.textContent=l<21?`${l} अक्षर बाक़ी`:'';const b=K.bt.lastChild;if(b)b.disabled=!t.value.trim()};
+ const f=D('div','tw-pa',P),t=D('textarea','',f),n=D('small','',f),so=D('div','tw-so',P);t.maxLength=80;t.rows=3;t.dir='auto';t.value=R().loc(id,'ln')||'';t.placeholder=to?`वह ${to} है, क्योंकि…`:'मुझे इस जवाब पर शक है…';t.setAttribute('aria-label','आपकी लाइन');t.enterKeyHint='done';const cn=()=>{const l=80-t.value.length;n.textContent=l<21?`${l} अक्षर बाक़ी`:'';const b=K.bt.lastChild;if(b)b.disabled=!t.value.trim()};
  const put=()=>{const v=t.value.replace(/\s+/g,' ').trim();if(!v)return;R().loc(id,'ln',null);R().turn(id,x.n,'line',{t:v});K.SND.slide();setTimeout(()=>K.SND.lay(),300);H().face('joy',2);argue(id,{keep:1,said:1});const S=K.pg.querySelector('.fi');S.scrollTop=S.scrollHeight},go=()=>{const v=t.value.trim();if(!v)return;if(window.happyWords&&happyWords.low(v)&&!so.firstChild){r.talk(so);K.btns([btn('यहीं रहने दें',put,'main')]);t.blur();return}put()};
- t.oninput=()=>{cn();so.innerHTML='';R().loc(id,'ln',t.value||null)};t.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}};K.btns([btn('बोल दें',go,'main')]);cn();say(to?`Tell everybody why it was ${to}.`:'Tell everybody what you think.');soon(t)}
+ t.oninput=()=>{cn();so.innerHTML='';R().loc(id,'ln',t.value||null)};t.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}};K.btns([btn('बोल दें',go,'main')]);cn();say(to?`सबको बताइए कि शक ${to} पर क्यों है।`:'सबको अपनी राय बताइए।');soon(t)}
 
 /* ---------- who was it? ---------- */
 /* my spark: I pointed at the right one, or I got away and said something */
 const spark=(g,x)=>{const M=me(g),p=(x.points||[]).find(p=>p.s===M);return x.imp===M?x.how==='away'&&lines(x).some(l=>l.s===M):!!p&&(x.imp==null?p.to==null:p.to===x.imp)};
 /* again = I have seen it before: nothing is kept secret for a moment */
 function who(id,x,again,up){const g=get(id);if(!g)return r.home();r.at(id);if(!again){R().loc(id,'rv',x.n);R().seen(id)}const M=me(g),mi=x.imp===M,f=fun(g,x),pts=new Map();for(const p of x.points||[]){const k=p.to??-1;pts.has(k)?pts.get(k).push(p.s):pts.set(k,[p.s])}const back=up||(()=>open(id,'keep'));let S_=null;
- const P=sheet('who',again?back:r.back0(id),S=>{S_=S;const T=el(S,'fi-it');el(T,'','The imposter was','small');el(T,'',x.imp==null?'nobody':nm(g,x.imp),'b').dir='auto';el(T,'',x.miss!=null?x.miss===M?'You got another question, but never answered it.':`${nm(g,x.miss)} got another question, but never answered it.`:x.imp==null?'You all got the same question.':x.how==='caught'?mi?'And they caught you.':'And you caught them.':mi?'And you got away with it!':'And got away with it.','p');
-  const B=el(S,'fi-rest');if(x.imp!=null){const q=el(B,'fi-two');ask_(q,Q_(x.qn,x.q),'Everyone else got');ask_(q,Q_(x.bn,x.b),mi?'You got':`${nm(g,x.imp)} got`,'odd');const a=(x.answers||[]).find(a=>a.s===x.imp);if(a)ans(q.lastChild,g,x,a.v)}else if(x.miss!=null){const q=el(B,'fi-two');ask_(q,Q_(x.qn,x.q),'Everyone else got');ask_(q,Q_(x.bn,x.b),x.miss===M?'You got':`${nm(g,x.miss)} got`,'odd')}else ask_(B,Q_(x.qn,x.q),'The question');
-  if(spark(g,x)){const s=el(B,'fi-sp');FN().flame(s,Math.max(4,window.happyLaugh.n||0),34);el(s,'',mi?'A spark for your flame. Nobody saw it was you.':'A spark for your flame. You were right.','span')}
-  const L=el(B,'fi-fg');el(L,'','Who pointed at whom','h3');for(const[k,w]of[...pts].sort((a,b)=>b[1].length-a[1].length)){const d=el(L,k===(x.imp??-1)?'hit':'');el(d,'',all(g,w),'span');const h=el(d,'',null,'i');h.innerHTML=HAND;h.setAttribute('role','img');h.setAttribute('aria-label','points at');el(d,'',k<0?'Nobody':nm(g,k),'b')}if(!pts.size)el(L,'fi-cap','Nobody pointed at anybody.','p');if((x.sus||[]).length&&x.sus.some(s=>s!==x.imp))el(L,'fi-cap',`Suspicious for nothing: ${all(g,x.sus.filter(s=>s!==x.imp))}`,'p');
-  if(f){const d=el(B,'fi-best');el(d,'','The funniest one','small');quo(d,g,x,f);el(d,'',nm(g,f.s),'b')}
+ const P=sheet('who',again?back:r.back0(id),S=>{S_=S;const T=el(S,'fi-it');el(T,'','बहरूपिया','small');el(T,'',x.imp==null?'कोई नहीं':nm(g,x.imp),'b').dir='auto';el(T,'',x.miss!=null?x.miss===M?'आपको अलग सवाल मिला था, पर आपका जवाब नहीं आया।':`${nm(g,x.miss)} को अलग सवाल मिला था, पर जवाब नहीं आया।`:x.imp==null?'आप सबको एक ही सवाल मिला था।':x.how==='caught'?mi?'और आपका भेद खुल गया।':'और आप सबने पकड़ लिया।':mi?'और आपका भेद नहीं खुला!':'और भेद नहीं खुला।','p');
+  const B=el(S,'fi-rest');if(x.imp!=null){const q=el(B,'fi-two');ask_(q,Q_(x.qn,x.q),'बाक़ी सबका सवाल');ask_(q,Q_(x.bn,x.b),mi?'आपका सवाल':`${nm(g,x.imp)} का सवाल`,'odd');const a=(x.answers||[]).find(a=>a.s===x.imp);if(a)ans(q.lastChild,g,x,a.v)}else if(x.miss!=null){const q=el(B,'fi-two');ask_(q,Q_(x.qn,x.q),'बाक़ी सबका सवाल');ask_(q,Q_(x.bn,x.b),x.miss===M?'आपका सवाल':`${nm(g,x.miss)} का सवाल`,'odd')}else ask_(B,Q_(x.qn,x.q),'सवाल');
+  if(spark(g,x)){const s=el(B,'fi-sp');FN().flame(s,Math.max(4,window.happyLaugh.n||0),34);el(s,'',mi?'आपकी लौ के लिए एक चिंगारी। किसी ने आपको नहीं पहचाना।':'आपकी लौ के लिए एक चिंगारी। आपने सही पहचाना।','span')}
+  const L=el(B,'fi-fg');el(L,'','किसका शक किस पर','h3');for(const[k,w]of[...pts].sort((a,b)=>b[1].length-a[1].length)){const d=el(L,k===(x.imp??-1)?'hit':'');el(d,'',all(g,w),'span');const h=el(d,'',null,'i');h.innerHTML=HAND;h.setAttribute('role','img');h.setAttribute('aria-label','को शक है:');el(d,'',k<0?'कोई नहीं':nm(g,k),'b')}if(!pts.size)el(L,'fi-cap','किसी ने किसी पर उँगली नहीं रखी।','p');if((x.sus||[]).length&&x.sus.some(s=>s!==x.imp))el(L,'fi-cap',`बेवजह शक इन पर: ${all(g,x.sus.filter(s=>s!==x.imp))}`,'p');
+  if(f){const d=el(B,'fi-best');el(d,'','सबसे मज़ेदार','small');quo(d,g,x,f);el(d,'',nm(g,f.s),'b')}
   if(again){const G=el(B,'fi-g');const ha=(e,s,i)=>{const n=(x.laughs||[]).filter(z=>z.s===s&&z.i===i).length;if(n)el(e,'fi-ha',n>1?`${n} बार हँसी`:'1 हँसी','em')};(x.answers||[]).forEach(a=>{const e=el(G,'fi-p'+(a.s===x.imp?' odd':''));el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);ha(e,a.s,-1)});const C=el(B,'fi-chat');lines(x).forEach(l=>ha(said(C,g,l),l.s,l.i))}
   });P.sig=undefined;
- const rest=()=>{P.classList.add('on2');H().face(x.how==='caught'&&!mi||mi&&x.how==='away'?'joy':'wow',3);for(let i=0;i<4;i++)K.bell(i,.02,i*.09);say(x.imp==null?'It was nobody!':mi?'It was you!':`It was ${nm(g,x.imp)}!`);K.btns([btn(x.can?'किसने हँसाया?':'जारी रखें',()=>{tap();x.can?laugh(id,x):sum(id,x)},'main')])};
+ const rest=()=>{P.classList.add('on2');H().face(x.how==='caught'&&!mi||mi&&x.how==='away'?'joy':'wow',3);for(let i=0;i<4;i++)K.bell(i,.02,i*.09);say(x.imp==null?'कोई नहीं था!':mi?'वह आपका जवाब था!':`वह ${nm(g,x.imp)} का जवाब था!`);K.btns([btn(x.can?'किसने हँसाया?':'जारी रखें',()=>{tap();x.can?laugh(id,x):sum(id,x)},'main')])};
  if(again){P.classList.add('on2');K.btns([]);say(word(g,x)+'.');return}
- if(H().rm){rest();return}K.btns([]);say('And it was\u2026');H().thump(.10,0,140);later(520,()=>H().thump(.12,0,140));later(1040,()=>H().thump(.14,0,140));later(1650,rest)}
+ if(H().rm){rest();return}K.btns([]);say('और वह था…');H().thump(.10,0,140);later(520,()=>H().thump(.12,0,140));later(1040,()=>H().thump(.14,0,140));later(1650,rest)}
 const on_=id=>{const g=get(id);if(g&&g.done)over(id);else open(id,'keep')};
 /* one laugh, for the line you like best */
 function laugh(id,x){const g=get(id);if(!g)return r.home();r.at(id);const M=me(g);let on=null,E=null;const go=()=>{R().turn(id,x.n,LAUGH,on?{s:on.s,i:on.i}:{s:null});x.can=false;sum(id,x)};
  const P=sheet(LAUGH,()=>who(id,x,1,()=>on_(id)),S=>{
   const T=(l,e)=>{if(E===e)return;if(E){E.classList.remove('on');const f=E.querySelector('.fn-f');if(f)f.remove()}E=e;on=l;e.classList.add('on');S.classList.add('has');const f=FN().flame(e,9,46);if(f.animate&&!H().rm)f.animate([{transform:'translateY(-50px) scale(.2)',opacity:0},{transform:'translateY(4px) scale(1.25)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:440,easing:'cubic-bezier(.3,1.2,.5,1)'});K.SND.lay();H().face('joy',3);for(let k=0;k<4;k++)K.bell(k,.018,k*.08);say(`${nm(g,l.s)} के लिए एक हँसी!`);K.btns([btn('जारी रखें',()=>{tap();go()},'main')])};
-  el(S,'fi-cap','Give one laugh, to an answer or a line.','p');const L=lines(x).filter(l=>l.s!==M);if(L.length){const C=el(S,'fi-chat big');L.forEach(l=>said(C,g,l,T))}
+  el(S,'fi-cap','एक हँसी दें, किसी जवाब या बात को।','p');const L=lines(x).filter(l=>l.s!==M);if(L.length){const C=el(S,'fi-chat big');L.forEach(l=>said(C,g,l,T))}
   const G=el(S,'fi-g');(x.answers||[]).filter(a=>a.s!==M).forEach(a=>{const e=el(G,'fi-p',null,'button');el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);e.onclick=()=>T({s:a.s,i:-1},e)})});
  K.btns([btn('इस बार कोई नहीं',()=>{tap();go()},'quiet')]);say('किसने हँसाया?')}
 
 /* what this evening brought: my flame, and what fed it. Laughs of friends who come later are on their own page */
 function sum(id,x0){const g=get(id);if(!g)return r.home();r.at(id);const x=g.rounds.find(z=>z.n===x0.n)||x0,M=me(g),mi=x.imp===M,L=(x.laughs||[]).filter(l=>l.s===M),sp=spark(g,x),HL=window.happyLaugh,n=HL.n||0;if(HL.soon)HL.soon();if(L.length)R().loc(id,'gl',L[L.length-1].at);
- sheet('sum',()=>who(id,x,1,()=>on_(id)),S=>{const F=el(S,'fi-fl');FN().flame(F,n,Math.min(120,K.box().H*.17));el(S,'fi-when',n?`Your flame: ${n}`:'आपकी लौ','h2');const A=el(S,'fi-got'),row=(t,q)=>{const d=el(A,'');el(d,'','+'+t,'b');el(d,'',q,'span')};if(sp)row(1,mi?'You got away with it.':'You pointed right.');if(L.length)row(L.length,`A laugh from ${names([...new Set(L.map(l=>nm(g,l.by)))])}.`);if(!sp&&!L.length)el(S,'fi-cap','No new spark this time. A new question is waiting.','p');if(!x.all&&(lines(x).some(l=>l.s===M)||(x.answers||[]).some(a=>a.s===M)))el(S,'fi-cap','The others choose who made them laugh until tomorrow. More can still come.','p')});
- K.btns([btn(g.done?'जारी रखें':'The next question',()=>{tap();on_(id)},'main')]);H().face(sp||L.length?'joy':'wow',2);say(sp||L.length?'Your flame grew!':'This is your flame.')}
+ sheet('sum',()=>who(id,x,1,()=>on_(id)),S=>{const F=el(S,'fi-fl');FN().flame(F,n,Math.min(120,K.box().H*.17));el(S,'fi-when',n?`आपकी लौ: ${n}`:'आपकी लौ','h2');const A=el(S,'fi-got'),row=(t,q)=>{const d=el(A,'');el(d,'','+'+t,'b');el(d,'',q,'span')};if(sp)row(1,mi?'आपका भेद नहीं खुला।':'आपने सही पहचाना।');if(L.length)row(L.length,`${names([...new Set(L.map(l=>nm(g,l.by)))])} की हँसी।`);if(!sp&&!L.length)el(S,'fi-cap','इस बार नई चिंगारी नहीं। एक नया सवाल इंतज़ार में है।','p');if(!x.all&&(lines(x).some(l=>l.s===M)||(x.answers||[]).some(a=>a.s===M)))el(S,'fi-cap','बाक़ी लोग कल तक चुनेंगे कि किसने हँसाया। अभी और हँसी आ सकती है।','p')});
+ K.btns([btn(g.done?'जारी रखें':'अगला सवाल',()=>{tap();on_(id)},'main')]);H().face(sp||L.length?'joy':'wow',2);say(sp||L.length?'आपकी लौ बढ़ गई!':'यह आपकी लौ है।')}
 
 /* ---------- questions of your own ---------- */
-const KS=[['who','One of us'],['word','A word'],['num','A number'],['ink','A drawing']],EG={who:['Who would survive longest on an island?','Who would you take to an island?'],word:['Something you find in Tom\u2019s bag','Something you find in Tom\u2019s fridge'],num:['How many cups of coffee a week?','How many hours of sleep a night?'],ink:['Draw Tom\u2019s car','Draw Tom\u2019s dream car']};
+const KS=[['who','हम में से एक'],['word','एक शब्द'],['num','एक संख्या'],['ink','एक चित्र']],EG={who:['टापू पर सबसे लंबे समय तक कौन टिकेगा?','टापू पर आप किसे ले जाएँगे?'],word:['टॉम के बैग में मिलने वाली कोई चीज़','टॉम के फ़्रिज में मिलने वाली कोई चीज़'],num:['हफ़्ते में कितने कप कॉफ़ी?','रात में कितने घंटे की नींद?'],ink:['टॉम की कार बनाइए','टॉम के सपनों की कार बनाइए']};
 function mine(id){const g=get(id);if(!g)return r.home();r.at(id);const o=R().loc(id,'own')||{k:'who',a:'',b:''};let Q=null,busy=0;const keep=()=>{R().loc(id,'own',o.a||o.b?o:null);const b=K.bt.lastChild;if(b)b.disabled=!(o.a.trim()&&o.b.trim())||busy};
- sheet('mine',()=>open(id,'keep'),S=>{const T=el(S,'fi-ks'),F=['a','b'].map((k,i)=>{const f=el(S,'tw-pa fi-f'),s=el(f,'',i?'And one of us gets':'Most of us get','small'),t=el(f,'',null,'textarea');t.rows=2;t.maxLength=80;t.dir='auto';t.value=o[k];t.setAttribute('aria-label',s.textContent);t.oninput=()=>{o[k]=t.value.replace(/\n/g,' ');keep()};t.onkeydown=e=>e.stopPropagation();return t}),sel=()=>{[...T.children].forEach((b,i)=>b.setAttribute('aria-pressed',KS[i][0]===o.k));F.forEach((t,i)=>t.placeholder=EG[o.k][i])};KS.forEach(([k,t])=>{const b=el(T,'',t,'button');b.onclick=()=>{K.SND.press();o.k=k;sel();keep()}});sel();el(S,'fi-cap','Close to each other is best: every answer to one could be an answer to the other. It comes on one of the next evenings.','p');el(S,'fi-so');Q=el(S,'fi-ow')});
- const list=L=>{Q.innerHTML='';if(L&&L.length)el(Q,'','Yours, still to come','h3');(L||[]).forEach(x=>{const d=el(Q,'');el(d,'',x.a,'p').dir='auto';el(d,'',x.b,'p').dir='auto';const b=el(d,'','निकालें','button');b.onclick=()=>{K.SND.pull();d.remove();R().call('fire_drop',{g:id,id:x.id}).then(list,()=>{})}})},f=r.no();
- const send=async()=>{if(busy||!o.a.trim()||!o.b.trim())return;if(window.happyWords&&happyWords.low(o.a+' '+o.b)&&!send.q){send.q=1;r.talk(K.pg.querySelector('.fi-so'));return}busy=1;tap();let L;try{L=await R().call('fire_write',{g:id,k:o.k,a:o.a.trim(),b:o.b.trim()})}catch(e){busy=0;if(r.live(f)){K.SND.no();const m=e.msg||'';say(/enough/.test(m)?'There are enough questions in the box. They come first.':/two questions/.test(m)?'These two are the same, or one is very short.':'अभी इंटरनेट नहीं है। थोड़ी देर में फिर कोशिश करें।',6e3)}return}R().loc(id,'own',null);if(!r.live(f))return;busy=0;K.SND.lay();mine(id);say('It comes one evening. You will not be the imposter then.',7e3)};
- K.btns([btn('Add this question',send,'main')]);keep();say('A question of your own, and one that is almost the same.');R().call('fire_mine',{g:id}).then(L=>r.live(f)&&list(L),()=>{})}
+ sheet('mine',()=>open(id,'keep'),S=>{const T=el(S,'fi-ks'),F=['a','b'].map((k,i)=>{const f=el(S,'tw-pa fi-f'),s=el(f,'',i?'और एक को मिलेगा':'ज़्यादातर को मिलेगा','small'),t=el(f,'',null,'textarea');t.rows=2;t.maxLength=80;t.dir='auto';t.value=o[k];t.setAttribute('aria-label',s.textContent);t.oninput=()=>{o[k]=t.value.replace(/\n/g,' ');keep()};t.onkeydown=e=>e.stopPropagation();return t}),sel=()=>{[...T.children].forEach((b,i)=>b.setAttribute('aria-pressed',KS[i][0]===o.k));F.forEach((t,i)=>t.placeholder=EG[o.k][i])};KS.forEach(([k,t])=>{const b=el(T,'',t,'button');b.onclick=()=>{K.SND.press();o.k=k;sel();keep()}});sel();el(S,'fi-cap','दोनों मिलते-जुलते हों तो सबसे अच्छा: एक का हर जवाब दूसरे का भी जवाब हो सके। यह अगली किसी शाम आएगा।','p');el(S,'fi-so');Q=el(S,'fi-ow')});
+ const list=L=>{Q.innerHTML='';if(L&&L.length)el(Q,'','आपके सवाल, जो आने वाले हैं','h3');(L||[]).forEach(x=>{const d=el(Q,'');el(d,'',x.a,'p').dir='auto';el(d,'',x.b,'p').dir='auto';const b=el(d,'','निकालें','button');b.onclick=()=>{K.SND.pull();d.remove();R().call('fire_drop',{g:id,id:x.id}).then(list,()=>{})}})},f=r.no();
+ const send=async()=>{if(busy||!o.a.trim()||!o.b.trim())return;if(window.happyWords&&happyWords.low(o.a+' '+o.b)&&!send.q){send.q=1;r.talk(K.pg.querySelector('.fi-so'));return}busy=1;tap();let L;try{L=await R().call('fire_write',{g:id,k:o.k,a:o.a.trim(),b:o.b.trim()})}catch(e){busy=0;if(r.live(f)){K.SND.no();const m=e.msg||'';say(/enough/.test(m)?'डिब्बे में काफ़ी सवाल हैं। पहले वे आएँगे।':/two questions/.test(m)?'दोनों एक जैसे हैं, या एक बहुत छोटा है।':'अभी इंटरनेट नहीं है। थोड़ी देर में फिर कोशिश करें।',6e3)}return}R().loc(id,'own',null);if(!r.live(f))return;busy=0;K.SND.lay();mine(id);say('यह किसी शाम आएगा। उस दिन आप बहरूपिया नहीं होंगे।',7e3)};
+ K.btns([btn('यह सवाल जोड़ें',send,'main')]);keep();say('आपका अपना सवाल, और एक लगभग वैसा ही।');R().call('fire_mine',{g:id}).then(L=>r.live(f)&&list(L),()=>{})}
 
 /* ---------- older evenings ---------- */
-function eves(id){const g=get(id);if(!g)return r.home();r.at(id);let L=g.rounds.filter(x=>x.ph==='done'),B=null,end=0,busy=0;const row=x=>{const f=fun(g,x),b=el(B,'fi-last',null,'button');el(b,'',word(g,x),'b');el(b,'',Q_(x.qn,x.q),'p').dir='auto';el(b,'',new Date(ms(x.done)).toLocaleDateString(GB,{day:'numeric',month:'long'})+(f&&f.t?'. \u201C'+f.t+'\u201D':''),'small');b.onclick=()=>{tap();who(id,x,1,()=>eves(id))}},f=(sheet('eves',()=>open(id,'keep'),S=>{B=S;S.onscroll=()=>{if(S.scrollHeight-S.scrollTop-S.clientHeight<300)next()}}),r.no());L.forEach(row);
- const next=()=>{if(end||busy||!r.live(f))return;busy=1;R().past(id,L.length?L[L.length-1].n:1e6).then(M=>{busy=0;if(!r.live(f))return;M=M.filter(x=>x.ph==='done'&&!L.some(y=>y.n===x.n));if(!M.length){end=1;if(!L.length)el(B,'fi-cap','The first evening is still to come.','p');return}M.forEach(row);L.push(...M)},()=>{busy=0;end=1})};next();K.btns([]);say('What happened by our fire.')}
+function eves(id){const g=get(id);if(!g)return r.home();r.at(id);let L=g.rounds.filter(x=>x.ph==='done'),B=null,end=0,busy=0;const row=x=>{const f=fun(g,x),b=el(B,'fi-last',null,'button');el(b,'',word(g,x),'b');el(b,'',Q_(x.qn,x.q),'p').dir='auto';el(b,'',new Date(ms(x.done)).toLocaleDateString('hi-IN-u-hc-h23',{day:'numeric',month:'long'})+(f&&f.t?'. \u201C'+f.t+'\u201D':''),'small');b.onclick=()=>{tap();who(id,x,1,()=>eves(id))}},f=(sheet('eves',()=>open(id,'keep'),S=>{B=S;S.onscroll=()=>{if(S.scrollHeight-S.scrollTop-S.clientHeight<300)next()}}),r.no());L.forEach(row);
+ const next=()=>{if(end||busy||!r.live(f))return;busy=1;R().past(id,L.length?L[L.length-1].n:1e6).then(M=>{busy=0;if(!r.live(f))return;M=M.filter(x=>x.ph==='done'&&!L.some(y=>y.n===x.n));if(!M.length){end=1;if(!L.length)el(B,'fi-cap','पहली शाम अभी आनी है।','p');return}M.forEach(row);L.push(...M)},()=>{busy=0;end=1})};next();K.btns([]);say('हमारे अलाव के पास क्या-क्या हुआ।')}
 
 /* ---------- the fire is out ---------- */
-function over(id){const g=get(id);if(!g)return r.home();r.at(id);R().seen(id);const D0=last(g),f=g.rounds.map(x=>(f=>f&&{...f,x})(fun(g,x))).filter(Boolean).sort((a,b)=>b.n-a.n)[0],n=g.rounds.filter(x=>x.ph==='done').length?Math.max(...g.rounds.filter(x=>x.ph==='done').map(x=>x.n)):0;sheet('over',r.back0(id),S=>{fire(S,g,0);el(S,'fi-when','The fire is out','h2');el(S,'fi-cap',n===1?'It burned for one question. With fewer than four people it can\u2019t go on.':n?`It burned for ${n} questions. With fewer than four people it can\u2019t go on.`:'There were not enough people for it.','p');if(f){const d=el(S,'fi-best');el(d,'','The funniest one','small');quo(d,g,f.x,f);el(d,'',nm(g,f.s),'b')}if(D0){const b=el(S,'fi-nb','Look at the older evenings','button');b.onclick=()=>{tap();eves(id)}}});
- K.btns([btn('Light a new one',()=>{tap();begin(()=>open(id,'keep'),R().others(g).map(s=>s.id).filter(Boolean))},'main')]);more(id);say('That was our fire.')}
+function over(id){const g=get(id);if(!g)return r.home();r.at(id);R().seen(id);const D0=last(g),f=g.rounds.map(x=>(f=>f&&{...f,x})(fun(g,x))).filter(Boolean).sort((a,b)=>b.n-a.n)[0],n=g.rounds.filter(x=>x.ph==='done').length?Math.max(...g.rounds.filter(x=>x.ph==='done').map(x=>x.n)):0;sheet('over',r.back0(id),S=>{fire(S,g,0);el(S,'fi-when','अलाव बुझ गया है','h2');el(S,'fi-cap',n===1?'यह एक सवाल तक जला। चार से कम लोगों में यह आगे नहीं चल सकता।':n?`यह ${n} सवालों तक जला। चार से कम लोगों में यह आगे नहीं चल सकता।`:'इसके लिए लोग कम थे।','p');if(f){const d=el(S,'fi-best');el(d,'','सबसे मज़ेदार','small');quo(d,g,f.x,f);el(d,'',nm(g,f.s),'b')}if(D0){const b=el(S,'fi-nb','पिछली शामें देखें','button');b.onclick=()=>{tap();eves(id)}}});
+ K.btns([btn('नया अलाव जलाएँ',()=>{tap();begin(()=>open(id,'keep'),R().others(g).map(s=>s.id).filter(Boolean))},'main')]);more(id);say('यह हमारा अलाव था।')}
 
 /* ---------- in and out ---------- */
 function open(id,v){const g=get(id);if(!g)return r.home();const x=g.rounds[0],D0=last(g),out=v!=='keep';
  if(!g.done&&R().tip('fire'))return how(()=>open(id,v),r.back0(id));
  if(D0&&ms(D0.done)>ms(g.seen)&&R().loc(id,'rv')!==D0.n){who(id,D0);return}
- if(out&&D0){const M=me(g),t=ms(R().loc(id,'gl')||0),G=(D0.laughs||[]).filter(l=>l.s===M&&ms(l.at)>t);if(G.length&&window.happyLaugh.n>0){const l=G[G.length-1],w=thing(g,D0,M,l.i);R().loc(id,'gl',l.at);R().seen(id);if(w){FN().gain({by:names([...new Set(G.map(z=>nm(g,z.by)))]),say:(n=>w.v?`${n} laughed at your drawing!`:l.i<0?`${n} laughed at your answer!`:`${n} laughed at your line!`)(names([...new Set(G.map(z=>nm(g,z.by)))])),t:w.t||Q_(D0.myn,D0.my),k:G.length,up:r.back0(id),go:()=>open(id,'keep')});return}}
+ if(out&&D0){const M=me(g),t=ms(R().loc(id,'gl')||0),G=(D0.laughs||[]).filter(l=>l.s===M&&ms(l.at)>t);if(G.length&&window.happyLaugh.n>0){const l=G[G.length-1],w=thing(g,D0,M,l.i);R().loc(id,'gl',l.at);R().seen(id);if(w){FN().gain({by:names([...new Set(G.map(z=>nm(g,z.by)))]),say:(n=>w.v?`आपके चित्र पर ${n} की हँसी!`:l.i<0?`आपके जवाब पर ${n} की हँसी!`:`आपकी बात पर ${n} की हँसी!`)(names([...new Set(G.map(z=>nm(g,z.by)))])),t:w.t||Q_(D0.myn,D0.my),k:G.length,up:r.back0(id),go:()=>open(id,'keep')});return}}
   if(D0.can&&!x.mine&&x.ph==='ask'&&R().loc(id,'rv')===D0.n){laugh(id,D0);return}}
  if(g.done||x.ph==='done'){over(id);return}if(x.ph==='argue')argue(id);else if(x.mine)wait(id);else ask(id)}
 /* something changed while the page is open */
-function news(id){const g=get(id),P=K.pg;if(!P||P.sig===undefined||P.sig===sig(g))return;const no=R().no;if(K.page==='tw-dfire-argue'){if(g.rounds[0].ph==='argue')argue(id,{keep:1});else open(id,'keep');if(no)say(/three/.test(no)?'You have said three things already.':'The evening is over.',5e3)}else if(K.page==='tw-dfire-wait')open(id,'keep');else if(K.page==='tw-dfire-ask'&&g.rounds[0].ph!=='ask'){open(id,'keep');say('The answers have opened.',5e3)}}
-const words=(g,w)=>{if(w.any)return w.t;const x=g.rounds[0];return g.done?'The fire is out':x.ph==='argue'?x.point||x.own?`Ends ${at(x.due)}`:'Point at somebody':x.mine?x.low?'The fire is low':`Opens ${at(x.due)}`:'Your answer is missing'};
+function news(id){const g=get(id),P=K.pg;if(!P||P.sig===undefined||P.sig===sig(g))return;const no=R().no;if(K.page==='tw-dfire-argue'){if(g.rounds[0].ph==='argue')argue(id,{keep:1});else open(id,'keep');if(no)say(/three/.test(no)?'आप तीन बातें कह चुके हैं।':'शाम ख़त्म हो गई।',5e3)}else if(K.page==='tw-dfire-wait')open(id,'keep');else if(K.page==='tw-dfire-ask'&&g.rounds[0].ph!=='ask'){open(id,'keep');say('जवाब खुल गए हैं।',5e3)}}
+const words=(g,w)=>{if(w.any)return w.t;const x=g.rounds[0];return g.done?'अलाव बुझ गया है':x.ph==='argue'?x.point||x.own?`${at(x.due)} ख़त्म`:'किसी पर उँगली रखें':x.mine?x.low?'अलाव धीमा पड़ गया है':`${at(x.due)} खुलेगा`:'आपका जवाब बाक़ी है'};
 /* a game in small: the chairs in the night. The fire burns when there is something to do */
 function night(q,w,h,n,lit,t=1){const a=PIC['circle/night']&&PIC['circle/night'].i,b=PIC[ring(n,lit)]&&PIC[ring(n,lit)].i;q.fillStyle='#15204A';q.fillRect(0,0,w,h);if(a){const s=Math.max(w/a.width,h/(a.height*.8));q.drawImage(a,(w-a.width*s)*.8,h-a.height*s*.98,a.width*s,a.height*s);q.fillStyle='rgba(8,8,34,.34)';q.fillRect(0,0,w,h)}if(b){const s=Math.min(w*.96/b.width,h*.92/b.height);q.globalAlpha=t;q.drawImage(b,(w-b.width*s)/2,h*.98-b.height*s,b.width*s,b.height*s);q.globalAlpha=1}return a&&b}
 function paper(e,g){const W1=e.offsetWidth||150,H1=e.offsetHeight||110,k=Math.max(2,200/W1);e.width=Math.round(W1*k);e.height=Math.round(H1*k);const q=e.getContext('2d'),n=alive(g).length+(g.free||0),x=g.rounds[0],lit=!g.done&&!x.low,m=.05;e._r=[m,m,1-2*m,1-2*m];const f=()=>{q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,e.width,e.height);const X=e.width*m,Y=e.height*m,w=e.width*(1-2*m),h=e.height*(1-2*m);q.save();q.beginPath();q.roundRect(X,Y,w,h,w*.07);q.shadowColor='rgba(8,2,24,.5)';q.shadowBlur=w*.045;q.shadowOffsetY=w*.02;q.fillStyle='#15204A';q.fill();q.shadowColor='transparent';q.clip();q.translate(X,Y);night(q,w,h,n,lit);q.restore()};f();return Promise.all([pic('circle/night'),pic(ring(n,lit))]).then(()=>{f();return true})}
 function wall(e,g,w,h){const k=Math.min(3,Math.max(2,window.devicePixelRatio||2));e.width=w*k;e.height=h*k;const q=e.getContext('2d'),n=alive(g).length;q.scale(k,k);const f=()=>night(q,w,h,n,!g.done||1);f();Promise.all([pic('circle/night'),pic(ring(n,1))]).then(f)}
 /* on the page where you choose a game. u = how awake it is */
 function demo(q,w,h,u,again){const W1=Math.min(w,h*1.5),ok=()=>{q.save();q.beginPath();q.roundRect(0,0,W1,h,14);q.clip();night(q,W1,h,5,0);const b=PIC[ring(5,1)]&&PIC[ring(5,1)].i;if(b&&u>0){const s=Math.min(W1*.96/b.width,h*.92/b.height);q.globalAlpha=u;q.drawImage(b,(W1-b.width*s)/2,h*.98-b.height*s,b.width*s,b.height*s);q.globalAlpha=1}q.restore()};ok();if(!(PIC['circle/night']&&PIC['circle/night'].i&&PIC[ring(5,1)]&&PIC[ring(5,1)].i&&PIC[ring(5,0)]&&PIC[ring(5,0)].i))Promise.all([pic('circle/night'),pic(ring(5,1)),pic(ring(5,0))]).then(again)}
-return{row:['Imposter by the Fire','New fire'],full:'Six fires are burning. Which one can go out?',shape:1.36,open,begin,news,words,paper,wall,demo,light:warm,_t:{ask,wait,argue,line,who,laugh,sum,mine,eves,over,how}}};
+return{row:['अलाव का बहरूपिया','नया अलाव'],full:'छह अलाव जल रहे हैं। कौन सा बुझा सकते हैं?',shape:1.36,open,begin,news,words,paper,wall,demo,light:warm,_t:{ask,wait,argue,line,who,laugh,sum,mine,eves,over,how}}};
 /* FIRE END */
 /* ================= TWO: the friends' table (25 Dec 2026). One big puzzle, several people: everybody has a part. ===========================
    The games live in window.happyTwo (index.html). Ember and the pieces are the puzzle engine (cabPart), the light in the room and the glass are light.js (cabLook): this file only has the pages around it.
@@ -3736,7 +3734,7 @@ function mini(cv,G,w,o={}){const W=cv.width=o.w||300,Hh=cv.height=o.h||210,c=cv.
 
 /* the full stop of a line that is put together from two texts */const DOT_=document.documentElement.lang.slice(0,2)==='hi'?'\u0964':'.';
 /* Ember says once who was here */
-function greet(L){/*GMN: somebody who only gave up a place was not here */const Q=[...new Set(L.flatMap(x=>x.g?gave(x.g,x.w):[]))],N=[...new Set(L.flatMap(x=>x.w.who).map(T().name))].filter(n=>!Q.includes(n));if(!N.length&&Q.length)return T().free(Q)+DOT_;if(L.length===1&&L[0].g&&!L[0].d&&L[0].w.done){const p=L[0].g.parts.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0],s=p&&T().seat(L[0].g,p.by);if(s&&!s.me&&!s.ember)return`आख़िरी टुकड़ा ${T().name(s)} ने लगाया!`}if(!N.length)return /*RNG*/L.length===1&&L[0].g.ring?L[0].w.t+(/[?!.]$/.test(L[0].w.t)?'':DOT_):'यहाँ कुछ नया है।';return /*RNG*/L.length===1&&L[0].g.ring&&L[0].w.began?`${N[0]} saved a place for you.`:/*DRW*/L.length===1&&L[0].d&&L[0].w.began?L[0].g.kind==='guess'?`एक चित्र आपके लिए, ${names(N)} की ओर से।`:`एक काग़ज़ आपके लिए, ${names(N)} की ओर से।`:L.length===1&&L[0].w.began?/*TRP*/L[0].g.guest?`${names(N)} की ओर से एक पज़ल। एक हिस्सा आपके लिए है।`:`एक हिस्सा आपके लिए, ${names(N)} की ओर से।`:N.length===1?`${N[0]} की तरफ़ से कुछ नया!`:`${names(N.slice(0,3))} की तरफ़ से कुछ नया!`}
+function greet(L){/*GMN: somebody who only gave up a place was not here */const Q=[...new Set(L.flatMap(x=>x.g?gave(x.g,x.w):[]))],N=[...new Set(L.flatMap(x=>x.w.who).map(T().name))].filter(n=>!Q.includes(n));if(!N.length&&Q.length)return T().free(Q)+DOT_;if(L.length===1&&L[0].g&&!L[0].d&&L[0].w.done){const p=L[0].g.parts.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0],s=p&&T().seat(L[0].g,p.by);if(s&&!s.me&&!s.ember)return`आख़िरी टुकड़ा ${T().name(s)} ने लगाया!`}if(!N.length)return /*RNG*/L.length===1&&L[0].g.ring?L[0].w.t+(/[?!.]$/.test(L[0].w.t)?'':DOT_):'यहाँ कुछ नया है।';return /*RNG*/L.length===1&&L[0].g.ring&&L[0].w.began?`${N[0]} ने आपके लिए जगह रखी है।`:/*DRW*/L.length===1&&L[0].d&&L[0].w.began?L[0].g.kind==='guess'?`एक चित्र आपके लिए, ${names(N)} की ओर से।`:`एक काग़ज़ आपके लिए, ${names(N)} की ओर से।`:L.length===1&&L[0].w.began?/*TRP*/L[0].g.guest?`${names(N)} की ओर से एक पज़ल। एक हिस्सा आपके लिए है।`:`एक हिस्सा आपके लिए, ${names(N)} की ओर से।`:N.length===1?`${N[0]} की तरफ़ से कुछ नया!`:`${names(N.slice(0,3))} की तरफ़ से कुछ नया!`}
 
 /*GMN START ---------- all your games: one row for each game, the first thing in it starts a new one (26 Dec 2026, map: friend-games/sources/menu/PLAN.md) ---------- */
 /* k = which game, its name, what a new one is called */

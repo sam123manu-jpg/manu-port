@@ -3320,7 +3320,7 @@ const k=pen.kit,{K,H,D,pg,area,btn,say,tap,names,choose,LK,share}=k,R=()=>window
 let cur=null,via='out';
 const home=()=>{cur=null;c.list()},back0=id=>via==='list'?()=>{cur=null;c.list({to:id})}:null,at=id=>{cur=id;R().watch(id);window.happyTwo.at(id);c.kp(id)};
 const open=(id,v)=>{const g=get(id);if(!g){home();return}if(v&&v!=='keep')via=v;at(id);GA[g.kind].open(id,v)};
-const err=(e,then)=>{const m=e&&e.msg||'';K.SND.no();if(/six games/.test(m)&&then){then();return}say(/too many/.test(m)?'Es mucho para un día. Sigue mañana.':/not your friend/.test(m)?'Alguien de ellos ya no está entre tus amigos.':/full/.test(m)?'Every place is taken.':'Ahora no hay conexión. Prueba otra vez en un momento.',6e3)};
+const err=(e,then)=>{const m=e&&e.msg||'';K.SND.no();if(/six games/.test(m)&&then){then();return}say(/too many/.test(m)?'Es mucho para un día. Sigue mañana.':/not your friend/.test(m)?'Alguien de ellos ya no está entre tus amigos.':/full/.test(m)?'No quedan lugares.':'Ahora no hay conexión. Prueba otra vez en un momento.',6e3)};
 /* a new game. o: kind, s = who was chosen, grp, go(id), again = the page to come back to when all places are taken */
 async function start(o){const f=k.no();say('Un momento.');let g;try{g=await R().start({kind:o.kind,seats:[{me:1},...o.s.ids.map(id=>({id})),...o.s.news.map(x=>({name:x.n}))],grp:o.grp,me:o.s.me})}catch(e){if(k.live(f))err(e,()=>c.full(o.kind,()=>start(o),o.again));return}if(!k.live(f))return;via='list';at(g.id);o.go(g.id)}
 /* the links for friends without an account */
@@ -3328,15 +3328,15 @@ const TELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10.500 13
 const free=g=>g.seats.filter(s=>s.code&&!s.gone),owed=g=>(g.code&&g.free>0||free(g).length>0)&&!R().loc(g.id,'sent');
 function links(id){const g=get(id);if(!g)return home();at(id);const L=free(g),grp=!!g.code,go=()=>{tap();open(id,'keep')};if(!grp&&!L.length)return go();const one=grp||L.length===1,P=pg('send',()=>open(id,'keep'),()=>links(id)),A=area(),Q=D('div','dw-ls',P),cap=D('p','dw-cap',P),f=cl(Math.min((A.h-70)/Math.max(2,L.length)*.66,A.w*.15),24,58);LK.dusk();Q.style.cssText=`left:${A.x}px;top:${A.y}px;width:${A.w}px;height:${A.h-64}px;font-size:${f}px`;k.put(cap,A.x,A.y+A.h-58,A.w);
  const sent=()=>R().loc(id,'sent',1);
- if(grp){D('b','',Q).textContent='Un enlace para todos';cap.textContent=`Send it to your group. The first ${g.free} who open it get a place.`}
- else{L.forEach((s,i)=>{const e=D(one?'b':'button','',Q),C=LK.LIT['h'+i%5];if(!one)e.type='button';e.style.setProperty('--c',C[0]);e.style.setProperty('--g',C[2]);if(!one)D('i','',e,TELL);D('span','',e).textContent=name(s);if(!one)e.onclick=async()=>{tap();if(await share(g,s)&&e.isConnected){sent();e.classList.add('ok');e.querySelector('i').innerHTML=TICK;K.SND.lay()}}});cap.textContent='The link brings them straight to their place.'}
+ if(grp){D('b','',Q).textContent='Un enlace para todos';cap.textContent=`Envíalo a tu grupo. Las primeras ${g.free} personas que lo abran tienen lugar.`}
+ else{L.forEach((s,i)=>{const e=D(one?'b':'button','',Q),C=LK.LIT['h'+i%5];if(!one)e.type='button';e.style.setProperty('--c',C[0]);e.style.setProperty('--g',C[2]);if(!one)D('i','',e,TELL);D('span','',e).textContent=name(s);if(!one)e.onclick=async()=>{tap();if(await share(g,s)&&e.isConnected){sent();e.classList.add('ok');e.querySelector('i').innerHTML=TICK;K.SND.lay()}}});cap.textContent='El enlace lleva directo a su lugar.'}
  const link=async()=>{tap();const n=k.no();if(!await share(g,grp?'all':L[0]))return;sent();if(k.live(n))K.btns([btn('Enviar otra vez',link,'quiet'),btn('Seguir',go,'main')])};K.btns(one?[btn('Luego',go,'quiet'),btn('Enviar el enlace',link,'main')]:[btn('Seguir',go,'main')]);say(grp?'Ahora, el enlace.':one?`Un enlace para ${name(L[0])}.`:'Un enlace para cada quien.')}
 /* one more friend */
-function whoMore(id){const g=get(id),most=6-g.seats.filter(s=>!s.gone).length-(g.free||0);if(most<1){say('Every place is taken.',4e3);return}const s={ids:[],news:[]};c.who(s,{up:()=>open(id,'keep'),q:'Who else shall come?',go:'Save a place',max:most,not:g.seats.filter(s=>(s.id||s.name)&&!s.gone).map(s=>s.id||s.name),next:async()=>{const f=k.no();say('Un momento.');try{await R().more(id,[...s.ids.map(id=>({id})),...s.news.map(x=>({name:x.n}))],s.me)}catch(e){if(k.live(f))err(e);return}if(!k.live(f))return;R().loc(id,'sent',null);free(get(id)).length?links(id):open(id,'keep')}})}
+function whoMore(id){const g=get(id),most=6-g.seats.filter(s=>!s.gone).length-(g.free||0);if(most<1){say('No quedan lugares.',4e3);return}const s={ids:[],news:[]};c.who(s,{up:()=>open(id,'keep'),q:'¿Quién más viene?',go:'Guardar lugar',max:most,not:g.seats.filter(s=>(s.id||s.name)&&!s.gone).map(s=>s.id||s.name),next:async()=>{const f=k.no();say('Un momento.');try{await R().more(id,[...s.ids.map(id=>({id})),...s.news.map(x=>({name:x.n}))],s.me)}catch(e){if(k.live(f))err(e);return}if(!k.live(f))return;R().loc(id,'sent',null);free(get(id)).length?links(id):open(id,'keep')}})}
 /* out of a game. It asks once, and you have ten seconds to bring it back */
 function off(id,then){const g=get(id);if(!g){then&&then(id);return}const M=R().others(g),n=names(M.map(name)),bye=()=>{R().leave(id,1e4);K.SND.lid();if(then)then(id);else home();c.undo('Ya no está en tus juegos.',()=>{if(R().back(id))then?then(id):open(id,'keep');else say('Ya no está.')})};
- choose(g.done?'Take this game out of Finished?':'¿Salir de este juego?',[[g.done?'Quitar':'Salir',bye],['Quedarme']],g.done?'Tus amigos conservan el suyo.':/* a game may say itself what happens to the others: few(how many are left) */GA[g.kind].few?GA[g.kind].few(M.length):M.length>3?'The others go on without you.':M.length?'With fewer than four people the game ends.':'')}
-async function report(id){const f=k.no(),a=await k.ask({q:'Did somebody write or draw something that is not okay? We look at it, and it goes out of your games now.',a:['Enviárnoslo','Volver']});if(!a||!k.live(f))return;const ok=await R().report(id);if(!k.live(f))return;if(!ok){say('Ahora no hay conexión. Prueba otra vez en un momento.',5e3);return}R().leave(id);home();say('Gracias. Lo revisaremos.',5e3)}
+ choose(g.done?'¿Quitar este juego de los terminados?':'¿Salir de este juego?',[[g.done?'Quitar':'Salir',bye],['Quedarme']],g.done?'Tus amigos conservan el suyo.':/* a game may say itself what happens to the others: few(how many are left) */GA[g.kind].few?GA[g.kind].few(M.length):M.length>3?'Los demás siguen sin ti.':M.length?'Con menos de cuatro personas, el juego termina.':'')}
+async function report(id){const f=k.no(),a=await k.ask({q:'¿Alguien escribió o dibujó algo que no está bien? Lo revisamos, y lo quitamos ya de tus juegos.',a:['Enviárnoslo','Volver']});if(!a||!k.live(f))return;const ok=await R().report(id);if(!k.live(f))return;if(!ok){say('Ahora no hay conexión. Prueba otra vez en un momento.',5e3);return}R().leave(id);home();say('Gracias. Lo revisaremos.',5e3)}
 const rows=id=>{const g=get(id);return g?[!g.done&&g.seats.filter(s=>!s.gone).length+(g.free||0)<6?['Preguntar a alguien más',()=>whoMore(id),'h2']:null,!g.done&&(free(g).length||g.code&&g.free)?[R().loc(id,'sent')?'Enviar otra vez el enlace':'Enviar el enlace',()=>links(id),'h1']:null,['Aquí hay algo que no está bien',()=>report(id),'h4'],[g.done?'Quitar':'Salir de este juego',()=>off(id),'h0']].filter(Boolean):[]};
 const kit={...k,c,R,get,name,back0,home,at,open,start,links,owed,whoMore,off,rows,cl,get via(){return via},pen};
 for(const i in cabGames)GA[i]=cabGames[i](kit);
@@ -3356,125 +3356,123 @@ P.games=GA;return P};
    The rules are in migrate-29. Pages: how (three lines, the first time), ask, wait, argue, line, who (who it was), laugh, mine (questions of your own), eves (older evenings), over.
    One rule above all: no page may tell who the imposter is. The question you got is behind "Hold", for everybody, and every page says the same words to everybody */
 /* the questions of the app stand here too, so everybody reads them in their own language. nr = number of the pair and which of the two, "12b". One that a friend wrote has none, and a newer one than this page knows comes as the server sends it */
-const FIREQ=['Who would survive a zombie attack?','Who cries at adverts?',
-'Who would you call from prison?','Who would you never lend money to?',
-'Who would be the best boss?','Who would be a terrible flatmate?',
-'Who could talk their way out of a speeding ticket?','Who would cause a scene at a wedding?',
-'Who would win a cooking show?','Who has burned water?',
-'Who would you trust with your phone for a day?','Who reads other people’s messages on the bus?',
-'Who would make the best spy?','Who can’t keep a secret for five minutes?',
-'Who will be famous one day?','Who will still be paying off a gym they never visit?',
-'Who gives the best advice?','Who gives the worst advice with the most confidence?',
-'Who would you want beside you on a desert island?','Who would you vote off the island first?',
-'Who is secretly a cat?','Who is secretly eighty years old?',
-'Who would forget their own birthday?','Who starts planning their birthday in spring?',
-'Who would adopt six dogs?','Who talks to their plants?',
-'Who would win an argument with a wall?','Who apologises to furniture?',
-'Who would run a marathon for a free T-shirt?','Who would take the lift for one floor?',
-'Who is always early?','Who says "five minutes away" from the shower?',
-'Who would you let choose your haircut?','Who should never be near scissors?',
-'Who could live without the internet?','Who has too many tabs open right now?',
-'Who would become a millionaire by accident?','Who would lose a winning lottery ticket?',
-'Who tells the best stories?','Who tells the same story every time?',
-'Who would be the villain in a film?','Who would die first in a horror film?',
-'Who would sing in front of a thousand people?','Who sings the wrong words at full volume?',
-'Who would you want as your lawyer?','Who would confess to something they didn’t do?',
-'Who would move to another country tomorrow?','Who packs three suitcases for a weekend?',
-'Who would share their last chip with you?','Who says "I’m not hungry" and then eats yours?',
-'Who would make a good king or queen?','Who would start a cult by accident?',
-'Who gets on with everybody’s parents?','Who flirts without noticing?',
-'Who would you take to a posh dinner?','Who would get thrown out of a museum?',
-'Who would fix your computer?','Who thinks the cloud is in the sky?',
-'Who would win at hide and seek?','Who has fallen asleep in the strangest place?',
-'Who would notice first that you got a haircut?','Who wouldn’t notice if you grew a beard?',
-'Who would climb Everest?','Who gets out of breath tying their shoes?',
-'Who would you trust to pack your parachute?','Who presses buttons to see what they do?',
-'Who would be the strictest teacher?','Who was asked to leave the classroom most often?',
-'Who has the best taste in music?','Whose playlist would clear a room?',
-'Who would write a book about their life?','Who already talks like a podcast?',
-'How many times a day do you check your phone?','How many times a day do you think about lunch?',
-'How many hours do you sleep on a perfect Sunday?','How many hours could you survive in a lift with a stranger?',
-'How many slices of pizza can you eat?','How many cups of coffee are too many?',
-'How many strangers out of ten could you beat at arm wrestling?','How good are you at dancing, out of ten?',
-'How many minutes do you take in the shower?','How many minutes late are you usually?',
-'How many alarms do you set?','How many times do you say sorry in a day?',
-'How many days could you wear the same socks?','How many days could you go without the internet?',
-'How many unread messages do you have right now?','How many contacts in your phone are strangers by now?',
-'At what age are people really grown up?','How old do you feel on a Monday morning?',
-'How many biscuits count as one portion?','How many pillows does a bed need?',
-'How many friends would help you move a sofa?','How many people know your most embarrassing story?',
-'How many steps did you walk on your laziest day?','How many photos did you take on your last holiday?',
-'How many euros would it take for you to shave your head?','How much is too much for a pair of shoes?',
-'How many countries could you point to on a map?','How many songs do you know completely by heart?',
-'How many minutes could you stay silent at a party?','How many minutes could you talk about cheese?',
-'How many hot dogs could you eat in an hour?','How many times have you seen your favourite film?',
-'How many plants have you killed?','How many umbrellas have you lost?',
-'How many kisses is normal when you greet somebody?','How many times do you press the lift button?',
-'How many hours of TV can you watch in one go?','How many hours of work a day are enough?',
-'How brave are you, out of ten?','How tidy is your room right now, out of ten?',
-'How many children is too many?','How many cats is too many?',
-'How many weeks could you live with your parents again?','How many weeks does your phone survive before the screen breaks?',
-'How many seconds do you wait before you eat something hot?','How many seconds is food on the floor still fine?',
-'How many chairs do you own?','How many pairs of shoes do you really wear?',
-'What would you save from a burning house?','What would you be embarrassed to show your grandma?',
-'What smells better than it tastes?','What do you eat when nobody is watching?',
-'What should never be on a pizza?','What is always at the back of your fridge?',
-'What would you ban if you were president?','What do you complain about most?',
-'What’s the worst thing to hear from a surgeon?','What’s the worst thing to hear on a first date?',
-'What would your autobiography be called?','What will be written on your gravestone?',
-'What do you need to feel at home?','What do you always forget when you travel?',
-'What would you bring to a picnic?','What would you use as a weapon in the kitchen?',
-'What makes a good friend?','What makes a good sandwich?',
-'What scares you more than it should?','What did you find in your last pair of old trousers?',
-'What’s the best present for somebody you hate?','What’s the best present for your mother?',
-'What would you shout from a mountain?','What do you say when you stub your toe?',
-'What’s the first thing you do in the morning?','What do you do when you should be working?',
-'What would aliens find strange about us?','What do you find strange about rich people?',
-'What animal would be rudest if it could talk?','What animal is most like your family?',
-'What’s a good name for a boat?','What’s a bad name for a baby?',
-'What would you do with a million euros first?','What would you do on your last day on earth?',
-'What’s your secret talent?','What’s your worst habit?',
-'What makes a party good?','What makes a funeral good?',
-'What do you hide when guests come?','What do you show guests first?',
-'What’s in every handbag?','What’s in every garage?',
-'What would you never buy second hand?','What would you steal from a hotel?',
-'What does love smell like?','What does a Monday smell like?',
-'What’s the best excuse for being late?','What’s the best excuse for leaving a party?',
-'What’s the sound of happiness?','What sound makes you leave the room?',
-'What would you be arrested for?','What would you win a medal for?',
-'What did you want to be when you were six?','What job would you be worst at?',
-'What’s overrated?','What’s always worth the money?',
-'What do dogs think about all day?','What do you think about in the shower?',
-'What’s missing in this group?','What’s missing in your kitchen?',
-'What would you put on a flag for us?','What would you put on your own coat of arms?',
-'What’s the worst superpower?','What’s your most useless skill?',
-'Draw your perfect holiday.','Draw your worst holiday.',
-'Draw your boss, or a teacher you had.','Draw a monster under the bed.',
-'Draw how you feel on Mondays.','Draw how you look when you’re hungry.',
-'Draw your dream house.','Draw a prison.',
-'Draw the last thing you ate.','Draw something you found on the beach.',
-'Draw love.','Draw a really bad cold.',
-'Draw a haircut you once had.','Draw a strange bird.',
-'Draw what’s in your pocket.','Draw a present nobody wants.',
-'Draw yourself in thirty years.','Draw your favourite vegetable as a person.',
-'Draw a party.','Draw a traffic jam.',
-'Draw your bed right now.','Draw a volcano.',
-'Draw a perfect breakfast.','Draw a planet nobody has found yet.',
-'Draw music.','Draw a headache.',
-'Draw your family as animals.','Draw your friends as food.',
-'Draw a hero.','Draw somebody who missed the bus.',
-'Draw the sea.','Draw a bad hair day.'];
+const FIREQ=['¿Quién sobreviviría a un ataque zombi?','¿Quién llora con los anuncios?',
+'¿A quién llamarías desde la cárcel?','¿A quién no le prestarías dinero nunca?',
+'¿Quién sería mejor en el puesto de jefe?','¿Con quién sería terrible compartir piso?',
+'¿Quién se libraría de una multa solo hablando?','¿Quién armaría un escándalo en una boda?',
+'¿Quién ganaría un concurso de cocina?','¿A quién se le quema hasta el agua?',
+'¿A quién le dejarías tu teléfono un día entero?','¿Quién lee los mensajes de otros en el autobús?',
+'¿Quién sería el mejor espía?','¿Quién no guarda un secreto ni cinco minutos?',
+'¿Quién tendrá fama algún día?','¿Quién seguirá pagando un gimnasio al que nunca va?',
+'¿Quién da los mejores consejos?','¿Quién da los peores consejos con toda seguridad?',
+'¿A quién querrías a tu lado en una isla desierta?','¿A quién echarías primero de la isla?',
+'¿Quién es un gato en secreto?','¿Quién tiene ochenta años en secreto?',
+'¿Quién olvidaría su propio cumpleaños?','¿Quién prepara su cumpleaños con meses de antelación?',
+'¿Quién adoptaría seis perros?','¿Quién habla con sus plantas?',
+'¿Quién le ganaría una discusión a una pared?','¿Quién les pide perdón a los muebles?',
+'¿Quién correría un maratón por una camiseta gratis?','¿Quién tomaría el ascensor para un solo piso?',
+'¿Quién llega siempre temprano?','¿Quién dice «llego en cinco minutos» desde la ducha?',
+'¿A quién dejarías elegir tu corte de pelo?','¿Quién no debería acercarse nunca a unas tijeras?',
+'¿Quién podría vivir sin internet?','¿Quién tiene ahora mismo demasiadas pestañas abiertas?',
+'¿Quién se haría millonario sin querer?','¿Quién perdería un billete de lotería premiado?',
+'¿Quién cuenta las mejores historias?','¿Quién cuenta siempre la misma historia?',
+'¿Quién sería el malo de la película?','¿Quién moriría primero en una película de terror?',
+'¿Quién cantaría delante de mil personas?','¿Quién canta la letra equivocada a todo volumen?',
+'¿A quién querrías para defenderte en un juicio?','¿Quién confesaría algo que no hizo?',
+'¿Quién se mudaría mañana a otro país?','¿Quién lleva tres maletas para un fin de semana?',
+'¿Quién compartiría contigo su última papa frita?','¿Quién dice «no tengo hambre» y luego come de tu plato?',
+'¿Quién reinaría bien?','¿Quién fundaría una secta sin querer?',
+'¿Quién cae bien a los padres de todos?','¿Quién coquetea sin darse cuenta?',
+'¿A quién llevarías a una cena elegante?','¿A quién echarían de un museo?',
+'¿Quién te arreglaría la computadora?','¿Quién cree que la nube está en el cielo?',
+'¿Quién ganaría al escondite?','¿Quién se ha dormido en el lugar más raro?',
+'¿Quién notaría primero tu nuevo corte de pelo?','¿Quién no notaría ni que tienes el pelo verde?',
+'¿Quién escalaría el Everest?','¿Quién se queda sin aire atándose los zapatos?',
+'¿A quién le confiarías tu paracaídas?','¿Quién aprieta botones solo para ver qué hacen?',
+'¿Quién daría clase con más mano dura?','¿A quién echaron más veces de clase?',
+'¿Quién tiene el mejor gusto musical?','¿La playlist de quién vaciaría una sala?',
+'¿Quién escribiría un libro sobre su vida?','¿Quién ya habla como un pódcast?',
+'¿Cuántas veces al día miras el teléfono?','¿Cuántas veces al día piensas en comer?',
+'¿Cuántas horas duermes en un domingo perfecto?','¿Cuántas horas aguantarías en un ascensor con un desconocido?',
+'¿Cuántas porciones de pizza puedes comer?','¿Cuántas tazas de café son demasiadas?',
+'¿A cuántos desconocidos de diez les ganarías un pulso?','¿Qué tal bailas, del cero al diez?',
+'¿Cuántos minutos tardas en la ducha?','¿Con cuántos minutos de retraso sueles llegar?',
+'¿Cuántas alarmas pones?','¿Cuántas veces pides perdón al día?',
+'¿Cuántos días podrías llevar los mismos calcetines?','¿Cuántos días podrías estar sin internet?',
+'¿Cuántos mensajes sin leer tienes ahora mismo?','¿Cuántos contactos de tu teléfono ya no sabes quiénes son?',
+'¿A qué edad se es adulto de verdad?','¿Cuántos años sientes que tienes un lunes por la mañana?',
+'¿Cuántas galletas son una porción?','¿Cuántas almohadas necesita una cama?',
+'¿Cuántos amigos te ayudarían a mover un sofá?','¿Cuántas personas saben tu historia más vergonzosa?',
+'¿Cuántos pasos diste en tu día más perezoso?','¿Cuántas fotos hiciste en tus últimas vacaciones?',
+'¿Por cuánto dinero te raparías la cabeza?','¿Cuánto dinero es demasiado por un par de zapatos?',
+'¿Cuántos países sabrías señalar en un mapa?','¿Cuántas canciones te sabes enteras?',
+'¿Cuántos minutos aguantarías sin hablar en una fiesta?','¿Cuántos minutos podrías hablar de queso?',
+'¿Cuántos perritos calientes comerías en una hora?','¿Cuántas veces has visto tu película favorita?',
+'¿Cuántas plantas se te han muerto?','¿Cuántos paraguas has perdido?',
+'¿Cuántos besos son normales al saludar?','¿Cuántas veces aprietas el botón del ascensor?',
+'¿Cuántas horas de tele puedes ver seguidas?','¿Cuántas horas de trabajo al día son suficientes?',
+'¿Cuánta valentía tienes, del cero al diez?','¿Cuánto orden hay ahora en tu cuarto, del cero al diez?',
+'¿Cuántos hijos son demasiados?','¿Cuántos gatos son demasiados?',
+'¿Cuántas semanas podrías volver a vivir con tus padres?','¿Cuántas semanas te dura la pantalla de un teléfono?',
+'¿Cuántos segundos esperas antes de comer algo caliente?','¿Cuántos segundos sigue siendo buena la comida del suelo?',
+'¿Cuántas sillas tienes?','¿Cuántos pares de zapatos usas de verdad?',
+'¿Qué salvarías de una casa en llamas?','¿Qué te daría vergüenza enseñarle a tu abuela?',
+'¿Qué huele mejor de lo que sabe?','¿Qué comes cuando nadie te ve?',
+'¿Qué no debería llevar nunca una pizza?','¿Qué hay siempre al fondo de tu refrigerador?',
+'¿Qué prohibirías si gobernaras el país?','¿De qué te quejas más?',
+'¿Qué es lo peor que puede decirte un cirujano?','¿Qué es lo peor que puedes oír en una primera cita?',
+'¿Cómo se titularía tu autobiografía?','¿Qué pondrá en tu lápida?',
+'¿Qué necesitas para sentirte en casa?','¿Qué olvidas siempre cuando viajas?',
+'¿Qué llevarías a un pícnic?','¿Qué usarías como arma en la cocina?',
+'¿Qué hace buena a una amistad?','¿Qué hace bueno a un sándwich?',
+'¿Qué te da más miedo del que debería?','¿Qué encontraste en un pantalón viejo?',
+'¿Cuál es el mejor regalo para alguien que odias?','¿Cuál es el mejor regalo para tu madre?',
+'¿Qué gritarías desde una montaña?','¿Qué dices cuando te golpeas el dedo del pie?',
+'¿Qué es lo primero que haces por la mañana?','¿Qué haces cuando deberías estar trabajando?',
+'¿Qué les parecería raro de nosotros a los extraterrestres?','¿Qué te parece raro de la gente rica?',
+'¿Qué animal sería el más grosero si hablara?','¿Qué animal se parece más a tu familia?',
+'¿Cuál es un buen nombre para un barco?','¿Cuál es un mal nombre para un bebé?',
+'¿Qué harías primero con un millón?','¿Qué harías en tu último día en la Tierra?',
+'¿Cuál es tu talento secreto?','¿Cuál es tu peor costumbre?',
+'¿Qué hace buena a una fiesta?','¿Qué hace bueno a un funeral?',
+'¿Qué escondes cuando vienen visitas?','¿Qué les enseñas primero a las visitas?',
+'¿Qué hay en todos los bolsos?','¿Qué hay en todos los garajes?',
+'¿Qué no comprarías nunca de segunda mano?','¿Qué te llevarías a escondidas de un hotel?',
+'¿A qué huele el amor?','¿A qué huele un lunes?',
+'¿Cuál es la mejor excusa para llegar tarde?','¿Cuál es la mejor excusa para irse de una fiesta?',
+'¿Cómo suena la felicidad?','¿Qué sonido te hace salir de la habitación?',
+'¿Por qué te detendrían?','¿Por qué te darían una medalla?',
+'¿Qué querías ser a los seis años?','¿En qué trabajo serías un desastre?',
+'¿Qué está sobrevalorado?','¿Qué vale siempre lo que cuesta?',
+'¿En qué piensan los perros todo el día?','¿En qué piensas en la ducha?',
+'¿Qué falta en este grupo?','¿Qué falta en tu cocina?',
+'¿Qué pondrías en una bandera nuestra?','¿Qué pondrías en tu propio escudo?',
+'¿Cuál es el peor superpoder?','¿Cuál es tu habilidad más inútil?',
+'Dibuja tus vacaciones perfectas.','Dibuja tus peores vacaciones.',
+'Dibuja a tu jefe, o a alguien que te dio clase.','Dibuja un monstruo debajo de la cama.',
+'Dibuja cómo te sientes los lunes.','Dibuja la cara que pones cuando tienes hambre.',
+'Dibuja la casa de tus sueños.','Dibuja una cárcel.',
+'Dibuja lo último que comiste.','Dibuja algo que encontraste en la playa.',
+'Dibuja el amor.','Dibuja un resfriado horrible.',
+'Dibuja un peinado que llevaste.','Dibuja un pájaro raro.',
+'Dibuja lo que llevas en el bolsillo.','Dibuja un regalo que nadie quiere.',
+'Dibuja cómo serás dentro de treinta años.','Dibuja tu verdura favorita como persona.',
+'Dibuja una fiesta.','Dibuja un embotellamiento.',
+'Dibuja cómo está tu cama ahora mismo.','Dibuja un volcán.',
+'Dibuja un desayuno perfecto.','Dibuja un planeta que nadie ha descubierto.',
+'Dibuja la música.','Dibuja un dolor de cabeza.',
+'Dibuja a tu familia como animales.','Dibuja a tus amigos como comida.',
+'Dibuja a un héroe.','Dibuja a alguien que perdió el autobús.',
+'Dibuja el mar.','Dibuja un mal día para tu pelo.'];
 const fireQ=(nr,t)=>{const m=/^(\d+)([ab])$/.exec(nr||'');return m&&FIREQ[m[1]*2-(m[2]==='a'?2:1)]||t};
 cabGames.fire=r=>{
 const Q_=fireQ;
-const{K,H,D,pg,area,later,btn,say,tap,choose,LK,W,c,R,get,cl,ms=t=>t?Date.parse(t)||0:0}=r,FN=()=>r.FN();
-const me=g=>R().me(g),nm=(g,i)=>i===me(g)?YOU:i==null?'Nobody':(s=>s?r.name(s):SOMEONE)(g.seats.find(s=>s.s===i)),all=(g,L)=>{const m=me(g),O=L.filter(i=>i!==m).map(i=>nm(g,i));return L.includes(m)?O.length?names([...O,'you']):YOU:names(O)},alive=g=>g.seats.filter(s=>!s.gone&&(s.id||s.name||s.me)),last=g=>g.rounds.find(x=>x.ph==='done'),lines=x=>x.lines||[];
-/* English for now (27 Dec 2026): the texts of this game are English on every page, so the clock is too. Written in two pieces, because the build turns the whole word into the language of the page. When the translations are there: const GB='en-'+'GB' becomes the whole word */
-const GB='en-'+'GB';
-/* Words that must stay as they are on every page. The builder of the languages leaves the names of properties alone. laugh = what the server calls that move, it stays like this for good. The others stand inside texts that are English for now: with the translations they become ordinary texts again, and names() comes from the kit */
-const[LAUGH,YOU,SOMEONE,ME_,AND]=Object.keys({laugh:1,You:1,Someone:1,Me:1,and:1}),names=L=>L.length<2?L.join(''):`${L.slice(0,-1).join(', ')} ${AND} ${L[L.length-1]}`;
+const{K,H,D,pg,area,later,btn,say,names,tap,choose,LK,W,c,R,get,cl,ms=t=>t?Date.parse(t)||0:0}=r,FN=()=>r.FN();
+const me=g=>R().me(g),nm=(g,i)=>i===me(g)?'Tú':i==null?'Nadie':(s=>s?r.name(s):'Alguien')(g.seats.find(s=>s.s===i)),all=(g,L)=>{const m=me(g),O=L.filter(i=>i!==m).map(i=>nm(g,i));return L.includes(m)?O.length?names([...O,'you']):'Tú':names(O)},alive=g=>g.seats.filter(s=>!s.gone&&(s.id||s.name||s.me)),last=g=>g.rounds.find(x=>x.ph==='done'),lines=x=>x.lines||[];
+/* the word the server calls that move, never translated: the builder of the languages leaves the names of properties alone */
+const[LAUGH]=Object.keys({laugh:1});
 /* when? In your own clock: "today at 19:00", "tomorrow at 19:00", "Tuesday at 19:00" */
-const at=t=>{const d=new Date(ms(t)),n=Math.round((new Date(d).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5),h=d.toLocaleTimeString(document.documentElement.lang==='en'?navigator.language||'en':GB,{hour:'numeric',minute:'2-digit'}).replace(':00 ',' ');return n<=0?`today at ${h}`:n===1?`tomorrow at ${h}`:`${d.toLocaleDateString(GB,{weekday:'long'})} at ${h}`};
+const at=t=>{const d=new Date(ms(t)),n=Math.round((new Date(d).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5),h=d.toLocaleTimeString(document.documentElement.lang==='en'?navigator.language||'en':'es-AR',{hour:'numeric',minute:'2-digit'}).replace(':00 ',' ');return n<=0?`hoy a las ${h}`:n===1?`mañana a las ${h}`:`${d.toLocaleDateString('es-AR',{weekday:'long'})} a las ${h}`};
 const PIC={},pic=n=>PIC[n]||(PIC[n]=new Promise(ok=>{const i=new Image();i.onload=()=>{PIC[n].i=i;ok(i)};i.onerror=()=>{delete PIC[n];ok(null)};i.src='img/'+n+'.webp'})),ring=(n,lit)=>`fire/r${n>4?8:4}${lit?1:0}`;
 
 /* ---------- a page: one column that may be longer than the screen, in the light of the fire ---------- */
@@ -3487,18 +3485,18 @@ const el=(p,k,t,s='div')=>{const e=D(s,k,p);if(t!=null)e.textContent=t;if(s==='b
 /* a question on its paper. l = the small words above it */
 const ask_=(p,t,l,k='')=>{const e=el(p,'fi-q '+k);if(l)el(e,'',l,'small');el(e,'',t,'p').dir='auto';return e};
 /* an answer: a name, a number, a word or a drawing */
-function ans(p,g,x,v){if(x.k==='ink'){const e=el(p,'fi-ink',null,'canvas'),z=300;e.width=e.height=z;const q=e.getContext('2d');W.paper(q,0,0,z,z);W.all(q,W.dec(v.ink||[]),z/100);e.setAttribute('role','img');e.setAttribute('aria-label','A drawing');return e}
+function ans(p,g,x,v){if(x.k==='ink'){const e=el(p,'fi-ink',null,'canvas'),z=300;e.width=e.height=z;const q=e.getContext('2d');W.paper(q,0,0,z,z);W.all(q,W.dec(v.ink||[]),z/100);e.setAttribute('role','img');e.setAttribute('aria-label','Un dibujo');return e}
  const e=el(p,'fi-a',x.k==='who'?nm(g,v.s):x.k==='num'?Number(v.v).toLocaleString('es-AR'):v.t,'b');e.dir='auto';return e}
 const fire=(p,g,lit=1)=>{const e=el(p,'fi-ring',null,'img');e.alt='';e.src=`img/${ring(alive(g).length+(g.free||0),lit)}.webp`;return e};
-const more=id=>c.more(b=>c_over(b,()=>[['How it goes',()=>how(()=>open(id,'keep')),'main'],!get(id).done?['Write a question',()=>mine(id),'h3']:null,last(get(id))?['Older evenings',()=>eves(id),'h1']:null,...r.rows(id)]));
+const more=id=>c.more(b=>c_over(b,()=>[['Cómo se juega',()=>how(()=>open(id,'keep')),'main'],!get(id).done?['Escribir una pregunta',()=>mine(id),'h3']:null,last(get(id))?['Noches pasadas',()=>eves(id),'h1']:null,...r.rows(id)]));
 const c_over=(b,rows)=>r.over('mo',b,B=>{const L=D('div','tw-as',B);rows().filter(Boolean).forEach(([t,f,h],n)=>{const e=el(L,'',t,'button');e.dataset.t=h||'h'+n%5;e.onclick=()=>{tap();r.shut();f()}});return r.dress(L,{col:1,min:230})});
 
 /* ---------- how it goes: four lines, once ---------- */
-function how(go,up){sheet('how',up||go,S=>{const i=el(S,'fi-ring',null,'img');i.alt='';i.src='img/fire/r41.webp';const L=el(S,'fi-how',null,'ol');for(const t of['Everyone answers a question. One of you gets a different one. Some evenings, nobody does.','The next evening you see all the answers. Point at the one that doesn\u2019t fit.','Was it yours? Talk your way out of it.','Point right, get away or make them laugh, and you earn a spark.'])el(L,'',t,'li')});K.btns([btn('Sentarse',()=>{tap();go()},'main')]);say('One of us is the imposter, and doesn\u2019t know it.')}
+function how(go,up){sheet('how',up||go,S=>{const i=el(S,'fi-ring',null,'img');i.alt='';i.src='img/fire/r41.webp';const L=el(S,'fi-how',null,'ol');for(const t of['Todos responden una pregunta. A una persona le toca otra. Algunas noches, a nadie.','A la noche siguiente ves todas las respuestas. Señala la que no encaja.','¿Era la tuya? Sal del apuro hablando.','Acierta, líbrate o hazlos reír, y ganas una chispa.'])el(L,'',t,'li')});K.btns([btn('Sentarse',()=>{tap();go()},'main')]);say('Entre nosotros hay un impostor, y no lo sabe.')}
 
 /* ---------- a new fire ---------- */
 function begin(up,ids){const s={kind:'fire',ids:(ids||[]).filter(i=>i[0]!=='~'),news:(ids||[]).filter(i=>i[0]==='~').map(i=>({n:i.slice(1),h:'h0',wt:1}))},go=grp=>r.start({kind:'fire',s,grp,again:()=>pick(),go:id=>ask(id)}),
- pick=()=>c.who(s,{up:up||null,q:'Who comes to the fire?',go:'Light the fire',min:3,max:5,hint:'Choose three to five friends.',line:n=>n<3?n===2?'One more, then the fire can burn.':'Two more, then the fire can burn.':'Everyone answers one question. One of you gets a different one.',next:()=>go(false),more:['Un enlace para un grupo',()=>{if(!window.happyTwo.on()){c.sign(pick,'fire');return}s.ids=[];s.news=[];go(true)}]});
+ pick=()=>c.who(s,{up:up||null,q:'¿Quién viene a la fogata?',go:'Encender',min:3,max:5,hint:'Elige de tres a cinco amistades.',line:n=>n<3?n===2?'Uno más, y se puede encender.':'Dos más, y se puede encender.':'Todos responden una pregunta. A una persona le toca otra.',next:()=>go(false),more:['Un enlace para un grupo',()=>{if(!window.happyTwo.on()){c.sign(pick,'fire');return}s.ids=[];s.news=[];go(true)}]});
  /* the first time: what kind of game is this, before you choose friends */R().tip('fire')?how(pick,up||r.home):pick()}
 
 /* ---------- the question ---------- */
@@ -3506,19 +3504,19 @@ const DR=(id,x,v)=>R().loc(id,'a'+x.n,v);
 function ask(id){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();r.at(id);if(x.ph!=='ask'){open(id,'keep');return}R().seen(id);let v=x.mine||DR(id,x)||null,busy=0;const ok=()=>{const b=K.bt.lastChild;if(b)b.disabled=!v},set=n=>{v=n;DR(id,x,n);ok()},was=!!x.mine;
  const send=()=>{if(!v||busy)return;const t=v.t;if(t&&window.happyWords&&happyWords.low(t)&&!send.q){send.q=1;r.talk(K.pg.querySelector('.fi-so'));K.btns([btn('Dejarlo aquí',send,'main')]);return}busy=1;tap();K.SND.lay();H().face('joy',2);R().turn(id,x.n,'answer',v);DR(id,x,null);if(!was&&r.owed(get(id)))r.links(id);else wait(id,1)};
  sheet('ask',was?()=>wait(id):r.back0(id),(S,P)=>{ask_(S,Q_(x.myn,x.my));const B=el(S,'fi-in '+x.k);
-  if(x.k==='who'){const L=[...alive(g)].sort((a,b)=>!!a.me-!!b.me);for(const s of L){const b=el(B,'fi-n',s.me?ME_:r.name(s),'button');b.dir='auto';const on=()=>[...B.children].forEach((e,i)=>e.setAttribute('aria-pressed',!!v&&L[i].s===v.s));b.onclick=()=>{K.SND.lay();set({s:s.s});on()};if(s===L[L.length-1])on()}}
-  else if(x.k==='num'){const f=el(B,'tw-pa fi-f'),i=el(f,'',null,'input');i.type='text';i.inputMode='numeric';i.maxLength=11;i.placeholder='A number';i.autocomplete='off';i.enterKeyHint='done';i.setAttribute('aria-label','Your number');i.value=v?Number(v.v).toLocaleString('es-AR'):'';i.oninput=()=>{const d=i.value.replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]/g,c=>(n=>n>=0x966?n-0x966:n&15)(c.charCodeAt(0))).replace(/\D/g,'').slice(0,9);i.value=d?Number(d).toLocaleString('es-AR'):'';set(d?{v:+d}:null)};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();send()}};soon(i)}
-  else if(x.k==='word'){const f=el(B,'tw-pa fi-f'),t=r.field(f,{eg:'Your answer'},()=>set((s=>s?{t:s}:null)(t.value.replace(/\s+/g,' ').trim())),send);t.maxLength=40;t.setAttribute('aria-label','Your answer');if(v){t.value=v.t}soon(t)}
+  if(x.k==='who'){const L=[...alive(g)].sort((a,b)=>!!a.me-!!b.me);for(const s of L){const b=el(B,'fi-n',s.me?'¡Yo!':r.name(s),'button');b.dir='auto';const on=()=>[...B.children].forEach((e,i)=>e.setAttribute('aria-pressed',!!v&&L[i].s===v.s));b.onclick=()=>{K.SND.lay();set({s:s.s});on()};if(s===L[L.length-1])on()}}
+  else if(x.k==='num'){const f=el(B,'tw-pa fi-f'),i=el(f,'',null,'input');i.type='text';i.inputMode='numeric';i.maxLength=11;i.placeholder='Un número';i.autocomplete='off';i.enterKeyHint='done';i.setAttribute('aria-label','Tu número');i.value=v?Number(v.v).toLocaleString('es-AR'):'';i.oninput=()=>{const d=i.value.replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]/g,c=>(n=>n>=0x966?n-0x966:n&15)(c.charCodeAt(0))).replace(/\D/g,'').slice(0,9);i.value=d?Number(d).toLocaleString('es-AR'):'';set(d?{v:+d}:null)};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();send()}};soon(i)}
+  else if(x.k==='word'){const f=el(B,'tw-pa fi-f'),t=r.field(f,{eg:'Tu respuesta'},()=>set((s=>s?{t:s}:null)(t.value.replace(/\s+/g,' ').trim())),send);t.maxLength=40;t.setAttribute('aria-label','Tu respuesta');if(v){t.value=v.t}soon(t)}
   else pad(B,v,set);
-  el(S,'fi-so');el(S,'fi-cap',x.n===1&&!was?'Say what you really think. The others see it when the answers open.':'Nobody sees it before the answers open.','p')});
- K.pg.sig='ask';K.btns([btn(was?'Cambiarla':'That is my answer',send,'main')]);ok();more(id);say(was?'Another answer?':x.n===1?'Your first question.':'A new question.')}
+  el(S,'fi-so');el(S,'fi-cap',x.n===1&&!was?'Di lo que piensas de verdad. Los demás lo ven cuando se abran las respuestas.':'Nadie lo ve antes de que se abran las respuestas.','p')});
+ K.pg.sig='ask';K.btns([btn(was?'Cambiarla':'Esa es mi respuesta',send,'main')]);ok();more(id);say(was?'¿Otra respuesta?':x.n===1?'Tu primera pregunta.':'Una pregunta nueva.')}
 /* with a keyboard you just begin to write */
 const fine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches,soon=i=>{if(!fine())return;setTimeout(()=>i.isConnected&&i.focus({preventScroll:true}),300);const kd=e=>{if(!i.isConnected){removeEventListener('keydown',kd,true);return}const a=document.activeElement;if(c.ov()||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1||e.key===' '||a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return;i.focus({preventScroll:true})};addEventListener('keydown',kd,true)};
 /* a small square paper and four crayons */
 function pad(B,v,set){const a=el(B,'fi-pad',null,'canvas'),T=el(B,'fi-tl'),z=600;a.width=a.height=z;a.setAttribute('role','img');a.setAttribute('aria-label','Tu hoja');let L=v?W.dec(v.ink):[],col=5,cu=null,ptr=null;const q=a.getContext('2d'),s=z/100,all=()=>{q.setTransform(1,0,0,1,0,0);W.paper(q,0,0,z,z);W.all(q,L,s);if(cu)W.line(q,W.mea(cu),s)},out=()=>{const e=W.enc(L);set(L.length?{ink:e}:null);un.disabled=!L.length;return JSON.stringify(e).length};
  const C=[5,1,3,4,0].map(i=>{const b=el(T,'fi-c',null,'button');b.style.setProperty('--c',W.COL[i]);b.setAttribute('aria-label',{5:'Azul',1:'Rojo',3:'Amarillo',4:'Verde',0:'Marrón'}[i]);b.onclick=()=>{col=i;K.SND.press();sel()};return[i,b]}),sel=()=>C.forEach(([i,b])=>b.setAttribute('aria-pressed',i===col)),un=el(T,'dw-ic',null,'button');un.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4.500 12H14a6 6 0 0 1 6 6v1"/></svg>';un.setAttribute('aria-label','Quitar el último trazo');un.onclick=()=>{L.pop();K.SND.pull();all();out()};
  const p=e=>{const b=a.getBoundingClientRect();return[cl((e.clientX-b.left)/b.width*100,0,100),cl((e.clientY-b.top)/b.height*100,0,100)]};
- a.onpointerdown=e=>{if(ptr!=null||e.button>0)return;e.preventDefault();e.stopPropagation();if(out()>17e3){K.SND.no();say('This paper is full.',3e3);return}ptr=e.pointerId;try{a.setPointerCapture(ptr)}catch(_){}cu={c:col,w:1,p:p(e)};all()};
+ a.onpointerdown=e=>{if(ptr!=null||e.button>0)return;e.preventDefault();e.stopPropagation();if(out()>17e3){K.SND.no();say('Esta hoja está llena.',3e3);return}ptr=e.pointerId;try{a.setPointerCapture(ptr)}catch(_){}cu={c:col,w:1,p:p(e)};all()};
  a.onpointermove=e=>{if(e.pointerId!==ptr||!cu)return;e.preventDefault();const[x,y]=p(e),n=cu.p.length;if(Math.hypot(x-cu.p[n-2],y-cu.p[n-1])<.6||n>1600)return;cu.p.push(x,y);if(!a.rq)a.rq=requestAnimationFrame(()=>{a.rq=0;all()})};
  const up=e=>{if(e.pointerId!==ptr)return;ptr=null;if(!cu)return;const l=W.dec(W.enc([{c:cu.c,w:cu.w,p:W.thin(cu.p)}]))[0];cu=null;if(l)L.push(l);all();out()};a.onpointerup=up;a.onpointercancel=up;a.oncontextmenu=e=>e.preventDefault();sel();all();un.disabled=!L.length}
 
@@ -3527,95 +3525,95 @@ function pad(B,v,set){const a=el(B,'fi-pad',null,'canvas'),T=el(B,'fi-tl'),z=600
 const thing=(g,x,s,i)=>{if(i>=0)return lines(x).find(l=>l.s===s&&l.i===i);const a=(x.answers||[]).find(a=>a.s===s);return a?{s,i,t:x.k==='ink'?'':x.k==='who'?nm(g,a.v.s):x.k==='num'?Number(a.v.v).toLocaleString('es-AR'):a.v.t,v:x.k==='ink'?a.v:null}:null};
 const quo=(p,g,x,f,k='p')=>{if(f.v)ans(p,g,x,f.v);else el(p,'','\u201C'+f.t+'\u201D',k).dir='auto'};
 const fun=(g,x)=>{/* the line with the most laughs, when all have chosen */if(!x||!x.all||!(x.laughs||[]).length)return null;const N={};x.laughs.forEach(l=>{const k=l.s+'.'+l.i;N[k]=(N[k]||0)+1});const[k,n]=Object.entries(N).sort((a,b)=>b[1]-a[1])[0],[s,i]=k.split('.').map(Number),l=thing(g,x,s,i);return l?{...l,n}:null};
-const word=(g,x)=>x.imp==null?'Nobody was the imposter':x.imp===me(g)?x.how==='caught'?'You were caught':'You got away':x.how==='caught'?`${nm(g,x.imp)} was caught`:`${nm(g,x.imp)} got away`;
+const word=(g,x)=>x.imp==null?'No había impostor':x.imp===me(g)?x.how==='caught'?'Te descubrieron':'Te libraste':x.how==='caught'?`Descubrieron a ${nm(g,x.imp)}`:`${nm(g,x.imp)} se libró`;
 const sig=g=>JSON.stringify([g.done,g.seats.map(s=>[s.name,s.gone,s.code]),g.rounds.slice(0,2).map(x=>[x.n,x.ph,x.due,x.low,x.wait,!!x.mine,lines(x).length,x.point,(x.laughs||[]).length,x.all,(x.answers||[]).length])]);
-function wait(id,fresh){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();if(x.ph!=='ask'){open(id,'keep');return}r.at(id);R().seen(id);const D0=last(g),P=sheet('wait',r.back0(id),S=>{fire(S,g,!x.low);el(S,'fi-when',x.low?'The fire is low':`The answers open ${at(x.due)}`,'h2');el(S,'fi-cap',x.low?'Not enough of you have answered. It burns again when somebody does.':x.wait?'Not enough of you had answered, so it waits one more evening.':r.owed(g)?g.code?'Your group still needs the link.':`The link is still missing for ${names(g.seats.filter(s=>s.code&&!s.gone).map(r.name))}.`:(o=>o?`With ${o}. You are done until then.`:'You are done until then.')(names(R().others(g).map(r.name))),'p');
-  const m=el(S,'fi-my',null,'button');el(m,'','Your answer','small');el(m,'',Q_(x.myn,x.my),'p').dir='auto';ans(m,g,x,x.mine);m.setAttribute('aria-label','Change your answer');m.onclick=()=>{tap();ask(id)};
-  if(D0){const f=fun(g,D0),b=el(S,'fi-last',null,'button');el(b,'',`Last time: ${word(g,D0)}`,'b');if(f){quo(b,g,D0,f);el(b,'',f.s===me(g)?'The funniest one, from you':`The funniest one, from ${nm(g,f.s)}`,'small')}b.onclick=()=>{tap();who(id,D0,1)}}});
- P.sig=sig(g);const ow=r.owed(g);K.btns([ow?btn(g.seats.filter(s=>s.code).length>1&&!g.code?'Enviar los enlaces':'Enviar el enlace',()=>{tap();r.links(id)},'main'):D0?btn('Write a question for later',()=>{tap();mine(id)},'quiet'):null].filter(Boolean));more(id);H().face('joy',fresh?3:0);say(R().owe(id)?'No connection now. I send your answer later.':fresh?'Your answer lies by the fire.':'We wait for the evening.')}
+function wait(id,fresh){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();if(x.ph!=='ask'){open(id,'keep');return}r.at(id);R().seen(id);const D0=last(g),P=sheet('wait',r.back0(id),S=>{fire(S,g,!x.low);el(S,'fi-when',x.low?'La fogata está baja':`Las respuestas se abren ${at(x.due)}`,'h2');el(S,'fi-cap',x.low?'Faltan respuestas. Vuelve a arder cuando alguien responda.':x.wait?'Faltaban respuestas, así que espera una noche más.':r.owed(g)?g.code?'Falta enviar el enlace a tu grupo.':`Falta enviar el enlace a ${names(g.seats.filter(s=>s.code&&!s.gone).map(r.name))}.`:(o=>o?`Con ${o}. Hasta entonces, ya está todo.`:'Hasta entonces, ya está todo.')(names(R().others(g).map(r.name))),'p');
+  const m=el(S,'fi-my',null,'button');el(m,'','Tu respuesta','small');el(m,'',Q_(x.myn,x.my),'p').dir='auto';ans(m,g,x,x.mine);m.setAttribute('aria-label','Cambiar tu respuesta');m.onclick=()=>{tap();ask(id)};
+  if(D0){const f=fun(g,D0),b=el(S,'fi-last',null,'button');el(b,'',`La última vez: ${word(g,D0)}`,'b');if(f){quo(b,g,D0,f);el(b,'',f.s===me(g)?'Lo más gracioso, y es tuyo':`Lo más gracioso, de ${nm(g,f.s)}`,'small')}b.onclick=()=>{tap();who(id,D0,1)}}});
+ P.sig=sig(g);const ow=r.owed(g);K.btns([ow?btn(g.seats.filter(s=>s.code).length>1&&!g.code?'Enviar los enlaces':'Enviar el enlace',()=>{tap();r.links(id)},'main'):D0?btn('Escribir una pregunta',()=>{tap();mine(id)},'quiet'):null].filter(Boolean));more(id);H().face('joy',fresh?3:0);say(R().owe(id)?'No hay conexión ahora. Envío tu respuesta después.':fresh?'Tu respuesta está junto al fuego.':'Esperamos la noche.')}
 
 /* ---------- the answers lie there ---------- */
 const HAND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 10.500h11.200M14 8.300h5.200a1.900 1.900 0 0 1 0 3.900H12"/><path d="M12.500 12.200h2.300a1.700 1.700 0 0 1 0 3.400h-2.300M12.600 15.600h1.100a1.600 1.600 0 0 1 0 3.200H9.500c-3.600 0-6-1.900-6-4.600v-3.700"/></svg>';
 /* what somebody said. f = it can be tapped */
 const said=(p,g,l,f)=>{const m=l.me||l.s===me(g),e=el(p,'fi-l'+(m?' me':''),null,f?'button':'div');el(e,'',nm(g,m?me(g):l.s),'small');el(e,'',l.t,'p').dir='auto';if(f)e.onclick=()=>f(l,e);return e};
 function argue(id,o={}){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();if(x.ph!=='argue'){open(id,'keep');return}r.at(id);const old=o.keep&&K.pg&&K.pg.querySelector('.fi'),y=old?old.scrollTop:0,sn=g.seen;R().seen(id);const M=me(g),own=x.own,my=lines(x).filter(l=>l.me||l.s===M);
- const pt=s=>{if(own){K.SND.no();say('You wrote this question, so you can\u2019t point. You can stir!',5e3);return}const n=x.point&&x.point.s===s?null:{s};K.SND.lay();H().thump(.06,0,220);R().turn(id,x.n,'point',n);x.point=n;show();if(n&&s!=null)say(`You point at ${nm(g,s)}. Say why!`,6e3);else if(n)say('You think nobody got another question tonight.',6e3)};let Z=[],nb=null;const show=()=>{Z.forEach(([s,e])=>{const on=!!x.point&&x.point.s===s;e.setAttribute('aria-pressed',on);e.lastChild.hidden=!on});{const o=!!x.point&&x.point.s==null;nb.setAttribute('aria-pressed',o);nb.lastChild.hidden=!o}};
- const P=sheet('argue',r.back0(id),S=>{ask_(S,Q_(x.qn,x.q),'The question most of you got');
-  /* the same for everybody: the question I got. It shows only while I hold it */const h=el(S,'fi-hold','Hold to see the question you got','button'),t0=h.textContent,on=e=>{if(e.cancelable)e.preventDefault();h.textContent=Q_(x.myn,x.my);h.classList.add('on')},of=()=>{if(h.classList.contains('on')&&Date.now()-h.t<450)say('Keep your finger on it. So nobody beside you reads it.',5e3);h.textContent=t0;h.classList.remove('on')};h.onpointerdown=e=>{h.t=Date.now();on(e)};for(const n of['pointerup','pointercancel','pointerleave','blur'])h.addEventListener(n,of);h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){if(!e.repeat)h.t=Date.now();on(e)}};h.onkeyup=of;h.oncontextmenu=e=>e.preventDefault();
-  el(S,'fi-cap',own?'This question is yours, so you only watch and talk.':'Tap the answer that doesn\u2019t fit.','p');const G=el(S,'fi-g');Z=(x.answers||[]).map(a=>{const m=a.s===M,e=el(G,'fi-p'+(m?' me':''),null,m?'div':'button');el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);const i=D('i','',e,HAND);i.hidden=true;if(m)e.onclick=()=>say('That is your answer. Point at somebody else.',4e3);else{e.setAttribute('aria-label',`Point at ${nm(g,a.s)}`);e.onclick=()=>pt(a.s)}return[a.s,e]}).filter(([,e])=>e.matches('button'));
-  nb=el(G,'fi-p no',null,'button');el(nb,'','Or did you all get the same one?','small');el(nb,'fi-a','Nobody','b');{const i=D('i','',nb,HAND);i.hidden=true}nb.setAttribute('aria-label','Nobody got a different question');nb.onclick=()=>pt(null);
-  /* who is not in the row? Otherwise you look for them */const no_=alive(g).filter(s=>s.s!==M&&!(x.answers||[]).some(a=>a.s===s.s)).map(s=>r.name(s));if(no_.length)el(S,'fi-cap',`${names(no_)} didn\u2019t answer this time.`,'p');
-  const C=el(S,'fi-chat');if(!lines(x).length)el(C,'fi-cap','Nobody has said anything yet. Who starts?','p');lines(x).forEach(l=>{const e=said(C,g,l);if(!(l.me||l.s===M)&&ms(l.at)>ms(sn)&&sn)e.classList.add('nw')});const T=el(S,'fi-tbs');if(!own){const b=el(T,'fi-tb',x.point?'Point at somebody else':'Point at somebody','button');b.onclick=()=>{tap();G.previousElementSibling.scrollIntoView({behavior:H().rm?'auto':'smooth',block:'start'});say('Tap the answer that doesn\u2019t fit.')}}if(my.length){const b=el(T,'fi-tb','Take my last line back','button');b.onclick=()=>{K.SND.pull();R().turn(id,x.n,'line',null);argue(id,{keep:1});say('It is gone.')}}
-  el(S,'fi-cap',`We see who it was ${at(x.due)}. Until then you can change your mind.`,'p')});
- show();P.sig=sig(g);P.querySelector('.fi').scrollTop=y;const L=my.length;K.btns(L<3?[btn(L?'Say one more thing':'Say something',()=>{tap();line(id)},'main')]:[]);more(id);
- if(!o.keep||o.said)say(o.said?(L<3?'It lies by the fire. You can say more.':'It lies by the fire. Those were your three lines.'):own?'Your own question! Watch them argue.':!x.mine?'You were not here for this one. You can still point.':x.point?`We see who it was ${at(x.due)}.`:'One of you got a different question. Who?')}
+ const pt=s=>{if(own){K.SND.no();say('Tú escribiste esta pregunta, así que no puedes señalar. ¡Pero sí avivar el fuego!',5e3);return}const n=x.point&&x.point.s===s?null:{s};K.SND.lay();H().thump(.06,0,220);R().turn(id,x.n,'point',n);x.point=n;show();if(n&&s!=null)say(`Señalas a ${nm(g,s)}. ¡Di por qué!`,6e3);else if(n)say('Crees que esta noche a nadie le tocó otra pregunta.',6e3)};let Z=[],nb=null;const show=()=>{Z.forEach(([s,e])=>{const on=!!x.point&&x.point.s===s;e.setAttribute('aria-pressed',on);e.lastChild.hidden=!on});{const o=!!x.point&&x.point.s==null;nb.setAttribute('aria-pressed',o);nb.lastChild.hidden=!o}};
+ const P=sheet('argue',r.back0(id),S=>{ask_(S,Q_(x.qn,x.q),'La pregunta de la mayoría');
+  /* the same for everybody: the question I got. It shows only while I hold it */const h=el(S,'fi-hold','Mantén pulsado: tu pregunta','button'),t0=h.textContent,on=e=>{if(e.cancelable)e.preventDefault();h.textContent=Q_(x.myn,x.my);h.classList.add('on')},of=()=>{if(h.classList.contains('on')&&Date.now()-h.t<450)say('Deja el dedo encima, así nadie a tu lado la lee.',5e3);h.textContent=t0;h.classList.remove('on')};h.onpointerdown=e=>{h.t=Date.now();on(e)};for(const n of['pointerup','pointercancel','pointerleave','blur'])h.addEventListener(n,of);h.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){if(!e.repeat)h.t=Date.now();on(e)}};h.onkeyup=of;h.oncontextmenu=e=>e.preventDefault();
+  el(S,'fi-cap',own?'Esta pregunta es tuya, así que solo miras y hablas.':'Toca la respuesta que no encaja.','p');const G=el(S,'fi-g');Z=(x.answers||[]).map(a=>{const m=a.s===M,e=el(G,'fi-p'+(m?' me':''),null,m?'div':'button');el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);const i=D('i','',e,HAND);i.hidden=true;if(m)e.onclick=()=>say('Esa es tu respuesta. Señala otra.',4e3);else{e.setAttribute('aria-label',`Señalar a ${nm(g,a.s)}`);e.onclick=()=>pt(a.s)}return[a.s,e]}).filter(([,e])=>e.matches('button'));
+  nb=el(G,'fi-p no',null,'button');el(nb,'','¿O les tocó a todos la misma?','small');el(nb,'fi-a','Nadie','b');{const i=D('i','',nb,HAND);i.hidden=true}nb.setAttribute('aria-label','A nadie le tocó otra pregunta');nb.onclick=()=>pt(null);
+  /* who is not in the row? Otherwise you look for them */const no_=alive(g).filter(s=>s.s!==M&&!(x.answers||[]).some(a=>a.s===s.s)).map(s=>r.name(s));if(no_.length)el(S,'fi-cap',`Esta vez falta la respuesta de ${names(no_)}.`,'p');
+  const C=el(S,'fi-chat');if(!lines(x).length)el(C,'fi-cap','Nadie ha dicho nada todavía. ¿Quién empieza?','p');lines(x).forEach(l=>{const e=said(C,g,l);if(!(l.me||l.s===M)&&ms(l.at)>ms(sn)&&sn)e.classList.add('nw')});const T=el(S,'fi-tbs');if(!own){const b=el(T,'fi-tb',x.point?'Señalar a otra persona':'Señalar a alguien','button');b.onclick=()=>{tap();G.previousElementSibling.scrollIntoView({behavior:H().rm?'auto':'smooth',block:'start'});say('Toca la respuesta que no encaja.')}}if(my.length){const b=el(T,'fi-tb','Quitar mi última frase','button');b.onclick=()=>{K.SND.pull();R().turn(id,x.n,'line',null);argue(id,{keep:1});say('Ya no está.')}}
+  el(S,'fi-cap',`Sabremos quién era ${at(x.due)}. Hasta entonces puedes cambiar de idea.`,'p')});
+ show();P.sig=sig(g);P.querySelector('.fi').scrollTop=y;const L=my.length;K.btns(L<3?[btn(L?'Decir algo más':'Decir algo',()=>{tap();line(id)},'main')]:[]);more(id);
+ if(!o.keep||o.said)say(o.said?(L<3?'Ya está junto al fuego. Puedes decir más.':'Ya está junto al fuego. Eran tus tres frases.'):own?'¡Tu propia pregunta! Mira cómo discuten.':!x.mine?'Esta te la perdiste. Aún puedes señalar.':x.point?`Sabremos quién era ${at(x.due)}.`:'A una persona le tocó otra pregunta. ¿A quién?')}
 function line(id){const g=get(id),x=g&&g.rounds[0];if(!g||x.ph!=='argue')return open(id,'keep');const M=me(g),P=pg('fire-line',()=>argue(id)),to=x.point&&x.point.s!=null?nm(g,x.point.s):'';P.classList.add('jg-p-tw-line','fi-w');glow_();for(const l0 of lines(x).filter(l=>!(l.me||l.s===M)).slice(-2)){const s=D('div','tw-sl',P,'<p dir="auto"></p><small></small>');s.children[0].textContent=l0.t;s.children[1].textContent=nm(g,l0.s)}
- const f=D('div','tw-pa',P),t=D('textarea','',f),n=D('small','',f),so=D('div','tw-so',P);t.maxLength=80;t.rows=3;t.dir='auto';t.value=R().loc(id,'ln')||'';t.placeholder=to?`It was ${to}, because\u2026`:'I don\u2019t trust that answer\u2026';t.setAttribute('aria-label','Tus palabras');t.enterKeyHint='done';const cn=()=>{const l=80-t.value.length;n.textContent=l<21?`Espacio para ${l} más`:'';const b=K.bt.lastChild;if(b)b.disabled=!t.value.trim()};
+ const f=D('div','tw-pa',P),t=D('textarea','',f),n=D('small','',f),so=D('div','tw-so',P);t.maxLength=80;t.rows=3;t.dir='auto';t.value=R().loc(id,'ln')||'';t.placeholder=to?`Era ${to}, porque…`:'No me fío de esa respuesta…';t.setAttribute('aria-label','Tus palabras');t.enterKeyHint='done';const cn=()=>{const l=80-t.value.length;n.textContent=l<21?`Espacio para ${l} más`:'';const b=K.bt.lastChild;if(b)b.disabled=!t.value.trim()};
  const put=()=>{const v=t.value.replace(/\s+/g,' ').trim();if(!v)return;R().loc(id,'ln',null);R().turn(id,x.n,'line',{t:v});K.SND.slide();setTimeout(()=>K.SND.lay(),300);H().face('joy',2);argue(id,{keep:1,said:1});const S=K.pg.querySelector('.fi');S.scrollTop=S.scrollHeight},go=()=>{const v=t.value.trim();if(!v)return;if(window.happyWords&&happyWords.low(v)&&!so.firstChild){r.talk(so);K.btns([btn('Dejarlo aquí',put,'main')]);t.blur();return}put()};
- t.oninput=()=>{cn();so.innerHTML='';R().loc(id,'ln',t.value||null)};t.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}};K.btns([btn('Decirlo',go,'main')]);cn();say(to?`Tell everybody why it was ${to}.`:'Tell everybody what you think.');soon(t)}
+ t.oninput=()=>{cn();so.innerHTML='';R().loc(id,'ln',t.value||null)};t.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}};K.btns([btn('Decirlo',go,'main')]);cn();say(to?`Diles a todos por qué era ${to}.`:'Diles a todos qué piensas.');soon(t)}
 
 /* ---------- who was it? ---------- */
 /* my spark: I pointed at the right one, or I got away and said something */
 const spark=(g,x)=>{const M=me(g),p=(x.points||[]).find(p=>p.s===M);return x.imp===M?x.how==='away'&&lines(x).some(l=>l.s===M):!!p&&(x.imp==null?p.to==null:p.to===x.imp)};
 /* again = I have seen it before: nothing is kept secret for a moment */
 function who(id,x,again,up){const g=get(id);if(!g)return r.home();r.at(id);if(!again){R().loc(id,'rv',x.n);R().seen(id)}const M=me(g),mi=x.imp===M,f=fun(g,x),pts=new Map();for(const p of x.points||[]){const k=p.to??-1;pts.has(k)?pts.get(k).push(p.s):pts.set(k,[p.s])}const back=up||(()=>open(id,'keep'));let S_=null;
- const P=sheet('who',again?back:r.back0(id),S=>{S_=S;const T=el(S,'fi-it');el(T,'','The imposter was','small');el(T,'',x.imp==null?'nobody':nm(g,x.imp),'b').dir='auto';el(T,'',x.miss!=null?x.miss===M?'You got another question, but never answered it.':`${nm(g,x.miss)} got another question, but never answered it.`:x.imp==null?'You all got the same question.':x.how==='caught'?mi?'And they caught you.':'And you caught them.':mi?'And you got away with it!':'And got away with it.','p');
-  const B=el(S,'fi-rest');if(x.imp!=null){const q=el(B,'fi-two');ask_(q,Q_(x.qn,x.q),'Everyone else got');ask_(q,Q_(x.bn,x.b),mi?'You got':`${nm(g,x.imp)} got`,'odd');const a=(x.answers||[]).find(a=>a.s===x.imp);if(a)ans(q.lastChild,g,x,a.v)}else if(x.miss!=null){const q=el(B,'fi-two');ask_(q,Q_(x.qn,x.q),'Everyone else got');ask_(q,Q_(x.bn,x.b),x.miss===M?'You got':`${nm(g,x.miss)} got`,'odd')}else ask_(B,Q_(x.qn,x.q),'The question');
-  if(spark(g,x)){const s=el(B,'fi-sp');FN().flame(s,Math.max(4,window.happyLaugh.n||0),34);el(s,'',mi?'A spark for your flame. Nobody saw it was you.':'A spark for your flame. You were right.','span')}
-  const L=el(B,'fi-fg');el(L,'','Who pointed at whom','h3');for(const[k,w]of[...pts].sort((a,b)=>b[1].length-a[1].length)){const d=el(L,k===(x.imp??-1)?'hit':'');el(d,'',all(g,w),'span');const h=el(d,'',null,'i');h.innerHTML=HAND;h.setAttribute('role','img');h.setAttribute('aria-label','points at');el(d,'',k<0?'Nobody':nm(g,k),'b')}if(!pts.size)el(L,'fi-cap','Nobody pointed at anybody.','p');if((x.sus||[]).length&&x.sus.some(s=>s!==x.imp))el(L,'fi-cap',`Suspicious for nothing: ${all(g,x.sus.filter(s=>s!==x.imp))}`,'p');
-  if(f){const d=el(B,'fi-best');el(d,'','The funniest one','small');quo(d,g,x,f);el(d,'',nm(g,f.s),'b')}
+ const P=sheet('who',again?back:r.back0(id),S=>{S_=S;const T=el(S,'fi-it');el(T,'','El impostor era','small');el(T,'',x.imp==null?'nadie':nm(g,x.imp),'b').dir='auto';el(T,'',x.miss!=null?x.miss===M?'Te tocó otra pregunta, pero no la respondiste.':`A ${nm(g,x.miss)} le tocó otra pregunta, pero quedó sin respuesta.`:x.imp==null?'A todos les tocó la misma pregunta.':x.how==='caught'?mi?'Y te descubrieron.':'Y descubrieron quién era.':mi?'¡Y te libraste!':'Y nadie se dio cuenta.','p');
+  const B=el(S,'fi-rest');if(x.imp!=null){const q=el(B,'fi-two');ask_(q,Q_(x.qn,x.q),'La de los demás');ask_(q,Q_(x.bn,x.b),mi?'Tu pregunta':`La de ${nm(g,x.imp)}`,'odd');const a=(x.answers||[]).find(a=>a.s===x.imp);if(a)ans(q.lastChild,g,x,a.v)}else if(x.miss!=null){const q=el(B,'fi-two');ask_(q,Q_(x.qn,x.q),'La de los demás');ask_(q,Q_(x.bn,x.b),x.miss===M?'Tu pregunta':`La de ${nm(g,x.miss)}`,'odd')}else ask_(B,Q_(x.qn,x.q),'La pregunta');
+  if(spark(g,x)){const s=el(B,'fi-sp');FN().flame(s,Math.max(4,window.happyLaugh.n||0),34);el(s,'',mi?'Una chispa para tu llama. Nadie vio que eras tú.':'Una chispa para tu llama. Acertaste.','span')}
+  const L=el(B,'fi-fg');el(L,'','Quién señaló a quién','h3');for(const[k,w]of[...pts].sort((a,b)=>b[1].length-a[1].length)){const d=el(L,k===(x.imp??-1)?'hit':'');el(d,'',all(g,w),'span');const h=el(d,'',null,'i');h.innerHTML=HAND;h.setAttribute('role','img');h.setAttribute('aria-label','señala a');el(d,'',k<0?'Nadie':nm(g,k),'b')}if(!pts.size)el(L,'fi-cap','Nadie señaló a nadie.','p');if((x.sus||[]).length&&x.sus.some(s=>s!==x.imp))el(L,'fi-cap',`Sospechas sin motivo: ${all(g,x.sus.filter(s=>s!==x.imp))}`,'p');
+  if(f){const d=el(B,'fi-best');el(d,'','Lo más gracioso','small');quo(d,g,x,f);el(d,'',nm(g,f.s),'b')}
   if(again){const G=el(B,'fi-g');const ha=(e,s,i)=>{const n=(x.laughs||[]).filter(z=>z.s===s&&z.i===i).length;if(n)el(e,'fi-ha',n>1?`${n} risas`:'1 risa','em')};(x.answers||[]).forEach(a=>{const e=el(G,'fi-p'+(a.s===x.imp?' odd':''));el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);ha(e,a.s,-1)});const C=el(B,'fi-chat');lines(x).forEach(l=>ha(said(C,g,l),l.s,l.i))}
   });P.sig=undefined;
- const rest=()=>{P.classList.add('on2');H().face(x.how==='caught'&&!mi||mi&&x.how==='away'?'joy':'wow',3);for(let i=0;i<4;i++)K.bell(i,.02,i*.09);say(x.imp==null?'It was nobody!':mi?'It was you!':`It was ${nm(g,x.imp)}!`);K.btns([btn(x.can?'¿Quién te hizo reír?':'Seguir',()=>{tap();x.can?laugh(id,x):sum(id,x)},'main')])};
+ const rest=()=>{P.classList.add('on2');H().face(x.how==='caught'&&!mi||mi&&x.how==='away'?'joy':'wow',3);for(let i=0;i<4;i++)K.bell(i,.02,i*.09);say(x.imp==null?'¡No era nadie!':mi?'¡Eras tú!':`¡Era ${nm(g,x.imp)}!`);K.btns([btn(x.can?'¿Quién te hizo reír?':'Seguir',()=>{tap();x.can?laugh(id,x):sum(id,x)},'main')])};
  if(again){P.classList.add('on2');K.btns([]);say(word(g,x)+'.');return}
- if(H().rm){rest();return}K.btns([]);say('And it was\u2026');H().thump(.10,0,140);later(520,()=>H().thump(.12,0,140));later(1040,()=>H().thump(.14,0,140));later(1650,rest)}
+ if(H().rm){rest();return}K.btns([]);say('Y era…');H().thump(.10,0,140);later(520,()=>H().thump(.12,0,140));later(1040,()=>H().thump(.14,0,140));later(1650,rest)}
 const on_=id=>{const g=get(id);if(g&&g.done)over(id);else open(id,'keep')};
 /* one laugh, for the line you like best */
 function laugh(id,x){const g=get(id);if(!g)return r.home();r.at(id);const M=me(g);let on=null,E=null;const go=()=>{R().turn(id,x.n,LAUGH,on?{s:on.s,i:on.i}:{s:null});x.can=false;sum(id,x)};
  const P=sheet(LAUGH,()=>who(id,x,1,()=>on_(id)),S=>{
   const T=(l,e)=>{if(E===e)return;if(E){E.classList.remove('on');const f=E.querySelector('.fn-f');if(f)f.remove()}E=e;on=l;e.classList.add('on');S.classList.add('has');const f=FN().flame(e,9,46);if(f.animate&&!H().rm)f.animate([{transform:'translateY(-50px) scale(.2)',opacity:0},{transform:'translateY(4px) scale(1.25)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:440,easing:'cubic-bezier(.3,1.2,.5,1)'});K.SND.lay();H().face('joy',3);for(let k=0;k<4;k++)K.bell(k,.018,k*.08);say(`¡Una risa para ${nm(g,l.s)}!`);K.btns([btn('Seguir',()=>{tap();go()},'main')])};
-  el(S,'fi-cap','Give one laugh, to an answer or a line.','p');const L=lines(x).filter(l=>l.s!==M);if(L.length){const C=el(S,'fi-chat big');L.forEach(l=>said(C,g,l,T))}
+  el(S,'fi-cap','Regala una risa, a una respuesta o a una frase.','p');const L=lines(x).filter(l=>l.s!==M);if(L.length){const C=el(S,'fi-chat big');L.forEach(l=>said(C,g,l,T))}
   const G=el(S,'fi-g');(x.answers||[]).filter(a=>a.s!==M).forEach(a=>{const e=el(G,'fi-p',null,'button');el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);e.onclick=()=>T({s:a.s,i:-1},e)})});
  K.btns([btn('Nadie esta vez',()=>{tap();go()},'quiet')]);say('¿Quién te hizo reír?')}
 
 /* what this evening brought: my flame, and what fed it. Laughs of friends who come later are on their own page */
 function sum(id,x0){const g=get(id);if(!g)return r.home();r.at(id);const x=g.rounds.find(z=>z.n===x0.n)||x0,M=me(g),mi=x.imp===M,L=(x.laughs||[]).filter(l=>l.s===M),sp=spark(g,x),HL=window.happyLaugh,n=HL.n||0;if(HL.soon)HL.soon();if(L.length)R().loc(id,'gl',L[L.length-1].at);
- sheet('sum',()=>who(id,x,1,()=>on_(id)),S=>{const F=el(S,'fi-fl');FN().flame(F,n,Math.min(120,K.box().H*.17));el(S,'fi-when',n?`Your flame: ${n}`:'Tu llama','h2');const A=el(S,'fi-got'),row=(t,q)=>{const d=el(A,'');el(d,'','+'+t,'b');el(d,'',q,'span')};if(sp)row(1,mi?'You got away with it.':'You pointed right.');if(L.length)row(L.length,`A laugh from ${names([...new Set(L.map(l=>nm(g,l.by)))])}.`);if(!sp&&!L.length)el(S,'fi-cap','No new spark this time. A new question is waiting.','p');if(!x.all&&(lines(x).some(l=>l.s===M)||(x.answers||[]).some(a=>a.s===M)))el(S,'fi-cap','The others choose who made them laugh until tomorrow. More can still come.','p')});
- K.btns([btn(g.done?'Seguir':'The next question',()=>{tap();on_(id)},'main')]);H().face(sp||L.length?'joy':'wow',2);say(sp||L.length?'Your flame grew!':'This is your flame.')}
+ sheet('sum',()=>who(id,x,1,()=>on_(id)),S=>{const F=el(S,'fi-fl');FN().flame(F,n,Math.min(120,K.box().H*.17));el(S,'fi-when',n?`Tu llama: ${n}`:'Tu llama','h2');const A=el(S,'fi-got'),row=(t,q)=>{const d=el(A,'');el(d,'','+'+t,'b');el(d,'',q,'span')};if(sp)row(1,mi?'Te libraste.':'Acertaste.');if(L.length)row(L.length,`Una risa de ${names([...new Set(L.map(l=>nm(g,l.by)))])}.`);if(!sp&&!L.length)el(S,'fi-cap','Esta vez no hay chispa. Te espera otra pregunta.','p');if(!x.all&&(lines(x).some(l=>l.s===M)||(x.answers||[]).some(a=>a.s===M)))el(S,'fi-cap','Los demás eligen hasta mañana quién les hizo reír. Aún puede llegar más.','p')});
+ K.btns([btn(g.done?'Seguir':'La siguiente',()=>{tap();on_(id)},'main')]);H().face(sp||L.length?'joy':'wow',2);say(sp||L.length?'¡Tu llama creció!':'Esta es tu llama.')}
 
 /* ---------- questions of your own ---------- */
-const KS=[['who','One of us'],['word','A word'],['num','A number'],['ink','A drawing']],EG={who:['Who would survive longest on an island?','Who would you take to an island?'],word:['Something you find in Tom\u2019s bag','Something you find in Tom\u2019s fridge'],num:['How many cups of coffee a week?','How many hours of sleep a night?'],ink:['Draw Tom\u2019s car','Draw Tom\u2019s dream car']};
+const KS=[['who','Uno de nosotros'],['word','Una palabra'],['num','Un número'],['ink','Un dibujo']],EG={who:['¿Quién duraría más en una isla?','¿A quién llevarías a una isla?'],word:['Algo que hay en el bolso de Tom','Algo que hay en el refrigerador de Tom'],num:['¿Cuántos cafés por semana?','¿Cuántas horas de sueño por noche?'],ink:['Dibuja el auto de Tom','Dibuja el auto de los sueños de Tom']};
 function mine(id){const g=get(id);if(!g)return r.home();r.at(id);const o=R().loc(id,'own')||{k:'who',a:'',b:''};let Q=null,busy=0;const keep=()=>{R().loc(id,'own',o.a||o.b?o:null);const b=K.bt.lastChild;if(b)b.disabled=!(o.a.trim()&&o.b.trim())||busy};
- sheet('mine',()=>open(id,'keep'),S=>{const T=el(S,'fi-ks'),F=['a','b'].map((k,i)=>{const f=el(S,'tw-pa fi-f'),s=el(f,'',i?'And one of us gets':'Most of us get','small'),t=el(f,'',null,'textarea');t.rows=2;t.maxLength=80;t.dir='auto';t.value=o[k];t.setAttribute('aria-label',s.textContent);t.oninput=()=>{o[k]=t.value.replace(/\n/g,' ');keep()};t.onkeydown=e=>e.stopPropagation();return t}),sel=()=>{[...T.children].forEach((b,i)=>b.setAttribute('aria-pressed',KS[i][0]===o.k));F.forEach((t,i)=>t.placeholder=EG[o.k][i])};KS.forEach(([k,t])=>{const b=el(T,'',t,'button');b.onclick=()=>{K.SND.press();o.k=k;sel();keep()}});sel();el(S,'fi-cap','Close to each other is best: every answer to one could be an answer to the other. It comes on one of the next evenings.','p');el(S,'fi-so');Q=el(S,'fi-ow')});
- const list=L=>{Q.innerHTML='';if(L&&L.length)el(Q,'','Yours, still to come','h3');(L||[]).forEach(x=>{const d=el(Q,'');el(d,'',x.a,'p').dir='auto';el(d,'',x.b,'p').dir='auto';const b=el(d,'','Sacarla','button');b.onclick=()=>{K.SND.pull();d.remove();R().call('fire_drop',{g:id,id:x.id}).then(list,()=>{})}})},f=r.no();
- const send=async()=>{if(busy||!o.a.trim()||!o.b.trim())return;if(window.happyWords&&happyWords.low(o.a+' '+o.b)&&!send.q){send.q=1;r.talk(K.pg.querySelector('.fi-so'));return}busy=1;tap();let L;try{L=await R().call('fire_write',{g:id,k:o.k,a:o.a.trim(),b:o.b.trim()})}catch(e){busy=0;if(r.live(f)){K.SND.no();const m=e.msg||'';say(/enough/.test(m)?'There are enough questions in the box. They come first.':/two questions/.test(m)?'These two are the same, or one is very short.':'Ahora no hay conexión. Prueba otra vez en un momento.',6e3)}return}R().loc(id,'own',null);if(!r.live(f))return;busy=0;K.SND.lay();mine(id);say('It comes one evening. You will not be the imposter then.',7e3)};
- K.btns([btn('Add this question',send,'main')]);keep();say('A question of your own, and one that is almost the same.');R().call('fire_mine',{g:id}).then(L=>r.live(f)&&list(L),()=>{})}
+ sheet('mine',()=>open(id,'keep'),S=>{const T=el(S,'fi-ks'),F=['a','b'].map((k,i)=>{const f=el(S,'tw-pa fi-f'),s=el(f,'',i?'Y a una persona le toca':'A la mayoría le toca','small'),t=el(f,'',null,'textarea');t.rows=2;t.maxLength=80;t.dir='auto';t.value=o[k];t.setAttribute('aria-label',s.textContent);t.oninput=()=>{o[k]=t.value.replace(/\n/g,' ');keep()};t.onkeydown=e=>e.stopPropagation();return t}),sel=()=>{[...T.children].forEach((b,i)=>b.setAttribute('aria-pressed',KS[i][0]===o.k));F.forEach((t,i)=>t.placeholder=EG[o.k][i])};KS.forEach(([k,t])=>{const b=el(T,'',t,'button');b.onclick=()=>{K.SND.press();o.k=k;sel();keep()}});sel();el(S,'fi-cap','Mejor si se parecen: cada respuesta a una podría servir para la otra. Saldrá una de las próximas noches.','p');el(S,'fi-so');Q=el(S,'fi-ow')});
+ const list=L=>{Q.innerHTML='';if(L&&L.length)el(Q,'','Tuyas, por salir','h3');(L||[]).forEach(x=>{const d=el(Q,'');el(d,'',x.a,'p').dir='auto';el(d,'',x.b,'p').dir='auto';const b=el(d,'','Sacarla','button');b.onclick=()=>{K.SND.pull();d.remove();R().call('fire_drop',{g:id,id:x.id}).then(list,()=>{})}})},f=r.no();
+ const send=async()=>{if(busy||!o.a.trim()||!o.b.trim())return;if(window.happyWords&&happyWords.low(o.a+' '+o.b)&&!send.q){send.q=1;r.talk(K.pg.querySelector('.fi-so'));return}busy=1;tap();let L;try{L=await R().call('fire_write',{g:id,k:o.k,a:o.a.trim(),b:o.b.trim()})}catch(e){busy=0;if(r.live(f)){K.SND.no();const m=e.msg||'';say(/enough/.test(m)?'Ya hay bastantes preguntas en la caja. Primero salen esas.':/two questions/.test(m)?'Las dos son iguales, o una es muy corta.':'Ahora no hay conexión. Prueba otra vez en un momento.',6e3)}return}R().loc(id,'own',null);if(!r.live(f))return;busy=0;K.SND.lay();mine(id);say('Saldrá alguna noche. Esa vez no te tocará ser el impostor.',7e3)};
+ K.btns([btn('Añadir la pregunta',send,'main')]);keep();say('Una pregunta tuya, y otra casi igual.');R().call('fire_mine',{g:id}).then(L=>r.live(f)&&list(L),()=>{})}
 
 /* ---------- older evenings ---------- */
-function eves(id){const g=get(id);if(!g)return r.home();r.at(id);let L=g.rounds.filter(x=>x.ph==='done'),B=null,end=0,busy=0;const row=x=>{const f=fun(g,x),b=el(B,'fi-last',null,'button');el(b,'',word(g,x),'b');el(b,'',Q_(x.qn,x.q),'p').dir='auto';el(b,'',new Date(ms(x.done)).toLocaleDateString(GB,{day:'numeric',month:'long'})+(f&&f.t?'. \u201C'+f.t+'\u201D':''),'small');b.onclick=()=>{tap();who(id,x,1,()=>eves(id))}},f=(sheet('eves',()=>open(id,'keep'),S=>{B=S;S.onscroll=()=>{if(S.scrollHeight-S.scrollTop-S.clientHeight<300)next()}}),r.no());L.forEach(row);
- const next=()=>{if(end||busy||!r.live(f))return;busy=1;R().past(id,L.length?L[L.length-1].n:1e6).then(M=>{busy=0;if(!r.live(f))return;M=M.filter(x=>x.ph==='done'&&!L.some(y=>y.n===x.n));if(!M.length){end=1;if(!L.length)el(B,'fi-cap','The first evening is still to come.','p');return}M.forEach(row);L.push(...M)},()=>{busy=0;end=1})};next();K.btns([]);say('What happened by our fire.')}
+function eves(id){const g=get(id);if(!g)return r.home();r.at(id);let L=g.rounds.filter(x=>x.ph==='done'),B=null,end=0,busy=0;const row=x=>{const f=fun(g,x),b=el(B,'fi-last',null,'button');el(b,'',word(g,x),'b');el(b,'',Q_(x.qn,x.q),'p').dir='auto';el(b,'',new Date(ms(x.done)).toLocaleDateString('es-AR',{day:'numeric',month:'long'})+(f&&f.t?'. \u201C'+f.t+'\u201D':''),'small');b.onclick=()=>{tap();who(id,x,1,()=>eves(id))}},f=(sheet('eves',()=>open(id,'keep'),S=>{B=S;S.onscroll=()=>{if(S.scrollHeight-S.scrollTop-S.clientHeight<300)next()}}),r.no());L.forEach(row);
+ const next=()=>{if(end||busy||!r.live(f))return;busy=1;R().past(id,L.length?L[L.length-1].n:1e6).then(M=>{busy=0;if(!r.live(f))return;M=M.filter(x=>x.ph==='done'&&!L.some(y=>y.n===x.n));if(!M.length){end=1;if(!L.length)el(B,'fi-cap','La primera noche está por venir.','p');return}M.forEach(row);L.push(...M)},()=>{busy=0;end=1})};next();K.btns([]);say('Lo que pasó junto a nuestro fuego.')}
 
 /* ---------- the fire is out ---------- */
-function over(id){const g=get(id);if(!g)return r.home();r.at(id);R().seen(id);const D0=last(g),f=g.rounds.map(x=>(f=>f&&{...f,x})(fun(g,x))).filter(Boolean).sort((a,b)=>b.n-a.n)[0],n=g.rounds.filter(x=>x.ph==='done').length?Math.max(...g.rounds.filter(x=>x.ph==='done').map(x=>x.n)):0;sheet('over',r.back0(id),S=>{fire(S,g,0);el(S,'fi-when','The fire is out','h2');el(S,'fi-cap',n===1?'It burned for one question. With fewer than four people it can\u2019t go on.':n?`It burned for ${n} questions. With fewer than four people it can\u2019t go on.`:'There were not enough people for it.','p');if(f){const d=el(S,'fi-best');el(d,'','The funniest one','small');quo(d,g,f.x,f);el(d,'',nm(g,f.s),'b')}if(D0){const b=el(S,'fi-nb','Look at the older evenings','button');b.onclick=()=>{tap();eves(id)}}});
- K.btns([btn('Light a new one',()=>{tap();begin(()=>open(id,'keep'),R().others(g).map(s=>s.id).filter(Boolean))},'main')]);more(id);say('That was our fire.')}
+function over(id){const g=get(id);if(!g)return r.home();r.at(id);R().seen(id);const D0=last(g),f=g.rounds.map(x=>(f=>f&&{...f,x})(fun(g,x))).filter(Boolean).sort((a,b)=>b.n-a.n)[0],n=g.rounds.filter(x=>x.ph==='done').length?Math.max(...g.rounds.filter(x=>x.ph==='done').map(x=>x.n)):0;sheet('over',r.back0(id),S=>{fire(S,g,0);el(S,'fi-when','La fogata se apagó','h2');el(S,'fi-cap',n===1?'Ardió durante una pregunta. Con menos de cuatro personas no puede seguir.':n?`Ardió durante ${n} preguntas. Con menos de cuatro personas no puede seguir.`:'No había suficiente gente.','p');if(f){const d=el(S,'fi-best');el(d,'','Lo más gracioso','small');quo(d,g,f.x,f);el(d,'',nm(g,f.s),'b')}if(D0){const b=el(S,'fi-nb','Ver las noches pasadas','button');b.onclick=()=>{tap();eves(id)}}});
+ K.btns([btn('Encender otra',()=>{tap();begin(()=>open(id,'keep'),R().others(g).map(s=>s.id).filter(Boolean))},'main')]);more(id);say('Esa fue nuestra fogata.')}
 
 /* ---------- in and out ---------- */
 function open(id,v){const g=get(id);if(!g)return r.home();const x=g.rounds[0],D0=last(g),out=v!=='keep';
  if(!g.done&&R().tip('fire'))return how(()=>open(id,v),r.back0(id));
  if(D0&&ms(D0.done)>ms(g.seen)&&R().loc(id,'rv')!==D0.n){who(id,D0);return}
- if(out&&D0){const M=me(g),t=ms(R().loc(id,'gl')||0),G=(D0.laughs||[]).filter(l=>l.s===M&&ms(l.at)>t);if(G.length&&window.happyLaugh.n>0){const l=G[G.length-1],w=thing(g,D0,M,l.i);R().loc(id,'gl',l.at);R().seen(id);if(w){FN().gain({by:names([...new Set(G.map(z=>nm(g,z.by)))]),say:(n=>w.v?`${n} laughed at your drawing!`:l.i<0?`${n} laughed at your answer!`:`${n} laughed at your line!`)(names([...new Set(G.map(z=>nm(g,z.by)))])),t:w.t||Q_(D0.myn,D0.my),k:G.length,up:r.back0(id),go:()=>open(id,'keep')});return}}
+ if(out&&D0){const M=me(g),t=ms(R().loc(id,'gl')||0),G=(D0.laughs||[]).filter(l=>l.s===M&&ms(l.at)>t);if(G.length&&window.happyLaugh.n>0){const l=G[G.length-1],w=thing(g,D0,M,l.i);R().loc(id,'gl',l.at);R().seen(id);if(w){FN().gain({by:names([...new Set(G.map(z=>nm(g,z.by)))]),say:(n=>w.v?`¡Una risa de ${n} por tu dibujo!`:l.i<0?`¡Una risa de ${n} por tu respuesta!`:`¡Una risa de ${n} por tu frase!`)(names([...new Set(G.map(z=>nm(g,z.by)))])),t:w.t||Q_(D0.myn,D0.my),k:G.length,up:r.back0(id),go:()=>open(id,'keep')});return}}
   if(D0.can&&!x.mine&&x.ph==='ask'&&R().loc(id,'rv')===D0.n){laugh(id,D0);return}}
  if(g.done||x.ph==='done'){over(id);return}if(x.ph==='argue')argue(id);else if(x.mine)wait(id);else ask(id)}
 /* something changed while the page is open */
-function news(id){const g=get(id),P=K.pg;if(!P||P.sig===undefined||P.sig===sig(g))return;const no=R().no;if(K.page==='tw-dfire-argue'){if(g.rounds[0].ph==='argue')argue(id,{keep:1});else open(id,'keep');if(no)say(/three/.test(no)?'You have said three things already.':'The evening is over.',5e3)}else if(K.page==='tw-dfire-wait')open(id,'keep');else if(K.page==='tw-dfire-ask'&&g.rounds[0].ph!=='ask'){open(id,'keep');say('The answers have opened.',5e3)}}
-const words=(g,w)=>{if(w.any)return w.t;const x=g.rounds[0];return g.done?'The fire is out':x.ph==='argue'?x.point||x.own?`Ends ${at(x.due)}`:'Point at somebody':x.mine?x.low?'The fire is low':`Opens ${at(x.due)}`:'Your answer is missing'};
+function news(id){const g=get(id),P=K.pg;if(!P||P.sig===undefined||P.sig===sig(g))return;const no=R().no;if(K.page==='tw-dfire-argue'){if(g.rounds[0].ph==='argue')argue(id,{keep:1});else open(id,'keep');if(no)say(/three/.test(no)?'Ya dijiste tres cosas.':'La noche terminó.',5e3)}else if(K.page==='tw-dfire-wait')open(id,'keep');else if(K.page==='tw-dfire-ask'&&g.rounds[0].ph!=='ask'){open(id,'keep');say('Se abrieron las respuestas.',5e3)}}
+const words=(g,w)=>{if(w.any)return w.t;const x=g.rounds[0];return g.done?'La fogata se apagó':x.ph==='argue'?x.point||x.own?`Termina ${at(x.due)}`:'Señalar a alguien':x.mine?x.low?'La fogata está baja':`Se abre ${at(x.due)}`:'Falta tu respuesta'};
 /* a game in small: the chairs in the night. The fire burns when there is something to do */
 function night(q,w,h,n,lit,t=1){const a=PIC['circle/night']&&PIC['circle/night'].i,b=PIC[ring(n,lit)]&&PIC[ring(n,lit)].i;q.fillStyle='#15204A';q.fillRect(0,0,w,h);if(a){const s=Math.max(w/a.width,h/(a.height*.8));q.drawImage(a,(w-a.width*s)*.8,h-a.height*s*.98,a.width*s,a.height*s);q.fillStyle='rgba(8,8,34,.34)';q.fillRect(0,0,w,h)}if(b){const s=Math.min(w*.96/b.width,h*.92/b.height);q.globalAlpha=t;q.drawImage(b,(w-b.width*s)/2,h*.98-b.height*s,b.width*s,b.height*s);q.globalAlpha=1}return a&&b}
 function paper(e,g){const W1=e.offsetWidth||150,H1=e.offsetHeight||110,k=Math.max(2,200/W1);e.width=Math.round(W1*k);e.height=Math.round(H1*k);const q=e.getContext('2d'),n=alive(g).length+(g.free||0),x=g.rounds[0],lit=!g.done&&!x.low,m=.05;e._r=[m,m,1-2*m,1-2*m];const f=()=>{q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,e.width,e.height);const X=e.width*m,Y=e.height*m,w=e.width*(1-2*m),h=e.height*(1-2*m);q.save();q.beginPath();q.roundRect(X,Y,w,h,w*.07);q.shadowColor='rgba(8,2,24,.5)';q.shadowBlur=w*.045;q.shadowOffsetY=w*.02;q.fillStyle='#15204A';q.fill();q.shadowColor='transparent';q.clip();q.translate(X,Y);night(q,w,h,n,lit);q.restore()};f();return Promise.all([pic('circle/night'),pic(ring(n,lit))]).then(()=>{f();return true})}
 function wall(e,g,w,h){const k=Math.min(3,Math.max(2,window.devicePixelRatio||2));e.width=w*k;e.height=h*k;const q=e.getContext('2d'),n=alive(g).length;q.scale(k,k);const f=()=>night(q,w,h,n,!g.done||1);f();Promise.all([pic('circle/night'),pic(ring(n,1))]).then(f)}
 /* on the page where you choose a game. u = how awake it is */
 function demo(q,w,h,u,again){const W1=Math.min(w,h*1.5),ok=()=>{q.save();q.beginPath();q.roundRect(0,0,W1,h,14);q.clip();night(q,W1,h,5,0);const b=PIC[ring(5,1)]&&PIC[ring(5,1)].i;if(b&&u>0){const s=Math.min(W1*.96/b.width,h*.92/b.height);q.globalAlpha=u;q.drawImage(b,(W1-b.width*s)/2,h*.98-b.height*s,b.width*s,b.height*s);q.globalAlpha=1}q.restore()};ok();if(!(PIC['circle/night']&&PIC['circle/night'].i&&PIC[ring(5,1)]&&PIC[ring(5,1)].i&&PIC[ring(5,0)]&&PIC[ring(5,0)].i))Promise.all([pic('circle/night'),pic(ring(5,1)),pic(ring(5,0))]).then(again)}
-return{row:['Imposter by the Fire','New fire'],full:'Six fires are burning. Which one can go out?',shape:1.36,open,begin,news,words,paper,wall,demo,light:warm,_t:{ask,wait,argue,line,who,laugh,sum,mine,eves,over,how}}};
+return{row:['El impostor de la fogata','Nueva fogata'],full:'Hay seis fogatas encendidas. ¿Cuál se puede apagar?',shape:1.36,open,begin,news,words,paper,wall,demo,light:warm,_t:{ask,wait,argue,line,who,laugh,sum,mine,eves,over,how}}};
 /* FIRE END */
 /* ================= TWO: the friends' table (25 Dec 2026). One big puzzle, several people: everybody has a part. ===========================
    The games live in window.happyTwo (index.html). Ember and the pieces are the puzzle engine (cabPart), the light in the room and the glass are light.js (cabLook): this file only has the pages around it.
@@ -3736,7 +3734,7 @@ function mini(cv,G,w,o={}){const W=cv.width=o.w||300,Hh=cv.height=o.h||210,c=cv.
 
 /* the full stop of a line that is put together from two texts */const DOT_=document.documentElement.lang.slice(0,2)==='hi'?'\u0964':'.';
 /* Ember says once who was here */
-function greet(L){/*GMN: somebody who only gave up a place was not here */const Q=[...new Set(L.flatMap(x=>x.g?gave(x.g,x.w):[]))],N=[...new Set(L.flatMap(x=>x.w.who).map(T().name))].filter(n=>!Q.includes(n));if(!N.length&&Q.length)return T().free(Q)+DOT_;if(L.length===1&&L[0].g&&!L[0].d&&L[0].w.done){const p=L[0].g.parts.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0],s=p&&T().seat(L[0].g,p.by);if(s&&!s.me&&!s.ember)return`¡${T().name(s)} puso la última pieza!`}if(!N.length)return /*RNG*/L.length===1&&L[0].g.ring?L[0].w.t+(/[?!.]$/.test(L[0].w.t)?'':DOT_):'Aquí hay algo nuevo.';return /*RNG*/L.length===1&&L[0].g.ring&&L[0].w.began?`${N[0]} saved a place for you.`:/*DRW*/L.length===1&&L[0].d&&L[0].w.began?L[0].g.kind==='guess'?`Un dibujo para ti, de ${names(N)}.`:`Una hoja para ti, de ${names(N)}.`:L.length===1&&L[0].w.began?/*TRP*/L[0].g.guest?`Un rompecabezas de ${names(N)}. Una parte es para ti.`:`Una parte para ti, de ${names(N)}.`:N.length===1?`¡${N[0]} pasó por aquí!`:`¡${names(N.slice(0,3))} pasaron por aquí!`}
+function greet(L){/*GMN: somebody who only gave up a place was not here */const Q=[...new Set(L.flatMap(x=>x.g?gave(x.g,x.w):[]))],N=[...new Set(L.flatMap(x=>x.w.who).map(T().name))].filter(n=>!Q.includes(n));if(!N.length&&Q.length)return T().free(Q)+DOT_;if(L.length===1&&L[0].g&&!L[0].d&&L[0].w.done){const p=L[0].g.parts.slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0],s=p&&T().seat(L[0].g,p.by);if(s&&!s.me&&!s.ember)return`¡${T().name(s)} puso la última pieza!`}if(!N.length)return /*RNG*/L.length===1&&L[0].g.ring?L[0].w.t+(/[?!.]$/.test(L[0].w.t)?'':DOT_):'Aquí hay algo nuevo.';return /*RNG*/L.length===1&&L[0].g.ring&&L[0].w.began?`${N[0]} te guardó un lugar.`:/*DRW*/L.length===1&&L[0].d&&L[0].w.began?L[0].g.kind==='guess'?`Un dibujo para ti, de ${names(N)}.`:`Una hoja para ti, de ${names(N)}.`:L.length===1&&L[0].w.began?/*TRP*/L[0].g.guest?`Un rompecabezas de ${names(N)}. Una parte es para ti.`:`Una parte para ti, de ${names(N)}.`:N.length===1?`¡${N[0]} pasó por aquí!`:`¡${names(N.slice(0,3))} pasaron por aquí!`}
 
 /*GMN START ---------- all your games: one row for each game, the first thing in it starts a new one (26 Dec 2026, map: friend-games/sources/menu/PLAN.md) ---------- */
 /* k = which game, its name, what a new one is called */
