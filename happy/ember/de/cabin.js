@@ -3394,10 +3394,12 @@ const FIREQ=['Who would survive a zombie attack?','Who cries at adverts?',
 const fireQ=(nr,t)=>{const m=/^(\d+)([ab])$/.exec(nr||'');return m&&FIREQ[m[1]*2-(m[2]==='a'?2:1)]||t};
 cabGames.fire=r=>{
 const Q_=fireQ;
-const{K,H,D,pg,area,later,btn,say,tap,names,choose,LK,W,c,R,get,cl,ms=t=>t?Date.parse(t)||0:0}=r,FN=()=>r.FN();
-const me=g=>R().me(g),nm=(g,i)=>i===me(g)?'Du':i==null?'Nobody':(s=>s?r.name(s):'Jemand')(g.seats.find(s=>s.s===i)),all=(g,L)=>{const m=me(g),O=L.filter(i=>i!==m).map(i=>nm(g,i));return L.includes(m)?O.length?names([...O,'you']):'Du':names(O)},alive=g=>g.seats.filter(s=>!s.gone&&(s.id||s.name||s.me)),last=g=>g.rounds.find(x=>x.ph==='done'),lines=x=>x.lines||[];
+const{K,H,D,pg,area,later,btn,say,tap,choose,LK,W,c,R,get,cl,ms=t=>t?Date.parse(t)||0:0}=r,FN=()=>r.FN();
+const me=g=>R().me(g),nm=(g,i)=>i===me(g)?YOU:i==null?'Nobody':(s=>s?r.name(s):SOMEONE)(g.seats.find(s=>s.s===i)),all=(g,L)=>{const m=me(g),O=L.filter(i=>i!==m).map(i=>nm(g,i));return L.includes(m)?O.length?names([...O,'you']):YOU:names(O)},alive=g=>g.seats.filter(s=>!s.gone&&(s.id||s.name||s.me)),last=g=>g.rounds.find(x=>x.ph==='done'),lines=x=>x.lines||[];
 /* English for now (27 Dec 2026): the texts of this game are English on every page, so the clock is too. Written in two pieces, because the build turns the whole word into the language of the page. When the translations are there: const GB='en-'+'GB' becomes the whole word */
 const GB='en-'+'GB';
+/* Words that must stay as they are on every page. The builder of the languages leaves the names of properties alone. laugh = what the server calls that move, it stays like this for good. The others stand inside texts that are English for now: with the translations they become ordinary texts again, and names() comes from the kit */
+const[LAUGH,YOU,SOMEONE,ME_,AND]=Object.keys({laugh:1,You:1,Someone:1,Me:1,and:1}),names=L=>L.length<2?L.join(''):`${L.slice(0,-1).join(', ')} ${AND} ${L[L.length-1]}`;
 /* when? In your own clock: "today at 19:00", "tomorrow at 19:00", "Tuesday at 19:00" */
 const at=t=>{const d=new Date(ms(t)),n=Math.round((new Date(d).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5),h=d.toLocaleTimeString(document.documentElement.lang==='en'?navigator.language||'en':GB,{hour:'numeric',minute:'2-digit'}).replace(':00 ',' ');return n<=0?`today at ${h}`:n===1?`tomorrow at ${h}`:`${d.toLocaleDateString(GB,{weekday:'long'})} at ${h}`};
 const PIC={},pic=n=>PIC[n]||(PIC[n]=new Promise(ok=>{const i=new Image();i.onload=()=>{PIC[n].i=i;ok(i)};i.onerror=()=>{delete PIC[n];ok(null)};i.src='img/'+n+'.webp'})),ring=(n,lit)=>`fire/r${n>4?8:4}${lit?1:0}`;
@@ -3431,7 +3433,7 @@ const DR=(id,x,v)=>R().loc(id,'a'+x.n,v);
 function ask(id){const g=get(id),x=g&&g.rounds[0];if(!g)return r.home();r.at(id);if(x.ph!=='ask'){open(id,'keep');return}R().seen(id);let v=x.mine||DR(id,x)||null,busy=0;const ok=()=>{const b=K.bt.lastChild;if(b)b.disabled=!v},set=n=>{v=n;DR(id,x,n);ok()},was=!!x.mine;
  const send=()=>{if(!v||busy)return;const t=v.t;if(t&&window.happyWords&&happyWords.low(t)&&!send.q){send.q=1;r.talk(K.pg.querySelector('.fi-so'));K.btns([btn('Hier liegen lassen',send,'main')]);return}busy=1;tap();K.SND.lay();H().face('joy',2);R().turn(id,x.n,'answer',v);DR(id,x,null);if(!was&&r.owed(get(id)))r.links(id);else wait(id,1)};
  sheet('ask',was?()=>wait(id):r.back0(id),(S,P)=>{ask_(S,Q_(x.myn,x.my));const B=el(S,'fi-in '+x.k);
-  if(x.k==='who'){const L=[...alive(g)].sort((a,b)=>!!a.me-!!b.me);for(const s of L){const b=el(B,'fi-n',s.me?'Ich':r.name(s),'button');b.dir='auto';const on=()=>[...B.children].forEach((e,i)=>e.setAttribute('aria-pressed',!!v&&L[i].s===v.s));b.onclick=()=>{K.SND.lay();set({s:s.s});on()};if(s===L[L.length-1])on()}}
+  if(x.k==='who'){const L=[...alive(g)].sort((a,b)=>!!a.me-!!b.me);for(const s of L){const b=el(B,'fi-n',s.me?ME_:r.name(s),'button');b.dir='auto';const on=()=>[...B.children].forEach((e,i)=>e.setAttribute('aria-pressed',!!v&&L[i].s===v.s));b.onclick=()=>{K.SND.lay();set({s:s.s});on()};if(s===L[L.length-1])on()}}
   else if(x.k==='num'){const f=el(B,'tw-pa fi-f'),i=el(f,'',null,'input');i.type='text';i.inputMode='numeric';i.maxLength=11;i.placeholder='A number';i.autocomplete='off';i.enterKeyHint='done';i.setAttribute('aria-label','Your number');i.value=v?Number(v.v).toLocaleString('de-DE'):'';i.oninput=()=>{const d=i.value.replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]/g,c=>(n=>n>=0x966?n-0x966:n&15)(c.charCodeAt(0))).replace(/\D/g,'').slice(0,9);i.value=d?Number(d).toLocaleString('de-DE'):'';set(d?{v:+d}:null)};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();send()}};soon(i)}
   else if(x.k==='word'){const f=el(B,'tw-pa fi-f'),t=r.field(f,{eg:'Your answer'},()=>set((s=>s?{t:s}:null)(t.value.replace(/\s+/g,' ').trim())),send);t.maxLength=40;t.setAttribute('aria-label','Your answer');if(v){t.value=v.t}soon(t)}
   else pad(B,v,set);
@@ -3496,8 +3498,8 @@ function who(id,x,again,up){const g=get(id);if(!g)return r.home();r.at(id);if(!a
  if(H().rm){rest();return}K.btns([]);say('And it was\u2026');H().thump(.10,0,140);later(520,()=>H().thump(.12,0,140));later(1040,()=>H().thump(.14,0,140));later(1650,rest)}
 const on_=id=>{const g=get(id);if(g&&g.done)over(id);else open(id,'keep')};
 /* one laugh, for the line you like best */
-function laugh(id,x){const g=get(id);if(!g)return r.home();r.at(id);const M=me(g);let on=null,E=null;const go=()=>{R().turn(id,x.n,'Lacher',on?{s:on.s,i:on.i}:{s:null});x.can=false;sum(id,x)};
- const P=sheet('Lacher',()=>who(id,x,1,()=>on_(id)),S=>{
+function laugh(id,x){const g=get(id);if(!g)return r.home();r.at(id);const M=me(g);let on=null,E=null;const go=()=>{R().turn(id,x.n,LAUGH,on?{s:on.s,i:on.i}:{s:null});x.can=false;sum(id,x)};
+ const P=sheet(LAUGH,()=>who(id,x,1,()=>on_(id)),S=>{
   const T=(l,e)=>{if(E===e)return;if(E){E.classList.remove('on');const f=E.querySelector('.fn-f');if(f)f.remove()}E=e;on=l;e.classList.add('on');S.classList.add('has');const f=FN().flame(e,9,46);if(f.animate&&!H().rm)f.animate([{transform:'translateY(-50px) scale(.2)',opacity:0},{transform:'translateY(4px) scale(1.25)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:440,easing:'cubic-bezier(.3,1.2,.5,1)'});K.SND.lay();H().face('joy',3);for(let k=0;k<4;k++)K.bell(k,.018,k*.08);say(`Ein Lacher für ${nm(g,l.s)}!`);K.btns([btn('Weitermachen',()=>{tap();go()},'main')])};
   el(S,'fi-cap','Give one laugh, to an answer or a line.','p');const L=lines(x).filter(l=>l.s!==M);if(L.length){const C=el(S,'fi-chat big');L.forEach(l=>said(C,g,l,T))}
   const G=el(S,'fi-g');(x.answers||[]).filter(a=>a.s!==M).forEach(a=>{const e=el(G,'fi-p',null,'button');el(e,'',nm(g,a.s),'small');ans(e,g,x,a.v);e.onclick=()=>T({s:a.s,i:-1},e)})});
@@ -3517,7 +3519,7 @@ function mine(id){const g=get(id);if(!g)return r.home();r.at(id);const o=R().loc
  K.btns([btn('Add this question',send,'main')]);keep();say('A question of your own, and one that is almost the same.');R().call('fire_mine',{g:id}).then(L=>r.live(f)&&list(L),()=>{})}
 
 /* ---------- older evenings ---------- */
-function eves(id){const g=get(id);if(!g)return r.home();r.at(id);let L=g.rounds.filter(x=>x.ph==='done'),B=null,end=0,busy=0;const row=x=>{const f=fun(g,x),b=el(B,'fi-last',null,'button');el(b,'',word(g,x),'b');el(b,'',Q_(x.qn,x.q),'p').dir='auto';el(b,'',new Date(ms(x.done)).toLocaleDateString('de-DE',{day:'numeric',month:'long'})+(f&&f.t?'. \u201C'+f.t+'\u201D':''),'small');b.onclick=()=>{tap();who(id,x,1,()=>eves(id))}},f=(sheet('eves',()=>open(id,'keep'),S=>{B=S;S.onscroll=()=>{if(S.scrollHeight-S.scrollTop-S.clientHeight<300)next()}}),r.no());L.forEach(row);
+function eves(id){const g=get(id);if(!g)return r.home();r.at(id);let L=g.rounds.filter(x=>x.ph==='done'),B=null,end=0,busy=0;const row=x=>{const f=fun(g,x),b=el(B,'fi-last',null,'button');el(b,'',word(g,x),'b');el(b,'',Q_(x.qn,x.q),'p').dir='auto';el(b,'',new Date(ms(x.done)).toLocaleDateString(GB,{day:'numeric',month:'long'})+(f&&f.t?'. \u201C'+f.t+'\u201D':''),'small');b.onclick=()=>{tap();who(id,x,1,()=>eves(id))}},f=(sheet('eves',()=>open(id,'keep'),S=>{B=S;S.onscroll=()=>{if(S.scrollHeight-S.scrollTop-S.clientHeight<300)next()}}),r.no());L.forEach(row);
  const next=()=>{if(end||busy||!r.live(f))return;busy=1;R().past(id,L.length?L[L.length-1].n:1e6).then(M=>{busy=0;if(!r.live(f))return;M=M.filter(x=>x.ph==='done'&&!L.some(y=>y.n===x.n));if(!M.length){end=1;if(!L.length)el(B,'fi-cap','The first evening is still to come.','p');return}M.forEach(row);L.push(...M)},()=>{busy=0;end=1})};next();K.btns([]);say('What happened by our fire.')}
 
 /* ---------- the fire is out ---------- */
