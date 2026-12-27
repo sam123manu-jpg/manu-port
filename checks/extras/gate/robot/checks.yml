@@ -21,6 +21,7 @@ jobs:
       app: ${{ steps.p.outputs.app }}
       rounds: ${{ steps.p.outputs.rounds }}
       copies: ${{ steps.p.outputs.copies }}
+      lists: ${{ steps.p.outputs.lists }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 80 }
@@ -34,7 +35,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 20
       matrix:
         group: ${{ fromJSON(needs.plan.outputs.groups) }}
         copy: ${{ fromJSON(needs.plan.outputs.copies) }}
@@ -46,6 +47,7 @@ jobs:
         env:
           GROUP: ${{ matrix.group }}
           ROUNDS: ${{ needs.plan.outputs.rounds }}
+          GATE_CHECKS: ${{ fromJSON(needs.plan.outputs.lists)[matrix.group] }}
   # these only warn, and nobody waits for them (warn.txt)
   look:
     needs: plan
