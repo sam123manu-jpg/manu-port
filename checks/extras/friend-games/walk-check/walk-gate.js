@@ -42,7 +42,8 @@ const phone=async(w,u,name,hash='',kind)=>{const x={name,kind,i:ALL.length,mails
  x.game=()=>x.T(k=>{const g=happyRing.games.find(g=>g.kind===k);return g?JSON.parse(JSON.stringify(g)):null},kind);
  /* the round that everybody is in: the oldest one that is not over */
  x.round=async()=>{const g=await x.game();return g&&[...g.rounds].reverse().find(r=>!KINDS[kind].over(r))||g&&g.rounds[0]||null};
- x.open=()=>x.T(k=>{const g=happyRing.games.find(g=>g.kind===k);if(g)happyTwo.go(g.id)},kind);
+ /* out of the cabin and in again, like somebody who comes back to the game */
+ x.open=async()=>{if(await x.T(()=>!!happyEmber.pet&&(happyEmber.closePet(),true)))await x.w(1300);await x.T(k=>{const g=happyRing.games.find(g=>g.kind===k);if(g)happyTwo.go(g.id)},kind);await x.w(500)};
  x.turn=async L=>{for(const[k,body]of L)await x.T(async([kind,k,body])=>{const g=happyRing.games.find(g=>g.kind===kind),r=[...g.rounds].reverse().find(r=>kind==='fire'?r.ph!=='done':!r.done);happyRing.turn(g.id,r.n,k,body);await happyRing.flush()},[kind,k,body])};
  x.make=async()=>{const r=await x.round();await x.turn(KINDS[kind].make(r,x.i));await x.open();await x.w(1200)};
  x.look=async()=>{const g=await x.game(),r=await x.round(),me=g.seats.find(s=>s.me).s;await x.turn(KINDS[kind].look(r,me,g.seats.filter(s=>!s.gone).map(s=>s.s)));await x.open();await x.w(900)};
