@@ -8314,7 +8314,7 @@ happyRing.kind('fire',{name:'Imposter by the Fire',link:4,
   /* a link is still open, and everybody who is here has answered: only who began knows whether somebody else is coming */if(a.ph==='ask'&&g.mine&&g.way&&a.n===1&&a.mine&&a.can&&(a.need||[]).every(i=>a.in.includes(i)))return{t:'Everybody here has answered',who:[],b:'Look'};
   return{who:[]}},
  /* my turn: an answer, or a point at somebody. Who came late or wrote the question does not point */
- mine(g){const a=g.rounds[0];return!a?null:a.ph==='ask'?a.mine?null:{t:'A new question',b:'Answer'}:a.ph==='argue'&&a.mine&&!a.own&&(!a.point||!(a.in||[]).includes(happyRing.me(g)))?{t:'The answers are open',b:'Look'}:null}});
+ mine(g){const a=g.rounds[0];return!a?null:a.ph==='ask'?a.mine?null:{t:'A new question',b:'Answer'}:a.ph==='argue'&&a.mine&&!a.own&&(!a.point||(a.in||a.sure)&&!(a.in||a.sure).includes(happyRing.me(g)))?{t:'The answers are open',b:'Look'}:null}});
 /* FIRE END */
 </script>
 <!-- DRAW END -->
