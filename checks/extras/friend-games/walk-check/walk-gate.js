@@ -19,7 +19,7 @@ const KINDS={
  hide:{name:'Hide Ember',least:2,most:6,door:/is hiding an Ember from you/,first:'.dw-hho,.dw-hpl',made:r=>!!r.mine,open:r=>!!r.open,over:r=>!!r.done,
   make:(r,i)=>[['hide',{r:r.room.r,x:2000+900*i,y:5000,p:1,ink:INK,say:null}]],look:()=>[['look',{}],['hunt',{f:[],m:[],over:true}]]}};
 /* the words on the host's one button, in the games of today and in the shared rule */
-const GO=/^(That.s all of us|Go on without .+|See who won( without .+| now)?|Open the answers|Start the hunt|Start without them|End the talk|Yes, go on|Go on anyway)$/;
+const GO=/^(That.s all of us|Go on without .+|See who won( without .+| now)?|Open the answers|Start the hunt|Start without .+|End the talk|Yes, go on|Go on anyway)$/;
 const HERE=Object.keys(KINDS).filter(k=>HTML.includes(`happyRing.kind('${k}'`)),WANT=(process.argv[4]||HERE.join()).split(',').filter(k=>HERE.includes(k));
 if(!WANT.length){console.log('this version has none of these games, nothing to test');process.exit(0)}
 

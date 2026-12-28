@@ -1,4 +1,4 @@
--- The round rule (migrate-35), tried in a test database that has everything up to 35: psql -q -At -f round-rule.sql. Every line must say "ok", none "BAD". People come one after the other, leave, come late, sleep
+-- The round rule (migrate-35), tried in a test database that has everything up to 35: psql -q -At -f round-rule.sql. Every line must say "ok", none "BAD". People come one after the other, leave, come late, sleep Since migrate-41 (28 Dec) this file only describes the rules up to 35: the rules of today are tried by sql37.py, sql40.py and fair41.py
 \set ON_ERROR_STOP 1
 create or replace function pg_temp.me(i int) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub', ('00000000-0000-4000-8000-00000000000'||i))::text, false), set_config('request.jwt.claim.sub','00000000-0000-4000-8000-00000000000'||i,false) $$;
 create or replace function pg_temp.id(i int) returns uuid language sql as $$ select ('00000000-0000-4000-8000-00000000000'||i)::uuid $$;

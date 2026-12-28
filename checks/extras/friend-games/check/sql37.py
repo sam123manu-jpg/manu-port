@@ -44,43 +44,31 @@ V=lambda a,g,b,yes=True:rpc(a,'ring_vote_put',g=g,who=seat(g,b),yes=yes)
 # --- rounds
 g,r=new('Manu',['Mia','Leo','Priya','Rosa']); m=r['game']['more']; t('three rounds, Manu is host, alone so far',m['count']==3 and m['host']==0 and m['alone'] and not m.get('nudge'))
 t('only the host says how many',E(rpc('Mia','ring_rounds',g=g,count=5),'not your game') and rpc('Manu','ring_rounds',g=g,count=5)['game']['more']['count']==5); t('not none, not a hundred',E(rpc('Manu','ring_rounds',g=g,count=0)) and E(rpc('Manu','ring_rounds',g=g,count=100)))
-# --- two quick friends in the first minutes: no majority
-hid('Manu',g,1); r=hid('Mia',g,1); m=more('Mia',g); t('two minutes in: Mia can not go on, not nudge. The vote is there, about anybody',not m['may'] and m['nudge']==[] and sorted(m['out'])==['0','2','3','4'] and m['need']==3)
-V('Mia',g,'Leo'); r=V('Manu',g,'Leo'); t('two of the four others are no majority',r['game']['more']['out']['2']=={'n':2,'mine':True} and see('Leo',g)['game'] is not None); t('Leo is asked whether he is still in',more('Leo',g).get('still') is True)
-r=rpc('Leo','ring_here',g=g); t('I am here: the votes are gone','still' not in r['game']['more'] and more('Mia',g)['out']['2']['n']==0)
-V('Mia',g,'Manu'); r=V('Mia',g,'Manu',False); t('a vote can be taken back',r['game']['more']['out']['0']['n']==0)
-V('Mia',g,'Manu'); T('Manu',g,1,'maps',{'on':['shop','town']}); t('any move of his is a sign of life',more('Mia',g)['out']['0']['n']==0); t('not about yourself',E(V('Mia',g,'Mia')))
+# --- in the first hours nobody can vote or go on. Who may vote when: fair41.py
+hid('Manu',g,1); r=hid('Mia',g,1); m=more('Mia',g); t('two minutes in: Mia can not go on, not nudge, not vote',not m['may'] and m['nudge']==[] and m['out']=={} and m['need']==2 and E(V('Mia',g,'Leo'),'not now')); t('not about yourself',E(V('Mia',g,'Mia')))
 t('no nudge in the first hours',E(rpc('Mia','ring_nudge',g=g,who=2),'nudged')); t('who still owes a turn can not nudge',E(rpc('Leo','ring_nudge',g=g,who=3)))
 # --- the nudge
 later(g,4); m=more('Mia',g); t('four hours later: Leo, Priya and Rosa can be nudged',sorted(m['nudge'])==[2,3,4]); r=rpc('Mia','ring_nudge',g=g,who=2); t('Leo has alerts: told',r['told'] is True and news('Leo','nudge')==1 and r['game']['more']['nudged']==[2])
 t('once a day, whoever does it',E(rpc('Manu','ring_nudge',g=g,who=2),'nudged')); r=rpc('Manu','ring_nudge',g=g,who=3); t('Priya has none: the page offers a line',r['told'] is False); t('Leo reads who knocked',more('Leo',g).get('knock')==1)
 cardinality=lambda g:q('select count(*) from ring_seat where game_id=%s and left_at is null',g)[0][0]
-V('Mia',g,'Leo'); V('Rosa',g,'Leo'); t('two of four: Leo is still in',see('Leo',g)['game'] is not None); V('Manu',g,'Leo'); t('the third one: out at once, no waiting. Rosa counts though she has not played',see('Leo',g)['game'] is None and cardinality(g)==4)
-r=rpc('Manu','ring_add',g=g,seats=[{'id':U['Leo']}]); t('and can be asked again',not E(r) and see('Leo',g)['game'] is not None)
+V('Mia',g,'Leo'); t('who has not played has no vote',E(V('Rosa',g,'Leo'))); r=V('Mia',g,'Leo',False); t('a vote can be taken back',r['game']['more']['out']['2']['n']==0); V('Mia',g,'Leo'); t('one of two: Leo is still in, and is asked',see('Leo',g)['game'] is not None and more('Leo',g).get('still') is True); V('Manu',g,'Leo'); t('the second one: out at once',see('Leo',g)['game'] is None and cardinality(g)==4)
+r=rpc('Manu','ring_add',g=g,seats=[{'id':U['Leo']}]); t('who was asked and never looked can be asked again',not E(r) and see('Leo',g)['game'] is not None)
 # --- the host goes on without the others
 r=rpc('Manu','ring_next',g=g,n=1,half=1); t('Manu goes on',R(r,1).get('open'))
-# --- how many it takes
-for k,need in((3,2),(4,2),(5,3)):
-    g,r=new('Manu',['Mia','Leo','Priya','Rosa'][:k-1]); q("delete from ring_game where began_by=%s and id<>%s",U['Manu'],g); W_=['Mia','Leo','Priya','Rosa'][:k-1]; t(f'{k} players: {need} votes',r['game']['more']['need']==need)
-    for i,w in enumerate(W_[1:]+[W_[0]]):
-        if w=='Mia' : break
-        V(w,g,'Mia'); here=see('Mia',g)['game'] is not None; t(f'{k} players, vote {i+1}',here==(i+1<need))
-        if not here: break
-    if k==3: V('Manu',g,'Mia'); t('three: both others, then out',see('Mia',g)['game'] is None)
 # --- a sleeping host is out, a random friend is host
 from collections import Counter
 H=Counter()
 for i in range(24):
     g,r=new('Manu',['Mia','Leo','Priya','Rosa']); q("delete from ring_game where began_by=%s and id<>%s",U['Manu'],g)
-    for w in('Manu','Mia','Leo','Priya'): hid(w,g,1)
-    V('Mia',g,'Manu'); V('Leo',g,'Manu'); r=V('Rosa',g,'Manu'); H[host(g)]+=1
+    for w in('Mia','Leo','Priya'): hid(w,g,1)
+    later(g,4); V('Mia',g,'Manu'); r=V('Leo',g,'Manu'); H[host(g)]+=1
 t('one of those who played, never Rosa who slept: '+str(H),set(H)=={'Mia','Leo','Priya'}); t('Manu is out, four are left',see('Manu',g)['game'] is None and r['game']['more']['host']!=0 and cardinality(g)==4)
 t('the new host may go on',rpc(host(g),'ring_next',g=g,n=1,half=1)['game'] is not None and q('select open_at is not null from ring_round where game_id=%s and n=1',g)[0][0])
 # --- the host abandons
 g,r=new('Manu',['Mia','Leo']); hid('Manu',g,1); hid('Mia',g,1); t('a stranger is no host',E(rpc('Manu','ring_abandon',g=g,next=9))); rpc('Manu','ring_abandon',g=g,next=2); t('he chose Leo, though Leo has not played',host(g)=='Leo' and cardinality(g)==2)
 g,r=new('Manu',['Mia','Leo']); hid('Mia',g,1); rpc('Manu','ring_abandon',g=g); t('by chance: Mia, she has played',host(g)=='Mia'); t('only a host hands it over',E(rpc('Leo','ring_abandon',g=g,next=1)))
 # --- two in the game
-g,r=new('Manu',['Mia'],1); hid('Manu',g,1); hid('Mia',g,1); r=hunt('Mia',g,1); m=r['game']['more']; t('two: no vote, but Mia is not stuck',m['out']=={} and m['may']); r=rpc('Mia','ring_next',g=g,n=1,half=2); t('she ends it without him: the only one who hunted wins',r['game']['done'] is not None and r['game']['more']['res']['win']==[1])
+g,r=new('Manu',['Mia'],1); hid('Manu',g,1); hid('Mia',g,1); r=hunt('Mia',g,1); m=r['game']['more']; t('two: no vote, and Mia can not end it',m['out']=={} and not m['may'] and E(rpc('Mia','ring_next',g=g,n=1,half=2)))
 # --- winner
 def play(g,n,who,w):   # w wins the round: the others are found at once
     for x in who: hid(x,g,n)
@@ -91,9 +79,8 @@ t('one each: Leo made them laugh, so he wins',r['game']['done'] and m['res']['wi
 g1=str(uuid.uuid4()); g2=str(uuid.uuid4()); t('not in the middle of a game',E(rpc('Mia','ring_again',g=(gx:=new('Mia',['Leo'])[0]),kind='hide',id=str(uuid.uuid4())),'not over'))
 r=rpc('Leo','ring_again',g=g,kind='hide',id=g1); t('another one: Leo is host, the same three',r['game']['id']==g1 and host(g1)=='Leo' and cardinality(g1)==3 and r['game']['more']['count']==3); r=rpc('Mia','ring_again',g=g,kind='hide',id=g2); t('Mia taps too: she lands in his',r['game']['id']==g1 and r.get('theirs'))
 g,r=new('Manu',['Mia','Leo'],3); play(g,1,W,'Mia'); play(g,2,W,'Leo'); r=play(g,3,W,'Manu'); t('one each and no laughs: they share it',r['game']['more']['res']['by']=='shared' and r['game']['more']['res']['win']==[0,1,2])
-# --- more and fewer rounds on the way
-g,r=new('Manu',['Mia'],1); hid('Manu',g,1); r=hid('Mia',g,1); t('the last round: no hiding for a next one',len(r['game']['rounds'])==1); r=rpc('Manu','ring_rounds',g=g,count=3); t('two more: the next place is there',len(r['game']['rounds'])==2); hunt('Manu',g,1); hunt('Mia',g,1); r=rpc('Manu','ring_rounds',g=g,count=1); t('no, that was it: the game is over',r['game']['done'] and 'res' in r['game']['more'])
-g,r=new('Manu',['Mia'],3); hid('Manu',g,1); hid('Mia',g,1); hid('Mia',g,2); t('never below what somebody has played',E(rpc('Manu','ring_rounds',g=g,count=1),'already played') and not E(rpc('Manu','ring_rounds',g=g,count=2)))
+# --- the number of rounds can change until the first one has opened
+g,r=new('Manu',['Mia'],1); r=hid('Manu',g,1); t('before it opens: three instead of one',rpc('Manu','ring_rounds',g=g,count=3)['game']['more']['count']==3); r=hid('Mia',g,1); t('it has opened, the next place is there',len(r['game']['rounds'])==2); t('now it stands',E(rpc('Manu','ring_rounds',g=g,count=5),'fixed') and E(rpc('Manu','ring_rounds',g=g,count=1),'fixed'))
 # --- nobody came
 g=str(uuid.uuid4()); r=rpc('Manu','ring_start',g=g,kind='hide',seats=[{'me':1},{'id':U['Mia']}],grp='true'); cd=r['game']['code']; hid('Manu',g,1); t('Mia is only asked: Manu is alone',more('Manu',g)['alone']); t('only he can end it',E(rpc('Mia','ring_end',g=g))); r=rpc('Manu','ring_end',g=g); t('ended: gone for both',r in('',None) and see('Manu',g)['game'] is None and see('Mia',g)['game'] is None and not any(x['id']==g for x in rpc('Mia','ring_all')['games'])); t('the link is dead, but known',rpc('Rosa','ring_sit',code=cd) is None and q('select data->>%s from ring_game where code=%s','ended',cd)[0][0]=='true')
 g=str(uuid.uuid4()); r=rpc('Manu','ring_start',g=g,kind='hide',seats=[{'me':1}],grp='true'); cd=r['game']['code']; rpc('Leo','ring_sit',code=cd); t('Leo just came in: too late to end it',E(rpc('Manu','ring_end',g=g),'somebody came'))
@@ -121,9 +108,9 @@ def anon(f,**a):
     except psycopg2.Error as e: q('rollback to savepoint x'); q('reset role'); return 'ERR '+e.pgerror.split('\n')[0]
 g=str(uuid.uuid4()); r=rpc('Manu','ring_start',g=g,kind='hide',seats=[{'me':1}],grp=True,tz='UTC'); cd=r['game']['code']; k1,k2=str(uuid.uuid4()),str(uuid.uuid4())
 r=anon('ring_come',code=cd,key=k1,name='Tina'); t('a guest sits down and gets the game with rounds and host',not E(r) and r['game']['more']['count']==3 and r['game']['more']['host']==0); t('a guest hears who has the only account',r['game']['more'].get('only') is None if E(r) else True)
-anon('ring_come',code=cd,key=k2,name='Udo'); v=anon('ring_as',key=k1,g=g,what='one'); t('three sit there: the only account is named, and nobody can vote it out',v['game']['more'].get('only')==0 and '0' not in v['game']['more']['out'] and '2' in v['game']['more']['out'])
+anon('ring_come',code=cd,key=k2,name='Udo'); v=anon('ring_as',key=k1,g=g,what='one'); t('three sit there: the only account is named, and nobody can vote it out',v['game']['more'].get('only')==0 and v['game']['more']['out']=={})
 v=anon('ring_as',key=k1,g=g,what='vote',a={'who':0,'yes':True}); t('the vote is refused',E(v,'not now'))
-v=anon('ring_as',key=k1,g=g,what='vote',a={'who':2,'yes':True}); t('two guests may vote about each other, nothing breaks',not E(v) and v['game']['more']['out']['2']['n']==1); v=anon('ring_as',key=k2,g=g,what='here'); t('and one says I am here',not E(v) and v['game']['more'].get('still') is None)
+v=anon('ring_as',key=k2,g=g,what='here'); t('an old page says I am here: nothing breaks',not E(v) and v['game']['more'].get('still') is None)
 rpc('Manu','ring_rounds',g=g,count=1); hid('Manu',g,1); rm=q("select data->'room'->>'r' from ring_round where game_id=%s and n=1",g)[0][0]
 for k in(k1,k2): anon('ring_as',key=k,g=g,what='put',a={'n':1,'k':'hide','body':{'x':5000,'y':5000,'p':1,'ink':INK,'r':rm}})
 rpc('Manu','ring_next',g=g,n=1,half=1); t('all have hidden, it goes on',see('Manu',g)['game']['rounds'][0].get('open') is not None)
