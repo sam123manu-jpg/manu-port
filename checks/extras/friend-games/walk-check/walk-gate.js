@@ -67,7 +67,7 @@ const look=async(X,n,o={})=>{const G=KINDS[X[0].kind],host=X.find(x=>x.host)||X[
  for(const x of X){const g=await until(async()=>{const g=await x.game();return g&&g.seats.filter(s=>!s.gone&&(s.here||s.me)).length===n&&g},25000);say(`${x.name} knows of ${n} people`,!!g,g===null?JSON.stringify(((await x.game()||{}).seats||[]).filter(s=>!s.gone).length):undefined);
   const t=await x.text();say(x.name+': no broken words on the page',!/\bundefined\b|\bNaN\b|\[object|\bnull\b/.test(t),(t.match(/.{0,30}(undefined|NaN|\[object|\bnull\b).{0,20}/)||[])[0]);
   const B=(await x.buttons()).filter(q=>GO.test(q.t)).map(q=>q.t);if(o.go!==undefined){if(x===host)await is(`the host ${o.go?'can':'cannot'} go on with ${n}`,async()=>(await x.buttons()).some(q=>GO.test(q.t))===o.go,o.go?14000:1500);else if(HTML.includes('ring_next'))say(x.name+' has no button of the host',!B.length,B.join())}
-  /* on the waiting page, so only who has done their part */if(x!==host&&n>1&&KINDS[x.kind].made(await x.round()||{}))await is('everybody reads who the host is',async()=>(await x.top()).includes(host.name),3000)}};
+  /* on the waiting page: who has done their part, while the round has not opened yet */const R_=await x.round()||{};if(x!==host&&n>1&&G.made(R_)&&!G.open(R_))await is('everybody reads who the host is',async()=>(await x.top()).includes(host.name),3000)}};
 const both=async(X,f,n)=>{for(const x of X)await is(`${x.name}: ${n}`,async()=>{await x.T(()=>happyRing.look());return f(await x.game())},25000)};
 /* everybody looks, one after the other, and the round ends by itself with the last one */
 const finish=async(X,o={})=>{const G=KINDS[X[0].kind],R=o.R;await both(X,g=>G.open(g.rounds.find(r=>r.n===R)||{}),'the second half is open');for(const x of X)await x.look();
