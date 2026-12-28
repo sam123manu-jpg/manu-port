@@ -9081,7 +9081,9 @@ function cardInfo(btn){var r=btn.closest('.r');if(!r||!window.happySlugOf)return
  if(!/^https:\/\/((upload|commons)\.wikimedia\.org|i\.ytimg\.com)\//.test(src))src='s/img/'+f.slug+'.jpg';/*LHB*/else src=src.replace(/(Special:FilePath\/[^?]+)\?width=\d+$/,'$1?width=500');
  return{slug:f.slug,kind:f.kind,title:f.title,img:src}}
 function paintHearts(){if(!feed||!window.happySlugOf)return;var bs=feed.querySelectorAll('[data-keep]');for(var i=0;i<bs.length;i++){var r=bs[i].closest('.r'),f=r&&window.happySlugOf(+r.dataset.i);var on=!!(f&&has(f.slug));bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-pressed',on);bs[i].setAttribute('aria-label',on?'محفوظ. لمسة لإزالته':'حفظ')}}
-window.happyKeep={tap:function(btn){keep(cardInfo(btn),btn)},has:has,open:open,client:loadSb,show:function(slug){renderList();var a=document.querySelector('#kepList .kep-it[data-slug="'+String(slug).replace(/["\\]/g,'')+'"] a');if(a)a.click();else open()}};
+window.happyKeep={tap:function(btn){keep(cardInfo(btn),btn)},has:has,open:open,client:loadSb,/*KPS*/show:function(slug){var t=[].filter.call(document.querySelectorAll('.hvd-n>u'),function(e){return e.offsetWidth})[0];if(!see(slug,t))open()},see:see};
+/*KPS: a saved thing opens on top of where you are. The address of its page is the one in the list, so it has your language */
+function see(slug,from,again){var it=items.filter(function(x){return x.slug===slug})[0];if(!it||!window.happySee)return false;var t=document.createElement('div');t.innerHTML=itemHtml(it);happySee.open({slug:it.slug,kind:it.kind,title:it.title,img:safeImg(it.img)||'',href:t.querySelector('a').getAttribute('href').split('?')[0],from:from},again);return true}
 if(feed){var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(paintHearts,30)});mo.observe(feed,{childList:true});paintHearts()}
 
 /* ---------- Kept in tab bar / header ---------- */
@@ -9128,9 +9130,7 @@ function renderList(){fixPics();var L=document.getElementById('kepList'),n=items
  if(a.length)h+='<p class="kep-g">هذا الأسبوع</p>'+a.map(itemHtml).join('');
  if(b.length)h+='<p class="kep-g">سابقًا</p>'+b.map(itemHtml).join('');
  L.innerHTML=h}
-function feedRow(slug){if(!feed||!window.happySlugOf)return null;var rs=feed.querySelectorAll('.r[data-i]');for(var i=0;i<rs.length;i++){var f=window.happySlugOf(+rs[i].dataset.i);if(f&&f.slug===slug)return rs[i]}return null}
-document.getElementById('kepList').addEventListener('click',function(e){var a=e.target.closest('.kep-it a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;var row=feedRow(a.closest('.kep-it').dataset.slug);if(!row)return;
- e.preventDefault();kepH=false;close(true);var go=function(){history.pushState({hx:'kepit'},'','#news');if(window.happyHome&&window.happyHome.isOpen)window.happyHome.close();/*LHB*/if(feed.hidden&&window.happySec)happySec('news');setTimeout(function(){row.scrollIntoView({block:'start'})},350)};setTimeout(go,250)});
+/*KPS*/document.getElementById('kepList').addEventListener('click',function(e){var a=e.target.closest('.kep-it a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;if(see(a.closest('.kep-it').dataset.slug,a.querySelector('.th')))e.preventDefault()});
 document.getElementById('kepList').addEventListener('click',function(e){var b=e.target.closest('.keep');if(!b)return;var it=b.closest('.kep-it');it.classList.add('gone');setTimeout(function(){unkeep(it.dataset.slug,true)},260)});
 
 /* ---------- Account ---------- */
@@ -9197,6 +9197,103 @@ if(localStorage.getItem(TOK)){var go=function(){loadSb().then(function(){return 
 })();
 </script>
 <!-- KEP END -->
+<!-- KPS START: a saved thing opens on top of the page you are on, one Back leads there again (28 Dec 2026). Manu: "There's no way to come back to this page". Before, it jumped into the Feed or left the app. The words, the picture and the clip come from its own page s/<slug>/, so they are there in every language. Source: happy-web/extras/smile-back/ -->
+<style id="kpsCss">
+.kps{--bar:#18141A;--bar-t:#18141A;display:flex;flex-direction:column;color:#FFF1E2;letter-spacing:0}
+.kps-g{position:absolute;inset:0;background:radial-gradient(90% 46% at 50% 24%,rgba(255,168,92,.17),transparent),#18141A;opacity:0;transition:opacity .26s}
+.kps.on .kps-g{opacity:1;transition-duration:.42s}
+.kps-b{position:relative;flex:1;min-height:0;display:flex;overflow:hidden auto;overscroll-behavior:contain;padding:calc(26px + env(safe-area-inset-top)) 24px 30px;-webkit-mask:linear-gradient(#000 calc(100% - 30px),transparent);mask:linear-gradient(#000 calc(100% - 30px),transparent)}
+.kps-i{width:min(100%,460px);margin:auto}
+.kps-m{position:relative;display:block;box-sizing:border-box;width:100%;aspect-ratio:4/3;margin:0;padding:0;border:9px solid #FFFCF6;border-radius:5px;background:#3A3138;color:inherit;font:inherit;text-align:start;rotate:-1.2deg;box-shadow:0 30px 46px -22px rgba(0,0,0,.85)}
+.kps-m img,.kps-m iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.kps-m.v{aspect-ratio:16/9;cursor:pointer}
+.kps-m.v.pl{rotate:none;transition:rotate .3s}
+.kps-y{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px -36px 0 0;border-radius:50%;background:#FFFCF6;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.34)}
+.kps-y svg{width:27px;height:27px;margin-right:4px;fill:#18181B}
+.kps-m.v:active .kps-y{transform:scale(.94)}
+.kps-m.f,.kps-m.n{aspect-ratio:auto;border:0;padding:28px 26px 30px;background:var(--c,#FFE169);color:#18181B}
+.kps-m.f{min-height:250px;padding-bottom:64px;cursor:pointer}
+.kps-m .kps-lab{display:block;margin-bottom:12px;font-size:14px;font-weight:650}
+.kps-m .kps-q{display:block;font-size:clamp(25px,7.2vw,32px);line-height:1.28;font-weight:750;letter-spacing:0}
+.kps-m .kps-a{display:none;margin-top:16px;font-size:20px;line-height:1.36;font-weight:580}
+.kps-m.op .kps-a{display:block}
+.kps-m small{position:absolute;inset-inline-start:26px;bottom:22px;font-size:15px;font-weight:650;color:#5A4A1C}
+.kps-m.op small{display:none}
+.kps h1{margin:26px 0 0;font:740 clamp(27px,7.7vw,36px)/1.08 var(--ft),'Lan Deva','Lan Arab',system-ui,sans-serif;letter-spacing:0;color:#FFF4E6;text-wrap:balance}
+.kps h1 em{font-style:normal;color:#FFC98A}
+.kps-m.n h1{margin:0;font-size:26px;line-height:1.28;color:#18181B}.kps-m.n h1 em{color:inherit}
+.kps-big{margin-bottom:8px;font-weight:800;line-height:1.2;letter-spacing:0}
+.kps-m ol{margin:14px 0 0;padding-inline-start:20px;font-size:17px;line-height:1.46}.kps-m li{margin-bottom:6px}
+.kps-act{margin-top:16px;font-size:16.5px;line-height:1.44}.kps-act b{display:block}
+.kps-sum{margin:12px 0 0;font-size:17.5px;line-height:1.46;color:#EBDCCF;text-wrap:pretty}
+.kps-meta{margin:12px 0 0;font-size:15px;line-height:1.7;color:#BFAFA8}
+.kps-meta a{display:inline-block;padding:6px 0;color:#FFF1E2!important;font-weight:650;text-underline-offset:4px;text-decoration-thickness:1px}
+.kps-meta:has(a+a){display:flex;flex-wrap:wrap;column-gap:22px}.kps-meta a+a{color:#BFAFA8!important;font-weight:500}
+.kps-t{position:relative;opacity:0;transition:opacity .16s}.kps.on .kps-t{opacity:1;transition:opacity .3s .14s}
+.kps-f{position:relative;flex:none;display:flex;justify-content:center;padding:6px 20px calc(20px + env(safe-area-inset-bottom));opacity:0;transition:opacity .16s}.kps.on .kps-f{opacity:1;transition:opacity .3s .14s}
+.kps-k{display:flex;align-items:center;gap:9px;min-height:50px;padding:0 18px 0 24px;border:0;border-radius:25px;background:#FFF1E2;color:#2A1A26;font:680 17px/1.2 var(--ft),'Lan Deva','Lan Arab',system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.kps-k::before{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:var(--ar) center/100% no-repeat;mask:var(--ar) center/100% no-repeat;--ar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16.500 10h-13M9 4.500 3.500 10 9 15.500'/%3E%3C/svg%3E")}
+[dir=rtl] .kps-k::before{transform:scaleX(-1)}
+.kps-k:active{transform:scale(.98)}@media(hover:hover){.kps-k:hover{background:#fff}}
+.kps :is(.kps-k,.kps-m,a):focus-visible{outline:3px solid #FFC98A;outline-offset:4px}
+@media(min-width:821px),(orientation:landscape) and (max-height:520px){
+.kps-b{padding-inline:max(40px,env(safe-area-inset-left))}
+.kps-i:not(.one){width:min(100%,1080px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:center}
+.kps-i.one{width:min(100%,560px)}
+.kps h1{margin-top:0;font-size:clamp(26px,3.5vw,48px)}.kps-sum{font-size:18.5px}
+.kps-f{padding-bottom:calc(34px + env(safe-area-inset-bottom))}}
+@media(orientation:landscape) and (max-height:520px){.kps-b{padding-block:18px 24px}.kps-f{padding-bottom:calc(10px + env(safe-area-inset-bottom))}.kps-m.f{min-height:180px}}
+@media(prefers-reduced-motion:reduce){.kps *{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<script id="kpsJs">
+window.happySee=(()=>{'use strict';
+const D=document,RM=matchMedia('(prefers-reduced-motion:reduce)'),OUT='cubic-bezier(.32,.72,0,1)',esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAPER={joke:'#FFE169',gold:'#FFE169',smart:'#BFE3FF',num:'#FFE169',simple:'#BFE3FF'},got=new Map();
+let L=null,cur=null,from=null,back=null,n=0;
+const $=q=>L.querySelector(q),mine=()=>history.state&&history.state.hx==='kps';
+/* its own page, once. Only the inside of <main>, and every class gets our own name, so no other style of the app reaches it */
+const page=href=>{if(!got.has(href))got.set(href,fetch(href).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const m=new DOMParser().parseFromString(t,'text/html').querySelector('main');if(!m)throw 0;m.querySelectorAll('script,style').forEach(e=>e.remove());/* the dot between two links would hang at the end of a line */m.querySelectorAll('.meta a+a').forEach(a=>{const t=a.previousSibling;if(t&&t.nodeType===3)t.remove()});m.querySelectorAll('[class]').forEach(e=>{e.className=[...e.classList].map(c=>'kps-'+c).join(' ')});return m}).catch(()=>{got.delete(href);return null}));return got.get(href)};
+function build(){L=D.createElement('div');L.className='kep-sh kps';L.setAttribute('role','dialog');L.setAttribute('aria-modal','true');
+ L.innerHTML='<div class="kps-g"></div><div class="kps-b"><div class="kps-i"></div></div><div class="kps-f"><button type="button" class="kps-k">رجوع</button></div>';D.body.appendChild(L);
+ L.addEventListener('click',e=>{if(e.target.closest('.kps-k'))return close();const m=e.target.closest('button.kps-m');if(m)return m.classList.contains('v')?play(m):flip(m);if(e.target.matches('.kps-b,.kps-i,.kps-g,.kps-f'))close()});
+ /* a short one has nothing to scroll: then the page under it must not move either */
+ L.addEventListener('wheel',e=>{const b=$('.kps-b');if(b.scrollHeight<=b.clientHeight+1||!b.contains(e.target))e.preventDefault()},{passive:false});
+ L.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const F=[...L.querySelectorAll('button,a[href],iframe')].filter(x=>x.offsetWidth),a=F[0],z=F[F.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}})}
+function flip(m){const o=m.classList.toggle('op');m.setAttribute('aria-expanded',o)}
+function play(m){const id=m.dataset.id;if(!id||m.querySelector('iframe'))return;const i=D.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&playsinline=1&rel=0';i.title=cur.title;i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;m.classList.add('pl');m.querySelector('.kps-y').remove();m.appendChild(i);window.happyHush&&happyHush.set('see',true)}
+/* what we know already stands there at once: picture and title. The rest comes with its page */
+function draw(x){const k=x.kind,I=$('.kps-i'),pic=/(^|\/)s\/img\//.test(x.img)?'':x.img,id=k==='clip'&&(/\/vi\/([\w-]{11})\//.exec(x.img)||[])[1]||'';I.className='kps-i'+(PAPER[k]?' one':'');L.setAttribute('aria-label',x.title);
+ const im=pic?`<img alt="" src="${esc(pic)}">`:'',h=`<div class="kps-t"><h1>${esc(x.title)}</h1><div class="kps-r"></div></div>`;
+ I.innerHTML=k==='clip'?`<button type="button" class="kps-m v" data-id="${id}" aria-label="تشغيل الفيديو: ${esc(x.title)}">${im}<span class="kps-y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>${h}`
+  :k==='num'||k==='simple'?`<div class="kps-m n" style="--c:${PAPER[k]}"><h1>${esc(x.title)}</h1></div><div class="kps-t"><div class="kps-r"></div></div>`
+  :PAPER[k]?`<button type="button" class="kps-m f" style="--c:${PAPER[k]}" aria-expanded="false"><span class="kps-q">${esc(x.title)}</span></button>`
+  :`<div class="kps-m">${im}</div>${h}`;
+ I.querySelectorAll('.kps-m img').forEach(i=>i.onerror=()=>i.remove())}
+function fill(x,m){const M=$('.kps-m'),r=$('.kps-r'),q=s=>m.querySelector(s),flat=e=>{e.animate&&!RM.matches&&e.animate([{opacity:0},{opacity:1}],{duration:240})};
+ if(M.matches('.f')){const f=q('.kps-flip');if(!f)return;M.innerHTML=f.innerHTML;if(f.style.getPropertyValue('--c'))M.style.setProperty('--c',f.style.getPropertyValue('--c'));M.querySelectorAll('.kps-lab,small').forEach(flat);return}
+ const h=q('h1'),p=q('.kps-panel');
+ if(M.matches('.n')){if(p){M.innerHTML=p.innerHTML;if(p.style.getPropertyValue('--c'))M.style.setProperty('--c',p.style.getPropertyValue('--c'));flat(M.firstElementChild)}}
+ else if(h)$('h1').innerHTML=h.innerHTML;
+ const v=q('button.kps-media');if(v&&M.matches('.v'))M.dataset.id=v.dataset.id;
+ /* the sharp picture takes the place of the small one when it is unpacked */
+ const i=q('.kps-media img');if(i&&!M.querySelector('iframe')){const s=i.getAttribute('src'),o=M.querySelector('img');if(!o||o.getAttribute('src')!==s&&!M.matches('.v')){const z=new Image;z.alt='';z.src=s;(z.decode?z.decode():Promise.resolve()).then(()=>{if(cur!==x||M.querySelector('iframe'))return;const e=M.querySelector('img');e?e.replaceWith(z):M.prepend(z);if(!e)flat(z)},()=>{})}}
+ if(r){r.replaceChildren(...m.querySelectorAll('.kps-sum,.kps-meta'));flat(r)}}
+/* it grows out of the small picture that was tapped, and goes back into it when that still stands there */
+const seen=e=>{if(!e||!e.isConnected||!e.checkVisibility||!e.checkVisibility())return null;const r=e.getBoundingClientRect();return r.width>8&&r.bottom>0&&r.top<innerHeight?r:null};
+function fly(out){const M=$('.kps-m'),a=seen(from),z=M.getBoundingClientRect();if(RM.matches||!M.animate)return;const w=M.offsetWidth,s=a?Math.max(a.width/w,.06):.94,k=a?{transform:`translate(${a.x+a.width/2-z.x-z.width/2}px,${a.y+a.height/2-z.y-z.height/2}px) scale(${s})`,opacity:.0}:{transform:'translateY(14px) scale(.96)',opacity:0},K=out?[{},...(a?[{opacity:1,offset:.6}]:[]),k]:[k,...(a?[{opacity:1,offset:.2}]:[]),{}];
+ M.animate(K,{duration:out?260:420,easing:OUT,fill:out?'forwards':'none'})}
+/* x = {slug, kind, title, img, href, from}. again = from the history (reload, forward): the step is there already */
+function open(x,again){if(!L)build();if(cur&&cur.slug===x.slug)return;const me=++n;if(!cur)back=D.activeElement;cur=x;from=x.from||null;if(!again)try{history.pushState({hx:'kps',s:x.slug},'',location.href)}catch(e){}
+ draw(x);$('.kps-b').scrollTop=0;void L.offsetWidth;L.classList.add('on');fly();setTimeout(()=>{if(cur===x)$('.kps-k').focus({preventScroll:true})},60);
+ page(x.href).then(m=>{if(m&&cur===x&&n===me)fill(x,m.cloneNode(true))})}
+function close(pop){if(!cur)return;cur=null;const me=++n;window.happyHush&&happyHush.set('see',false);fly(1);L.classList.remove('on');setTimeout(()=>{if(n===me)$('.kps-i').replaceChildren()},300);if(pop!==true&&mine())history.back();if(back&&back.isConnected)try{back.focus({preventScroll:true})}catch(e){}back=null}
+const again=()=>{const s=mine()&&history.state.s;if(s&&!(cur&&cur.slug===s)&&!(window.happyKeep&&happyKeep.see(s,null,1)))history.back()};
+addEventListener('popstate',()=>{if(mine())again();else close(true)});if(mine())setTimeout(again,700);
+D.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){e.preventDefault();e.stopImmediatePropagation();close()}},true);
+addEventListener('happy:gone',()=>close());
+return{open,close,get on(){return!!cur}}})();
+</script>
+<!-- KPS END -->
 <!-- FIX20 START: whole-platform fix pass (20 Dec 2026, thread "Audit the whole platform with Neon"). Feed Heavy/Low offers gentler places, no second mood question right after Home, one quiet next step at some section ends. Source: happy-web/extras/fix20/ (fix20.html + patch.py, idempotent). Prefix fx-. -->
 <style id="fixCss">
 html.fx-nomood #news .stack>.mood{display:none}
@@ -14274,7 +14371,7 @@ function wmArt(b,now){const c=b&&b.querySelector('canvas'),w=c?c.offsetWidth:0,h
 let petTipT=0;
 function petTipEnd(){if(!petTipOn)return;petTipOn=0;clearTimeout(petTipT);const b=document.querySelector('.pet-tip');if(b){b.classList.remove('on');setTimeout(()=>b.remove(),380)}}
 function petTip(){if(LS.get('happy.pet.did',0)||LS.get('happy.pet.tip',0)>=3)return;
- const no=/*BTW*/window.happyQuiet&&happyQuiet()||/*NWS*/window.happyNews&&happyNews.up||/*ONB*/(window.happyOnb&&happyOnb.busy)||!homeOpen()||hidden||sheetOn||resting||pet||party||breathing||meal||dance||peek||TW||lastK!=='home'||E.a<.9||document.hidden||document.elementFromPoint(E.x,E.y)!==HIT||document.querySelector('.emh-tip,.emb-toast[style*="opacity: 1"]');
+ const no=/*BTW*/window.happyQuiet&&happyQuiet()||/*HGL: not while she moves*/document.documentElement.classList.contains('gdt-tw')||/*NWS*/window.happyNews&&happyNews.up||/*ONB*/(window.happyOnb&&happyOnb.busy)||!homeOpen()||hidden||sheetOn||resting||pet||party||breathing||meal||dance||peek||TW||lastK!=='home'||E.a<.9||document.hidden||document.elementFromPoint(E.x,E.y)!==HIT||document.querySelector('.emh-tip,.emb-toast[style*="opacity: 1"]');
  if(no){petTipT=setTimeout(petTip,1500);return}
  LS.set('happy.pet.tip',LS.get('happy.pet.tip',0)+1);const b=document.createElement('button');b.type='button';b.className='pet-tip';/*ONB*/b.textContent='هيا إلى كوخي';b.onclick=()=>openPet('home');document.body.appendChild(b);
  b.style.transform=/*GDT*/window.happyGood&&innerWidth<=760?`translate(${Math.round(VW-12-b.offsetWidth)}px,${Math.round(/*BTW: over the print, not on it*/Math.min(E.y-E.r*2.9-46,((document.querySelector('#gdt .gdt-p')||document.body).getBoundingClientRect().top||1e4)-52))}px)`:`translate(${Math.round(E.x-E.r*1.5-b.offsetWidth)}px,${Math.round(E.y-E.r*1.1-22)}px)`;void b.offsetWidth;b.classList.add('on');petTipOn=performance.now();petTipT=setTimeout(petTipEnd,7600)}
@@ -20663,7 +20760,7 @@ html.phn-doc :is(.snd-sheet,.hnv-pan,.jar-card,.futv-in,.pcv-in,.fru-sl,.bk-open
 </style>
 <script id="hldJs">
 (()=>{'use strict';const R=document.documentElement,B=document.body,V=window.visualViewport;if(!window.ResizeObserver)return;
-const SC='.xpc,.mpc,.nws,.ntc-p,.h4-bx,.bk-open,.snd-sheet,.hnv-pan,.kep-pan,.fh-sc,.cw-sc,.fru-wel,.fru-sl,.det-one,.rd-chs,.rds,.jar-sh,.jar-card,.jar-all,.emb-sh,.futv-in,.pcv-in,.frs-pan,#lnS,.hlp,.ck-pg,.jg-pg,.fr-l,.dw-rl,.dw-sc,.gft-sc,textarea';
+const SC='.xpc,.mpc,.nws,.ntc-p,.h4-bx,.bk-open,.snd-sheet,.hnv-pan,.kep-pan,.kps-b,.fh-sc,.cw-sc,.fru-wel,.fru-sl,.det-one,.rd-chs,.rds,.jar-sh,.jar-card,.jar-all,.emb-sh,.futv-in,.pcv-in,.frs-pan,#lnS,.hlp,.ck-pg,.jg-pg,.fr-l,.dw-rl,.dw-sc,.gft-sc,textarea';
 /* data-st = everything in this box is on the screen, there is nothing to scroll */
 const fit=e=>{const s=e.scrollHeight>e.clientHeight+1?null:e.matches('.dw-sc')&&e.scrollWidth>e.clientWidth+1?'x':'';if(s!==e.getAttribute('data-st'))s===null?e.removeAttribute('data-st'):e.setAttribute('data-st',s)};
 const seen=new WeakSet,ro=new ResizeObserver(l=>{for(const e of new Set(l.map(x=>x.target.matches(SC)?x.target:x.target.parentElement)))if(e&&e.matches(SC))fit(e)});
