@@ -1,8 +1,8 @@
-/* node host-gate.js <happy folder> [folder for pictures] [parts]: what lies around the rounds, on several made-up phones with the real rules in the test database (35, 30, 37 in the template g37).
+/* node host-gate.js <happy folder> [folder for pictures] [parts]: what lies around the rounds, on several made-up phones with the real rules in the test database.
    Parts: play (rounds chosen, windows, nudge, the vote, the winner, another one), go (the host hands over, by hand and by chance), end (nobody came), two (two in Hide Ember). Must say "the game around the rounds works" */
 const path=require('path'),fs=require('fs'),{execFileSync,execSync}=require('child_process');const F=path.resolve(process.argv[2]||''),OUT=process.argv[3]&&process.argv[3]!=='-'?process.argv[3]:'';
 const SITE=fs.mkdtempSync('/tmp/hst-');fs.symlinkSync(F,SITE+'/happy');process.on('exit',()=>fs.rmSync(SITE,{recursive:true,force:true}));
-const QA=process.env.QA||'/home/user/qa',DB='flow_hst',PORT='5614';Object.assign(process.env,{SITE,DB,PR:PORT,TPL:process.env.TPL||'g37'});execFileSync('bash',[QA+'/pg/db37.sh',DB,PORT],{stdio:'ignore'});
+const QA=process.env.QA||'/home/user/qa',DB='flow_hst',PORT='5619';Object.assign(process.env,{SITE,DB,PR:PORT});execFileSync('bash',[QA+'/pg/db.sh',DB,PORT],{stdio:'ignore'});
 const PS=`psql -h /tmp/hpg -p 5497 -U postgres -d ${DB} -q -At -v ON_ERROR_STOP=1 `,sql=q=>execFileSync('psql',['-h','/tmp/hpg','-p','5497','-U','postgres','-d',DB,'-q','-At','-c',q]).toString().trim();
 const K=require(QA+'/t/kit.js'),{L}=K,wait=t=>new Promise(r=>setTimeout(r,t));let port,b,good=0,bad=0,pics=0;
 const no=(n,g)=>{bad++;console.log('BAD ',n,g===undefined?'':'| got '+g)},yes=n=>{good++;if(process.env.V)console.log('ok  ',n)};
