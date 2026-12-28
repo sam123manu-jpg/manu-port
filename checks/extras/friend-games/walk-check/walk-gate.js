@@ -14,7 +14,7 @@ const QA=process.env.QA||'/home/user/qa',PORT=String(5800+process.pid%180),DB='f
 const INK=[[0x445533,0,200,200,4,4]];
 const KINDS={
  fire:{name:'Imposter by the Fire',least:3,most:6,door:/kept a chair for you by the fire/,first:'.fi-ask',made:r=>!!r.mine,open:r=>r.ph!=='ask',over:r=>r.ph==='done',
-  make:(r,i)=>[['answer',r.k==='num'?{v:7+i}:r.k==='ink'?{ink:[[0,0,200,200,40,40]]}:r.k==='who'?{s:0}:{t:'Answer '+i}]],
+  make:(r,i)=>[['answer',r.k==='num'?{v:7+i}:r.k==='ink'?{ink:[[0,0,200,200,40,40]]}:{t:'Answer '+i}]],
   look:(r,me,seats)=>[['point',{s:seats.find(s=>s!==me)}],['ready',{}]]},
  hide:{name:'Hide Ember',least:2,most:6,door:/is hiding an Ember from you/,first:'.dw-hho,.dw-hpl',made:r=>!!r.mine,open:r=>!!r.open,over:r=>!!r.done,
   make:(r,i)=>[['hide',{r:r.room.r,x:2000+900*i,y:5000,p:1,ink:INK,say:null}]],look:()=>[['look',{}],['hunt',{f:[],m:[],over:true}]]}};
@@ -43,7 +43,7 @@ const phone=async(w,u,name,hash='',kind)=>{const x={name,kind,i:ALL.length,mails
  /* the round that everybody is in: the oldest one that is not over */
  x.round=async()=>{const g=await x.game();return g&&[...g.rounds].reverse().find(r=>!KINDS[kind].over(r))||g&&g.rounds[0]||null};
  /* out of the cabin and in again, like somebody who comes back to the game */
- x.open=async()=>{if(await x.T(()=>!!happyEmber.pet&&(happyEmber.closePet(),true)))await x.w(1300);await x.T(k=>{const g=happyRing.games.find(g=>g.kind===k);if(g)happyTwo.go(g.id)},kind);await x.w(500)};
+ x.open=async()=>{if(await x.T(()=>!!happyEmber.pet&&(happyEmber.closePet(),true)))await x.w(1300);await x.T(k=>{const g=happyRing.games.find(g=>g.kind===k);if(g)happyTwo.go(g.id)},kind);await x.w(500);/* closing it offers once to keep the seat */if(await x.press(/^Not now$/)){await x.w(900);await x.T(k=>{const g=happyRing.games.find(g=>g.kind===k);if(g)happyTwo.go(g.id)},kind);await x.w(500)}};
  x.turn=async L=>{for(const[k,body]of L)await x.T(async([kind,k,body])=>{const g=happyRing.games.find(g=>g.kind===kind),r=[...g.rounds].reverse().find(r=>kind==='fire'?r.ph!=='done':!r.done);happyRing.turn(g.id,r.n,k,body);await happyRing.flush()},[kind,k,body])};
  x.make=async()=>{const r=await x.round();await x.turn(KINDS[kind].make(r,x.i));await x.open();await x.w(1200)};
  x.look=async()=>{const g=await x.game(),r=await x.round(),me=g.seats.find(s=>s.me).s;await x.turn(KINDS[kind].look(r,me,g.seats.filter(s=>!s.gone).map(s=>s.s)));await x.open();await x.w(900)};
@@ -73,12 +73,12 @@ const both=async(X,f,n)=>{for(const x of X)await is(`${x.name}: ${n}`,async()=>{
 const finish=async(X,o={})=>{const G=KINDS[X[0].kind],R=o.R;await both(X,g=>G.open(g.rounds.find(r=>r.n===R)||{}),'the second half is open');for(const x of X)await x.look();
  await both(X,g=>{const r=g.rounds.find(r=>r.n===R);return r&&G.over(r)},'it is over by itself, after the last one');const W=[];for(const x of X){const g=await x.game();W.push(JSON.stringify((r=>r.win||r.res||[r.imp,r.how])(g.rounds.find(r=>r.n===R))))}say('every phone says the same end',new Set(W).size===1,W.join(' / ').slice(0,300));for(const x of X)await x.sh('end')};
 
-const group=async(w,kind)=>{const M=await phone(w,w.A,'Manu','',kind);M.host=1;await M.T(k=>happyRing.start({kind:k,seats:[{me:1}],grp:true}),kind);await M.open();await M.w(1500);await M.make();await M.sh('alone');M.hash=await M.T(k=>{const u=happyRing.share(happyRing.games.find(g=>g.kind===k),'all').url;return u.slice(u.indexOf('?'))},kind);return M};
+const group=async(w,kind)=>{const M=await phone(w,w.A,'Manu','',kind);M.host=1;await M.T(k=>happyRing.start({kind:k,seats:[{me:1}],grp:true}),kind);await M.open();await M.w(1500);await M.make();await M.sh('alone');/* the link goes out, like a person does it */if(await M.press(/^Send the link$/))await M.w(1200);await M.open();await M.w(900);await M.sh('sent');M.hash=await M.T(k=>{const u=happyRing.share(happyRing.games.find(g=>g.kind===k),'all').url;return u.slice(u.indexOf('?'))},kind);return M};
 const NEW=['Tom','Ana','Ben','Cleo','Dan','Eva'];
 /* so many people, one link, the whole round */
 const link=n=>async kind=>{const G=KINDS[kind];if(n<G.least)return;const w=await K.world(0,{bare:1}),M=await group(w,kind),X=[M];await look(X,1,{go:false});
  for(let i=1;i<n;i++){const x=await phone(w,null,NEW[i-1],M.hash,kind);await is(x.name+' reads what the link is for',async()=>G.door.test(await x.text()),9000);await x.sh('door');const ok=await come(x);say(x.name+' gets to the first move',ok===true,await x.top());if(ok!==true){await x.sh('stuck');return}
-  say('the first move comes before the email',!x.asked);await x.sh('first');X.push(x);await look(X,i+1);await x.make();await x.sh('waits');await look(X,i+1,{go:i+1>=G.least});await M.sh('host')}
+  say('the first move comes before the email',!x.asked);await x.sh('first');X.push(x);await look(X,i+1);await x.make();await x.sh('waits');/* the last place is taken: nobody else can come, so it goes on by itself */await look(X,i+1,i+1===G.most?{}:{go:i+1>=G.least});await M.sh('host')}
  if(n===G.most){const x=await phone(w,null,NEW[n-1],M.hash,kind);const r=await come(x,{full:1});await x.sh('no-place');say('the seventh reads that it is full before any email',r==='full'&&!x.asked);await x.w(1500);const g=await x.game();say('and has no seat',!g);say('and is not left with an empty page',(await x.top()).length>20)}
  /* the link is still open (or full): the host says that this is everybody */if(!await until(async()=>G.open(await M.round()),2500)){const t=await M.press(GO);say('the host goes on',!!t);await M.w(900);if(!G.open(await M.round()))await M.press(GO)}
  await finish(X,{R:1})};
