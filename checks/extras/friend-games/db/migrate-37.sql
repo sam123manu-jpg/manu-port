@@ -1,11 +1,11 @@
 -- Happember: a game has rounds, a host and a winner (28 Dec 2026). NOT RUN on the real database yet.
--- Runs after migrate-35 (the round rule, ring_go) and works for every game that sits on ring. Safe to run twice. Way back: undo-37.sql, then migrate-35 once more
+-- Runs after migrate-35 (the round rule, ring_go) and migrate-36 (friends without an account) and works for every game that sits on ring. Safe to run twice. Way back: undo-37.sql, then migrate-35 once more
 -- Manu decided on 27 Dec 2026: the host says how many rounds. Who wins the set wins the game, and winning feeds Ember's flame next to the laughs. No timer, nobody is thrown out for being slow.
 --   A host who goes may choose the next one, else it is one of the friends by chance. Taking somebody out is a vote of more than half of the other players, never one person alone. A game that nobody joined can be ended. A friendly nudge for who has not played in some time.
 -- ring_game.data: count = so many rounds (none = goes on for ever, games from before), res = who won, again = the game that came after, ended = nobody ever came
 begin;
 set local lock_timeout = '4s';
-do $$ begin if to_regprocedure('public.ring_next(uuid,int,int)') is null then raise exception 'migrate-35 is missing'; end if; end $$;
+do $$ begin if to_regprocedure('public.ring_next(uuid,int,int)') is null then raise exception 'migrate-35 is missing'; end if; if to_regprocedure('public.ring_me()') is null then raise exception 'migrate-36 is missing'; end if; end $$;
 
 create table if not exists public.ring_vote (          -- "go on without Tom": who says so
   game_id uuid not null,
@@ -120,7 +120,7 @@ create or replace function public.ring_more(g uuid, u uuid) returns jsonb langua
 declare p public.ring_game; w record; me smallint; host smallint; o jsonb; el int; nu smallint[]; ou smallint[];
 begin
   select * into p from public.ring_game x where x.id = g;
-  select s.seat into me from public.ring_seat s where s.game_id = g and s.user_id = u and s.left_at is null;
+  select s.seat into me from public.ring_seat s where s.game_id = g and (s.user_id = u or (s.user_id is null and s.guest = u)) and s.left_at is null;
   host := public.ring_hostseat(g);
   o := jsonb_strip_nulls(jsonb_build_object('count', p.data -> 'count', 'host', host, 'res', p.data -> 'res', 'again', p.data -> 'again')) || public.ring_score(g);
   if p.done_at is not null or me is null then return o; end if;
@@ -131,6 +131,8 @@ begin
   if exists (select 1 from public.ring_vote v where v.game_id = g and v.who = me) then o := o || '{"still":true}'; end if;
   if exists (select 1 from public.ring_poke k where k.game_id = g and k.who = me and k.k = 'nudge' and k.n = w.n and k.half = w.half) and me = any (w.owes) then
     o := o || jsonb_build_object('knock', (select k.by_seat from public.ring_poke k where k.game_id = g and k.who = me and k.k = 'nudge' order by k.at desc limit 1)); end if;
+  -- the only one with an account: nobody can take them out, the game would be gone for all. The page says how to go on
+  if public.ring_only(g) is distinct from null and public.ring_only(g) <> me then o := o || jsonb_build_object('only', public.ring_only(g)); end if;
   select array_agg(x) into ou from unnest(public.ring_people(g)) x where public.ring_votable(g, x, me);
   o := o || jsonb_build_object('need', public.ring_votes_need(g)) || jsonb_build_object('out', coalesce((select jsonb_object_agg(x, jsonb_build_object('n', (select count(*) from public.ring_vote v where v.game_id = g and v.who = x), 'mine', exists (select 1 from public.ring_vote v where v.game_id = g and v.who = x and v.seat = me))) from unnest(ou) x), '{}'::jsonb));
   if not me = any (w.made) then return o; end if;
@@ -144,8 +146,10 @@ create or replace function public.ring_nudgable(g uuid, s smallint, since timest
      and not exists (select 1 from public.ring_poke k where k.game_id = g and k.who = s and k.k = 'nudge' and k.at > now() - interval '20 hours') $$;
 -- the vote to take somebody out: any time, about anybody, the host too. More than half of the OTHER players say so: two of three, two of four, three of five, three of six. The last vote that is needed does it at once.
 -- With two in the game there is no vote
+create or replace function public.ring_only(g uuid) returns smallint language sql stable security definer set search_path = '' as $$
+  select case when count(*) = 1 then min(s.seat) end from public.ring_seat s where s.game_id = g and s.left_at is null and s.user_id is not null $$;
 create or replace function public.ring_votable(g uuid, s smallint, me smallint) returns boolean language sql stable security definer set search_path = '' as $$
-  select coalesce(s <> me and s = any (public.ring_people(g)) and me = any (public.ring_people(g)) and cardinality(public.ring_people(g)) >= 3 and exists (select 1 from public.ring_game p where p.id = g and p.done_at is null), false) $$;
+  select coalesce(s <> me and s = any (public.ring_people(g)) and me = any (public.ring_people(g)) and cardinality(public.ring_people(g)) >= 3 and s is distinct from public.ring_only(g) and exists (select 1 from public.ring_game p where p.id = g and p.done_at is null), false) $$;
 create or replace function public.ring_votes_need(g uuid) returns int language sql stable security definer set search_path = '' as $$
   select ((cardinality(public.ring_people(g)) - 1) / 2 + 1)::int $$;
 
@@ -185,7 +189,7 @@ begin
     -- "are you still in?", once for each half
     insert into public.ring_poke (game_id, n, half, who, by_seat, k) values (g, w.n, w.half, s, me, 'still');
     select x.user_id into u from public.ring_seat x where x.game_id = g and x.seat = s;
-    perform public.push_add(u, case when public.cir_linked(u, auth.uid()) then auth.uid() end, 'still', g, '0 seconds');
+    if u is not null then perform public.push_add(u, case when public.cir_linked(u, auth.uid()) then auth.uid() end, 'still', g, '0 seconds'); end if;
   end if;
   return public.ring_out(g);
 end $$;
@@ -235,6 +239,15 @@ begin
   update public.ring_seat s set left_at = now() where s.game_id = g and s.left_at is null;
   update public.ring_game x set done_at = now(), at = now(), free = 0, data = x.data || '{"ended":true}' where x.id = g;
 end $$;
+-- a friend without an account can sit in more than one game: the first one, and the one after it. The account brings all of them along
+create or replace function public.ring_brought() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  update public.ring_seat s set user_id = new.user_id, guest = null, name = null where s.guest = old.guest and s.user_id is null and s.left_at is null and s.game_id <> new.game_id
+    and not exists (select 1 from public.ring_seat x where x.game_id = s.game_id and x.user_id = new.user_id);
+  return null;
+end $$;
+drop trigger if exists ring_brought on public.ring_seat;
+create trigger ring_brought after update of user_id on public.ring_seat for each row when (old.user_id is null and new.user_id is not null and old.guest is not null) execute function public.ring_brought();
 -- the same people, any game, and who taps is the host. Two tap at the same moment: the second one lands in the game of the first
 create or replace function public.ring_again(g uuid, kind text, id uuid, count int default null, tz text default 'UTC') returns jsonb language plpgsql security definer set search_path = '' as $$
 declare me smallint := public.ring_mine(g); u uuid := auth.uid(); p public.ring_game; k public.ring_kind; s record; i int := 1; old uuid;
@@ -249,21 +262,28 @@ begin
   perform 1 from public.circle_me c where c.user_id = u for update;
   if public.ring_places(u, k.kind) >= k.places then raise exception 'six games'; end if;
   if (select count(*) from public.ring_game x where x.began_by = u and x.began_at > now() - interval '24 hours') >= 20 then raise exception 'too many today'; end if;
-  if (select count(*) from public.ring_seat x where x.game_id = g and x.left_at is null and x.user_id is not null) < k.least then raise exception 'too few'; end if;
+  if (select count(*) from public.ring_seat x where x.game_id = g and x.left_at is null and (x.user_id is not null or x.guest is not null)) < k.least then raise exception 'too few'; end if;
   insert into public.ring_game (id, kind, maker_id, began_by, tz, data) values (ring_again.id, k.kind, u, u, coalesce((select t.name from pg_catalog.pg_timezone_names t where t.name = ring_again.tz limit 1), 'UTC'), jsonb_build_object('count', greatest(1, least(9, coalesce(ring_again.count, (p.data ->> 'count')::int, 3)))));
   insert into public.ring_seat (game_id, seat, user_id, joined_at, seen_at) values (ring_again.id, 0, u, now(), now());
   -- everybody who still sat there. Not who has blocked me or whom I have blocked
-  for s in select x.user_id from public.ring_seat x where x.game_id = g and x.left_at is null and x.user_id is not null and x.user_id <> u
-      and not exists (select 1 from public.circle_blocks b where (b.owner_id = u and b.person_id = x.user_id) or (b.owner_id = x.user_id and b.person_id = u)) order by x.seat limit k.most - 1 loop
-    insert into public.ring_seat (game_id, seat, user_id) values (ring_again.id, i, s.user_id); i := i + 1;
+  for s in select x.user_id, x.guest, x.name from public.ring_seat x where x.game_id = g and x.left_at is null and (x.user_id is not null or x.guest is not null) and x.user_id is distinct from u
+      and not exists (select 1 from public.circle_blocks b where x.user_id is not null and ((b.owner_id = u and b.person_id = x.user_id) or (b.owner_id = x.user_id and b.person_id = u))) order by x.seat limit k.most - 1 loop
+    insert into public.ring_seat (game_id, seat, user_id, guest, name) values (ring_again.id, i, s.user_id, s.guest, case when s.guest is not null then s.name end); i := i + 1;
   end loop;
   update public.ring_game x set data = x.data || jsonb_build_object('again', ring_again.id) where x.id = g;
   perform public.ring_go(ring_again.id);
   return public.ring_out(ring_again.id);
 end $$;
 
+-- a friend without an account who came along from the game before has no link of his own. That is no empty chair
+do $m$ declare s text := pg_get_functiondef('public.ring_json(uuid,uuid)'::regprocedure); a text := '(s.user_id is null and s.code is null)'; begin
+  if position('(s.user_id is null and s.guest is null and s.code is null)' in s) > 0 then return; end if;
+  if position(a in s) = 0 then raise exception 'ring_json is different'; end if;
+  execute replace(s, a, '(s.user_id is null and s.guest is null and s.code is null)');
+end $m$;
+
 do $$ declare f record; begin
-  for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('ring_three','ring_half','ring_hostseat','ring_pick','ring_may','ring_kick_votes','ring_last','ring_score','ring_finish','ring_done','ring_go_out','ring_more','ring_nudgable','ring_votable','ring_votes_need','ring_rounds','ring_vote_put','ring_here','ring_nudge','ring_abandon','ring_end','ring_again') loop
+  for f in select p.oid::regprocedure::text n, p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('ring_three','ring_half','ring_hostseat','ring_pick','ring_may','ring_kick_votes','ring_last','ring_score','ring_finish','ring_done','ring_go_out','ring_more','ring_nudgable','ring_votable','ring_only','ring_brought','ring_votes_need','ring_rounds','ring_vote_put','ring_here','ring_nudge','ring_abandon','ring_end','ring_again') loop
     execute format('revoke all on function %s from public, anon, authenticated', f.n);
     if f.proname in ('ring_rounds','ring_vote_put','ring_here','ring_nudge','ring_abandon','ring_end','ring_again') then execute format('grant execute on function %s to authenticated', f.n); end if;
   end loop; end $$;
