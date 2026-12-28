@@ -29,7 +29,7 @@ ip link set lo up; ip link add d0 type dummy; ip addr add 10.9.9.2/24 dev d0; ip
 case $g in saved-things|more*) export HTTPS_PROXY=http://127.0.0.1:9;; esac
 case $g in saved-things|over-*|more*) bash /home/user/qa/pg/pg-up.sh && bash $G/kitfix.sh || { echo "::error title=$g::the test database does not start"; exit 1; };; esac
 bad=0; for i in $(seq $n); do rm -rf /tmp/gate/done; python3 -I $G/gate.py /tmp/n/happy --clone $R --only "$only" --less "$less" --hosts "$hosts" >/tmp/out.txt 2>&1; r=$?; [ $n = 1 ] && cat /tmp/out.txt || { echo "== round $i"; grep -vE "^PASS .* s\)$" /tmp/out.txt; }; grep -E "^(PASS|FAIL|LOOK) " /tmp/out.txt | grep -E " s\)" >>/tmp/all.txt; [ $n = 1 ] && exit $r; [ $r = 0 ] || bad=1; grep -qE "^(FAIL|LOOK) " /tmp/out.txt && { bad=1; cat /tmp/out.txt | grep -E "BAD|NO |Error|FAIL" | head -8 >>/tmp/bad.txt; }; done; exit $bad'
-r=$?
+r=$?; cat /tmp/pics.txt
 [ -s /tmp/out.txt ] || exit 1 # the checks did not even start, the reason is said above
 if [ $n = 1 ]; then
   grep -h '^LOOK ' /tmp/out.txt | grep -E ' s\)' | cut -c1-240 | while read l; do echo "::warning title=$g, does not stop the update::$l"; done
