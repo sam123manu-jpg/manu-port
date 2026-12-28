@@ -1,6 +1,6 @@
 /* node dw-gate.js <happy folder> : the drawing games, without an account and without internet. English, German and Arabic. Must say "the drawing games are right". About 50 seconds, one browser.
    27 Dec: three words, then one more line (Guess my drawing gets funny). 5 a friend's drawing: you write what it is, wrong ones stay, three tries for each line, and at the end a letter and nine words.
-   1 "What shall we play?" shows four games (27 Dec: Imposter by the Fire came). 2 Guess with Ember: tap words until one is right. 3 Draw a secret word, Done, the page for choosing friends comes. 4 a reload keeps the drawing. */
+   1 "What shall we play?" shows five games (27 Dec: Imposter by the Fire and Hide Ember came). 2 Guess with Ember: tap words until one is right. 3 Draw a secret word, Done, the page for choosing friends comes. 4 a reload keeps the drawing. */
 const {chromium,devices}=require('/opt/node22/lib/node_modules/playwright'),http=require('http'),fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]),OUT=process.argv[3]||'/tmp/dwg';fs.mkdirSync(OUT,{recursive:true});
 const M={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg'};
@@ -14,7 +14,7 @@ const LN=[[[20,30],[35,14],[55,12],[72,30],[60,50]],[[30,56],[28,90]],[[58,54],[
   await c.route(u=>u.hostname!=='localhost',r=>r.abort());const p=await c.newPage();p.on('pageerror',e=>E.push(String(e).slice(0,200)));const w=t=>p.waitForTimeout(t),T=`${lang} ${lap?'laptop':'phone'}: `;
   const tap=async(q,ms,i=0)=>{await p.locator(q+':visible').nth(i).click({timeout:8000});await w(ms)},see=(q,t=9000)=>p.locator(q+':visible').first().waitFor({timeout:t}).then(()=>true,()=>false),main='.cab-lay button.wpc[data-t=main]';
   const url=U+(lang==='en'?'':lang+'.html');
-  try{await p.goto(url);await p.waitForFunction(()=>window.happyDraw&&window.happyTwo&&window.happyEmber,null,{timeout:15000});await w(1500);await p.evaluate(()=>happyTwo.go(''));ok(T+'"What shall we play?" opens',await see('.dw-g'));await w(1200);ok(T+'four games to choose from',await p.locator('.dw-g:visible').count()===4);await p.screenshot({path:`${OUT}/${lang}-1.png`});
+  try{await p.goto(url);await p.waitForFunction(()=>window.happyDraw&&window.happyTwo&&window.happyEmber,null,{timeout:15000});await w(1500);await p.evaluate(()=>happyTwo.go(''));ok(T+'"What shall we play?" opens',await see('.dw-g'));await w(1200);ok(T+'five games to choose from',await p.locator('.dw-g:visible').count()===5);await p.screenshot({path:`${OUT}/${lang}-1.png`});
    await tap('.dw-g',2200,2);ok(T+'the secret words come',await see(main));await w(600);
    /* with Ember: one of the nine words is right */
    await tap('.cab-lay button.wpc.sky',2600);ok(T+'nine words to guess from',await see('.dw-wd button')&&await p.locator('.dw-wd button').count()===9);
