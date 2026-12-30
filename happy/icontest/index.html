@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Icon test">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<title>Icon test</title>
+<style>
+/* the same base as the app: the page is exactly the window and does not scroll */
+html,body{height:100%;margin:0;overflow:hidden;background:#6f7a4c}
+#m{position:fixed;inset:0;background:#6f7a4c url(../mdw/table.webp) center/cover;display:flex;align-items:center;justify-content:center}
+.c{width:280px;padding:18px;border-radius:22px;background:#FFFAEE;color:#0F2542;font:600 16px/1.35 system-ui,sans-serif;text-align:center}
+.c a{display:block;margin-top:10px;padding:13px;border-radius:22px;border:2px solid #0F2542;color:#0F2542;text-decoration:none;font-weight:700}
+.c a.on{background:#0F2542;color:#fff}
+small{display:block;margin-top:12px;font:13px ui-monospace,monospace;color:#5A5570}
+</style>
+<script>
+/* one repair at a time, set before the first picture, as the app would do it */
+(()=>{const v=new URLSearchParams(location.search).get('v')||'0';
+const css={'1':'html{min-height:calc(100% + env(safe-area-inset-top))}','2':'html,body{height:100vh}','3':'html{height:calc(100% + env(safe-area-inset-top))}body{height:100%}'}[v];
+if(css){const s=document.createElement('style');s.textContent=css;document.head.appendChild(s)}window.V=v})();
+</script>
+</head>
+<body>
+<div id="m"><div class="c">Is there a green strip at the bottom?<a href="?v=0">As now</a><a href="?v=1">Repair 1</a><a href="?v=2">Repair 2</a><a href="?v=3">Repair 3</a><small id="n"></small></div></div>
+<script>
+document.querySelectorAll('.c a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='?v='+V));
+const n=()=>{document.getElementById('n').textContent=`${navigator.standalone?'from the icon':'in Safari'} · screen ${screen.height} · window ${innerHeight} · layer ${document.getElementById('m').clientHeight}`};
+n();addEventListener('resize',n);setTimeout(n,1500);
+</script>
+</body>
+</html>
