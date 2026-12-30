@@ -38,7 +38,7 @@ OLD='4cfdbe8012b8d9f9449429d71c366de2709da786'  # live on 23 December 22:20, the
 ppl=lambda f:f'r=$(qa gate < {G}/checks/people/{f}.js); echo "$r"; echo "$r" | grep -q "^ok" && ! echo "$r" | grep -qE "^(BAD|STOPPED)"'
 saf=lambda d,l:f"timeout 260 bash {G}/checks/screen.sh /usr/bin/python3.12 -I {G}/checks/safari.py {N} {d} {l} 2>/dev/null"
 nd=lambda f,*w:' '.join(['timeout 280 node',f'{X}/{f}',N,*w])
-xmas=datetime.date.today()<datetime.date(2027,1,2)
+xmas=datetime.date.today()<datetime.date(2027,1,1)  # the postcard ends at New Year (30 Dec)
 os.makedirs(T+'/n',exist_ok=True);subprocess.run(['ln','-sfn',N,T+'/n/happy'])
 # faults that the live version has itself and that wait for their repair: known.txt, one line each. They are shown, but they do not stop your update
 KNOWN=[l.split('|')[0].strip() for l in open(G+'/known.txt',encoding='utf8') if l.strip() and l[0]!='#'] if os.path.exists(G+'/known.txt') else []
