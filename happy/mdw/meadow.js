@@ -851,5 +851,61 @@ function kindNow(){const k=window.mdwKind&&mdwKind();if(!k||k===KIND)return;cons
   for(const q in PL)if(q!=='home'&&!TR[q]){await track(q);if(n!==swN)return}for(const q of['play','better','news','watch','today','table'])if(PL[q]){await new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=WD(q+'.webp')});if(n!==swN)return;if(!slow()&&PL[q].film)await get(q+'.mp4').p;if(n!==swN)return}
   new Image().src=WD('feed-bg.webp')})()}
 /* WID END */
+/*NYR START: New Year in the meadow (Manu, 30 Dec 2026). The first time Home is open between midnight of 31 December (the phone's own clock) and the end of 2 January, the evening sun of the picture comes up once more as a sunrise and fireflies write 2027, about 9 seconds; a tap ends it sooner. Then Ember asks once about one tiny habit. Once on each device (happy.ny27). Never on a heavy day, never on the very first visit. After 2 January this block does nothing. */
+{const FROM=+new Date(2027,0,1),TO=+new Date(2027,0,3),KEY='happy.ny27',
+ /* the sun in the Home picture, in shares of the picture: centre, radius (of the width), horizon, the curved word above it */
+ SUN={p:{x:.412,y:.2906,r:.108,h:.348,lx:.47,ly:.236,lr:.125},w:{x:.5356,y:.262,r:.0456,h:.354,lx:.559,ly:.176,lr:.05}};
+ const sm=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+ const free=()=>ready&&!FIRST&&on()&&!quietDay()&&!misty&&!busy&&!leaving&&!film&&at==='home'&&!document.hidden&&!over()&&!R.classList.contains('mdw-tr')&&!MAP.classList.contains('on')&&!NS.classList.contains('on')&&!(window.happyOver&&happyOver());
+ let seen=0,playing=0;const T=setInterval(()=>{const n=Date.now();/* the checks drive the app by machine on any date: it must not stand in their way */if(n>=TO||LS.get(KEY)&&!playing||navigator.webdriver&&!LS.get('happy.ny27.try')){clearInterval(T);return}if(n<FROM||playing||!free()||!top_.naturalWidth){seen=0;return}if(++seen>2){playing=1;sunrise()}},400);
+ /* a small ball of light, drawn once */
+ function glow(){const c=cv(64,64),g=c.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,250,220,1)');q.addColorStop(.17,'rgba(255,236,170,.95)');q.addColorStop(.34,'rgba(255,196,96,.34)');q.addColorStop(1,'rgba(255,170,70,0)');g.fillStyle=q;g.fillRect(0,0,64,64);return c}
+ async function sunrise(){try{await Promise.race([document.fonts.load('800 90px "Schibsted Grotesk"'),nap(1200)])}catch(e){}if(!free()){playing=0;return}LS.set(KEY,'1');
+  const L=el('div','m-ny'),part=(t,c,box)=>el(t,c,box||L),P=part('canvas','p'),night=part('div','n'),ST_=part('canvas','p'),veil=part('div','v'),SK=part('div','k'),gw=part('div','g',SK),rays=part('canvas','r',SK),Q=part('canvas','s',SK),c=part('canvas','p'),g=c.getContext('2d'),H=el('div','m-nyw',L,'Happy New Year<span class="m-sr"> 2027</span>');L.setAttribute('role','status');M.insertBefore(L,LOGO);
+  const still=calm.matches,G=glow();{rays.width=rays.height=256;const q=rays.getContext('2d');q.translate(128,128);for(let i=0;i<13;i++){q.rotate(Math.PI*2/13);const l=q.createLinearGradient(0,20,0,128);l.addColorStop(0,'rgba(255,220,160,.5)');l.addColorStop(1,'rgba(255,200,140,0)');q.fillStyle=l;q.beginPath();q.moveTo(-2,20);q.lineTo(-10,128);q.lineTo(10,128);q.lineTo(2,20);q.fill()}}
+  let n=7;const rnd=()=>(n=n*16807%2147483647)/2147483647;let Z=null;
+  function lay_(){const a=L.getBoundingClientRect(),b=top_.getBoundingClientRect(),S=SUN[setOf(KIND)],W=a.width,h=a.height,d=Math.min(2,devicePixelRatio||1),/* the fireflies are soft: they need fewer dots */e_=Math.min(d,1.4);c.width=Math.round(W*e_);c.height=Math.round(h*e_);const size_=(o,w,h)=>{o.width=Math.round(w*d);o.height=Math.round(h*d);const x=o.getContext('2d');x.scale(d,d);return x};
+   const px=b.left-a.left,py=b.top-a.top,pw=b.width,ph=b.height,sx=px+S.x*pw,sy=py+S.y*ph,sr=S.r*pw,hz=py+S.h*ph;
+   /* the evening sun and its word step behind clean sky; the sun itself becomes a picture that can rise */
+   const p=size_(P,W,h);const hole=(x,y,rx,ry,rot,core)=>{p.save();p.translate(x,y);p.rotate(rot);p.scale(rx,ry);const q=p.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,'#000');q.addColorStop(core,'#000');q.addColorStop(1,'rgba(0,0,0,0)');p.fillStyle=q;p.fillRect(-1,-1,2,2);p.restore()};
+   hole(sx,sy,sr*1.32,sr*1.32,0,.82);hole(px+S.lx*pw,py+S.ly*ph,S.lr*pw*1.1,S.lr*pw*.62,.46,.7);/* the clean sky just left of the sun, drawn a little wider over both */p.globalCompositeOperation='source-in';{const x0=sx-sr*1.4,x1=Math.max(sx+sr*1.4,px+(S.lx+S.lr*1.2)*pw),b1=sx-sr*1.45,b0=Math.max(px+2,b1-(x1-x0)),nw=top_.naturalWidth;p.drawImage(top_,(b0-px)/pw*nw,0,(b1-b0)/pw*nw,top_.naturalHeight,x0,py,x1-x0,ph)}
+   const q=size_(Q,sr*2.2,sr*2.2);Object.assign(Q.style,{left:sx-sr*1.1+'px',top:sy-sr*1.1+'px',width:sr*2.2+'px',height:sr*2.2+'px'});q.drawImage(top_,px-sx+sr*1.1,py-sy+sr*1.1,pw,ph);q.globalCompositeOperation='destination-in';const m=q.createRadialGradient(sr*1.1,sr*1.1,0,sr*1.1,sr*1.1,sr*1.04);m.addColorStop(0,'#000');m.addColorStop(.93,'#000');m.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=m;q.fillRect(0,0,sr*2.2,sr*2.2);
+   /* the words: above the sun where there is room, else on the meadow under it */
+   const top=Math.max(12,LOGO.getBoundingClientRect().bottom-a.top+4),room=sy-sr-6-top,up=room>=96,k=up?Math.min(KIND==='w'?1.25:1.08,room/134):Math.min(1.08,W/380),fs=Math.min(38*k,W*.095),y0=up?top+Math.max(0,room-134*k)/2:hz+14,cx=W/2;
+   H.style.top=y0+'px';H.style.fontSize=fs+'px';
+   /* 2027 as places for fireflies */
+   const size=Math.min(104*k,W*.3),tw=size*3.2,th=size,o=cv(tw,th),t=o.getContext('2d',{willReadFrequently:true});t.font='800 '+size+'px "Schibsted Grotesk",system-ui,sans-serif';t.textAlign='center';t.textBaseline='middle';t.fillText('2027',tw/2,th/2);const D=t.getImageData(0,0,o.width,o.height).data,step=Math.max(3.6,size/17),F=[];n=7;
+   for(let y=step/2;y<o.height;y+=step)for(let x=step/2;x<o.width;x+=step)if(D[((y|0)*o.width+(x|0))*4+3]>140)F.push({x:cx-tw/2+x+(rnd()-.5)*step*.35,y:y0+fs*1.15+y*(o.height/th)+(rnd()-.5)*step*.35,fx:rnd()*W,fy:hz+rnd()*(h-hz)*.7,d:rnd()*.8,s:step*(2.5+rnd()*.9),ph:rnd()*7});
+   const free_=[];for(let i=0;i<34;i++)free_.push({x:rnd()*W,y:hz-20+rnd()*(h-hz),s:7+rnd()*11,ph:rnd()*7,v:.5+rnd()});
+   const stars=[];for(let i=0;i<70;i++)stars.push({x:rnd()*W,y:rnd()*Math.max(40,hz-60),r:.4+rnd()*.9,ph:rnd()*7});
+   /* the sky above the horizon is a window: the sun, its light and its rays come up inside it */
+   SK.style.height=hz+'px';Object.assign(rays.style,{left:sx-sr*6+'px',top:sy-sr*6+'px',width:sr*12+'px',height:sr*12+'px'});Object.assign(gw.style,{left:sx-sr*6.5+'px',top:sy-sr*6.5+'px',width:sr*13+'px',height:sr*13+'px'});
+   const z=Math.round(Math.max(5,Math.min(90,hz/h*100)));night.style.background=`linear-gradient(rgba(9,11,44,.88),rgba(34,22,66,.66) ${z}%,rgba(22,18,44,.6) ${Math.min(100,z+12)}%,rgba(8,10,30,.5))`;
+   const low=y0+fs+size*1.2,v0=up?0:y0-30;Object.assign(veil.style,{top:v0+'px',height:low+40-v0+'px',background:up?'linear-gradient(rgba(22,14,52,.55),rgba(40,18,52,.3) 70%,rgba(20,14,44,0))':'linear-gradient(rgba(20,14,44,0),rgba(20,14,44,.5) 20%,rgba(20,14,44,.45) 75%,rgba(20,14,44,0))'});
+   const s_=size_(ST_,W,h);s_.fillStyle='#FFF6DE';for(const s of stars){s_.globalAlpha=.75+.25*Math.sin(s.ph);s_.beginPath();s_.arc(s.x,s.y,s.r,0,7);s_.fill()}
+   Z={W,h,e_,sy,sr,hz,F,free_}}
+  lay_();const onR=()=>setTimeout(()=>{if(L.isConnected)lay_()},500);addEventListener('resize',onR);
+  let t0=performance.now(),out=still?6:7.6,len=still?.9:1.3,done=0,drawn=0;
+  const end=ok=>{if(done)return;done=1;removeEventListener('resize',onR);L.remove();playing=0;if(ok)ask()};
+  L.onclick=()=>{const t=(performance.now()-t0)/1000;if(t<out){out=t;len=.45}};
+  const draw=now=>{if(done)return;if(!on()||at!=='home'||busy||quietDay()||MAP.classList.contains('on')||NS.classList.contains('on'))return end(false);
+   const t=(now-t0)/1000,{W,h,e_,sy,sr,hz,F,free_}=Z,a=sm(t/(still?.6:.8)),x=sm((t-out)/len),e=still?1:sm((t-.6)/4.6),dark=1-.8*e,w=still?a:sm((t-1.6)/.9);
+   if(x>=1)return end(true);L.style.opacity=a*(1-x);H.style.opacity=veil.style.opacity=w;night.style.opacity=dark;ST_.style.opacity=Math.max(0,dark-.3);
+   const up_=(hz+sr*1.1-sy)*(1-e);Q.style.transform=`translate3d(0,${up_}px,0)`;gw.style.transform=`translate3d(0,${up_}px,0)`;gw.style.opacity=e;rays.style.transform=`translate3d(0,${up_}px,0) rotate(${still?0:t*.05}rad)`;rays.style.opacity=.75*e*(1-.35*w);
+   /* once the fireflies stand, every other picture is enough */
+   if(t<3.6||x>0||(drawn^=1)){g.setTransform(e_,0,0,e_,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,h);g.globalCompositeOperation='lighter';
+    for(const f of F){const u=still?1:sm((t-1.1-f.d)/1.6);if(u<=0)continue;const X=f.fx+(f.x-f.fx)*u+Math.sin(u*3.1+f.ph)*26*(1-u),Y=f.fy+(f.y-f.fy)*u-x*26*(.5+f.d),s=f.s*(.8+.2*u);g.globalAlpha=Math.min(1,u*2)*(still?.95:.86+.14*Math.sin(t*2.1+f.ph));g.drawImage(G,X-s/2,Y-s/2,s,s)}
+    for(const f of free_){const X=f.x+(still?0:Math.sin(t*.5*f.v+f.ph)*14),Y=f.y-(still?0:t*6*f.v);g.globalAlpha=e*(.45+.3*Math.sin(t*1.3+f.ph));g.drawImage(G,X-f.s/2,Y-f.s/2,f.s,f.s)}
+    g.globalAlpha=1}
+   raf(draw)};
+  draw(t0)}
+ /* after it, once: Ember asks. An invitation, never a task */
+ function ask(){if(!free())return;const s=seat(),B=el('div','m-nyq',null,'<p>A new year. Shall we try one tiny habit together?</p><div><button type="button" class="y">Show me</button><button type="button">Not now</button></div><i></i>');B.setAttribute('role','group');B.setAttribute('aria-label','Ember asks');M.insertBefore(B,LOGO);
+  const W=M.clientWidth,w=B.offsetWidth,left=Math.max(14,Math.min(W-w-14,s.x-w/2)),bh=B.offsetHeight;let top=s.y-s.r*3-bh;if(top<64){top=s.y+s.r*2.4;B.classList.add('under')}B.style.left=left+'px';B.style.top=top+'px';B.lastChild.style.left=Math.max(14,Math.min(w-30,s.x-left-8))+'px';B.classList.add('in');
+  let gone=0;const off=()=>{if(gone)return;gone=1;clearInterval(t);M.removeEventListener('pointerdown',pd,true);B.classList.remove('in');setTimeout(()=>B.remove(),300)},pd=e=>{if(!B.contains(e.target))off()};M.addEventListener('pointerdown',pd,true);
+  const t=setInterval(()=>{if(!on()||at!=='home'||busy||quietDay()||MAP.classList.contains('on')||NS.classList.contains('on'))off()},250);
+  const [yes,no]=B.querySelectorAll('button');yes.onclick=()=>{off();leave(()=>happyFind.go('habits'))};no.onclick=off}
+}
+/*NYR END*/
 begin();
 })();
