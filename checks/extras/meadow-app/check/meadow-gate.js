@@ -1,5 +1,5 @@
 // The meadow Home, tapped like a person does.   node meadow-gate.js <happy folder> <part>
-// parts: phone-1 phone-2 lap-1 lap-2 (every place, every thing in it, Back)   first (first visit, meadow.js late, links, less motion)   other (seven languages, phone on its side, the switch off, the way back to the Home of before)
+// parts: phone-1 phone-2 lap-1 lap-2 (every place, every thing in it, Back)   first (first visit, meadow.js late, links, less motion)   other (the meadow in seven languages, phone on its side, the switch off, the way back to the Home of before)
 const fs=require('fs'),http=require('http'),path=require('path');const G=[__dirname+'/../../gate/checks/lib.js','/mnt/project-files/happy-web/extras/gate/checks/lib.js'].find(f=>fs.existsSync(f)),L=require(G);const [,,root,part='phone-1']=process.argv;let bad=0;const BAD=(...a)=>{bad++;console.log('BAD ',...a)};
 const T={html:'text/html; charset=utf-8',js:'text/javascript',json:'application/json',jpg:'image/jpeg',png:'image/png',webp:'image/webp',mp4:'video/mp4',mp3:'audio/mpeg',woff2:'font/woff2',svg:'image/svg+xml',css:'text/css'};
 // films are asked for piece by piece, as from Cloudflare. s.page(text) may change index.html; s.log = what was asked for
@@ -34,7 +34,15 @@ async function first(b,s){
   await P.c.close()}
  await L.pool([['?read=alice','a book'],['?join=demo5code&from=Lily&to=Mia','an invite'],['#news','the Feed'],['?utm_source=x','an address with foreign words',1]],2,async([q,n,m])=>{const P=await person(b,s,'phone',{q});await P.w(4500);const x=await P.at();if(m?!x.wel.length:x.on&&x.wel.length)BAD('a link to',n,m?'does not show the meadow':'ends at the welcome of the meadow',JSON.stringify(x));else console.log('ok   link:',n);await P.c.close()})}
 async function other(b,s){
- for(const l of L.LANGS.slice(1)){s.log=[];const P=await person(b,s,'phone',{old:1,path:l+'.html'});await P.w(2500);const x=await P.at();if(x.mdw||x.on||s.log.some(u=>u.startsWith('/mdw/')))BAD(l,'shows or loads the English meadow',s.log.filter(u=>u.startsWith('/mdw/')).slice(0,3).join());else if(!await P.p.evaluate(()=>{const e=document.querySelector('.gdt-c,.gdt-t,#ld .ld-in');return !!e&&e.checkVisibility()}))BAD(l,'the Home of before is not there');else console.log('ok  ',l,'the Home of before');await P.c.close()}
+ // since 30 Dec 2026 the seven languages have the meadow too, each with its own script (mdw/meadow-<l>.js) and its own pictures with words
+ for(const l of L.LANGS.slice(1)){s.log=[];const P=await person(b,s,'phone',{old:1,path:l+'.html'});let x=await P.till(home);
+  if(!home(x)){BAD(l,'the meadow Home does not show',JSON.stringify(x));await P.c.close();continue}
+  await P.tap('#mdwB .m-menu');await P.w(1800);const m=await P.p.evaluate(()=>{const M=document.querySelector('#mdwM');return M&&[...M.querySelectorAll('.m-sheet>div')].map(e=>getComputedStyle(e).backgroundImage).join()});
+  if(!m||!m.includes(`/mdw/map-${l}.webp`))BAD(l,'the menu map is not in this language',m);await P.tap('.m-close');await P.w(1200);
+  await P.hot('better');x=await P.till(x=>x.at==='better'&&!x.busy);if(x.at!=='better')BAD(l,'Feel better does not open');await back(P);x=await P.till(home);if(!home(x))BAD(l,'Back does not lead Home',JSON.stringify(x));
+  const own=s.log.filter(u=>u.startsWith('/mdw/')),lost=own.filter(u=>!fs.existsSync(path.join(root,u)));
+  if(!own.includes(`/mdw/meadow-${l}.js`))BAD(l,'its own script was not asked for',own.filter(u=>u.endsWith('.js')).join());if(lost.length)BAD(l,'asks for a file that is not there',lost.slice(0,3).join());
+  console.log('ok  ',l,'the meadow');await P.c.close()}
  {const P=await person(b,s,{...L.DEV.phone,viewport:{width:780,height:360}},{old:1});await P.w(2500);const x=await P.at();if(x.mdw)BAD('a phone on its side gets the meadow');else console.log('ok   phone on its side');await P.c.close()}
  {s.page=t=>{if(t.split('const MEADOW=true;').length!==2)BAD('the switch MEADOW is not there');return t.replace('const MEADOW=true;','const MEADOW=false;')};s.log=[];const P=await person(b,s,'phone',{old:1});await P.w(2500);const x=await P.at();if(x.mdw||s.log.some(u=>u.startsWith('/mdw/')))BAD('the switch does not turn the meadow off');else console.log('ok   the switch');s.page=null;await P.c.close()}
  // the way back: somebody uses the meadow, then the version of before is there again. OLDV = its folder; without it the switch

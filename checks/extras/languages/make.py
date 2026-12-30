@@ -45,6 +45,10 @@ for l in LS:
     p=f'{W}/{l}.html';s=open(p,encoding='utf8').read();i=s.index('</title>');h=s[:i+6000];c=ALL.index(l)+1;n=0
     for x in SH:n+=h.count(x[0]);h=h.replace(x[0],x[c].replace('"','&quot;'))
     u='<meta property="og:url" content="https://happember.com/';assert n==3 and h.count(u+'">')==1,(l,n);h=h.replace('img/share-internet.jpg',f'img/share-internet-{l}.jpg').replace(u+'">',u+l+'">\n<meta property="og:locale" content="'+dict(hi='hi_IN',es='es_ES',pt='pt_PT',br='pt_BR',de='de_DE',fr='fr_FR',ar='ar_AR')[l]+'">');open(p,'w',encoding='utf8').write(h+s[i+6000:])
+# the meadow Home (mdw/meadow.js) speaks the other languages too, once it carries the mark /*MDL*/
+if os.path.exists(W+'/mdw/meadow.js') and '/*MDL*/' in open(W+'/mdw/meadow.js',encoding='utf8').read():
+    r=subprocess.run(['python3','-I',H+'/meadow.py',W,X,*LS],capture_output=True,text=True);print(r.stdout.strip().replace('\n',', '));bad+=[x for x in r.stdout.splitlines() if x.startswith('MISSING')]
+    if r.returncode and not any(x.startswith('MISSING') and ('mdw' in x) for x in bad):bad.append('MISSING the meadow was not built: '+r.stderr.strip()[-600:])
 print(run('python3','-I',H+'/reset.py',W,*LS))
 if 'hi' in LS:shutil.copy(H+'/fonts/noto-deva.woff2',W+'/fonts/')
 if 'ar' in LS:shutil.copy(H+'/fonts/rubik-arab.woff2',W+'/fonts/')

@@ -83,13 +83,20 @@ NEW=[];MORE=[]
 if os.path.exists(G+'/more.txt'):
     for l in open(G+'/more.txt',encoding='utf8'):
         if '|' in l and l[0]!='#':n,c,*m=l.split('|');MORE.append(n.strip());NEW+=[] if m and '50' in m[0] else [n.strip()];MAIN.append((n.strip(),c.strip().replace('{N}',T+'/n/happy').replace('{X}',X),4 if m and 'alone' in m[0] else 1))  # alone = nothing else runs beside it: it looks at moments, or two people wait for each other
-# The meadow is the Home in English since 30 Dec 2026; seven languages, a phone on its side and small windows keep the Home of before. The checks in before.txt know that Home (its cards, its menu, its first visit): they run on the same version with the switch MEADOW in index.html off.
+# The meadow is the Home in all eight languages since 30 Dec 2026; a phone on its side and small windows keep the Home of before. The checks in before.txt know that Home (its cards, its menu, its first visit): they run on the same version with the switch MEADOW in index.html off.
 # All others, and the meadow's own checks, look at what people get
 SW='const MEADOW=true;'
 def off(src,to):
-    p=src+'/index.html';s=open(p,encoding='utf8').read()
+    s=open(src+'/index.html',encoding='utf8').read()
     if s.count(SW)!=1:return src
-    subprocess.run(f'rm -rf {shlex.quote(to)} && mkdir -p {shlex.quote(os.path.dirname(to))} && cp -a {shlex.quote(src)}/ {shlex.quote(to)} && rm {shlex.quote(to)}/index.html',shell=True,check=True);open(to+'/index.html','w',encoding='utf8').write(s.replace(SW,SW.replace('true','false')));return to
+    subprocess.run(f'rm -rf {shlex.quote(to)} && mkdir -p {shlex.quote(os.path.dirname(to))} && cp -a {shlex.quote(src)}/ {shlex.quote(to)}',shell=True,check=True)
+    # the seven language pages carry the switch too since they speak the meadow (30 Dec 2026)
+    for n in ('index','hi','es','pt','br','de','fr','ar'):
+        p=f'{to}/{n}.html'
+        if not os.path.exists(p):continue
+        t=open(p,encoding='utf8').read()
+        if t.count(SW)==1:os.remove(p);open(p,'w',encoding='utf8').write(t.replace(SW,SW.replace('true','false')))
+    return to
 BEFORE=[l.strip() for l in open(G+'/before.txt',encoding='utf8') if l.strip() and l[0]!='#'] if os.path.exists(G+'/before.txt') else []
 isold=lambda n:any(n.startswith(w) for w in BEFORE)
 if BEFORE:
