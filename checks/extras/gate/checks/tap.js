@@ -82,6 +82,8 @@ const NO=/calm game|first light|to the lake|^breathe$|delete|remove|sign (in|out
     let x=w;if(await dead(p,d,where,w)){x=await p.calm(200);if(like(x,w)<.72){await p.close();({p,from,v}=await go());continue}}
     /* Back on the screen, with a finger. Of several, the one that was not there before */
     const old=key(now),B=x.b.filter(isBack).filter(q=>!old.has(q.c+'|'+q.n)).pop()||x.b.filter(isBack).pop();
+    /* the meadow's Back (30 Dec) stands on every page all the time: when the tap only changed something on the same page, this Back is the way out of the page, not of what was tapped */
+    if(B&&/m-back/.test(B.c)&&old.has(B.c.replace(/\.(on|is-\w+)\b/g,'')+'|'+B.n)&&x.sec===now.sec){await p.close();({p,from,v}=await go());continue}
     if(B){nback++;await p.tap2(B.x,B.y);let y=await p.calm(750);if(still(y,B)&&like(x,y)>.9){await p.waitForTimeout(700);await p.tap2(B.x,B.y);y=await p.calm(900)}/* a window that is just coming up may miss the first touch */if(like(x,y)>.9&&x.sec===y.sec&&still(y,B)){const f=`${OUT}/tap-back-${d}-${id}.jpg`;await p.screenshot({path:f,type:'jpeg',quality:70}).catch(()=>{});say(d,where,`"${B.n}" does nothing (picture ${f})`)}else if(like(now,y)<.4&&y.sec!==now.sec)say(d,where,`"${B.n}" comes out somewhere else: ${y.sec} ${y.at}, before it was ${now.sec} ${now.at}`);if(like(now,y)>.72){if(waits++<3)await p.waitForTimeout(3600);/* long enough to see the memory grow */continue}}
     await p.close();({p,from,v}=await go())}catch(e){if(V)console.log('?',id,q.n,String(e.message).split('\n')[0].slice(0,140));await p.close().catch(()=>{});({p,from,v}=await go())}}
   /* and out of the room itself */

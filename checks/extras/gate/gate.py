@@ -83,6 +83,19 @@ NEW=[];MORE=[]
 if os.path.exists(G+'/more.txt'):
     for l in open(G+'/more.txt',encoding='utf8'):
         if '|' in l and l[0]!='#':n,c,*m=l.split('|');MORE.append(n.strip());NEW+=[] if m and '50' in m[0] else [n.strip()];MAIN.append((n.strip(),c.strip().replace('{N}',T+'/n/happy').replace('{X}',X),4 if m and 'alone' in m[0] else 1))  # alone = nothing else runs beside it: it looks at moments, or two people wait for each other
+# The meadow is the Home in English since 30 Dec 2026; seven languages, a phone on its side and small windows keep the Home of before. The checks in before.txt know that Home (its cards, its menu, its first visit): they run on the same version with the switch MEADOW in index.html off.
+# All others, and the meadow's own checks, look at what people get
+SW='const MEADOW=true;'
+def off(src,to):
+    p=src+'/index.html';s=open(p,encoding='utf8').read()
+    if s.count(SW)!=1:return src
+    subprocess.run(f'rm -rf {shlex.quote(to)} && mkdir -p {shlex.quote(os.path.dirname(to))} && cp -a {shlex.quote(src)}/ {shlex.quote(to)} && rm {shlex.quote(to)}/index.html',shell=True,check=True);open(to+'/index.html','w',encoding='utf8').write(s.replace(SW,SW.replace('true','false')));return to
+BEFORE=[l.strip() for l in open(G+'/before.txt',encoding='utf8') if l.strip() and l[0]!='#'] if os.path.exists(G+'/before.txt') else []
+isold=lambda n:any(n.startswith(w) for w in BEFORE)
+if BEFORE:
+    N0=off(N,T+'/before/happy')
+    if N0!=N:
+        MAIN,QUIET=[[(c[0],c[1].replace(T+'/n/happy',N0).replace(N,N0),*c[2:]) if isold(c[0]) else c for c in Q] for Q in (MAIN,QUIET)];print(f'     {sum(isold(c[0]) for c in MAIN+QUIET)} checks look at the Home of before (before.txt), the others at the meadow',flush=True)
 if EN:
     LATER=re.compile('^All languages made|Brazil to Arabic|other languages$|every language$')
     FIRST=[c for c in FIRST if not LATER.search(c[0])];MAIN=[c for c in MAIN if not LATER.search(c[0]) or c[0].startswith('Films')]
@@ -116,7 +129,7 @@ def whose(c,o,rc):
     if c in FIRST and not re.search('^(Files|All lang|Words)',c[0]):return 'APP','this check compares the update with the live version, so the lines above are about the update'
     if time.time()-t0+sum(c[3:] or (70,))>END+40:return '?','no time left to run the same check on the live version. Start the same command again: it goes on right here'
     os.makedirs(T+'/ln',exist_ok=True);subprocess.run(['ln','-sfn',L,T+'/ln/happy'])
-    cmd=c[1].replace(T+'/n/happy',T+'/ln/happy').replace(N,L)
+    cmd=c[1].replace(T+'/before/happy',off(L,T+'/beforelive/happy')).replace(T+'/n/happy',T+'/ln/happy').replace(N,L)
     if cmd==c[1]:return '?','this check can not be run on the live version'
     r=subprocess.run(['bash','-c',cmd],capture_output=True,text=True,stdin=subprocess.DEVNULL,cwd=T);ol=r.stdout+r.stderr;open(f"{T}/log/{re.sub('[^a-z]+','-',c[0].lower())}-live.txt",'w').write(ol)
     if r.returncode==0:

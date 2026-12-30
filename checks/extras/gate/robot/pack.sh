@@ -7,7 +7,7 @@ X=/mnt/project-files/happy-web/extras; D=$1/checks; [ -d "$1/.git" ] || { echo "
 [ "$X" -ef "$D/extras" ] && { echo "BAD  extras is the clone itself"; exit 1; }
 W=$(mktemp -d); mkdir -p $W/extras; cd $X
 c(){ for p in "$@"; do mkdir -p "$W/extras/$(dirname "$p")"; cp -r "$p" "$W/extras/$(dirname "$p")/"; done; }
-c gate/{gate.sh,gate.py,touch.py,parts.txt,times.txt,kitfix.sh,known.txt,warn.txt,more.txt,why.txt,README.md,checks,proof,robot}
+c gate/{gate.sh,gate.py,touch.py,parts.txt,times.txt,kitfix.sh,known.txt,warn.txt,more.txt,before.txt,why.txt,README.md,checks,proof,robot}
 for f in languages/*; do case $f in */next4|*/before-7-languages|*/draft|*/mail|*/tests|*/PLAN.md) ;; *) c "$f";; esac; done
 c learn/share/og.html learn/share/build.py learn/share/gift.html
 c safe-words/tests safe-words/sfw.html steady/tests/{steady,st,ini,cr,srv}.js opening/tests/{opening,cr,srvh,st,ini,ini-new,ini-old}.js find/tests/{search,lib}.js launch-day/tests about-back/tests/back-fast.js last-hunt/run2/w.js
