@@ -19,7 +19,7 @@ const ROOM={};[['news','Feed'],['slow','Not behind'],['sunrise','Sky'],['shake',
 const OTHER={home:'Home',tour:'First visit',tell:'Help Ember glow',me:'Settings',help:'Talk to someone',two:'Play with a friend',draw:'Draw with a friend',flw:'Pick flowers',grd:'My garden'},name=k=>ROOM[k]?ROOM[k][0]:OTHER[k]||k;
 const CALM=['calm','min','heavy','help'];
 const FAULT={code:'Sign-in code was never typed in',server:'Saving did not work',script:'Something stopped working',picture:'Picture did not load',sound:'Sound or film did not load'};
-const STEP=[['lan','Language'],['pile','Bad news burns'],['see','First heart'],['why','What it is'],['house','The house'],['in','Opens a room']];
+/* the new Home counts lan, home, in; the tour of the other languages lan, pile, see, why, house, in */const STEP=[['lan','First screen'],['home house','Comes in'],['in','Opens a place']];
 const FROM={friend:'A shared link',linkedin:'LinkedIn',instagram:'Instagram',youtube:'YouTube',facebook:'Facebook',whatsapp:'WhatsApp',search:'Search',other:'Another website',direct:'Typed in, or not known'};
 const LANG={en:'English',hi:'Hindi',es:'Spanish',pt:'Portuguese (Portugal)',br:'Portuguese (Brazil)','pt-PT':'Portuguese (Portugal)','pt-BR':'Portuguese (Brazil)',de:'German',fr:'French',ar:'Arabic'};
 const ONE=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'],word=n=>ONE[n]||num(n),num=n=>n.toLocaleString('en-GB'),pl=(n,a,b)=>num(n)+' '+(n===1?a:b);
@@ -38,7 +38,7 @@ const sum=(k,[a,b]=span())=>T.counts.reduce((t,[d,x,n])=>t+(x===k&&d>=a&&d<=b?+n
 const faults=([a,b]=span())=>{const m={};for(const[d,c,p,v,s,n]of T.faults)if(d>=a&&d<=b){const g=m[c+p]=m[c+p]||{c,p,n:0,dev:{},spot:{},from:d};g.n+=+n;g.dev[v]=(g.dev[v]||0)+ +n;if(s)g.spot[s]=(g.spot[s]||0)+ +n;if(d<g.from)g.from=d}return Object.values(m).sort((x,y)=>y.n-x.n)};
 const top=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]);
 const gone=()=>P.filter(p=>p.see&&p.last&&ago(p.last)>=7);
-const steps=()=>{const n=STEP.map(([k,t])=>[t,sum('step.'+k)]);let bad=-1,lost=0;for(let i=1;i<n.length;i++){const l=n[i-1][1]-n[i][1];if(l>lost){lost=l;bad=i}}return{n,bad,lost}};
+const steps=()=>{const n=STEP.map(([k,t])=>[t,k.split(' ').reduce((a,x)=>a+sum('step.'+x),0)]);let bad=-1,lost=0;for(let i=1;i<n.length;i++){const l=n[i-1][1]-n[i][1];if(l>lost){lost=l;bad=i}}return{n,bad,lost}};
 /* since when rooms are counted at all */
 const since=()=>T.counts.reduce((a,[d,k])=>k.startsWith('room.')&&(!a||d<a)?d:a,'');
 const few=(k,n)=>CALM.includes(k)&&n>0&&n<5?'few':num(n);
