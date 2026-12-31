@@ -558,8 +558,8 @@ const K=/*WID*/wideKites(kites,{src:n=>`${DIR}kite-${n}.webp`,font:'"Schibsted G
    A game waits when it is your move AND a friend has done something in it. After a quiet week the kite goes; the game stays in its list */
 const WL=el('div','m-wait',ST),WKI=new Image();let wKey='',wFake=null,wT=0;WKI.onload=()=>{wKey='';waitShow()};
 /* per kite: middle x, middle y and width of its paper, then where its string is tied, as shares of the picture. p = upright pictures, w = wide */
-const WAT={p:{home:[.492,.393,.221,.610,.455],draw:[.169,.186,.236,.159,.268],guess:[.577,.178,.205,.551,.258],puzzle:[.500,.450,.205,.600,.490],imposter:[.846,.500,.230,.862,.565],hide:[.140,.500,.205,.180,.565]},
- w:{home:[.504,.505,.089,.567,.591],draw:[.149,.183,.078,.206,.243],guess:[.799,.147,.072,.752,.183],puzzle:[.364,.442,.072,.406,.478],imposter:[.874,.405,.078,.818,.477],hide:[.118,.517,.072,.182,.589]}};
+const WAT={p:{home:[.492,.393,.221,.610,.455],play:[.830,.712,.200,.700,.750],draw:[.169,.186,.236,.159,.268],guess:[.577,.178,.205,.551,.258],puzzle:[.500,.450,.205,.600,.490],imposter:[.846,.500,.230,.862,.565],hide:[.140,.500,.205,.180,.565]},
+ w:{home:[.504,.505,.089,.567,.591],play:[.604,.688,.075,.567,.757],draw:[.149,.183,.078,.206,.243],guess:[.799,.147,.072,.752,.183],puzzle:[.364,.442,.072,.406,.478],imposter:[.874,.405,.078,.818,.477],hide:[.118,.517,.072,.182,.589]}};
 function waits(){const L=[];if(wFake)return wFake;if(!ready)return L;
  const WK=6048e5,t_=t=>t?Date.parse(t)||+t||0:0,friend=s=>!!s&&!s.me&&!s.ember&&!s.gone&&!s.quiet&&!!s.name,seat=(g,i)=>g.seats.find(s=>s.s===i),old=(g,now)=>!!g.done||now-t_(g.at)>WK,add=(k,g,s,word)=>L.push({k,id:g.id,name:s.name,word,at:t_(g.at)});
  /* a puzzle: a piece of mine is not full, and a friend laid pieces or began it for me */
@@ -577,11 +577,11 @@ function waits(){const L=[];if(wFake)return wFake;if(!ready)return L;
 function waitTable(){history.pushState({mdw:'play',d:1},'',location.href);history.pushState({mdw:'table',d:2},'',location.href);seen.play=seen.table=1;snap('table')}
 const wOpen=id=>{if(!busy)leave(()=>happyTwo.go(id))};
 /*MDL*/const said_=(w,n)=>w==='started'?`${n} started`:w==='joined'?`${n} joined`:w==='drew'?`${n} drew`:`${n} played`;
-function waitShow(){const home=at==='home',ok=ready&&(home||at==='table')&&on()&&!busy&&!film&&!misty&&!ghost&&!quietDay()&&!isAway()&&!!WKI.naturalWidth&&!!R_;
+function waitShow(){const home=at==='home',out=home||at==='play'/* Home and the Play view show the table from outside: one kite for all */,ok=ready&&(out||at==='table')&&on()&&!busy&&!film&&!misty&&!ghost&&!quietDay()&&!isAway()&&!!WKI.naturalWidth&&!!R_;
  if(!ok){if(wKey!=='off'){wKey='off';WL.replaceChildren()}return}
  const A=waits(),Q=[];
- if(home){/* a game whose news kite is in the sky is not counted a second time */const up=new Set(things.map(x=>String(x.id).replace(/^[tug]/,''))),B=A.filter(q=>!up.has(q.id)),n=B.length;
-  if(n)Q.push({k:'home',name:n>1?n+' games':B[0].name,label:n>1?`${n} games wait for you. Go to the games table`:`A game with ${B[0].name} waits for you`,go:n>1?()=>{if(!busy)waitTable()}:()=>wOpen(B[0].id)})}
+ if(out){/* a game whose news kite is in the sky (on Home) is not counted a second time */const up=new Set((home?things:[]).map(x=>String(x.id).replace(/^[tug]/,''))),B=A.filter(q=>!up.has(q.id)),n=B.length;
+  if(n)Q.push({k:at,name:n>1?n+' games':B[0].name,label:n>1?`${n} games wait for you. Go to the games table`:`A game with ${B[0].name} waits for you`,go:n>1?()=>{if(!busy)home?waitTable():enter('table')}:()=>wOpen(B[0].id)})}
  else for(const k of['draw','guess','puzzle','imposter','hide']){const G=A.filter(q=>q.k===k);if(G.length){const q=G[0],tag=G.length>1?`${G.length} games`:/*MDL*/said_(q.word,q.name.length>10?q.name.slice(0,9).trimEnd()+'…':q.name);Q.push({k,name:q.name,tag,label:`${tag}. Play`,go:()=>wOpen(q.id)})}}
  const W=R_.w,Hh=R_.h,key=JSON.stringify([at,KIND,W|0,Hh|0,R_.x|0,R_.y|0,R_.W,Q.map(q=>[q.k,q.name,q.tag,q.label])]);if(key===wKey){/* the same kites: only what a tap opens may be new */[...WL.querySelectorAll('.m-wb')].forEach((b,i)=>b.onclick=Q[i].go);return}
  wKey=key;const head=(home?LOGO:BACK).getBoundingClientRect().bottom,top0=(head>20&&head<170?head:62)+6-R_.y,vw=R_.W;
