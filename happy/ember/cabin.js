@@ -2333,12 +2333,19 @@ async function part(x){const s=++seq;X=x;XL=x.laid;IM=null;RV=null;FX=RG=SB=null
  for(const[a,b,f,ps]of Array.isArray(x.g)?x.g:[]){if(f&4||!Array.isArray(ps))continue;const S=new Set(ps.filter(i=>L.has(i)));while(S.size){const c=comp(S);c.forEach(i=>L.delete(i));const q=add(c,{x:+a||0,y:+b||0});if(c.length<2&&f&1){q.tr=true;tray.push(q)}else if(ps.length<2&&!a&&!b)q.nw=1}}
  [...L].sort(()=>Math.random()-.5).forEach(i=>tray.push(add([i],{tr:true})));size();
  const[i]=await Promise.all([picOf(N.p)]);if(s!==seq||!open_)return false;if(!i){N=null;GS=[];return false}IM=i;size();dirty=true;
+ /* also what the friend laid while you were away */if(!x.whole)makeRoom(F,true);
  if(x.whole){if(x.rest){if(!J.done.some(d=>same(d,N)))J.done.unshift({p:{...N.p},o:N.o,n,sd:N.sd,d:ymd(),w:0});N.st=3;fixAll();RV={u:U1,x:0,y:0,r:1};center(true);el.classList.add('jg-wk');endPage(true)}else finish(PZ[Math.min(n-1,x.last||0)]);return true}
  if(done()){finish(PZ[0]);return true}if(!H.rm)GS.forEach((q,i)=>{if(q.fix)return;q.an={t:-i*.012,d:.4,x:q.px,y:q.py+(q.tr?70:0),s:q.sc*(q.tr?1:1.25),r:q.rot||0,h:q.tr?8:34,k:rn(-.6,.6)}});for(let i=0;i<5;i++)later(i*55,()=>SND.rat());lastOk=T;later(900,idle);cv.focus({preventScroll:true});return true}
+/* A loose piece of mine lies where the friend's piece is now: it would look laid there, and wrong. It goes back to the tray, on a big screen beside the board. Joined pieces are too wide for the tray of a phone: they go to the freest place on the board */
+function makeRoom(A,now){const on=(q,n)=>q.ps.some(i=>Math.abs(PZ[i].x+q.x-n%N.c)<.55&&Math.abs(PZ[i].y+q.y-(n/N.c|0))<.55),L=GS.filter(q=>!q.fix&&!q.tr&&q!==held&&A.some(n=>on(q,n)));if(!L.length)return false;
+ for(const q of L){if(q===sel){sel=null;q.hi=0}if(help&&help.g===q)help=null;q.on=0;q.mv=0;q.r0=0}
+ if(!TR)scatter(L);else for(const q of L){if(q.ps.length<2){q.tr=true;tray.splice(cl(Math.floor(sx/TR.st)*TR.rows,0,tray.length),0,q);continue}
+   const F=laidNow();let at_,bs=1e9;/* how much of the laid pieces it covers there */for(let k=0;k<200&&bs>.05;k++){ashore(q);let s=0;for(const i of q.ps)for(let n=0;n<N.c*N.r;n++)if(F>>n&1)s+=Math.max(0,1-Math.abs(PZ[i].x+q.x-n%N.c))*Math.max(0,1-Math.abs(PZ[i].y+q.y-(n/N.c|0)));if(s<bs){bs=s;at_=[q.x,q.y]}}q.x=at_[0];q.y=at_[1]}
+ for(const q of L)rest(q,now);return true}
 /* somebody laid pieces while you are here */
 function more(m){if(!X||X.whole||!N||!IM||N.st!==2)return;const F=laidNow(),A=[];for(let i=0;i<N.c*N.r;i++)if(m>>i&1&&!(F>>i&1))A.push(i);ring();dirty=true;if(!A.length)return;
  for(const i of A){const q=owner(i);if(!q)continue;if(q===held)putBack();if(q===sel){sel=null;q.hi=0}if(help&&help.g===q)help=null;q.mv=0;const S=new Set(q.ps.filter(n=>n!==i));GS.splice(GS.indexOf(q),1);const t=tray.indexOf(q);if(t>=0)tray.splice(t,1);while(S.size){const z={ps:comp(S),x:q.x,y:q.y,fl:1,r0:0,sc:q.sc||1};hc(z);rest(z,true);GS.push(z)}}
- plate(null);const z={ps:A,x:0,y:0,fix:true,fl:1,r0:0,sc:1};hc(z);rest(z,true);GS.unshift(z);A.forEach((i,k)=>{fixOne(PZ[i]);FLS.push({i,t:-k*.12,a:.8})});SND.click(2);XL|=m;glow();if(done())finish(PZ[A[0]])}
+ plate(null);const z={ps:A,x:0,y:0,fix:true,fl:1,r0:0,sc:1};hc(z);rest(z,true);GS.unshift(z);A.forEach((i,k)=>{fixOne(PZ[i]);FLS.push({i,t:-k*.12,a:.8})});SND.click(2);XL|=m;if(makeRoom(A))save();glow();if(done())finish(PZ[A[0]])}
 /* a whole big puzzle, small, for the pages of two.js: one path for each piece, in the size w by h */
 function sheet(e,w,h){const old=[N,cw,ch,PZ];N={c:e.C,r:e.R,sd:e.sd};cw=w/e.C;ch=h/e.R;build();const P=PZ.map(z=>{const p=new Path2D();outline(p,z);return p}),a=cw,b=ch;[N,cw,ch,PZ]=old;return{P,cw:a,ch:b}}
 function close(){if(!open_)return;if(held)putBack();if(N&&IM&&!N.hg)save();open_=false;seq++;clearT();jobs=[];N=null;IM=null;pmat=FX=SB=null;PZ=null;GS=[];tray=[];if(el){el.hidden=true;pg.innerHTML='';pg.hidden=true;cv.width=cv.height=1;const s=el.closest('.emb-pet');if(s)s.classList.remove('jg-on','jg-paper','jg-low','jg-wide')}for(const k in JU){URL.revokeObjectURL(JU[k].src);delete JU[k]}FR={};X=RG=null}
