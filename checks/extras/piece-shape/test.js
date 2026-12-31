@@ -4,7 +4,7 @@ if(!process.env.SHAPE){const F=path.resolve(process.argv[2]||''),S=fs.mkdtempSyn
 const h=require(path.join(__dirname,'../in-step/tests/h.js'));const{K,L,init,open,start,row,wait,log,FULL}=h;
 (async()=>{await init();const w=await K.world(1);await w.be.q("update auth.users set email_confirmed_at=now()-interval '9 days',created_at=now()-interval '9 days'");
  const g=await start(w,{name:'Fay'}),c=g.seats.find(s=>s.code).code,id=g.id,a=await open({be:w.be,ls:{...await L.tok(w.be,w.A.email),'happy.guest.ok':JSON.stringify(w.A.id)}}),x=await open({be:w.be,hash:`?join=${c}&from=Manu&to=Fay&play=1`});
- await x.w(2500);await x.lay(id,1,row(12));await a.lay(id,0,FULL^1<<23);await wait(3000);await a.go(id);await a.tap('Lay my pieces',5000);
+ await x.w(2500);await x.lay(id,1,row(12));await a.lay(id,0,process.env.EDGE?FULL&~(1<<5|1<<11|1<<17|1<<23):FULL^1<<23);await wait(3000);await a.go(id);await a.tap('Lay my pieces',5000);
  /* the line between your square and the other one's, as it is on the screen (CSS pixels, phone 393 x 700) */
  const strip=async()=>(await a.p.screenshot({clip:{x:325,y:212,width:50,height:170}})).toString('base64');
  const lay2=async m=>{await x.lay(id,1,m);for(let i=0;i<80;i++){if(await a.T(([id,n])=>happyTwo.bits(happyTwo.get(id).parts[1].l)===n,[id,[...Array(24).keys()].filter(b=>m>>b&1).length]))break;await wait(500)}await a.w(3000)};
