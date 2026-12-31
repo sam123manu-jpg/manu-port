@@ -8039,7 +8039,7 @@ join(st,h){if(!h)return false;const has=new Set(st.games.map(g=>g.id));st.games.
 </style>
 <script id="twoJs">
 window.happyTwo=(()=>{'use strict';
-const KEY='happy.two',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',FULL=16777215,SITE='https://happember.com/';
+const KEY='happy.two',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',FULL=16777215,SITE=/\.pages\.dev$/.test(location.hostname)?location.origin+'/':'https://happember.com/';
 const uid=()=>{try{return JSON.parse(localStorage.getItem(TOK)).user.id||null}catch(e){return null}},ms=t=>t?Date.parse(t)||0:0,obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 /* st: u = whose games these are (null = nobody signed in yet), at = when we last asked, off = the server's clock minus ours, games = as the server sees them with everything of ours on top, q = what still has to be sent, loc = the loose pieces of each part, only on this phone */
 const blank=u=>({u,at:0,off:0,games:[],q:[],loc:{},tip:{}});
@@ -8259,7 +8259,7 @@ return{level,take,load,soon,of:id=>id==null?st.n:st.of[id]||0,get n(){return st.
 </style>
 <script id="drawJs">
 window.happyDraw=(()=>{'use strict';
-const KEY='happy.draw',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',TW=()=>window.happyTwo;
+const KEY='happy.draw',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE=/\.pages\.dev$/.test(location.hostname)?location.origin+'/':'https://happember.com/',TW=()=>window.happyTwo;
 const uid=()=>{try{return JSON.parse(localStorage.getItem(TOK)).user.id||null}catch(e){return null}},ms=t=>t?Date.parse(t)||0:0,obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},STEPS=10,DAY=864e5;
 /* st: u = whose games these are (null = nobody signed in), at = when we last asked, off = the server's clock minus ours, games = as the server sees them with everything of ours on top, q = what still has to be sent, loc = what lies on this phone only: the lines you are drawing, tip = told once, pd = our count of open games minus the server's */
 const blank=u=>({u,at:0,off:0,games:[],q:[],loc:{},tip:{},old:[],pd:{},/*FUN: old jokes to draw*/pile:[]});
@@ -8504,7 +8504,7 @@ return api})();
    A game registers itself: happyRing.kind('fire', {name, put(round, k, body, game), news(game) -> {any, began, who: [seats], t}, mine(game) -> {t, b} while something waits for me, card, open}). Its pages are in ember/cabin.js.
    The rest of the page does not ask here: it asks happyDraw, the door for all games that have a kind. At the end of this block the door learns about the rounds */
 window.happyRing=(()=>{'use strict';
-const KEY='happy.ring',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',TW=()=>window.happyTwo,KIND={};
+const KEY='happy.ring',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE=/\.pages\.dev$/.test(location.hostname)?location.origin+'/':'https://happember.com/',TW=()=>window.happyTwo,KIND={};
 const uid=()=>{try{return JSON.parse(localStorage.getItem(TOK)).user.id||null}catch(e){return null}},ms=t=>t?Date.parse(t)||0:0,obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 /* u = whose games these are, at = when we last asked, off = the server's clock minus ours, q = what still has to be sent, loc = what lies on this phone only, tip = told once, places = how many are taken of each kind */
 const blank=u=>({u,at:0,off:0,games:[],q:[],loc:{},tip:{},places:{}});let st=blank(null);
@@ -8670,7 +8670,7 @@ happyRing.kind('hide',{least:2,name:'Hide Ember',link:5,/*NTG*/bell:g=>g.rounds.
 <script id="artJs">
 /* For another game: 1. on the server a function of its own that calls art_new(...) and gives back the code; 2. here happyArt.send({code,text,file}) for the share window, .peek .begin .done for a round, .hang for the wall, .ask for friends */
 window.happyArt=(()=>{'use strict';
-const KEY='happy.art',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',DAY=864e5;
+const KEY='happy.art',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE=/\.pages\.dev$/.test(location.hostname)?location.origin+'/':'https://happember.com/',DAY=864e5;
 const uid=()=>{try{return JSON.parse(localStorage.getItem(TOK)).user.id||null}catch(e){return null}},iso=()=>new Date().toISOString(),ms=t=>Date.parse(t)||0,arr=x=>Array.isArray(x)?x:[];
 /* u = whose it is (null = nobody signed in), w = what I kept: {c, j = as the server gave it, h = hangs since, t = got it}, q = what the server does not know yet, d = asks, answers and how it goes with what I sent, n = what of that I have seen, want = who I wanted to ask before I had an account */
 const blank=u=>({u,at:0,w:[],q:[],d:{},n:{},want:null});let st=blank(null);
@@ -8913,7 +8913,7 @@ return paint})();happyTop();
 </style>
 <script>
 window.happyGift=(()=>{'use strict';
-const KEY='happy.gift',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',MAX=40,ROOM=6,EMBER='ember',MINE='mine';
+const KEY='happy.gift',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE=/\.pages\.dev$/.test(location.hostname)?location.origin+'/':'https://happember.com/',MAX=40,ROOM=6,EMBER='ember',MINE='mine';
 const uid=()=>{try{return JSON.parse(localStorage.getItem(TOK)).user.id||null}catch(e){return null}},ms=t=>t?Date.parse(t)||0:0,obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},arr=a=>Array.isArray(a)?a:[];
 const ymd=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
@@ -11117,7 +11117,7 @@ const iv=setInterval(()=>{if(document.hidden)return;if(raw(TOK)||raw('happy.door
 <script id="fruJs">
 (()=>{
 const SB_URL='https://wjkqnuhoptscpxlwirwf.supabase.co',SB_KEY='sb_publishable_8Esayfhj_ATYA_533y4FzA_mowuzD5F',SB_JS='vendor/supabase-2.120.1.js',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',BUCKET='moments';
-const SITE='https://happember.com/';
+const SITE=/\.pages\.dev$/.test(location.hostname)?location.origin+'/':'https://happember.com/';
 const $=i=>document.getElementById(i),R=document.documentElement;
 const esc=t=>String(t??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('fru-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('fru-'+k,JSON.stringify(v))}catch(e){}}},LV=window.happyLeave;/*BUG4*/
@@ -11827,7 +11827,7 @@ window.happyFromUs={/*OVT*/opened,/*SHD*/hid,/*KSF*/fresh:()=>newNotes().map(n=>
 </style>
 <script>
 window.happySeat=(()=>{'use strict';
-const KEY='happy.wait',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE='https://happember.com/',DAY=864e5;
+const KEY='happy.wait',TOK='sb-wjkqnuhoptscpxlwirwf-auth-token',SITE=/\.pages\.dev$/.test(location.hostname)?location.origin+'/':'https://happember.com/',DAY=864e5;
 const U=()=>window.happyFromUs,P=()=>window.happyPpl,G=()=>window.happyGift,T=()=>window.happyTwo,D=()=>window.happyDraw,E=()=>window.happyEmber;
 const uid=()=>{try{return JSON.parse(localStorage.getItem(TOK)).user.id||null}catch(e){return null}},ms=t=>t?Date.parse(t)||0:0,arr=a=>Array.isArray(a)?a:[],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),low=s=>String(s||'').trim().toLowerCase(),$=i=>document.getElementById(i);
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,mouse=()=>matchMedia('(hover:hover) and (pointer:fine)').matches,toast=t=>E()&&E().toast(t);
