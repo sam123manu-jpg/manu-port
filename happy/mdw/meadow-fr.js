@@ -558,8 +558,8 @@ const K=/*WID*/wideKites(kites,{src:n=>`${DIR}kite-${n}.webp`,font:'"Schibsted G
    A game waits when it is your move AND a friend has done something in it. After a quiet week the kite goes; the game stays in its list */
 const WL=el('div','m-wait',ST),WKI=new Image();let wKey='',wFake=null,wT=0;WKI.onload=()=>{wKey='';waitShow()};
 /* per kite: middle x, middle y and width of its paper, then where its string is tied, as shares of the picture. p = upright pictures, w = wide */
-const WAT={p:{home:[.492,.393,.221,.610,.455],draw:[.169,.186,.236,.159,.268],guess:[.577,.178,.205,.551,.258],puzzle:[.500,.450,.205,.600,.490],imposter:[.846,.500,.230,.862,.565],hide:[.140,.500,.205,.180,.565]},
- w:{home:[.504,.505,.089,.567,.591],draw:[.149,.183,.078,.206,.243],guess:[.799,.147,.072,.752,.183],puzzle:[.364,.442,.072,.406,.478],imposter:[.874,.405,.078,.818,.477],hide:[.118,.517,.072,.182,.589]}};
+const WAT={p:{home:[.548,.398,.205,.628,.455],play:[.830,.712,.200,.700,.750],draw:[.169,.186,.236,.159,.268],guess:[.577,.178,.205,.551,.258],puzzle:[.500,.450,.205,.600,.490],imposter:[.846,.500,.230,.862,.565],hide:[.140,.500,.205,.180,.565]},
+ w:{home:[.504,.505,.089,.567,.591],play:[.604,.688,.075,.567,.757],draw:[.149,.183,.078,.206,.243],guess:[.799,.147,.072,.752,.183],puzzle:[.364,.442,.072,.406,.478],imposter:[.874,.405,.078,.818,.477],hide:[.118,.517,.072,.182,.589]}};
 function waits(){const L=[];if(wFake)return wFake;if(!ready)return L;
  const WK=6048e5,t_=t=>t?Date.parse(t)||+t||0:0,friend=s=>!!s&&!s.me&&!s.ember&&!s.gone&&!s.quiet&&!!s.name,seat=(g,i)=>g.seats.find(s=>s.s===i),old=(g,now)=>!!g.done||now-t_(g.at)>WK,add=(k,g,s,word)=>L.push({k,id:g.id,name:s.name,word,at:t_(g.at)});
  /* a puzzle: a piece of mine is not full, and a friend laid pieces or began it for me */
@@ -573,15 +573,18 @@ function waits(){const L=[];if(wFake)return wFake;if(!ready)return L;
  /* Imposter and Hide Ember know themselves whose move it is. A friend who was only asked and never came is no friend at the table */
  try{const A=happyRing,now=A.now0();for(const g of A.games){const K=A.kind(g.kind);if(!K||!K.mine||g.door||old(g,now)||!K.mine(g))continue;const F=g.seats.filter(s=>friend(s)&&(s.here||s.maker));if(!F.length)continue;const m=F.find(s=>s.maker),first=g.rounds.length<2;
    add(g.kind==='fire'?'imposter':g.kind,g,m||F[0],first?m?'started':'joined':'played')}}catch(e){console.warn(e)}
+ /*GTB: news that asks no move of you (a puzzle is finished, your guess counts) shows at the table too, until you have looked */
+ for(const x of gNews){const id=String(x.id).slice(1);if(L.some(q=>q.id===id))continue;const find=T=>{try{return T.games.find(g=>g.id===id)}catch(e){return null}},d=find(window.happyDraw),g=d||find(window.happyTwo);if(!g)continue;
+  L.push({k:!d?'puzzle':d.kind==='guess'?'guess':d.kind==='fire'?'imposter':d.kind==='hide'?'hide':'draw',id,name:x.name,word:x.t==='u'?'played':x.t==='q'?'drew':'started',at:x.at})}
  return L.sort((a,b)=>b.at-a.at)}
 function waitTable(){history.pushState({mdw:'play',d:1},'',location.href);history.pushState({mdw:'table',d:2},'',location.href);seen.play=seen.table=1;snap('table')}
 const wOpen=id=>{if(!busy)leave(()=>happyTwo.go(id))};
 /*MDL*/const said_=(w,n)=>w==='started'?`${n} a commencé`:w==='joined'?`${n} est là`:w==='drew'?`${n} a dessiné`:`${n} a joué`;
-function waitShow(){const home=at==='home',ok=ready&&(home||at==='table')&&on()&&!busy&&!film&&!misty&&!ghost&&!quietDay()&&!isAway()&&!!WKI.naturalWidth&&!!R_;
+function waitShow(){const home=at==='home',out=home||at==='play'/* Home and the Play view show the table from outside: one kite for all */,ok=ready&&(out||at==='table')&&on()&&!busy&&!film&&!misty&&!ghost&&!quietDay()&&!isAway()&&!!WKI.naturalWidth&&!!R_;
  if(!ok){if(wKey!=='off'){wKey='off';WL.replaceChildren()}return}
  const A=waits(),Q=[];
- if(home){/* a game whose news kite is in the sky is not counted a second time */const up=new Set(things.map(x=>String(x.id).replace(/^[tug]/,''))),B=A.filter(q=>!up.has(q.id)),n=B.length;
-  if(n)Q.push({k:'home',name:n>1?(n)+' parties':B[0].name,label:n>1?`${n} parties vous attendent. Aller à la table de jeux`:`Une partie avec ${B[0].name} vous attend`,go:n>1?()=>{if(!busy)waitTable()}:()=>wOpen(B[0].id)})}
+ if(out){const B=A,n=B.length;
+  if(n)Q.push({k:at,name:n>1?(n)+' parties':B[0].name,label:n>1?`${n} parties vous attendent. Aller à la table de jeux`:`Une partie avec ${B[0].name} vous attend`,go:n>1?()=>{if(!busy)home?waitTable():enter('table')}:()=>wOpen(B[0].id)})}
  else for(const k of['draw','guess','puzzle','imposter','hide']){const G=A.filter(q=>q.k===k);if(G.length){const q=G[0],tag=G.length>1?`${G.length} parties`:/*MDL*/said_(q.word,q.name.length>10?q.name.slice(0,9).trimEnd()+'…':q.name);Q.push({k,name:q.name,tag,label:`${tag}. Jouer`,go:()=>wOpen(q.id)})}}
  const W=R_.w,Hh=R_.h,key=JSON.stringify([at,KIND,W|0,Hh|0,R_.x|0,R_.y|0,R_.W,Q.map(q=>[q.k,q.name,q.tag,q.label])]);if(key===wKey){/* the same kites: only what a tap opens may be new */[...WL.querySelectorAll('.m-wb')].forEach((b,i)=>b.onclick=Q[i].go);return}
  wKey=key;const head=(home?LOGO:BACK).getBoundingClientRect().bottom,top0=(head>20&&head<170?head:62)+6-R_.y,vw=R_.W;
@@ -845,14 +848,15 @@ btn('m-mh m-mt',SP,(sign('<circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.500
 /* ---------- something from your people waits: a slip of paper on the map ---------- */
 /* the cards stay where the app makes them (hidden under the meadow). The sheet shows copies, only while it is open, and a tap on a copy is a tap on the real one */
 let cards=[],nT=0;const cardsOf=()=>{const k=$('ld').querySelector('#ksfTop');return k?[...k.querySelectorAll('[data-k]')].filter(b=>!b.parentElement.closest('[data-k]')):[]},later=()=>{if(!nT)nT=setTimeout(()=>{nT=0;noteShow()},140)};
-function copies(){const k=$('ld').querySelector('#ksfTop'),o=NP.querySelector('#ksfTop');if(o)o.remove();if(!k)return;const c=k.cloneNode(true),A=k.querySelectorAll('canvas'),Z=c.querySelectorAll('canvas');A.forEach((a,i)=>{try{Z[i].getContext('2d').drawImage(a,0,0)}catch(e){}});const L=cardsOf();[...c.querySelectorAll('[data-k]')].filter(b=>!b.parentElement.closest('[data-k]')).forEach((b,i)=>b.onclick=e=>{e.stopPropagation();const q=L[i];shut().then(()=>leave(()=>q.click()))});NP.append(c)}
+function copies(){const k=$('ld').querySelector('#ksfTop'),o=NP.querySelector('#ksfTop');if(o)o.remove();if(!k)return;const c=k.cloneNode(true),A=k.querySelectorAll('canvas'),Z=c.querySelectorAll('canvas');A.forEach((a,i)=>{try{Z[i].getContext('2d').drawImage(a,0,0)}catch(e){}});const L=cardsOf();[...c.querySelectorAll('[data-k]')].filter(b=>!b.parentElement.closest('[data-k]')).forEach((b,i)=>b.onclick=e=>{e.stopPropagation();const q=L[i];shut().then(()=>leave(()=>q.click()))});/*GTB: game cards stay off the slip */for(const b of c.querySelectorAll('[data-k=game]'))b.remove();NP.append(c)}
 /* ---------- the kites: one for each new thing from your people, newest first. Three at most, then a bundle that opens the list. A question of the app itself ("go on") never flies */
-let fake=null/* for the tests only: happyMeadow._.fake(list) */,things=[],tKey='',kNew=0,kWas='',kHold=0,kUp=0;
+let fake=null/* for the tests only: happyMeadow._.fake(list) */,things=[],/*GTB*/gNews=[],tKey='',kNew=0,kWas='',kHold=0,kUp=0;
 const WHAT={s:'Une graine',f:'Fleurs',p:'Un puzzle',d:'Un dessin',q:'Un dessin à deviner',n:'Un mot',bx:'Un cadeau',gp:'Des pétales',gb:'Vos fleurs ont fleuri',gs:'Une graine est revenue',gh:'Votre dessin est accroché dans la cabane',gd:'Un oiseau de papier',letter:'Une lettre écrite par vous',invite:'Une invitation',kept:'Des fleurs à votre fenêtre'};
 const what=x=>x.say||WHAT[x.t]||'Du nouveau';
 function thingsNow(){let L=[];if(ready)try{L=(fake||(window.happySeat&&happySeat.fresh?happySeat.fresh():[])).filter(x=>x.name).map(x=>({id:x.key,name:x.name,at:x.at||0,t:x.box?'bx':x.t,go:()=>x.go()}))}catch(e){}
  /* a game that goes on: a friend played, and it was not only the start (that one is in the list above) */if(ready&&!fake)for(const X of[window.happyTwo,window.happyDraw])try{for(const x of X&&X.fresh?X.fresh():[]){const w=x.w.who.find(q=>!q.quiet&&q.name&&!q.ember);if(x.w.began||!w||L.some(q=>q.id==='u'+x.g.id))continue;L.push({id:'u'+x.g.id,name:w.name,at:Date.parse(x.g.at)||+x.g.at||0,t:'u',say:X.said?X.said(x.g,x.w):'',go:()=>happyTwo.go(x.g.id)})}}catch(e){}
  for(const b of cards){const k=b.dataset.k,t=(b.querySelector('.tx>b')||b).textContent.trim();if(k==='letter')L.push({id:'letter',name:'De vous',at:1e15,t:k,go:()=>b.click()});else if(k==='invite'||k==='kept'){const w=k==='invite'&&happyFromUs.waits&&happyFromUs.waits(),n=w?w.from:k==='kept'?/*MDL*/b.dataset.n||'':'';if(n)L.push({id:k,name:n,at:0,t:k,go:()=>b.click()})}}
+ /*GTB: news from a game never flies on Ember's string. It shows at the games table only (Manu, 31 Dec) */gNews=L.filter(x=>/^[pdqu]$/.test(x.t));L=L.filter(x=>!gNews.includes(x));
  L.sort((a,b)=>b.at-a.at);for(const x of L)x.kind=/^(s|f|bx|gp|gs|kept)$/.test(x.t)?'gift':'letter';things=L;const k=JSON.stringify(L.map(x=>[x.id,x.name,x.kind]));if(k!==tKey){tKey=k;kNew=1}}
 function kitesOff(){KT.replaceChildren();kWas='';if(K.mode==='on'||K.mode==='in')K.leave()}
 function kitesNow(){const up=K.mode==='on'||K.mode==='in';if(at!=='home'||here!=='home'||busy||misty||film||tail||ghost||!ready||Date.now()<kHold)return;if(isAway()){if(up)kitesOff();return}if(over()||NS.classList.contains('on')||window.happyOver&&happyOver())return;
@@ -863,7 +867,7 @@ async function kiteTap(i){const q=K.list[i];if(busy||misty||!q||K.mode!=='on'&&K
 /* the list: one row for each friend, the newest thing first */
 function friends(){for(const o of NP.querySelectorAll('#ksfTop,.m-frs'))o.remove();const G=new Map;for(const x of things)G.has(x.name)?G.get(x.name).push(x):G.set(x.name,[x]);const l=el('div','m-frs',NP);for(const[n,A]of G){const x=A[0],b=btn('m-fr',l,`<img src="${DIR}kite-${x.kind}.webp" alt="" width="350" height="300"><span><b></b><small></small></span>`,()=>shut().then(()=>leave(()=>x.go())));b.querySelector('b').textContent=n;b.querySelector('small').textContent=what(x)+(A.length>1?/*MDL*/(A.length>2?`, et ${A.length-1} autres choses`:', et 1 autre chose'):'')}}
 for(const e of['happy:two','happy:gift','happy:glad','happy:note','happy:wait','happy:in','happy:gone'])addEventListener(e,()=>later());
-function noteShow(){cards=ready?cardsOf():[];thingsNow();/*WTG*/waitShow();const n=cards.length,b=n&&(cards[0].querySelector('.tx>b,b')||cards[0]),t=b?(b.innerText||b.textContent).replace(/\s+/g,' ').trim():'';NOTE.hidden=!n||!t;if(NS.classList.contains('on')&&!NP.querySelector('.m-frs')){if(n)copies();else shut()}const h=n?`<b></b>${n>1?`<small>+${n-1}</small>`:''}`:'';if(NOTE._t!==t+n){NOTE._t=t+n;NOTE.innerHTML=h;if(n)NOTE.firstChild.textContent=t}}
+function noteShow(){cards=ready?cardsOf()/*GTB*/.filter(c=>c.dataset.k!=='game'):[];thingsNow();/*WTG*/waitShow();const n=cards.length,b=n&&(cards[0].querySelector('.tx>b,b')||cards[0]),t=b?(b.innerText||b.textContent).replace(/\s+/g,' ').trim():'';NOTE.hidden=!n||!t;if(NS.classList.contains('on')&&!NP.querySelector('.m-frs')){if(n)copies();else shut()}const h=n?`<b></b>${n>1?`<small>+${n-1}</small>`:''}`:'';if(NOTE._t!==t+n){NOTE._t=t+n;NOTE.innerHTML=h;if(n)NOTE.firstChild.textContent=t}}
 function openNote(){for(const o of NP.querySelectorAll('.m-frs'))o.remove();if(things.length>1){friends();return open_(NS,'mnote')}if(cards.length===1){const c=cards[0];return leave(()=>c.click())}copies();open_(NS,'mnote')}
 /* ---------- opening ---------- */
 const W1=el('div','m-wel');function mistOff(){if(!misty)return;misty=0;mist.stop();W1.remove();bars();paint()}
