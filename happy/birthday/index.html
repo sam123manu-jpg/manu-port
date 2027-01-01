@@ -27,7 +27,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .a{font-weight:700;font-size:clamp(28px,8.2vw,46px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 2px 22px rgba(8,18,50,.5)}
 .b{font-weight:500;font-size:18px;margin-top:14px;text-shadow:0 1px 12px rgba(8,18,50,.6)}
 .day{color:#43200E!important}.day *{text-shadow:0 0 26px rgba(255,246,226,.85)}
-.h1{font-weight:700;font-size:clamp(25px,7vw,42px);letter-spacing:-.02em;line-height:1.1}.h2{font-weight:900;letter-spacing:-.045em;line-height:1.12;color:#2A140A;white-space:nowrap}#tx>.h2{font-weight:800;filter:none;transform:translateY(18px);clip-path:inset(0 0 100% 0);transition:opacity .3s,transform 1s cubic-bezier(.22,1,.36,1),clip-path 1s cubic-bezier(.22,1,.36,1)}#tx>.h2.on{transform:none;clip-path:inset(-10% -5% -10% -5%)}.s{font-weight:600;font-size:16px;margin-top:12px;color:#8A3A14}#ps{position:absolute;color:#43200E;font-weight:700;font-size:16px;opacity:0;transition:opacity .6s;pointer-events:none}#ps.on{opacity:1}
+.h1{font-weight:700;font-size:clamp(25px,7vw,42px);letter-spacing:-.02em;line-height:1.1}.h2{font-weight:900;letter-spacing:-.045em;line-height:1.12;color:#2A140A;white-space:nowrap}#tx>.h2{font-weight:800;filter:none;transform:translateY(18px);clip-path:inset(0 0 100% 0);transition:opacity .3s,transform 1s cubic-bezier(.22,1,.36,1),clip-path 1s cubic-bezier(.22,1,.36,1)}#tx>.h2.on{transform:none;clip-path:inset(-10% -5% -10% -5%)}.s{font-weight:600;font-size:16px;margin-top:12px;color:#8A3A14}#ps{position:absolute;color:#2A140A;font-weight:800;font-size:clamp(30px,8.6vw,40px);letter-spacing:-.03em;animation:ps 1.5s ease-in-out infinite;opacity:0;transition:opacity .6s;pointer-events:none}#ps.on{opacity:1}@keyframes ps{50%{transform:translateY(-7px)}}.w1{font-weight:800;font-size:20px;color:#8A3A14}.w2{font-weight:800;font-size:clamp(29px,8.4vw,48px);line-height:1.12;letter-spacing:-.03em;max-width:15em;margin:8px auto 0;text-wrap:balance}
 .m{font-weight:600;font-size:clamp(18px,4.9vw,25px);line-height:1.36;max-width:23em;margin:16px auto 0;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:balance}.f{font-weight:700;font-size:17px;margin-top:10px}
 .rb{position:absolute;min-height:46px;border:0;font:700 16px SG,system-ui,sans-serif;cursor:pointer}
 #mu{right:12px;top:calc(env(safe-area-inset-top) + 8px);width:46px;border-radius:50%;background:rgba(10,20,50,.34);color:#FFF3DC;display:grid;place-items:center}#mu svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#mu .x{display:none}#mu.off .x{display:block}#mu.off .w{display:none}
@@ -41,11 +41,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <div id="st" hidden><div id="sk"></div><div id="dim"></div><div id="ck"><i></i><img class="n" alt="" src="cake-night.webp"><img class="d" alt="A birthday cake with five candles" src="cake-day.webp"></div><canvas id="cv"></canvas><div id="tx" aria-live="polite"></div><div id="ps" aria-hidden="true">Psst.</div>
 <button class="rb" id="ag">Once more</button>
 <button class="rb" id="mu" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
-<div id="mk" hidden><form><h1>Send somebody a birthday from Ember</h1><label>Whose birthday is it?<input id="iN" maxlength="24" autocomplete="off" required></label><label>Your words<textarea id="iM" rows="4" maxlength="220" required></textarea></label><label>From<input id="iF" maxlength="24" autocomplete="off"></label><label>A secret line, if you like. Ember whispers it at the end<input id="iS" maxlength="70" autocomplete="off"></label><button id="go">Copy the link</button><button type="button" class="p" id="se">See it first</button></form></div>
+<div id="mk" hidden><form><h1>Send somebody a birthday from Ember</h1><label>Whose birthday is it?<input id="iN" maxlength="24" autocomplete="off" required></label><label>Your words<textarea id="iM" rows="4" maxlength="220" required></textarea></label><label>From<input id="iF" maxlength="24" autocomplete="off"></label><label>A secret line, if you like. Ember whispers it at the end<input id="iS" maxlength="120" autocomplete="off"></label><button id="go">Copy the link</button><button type="button" class="p" id="se">See it first</button></form></div>
 <script>
 const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pack=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o.s?[o.n,o.m,o.f,o.s]:[o.n,o.m,o.f])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const unpack=s=>{try{const a=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return{n:String(a[0]||'').slice(0,24),m:String(a[1]||'').slice(0,220),f:String(a[2]||'').slice(0,24),s:String(a[3]||'').slice(0,70)}}catch(e){return null}};
+const unpack=s=>{try{const a=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return{n:String(a[0]||'').slice(0,24),m:String(a[1]||'').slice(0,220),f:String(a[2]||'').slice(0,24),s:String(a[3]||'').slice(0,120)}}catch(e){return null}};
 onhashchange=()=>location.reload();
 const raw=location.hash.slice(1).split('&')[0],D=raw?unpack(raw)||{n:'',m:'',f:''}:null;
 if(!D){$('mk').hidden=false;const get=()=>({n:$('iN').value.trim(),m:$('iM').value.trim(),f:$('iF').value.trim(),s:$('iS').value.trim()}),url=()=>location.href.split('#')[0]+'#'+pack(get());
@@ -55,7 +55,7 @@ else start();
 function start(){const st=$('st'),cv=$('cv'),g=cv.getContext('2d'),tx=$('tx'),ck=$('ck');st.hidden=false;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=u=>u<.5?2*u*u:1-2*(1-u)*(1-u);
 let W,H,S,X0,Y0,er;const wide=innerWidth>innerHeight,sk=[0,1,2,3,4].map(i=>{const m=new Image();m.className='sky'+(i?'':' on');m.alt='';m.src=`../img/sky/b${wide?'l':'p'}r${i}.webp`;$('sk').append(m);return m});
-const hat=Object.assign(new Image(),{src:'../img/ember/hat.webp'});
+const hatN=Object.assign(new Image(),{src:'hat-night.webp'}),hatD=Object.assign(new Image(),{src:'hat-day.webp'});
 /* where the wicks end in the picture of the cake (cake.py prints them) */
 const TIP=[[.3433,.261],[.4217,.237],[.5,.213],[.5783,.237],[.6567,.261]],FC=['#FFB347','#FFC55A','#FFB347','#FFC55A','#FFB347'];
 const C=TIP.map(()=>({on:0,f:0,w:Math.random()*9}));
@@ -75,13 +75,17 @@ function ember(dt){const t=E.t,r=E.r,k=1-Math.exp(-dt*12);
  g.save();g.translate(cx,gy);g.scale(1,.26);const pl=g.createRadialGradient(0,0,0,0,0,r*4);pl.addColorStop(0,`rgba(255,160,70,${(.42+.12*Math.sin(t*2.6))*(1-day)/(1+up)})`);pl.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=pl;g.fillRect(-r*4,-r*4,r*8,r*8);g.restore();g.globalCompositeOperation='source-over';
  g.fillStyle=`rgba(50,26,16,${(.12+.22*day)/(1+up)})`;g.beginPath();g.ellipse(cx,gy,r*.85,r*.17,0,0,7);g.fill();
  g.save();g.translate(cx,cy+r);g.scale(1+E.sq*.5,1-E.sq*.5+Math.min(.12,up*.05));g.translate(0,-r);
- const hT=r*(1.62+.10*Math.sin(t*2.3)+.06*Math.sin(t*5.9))+E.flare*r*.9;
- const prof=(R,h,y,s)=>{if(y>=0)return Math.sqrt(Math.max(0,R*R-y*y));const u=Math.min(1,-y/h),b=R*Math.pow(1-u,1.3),w=RM?0:.13*u*Math.sin(t*(s>0?7.1:6.3)+y*.1+(s>0?0:2.1))+.06*u*Math.sin(t*13.7+y*.22);return Math.max(0,b*(1+w))};
+ const hT=r*(1.5+.05*Math.sin(t*2.3)+.03*Math.sin(t*5.9))+E.flare*r*.12;
+ const prof=(R,h,y,s)=>{if(y>=0)return Math.sqrt(Math.max(0,R*R-y*y));const u=Math.min(1,-y/h),b=R*Math.pow(1-Math.pow(u,1.6),1.5),w=RM?0:.13*u*Math.sin(t*(s>0?7.1:6.3)+y*.1+(s>0?0:2.1))+.06*u*Math.sin(t*13.7+y*.22);return Math.max(0,b*(1+w))};
  const sway=(R,h,y)=>{if(y>=0)return 0;const u=Math.min(1,-y/h);return(RM?0:1)*u*u*(R*.3*Math.sin(t*1.9)+R*.12*Math.sin(t*4.7+1))+E.lean*u*R*.9};
  const path=(x,y0,R,h)=>{g.beginPath();const N=72;for(let i=0;i<=N;i++){const y=R-(R+h)*(i/N)**1.5,q=x+sway(R,h,y)+prof(R,h,y,1);i?g.lineTo(q,y0+y):g.moveTo(q,y0+y)}for(let i=N;i>=0;i--){const y=R-(R+h)*(i/N)**1.5;g.lineTo(x+sway(R,h,y)-prof(R,h,y,-1),y0+y)}g.closePath()};
  g.shadowBlur=r*.9;g.shadowColor='rgba(255,110,40,.85)';path(0,0,r,hT);let q=g.createLinearGradient(0,r,0,-hT);q.addColorStop(0,'#EF5527');q.addColorStop(.42,'#FF7B31');q.addColorStop(.8,'rgba(255,150,70,.85)');q.addColorStop(1,'rgba(255,175,90,.3)');g.fillStyle=q;g.fill();
  g.shadowBlur=r*.7;g.shadowColor='rgba(255,196,100,.9)';path(0,r*.14,r*.72,hT*.6);q=g.createRadialGradient(0,r*.28,0,0,r*.05,r*1.15);q.addColorStop(0,'#FFFBEC');q.addColorStop(.38,'#FFE6A6');q.addColorStop(.72,'#FFB650');q.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=q;g.fill();g.shadowBlur=0;
- if(hat.naturalWidth){g.save();g.translate(-r*.26,-r*.70);g.rotate(-.25+(RM?0:.025*Math.sin(t*1.9))+E.lean*.1);g.drawImage(hat,-r*.95,-r*1.25,r*1.9,r*1.9);g.restore()}
+ /* the hat is part of her: her fire ends inside it, it shades her forehead, moves with her, and small flames lick over the fur */
+ if(hatN.naturalWidth&&hatD.naturalWidth){const hx=sway(r,hT,-r*.55)*.8,A0=-.13+(RM?0:.035*Math.sin(t*1.9)+.012*Math.sin(t*4.7+1))+E.lean*.14-(E.hv||0)/r*.006,Z=r*2.2;
+  g.save();path(0,0,r,hT);g.clip();let z=g.createRadialGradient(hx,-r*.44,r*.1,hx,-r*.40,r*.78);z.addColorStop(0,'rgba(150,40,6,.62)');z.addColorStop(.62,'rgba(176,52,10,.34)');z.addColorStop(1,'rgba(190,60,10,0)');g.fillStyle=z;g.fillRect(-r*1.2,-r*1.4,r*2.4,r*1.9);g.restore();
+  g.save();g.translate(hx,-r*.50);g.rotate(A0);g.scale(1,1+E.sq*.25);/* the picture: brim at 77.5% of its height */g.drawImage(hatN,-Z/2,-Z*.775,Z,Z);{const o=g.globalAlpha;g.globalAlpha=.2+.8*dayK;g.drawImage(hatD,-Z/2,-Z*.775,Z,Z);g.globalAlpha=o}
+  g.restore()}
  const ey=r*.14,lx=E.lookX*r*.13,ly=E.lookY*r*.09,w=r*.44,h=r*.53*E.blink,gap=r*.37,ink='rgba(62,26,8,.94)';g.translate(0,ey);g.rotate((RM?0:Math.sin(t*.9)*.07)+E.lookX*.05);g.translate(0,-ey);
  for(const s of[-1,1]){const bx=s*r*.62+lx*.4,by=ey+r*.3;q=g.createRadialGradient(bx,by,0,bx,by,r*.22);q.addColorStop(0,'rgba(255,112,96,.45)');q.addColorStop(1,'rgba(255,112,96,0)');g.fillStyle=q;g.fillRect(bx-r*.22,by-r*.22,r*.44,r*.44)}
  const hp=E.expr==='happy'||joy&&t<joy||E.h>0;g.fillStyle=g.strokeStyle=ink;g.lineCap='round';for(const s of[-1,1]){const x=s*gap+lx,y=ey+ly;if(hp){g.lineWidth=r*.11;g.beginPath();g.arc(x,y+r*.1,w*.48,Math.PI*1.1,Math.PI*1.9);g.stroke();continue}
@@ -124,12 +128,12 @@ const bar=c=>{document.querySelector('meta[name=theme-color]').content=c;documen
 function blow(x,y){let b=-1,bd=1e9;C.forEach((c,i)=>{if(!c.on)return;const p=tip(i),d=Math.hypot(p[0]-x,(p[1]-y)*.6);if(d<bd){bd=d;b=i}});if(b<0)return;C[b].on=0;C[b].off=E.t;puff();const n=5-C.filter(c=>c.on).length;note([72,74,76,79,81][n-1],.05,.2);
  if(n===1)say([]);E.tlx=.9;E.tly=-.5;E.ng=E.t+1;hop(.45);dayT=n/5;if(n<5)bar(['#2F3F73','#8E6C99','#B98A9F','#C4A8AE'][n-1]);if(n<5)sk.forEach((m,i)=>m.classList.toggle('on',i<=n-1));ck.querySelector('.d').style.opacity=n/5;$('dim').style.opacity=1-n/5;if(n===5)finale()}
 function finale(){step=3;after(.15,surf);after(1,()=>{sea=E.t;sk.forEach(m=>m.classList.add('on'));bar('#C3C3CB')});
- after(2.1,()=>{joy=E.t+5;hop(1.1);song(.1);motes();const L=D.n?[['h1','Happy birthday,'],['h2',D.n+'.',.5]]:[['h2','Happy birthday.']];if(D.m)L.push(['m',D.m,2.6]);if(D.f)L.push(['f',D.f,3.6]);L.push(['s',D.s||'I saved you the biggest raspberry.',-1]);say(L,1)});
- after(9,()=>{told=1;spark();const e=$('ps');e.style.left=E.x-E.r*.55+'px';e.style.top=E.y-E.r*2.75+'px';e.classList.add('on')});after(19,()=>$('ag').classList.add('on'))}
+ after(2.1,()=>{joy=E.t+5;hop(1.1);song(.1);motes();const L=D.n?[['h1','Happy birthday,'],['h2',D.n+'.',.5]]:[['h2','Happy birthday.']];if(D.m)L.push(['m',D.m,2.6]);if(D.f)L.push(['f',D.f,3.6]);say(L,1)});
+ after(9,()=>{told=1;spark();const e=$('ps');e.style.left=Math.max(18,E.x-E.r)+'px';e.style.top=E.y-E.r*2.6-74+'px';e.classList.add('on')});after(19,()=>$('ag').classList.add('on'))}
 let told=0;const spark=()=>{if(told!==1)return;hop(.5);P.push({k:'glint',x:E.x,y:E.y-E.r*1.6,l:0,m:2.6,r:3});after(4.5,spark)};
 /* a few warm embers go up with the sun */
 function motes(){if(RM)return;for(let i=0;i<22;i++)P.push({k:'glint',x:X0+S*(.1+.8*Math.random()),y:Y0+S*(.25+.4*Math.random()),l:-Math.random()*5,m:3.5+Math.random()*3,r:1.5+Math.random()*2})}
-function whisper(){told=2;$('ps').classList.remove('on');const e=tx.querySelector('.s');if(e)e.classList.add('on');joy=E.t+2;hop(.8);note(84,0,.26,3);note(91,.14,.1,2.6);after(5,()=>$('ag').classList.add('on'))}
+function whisper(){told=2;$('ps').classList.remove('on');say(D.s?[['w1',D.f?'PS from '+D.f:'PS',.1],['w2',D.s,.5]]:[['w2','I saved you the biggest raspberry.',.1]],1);joy=E.t+2;hop(.8);note(84,0,.26,3);note(91,.14,.1,2.6);after(5,()=>$('ag').classList.add('on'))}
 st.oncontextmenu=e=>e.preventDefault();st.onclick=e=>{if(e.target.closest('button'))return;wake();if(step===0)bring();else if(step===2)blow(e.clientX,e.clientY);else if(step===3&&Math.hypot(e.clientX-E.x,e.clientY-E.y)<E.r*2.4)told===1?whisper():hop(.7)};
 onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();wake();if(step===0)bring();else if(step===2)blow(0,0);else if(told===1)whisper()}};
 $('ag').onclick=e=>{e.stopPropagation();if(A){const o=out;o.gain.setTargetAtTime(0,A.currentTime,.05);setTimeout(()=>o.disconnect(),400);out=A.createGain();out.gain.value=quiet?0:.55;out.connect(A.destination)}begin()};
