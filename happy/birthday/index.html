@@ -134,7 +134,7 @@ let told=0;const spark=()=>{if(told!==1)return;hop(.5);P.push({k:'glint',x:E.x,y
 /* a few warm embers go up with the sun */
 function motes(){if(RM)return;for(let i=0;i<22;i++)P.push({k:'glint',x:X0+S*(.1+.8*Math.random()),y:Y0+S*(.25+.4*Math.random()),l:-Math.random()*5,m:3.5+Math.random()*3,r:1.5+Math.random()*2})}
 function whisper(){told=2;$('ps').classList.remove('on');say(D.s?[['w1',D.f?'PS from '+D.f:'PS',.1],['w2',D.s,.5]]:[['w2','I saved you the biggest raspberry.',.1]],1);joy=E.t+2;hop(.8);note(84,0,.26,3);note(91,.14,.1,2.6);after(5,()=>$('ag').classList.add('on'))}
-st.oncontextmenu=e=>e.preventDefault();st.onclick=e=>{if(e.target.closest('button'))return;wake();if(step===0)bring();else if(step===2)blow(e.clientX,e.clientY);else if(step===3&&Math.hypot(e.clientX-E.x,e.clientY-E.y)<E.r*2.4)told===1?whisper():hop(.7)};
+st.oncontextmenu=e=>e.preventDefault();st.onclick=e=>{if(e.target.closest('button'))return;wake();if(step===0)bring();else if(step===2)blow(e.clientX,e.clientY);else if(step===3){/* after Psst every tap counts, people tap the word too */if(told===1)whisper();else if(Math.hypot(e.clientX-E.x,e.clientY-E.y)<E.r*2.4)hop(.7)}};
 onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&e.target===document.body){e.preventDefault();wake();if(step===0)bring();else if(step===2)blow(0,0);else if(told===1)whisper()}};
 $('ag').onclick=e=>{e.stopPropagation();if(A){const o=out;o.gain.setTargetAtTime(0,A.currentTime,.05);setTimeout(()=>o.disconnect(),400);out=A.createGain();out.gain.value=quiet?0:.55;out.connect(A.destination)}begin()};
 addEventListener('resize',size);
