@@ -1,0 +1,31 @@
+/* node clock.js <happy folder> [folder for pictures] : the cabin and its games as the app from the Home Screen icon of an iPhone, where the clock lies over the page (59 to 62 points). Must say "nothing lies on Ember's words under the clock". About 40 seconds, one browser, no account, no internet.
+   1 Jan 2027, Manu's picture: "Who shall guess?" lay on the first name. No test had a clock before. Also seen with it: Ember on "Find a name" and on Back, and 'Top' translated inside the code, so that the games in seven languages did not know the clock. */
+const {chromium}=require('/opt/node22/lib/node_modules/playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const ROOT=path.resolve(process.argv[2]),OUT=process.argv[3]||'';if(OUT)fs.mkdirSync(OUT,{recursive:true});
+if(!fs.readFileSync(ROOT+'/ember/cabin.js','utf8').includes('/*WHS')){console.log('this version is from before the repair, nothing to test');if(!process.env.OLD)process.exit(0)}
+const M={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg'};
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';fs.readFile(path.join(ROOT,p),(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':M[path.extname(p)]||'application/octet-stream'});r.end(d)})});
+const BASE={'ld-last':'1','happy.fvs':'"done"','happy.wake':'{"old":1}','happy.pet.tip':'3','happy.pet.did':'1','happy.emh.hint':'1','happy.xmas.card':'1','happy.cnt.off':'1'},NM=['Somesh','Ayushi','Amlaniii','Karan','Sara','Yana','Jia','Ajay','John'];
+/* [language, page, which game]: menu = "What shall we play?", who = choosing friends, ink = "Pick a word", cook = the recipes */
+const JOBS=[['en','menu'],['en','who',0],['en','who',4],['en','ink',2],['en','cook'],['de','who',0],['de','ink',2],['ar','who',4],['fr','ink',2]];
+let bad=0,n=0;const ok=(w,g,x='')=>{n++;if(!g){bad++;console.log('BAD ',w,x)}};
+(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--mute-audio','--no-sandbox']}),Q=JOBS.slice();
+ const one=async([lang,pg,k])=>{const T=`${lang} ${pg}${k??''}: `,c=await b.newContext({viewport:{width:430,height:932},deviceScaleFactor:1,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1'}),E=[];
+  await c.addInitScript(x=>{if(top===window&&!sessionStorage.x){sessionStorage.x=1;for(const k in x)localStorage.setItem(k,x[k])}},{...BASE,'happy.lang':JSON.stringify(lang)});await c.route(u=>u.hostname!=='localhost',r=>r.abort());
+  const p=await c.newPage(),w=t=>p.waitForTimeout(t);p.on('pageerror',e=>E.push(String(e).slice(0,160)));await(await c.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:62,topMax:62,bottom:34,bottomMax:34}});
+  const tap=async(q,i=0)=>{await p.locator(q+':visible').nth(i).click({timeout:9000})};
+  try{await p.goto(`http://localhost:${srv.address().port}/${lang==='en'?'':lang+'.html'}`);await p.waitForFunction(()=>window.happyDraw&&window.happyTwo&&window.happyEmber&&window.happyFromUs&&window.happyFind,null,{timeout:20000});await w(1300);
+   await p.evaluate(nm=>{happyFromUs.people=()=>nm.map((name,i)=>({id:'u'+i,name}))},NM);
+   if(pg==='cook'){await p.evaluate(()=>happyFind.go('sit'));await w(4500);await p.locator('button:visible').filter({hasText:/^\W*Cook\W*$/}).first().click({timeout:9000});await w(1800);await p.locator('button:visible').filter({hasText:'Cook with Ember'}).last().click({timeout:9000});await p.locator('.ck-pg:visible').waitFor({timeout:9000})}
+   else{await p.evaluate(()=>happyTwo.go(''));await p.locator('.dw-g:visible').first().waitFor({timeout:12000});await w(1200);if(pg!=='menu')await tap('.dw-g',k)}
+   await w(2600);if(OUT)await p.screenshot({path:`${OUT}/${lang}-${pg}${k??''}.png`});
+   const m=await p.evaluate(()=>{const R=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()},see=q=>[...document.querySelectorAll(q)].filter(e=>e.offsetWidth&&e.checkVisibility()),s=document.querySelector('.pet-say'),x=document.querySelector('.pet-x').getBoundingClientRect();return{say:s.textContent.trim()&&R(s).toJSON(),back:x.bottom,jg:getComputedStyle(document.querySelector('.emb-pet')).getPropertyValue('--jg-t'),first:Math.min(...see('.fr-n,.fr-g,.dw-g,.dw-fp').map(e=>e.getBoundingClientRect().top)),names:(e=>e&&e.getBoundingClientRect().toJSON())(see('.fr-l')[0]),glow:(e=>e&&new DOMMatrix(getComputedStyle(e).transform).f)(see('.fr-gl')[0])}});
+   /* where she is: the bright yellow of her face, looked for in the picture */
+   const ember=async(x0,y0,x1,y1)=>{const a=(await p.screenshot({clip:{x:x0,y:y0,width:x1-x0,height:y1-y0}})).toString('base64');return p.evaluate(async a=>{const i=new Image();i.src='data:image/png;base64,'+a;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let n=0;for(let k=0;k<d.length;k+=4)if(d[k]>235&&d[k+1]>120&&d[k+1]<225&&d[k+2]<150)n++;return n},a)};
+   if(pg!=='cook'){ok(T+'her words are there',!!m.say);ok(T+'her words begin under Back',m.say.top>=m.back-2,`${m.say.top} < ${m.back}`);ok(T+'her words end above what comes next',m.say.bottom<=m.first+2,`words end at ${Math.round(m.say.bottom)}, the next begins at ${Math.round(m.first)}`);ok(T+'the games know the clock',parseFloat(m.jg)>140,m.jg)}
+   if(pg==='who')ok(T+'Ember stands beside the first name',await ember(4,m.first-45,76,m.first+60)>150);
+   if(pg==='cook')ok(T+'Ember does not stand on Back',await ember(12,76,96,116)<60);
+  }catch(e){ok(T+'stopped: '+String(e.message||e).split('\n').slice(0,3).join(' '),false)}
+  ok(T+'no error on the page '+E.slice(0,2).join(' || '),!E.length);await c.close()};
+ await Promise.all([0,1,2].map(async()=>{while(Q.length)await one(Q.shift())}));
+ console.log(bad?`${bad} of ${n} BAD: words under the clock`:`nothing lies on Ember's words under the clock, ${n} checks`);await b.close();srv.close();process.exit(bad?1:0)})();
