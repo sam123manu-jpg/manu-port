@@ -6,7 +6,7 @@ const ROOT=path.resolve(process.argv[2]),OUT=process.argv[3]||'/tmp/dwg';fs.mkdi
 const M={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';fs.readFile(path.join(ROOT,p),(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':M[path.extname(p)]||'application/octet-stream'});r.end(d)})});
 const BASE={'ld-last':'1','happy.fvs':'"done"','happy.wake':'{"old":1}','happy.pet.tip':'3','happy.pet.did':'1','happy.emh.hint':'1','happy.xmas.card':'1','happy.cnt.off':'1'};
-let bad=0,n=0;const ok=(w,g)=>{n++;if(!g){bad++;console.log('BAD ',w)}};
+/* Clap Clap, the sixth game, 2 Jan 2027 */const CLAP=fs.readFileSync(ROOT+'/ember/cabin.js','utf8').includes('CLAP START');let bad=0,n=0;const ok=(w,g)=>{n++;if(!g){bad++;console.log('BAD ',w)}};
 const LN=[[[20,30],[35,14],[55,12],[72,30],[60,50]],[[30,56],[28,90]],[[58,54],[60,90]]];
 (async()=>{await new Promise(r=>srv.listen(0,r));const U=`http://localhost:${srv.address().port}/`,b=await chromium.launch({args:['--mute-audio','--no-sandbox']});
  const one=async(lang,lap)=>{const c=await b.newContext({...(lap?{viewport:{width:1366,height:768}}:{...devices['iPhone 13'],viewport:{width:390,height:720}}),deviceScaleFactor:1}),E=[];
@@ -14,7 +14,7 @@ const LN=[[[20,30],[35,14],[55,12],[72,30],[60,50]],[[30,56],[28,90]],[[58,54],[
   await c.route(u=>u.hostname!=='localhost',r=>r.abort());const p=await c.newPage();p.on('pageerror',e=>E.push(String(e).slice(0,200)));const w=t=>p.waitForTimeout(t),T=`${lang} ${lap?'laptop':'phone'}: `;
   const tap=async(q,ms,i=0)=>{await p.locator(q+':visible').nth(i).click({timeout:8000});await w(ms)},see=(q,t=9000)=>p.locator(q+':visible').first().waitFor({timeout:t}).then(()=>true,()=>false),main='.cab-lay button.wpc[data-t=main]';
   const url=U+(lang==='en'?'':lang+'.html');
-  try{await p.goto(url);await p.waitForFunction(()=>window.happyDraw&&window.happyTwo&&window.happyEmber,null,{timeout:15000});await w(1500);await p.evaluate(()=>happyTwo.go(''));ok(T+'"What shall we play?" opens',await see('.dw-g'));await w(1200);ok(T+'five games to choose from',await p.locator('.dw-g:visible').count()===5);await p.screenshot({path:`${OUT}/${lang}-1.png`});
+  try{await p.goto(url);await p.waitForFunction(()=>window.happyDraw&&window.happyTwo&&window.happyEmber,null,{timeout:15000});await w(1500);await p.evaluate(()=>happyTwo.go(''));ok(T+'"What shall we play?" opens',await see('.dw-g'));await w(1200);ok(T+'five games to choose from',await p.locator('.dw-g:visible').count()===(CLAP?6:5));await p.screenshot({path:`${OUT}/${lang}-1.png`});
    await tap('.dw-g',2200,2);ok(T+'the secret words come',await see(main));await w(600);
    /* with Ember: one of the nine words is right */
    await tap('.cab-lay button.wpc.sky',2600);ok(T+'nine words to guess from',await see('.dw-wd button')&&await p.locator('.dw-wd button').count()===9);
