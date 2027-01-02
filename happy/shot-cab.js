@@ -1,0 +1,1 @@
+const b=W().document.querySelector('.bdg-h .bdg-go');if(b)b.click();else W().happyEmber.openPet('sheet');await wait(9000);return errs

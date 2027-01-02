@@ -1,0 +1,1 @@
+load({...acc,'happy.bday':{id:'a1',n:'Manu',f:'',at:Date.now()-9e5,o:0},'happy.ember.bday':[1,2]});await until(()=>W().happyEmber&&W().happyPresent&&W().document.readyState==='complete');await wait(6500);return [errs,!!W().document.querySelector('.bdg-h')]
