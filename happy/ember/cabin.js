@@ -4189,7 +4189,7 @@ const ring={get,sig,loc:(g,k,v)=>R().loc(g,k,v),seen:id=>R().seen(id),since:t=>M
  /* the clock of a hunt begins on the server, so this one turn waits for its answer. Everything else may go out later */
  async turn(id,n,k,b){if(k==='look'){try{await R().rush();await R().now(id,n,k,{})}catch(e){if(e.why!=='no')return false}await R().one(id);const x=(get(id)||{rounds:[]}).rounds.find(x=>x.n===n);return!!(x&&x.look)}R().turn(id,n,k,b);if(['hide','in','maps'].includes(k))await R().flush();return true}};
 const h=cabHide({...r,/* a link that still brings somebody */open_:g=>/*BGN*/r.begun(g)?0:(g.free||0)+g.seats.filter(s=>!s.gone&&s.code).length,on:()=>c.on(),fun:()=>r.FN(),ring,menu:id=>menu(id),maps:id=>{const M=mapsOf(get(id));return M?[`Places: ${M.length} of ${ALL.length}`,()=>maps(id,()=>open(id,'keep'))]:null}});
-const el=(p,k,t,s='div')=>{const e=D(s,k,p);if(t!=null)e.textContent=t;return e};
+window.__h=h;window.__r=r;const el=(p,k,t,s='div')=>{const e=D(s,k,p);if(t!=null)e.textContent=t;return e};
 /* ---------- which places are in the draw. Every round takes one of them, by chance. Everybody in the game may change the list, and it holds for all ---------- */
 const ALL=[['shop','Lost things'],['beds','Garden'],['town','Town at night'],['cabin','Cabin'],['snug','Old cabin'],['hill','Hill'],['yard','Garden beds'],['peak','Mountains'],['bloom','Flower field','Hard']],mapsOf=g=>g&&(g.rounds.find(x=>x.maps)||{}).maps;
 function maps(id,up){const g=get(id),M0=mapsOf(g),b0=B_(g);if(!M0||!b0)return up();const S=new Set(M0),me=R().me(g),by=b0.mapby,P=pg('hma',()=>save(),()=>lay()),L=D('div','hd-ma',P);let busy=0;

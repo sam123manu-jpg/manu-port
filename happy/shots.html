@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Pictures</title>
+<style>body{margin:0;background:#EDE6DA;font:14px system-ui}#w{width:390px;height:780px;overflow:hidden;position:relative}iframe{border:0;width:390px;height:780px;display:block;background:#111}#c{position:fixed;left:400px;top:0;width:90px}#c textarea{width:88px;height:60px}#o{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;max-height:500px;overflow:auto}</style>
+<div id="w"><iframe id="f" title="phone"></iframe></div><div id="c"><textarea id="t" aria-label="code"></textarea><button id="b">Run</button><div id="o" role="log"></div></div>
+<script>
+const $=i=>document.getElementById(i),log=x=>{$('o').textContent=typeof x==='string'?x:JSON.stringify(x)};
+const U='11111111-1111-4111-8111-111111111111',G='22222222-2222-4222-8222-222222222222',t=m=>new Date(Date.now()-m*6e4).toISOString();
+let LS={};
+/* before the page starts: no sound, no network, a made-up account */
+window.SHOT=w=>{const no=()=>Promise.reject(new TypeError('no network')),f=w.fetch.bind(w);w.fetch=(u,o)=>{const a=new URL(String(u&&u.url||u),w.location.href);return a.origin===location.origin?f(u,o):no()};
+ w.WebSocket=function(){throw Error('no')};w.navigator.sendBeacon=()=>true;Object.defineProperty(w.navigator,'onLine',{get:()=>false});
+ for(const k of['AudioContext','webkitAudioContext'])if(w[k]){const A=w[k];w[k]=class extends A{constructor(...a){super(...a);this.suspend()}resume(){return Promise.resolve()}}}w.HTMLMediaElement.prototype.play=function(){return Promise.resolve()};
+ w.localStorage.clear();for(const k in LS)w.localStorage.setItem(k,typeof LS[k]==='string'?LS[k]:JSON.stringify(LS[k]));w.onerror=(m,s,l,c)=>{errs.push(m+' '+l+':'+c)}};
+const errs=[];
+const base={'ld-last':'1','happy.fvs':'"done"','happy.wake':'{"old":1}','happy.pet.tip':'3','happy.pet.did':'1','happy.emh.hint':'1','happy.xmas.card':'"seen"','happy.lang':'"en"','fru-mem':'1','happy.cnt.off':'1','happy.name':'"Manu"'};
+const acc={'sb-wjkqnuhoptscpxlwirwf-auth-token':{access_token:'x.y.z',token_type:'bearer',expires_in:36e5,expires_at:4e9,refresh_token:'x',user:{id:U,email:'x@example.com'}}};
+function load(ls){LS={...base,...ls};$('f').src='./?'+Date.now()}
+const W=()=>$('f').contentWindow,wait=m=>new Promise(r=>setTimeout(r,m));
+async function until(f,ms=3e4){const a=Date.now();for(;;){try{const v=await f();if(v)return v}catch(e){}if(Date.now()-a>ms)throw Error('timeout '+f);await wait(200)}}
+$('b').onclick=async()=>{log('...');try{const r=await(new Function('return(async()=>{'+$('t').value+'})()'))();log(r===undefined?'ok':r)}catch(e){log('ERR '+e.message)}};
+log('ready');
+</script></html>
