@@ -49,6 +49,10 @@ for l in LS:
 if os.path.exists(W+'/mdw/meadow.js') and '/*MDL*/' in open(W+'/mdw/meadow.js',encoding='utf8').read():
     r=subprocess.run(['python3','-I',H+'/meadow.py',W,X,*LS],capture_output=True,text=True);print(r.stdout.strip().replace('\n',', '));bad+=[x for x in r.stdout.splitlines() if x.startswith('MISSING')]
     if r.returncode and not any(x.startswith('MISSING') and ('mdw' in x) for x in bad):bad.append('MISSING the meadow was not built: '+r.stderr.strip()[-600:])
+# the things friends give each other (with/*.js, 2 Jan 2027)
+if os.path.exists(W+'/with/base.js'):
+    r=subprocess.run(['python3','-I',H+'/with.py',W,X,*LS],capture_output=True,text=True);print(r.stdout.strip().replace('\n',', '));bad+=[x for x in r.stdout.splitlines() if x.startswith('MISSING')]
+    if r.returncode and not any('withJs::' in x for x in bad):bad.append('MISSING the things with friends were not built: '+r.stderr.strip()[-600:])
 print(run('python3','-I',H+'/reset.py',W,*LS))
 if 'hi' in LS:shutil.copy(H+'/fonts/noto-deva.woff2',W+'/fonts/')
 if 'ar' in LS:shutil.copy(H+'/fonts/rubik-arab.woff2',W+'/fonts/')
