@@ -16,6 +16,6 @@ const acc={'sb-wjkqnuhoptscpxlwirwf-auth-token':{access_token:'x.y.z',token_type
 function load(ls){LS={...base,...ls};$('f').src='./?'+Date.now()}
 const W=()=>$('f').contentWindow,wait=m=>new Promise(r=>setTimeout(r,m));
 async function until(f,ms=3e4){const a=Date.now();for(;;){try{const v=await f();if(v)return v}catch(e){}if(Date.now()-a>ms)throw Error('timeout '+f);await wait(200)}}
-$('b').onclick=async()=>{log('...');try{const r=await(new Function('return(async()=>{'+$('t').value+'})()'))();log(r===undefined?'ok':r)}catch(e){log('ERR '+e.message)}};
+$('b').onclick=async()=>{log('...');try{const m=/^@([a-z]+)$/.exec($('t').value.trim());if(m)$('t').value=await(await fetch('shot-'+m[1]+'.js?'+Date.now())).text();const r=await(new Function('return(async()=>{'+$('t').value+'})()'))();log(r===undefined?'ok':r)}catch(e){log('ERR '+e.message)}};
 log('ready');
 </script></html>
