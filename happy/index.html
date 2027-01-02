@@ -21211,6 +21211,13 @@ let up=0;const load=()=>{if(up||!get())return;up=1;const s=document.createElemen
 addEventListener('storage',e=>{if(e.key===K)load()});setTimeout(load,0);
 return{get,put,load,join,fresh(){const d=get();return!!d&&!d.o},open(){const d=get();if(d&&!d.o){put({...d,o:Date.now()});if(window.happyAcc&&happyAcc.on)happyAcc.soon()}}}})();</script>
 <!-- BDG END -->
+<!-- BOW START: when Ember owes her own birthday present (2 Jan 2027). Only the rules, nothing shows them yet. b = [month, day] as in happy.ember.bday, told = when that was told (ms, 0 = before this), own = {year: {at, o, later}} -->
+<script>window.happyOwed=(()=>{const day=(y,m,d)=>new Date(y,m-1,m===2&&d===29&&new Date(y,1,29).getMonth()!==1?28:d),
+/* the last birthday up to today, 29 February on the 28th in other years */last=(b,now)=>{const n=new Date(now),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());let D=day(t.getFullYear(),b[0],b[1]);if(D>t)D=day(t.getFullYear()-1,b[0],b[1]);return D},
+/* the year of the present that is due, or 0. No end date: it comes on the first visit after the day. Not for a day that was told only afterwards, and one a year also when the date is changed */due=(b,told,own,now=Date.now())=>{if(!Array.isArray(b)||!b[0]||!b[1])return 0;const D=last(b,now),y=D.getFullYear(),end=new Date(y,D.getMonth(),D.getDate()+1).getTime();if((own||{})[y])return 0;if(told?told>=end:now-D.getTime()>=8*864e5)return 0;return y},
+/* two phones: every year of both, opened stays opened */join=(a,b)=>{const o={};for(const s of[a,b])for(const y in s||{}){const x=s[y],z=o[y];o[y]=z?{at:Math.min(z.at||x.at,x.at||z.at),o:Math.max(z.o||0,x.o||0),later:Math.max(z.later||0,x.later||0)}:{at:x.at||0,o:x.o||0,later:x.later||0}}return o};
+return{last,due,join}})();</script>
+<!-- BOW END -->
 <!-- LGT START: lighter page changes (23 Dec 2026). Classes for rules that used :has() on <html> or <body>. Source: happy-web/extras/lighter/ -->
 <script id="lgtJs">
 (()=>{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);

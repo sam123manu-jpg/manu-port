@@ -1,0 +1,24 @@
+// When Ember owes her own birthday present (block BOW). node owed.js <happy folder>
+const s = require('fs').readFileSync((process.argv[2] || 'happy') + '/index.html', 'utf8');
+const code = s.split('<!-- BOW START')[1].split('<!-- BOW END')[0].split('<script>')[1].split('</script>')[0];
+const window = {}; new Function('window', code)(window);
+const { due, join } = window.happyOwed;
+const at = (y, m, d, h = 12) => new Date(y, m - 1, d, h).getTime();
+let bad = 0, n = 0;
+const t = (name, v) => { n++; if (!v) { bad++; console.log('BAD ', name); } };
+const b = [12, 22], long = at(2026, 1, 1);
+t('on the day', due(b, long, {}, at(2027, 12, 22, 0)) === 2027);
+t('the day before: last year is owed only if not made yet', due(b, long, { 2026: {} }, at(2027, 12, 21)) === 0);
+t('no end date: months late, still hers', due(b, long, {}, at(2027, 5, 3)) === 2026);
+t('a few days into the new year it is last year\'s', due([12, 28], long, {}, at(2027, 1, 2)) === 2026);
+t('once a year', due(b, long, { 2027: {} }, at(2027, 12, 23)) === 0);
+t('a changed date gives no second present that year', due([12, 25], at(2027, 12, 24), { 2027: {} }, at(2027, 12, 25)) === 0);
+t('changed on the day to today', due([6, 5], at(2027, 6, 5, 9), {}, at(2027, 6, 5, 10)) === 2027);
+t('told only afterwards: nothing until the next one', due([3, 1], at(2027, 6, 1), {}, at(2027, 6, 2)) === 0 && due([3, 1], at(2027, 6, 1), {}, at(2028, 3, 1)) === 2028);
+t('set before this feature: a week late still counts, months do not', due(b, 0, {}, at(2027, 12, 29)) === 2027 && due(b, 0, {}, at(2028, 1, 15)) === 0);
+t('29 February comes on the 28th in other years', due([2, 29], long, {}, at(2027, 2, 28)) === 2027 && due([2, 29], long, { 2027: {} }, at(2027, 3, 1)) === 0);
+t('29 February in a leap year waits for the 29th', due([2, 29], long, { 2027: {} }, at(2028, 2, 28)) === 0 && due([2, 29], long, {}, at(2028, 2, 29)) === 2028);
+t('no birthday, no present', due(null, 0, {}, at(2027, 1, 1)) === 0 && due([0, 0], 0, {}, at(2027, 1, 1)) === 0);
+const j = join({ 2027: { at: 5, o: 0 } }, { 2027: { at: 9, o: 7 }, 2028: { at: 11 } });
+t('two phones: opened stays opened, years add up', j[2027].o === 7 && j[2027].at === 5 && j[2028] && Object.keys(join(null, undefined)).length === 0);
+console.log(n - bad, 'right,', bad, 'BAD'); process.exit(bad ? 1 : 0);
