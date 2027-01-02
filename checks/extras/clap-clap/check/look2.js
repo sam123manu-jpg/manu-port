@@ -1,0 +1,9 @@
+/* two friends, live */
+process.env.HEALTH??='6';
+(async()=>{const X=await require('./lib-clap.js')(process.argv[2],process.argv[3]);const w=await X.K.world(2,{bare:1,names:['Mia','Leo']});
+const[a,m]=await Promise.all([X.phone(w,w.A,'Manu'),X.phone(w,w.P[0],'Mia',{dev:'s'})]);const ls={};for(const x of[a,m])await x.T(()=>happyRing.tip('clap'));
+await a.T(()=>happyTwo.go());await a.w(900);await a.tap('Clap Clap');await a.tap('Play a friend');await a.sh('who');await a.tap('Mia');await X.is('lobby',a.at,'clb');await a.w(500);await a.sh('lobby');
+await m.T(()=>happyRing.look());console.log(JSON.stringify(await m.T(()=>happyRing.card())));await m.T(()=>happyTwo.go(happyRing.games[0].id));await X.is('asked',m.at,'cas');await m.w(400);await m.sh('ask');await m.tap('I’m in');await X.is('duel',m.at,'cdl');await X.is('duel a',a.at,'cdl');await a.w(500);await a.sh('duel');
+await X.up(2,a,m);await a.sign(5-1);await a.w(200);await a.sh('waits');await m.w(700);await m.sh('chosen');const t0=Date.now();await m.sign(0);await Promise.all([a,m].map(x=>x.p.waitForFunction(()=>/Hit|Ouch/.test((document.querySelector('.cl-big b')||{}).textContent||''),null,{polling:30}).then(()=>{x.t=Date.now()-t0})));console.log('shown after',a.t,m.t,'ms');await Promise.all([a.sh('r1'),m.sh('r1')]);
+for(let r=0;r<2;r++){await X.up(2,a,m);await Promise.all([a.sign(4),m.sign(0)]);await a.w(1500)}await X.is('end a',a.at,'cen');await X.is('end m',m.at,'cen');await a.w(500);await a.sh('end');await m.sh('end');
+await m.tap('.cl-wl');await m.w(500);await m.sh('clapped');await X.is('applause',()=>a.says(/Mia claps for you/));await a.w(300);await a.sh('applause');await a.tap('Take a bow');await X.is('the bow',()=>m.says(/Manu bows to you/));console.log(await a.over(),await m.over());await X.done()})().catch(e=>{console.log('STOP',String(e.message).slice(0,700));process.exit(1)});
